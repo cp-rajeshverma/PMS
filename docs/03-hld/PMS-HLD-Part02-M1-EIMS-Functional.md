@@ -22,6 +22,7 @@ Date: November 2026
 | 1.0 | 0.8 | 23-Nov-2026 | Rajesh Verma | §3.2.14 to §3.2.16 EIMS0140 to EIMS0160 review, approve and reject drafted: API-EIMS-16 to 21, approver check per item, bulk approve per kind, previous values copied and email re-checked at approval, Admin review limited to the top-level employee (D-137) |
 | 1.0 | 0.9 | 23-Nov-2026 | Rajesh Verma | §3.2.17 to §3.2.20 EIMS0170 to EIMS0200 drafted: API-EIMS-22 to 28 for other modules and the shell (INT-03, 04, 05, 07), scope by token type, approvees list, dashboard card and approval items; all 20 functions drafted (D-138) |
 | 1.0 | 0.10 | 23-Nov-2026 | Rajesh Verma | §4 (NFR summary, API inventory API-EIMS-01 to 28, no events or jobs, error catalogue) and §5 (future scope, open items OI-P02M1-01 to 03, items brought forward (a) to (d)) drafted; all sections drafted (D-139) |
+| 1.0 | 0.11 | 24-Nov-2026 | Rajesh Verma | Correction found while modelling the data: §3.1.3 role note aligned with the role copy on EMPLOYEE (D-131) (D-141) |
 
 ### 1.2 Review and approval
 
@@ -169,7 +170,7 @@ flowchart LR
 | EMPLOYEE_ID_COUNTER | EMPLOYEE | issues the Employee Id | 1 : 0..n | Raised in the same local transaction that saves the employee; never reused (Part03 anchor §2.3, BR-EIMS-01) |
 | AUDIT_ENTRY | EMPLOYEE, PROFILE_CHANGE_REQUEST, user account | records each change | 0..n : 1 | Record types EMPLOYEE, PROFILE_CHANGE_REQUEST, USER_ACCOUNT; no foreign key; written in the same transaction (Part03 anchor §2.5) |
 
-The role is not on EMPLOYEE: it is held with the user account in the identity provider (BR-EIMS-09).
+The identity provider holds the role and stays the authority for sign-in (BR-EIMS-09, ADR-003); EMPLOYEE keeps a copy written only by EIMS0020 and EIMS0040 (D-131); columns in PMS-HLD-Part03-M1-EIMS-Datamodel §3.1.
 
 #### 3.1.4 Status lifecycle
 
