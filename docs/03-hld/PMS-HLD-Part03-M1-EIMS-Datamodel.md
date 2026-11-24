@@ -15,13 +15,14 @@ Date: November 2026
 | 1.0 | 0.1 | 24-Nov-2026 | Rajesh Verma | First draft of §1–§2, based on PMS-BRD-M1-EIMS v1.0 (D-107), PMS-HLD-Part03-Datamodel v1.0 rev 0.4 and PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.10; EIMS data-model design answers of 24 Nov 2026 (D-140) |
 | 1.0 | 0.2 | 24-Nov-2026 | Rajesh Verma | §3.1 EMPLOYEE drafted: 33 columns, unique keys on Employee Id, email (ignoring case) and the one active top-level employee, manager self-reference, checks, index on manager_id, classification (D-141) |
 | 1.0 | 0.3 | 24-Nov-2026 | Rajesh Verma | §3.2 PROFILE_CHANGE_REQUEST drafted: requested and previous value sets as typed columns, owner foreign key, one open request per employee as a partial unique key, index on owner and status, classification (D-142) |
+| 1.0 | 0.4 | 24-Nov-2026 | Rajesh Verma | §3.3 EMPLOYEE_ID_COUNTER (one row, 0 to 9999, created at 0 by the migrations) and the EIMS audit list against the anchor AUDIT_ENTRY drafted (D-143) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 24-Nov-2026 | §1–§2 approved (D-140); §3.1 EMPLOYEE approved (D-141); §3.2 PROFILE_CHANGE_REQUEST approved (D-142) |
-| Product owner | Rajesh Verma | 24-Nov-2026 | §1–§2 approved (D-140); §3.1 EMPLOYEE approved (D-141); §3.2 PROFILE_CHANGE_REQUEST approved (D-142) |
+| Architect | Rajesh Verma (Enterprise Architect) | 24-Nov-2026 | §1–§2 approved (D-140); §3.1 EMPLOYEE approved (D-141); §3.2 PROFILE_CHANGE_REQUEST approved (D-142); §3.3 EMPLOYEE_ID_COUNTER and audit list approved (D-143) |
+| Product owner | Rajesh Verma | 24-Nov-2026 | §1–§2 approved (D-140); §3.1 EMPLOYEE approved (D-141); §3.2 PROFILE_CHANGE_REQUEST approved (D-142); §3.3 EMPLOYEE_ID_COUNTER and audit list approved (D-143) |
 | Data / DB lead | | | |
 | Dev lead | | | |
 
@@ -56,7 +57,7 @@ Reading rules:
 | --- | --- | --- | --- | --- |
 | 1 | EMPLOYEE | Master | The employee and their profile: always the last approved profile (or the first profile before approval), Admin-owned fields, role copy, Active / Inactive (BRD §9.1, D-70, D-131) | Approved |
 | 2 | PROFILE_CHANGE_REQUEST | Transaction | A change of the employee-editable fields of an approved profile: the full set of requested values and, once approved, the full set of previous values (BRD §9.2, D-136, D-137) | Approved |
-| 3 | EMPLOYEE_ID_COUNTER | Control | One row with the last Employee Id number issued; raised inside the onboarding transaction (anchor §2.3, D-126, D-132) | Draft |
+| 3 | EMPLOYEE_ID_COUNTER | Control | One row with the last Employee Id number issued; raised inside the onboarding transaction (anchor §2.3, D-126, D-132) | Approved |
 | – | AUDIT_ENTRY | History | Defined in the anchor §2.5; EIMS records and fields audited in §3.3 | Defined in the anchor |
 
 Not EIMS entities: user account, role assignment, credentials and sessions (identity provider, ADR-003); the temporary password (never stored, D-132); the approver of a waiting item (resolved at read time, D-123 (5)).
@@ -207,9 +208,55 @@ No pay field: the hourly wage rate and the other Admin-owned fields are never pa
 3. **Comparison base.** `changedFields` is computed at every read and on submit against EMPLOYEE; while a request is open the employee-editable fields of EMPLOYEE change only through it (D-136), so no copy of the base is stored.
 4. **Two column sets, not jsonb (D-140).** The same types, lengths and checks as EMPLOYEE apply to both sets; jsonb stays limited to the outbox event (anchor §2.3).
 
-### 3.3 EMPLOYEE_ID_COUNTER and audit list
+### 3.3 EMPLOYEE_ID_COUNTER (Approved) and audit list
 
-(To be drafted.)
+#### 3.3.1 EMPLOYEE_ID_COUNTER
+
+**Purpose:** One control row holding the last Employee Id number issued (anchor §2.3, D-126). Read and raised under a row lock by EIMS0030 inside the onboarding transaction of EIMS0020, so a rolled-back onboarding leaves no gap and onboardings wait on each other (D-132).
+
+| Column | Type | Null | Key | Default | Notes |
+| --- | --- | --- | --- | --- | --- |
+| id | smallint | N | PK | 1 | Always 1: one row only |
+| last_number | integer | N | | 0 | Last number issued; the next Employee Id is `EMP` + (last_number + 1) padded to 4 digits (BR-EIMS-01) |
+
+System table: none of the common columns, no row_version (anchor §2.3, §2.4).
+
+**Constraints & indexes**
+
+| Name | Type | Columns | Purpose |
+| --- | --- | --- | --- |
+| pk_employee_id_counter | PK | id | One row |
+| ck_employee_id_counter_id | CHECK | id | id = 1 |
+| ck_employee_id_counter_last_number | CHECK | last_number | 0 to 9999 – the range of `EMP` + 4 digits |
+
+**Relationships:** issues the employee_id of EMPLOYEE (value only, no key). **Classification:** Internal. **Volumetrics & retention:** 1 row, created at 0 by the eims migrations (anchor §8), never deleted; not audited (D-140).
+
+**Notes:**
+
+1. **Raise.** In the onboarding transaction: lock the row, add 1, build the Employee Id, insert EMPLOYEE; the commit follows the identity-provider call (D-132). A rollback restores the previous number.
+2. **Ceiling.** EMP9999 is the last Id; one more raise breaks `ck_employee_id_counter_last_number`, the onboarding rolls back with EIMS-SYS-001 and nothing is lost. With about 100 employees and 0 % growth (BRD §13) this is not reached; widening the Id is a later release (D-140).
+3. **Restore.** The counter and EMPLOYEE are in the same database and are restored to the same point, so the counter never falls below the highest restored Employee Id (anchor §8). Identity-provider accounts created after the backup point are OI-P02M1-01 (procedure in docs/04-standards/database-and-data (planned), with PMS-HLD-Part02-M5-SUP); no column is needed for it (D-140).
+
+#### 3.3.2 Audit list (AUDIT_ENTRY, anchor §2.5)
+
+AUDIT_ENTRY is defined in the anchor §2.5 and not repeated. EIMS writes the entries below in the same local transaction as the change, one per changed field; `process` is the API id of the function, `changed_by` the acting Employee Id or Admin user name (D-140).
+
+| Record type | record_id | Field (`field`) | Written when (process) | Values |
+| --- | --- | --- | --- | --- |
+| EMPLOYEE | employee_id | `created`, then one entry per initial value | Onboarding (API-EIMS-02) | Old value empty; initial values incl. role, manager_id and hourly_wage_rate |
+| EMPLOYEE | employee_id | The 17 employee-editable columns | Profile draft and submit (API-EIMS-08, 09); change request applied at approval (API-EIMS-19) | Old and new value; sensitive values in full (FR-ADM-104) |
+| EMPLOYEE | employee_id | date_of_joining, manager_id, role, hourly_wage_rate | Admin-owned fields (API-EIMS-04) | Old and new value |
+| EMPLOYEE | employee_id | `status`, with `remarks` when set | Submit, withdraw, approve, reject (API-EIMS-09, 10, 18, 20) | Old and new status; rejection remarks |
+| EMPLOYEE | employee_id | is_active | Deactivation (API-EIMS-05) | true → false |
+| PROFILE_CHANGE_REQUEST | id | `created`, then one entry per initial requested value | Start (API-EIMS-12) | Old value empty |
+| PROFILE_CHANGE_REQUEST | id | The 17 requested-value columns | Draft and submit (API-EIMS-13, 14) | Old and new value |
+| PROFILE_CHANGE_REQUEST | id | `status`, with `remarks` when set | Submit, withdraw, approve, reject (API-EIMS-14, 15, 19, 21) | Old and new status; rejection remarks |
+| USER_ACCOUNT | employee_id | `created` with the role | Onboarding with UM0010 (API-EIMS-02) | Role; never a password |
+| USER_ACCOUNT | employee_id | role | Role change with UM0050 (API-EIMS-04) | Old and new role |
+| USER_ACCOUNT | employee_id | enabled | Deactivation with UM0040 (API-EIMS-05) | true → false |
+| USER_ACCOUNT | employee_id | `password-reset` | Reset with UM0030 (API-EIMS-06) | No old or new value (FR-ADM-104, D-134) |
+
+Not audited (D-140): id; employee_id after creation (never changes); submitted_at, approver_id, approved_at, created_by, created_at, updated_by, updated_at and row_version – the entry's `changed_by` and `changed_at` already record who decided or changed and when; the `prev_` columns of PROFILE_CHANGE_REQUEST – copies of values already audited on EMPLOYEE at approval; EMPLOYEE_ID_COUNTER. The temporary password is never stored, audited or logged (D-132). History extract per record by `ix_audit_entry_record` (anchor §2.5).
 
 ## 4. ER diagram
 
