@@ -1,12 +1,12 @@
 {
  "meta": {
   "smd_version": "1.0",
-  "generated_at": "2026-11-23T23:53+05:30",
+  "generated_at": "2026-11-24T14:05+05:30",
   "generated_by": "SMD update run",
   "repo_root": "D:\\POC\\PMS",
-  "repo_commit": "b2cfdb4",
-  "working_tree_note": "Refreshed at b2cfdb4 (12 commits since 7789d12: 4bfddd5 to b2cfdb4, including the previous dashboard refresh); clean working tree apart from this run.",
-  "previous_snapshot": "snapshots/2026-11-23_2028.json",
+  "repo_commit": "30a6ae0",
+  "working_tree_note": "Refreshed at 30a6ae0 (8 commits since b2cfdb4: fb84995 to 30a6ae0, including the previous dashboard refresh); clean working tree apart from this run.",
+  "previous_snapshot": "snapshots/2026-11-23_2353.json",
   "repo_rel_prefix": "../../",
   "remote_base_url": "https://github.com/cp-rajeshverma/PMS/blob/main/",
   "audience": "customer-facing (rule PR-03 applied)",
@@ -64,6 +64,12 @@
     "decisions": 145,
     "commits": 160,
     "artifacts_done": 46
+   },
+   {
+    "date": "2026-11-24",
+    "decisions": 150,
+    "commits": 168,
+    "artifacts_done": 46
    }
   ]
  },
@@ -85,7 +91,7 @@
   },
   "target_go_live": "2027-01-29",
   "health": "G",
-  "health_reason": "Stage 3 Solution Design in progress (30%): HLD Part01 (rev 0.9), Part01a (rev 0.8), the HLD Part02 Functional anchor (rev 0.6), the HLD Part03 Data model anchor (rev 0.4) and the first module document, HLD Part02 EIMS functional design (v1.0 rev 0.10: 20 functions, 28 APIs, error catalogue, threat review per function), reviewed section by section (D-109 to D-139); final approval with the HLD set at the Stage 3 gate. Stage 3 planned 23 Nov – 11 Dec 2026 and on plan; no Critical or High findings open."
+  "health_reason": "Stage 3 Solution Design in progress (35%): HLD Part01 (rev 0.9), Part01a (rev 0.8), the HLD Part02 Functional anchor (rev 0.6), the HLD Part03 Data model anchor (rev 0.5), the HLD Part02 EIMS functional design (rev 0.11) and the first module data model, HLD Part03 EIMS data model (v1.0 rev 0.5: employee, profile change request, Employee Id counter, audit list), reviewed section by section (D-109 to D-144); final approval with the HLD set at the Stage 3 gate. Stage 3 planned 23 Nov – 11 Dec 2026 and on plan; no Critical or High findings open."
  },
  "people": [
   {
@@ -566,7 +572,7 @@
      "planned_end": "2026-12-11",
      "actual_start": "2026-11-21",
      "actual_end": null,
-     "percent": 30,
+     "percent": 35,
      "source": "declared",
      "gate": {
       "criteria": [
@@ -619,10 +625,10 @@
       },
       {
        "id": "S3.3",
-       "name": "Part03 Data model (anchor, modules, SUP) – anchor all sections reviewed (D-126 to D-129); module documents not started",
+       "name": "Part03 Data model (anchor, modules, SUP) – anchor all sections reviewed (D-126 to D-129); EIMS module data model all sections reviewed (D-140 to D-144); AMS, LMS, SMS, SUP not started",
        "agent": null,
        "status": "In Progress",
-       "date": "2026-11-23",
+       "date": "2026-11-24",
        "artifact": "PMS-HLD-Part03-Datamodel"
       },
       {
@@ -683,6 +689,13 @@
        "name": "HLD Part02 EIMS module functional design – all sections approved (D-130 to D-139)",
        "planned": null,
        "actual": "2026-11-23",
+       "status": "Completed"
+      },
+      {
+       "id": "M3.0g",
+       "name": "HLD Part03 EIMS module data model – all sections approved (D-140 to D-144)",
+       "planned": null,
+       "actual": "2026-11-24",
        "status": "Completed"
       },
       {
@@ -2607,10 +2620,10 @@
    "type": "HLD",
    "stage": 3,
    "step": "HLD Part02",
-   "version": "v1.0 rev 0.10",
+   "version": "v1.0 rev 0.11",
    "status": "In Review",
    "completed": null,
-   "last_updated": "2026-11-23",
+   "last_updated": "2026-11-24",
    "path": "docs/03-hld/PMS-HLD-Part02-M1-EIMS-Functional.md",
    "source": "declared",
    "depends_on": [
@@ -2620,7 +2633,7 @@
     "PMS-HLD-Part02-Functional",
     "PMS-HLD-Part03-Datamodel"
    ],
-   "summary": "First module functional design: 20 system functions EIMS0010 to EIMS0200 (directory, onboarding with Employee Id and temporary password, Admin-owned fields, deactivation, password reset, my profile, profile change request, review and approval, APIs for other modules and the dashboard), 28 APIs and 28 error codes; STRIDE threat review at the trust boundaries each function crosses; identity-provider calls inside the employee transaction with recovery of a half-done onboarding; open items OI-P02M1-01 to 03. All sections reviewed (D-130 to D-139); final approval at the Stage 3 gate.",
+   "summary": "First module functional design: 20 system functions EIMS0010 to EIMS0200 (directory, onboarding with Employee Id and temporary password, Admin-owned fields, deactivation, password reset, my profile, profile change request, review and approval, APIs for other modules and the dashboard), 28 APIs and 28 error codes; STRIDE threat review at the trust boundaries each function crosses; identity-provider calls inside the employee transaction with recovery of a half-done onboarding; open items OI-P02M1-01 to 03. All sections reviewed (D-130 to D-139); rev 0.11 aligns the role note with the role copy on the employee record (D-141); final approval at the Stage 3 gate.",
    "reviewers": [
     "Rajesh Verma"
    ],
@@ -2687,10 +2700,10 @@
    "type": "HLD",
    "stage": 3,
    "step": "HLD Part03",
-   "version": "v1.0 rev 0.4",
+   "version": "v1.0 rev 0.5",
    "status": "In Review",
    "completed": null,
-   "last_updated": "2026-11-23",
+   "last_updated": "2026-11-24",
    "path": "docs/03-hld/PMS-HLD-Part03-Datamodel.md",
    "source": "declared",
    "depends_on": [
@@ -2699,7 +2712,7 @@
     "PMS-HLD-Part01a-Principles-Patterns-Decisions",
     "PMS-HLD-Part02-Functional"
    ],
-   "summary": "Data model anchor: database per service and data ownership; modelling conventions (surrogate key plus business key, Employee Id counter, UTC timestamps and IST business dates, amounts with 2 decimals, status codes, soft delete, record version on every business record); common columns and one common audit entry for all services (append only); entity index of 5 business entities and 9 system tables; master ER; cross-service consistency of 12 data objects; classification (sensitive personal, sensitive pay, internal); volumetrics and retention with 90-day clean-up of sent events (new job JOB-AMS-01); schema management, seed data and backups; open items OI-P03-01 to 03. Final approval at the Stage 3 gate.",
+   "summary": "Data model anchor: database per service and data ownership; modelling conventions (surrogate key plus business key, Employee Id counter, UTC timestamps and IST business dates, amounts with 2 decimals, status codes, soft delete, record version on every business record); common columns and one common audit entry for all services (append only); entity index of 5 business entities and 9 system tables; master ER; cross-service consistency of 12 data objects; classification (sensitive personal, sensitive pay, internal); volumetrics and retention with 90-day clean-up of sent events (new job JOB-AMS-01); schema management, seed data and backups; open items OI-P03-01 to 03; rev 0.5 records the EIMS module data model (entity index, business-key references inside one database, pay-rate access). Final approval at the Stage 3 gate.",
    "reviewers": [
     "Rajesh Verma"
    ],
@@ -2711,8 +2724,38 @@
    "started": "2026-11-23"
   },
   {
+   "code": "PMS-HLD-Part03-M1-EIMS-Datamodel",
+   "name": "HLD Part03-M1 EIMS data model",
+   "type": "HLD",
+   "stage": 3,
+   "step": "HLD Part03",
+   "version": "v1.0 rev 0.5",
+   "status": "In Review",
+   "completed": null,
+   "last_updated": "2026-11-24",
+   "path": "docs/03-hld/PMS-HLD-Part03-M1-EIMS-Datamodel.md",
+   "source": "declared",
+   "depends_on": [
+    "PMS-BRD",
+    "PMS-HLD-Part03-Datamodel",
+    "PMS-HLD-Part02-M1-EIMS-Functional"
+   ],
+   "summary": "First module data model: EMPLOYEE (33 columns incl. the role copy), PROFILE_CHANGE_REQUEST (requested and previous value sets), EMPLOYEE_ID_COUNTER (one row, no gaps) and the list of audited records and fields; database safeguards for unique email ignoring case, one active top-level employee and one open change request per employee; references inside the employee database by Employee Id; ER diagram, volumetrics and synthetic sample data; open item OI-P03M1-01. All sections reviewed (D-140 to D-144); final approval at the Stage 3 gate.",
+   "reviewers": [
+    "Rajesh Verma"
+   ],
+   "files": [
+    "docs/03-hld/PMS-HLD-Part03-M1-EIMS-Datamodel.md"
+   ],
+   "module": "EIMS",
+   "pipeline": "PMS-TX-01",
+   "author": "Rajesh Verma",
+   "planned": null,
+   "started": "2026-11-24"
+  },
+  {
    "code": "PMS-HLD-Part03-M1..M4-Datamodel",
-   "name": "HLD Part03 module data models",
+   "name": "HLD Part03 module data models (AMS, LMS, SMS)",
    "type": "HLD",
    "stage": 3,
    "step": "HLD Part03",
@@ -2725,7 +2768,7 @@
    "depends_on": [
     "PMS-BRD"
    ],
-   "summary": "To be written from the frozen HLD templates after the BRD set is approved.",
+   "summary": "To be written from the frozen HLD templates, following the pattern set by the EIMS module data model (D-108 order: AMS, LMS, SMS).",
    "reviewers": [],
    "files": [],
    "module": "ALL",
@@ -3006,6 +3049,22 @@
    "verdict": "Approved",
    "path": "docs/decisions/decision-log.md",
    "title": "HLD Part02 EIMS module functional design section-by-section review (D-130 to D-139)"
+  },
+  {
+   "id": "RV-17",
+   "type": "peer",
+   "artifacts": [
+    "PMS-HLD-Part03-M1-EIMS-Datamodel",
+    "PMS-HLD-Part03-Datamodel",
+    "PMS-HLD-Part02-M1-EIMS-Functional"
+   ],
+   "reviewers": [
+    "Rajesh Verma"
+   ],
+   "date": "2026-11-24",
+   "verdict": "Approved",
+   "path": "docs/decisions/decision-log.md",
+   "title": "HLD Part03 EIMS module data model section-by-section review (D-140 to D-144)"
   }
  ],
  "findings": [
@@ -3591,7 +3650,7 @@
    "status": "Open",
    "owner": "Enterprise Architect",
    "due": "Database-and-data standard, with the HLD Part02 SUP document",
-   "summary": "Restore procedure for the employee database: user accounts may exist for Employee Ids issued after the backup point; compare accounts with restored employees before onboarding resumes.",
+   "summary": "Restore procedure for the employee database: user accounts may exist for Employee Ids issued after the backup point; compare accounts with restored employees before onboarding resumes. Data side settled in the EIMS data model – no column needed, the counter is restored with the employees (D-143).",
    "origin": "declared"
   },
   {
@@ -3618,6 +3677,19 @@
    "owner": "Product owner",
    "due": "HLD set consistency check",
    "summary": "Items of an inactive report still waiting for a manager who is then deactivated have no active approver: block the deactivation or let the Admin decide them.",
+   "origin": "declared"
+  },
+  {
+   "id": "OI-P03M1-01",
+   "review": null,
+   "source": "PMS-HLD-Part03-M1-EIMS-Datamodel",
+   "target": "PMS-BRD-M1-EIMS",
+   "category": "Open item",
+   "severity": "Low",
+   "status": "Open",
+   "owner": "Enterprise Architect",
+   "due": "HLD set consistency check",
+   "summary": "The EIMS BRD gives no maximum length for the email; the data model uses 254 characters (D-140) – add the length to the BRD rules.",
    "origin": "declared"
   }
  ],
@@ -3660,6 +3732,61 @@
   }
  ],
  "decisions": [
+  {
+   "id": "D-144",
+   "title": "HLD Part03 EIMS §4–§6 approved; all sections reviewed",
+   "date": "2026-11-24",
+   "author": "Rajesh Verma",
+   "area": "Architecture",
+   "stage": 3,
+   "summary": "ER diagram, volumetrics, synthetic sample data, open item OI-P03M1-01 and items brought forward; HLD Part03 anchor rev 0.5 updated for EIMS; final approval at the Stage 3 gate.",
+   "path": "docs/decisions/decision-log.md",
+   "status": "Approved"
+  },
+  {
+   "id": "D-143",
+   "title": "HLD Part03 EIMS Employee Id counter and audit list approved",
+   "date": "2026-11-24",
+   "author": "Rajesh Verma",
+   "area": "Architecture",
+   "stage": 3,
+   "summary": "One counter row (0 to 9999, created by the migrations, no gaps on rollback); records and fields audited for the employee, the profile change request and the user account.",
+   "path": "docs/decisions/decision-log.md",
+   "status": "Approved"
+  },
+  {
+   "id": "D-142",
+   "title": "HLD Part03 EIMS profile change request approved",
+   "date": "2026-11-24",
+   "author": "Rajesh Verma",
+   "area": "Architecture",
+   "stage": 3,
+   "summary": "Requested and previous value sets as typed columns, owner reference, one open request per employee enforced by the database, classification and volumetrics.",
+   "path": "docs/decisions/decision-log.md",
+   "status": "Approved"
+  },
+  {
+   "id": "D-141",
+   "title": "HLD Part03 EIMS employee record approved",
+   "date": "2026-11-24",
+   "author": "Rajesh Verma",
+   "area": "Architecture",
+   "stage": 3,
+   "summary": "33 columns, unique Employee Id and email (ignoring case), one active top-level employee, manager self-reference, checks and index; pay-rate access rules; HLD Part02 EIMS rev 0.11 role note aligned.",
+   "path": "docs/decisions/decision-log.md",
+   "status": "Approved"
+  },
+  {
+   "id": "D-140",
+   "title": "HLD Part03 EIMS §1–§2 approved; data-model design answers",
+   "date": "2026-11-24",
+   "author": "Rajesh Verma",
+   "area": "Architecture",
+   "stage": 3,
+   "summary": "Document control and introduction; value sets on the change request, database safeguards as unique indexes, references by Employee Id, nullable draft fields, email length, role copy, submitted time, minimal indexes, counter layout, audit list; review grouping.",
+   "path": "docs/decisions/decision-log.md",
+   "status": "Approved"
+  },
   {
    "id": "D-139",
    "title": "HLD Part02 EIMS §4–§5 approved; all sections reviewed",
@@ -5258,6 +5385,22 @@
  ],
  "activity": [
   {
+   "date": "2026-11-24",
+   "actor": "Rajesh Verma",
+   "kind": "human",
+   "type": "session",
+   "summary": "Working session handoff: HLD Part03 EIMS module data model drafted and reviewed in five reviews (D-140 to D-144); employee, profile change request, Employee Id counter and audit list; database safeguards for email, the top-level employee and open change requests; HLD Part02 EIMS rev 0.11, Part03 anchor rev 0.5; next: HLD Part02 AMS module functional design.",
+   "ref": null
+  },
+  {
+   "date": "2026-11-24",
+   "actor": "Rajesh Verma",
+   "kind": "human",
+   "type": "status-change",
+   "summary": "Stage 3 Solution Design 30% → 35%: HLD Part03 EIMS module data model all sections approved.",
+   "ref": "#/stage/3"
+  },
+  {
    "date": "2026-11-23",
    "actor": "Rajesh Verma",
    "kind": "human",
@@ -6783,19 +6926,19 @@
  ],
  "next_actions": [
   {
-   "item": "Draft the HLD Part03 EIMS data-model document (role copy, requested and previous values, uniqueness rules from the EIMS functional design)",
+   "item": "Draft the HLD Part02 AMS module functional design (decide OI-P02-02 simultaneous submissions and OI-P03-03 in-memory copy lifetime there)",
    "owner": "Rajesh Verma",
    "when": "Next working session",
    "ref": "#/stage/3"
   },
   {
-   "item": "Decide OI-P02-02 (simultaneous submissions across attendance and leave) before the HLD Part02 AMS module document; complete OI-P02-01 (identity-provider side) in the SUP module document",
+   "item": "Complete OI-P02-01 (identity-provider side) in the SUP module document",
    "owner": "Enterprise Architect",
    "when": "Stage 3, before the module documents",
    "ref": "#/stage/3"
   },
   {
-   "item": "Settle OI-P03-02 (attendance times in salary records) in the SMS data-model document and OI-P03-03 (in-memory copy lifetime) in the AMS functional document; align HLD Part01 §12 and §17 at the set consistency check (OI-P03-01)",
+   "item": "Settle OI-P03-02 (attendance times in salary records) in the SMS data-model document; align HLD Part01 §12 and §17 (OI-P03-01) and the EIMS BRD (OI-P02M1-02, OI-P03M1-01) at the set consistency check",
    "owner": "Enterprise Architect",
    "when": "Stage 3, with the module documents",
    "ref": "#/stage/3"
@@ -6807,7 +6950,7 @@
    "ref": "#/stage/3"
   },
   {
-   "item": "Draft HLD Part02 and Part03 per module (EIMS Part02 done; Part03 EIMS, then AMS, LMS, SMS, SUP, D-108 order)",
+   "item": "Draft HLD Part02 and Part03 per module (EIMS done; then AMS, LMS, SMS, SUP, D-108 order)",
    "owner": "Rajesh Verma",
    "when": "Stage 3, by 11 Dec 2026",
    "ref": "#/stage/3"
@@ -7757,9 +7900,9 @@
    "folder": "docs/decisions",
    "kind": "artifact",
    "ext": ".md",
-   "size": 84236,
+   "size": 92504,
    "created": "2026-11-15",
-   "last_updated": "2026-11-23",
+   "last_updated": "2026-11-24",
    "last_author": "cp-rajeshverma",
    "module": "ALL",
    "links": [
@@ -8065,9 +8208,9 @@
    "folder": "docs/03-hld",
    "kind": "artifact",
    "ext": ".md",
-   "size": 38046,
+   "size": 39226,
    "created": "2026-11-23",
-   "last_updated": "2026-11-23",
+   "last_updated": "2026-11-24",
    "last_author": "cp-rajeshverma",
    "module": "ALL",
    "links": [
@@ -8075,13 +8218,27 @@
    ]
   },
   {
+   "path": "docs/03-hld/PMS-HLD-Part03-M1-EIMS-Datamodel.md",
+   "folder": "docs/03-hld",
+   "kind": "artifact",
+   "ext": ".md",
+   "size": 36513,
+   "created": "2026-11-24",
+   "last_updated": "2026-11-24",
+   "last_author": "cp-rajeshverma",
+   "module": "EIMS",
+   "links": [
+    "PMS-HLD-Part03-M1-EIMS-Datamodel"
+   ]
+  },
+  {
    "path": "docs/03-hld/PMS-HLD-Part02-M1-EIMS-Functional.md",
    "folder": "docs/03-hld",
    "kind": "artifact",
    "ext": ".md",
-   "size": 243492,
+   "size": 243769,
    "created": "2026-11-23",
-   "last_updated": "2026-11-23",
+   "last_updated": "2026-11-24",
    "last_author": "cp-rajeshverma",
    "module": "EIMS",
    "links": [
@@ -8093,90 +8250,90 @@
   {
    "entity": "stage",
    "id": "S3",
-   "change": "HLD Part02 EIMS module document all sections approved",
-   "from": "In Progress · 25%",
-   "to": "In Progress · 30%"
+   "change": "HLD Part03 EIMS module data model all sections approved",
+   "from": "In Progress · 30%",
+   "to": "In Progress · 35%"
+  },
+  {
+   "entity": "artifact",
+   "id": "PMS-HLD-Part03-M1-EIMS-Datamodel",
+   "change": "Drafted and reviewed section by section (D-140 to D-144); final approval at the Stage 3 gate",
+   "from": "Planned",
+   "to": "In Review · v1.0 rev 0.5"
+  },
+  {
+   "entity": "artifact",
+   "id": "PMS-HLD-Part03-Datamodel",
+   "change": "EIMS document and entity status, note on business-key references inside one database, pay-rate access, items row (D-144)",
+   "from": "v1.0 rev 0.4",
+   "to": "v1.0 rev 0.5"
   },
   {
    "entity": "artifact",
    "id": "PMS-HLD-Part02-M1-EIMS-Functional",
-   "change": "Drafted and reviewed section by section (D-130 to D-139); final approval at the Stage 3 gate",
+   "change": "Role note aligned with the role copy on the employee record (D-141)",
+   "from": "v1.0 rev 0.10",
+   "to": "v1.0 rev 0.11"
+  },
+  {
+   "entity": "artifact",
+   "id": "PMS-HLD-Part03-M1..M4-Datamodel",
+   "change": "Planned placeholder now covers AMS, LMS and SMS",
    "from": "Planned",
-   "to": "In Review · v1.0 rev 0.10"
+   "to": "Planned"
   },
   {
-   "entity": "artifact",
-   "id": "PMS-HLD-Part02-Functional",
-   "change": "EIMS document status, EIMS function status, error-code row, API-EIMS-01 to 28, OI-P02-01 status (D-139)",
-   "from": "v1.0 rev 0.5",
-   "to": "v1.0 rev 0.6"
-  },
-  {
-   "entity": "artifact",
-   "id": "PMS-HLD-Part01a-Principles-Patterns-Decisions",
-   "change": "OI-P01a-08 threat-modelling method closed (D-130)",
-   "from": "v1.0 rev 0.7",
-   "to": "v1.0 rev 0.8"
-  },
-  {
-   "entity": "finding",
-   "id": "OI-P01a-08",
-   "change": "Closed – STRIDE at the trust boundaries each function crosses",
-   "from": "Open",
-   "to": "Closed"
-  },
-  {
-   "entity": "finding",
-   "id": "OI-P02M1-01",
-   "change": "New open item (Low)",
-   "from": null,
-   "to": "Open"
-  },
-  {
-   "entity": "finding",
-   "id": "OI-P02M1-02",
-   "change": "New open item (Low)",
-   "from": null,
-   "to": "Open"
-  },
-  {
-   "entity": "finding",
-   "id": "OI-P02M1-03",
-   "change": "New open item (Low)",
-   "from": null,
-   "to": "Open"
-  },
-  {
-   "entity": "finding",
-   "id": "OI-P02-01",
-   "change": "Settled for the employee service; identity-provider side remains for the SUP document",
-   "from": "Open",
-   "to": "Open"
-  },
-  {
-   "entity": "review",
-   "id": "RV-16",
-   "change": "HLD Part02 EIMS section-by-section review",
-   "from": null,
-   "to": "Approved"
+   "entity": "step",
+   "id": "S3.3",
+   "change": "EIMS module data model reviewed; AMS, LMS, SMS, SUP not started",
+   "from": "In Progress",
+   "to": "In Progress"
   },
   {
    "entity": "milestone",
-   "id": "M3.0f",
-   "change": "HLD Part02 EIMS module document all sections approved",
+   "id": "M3.0g",
+   "change": "HLD Part03 EIMS module data model – all sections approved",
    "from": null,
    "to": "Completed"
   },
   {
    "entity": "decision",
-   "id": "D-130 to D-139",
-   "change": "10 decisions added",
-   "from": "135",
-   "to": "145"
+   "id": "D-140 to D-144",
+   "change": "5 new decisions (HLD Part03 EIMS reviews)",
+   "from": "145",
+   "to": "150"
+  },
+  {
+   "entity": "review",
+   "id": "RV-17",
+   "change": "New peer review (D-140 to D-144)",
+   "from": null,
+   "to": "Approved"
+  },
+  {
+   "entity": "finding",
+   "id": "OI-P03M1-01",
+   "change": "New open item – email length missing in the EIMS BRD (Low, set consistency check)",
+   "from": null,
+   "to": "Open"
+  },
+  {
+   "entity": "finding",
+   "id": "OI-P02M1-01",
+   "change": "Data side settled in the EIMS data model; procedure still open with the database-and-data standard",
+   "from": "Open",
+   "to": "Open"
+  },
+  {
+   "entity": "repo_file",
+   "id": "docs/03-hld/PMS-HLD-Part03-M1-EIMS-Datamodel.md",
+   "change": "New linked file",
+   "from": null,
+   "to": "Indexed"
   }
  ],
  "data_quality": {
-  "artifacts_declared": 49,
+  "artifacts_declared": 50,
   "artifacts_inferred": 0,
   "artifacts_git": 2,
   "artifacts_config": 4,
@@ -8188,14 +8345,14 @@
    "FR numbering has gaps in every module BRD (e.g. 31 requirements used in FR-SMS-001..046; 45 in FR-UM-001..015, FR-AUTH-001..030, FR-ADM-101..117), by design; counts are taken from PMS-BRD §11.",
    "BRD reviewer names are sample names for the POC (D-106); each review decision was confirmed by the product owner.",
    "Planned dates are set for Stage 3 (23 Nov – 11 Dec 2026, D-108) and the target go-live (29 Jan 2027); later stages are still to be planned.",
-   "HLD Part01, Part01a, the Part02 and Part03 anchors and the Part02 EIMS module document carry no smd: front-matter; status and version come from their document control tables and the decision log.",
+   "HLD Part01, Part01a, the Part02 and Part03 anchors, the Part02 EIMS module document and the Part03 EIMS data model carry no smd: front-matter; status and version come from their document control tables and the decision log.",
    "Internal working-file, prompt-template and screenshots folders are now excluded in the configuration (2026-11-22); HLD open items now feed the findings list; the neutral pattern is limited to usage-logging wording.",
    "Stage 7 step S7.2 still names the former cloud target in its title (\"Docker Compose / Azure\"); Azure is no longer a target (D-109) – renaming proposed.",
    "HLD Part01 §8.2 row 11 still says the salary-status caller (INT-10) is fixed in Part02; the Part02 anchor sets it to the attendance service (D-122) – Part01 to be aligned at the HLD set consistency check.",
    "BRD → HLD Part02 coverage counts requirements assigned to functions in the anchor; per-function design status is 'Not started' until each module document is written (EIMS designed, D-130 to D-139).",
    "HLD Part01 §12 and §17 predate the Part03 anchor (open item OI-P03-01) – to be aligned at the HLD set consistency check.",
-   "The EIMS BRD (§9.1) says the role is held only with the user account; the EIMS functional design keeps a copy of it on the employee record with the identity provider as authority (D-131) – to be aligned at the HLD set consistency check.",
-   "The planned module placeholder 'HLD Part02 module functional' now covers AMS, LMS and SMS; EIMS has its own declared entry."
+   "The EIMS BRD (§9.1) says the role is held only with the user account; the EIMS functional design (rev 0.11) and data model keep a copy of it on the employee record with the identity provider as authority (D-131, D-141) – the BRD to be aligned at the HLD set consistency check.",
+   "The planned module placeholders 'HLD Part02 module functional' and 'HLD Part03 module data models' now cover AMS, LMS and SMS; EIMS has its own declared entries."
   ]
  }
 }

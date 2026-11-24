@@ -1,5 +1,14 @@
 # SMD changelog
 
+## 2026-11-24 14:05 IST – refresh (HLD Part03 EIMS module data model all sections approved)
+
+- Refreshed from commit `30a6ae0` (8 commits since `b2cfdb4`: `fb84995` to `30a6ae0`, including the previous dashboard refresh); clean working tree.
+- **Stage 3 Solution Design In Progress, 30% → 35%**: PMS-HLD-Part03-M1-EIMS-Datamodel, the first module data model, drafted and reviewed in five reviews (D-140 to D-144), v1.0 rev 0.5 – employee record, profile change request with requested and previous value sets, Employee Id counter and the audit list; database safeguards for unique email, one active top-level employee and one open change request per employee. HLD Part02 EIMS rev 0.11, Part03 anchor rev 0.5. Step S3.3 In Progress (AMS, LMS, SMS, SUP not started); milestone M3.0g completed.
+- Health **Green** (unchanged): no Critical or High findings open; Stage 3 on plan.
+- Findings: OI-P03M1-01 added (Low, set consistency check); OI-P02M1-01 data side settled (procedure still open). New review RV-17.
+- Data: 56 artifacts (46 approved, 6 in review), 150 decisions / ADRs (+5), 48 open items / findings (23 open), 17 reviews (+RV-17), 8 risks, 92 linked repository files (+1), 0 broken links.
+- Warnings: EIMS BRD §9.1 role note still to be aligned (the functional design is corrected); the planned Part02 and Part03 module placeholders now cover AMS, LMS and SMS; Stage 7 step S7.2 still names the former cloud target.
+
 ## 2026-11-23 23:53 IST – refresh (HLD Part02 EIMS module document all sections approved)
 
 - Refreshed from commit `b2cfdb4` (12 commits since `7789d12`: `4bfddd5` to `b2cfdb4`, including the previous dashboard refresh); clean working tree.
