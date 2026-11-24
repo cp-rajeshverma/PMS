@@ -4,9 +4,9 @@
 | --- | --- |
 | Document | docs/03-hld/PMS-HLD-Part03-M1-EIMS-Datamodel.md |
 | Template | templates/03-hld/hld-part03-module-datamodel-template.md |
-| Used | – |
-| Outcome | – |
-| Status | Ready for the next session |
+| Used | 24 Nov 2026 |
+| Outcome | PMS-HLD-Part03-M1-EIMS-Datamodel v1.0 rev 0.5, all sections reviewed (D-140 to D-144): EMPLOYEE, PROFILE_CHANGE_REQUEST (two typed value sets), EMPLOYEE_ID_COUNTER and the EIMS audit list; database backstops as unique / partial unique indexes; references inside eims by Employee Id (anchor §2.3 note); OI-P02M1-01 data side settled; OI-P03-03 stays with Part02-M2-AMS; OI-P03M1-01 (email length); Part02-M1 rev 0.11, Part03 anchor rev 0.5 |
+| Status | Used – final approval at the Stage 3 gate |
 
 ## Prompt
 

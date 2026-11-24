@@ -16,13 +16,14 @@ Date: November 2026
 | 1.0 | 0.2 | 24-Nov-2026 | Rajesh Verma | §3.1 EMPLOYEE drafted: 33 columns, unique keys on Employee Id, email (ignoring case) and the one active top-level employee, manager self-reference, checks, index on manager_id, classification (D-141) |
 | 1.0 | 0.3 | 24-Nov-2026 | Rajesh Verma | §3.2 PROFILE_CHANGE_REQUEST drafted: requested and previous value sets as typed columns, owner foreign key, one open request per employee as a partial unique key, index on owner and status, classification (D-142) |
 | 1.0 | 0.4 | 24-Nov-2026 | Rajesh Verma | §3.3 EMPLOYEE_ID_COUNTER (one row, 0 to 9999, created at 0 by the migrations) and the EIMS audit list against the anchor AUDIT_ENTRY drafted (D-143) |
+| 1.0 | 0.5 | 24-Nov-2026 | Rajesh Verma | §4 ER diagram, §5 volumetrics, §6 sample data, open item OI-P03M1-01 and items brought forward drafted; all sections drafted (D-144) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 24-Nov-2026 | §1–§2 approved (D-140); §3.1 EMPLOYEE approved (D-141); §3.2 PROFILE_CHANGE_REQUEST approved (D-142); §3.3 EMPLOYEE_ID_COUNTER and audit list approved (D-143) |
-| Product owner | Rajesh Verma | 24-Nov-2026 | §1–§2 approved (D-140); §3.1 EMPLOYEE approved (D-141); §3.2 PROFILE_CHANGE_REQUEST approved (D-142); §3.3 EMPLOYEE_ID_COUNTER and audit list approved (D-143) |
+| Architect | Rajesh Verma (Enterprise Architect) | 24-Nov-2026 | §1–§2 approved (D-140); §3.1 EMPLOYEE approved (D-141); §3.2 PROFILE_CHANGE_REQUEST approved (D-142); §3.3 EMPLOYEE_ID_COUNTER and audit list approved (D-143); §4–§6 approved, all sections reviewed (D-144) – final approval with the HLD set at the Stage 3 gate |
+| Product owner | Rajesh Verma | 24-Nov-2026 | §1–§2 approved (D-140); §3.1 EMPLOYEE approved (D-141); §3.2 PROFILE_CHANGE_REQUEST approved (D-142); §3.3 EMPLOYEE_ID_COUNTER and audit list approved (D-143); §4–§6 approved, all sections reviewed (D-144) – final approval with the HLD set at the Stage 3 gate |
 | Data / DB lead | | | |
 | Dev lead | | | |
 
@@ -48,7 +49,7 @@ Reading rules:
 | 2 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.4 | Ownership (§2.2), conventions (§2.3), common columns (§2.4), common audit entry (§2.5), entity index (§3.2), cross-service data (§5), classification (§6), volumetrics (§7), schema management (§8) |
 | 3 | PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.10 | Functions EIMS0010 to EIMS0200 that use these entities; high-level ER (§3.1.3), status handling (§3.1.4), API inventory (§4.2), error catalogue (§4.5) |
 | 4 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.9 | Data architecture (§12), backups (§12), volumetrics (§17) |
-| 5 | Decision log and ADRs | D-01 to D-139; ADR-001 to ADR-006 (ADR-003 identity provider holds passwords) |
+| 5 | Decision log and ADRs | D-01 to D-144; ADR-001 to ADR-006 (ADR-003 identity provider holds passwords) |
 | 6 | API contract `contracts/openapi/eims-v1.yaml` (planned) | EIMS API schemas; EIMS publishes no events |
 
 ### 2.2 Entity list
@@ -260,18 +261,132 @@ Not audited (D-140): id; employee_id after creation (never changes); submitted_a
 
 ## 4. ER diagram
 
-(To be drafted.)
+EIMS entities with their keys and main columns (full column lists in §3); entities of other services are stubs with the Employee Id they hold. Dotted lines are cross-service references without a foreign key (anchor §2.2).
+
+```mermaid
+erDiagram
+  EMPLOYEE |o--o{ EMPLOYEE : "manages (manager_id)"
+  EMPLOYEE ||--o{ PROFILE_CHANGE_REQUEST : "has (employee_id)"
+  EMPLOYEE_ID_COUNTER ||..o{ EMPLOYEE : "issues employee_id"
+  EMPLOYEE ||..o{ AUDIT_ENTRY : "is recorded by"
+  PROFILE_CHANGE_REQUEST ||..o{ AUDIT_ENTRY : "is recorded by"
+  EMPLOYEE ||..o{ ATTENDANCE : "is referenced by (ams)"
+  EMPLOYEE ||..o{ LEAVE_REQUEST : "is referenced by (lms)"
+  EMPLOYEE ||..o{ SALARY_RECORD : "is referenced by (sms)"
+  EMPLOYEE {
+    uuid id PK
+    varchar employee_id UK "EMP + 4 digits"
+    varchar email UK "unique ignoring case"
+    varchar manager_id FK "empty for the top-level employee"
+    date date_of_joining
+    varchar role "EMPLOYEE or MANAGER"
+    numeric hourly_wage_rate "sensitive pay"
+    varchar status "DRAFT SUBMITTED APPROVED REJECTED"
+    timestamptz submitted_at
+    boolean is_active
+    integer row_version
+  }
+  PROFILE_CHANGE_REQUEST {
+    uuid id PK
+    varchar employee_id FK "one open request per employee"
+    varchar requested_values "17 columns named as on EMPLOYEE"
+    varchar prev_values "17 prev_ columns, filled at approval"
+    varchar status "DRAFT SUBMITTED APPROVED REJECTED WITHDRAWN"
+    timestamptz submitted_at
+    integer row_version
+  }
+  EMPLOYEE_ID_COUNTER {
+    smallint id PK "always 1"
+    integer last_number "0 to 9999"
+  }
+  AUDIT_ENTRY {
+    uuid id PK
+    varchar record_type "EMPLOYEE PROFILE_CHANGE_REQUEST USER_ACCOUNT"
+    varchar record_id "employee_id or request id"
+  }
+  ATTENDANCE {
+    varchar employee_id "stub, ams"
+  }
+  LEAVE_REQUEST {
+    varchar employee_id "stub, lms"
+  }
+  SALARY_RECORD {
+    varchar employee_id "stub, sms"
+  }
+```
+
+**Text version of the diagram**
+
+| Entity | Related entity | Relationship (verb) | Cardinality | Same / cross-service |
+| --- | --- | --- | --- | --- |
+| EMPLOYEE | EMPLOYEE | reports to (manager_id → employee_id); empty only for the one active top-level employee | 0..n : 0..1 | Same (eims), foreign key `fk_employee_employee` |
+| PROFILE_CHANGE_REQUEST | EMPLOYEE | is raised for (employee_id); at most one open request | 0..n : 1 | Same (eims), foreign key `fk_profile_change_request_employee` |
+| EMPLOYEE_ID_COUNTER | EMPLOYEE | issues the employee_id (value only) | 1 : 0..n | Same (eims), no key |
+| AUDIT_ENTRY | EMPLOYEE, PROFILE_CHANGE_REQUEST, user account | records each change (record_type, record_id) | 0..n : 1 | Same (eims), no foreign key (anchor §2.5) |
+| ATTENDANCE, LEAVE_REQUEST, SALARY_RECORD | EMPLOYEE | belong to (employee_id held in ams, lms, sms) | 0..n : 1 | Cross-service, no foreign key; read through INT-03 to INT-05 (anchor §5) |
+| User account (identity provider) | EMPLOYEE | has the user name employee_id | 1 : 1 | Cross-system (INT-08); not stored in eims |
 
 ## 5. Module volumetrics & retention
 
-(To be drafted.)
+Figures from PMS-BRD-M1-EIMS §13 and the anchor §7 (about 100 employees, 0 % growth, 20 % headroom).
+
+| Entity | Initial volume | Growth (per month) | 3-year volume | Retention | Archival / purge approach |
+| --- | --- | --- | --- | --- | --- |
+| EMPLOYEE | About 100, onboarded one by one at go-live (D-104) | About 0 (replacements only) | About 100 plus inactive leavers | Never deleted (BR-CMN-06) | None |
+| PROFILE_CHANGE_REQUEST | 0 | About 4 | About 150 | Never deleted | None |
+| EMPLOYEE_ID_COUNTER | 1 row (created at 0) | 0 | 1 row | Kept | None |
+| AUDIT_ENTRY (eims part) | 0 | Go-live: about 30 entries per onboarded and approved employee (estimate: initial values, completed profile, status changes); then mainly change requests and Admin changes | Small share of the anchor's 1.5 million (mostly attendance and salary) | As long as the record (FR-ADM-103) | None |
+
+The eims database stays well below 10 MB in year 3; no archival is needed (Part01 §17).
 
 ## 6. Appendix
 
-### 6.1 Sample data
+### 6.1 Sample data – onboarding to an approved address change
 
-(To be drafted.)
+Synthetic data only (R-04). Times in IST; stored in UTC.
+
+| # | When | Action / actor | Entities affected |
+| --- | --- | --- | --- |
+| 1 | Install | Migrations create the counter row | EMPLOYEE_ID_COUNTER last_number 0 |
+| 2 | 02-Jan-2027 10:00 | Admin `pmsadmin` onboards Kiran Sample, Manager, top-level (API-EIMS-02) | Counter 0 → 1; EMPLOYEE EMP0001 DRAFT, role MANAGER, manager_id empty, version 1; AUDIT_ENTRY EMPLOYEE `created` + initial values, USER_ACCOUNT `created` |
+| 3 | 02-Jan-2027 10:10 | Admin onboards Ravi Test, Employee, manager EMP0001 (API-EIMS-02) | Counter 1 → 2; EMPLOYEE EMP0002 DRAFT, manager_id EMP0001 |
+| 4 | 03-Jan-2027 09:30 | Ravi completes and submits his profile (API-EIMS-09) | EMP0002 SUBMITTED, submitted_at set, version 1 → 2; audit of changed fields and `status` |
+| 5 | 03-Jan-2027 15:00 | Kiran approves (API-EIMS-18) | EMP0002 APPROVED, approver_id EMP0001, approved_at set, version 3; audit `status` |
+| 6 | 10-Mar-2027 11:00 | Ravi starts a change request and edits city and zip (API-EIMS-12, 13) | PROFILE_CHANGE_REQUEST r-1 DRAFT with the 17 approved values pre-filled, then city and zip_code changed; `uk_profile_change_request_open` now holds EMP0002 |
+| 7 | 10-Mar-2027 11:05 | Ravi submits (API-EIMS-14) | r-1 SUBMITTED, submitted_at set |
+| 8 | 11-Mar-2027 10:00 | Kiran approves (API-EIMS-19) | r-1 APPROVED, `prev_` columns filled with the approved values (city Pune, zip 411001); EMP0002 city and zip_code updated, still APPROVED, version + 1; audit EMPLOYEE city, zip_code (process API-EIMS-19) and request `status` |
+
+Rows after step 8 (selected columns):
+
+| Table | Row |
+| --- | --- |
+| EMPLOYEE_ID_COUNTER | id 1, last_number 2 |
+| EMPLOYEE | EMP0001 · Kiran Sample · role MANAGER · manager_id – · status DRAFT · is_active true |
+| EMPLOYEE | EMP0002 · Ravi Test · role EMPLOYEE · manager_id EMP0001 · city Nashik · zip_code 422001 · country IN · hourly_wage_rate 250.00 · status APPROVED · approver_id EMP0001 · is_active true |
+| PROFILE_CHANGE_REQUEST | r-1 · employee_id EMP0002 · city Nashik · zip_code 422001 · prev_city Pune · prev_zip_code 411001 · status APPROVED · approver_id EMP0001 · submitted_at 10-Mar-2027 11:05 |
+
+Kiran's own profile, as the top-level employee's, is reviewed by the Admin (BRD §4.2). A second start by Ravi while r-1 was open would have been refused by the service (EIMS-BUS-007) and, failing that, by `uk_profile_change_request_open`.
 
 ### 6.2 Open items
 
-(To be drafted.)
+| Id | Question | Owner | Status |
+| --- | --- | --- | --- |
+| OI-P03M1-01 | PMS-BRD-M1-EIMS VR-EIMS-02 gives no maximum length for the email; the design uses 254 characters (D-140). Add the length to VR-EIMS-07 or VR-EIMS-02 | Enterprise Architect – set consistency check (D-108) | Open |
+
+### 6.3 Items brought forward
+
+Not in the template; records how this document settled the items handed over by its prompt (as in the Part02 and Part03 documents).
+
+| Item | Source | Outcome in this document |
+| --- | --- | --- |
+| (a) Role copy on EMPLOYEE | D-131; Part02-M1 EIMS0010 note 2 | `role` varchar(20) NOT NULL, EMPLOYEE or MANAGER, written only by EIMS0020 and EIMS0040 – §3.1 (D-140, D-141); Part02-M1 §3.1.3 corrected (rev 0.11) |
+| (b) Requested and previous values | D-136, D-137 | Two typed column sets on PROFILE_CHANGE_REQUEST, `prev_` prefix for the previous values – §3.2 (D-140, D-142) |
+| (c) Database backstops | D-132, D-104, D-136 | `uk_employee_email` on lower(email), `uk_employee_top_level` (partial), `uk_profile_change_request_open` (partial) – §3.1, §3.2 (D-140 to D-142) |
+| (d) Submitted time | BRD §9.1, §9.2 | `submitted_at` on both records, set on every submit, kept on withdraw – §3.1, §3.2 (D-140) |
+| (e) Manager self-reference | VR-EIMS-05 | manager_id → employee_id foreign key, `ix_employee_manager_id`; references inside eims by Employee Id (D-140); anchor §2.3 note (anchor rev 0.5) |
+| (f) Indexes | EIMS0010, EIMS0180, EIMS0200 | Minimal plan: `ix_employee_manager_id`, `ix_profile_change_request_employee_id_status` plus the keys; no search or sort index (D-140) |
+| (g) Counter layout and start row | Anchor §8 | One row, last_number 0 to 9999, created at 0 by the migrations – §3.3.1 (D-143) |
+| (h) Audit list | Anchor §2.5 | §3.3.2 (D-143) |
+| OI-P02M1-01 Restore procedure, data side | Part02-M1 §5.2 | No column needed; counter and employees restored together (§3.3.1 note 3); procedure stays with docs/04-standards/database-and-data and PMS-HLD-Part02-M5-SUP |
+| OI-P03-03 In-memory copies | Anchor §9.1 | Not an EIMS item; stays with PMS-HLD-Part02-M2-AMS |
+| OI-P02M1-02, OI-P02M1-03 | Part02-M1 §5.2 | Referenced only (no data-model effect); set consistency check |
