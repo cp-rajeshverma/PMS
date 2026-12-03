@@ -18,6 +18,7 @@ Date: November 2026
 | 1.0 | 0.4 | 23-Nov-2026 | Rajesh Verma | Draft of §7–§10 (roll-up inventories, cross-module NFR summary, requirement coverage of 175 FR ids, open items OI-P02-01 and 02, items brought forward); all sections drafted |
 | 1.0 | 0.5 | 23-Nov-2026 | Rajesh Verma | §7.3: JOB-AMS-01 outbox clean-up added and the processed-event clean-up step of JOB-CMN-01, from the PMS-HLD-Part03 anchor (D-128) |
 | 1.0 | 0.6 | 23-Nov-2026 | Rajesh Verma | From PMS-HLD-Part02-M1-EIMS v1.0 rev 0.10 (D-130 to D-139): §2.2 EIMS document status; §4 design status and sections of EIMS0010 to EIMS0200; §6.3 EIMS error-code row; §7.1 EIMS API ids and endpoints – API-EIMS-01 to 28 (INT-07 split into card and approval items); §10.1 OI-P02-01 settled for EIMS, UM side with PMS-HLD-Part02-M5-SUP |
+| 1.0 | 0.7 | 03-Dec-2026 | Rajesh Verma | From PMS-HLD-Part02-M2-AMS v1.0 rev 0.10 (D-147 to D-156): §2.2 AMS document status; §4 design status and sections of AMS0010 to AMS0130; §6.1 keyset paging of the reconciliation read API-AMS-11; §6.2 event schemas v1; §6.3 AMS error-code row; §7.1 AMS API ids and endpoints API-AMS-01 to 15, notes on the LMS INT-06 leave-dates read and the SMS INT-10 batch read; §7.2 payload note; §10.1 OI-P02-02 settled by a re-check at approval, with XF-06 and XF-07 failure handling and the §9 rows of BR-CMN-10 and INT-06 aligned |
 
 ### 1.2 Review and approval
 
@@ -57,7 +58,7 @@ Reading rules:
 | Module | Document | Owning service | Version | Status |
 | --- | --- | --- | --- | --- |
 | EIMS | PMS-HLD-Part02-M1-EIMS-Functional | EIMS service (/eims) | v1.0 rev 0.10 | In review – all sections reviewed (D-130 to D-139); final approval at the Stage 3 gate |
-| AMS | PMS-HLD-Part02-M2-AMS-Functional | AMS service (/ams) | – | Not started |
+| AMS | PMS-HLD-Part02-M2-AMS-Functional | AMS service (/ams) | v1.0 rev 0.10 | In review – all sections reviewed (D-147 to D-156); final approval at the Stage 3 gate |
 | LMS | PMS-HLD-Part02-M3-LMS-Functional | LMS service (/lms) | – | Not started |
 | SMS | PMS-HLD-Part02-M4-SMS-Functional | SMS service (/sms), incl. JOB-CMN-01 | – | Not started |
 | SUP (UM, AUTH, ADM) | PMS-HLD-Part02-M5-SUP-Functional | Identity provider, API gateway, shell; audit and activity log in every service | – | Not started |
@@ -149,19 +150,19 @@ One function is one user action on a screen or one system process (D-122); ids `
 | EIMS0180 | Resolve the approver of a record (INT-04) | EIMS | API | – | POC | Approved | PMS-HLD-Part02-M1-EIMS §3.2.18 |
 | EIMS0190 | Provide the current hourly wage rate (INT-05) | EIMS | API | – | POC | Approved | PMS-HLD-Part02-M1-EIMS §3.2.19 |
 | EIMS0200 | Supply EIMS dashboard tiles, to-do items and inbox items (INT-07) | EIMS | API | SCR-SH-03, SCR-SH-04 | POC | Approved | PMS-HLD-Part02-M1-EIMS §3.2.20 |
-| AMS0010 | View my attendance – month calendar or list, tiles, missing weekdays, leave days (FR-AMS-001 to 008) | AMS | Screen | SCR-AMS-01 | POC | Not started | PMS-HLD-Part02-M2-AMS (planned) |
-| AMS0020 | Save an attendance draft (FR-AMS-010, 011, 014, 015; INT-06) | AMS | Screen | SCR-AMS-02 | POC | Not started | PMS-HLD-Part02-M2-AMS (planned) |
-| AMS0030 | Submit or resubmit attendance (FR-AMS-012 to 014, 016; INT-04, INT-06) | AMS | Screen | SCR-AMS-02 | POC | Not started | PMS-HLD-Part02-M2-AMS (planned) |
-| AMS0040 | Discard a Draft or Rejected entry (FR-AMS-017) | AMS | Screen | SCR-AMS-01, SCR-AMS-02 | POC | Not started | PMS-HLD-Part02-M2-AMS (planned) |
-| AMS0050 | View team attendance – pending and history, "Salary disputed" marker (FR-AMS-020, 021, 024, 026, 027; INT-10) | AMS | Screen | SCR-AMS-03 | POC | Not started | PMS-HLD-Part02-M2-AMS (planned) |
-| AMS0060 | Approve attendance, one or several, and record the hand-over event (FR-AMS-022, 030; INT-01) | AMS | Screen | SCR-AMS-03, SCR-SH-04 | POC | Not started | PMS-HLD-Part02-M2-AMS (planned) |
-| AMS0070 | Reject attendance with remarks (FR-AMS-023) | AMS | Screen | SCR-AMS-03, SCR-SH-04 | POC | Not started | PMS-HLD-Part02-M2-AMS (planned) |
-| AMS0080 | Reopen approved attendance after a salary dispute (FR-AMS-025, 031; INT-10, INT-02) | AMS | Screen | SCR-AMS-03, SCR-SMS-02, SCR-SH-04 | POC | Not started | PMS-HLD-Part02-M2-AMS (planned) |
-| AMS0090 | Publish attendance events from the outbox (INT-01, INT-02) | AMS | Backend process | – | POC | Not started | PMS-HLD-Part02-M2-AMS (planned) |
-| AMS0100 | Provide approved attendance for the nightly reconciliation (FR-AMS-032; JOB-CMN-01) | AMS | API | – | POC | Not started | PMS-HLD-Part02-M2-AMS (planned) |
-| AMS0110 | Check attendance on leave dates for LMS (INT-06) | AMS | API | – | POC | Not started | PMS-HLD-Part02-M2-AMS (planned) |
-| AMS0120 | Check attendance before a new date of joining (INT-09) | AMS | API | – | POC | Not started | PMS-HLD-Part02-M2-AMS (planned) |
-| AMS0130 | Supply AMS dashboard tiles, to-do items, missing days and inbox items (INT-07) | AMS | API | SCR-SH-03, SCR-SH-04 | POC | Not started | PMS-HLD-Part02-M2-AMS (planned) |
+| AMS0010 | View my attendance – month calendar or list, tiles, missing weekdays, leave days (FR-AMS-001 to 008) | AMS | Screen | SCR-AMS-01 | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.1 |
+| AMS0020 | Save an attendance draft (FR-AMS-010, 011, 014, 015; INT-06) | AMS | Screen | SCR-AMS-02 | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.2 |
+| AMS0030 | Submit or resubmit attendance (FR-AMS-012 to 014, 016; INT-04, INT-06) | AMS | Screen | SCR-AMS-02 | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.3 |
+| AMS0040 | Discard a Draft or Rejected entry (FR-AMS-017) | AMS | Screen | SCR-AMS-01, SCR-AMS-02 | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.4 |
+| AMS0050 | View team attendance – pending and history, "Salary disputed" marker (FR-AMS-020, 021, 024, 026, 027; INT-10) | AMS | Screen | SCR-AMS-03 | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.5 |
+| AMS0060 | Approve attendance, one or several, and record the hand-over event (FR-AMS-022, 030; INT-01) | AMS | Screen | SCR-AMS-03, SCR-SH-04 | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.6 |
+| AMS0070 | Reject attendance with remarks (FR-AMS-023) | AMS | Screen | SCR-AMS-03, SCR-SH-04 | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.7 |
+| AMS0080 | Reopen approved attendance after a salary dispute (FR-AMS-025, 031; INT-10, INT-02) | AMS | Screen | SCR-AMS-03, SCR-SMS-02, SCR-SH-04 | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.8 |
+| AMS0090 | Publish attendance events from the outbox (INT-01, INT-02) | AMS | Backend process | – | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.9 |
+| AMS0100 | Provide approved attendance for the nightly reconciliation (FR-AMS-032; JOB-CMN-01) | AMS | API | – | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.10 |
+| AMS0110 | Check attendance on leave dates for LMS (INT-06) | AMS | API | – | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.11 |
+| AMS0120 | Check attendance before a new date of joining (INT-09) | AMS | API | – | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.12 |
+| AMS0130 | Supply AMS dashboard tiles, to-do items, missing days and inbox items (INT-07) | AMS | API | SCR-SH-03, SCR-SH-04 | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.13 |
 | LMS0010 | View my leave – tiles, list, filters, team tab entry (FR-LMS-001 to 003, 006 to 009) | LMS | Screen | SCR-LMS-01 | POC | Not started | PMS-HLD-Part02-M3-LMS (planned) |
 | LMS0020 | Submit or resubmit a leave request (FR-LMS-010 to 016; INT-04, INT-06) | LMS | Screen | SCR-LMS-02 | POC | Not started | PMS-HLD-Part02-M3-LMS (planned) |
 | LMS0030 | Cancel a submitted leave request (FR-LMS-004, 005) | LMS | Screen | SCR-LMS-01 | POC | Not started | PMS-HLD-Part02-M3-LMS (planned) |
@@ -498,9 +499,9 @@ sequenceDiagram
 | 3 | LMS | LMS0020 | Sync API through the gateway | Submit leave – Module document (planned) | Local transaction after the check |
 | 4 | AMS | AMS0110 | Sync API (INT-06), service token | Attendance on dates – Module document (planned) | Read only |
 
-**Failure handling & compensation:** If the check cannot be made, the save or submit is refused with a retry message and the flow reference; the check is never skipped (Part01 §8.2 row 7). Two submissions for the same employee and date reaching AMS and LMS at the same moment can each pass the other's check, since the check and the save are in different databases; how this is prevented or detected is open item OI-P02-02.
+**Failure handling & compensation:** If the check cannot be made, the save or submit is refused with a retry message and the flow reference; the check is never skipped (Part01 §8.2 row 7). Two submissions for the same employee and date reaching AMS and LMS at the same moment can each pass the other's check; the conflict is refused when either record is approved, because the approval re-checks the other module (AMS0060 through LMS0070, LMS0050 through AMS0110) – OI-P02-02 settled (PMS-HLD-Part02-M2-AMS, D-147).
 
-**Reconciliation:** None in the POC (OI-P02-02).
+**Reconciliation:** None in the POC; the re-check at approval closes the gap (D-147).
 
 ### 5.7 XF-07 – Date-of-joining change check
 
@@ -536,7 +537,7 @@ sequenceDiagram
 | 3 | LMS | LMS0080 | Sync API (INT-09), service token | Records before date – Module document (planned) | Read only |
 | 4 | EIMS | EIMS0040 | Internal | – | Local transaction and audit |
 
-**Failure handling & compensation:** If either check cannot be made, the change is refused with the flow reference (Part01 §8.2 row 10). A backdated record saved in AMS or LMS during the change is the same check-then-act case as XF-06 (OI-P02-02).
+**Failure handling & compensation:** If either check cannot be made, the change is refused with the flow reference (Part01 §8.2 row 10). A backdated record saved in AMS or LMS during the change is the same check-then-act case as XF-06: AMS0060 re-checks the date of joining at approval (D-147); the LMS side in PMS-HLD-Part02-M3-LMS.
 
 **Reconciliation:** None.
 
@@ -633,7 +634,7 @@ Conventions every module document applies. Values that a standard will detail re
 | Methods and status codes | GET reads (safe, may be retried); POST creates (201 with the created record) and runs actions (200 with the updated record, or per-item results for bulk); PUT saves a whole draft or form (200); no DELETE – records are never physically deleted (BR-CMN-06), discard and cancel are actions. Errors: 400 validation (VAL), 401 no or expired session, 403 route not allowed for the role (ACC), 404 record not found or outside the data scope (ACC, neutral, §6.3), 409 changed by someone else (CON), 422 business rule (BUS), 503 a dependency is unavailable (SYS), 500 unexpected (SYS) |
 | Request / response envelope | No wrapper for single records. Lists: `{ items, page, size, totalItems }`. Bulk actions: `{ results: [ { id, outcome: "done" \| "failed", version, error } ] }`, always 200 when the request itself was valid, so failed items keep their own error and stay selected (FR-CMN-014) |
 | Error format | Problem details (RFC 9457) with PMS fields – §6.3 |
-| Pagination, sorting, filtering | Server-side paging on every list (AP-DATA-17): `page` (from 1) and `size` (default 25, maximum 100); `sort=<field>,asc\|desc` on the fields the module document lists; filters as named query parameters; date ranges `from` and `to`, inclusive, from on or before to. The reconciliation query (AMS0100) uses the same paging |
+| Pagination, sorting, filtering | Server-side paging on every list (AP-DATA-17): `page` (from 1) and `size` (default 25, maximum 100); `sort=<field>,asc\|desc` on the fields the module document lists; filters as named query parameters; date ranges `from` and `to`, inclusive, from on or before to. The reconciliation read API-AMS-11 (AMS0100) is the one exception: keyset paging after the last attendance id (`after`, `nextAfter`), so approvals during the run never shift pages (PMS-HLD-Part02-M2-AMS, D-154) |
 | Idempotency | No idempotency key in the POC: commands are never retried automatically (Part01 §8.5); a repeated command is refused by the status rules or the version check. Reads are retried up to 2 times. Event consumers are idempotent (§6.2) |
 | Concurrency | Every business record has an integer version, raised by 1 on each change; the same number is carried in events as the subject version (§6.2). Every command carries the version it was based on in its body – per item in bulk commands. A mismatch returns 409 with code `<MOD>-CON-001` and the message to refresh (FR-CMN-014, NFR-06) |
 | Date, time, money, enum formats | JSON with camelCase names. Business dates (work date, leave dates, date of joining) as ISO dates `yyyy-mm-dd`, meaning the IST calendar date; times of day `HH:mm` (attendance in 15-minute steps); timestamps ISO-8601 in UTC with `Z`, shown in IST (BR-CMN-18, AP-DATA-13). Amounts and hourly wage rates as decimal strings with 2 decimals (e.g. `"2150.00"`), always INR, no currency field (D-08); hours as decimal numbers with 2 decimals. Status and type values as upper-case codes (`SUBMITTED`, `MANAGER_APPROVED`, `CASUAL`); screen labels follow the UX summaries |
@@ -646,7 +647,7 @@ Conventions every module document applies. Values that a standard will detail re
 | --- | --- |
 | Naming | `<module>.<entity>.<past-tense-verb>`: `ams.attendance.approved` (INT-01), `ams.attendance.reopened` (INT-02). One topic for attendance events with one durable subscription for SMS (Part01 §8.3) |
 | Envelope | `eventId` (unique id), `eventType`, `eventVersion` (schema major version), `occurredAt` (UTC), `source` (module), `flowRef`, `traceparent`, `actor` (`type`: EMPLOYEE, ADMIN or SYSTEM; `id`: Employee Id or Admin user name), `subject` (`type`: attendance; `id`; `version` – the attendance's record version after the change), `data` (event payload). The actor is recorded in the consumer's audit entries (FR-ADM-102, Part01 §9.9) |
-| Payload | Approved: attendance id, Employee Id, work date, from and to time, hours, approver and approval time (FR-AMS-030). Reopened: attendance id, Employee Id, work date, reopen remarks, reopened by and reopen time (FR-AMS-031, FR-SMS-042). Schemas in `contracts/events/` (e.g. `ams.attendance.approved-v1.json`), designed in PMS-HLD-Part02-M2-AMS (planned) – the ADR-006 follow-up |
+| Payload | Approved: attendance id, Employee Id, work date, from and to time, hours, approver and approval time (FR-AMS-030). Reopened: attendance id, Employee Id, work date, reopen remarks, reopened by and reopen time (FR-AMS-031, FR-SMS-042). Schemas in `contracts/events/` (e.g. `ams.attendance.approved-v1.json`), designed in PMS-HLD-Part02-M2-AMS §3.2.9 and §4.3 (v1, D-153); the approved event carries the from and to time (D-147) |
 | Versioning and compatibility | Within one `eventVersion` only optional fields are added; a breaking change publishes a new version alongside the old until the consumer has moved; scheme in docs/04-standards/api-and-integration (planned), OI-P01a-11 |
 | Delivery and ordering guarantees | At least once. The outbox row is written in the same transaction as the status change; the relay publishes unsent rows in the order they were written and marks them sent after the broker confirms (ADR-006). Arrival order is not guaranteed (redelivery, dead-letter, two SMS instances). **Ordering rule (D-122, closes OI-P01a-06):** for each attendance, SMS applies an event only if its `subject.version` is higher than the last version it applied for that attendance; otherwise it acknowledges the event, changes nothing and logs it as stale |
 | Idempotent consumers | In one local transaction SMS checks the event id (already processed → acknowledge, no change), checks the ordering rule, applies the change (approved: create the Generated record unless a non-voided record already exists for the attendance, FR-SMS-041; reopened: void the non-voided record if there is one) and stores the event id and the applied version. Without a salary record to void, the reopened version is still stored, so a late approved event with a lower version is ignored. The nightly reconciliation stores the version it read in the same way (XF-04). Storage in PMS-HLD-Part03 (planned) |
@@ -675,7 +676,7 @@ Every error response uses problem details (RFC 9457) with three PMS fields:
 | Module | Error code range / prefix | Owner |
 | --- | --- | --- |
 | EIMS | EIMS-VAL-001 to 015, EIMS-BUS-001 to 007, EIMS-CON-001, EIMS-ACC-001, 002, EIMS-SYS-001 to 003 | PMS-HLD-Part02-M1-EIMS §4.5 |
-| AMS | AMS-… | PMS-HLD-Part02-M2-AMS (planned) |
+| AMS | AMS-VAL-001 to 013, AMS-BUS-001 to 004, AMS-CON-001, AMS-ACC-001, 002, AMS-SYS-001 to 004 | PMS-HLD-Part02-M2-AMS §4.5 |
 | LMS | LMS-… | PMS-HLD-Part02-M3-LMS (planned) |
 | SMS | SMS-… | PMS-HLD-Part02-M4-SMS (planned) |
 | API gateway | GW-… (session expired, CSRF token missing, rate limit, downstream unavailable) | PMS-HLD-Part02-M5-SUP (planned) |
@@ -774,15 +775,25 @@ API ids `API-<MOD>-nn` and endpoints are assigned in the module documents (§6.1
 | API-EIMS-26 | Current hourly wage rate (INT-05) | EIMS | GET /api/eims/v1/internal/employees/{employeeId}/hourly-wage-rate | Service token (SMS) | Yes (read) | EIMS0190 |
 | API-EIMS-27 | EIMS dashboard card (INT-07) | EIMS | GET /api/eims/v1/dashboard-card | Employee, Manager, Admin | Yes (read) | EIMS0200 |
 | API-EIMS-28 | EIMS approval items (INT-07) | EIMS | GET /api/eims/v1/approval-items (paged) | Manager, Admin | Yes (read) | EIMS0200 |
-| API-AMS-nn (planned) | Approved attendance for reconciliation (JOB-CMN-01) | AMS | GET /api/ams/v1/internal/…, paged – Module document (planned) | Service token (SMS job) | Yes (read) | AMS0100 |
-| API-AMS-nn (planned) | Attendance on leave dates (INT-06) | AMS | GET /api/ams/v1/internal/… – Module document (planned) | Service token (LMS) | Yes (read) | AMS0110 |
-| API-AMS-nn (planned) | Attendance before a date of joining (INT-09) | AMS | GET /api/ams/v1/internal/… – Module document (planned) | Service token (EIMS) | Yes (read) | AMS0120 |
-| API-AMS-nn (planned) | AMS dashboard card and inbox items (INT-07) | AMS | GET /api/ams/v1/… – Module document (planned) | Employee, Manager, Admin | Yes (read) | AMS0130 |
-| API-AMS-nn (planned) | Reopen attendance (INT-02 trigger) | AMS | POST /api/ams/v1/attendance-entries/{id}/reopen – Module document (planned) | Manager, Admin (top-level employee) | No (version check) | AMS0080 |
-| API-LMS-nn (planned) | Leave on an attendance date (INT-06) | LMS | GET /api/lms/v1/internal/… – Module document (planned) | Service token (AMS) | Yes (read) | LMS0070 |
+| API-AMS-01 | Get my attendance month | AMS | GET /api/ams/v1/my-attendance | Employee, Manager | Yes (read) | AMS0010 |
+| API-AMS-02 | Get my attendance entry | AMS | GET /api/ams/v1/attendance-entries/{id} | Employee, Manager | Yes (read) | AMS0020 |
+| API-AMS-03 | Create attendance entry (Draft, or submit) | AMS | POST /api/ams/v1/attendance-entries | Employee, Manager | No (one active entry per date) | AMS0020, AMS0030 |
+| API-AMS-04 | Save attendance draft | AMS | PUT /api/ams/v1/attendance-entries/{id} | Employee, Manager | No (version check) | AMS0020 |
+| API-AMS-05 | Submit attendance entry | AMS | POST /api/ams/v1/attendance-entries/{id}/submit | Employee, Manager | No (version check) | AMS0030 |
+| API-AMS-06 | Discard attendance entry | AMS | POST /api/ams/v1/attendance-entries/{id}/discard | Employee, Manager | No (version check) | AMS0040 |
+| API-AMS-07 | List team attendance | AMS | GET /api/ams/v1/team-attendance | Manager, Admin | Yes (read) | AMS0050 |
+| API-AMS-08 | Approve attendance (INT-01 trigger) | AMS | POST /api/ams/v1/attendance-entries/approve | Manager, Admin | No (version check per item) | AMS0060 |
+| API-AMS-09 | Reject attendance | AMS | POST /api/ams/v1/attendance-entries/{id}/reject | Manager, Admin | No (version check) | AMS0070 |
+| API-AMS-10 | Reopen attendance (INT-02 trigger) | AMS | POST /api/ams/v1/attendance-entries/{id}/reopen | Manager, Admin (top-level employee) | No (version check) | AMS0080 |
+| API-AMS-11 | Approved attendance for reconciliation (JOB-CMN-01) | AMS | GET /api/ams/v1/internal/approved-attendance (keyset paged) | Service token (SMS job) | Yes (read) | AMS0100 |
+| API-AMS-12 | Attendance on dates (INT-06) | AMS | GET /api/ams/v1/internal/employees/{employeeId}/attendance-dates (at most 366 days) | Service token (LMS) | Yes (read) | AMS0110 |
+| API-AMS-13 | Attendance before a date of joining (INT-09) | AMS | GET /api/ams/v1/internal/employees/{employeeId}/attendance-before | Service token (EIMS) | Yes (read) | AMS0120 |
+| API-AMS-14 | AMS dashboard card (INT-07) | AMS | GET /api/ams/v1/dashboard-card | Employee, Manager, Admin | Yes (read) | AMS0130 |
+| API-AMS-15 | AMS approval items (INT-07) | AMS | GET /api/ams/v1/approval-items (paged) | Manager, Admin | Yes (read) | AMS0130 |
+| API-LMS-nn (planned) | Leave dates in a range (INT-06): one Employee Id, at most 31 days, date, type and status of submitted or approved leave – month view, save, submit, approval re-check and dashboard of AMS (PMS-HLD-Part02-M2-AMS, D-148) | LMS | GET /api/lms/v1/internal/… – Module document (planned) | Service token (AMS) | Yes (read) | LMS0070 |
 | API-LMS-nn (planned) | Leave before a date of joining (INT-09) | LMS | GET /api/lms/v1/internal/… – Module document (planned) | Service token (EIMS) | Yes (read) | LMS0080 |
 | API-LMS-nn (planned) | LMS dashboard card and inbox items (INT-07) | LMS | GET /api/lms/v1/… – Module document (planned) | Employee, Manager, Admin | Yes (read) | LMS0090 |
-| API-SMS-nn (planned) | Salary status for approved attendance (INT-10) | SMS | GET /api/sms/v1/… – Module document (planned) | User token relayed (AMS) | Yes (read) | SMS0110 |
+| API-SMS-nn (planned) | Salary status for approved attendance (INT-10): batch of up to 100 attendance ids, status per id (PMS-HLD-Part02-M2-AMS, D-150, D-152) | SMS | GET /api/sms/v1/… – Module document (planned) | User token relayed (AMS) | Yes (read) | SMS0110 |
 | API-SMS-nn (planned) | SMS dashboard card, inbox items and last reconciliation (INT-07) | SMS | GET /api/sms/v1/… – Module document (planned) | Employee, Manager, Admin | Yes (read) | SMS0120 |
 | – | Identity provider admin API (INT-08) | SUP (UM) | Identity provider admin interface – PMS-HLD-Part02-M5-SUP (planned) | Service account (EIMS) | Keyed by Employee Id | UM0010 to UM0050 |
 
@@ -792,6 +803,8 @@ API ids `API-<MOD>-nn` and endpoints are assigned in the module documents (§6.1
 | --- | --- | --- | --- | --- | --- |
 | ams.attendance.approved (INT-01), v1 | AMS (AMS0060 via outbox, AMS0090) | SMS | Attendance events topic; SMS durable subscription; dead-letter queue | XF-02 | SMS0080 |
 | ams.attendance.reopened (INT-02), v1 | AMS (AMS0080 via outbox, AMS0090) | SMS | As above | XF-03 | SMS0090 |
+
+Payload fields and schemas v1 of both events: PMS-HLD-Part02-M2-AMS §3.2.9 and §4.3 (D-153).
 
 ### 7.3 Scheduled job inventory
 
@@ -1014,7 +1027,7 @@ Every functional requirement of the approved BRD set (175 FR ids) is assigned to
 | BR-CMN-07 | ADM0010 | This anchor §6.4; PMS-HLD-Part03 (planned) | Indexed |
 | BR-CMN-08 | EIMS0180, UM0060; XF-02 | This anchor §5.2; module documents (planned) | Indexed |
 | BR-CMN-09 | AMS0030, LMS0020, EIMS0170 | Module documents (planned) | Indexed |
-| BR-CMN-10 | AMS0020, AMS0030, AMS0110, LMS0020, LMS0070; XF-06 | This anchor §5.6 (OI-P02-02) | Covered in this anchor, open item |
+| BR-CMN-10 | AMS0020, AMS0030, AMS0110, LMS0020, LMS0070; XF-06 | This anchor §5.6; PMS-HLD-Part02-M2-AMS (OI-P02-02 settled, D-147) | Covered |
 | BR-CMN-11 | EIMS0110 to EIMS0150, EIMS0170 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
 | BR-CMN-12 | SH0040, EIMS0150, AMS0060, LMS0050, SMS0050 | This anchor §6.1 (bulk actions); module documents (planned) | Covered in this anchor |
 | BR-CMN-13 | EIMS0040, EIMS0190, SMS0080; XF-02 | This anchor §5.2; module documents (planned) | Covered in this anchor |
@@ -1029,7 +1042,7 @@ Every functional requirement of the approved BRD set (175 FR ids) is assigned to
 | INT-03 | EIMS0170; XF-05, XF-08 | This anchor §7.1; PMS-HLD-Part02-M1-EIMS (planned) | Covered in this anchor |
 | INT-04 | EIMS0180; XF-02, XF-05, XF-08 | This anchor §5.8, §7.1 | Covered in this anchor |
 | INT-05 | EIMS0190; XF-02, XF-04 | This anchor §7.1 | Covered in this anchor |
-| INT-06 | AMS0110, LMS0070; XF-06 | This anchor §5.6 (OI-P02-02) | Covered in this anchor, open item |
+| INT-06 | AMS0110, LMS0070; XF-06 | This anchor §5.6; PMS-HLD-Part02-M2-AMS (OI-P02-02 settled, D-147) | Covered |
 | INT-07 | SH0020, SH0030, EIMS0200, AMS0130, LMS0090, SMS0120; XF-05 | This anchor §5.5 | Covered in this anchor |
 | INT-08 | UM0010 to UM0050; XF-01, XF-09 | This anchor §5.1, §5.9; PMS-HLD-Part02-M5-SUP (planned, OI-P02-01) | Covered in this anchor, open item |
 | INT-09 | AMS0120, LMS0080; XF-07 | This anchor §5.7 | Covered in this anchor |
@@ -1044,7 +1057,7 @@ Every functional requirement of the approved BRD set (175 FR ids) is assigned to
 | Id | Question | Owner | Status |
 | --- | --- | --- | --- |
 | OI-P02-01 | Onboarding and account changes (XF-01, XF-09): order of the identity-provider call and the EIMS commit, retry of a half-done onboarding by the same Employee Id, any gap in the Employee Id sequence, and recovery when the second step fails | Enterprise Architect – PMS-HLD-Part02-M5-SUP (Part01 §8.2 row 9) | Settled for EIMS in PMS-HLD-Part02-M1-EIMS (D-132 to D-134): every UM call inside the EIMS local transaction, commit after its success, rollback on failure; a failed commit repaired by the next onboarding (account take-over keyed by Employee Id) or by repeating the Admin action; restore case OI-P02M1-01. Open for the UM side (take-over, identity-provider operations) in PMS-HLD-Part02-M5-SUP |
-| OI-P02-02 | Attendance / leave date check and date-of-joining check (XF-06, XF-07) are check-then-act across two databases: simultaneous submissions for the same employee and date can pass both checks. Decide prevention or detection | Enterprise Architect – before PMS-HLD-Part02-M2-AMS | Open (D-123) |
+| OI-P02-02 | Attendance / leave date check and date-of-joining check (XF-06, XF-07) are check-then-act across two databases: simultaneous submissions for the same employee and date can pass both checks. Decide prevention or detection | Enterprise Architect – before PMS-HLD-Part02-M2-AMS | Settled in PMS-HLD-Part02-M2-AMS (D-147): save and submit checks unchanged; the approval re-checks leave and the date of joining per item (AMS0060, D-151) and LMS0050 re-checks attendance through AMS0110 (PMS-HLD-Part02-M3-LMS); the same-instant double approval is accepted for the POC; no new entity, job or ADR |
 
 ### 10.2 Items brought forward from Part01 and Part01a
 

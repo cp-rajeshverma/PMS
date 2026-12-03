@@ -17,6 +17,7 @@ Date: November 2026
 | 1.0 | 0.3 | 23-Nov-2026 | Rajesh Verma | Draft of §6 (classification and privacy roll-up), §7 (volumetrics, retention, clean-up rules JOB-AMS-01 and JOB-CMN-01 step) and §8 (schema management, seed data, backups) (D-128) |
 | 1.0 | 0.4 | 23-Nov-2026 | Rajesh Verma | Draft of §9 (open items OI-P03-01 to 03, OI-P02-02 data-side options; items brought forward from Part02 and Part01a); all sections drafted (D-129) |
 | 1.0 | 0.5 | 24-Nov-2026 | Rajesh Verma | EIMS module data model written: §2.1 references, §2.3 note on business-key references inside one database, §3.1 M1-EIMS v1.0 rev 0.5, §3.2 EMPLOYEE, PROFILE_CHANGE_REQUEST and EMPLOYEE_ID_COUNTER Approved, §6 hourly wage rate row, §9.2 EIMS items (D-140 to D-144) |
+| 1.0 | 0.6 | 03-Dec-2026 | Rajesh Verma | From PMS-HLD-Part02-M2-AMS v1.0 rev 0.10 (D-147, D-153, D-156): §2.2 and §5 no in-memory copies of employee and approver details – read on every request (OI-P03-03); §3.2 JOB_LOCK (ams) holds the outbox-relay lease and the JOB-AMS-01 lock; §5 and §9.1 OI-P02-02 settled by a re-check at approval; §9.1 OI-P03-03 settled; §9.2 rows aligned |
 
 ### 1.2 Review and approval
 
@@ -63,13 +64,13 @@ Reading rules:
 | Service / module | Database / schema | Entities owned | Entities read from other services (how: API / event-replicated copy) |
 | --- | --- | --- | --- |
 | EIMS | eims | EMPLOYEE, PROFILE_CHANGE_REQUEST; system tables EMPLOYEE_ID_COUNTER, AUDIT_ENTRY | Attendance and leave before a new date of joining – API (INT-09, AMS0120, LMS0080); user account – identity-provider admin API (INT-08), not stored in eims |
-| AMS | ams | ATTENDANCE; system tables OUTBOX_EVENT, JOB_LOCK, AUDIT_ENTRY | Employee details and approver – API (INT-03, INT-04), short-lived in-memory copy; leave on a date – API (INT-06, LMS0070); salary status – API (INT-10, SMS0110) |
-| LMS | lms | LEAVE_REQUEST; system table AUDIT_ENTRY | Employee details and approver – API (INT-03, INT-04), short-lived in-memory copy; attendance on leave dates – API (INT-06, AMS0110) |
+| AMS | ams | ATTENDANCE; system tables OUTBOX_EVENT, JOB_LOCK, AUDIT_ENTRY | Employee details and approver – API (INT-03, INT-04), read on every request, no copy (D-147); leave dates – API (INT-06, LMS0070); salary status – API (INT-10, SMS0110) |
+| LMS | lms | LEAVE_REQUEST; system table AUDIT_ENTRY | Employee details and approver – API (INT-03, INT-04), read on every request, no copy (D-147); attendance on leave dates – API (INT-06, AMS0110) |
 | SMS | sms | SALARY_RECORD; system tables ATTENDANCE_APPLIED_VERSION, PROCESSED_EVENT, RECONCILIATION_RUN, RECONCILIATION_MISMATCH, JOB_LOCK, AUDIT_ENTRY | Attendance – event (INT-01, INT-02): the values a salary record needs are copied into it when generated; approved attendance – paged API for the nightly reconciliation (AMS0100); hourly wage rate – API (INT-05, EIMS0190), copied into the salary record (BR-SMS-02) |
 | Identity provider | Its own database | User accounts, credentials (hashed), roles, sessions, security events – not modelled by PMS (D-29, ADR-003); need-basis check in PMS-HLD-Part03-M5-SUP | Employee Id, role and enabled state – set by EIMS through the admin API (INT-08) |
 | Shell and API gateway | None | None – the shell composes module cards from the module APIs (INT-07); the gateway keeps user sessions in memory (ADR-004) | – |
 
-Rules: no foreign keys or joins across service databases; a reference to another service's entity is held as its business key (Employee Id) or its record id (attendance id in SMS) and resolved through that service's API or, for SMS, from the copied event values (§5). There are no replicated read tables: copies of another service's data are short-lived and in memory only (Part01 §12, AP-DATA-09).
+Rules: no foreign keys or joins across service databases; a reference to another service's entity is held as its business key (Employee Id) or its record id (attendance id in SMS) and resolved through that service's API or, for SMS, from the copied event values (§5). There are no replicated read tables and no in-memory copies: a service reads another service's data through its API at the moment it needs it (OI-P03-03 settled in PMS-HLD-Part02-M2-AMS, D-147; a copy is considered only if load tests miss NFR-01, as a new decision).
 
 ### 2.3 Modelling conventions
 
@@ -162,7 +163,7 @@ Status "Not started" with document section "Module document (planned)" until the
 | 6 | AUDIT_ENTRY | This anchor §2.5 (structure); each module document lists what it audits (EIMS: PMS-HLD-Part03-M1-EIMS §3.3.2) | EIMS, AMS, LMS, SMS (one table in each database) | History | Draft (§2.5) |
 | 7 | EMPLOYEE_ID_COUNTER | PMS-HLD-Part03-M1-EIMS §3.3.1 | EIMS | Control – one row, last Employee Id number issued (§2.3) | Approved (D-143) |
 | 8 | OUTBOX_EVENT | PMS-HLD-Part03-M2-AMS – Module document (planned) | AMS | Log – events written with the status change, published by AMS0090; sent rows kept 90 days (§7) | Not started |
-| 9 | JOB_LOCK (ams) | PMS-HLD-Part03-M2-AMS – Module document (planned) | AMS | Control – one run at a time of the outbox clean-up job | Not started |
+| 9 | JOB_LOCK (ams) | PMS-HLD-Part03-M2-AMS – Module document (planned) | AMS | Control – two rows: the outbox-relay lease (one active publisher, AMS0090) and the JOB-AMS-01 lock (one clean-up run at a time) (D-153) | Not started |
 | 10 | ATTENDANCE_APPLIED_VERSION | PMS-HLD-Part03-M4-SMS – Module document (planned) | SMS | Control – one row per attendance id with the last applied version; its row lock serialises two SMS instances on one attendance (Part02 §6.2) | Not started |
 | 11 | PROCESSED_EVENT | PMS-HLD-Part03-M4-SMS – Module document (planned) | SMS | Log – one row per consumed event id (unique), kept 90 days (§7) | Not started |
 | 12 | RECONCILIATION_RUN | PMS-HLD-Part03-M4-SMS – Module document (planned) | SMS | Log – one row per nightly run: start, end, result, counts, flow reference; last run on the Admin dashboard (SMS0120) | Not started |
@@ -237,10 +238,10 @@ Service-wise ER diagrams with full entity definitions are in each module data mo
 | Order and duplicates of the two events | AMS | SMS | Version and event id stored in ATTENDANCE_APPLIED_VERSION and PROCESSED_EVENT in the salary change transaction (Part02 §6.2) | INT-01, INT-02 | A lower or equal version, or a known event id, changes nothing | JOB-CMN-01 stores the version it read in the same way |
 | Approved attendance for a date range | AMS | SMS (reconciliation job) | Paged API, service token (AMS0100) | – | Read at run time | This is the reconciliation |
 | Hourly wage rate | EIMS | SMS | API (INT-05, EIMS0190) at generation; copied into the salary record (BR-SMS-02) | – | Strong at the read; the copied rate is not changed by a later rate change (BR-CMN-13, no rate history, D-90) | None needed |
-| Employee details (name, manager, active state, date of joining) | EIMS | AMS, LMS, SMS, shell | API (INT-03, EIMS0170); short-lived in-memory copy, lifetime set in the module documents | – | Strong at the read; a cached copy may lag by its lifetime | None |
+| Employee details (name, manager, active state, date of joining) | EIMS | AMS, LMS, SMS, shell | API (INT-03, EIMS0170) on every request, no copy (D-147) | – | Strong at the read | None |
 | Approver of a record | EIMS | AMS, LMS, SMS, shell | API (INT-04, EIMS0180) whenever an item is listed or decided; approver_id stored only with the decision (D-123 (5)) | – | Strong at the decision; a manager change moves waiting items at once (XF-08) | None needed |
-| Attendance / leave on the same date | AMS, LMS | LMS, AMS | API (INT-06, AMS0110, LMS0070) on save and submit; never skipped | – | Check-then-act across two databases: two simultaneous submissions can both pass (OI-P02-02) | None in the POC (OI-P02-02) |
-| Records before a new date of joining | AMS, LMS | EIMS | API (INT-09, AMS0120, LMS0080) before the change is saved | – | As above (OI-P02-02) | None in the POC (OI-P02-02) |
+| Attendance / leave on the same date | AMS, LMS | LMS, AMS | API (INT-06, AMS0110, LMS0070) on save and submit; never skipped | – | Check-then-act across two databases: two simultaneous submissions can both pass; the conflict is refused when either record is approved (re-check at approval, OI-P02-02 settled, D-147) | None needed |
+| Records before a new date of joining | AMS, LMS | EIMS | API (INT-09, AMS0120, LMS0080) before the change is saved | – | As above: AMS0060 re-checks the date of joining at approval (D-147); LMS side in PMS-HLD-Part03-M3-LMS | None needed |
 | Salary status of approved attendance | SMS | AMS (and the shell through AMS) | API (INT-10, SMS0110) when history and inbox views load and before a reopen | – | Read at view time; reopen refused server-side unless the record is Disputed (D-122) | None needed |
 | Dashboard tiles, to-do items, inbox items | EIMS, AMS, LMS, SMS | Shell | API (INT-07), one call per module card | – | Read at load; each card fails on its own (FR-CMN-008) | None |
 | User account: Employee Id, role, enabled state | EIMS (values) | Identity provider (holds the account) | Admin API (INT-08) on onboarding, role change, reset and deactivation | – | Two steps in two systems; order and recovery designed in PMS-HLD-Part02-M5-SUP (OI-P02-01) | None in the POC (OI-P02-01) |
@@ -309,8 +310,8 @@ Roll-up of the module documents; until they are written, figures from BRD anchor
 | --- | --- | --- | --- |
 | OI-P03-01 | PMS-HLD-Part01 §12 (SMS row: "reconciliation run log, processed-event record, job lock") and §17 (outbox "cleanup of sent events decided in Part03") predate this anchor: align them with §2.2, §3.2 and §7 (version record, mismatch rows, AMS job lock, Employee Id counter, JOB-AMS-01) | Enterprise Architect – set consistency check (D-108) | Open |
 | OI-P03-02 | How SMS holds the attendance from and to time shown on salary screens (FR-SMS-001 to 006, BRD M4-SMS §9.1): copied from the approved event into SALARY_RECORD, or read from AMS when shown | Enterprise Architect – PMS-HLD-Part03-M4-SMS | Open |
-| OI-P03-03 | Lifetime of the short-lived in-memory copies of employee and approver details in AMS, LMS and SMS (§5) | Enterprise Architect – PMS-HLD-Part02-M2-AMS (first module that uses them), then the other module documents | Open |
-| OI-P02-02 (data side, not decided here) | Check-then-act across databases (XF-06, XF-07). Data-side options noted for the decision: a database cannot hold a unique key across ams and lms, so prevention needs one owner of the "employee + date taken" fact (e.g. a claim record in one service that the other calls), while detection can be a nightly cross-check of attendance and leave per employee and date logged like JOB-CMN-01 mismatches | Enterprise Architect – before PMS-HLD-Part02-M2-AMS | Open (D-123), unchanged |
+| OI-P03-03 | Lifetime of the short-lived in-memory copies of employee and approver details in AMS, LMS and SMS (§5) | Enterprise Architect – PMS-HLD-Part02-M2-AMS (first module that uses them), then the other module documents | Settled (D-147): no in-memory copies; AMS reads EIMS on every request, one batched call per request (API-EIMS-22 to 25); the rule for LMS and SMS; a copy only after a load-test miss, as a new decision |
+| OI-P02-02 (data side, not decided here) | Check-then-act across databases (XF-06, XF-07). Data-side options noted for the decision: a database cannot hold a unique key across ams and lms, so prevention needs one owner of the "employee + date taken" fact (e.g. a claim record in one service that the other calls), while detection can be a nightly cross-check of attendance and leave per employee and date logged like JOB-CMN-01 mismatches | Enterprise Architect – before PMS-HLD-Part02-M2-AMS | Settled in PMS-HLD-Part02-M2-AMS (D-147): prevention by a re-check at approval in both modules (AMS0060, LMS0050); no claim record, no cross-check job, no new entity |
 
 ### 9.2 Items brought forward from Part02 and Part01a
 
@@ -324,8 +325,8 @@ Not in the template; records how this anchor settled the items handed over (as P
 | (d) Record version on every business record | Part02 §6.1 | `row_version`, 1 on creation, + 1 per change, on the 5 business records; none on system tables – §2.3, §2.4 (D-126) |
 | (e) Reconciliation run record | Part02 XF-04; D-93 | RECONCILIATION_RUN plus RECONCILIATION_MISMATCH rows linked to the run, kept like business records; SMS job lock – §3.2, §7 (D-126) |
 | (f) Employee Id sequence gaps – OI-P02-01, data side | Part02 §10.1 | Counter row raised in the EIMS transaction, no gap from a rolled-back onboarding – §2.3 (D-126); the order of the identity-provider call and recovery stay with PMS-HLD-Part02-M5-SUP; OI-P02-01 stays open |
-| OI-P02-02 check-then-act across databases | Part02 §10.1 | Not decided here; data-side options noted in §9.1 |
+| OI-P02-02 check-then-act across databases | Part02 §10.1 | Not decided here; data-side options noted in §9.1; settled in PMS-HLD-Part02-M2-AMS (D-147) without a new entity |
 | OI-P01a-16 migration reversal plan | Part01a §7 | Stays with docs/04-standards/database-and-data; §8 gives only the approach |
 | Identity-provider data | ADR-003; BRD M5-SUP §11.1 | Not PMS entities – §2.2, §6; need-basis result in PMS-HLD-Part03-M5-SUP |
-| Replicated read copies | Part01 §12 | None; short-lived in-memory copies only (§2.2, §5) |
+| Replicated read copies | Part01 §12 | None; no in-memory copies either (§2.2, §5, D-147) |
 | EIMS module data model | PMS-HLD-Part03-M1-EIMS (D-140 to D-144) | EMPLOYEE, PROFILE_CHANGE_REQUEST, EMPLOYEE_ID_COUNTER defined; backstops for email, the one active top-level employee and the one open change request; business-key references inside eims (§2.3 note); EIMS audit list; OI-P02M1-01 data side settled without a column; new open item OI-P03M1-01 (email length in the BRD, set consistency check) |

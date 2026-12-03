@@ -4,9 +4,9 @@
 | --- | --- |
 | Document | docs/03-hld/PMS-HLD-Part02-M2-AMS-Functional.md |
 | Template | templates/03-hld/hld-part02-module-functional-template.md |
-| Used | – |
-| Outcome | – |
-| Status | Ready for the next session |
+| Used | 3 Dec 2026 |
+| Outcome | PMS-HLD-Part02-M2-AMS-Functional v1.0 rev 0.10, all sections reviewed (D-147 to D-156): 13 functions AMS0010 to AMS0130, API-AMS-01 to 15, 24 error codes, events v1 with from and to time, outbox relay under a lease and JOB-AMS-01; OI-P02-02 settled by a re-check at approval, OI-P03-03 settled (no in-memory copies), OI-P01a-07 reference only; reopened flag; OI-P02M2-01 to 03; Part02 anchor rev 0.7, Part03 anchor rev 0.6; no new ADR |
+| Status | Used – final approval at the Stage 3 gate |
 
 ## Prompt
 

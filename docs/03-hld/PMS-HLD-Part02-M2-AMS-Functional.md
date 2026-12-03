@@ -21,13 +21,14 @@ Date: December 2026
 | 1.0 | 0.7 | 03-Dec-2026 | Rajesh Verma | §3.2.9 AMS0090 outbox relay and JOB-AMS-01 drafted: one active relay under a lease, polling every 2 s up to 50 rows, stop at the head with backoff and a 5-minute alert, event schemas v1, clean-up in batches under the job lock (D-153) |
 | 1.0 | 0.8 | 03-Dec-2026 | Rajesh Verma | §3.2.10 to §3.2.12 AMS0100 to AMS0120 drafted: internal APIs API-AMS-11 (approved attendance, full read with keyset paging), API-AMS-12 (INT-06 attendance dates, up to 366 days), API-AMS-13 (INT-09 any active entry before a date) (D-154) |
 | 1.0 | 0.9 | 03-Dec-2026 | Rajesh Verma | §3.2.13 AMS0130 drafted: API-AMS-14 dashboard card and API-AMS-15 approval items, missing-day window of the current and previous month, reopened flag set by AMS0080 and cleared on resubmit (AMS0010, AMS0020, AMS0030, AMS0070 and AMS0080 aligned); OI-P02M2-03 (D-155); all 13 functions drafted |
+| 1.0 | 0.10 | 03-Dec-2026 | Rajesh Verma | §4 (NFR summary, API inventory API-AMS-01 to 15, events, JOB-AMS-01, error catalogue of 24 codes) and §5 (future scope, open items OI-P02M2-01 to 03, items brought forward (a) to (d) and requirements handed to other documents) drafted; all sections drafted (D-156) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149); §3.2.5 AMS0050 approved (D-150); §3.2.6–§3.2.7 AMS0060–AMS0070 approved (D-151); §3.2.8 AMS0080 approved (D-152); §3.2.9 AMS0090 approved (D-153); §3.2.10–§3.2.12 AMS0100–AMS0120 approved (D-154); §3.2.13 AMS0130 approved (D-155) |
-| Product owner | Rajesh Verma | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149); §3.2.5 AMS0050 approved (D-150); §3.2.6–§3.2.7 AMS0060–AMS0070 approved (D-151); §3.2.8 AMS0080 approved (D-152); §3.2.9 AMS0090 approved (D-153); §3.2.10–§3.2.12 AMS0100–AMS0120 approved (D-154); §3.2.13 AMS0130 approved (D-155) |
+| Architect | Rajesh Verma (Enterprise Architect) | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149); §3.2.5 AMS0050 approved (D-150); §3.2.6–§3.2.7 AMS0060–AMS0070 approved (D-151); §3.2.8 AMS0080 approved (D-152); §3.2.9 AMS0090 approved (D-153); §3.2.10–§3.2.12 AMS0100–AMS0120 approved (D-154); §3.2.13 AMS0130 approved (D-155); §4–§5 approved, all sections reviewed (D-156) – final approval with the HLD set at the Stage 3 gate |
+| Product owner | Rajesh Verma | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149); §3.2.5 AMS0050 approved (D-150); §3.2.6–§3.2.7 AMS0060–AMS0070 approved (D-151); §3.2.8 AMS0080 approved (D-152); §3.2.9 AMS0090 approved (D-153); §3.2.10–§3.2.12 AMS0100–AMS0120 approved (D-154); §3.2.13 AMS0130 approved (D-155); §4–§5 approved, all sections reviewed (D-156) – final approval with the HLD set at the Stage 3 gate |
 | Business analyst | | | |
 | Dev lead | | | |
 
@@ -2675,3 +2676,126 @@ No in-memory copy of other services' data (OI-P03-03, D-147).
 
 1. Open item OI-P02M2-03: the dashboard counts missing weekdays of the current and the previous month only, while FR-CMN-004 counts from the date of joining (D-155) – confirm with the product owner at the set consistency check.
 2. Note: the reopened flag (D-155) is a column of ATTENDANCE in PMS-HLD-Part03-M2-AMS; it is not a status (BRD §6.1 unchanged).
+
+## 4. NFR summary & inventories
+
+### 4.1 NFR summary
+
+NFR detail is kept out of each function's design description; functions reference an NFR id, and the authoritative value lives in the BRD (anchor §8; PMS-BRD-M2-AMS §13 adds no module NFR) and PMS-HLD-Part01 §14 and §16.3.
+
+| Seq | NFR id | Category | Requirement | Design approach | Applicable function(s) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | NFR-01 | Performance | Page p95 ≤ 2 s, service p95 ≤ 500 ms at 25 users; salary record within 1 minute; reconciliation < 5 minutes | One read per screen (D-148, D-150); remote reads in parallel and batched per request or page – approvees once, INT-06 per owner and 31-day window, INT-10 once per page (D-150, D-151); relay polling every 2 s (D-153); keyset-paged reconciliation read (D-154); load tests PT-02, PT-03, PT-06 | AMS0010, AMS0030, AMS0050, AMS0060, AMS0090, AMS0100, AMS0130 |
+| 2 | NFR-02 | Availability | 99 % in business hours; one module down does not stop the others | LMS down hides leave-dependent parts of reads (D-148, D-155) and refuses only the actions that need its check (D-149, D-151); SMS down hides the salary marker and refuses only reopen (D-150, D-152); broker down leaves outbox rows waiting with an alert after 5 minutes (D-153); AMS card fails on its own (FR-CMN-008) | All |
+| 3 | NFR-03 | Security | Role and data scope on every request | Owner from the token for own entries (D-148, D-149); approvees from EIMS for every team read and decision, checked under the row lock (D-150 to D-152); neutral 404 for every miss; internal APIs only for the named service client (D-154); CSRF token; STRIDE threat review at the boundaries crossed (§2) | All |
+| 4 | NFR-04 | Usability and accessibility | Consistent layout, WCAG 2.1 AA, desktop 1366 px | Shared design system and shell conventions (anchor §6.5); BRD and UX messages; per-item bulk results; month calendar component | AMS0010 to AMS0080, AMS0130 |
+| 5 | NFR-05 | Auditability | Who created, changed and approved every record | Audit entry per changed field and status in the same transaction; approver and decision time stored with every decision; event actor in the envelope (anchor §6.2) | AMS0020 to AMS0080 |
+| 6 | NFR-06 | Data integrity | One non-voided salary record per approved attendance; no lost updates | Version on every command and as the event subject version; outbox row in the decision transaction (ADR-006); write-order relay with at-least-once delivery (D-153); approval re-check of leave and date of joining (D-147, D-151); one active entry per date with a database backstop (PMS-HLD-Part03-M2-AMS); full nightly reconciliation read (D-154) | AMS0020 to AMS0100 |
+| 7 | NFR-07 | Scalability | Each module scales on its own | Stateless AMS service with 2 instances in Prod; one active relay under a lease and one clean-up run under a lock (D-153); competing consumers stay in SMS (anchor §6.2) | All |
+| 8 | NFR-08 | Maintainability | Technology-neutral, contract per module | OpenAPI contract `ams-v1` with API-AMS-01 to 15; event schemas v1 in `contracts/events` (D-153); broker, gateway and identity provider named by role | All |
+| 9 | NFR-09 | Logging and observability | One flow reference per action across modules | Named activity-log steps per function; flow reference passed to EIMS, LMS and SMS calls and carried in every event (anchor §6.2); relay and JOB-AMS-01 logged with event or run flow references; oldest-unsent metric | All |
+
+### 4.2 API inventory
+
+Roll-up of the per-function API tables (§3.2.n.5.5); the API id is the key. Base path `/api/ams/v1`.
+
+| API id | API name | Purpose | Method & endpoint | Request (key fields) | Roles | Idempotent | Function |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| API-AMS-01 | Get my attendance month | One month of own attendance with tiles, leave days, missing weekdays and flags | GET /my-attendance | month | Employee, Manager | Yes (read) | AMS0010 |
+| API-AMS-02 | Get my attendance entry | Open one own entry | GET /attendance-entries/{id} | – | Employee, Manager | Yes (read) | AMS0020 |
+| API-AMS-03 | Create attendance entry | Create as Draft, or create and submit | POST /attendance-entries | workDate, fromTime, toTime, submit, confirmOverTwelveHours | Employee, Manager | No (one active entry per date) | AMS0020, AMS0030 |
+| API-AMS-04 | Save attendance draft | Save the times of a Draft or Rejected entry | PUT /attendance-entries/{id} | fromTime, toTime, version | Employee, Manager | No (version check) | AMS0020 |
+| API-AMS-05 | Submit attendance entry | Save and submit a Draft or Rejected entry | POST /attendance-entries/{id}/submit | fromTime, toTime, confirmOverTwelveHours, version | Employee, Manager | No (version check) | AMS0030 |
+| API-AMS-06 | Discard attendance entry | Soft-delete a Draft or Rejected entry | POST /attendance-entries/{id}/discard | version | Employee, Manager | No (version check) | AMS0040 |
+| API-AMS-07 | List team attendance | Pending or decided attendance of the approvees | GET /team-attendance | view, employeeId, from, to, page, size, sort | Manager, Admin | Yes (read) | AMS0050 |
+| API-AMS-08 | Approve attendance | Approve up to 100 submitted entries, one result per item | POST /attendance-entries/approve | items[] id, version | Manager, Admin | No (version check per item) | AMS0060 |
+| API-AMS-09 | Reject attendance | Reject one submitted entry with remarks | POST /attendance-entries/{id}/reject | remarks, version | Manager, Admin | No (version check) | AMS0070 |
+| API-AMS-10 | Reopen attendance | Reopen one approved entry whose salary record is disputed | POST /attendance-entries/{id}/reopen | remarks, version | Manager, Admin | No (version check) | AMS0080 |
+| API-AMS-11 | Approved attendance for reconciliation | Every active Approved entry, keyset paged | GET /internal/approved-attendance | after, size | SMS service token | Yes (read) | AMS0100 |
+| API-AMS-12 | Attendance on dates (INT-06) | Dates with Submitted or Approved attendance in a range | GET /internal/employees/{employeeId}/attendance-dates | from, to (at most 366 days) | LMS service token | Yes (read) | AMS0110 |
+| API-AMS-13 | Attendance before a date (INT-09) | Active entries before a proposed date of joining | GET /internal/employees/{employeeId}/attendance-before | date | EIMS service token | Yes (read) | AMS0120 |
+| API-AMS-14 | AMS dashboard card (INT-07) | The AMS card of the caller's dashboard | GET /dashboard-card | – | Employee, Manager, Admin | Yes (read) | AMS0130 |
+| API-AMS-15 | AMS approval items (INT-07) | AMS items waiting for the caller's decision | GET /approval-items | page, size | Manager, Admin | Yes (read) | AMS0130 |
+
+Calls AMS makes: API-EIMS-22, 23, 24, 25 (INT-03, INT-04, relayed user token); LMS0070 leave-dates read (INT-06, service token; API id in PMS-HLD-Part02-M3-LMS); SMS0110 salary status (INT-10, relayed user token; API id in PMS-HLD-Part02-M4-SMS); the attendance events topic (AMS0090). Resilience defaults (timeouts, retries, circuit breaker, idempotency): Part01 §8.5.
+
+### 4.3 Event inventory
+
+| Seq | Event | Producer | Consumer(s) | Queue / topic | Key payload fields | Function |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | `ams.attendance.approved` v1 (INT-01) | AMS – AMS0060 writes the outbox row, AMS0090 publishes | SMS (SMS0080) | Attendance events topic; SMS durable subscription; dead-letter queue | Envelope (anchor §6.2) with subject attendance id and version; attendanceId, employeeId, workDate, fromTime, toTime, hours, approverId, approvedAt | AMS0060, AMS0090 |
+| 2 | `ams.attendance.reopened` v1 (INT-02) | AMS – AMS0080 writes the outbox row, AMS0090 publishes | SMS (SMS0090) | As above | Envelope; attendanceId, employeeId, workDate, remarks, reopenedBy, reopenedAt | AMS0080, AMS0090 |
+
+AMS consumes no events. Schemas: `contracts/events/ams.attendance.approved-v1.json`, `contracts/events/ams.attendance.reopened-v1.json` (D-153).
+
+### 4.4 Scheduled job inventory
+
+| Seq | Job | Schedule | Purpose | Function |
+| --- | --- | --- | --- | --- |
+| 1 | JOB-AMS-01 Outbox clean-up | Daily 02:00 IST, one AMS instance under the JOB-AMS-01 lock | Delete outbox rows sent more than 90 days ago, in batches of 500; never an unsent row (Part03 anchor §7, D-128, D-153) | AMS0090 |
+
+The outbox relay (AMS0090) runs continuously under its lease, not on a schedule. JOB-CMN-01 runs in SMS and reads AMS0100.
+
+### 4.5 Error code catalogue
+
+Problem details per anchor §6.3; every VAL and BUS code names the BRD rule it enforces. Within bulk approval (API-AMS-08) the codes appear per item inside a 200 response.
+
+| Error code | HTTP status | Meaning | Message |
+| --- | --- | --- | --- |
+| AMS-VAL-001 | 400 | Month outside the joining month to the current month, or malformed (FR-AMS-001) | Generic validation message |
+| AMS-VAL-002 | 400 | Required field missing – date for a draft; date, from and to to submit (VR-AMS-07) | Required-field message |
+| AMS-VAL-003 | 400 | Date in the future (VR-AMS-03) | "Date cannot be in the future" |
+| AMS-VAL-004 | 400 | Date before the date of joining (VR-AMS-03) | Before-joining message (wording OI-P02M2-01) |
+| AMS-VAL-005 | 400 | Active entry already exists on the date; its id returned (VR-AMS-01) | "Attendance for this date already exists – Open it" |
+| AMS-VAL-006 | 400 | Submitted or approved leave on the date (VR-AMS-04, BR-CMN-10) | "You have leave on <date>" |
+| AMS-VAL-007 | 400 | To time not after from time (VR-AMS-02) | "To time must be after From time" |
+| AMS-VAL-008 | 400 | Time not in 15-minute steps from 00:00 to 23:45, or under 0.25 h (VR-AMS-06) | Time-step message (wording OI-P02M2-01) |
+| AMS-VAL-009 | 400 | Over 12 hours not confirmed (BR-AMS-03) | "Over 12 hours – please confirm the times." |
+| AMS-VAL-010 | 400 | Profile not approved (VR-AMS-05, BR-CMN-09) | "Your profile must be approved before you can enter attendance." |
+| AMS-VAL-011 | 400 | Invalid list or query parameters (anchor §6.1; FR-AMS-020 from ≤ to; internal ranges, D-154) | Generic validation message |
+| AMS-VAL-012 | 400 | Invalid bulk request – 1 to 100 unique items (anchor §6.1) | Generic validation message |
+| AMS-VAL-013 | 400 | Remarks missing or over 500 characters (BR-CMN-03) | "Remarks are required to reject." / reopen equivalent |
+| AMS-BUS-001 | 422 | Status no longer allows the action (BR-AMS-02, BR-AMS-04, BR-CMN-05) | Action not possible in the current status; refresh |
+| AMS-BUS-002 | 422 / item | Leave on the date found at approval (BR-CMN-10, D-147) | "Leave on <date> – reject this entry instead." |
+| AMS-BUS-003 | 422 / item | Date before the current date of joining found at approval (VR-AMS-03, D-147) | "Date is before the employee's date of joining – reject this entry instead." |
+| AMS-BUS-004 | 422 | Salary record not Disputed – reopen refused (BR-CMN-15, D-122) | Reopen only while the salary record is disputed; refresh (wording OI-P02M2-01) |
+| AMS-CON-001 | 409 | Changed by someone else (FR-CMN-014) | "This item was changed by someone else. Refresh to see the latest." |
+| AMS-ACC-001 | 404 | Record not found or outside the data scope (FR-UM-015, neutral) | "You don't have access to this page." |
+| AMS-ACC-002 | 403 | Route not allowed for the role, or internal API called by another client | "You don't have access to this page." / not allowed |
+| AMS-SYS-001 | 500 | Unexpected error | Generic message with "Reference: <flow reference>" |
+| AMS-SYS-002 | 503 | EIMS unavailable | As above, with Retry |
+| AMS-SYS-003 | 503 / item | LMS unavailable – leave check not possible, never skipped | "Attendance could not be saved. Please try again." / "Couldn't check leave – please try again." with the reference |
+| AMS-SYS-004 | 503 | SMS unavailable – salary status not checked, reopen refused (XF-03) | Retry message with the reference |
+
+## 5. Appendix
+
+### 5.1 Future scope (not designed in this phase)
+
+| Area | Requirement ref | Note |
+| --- | --- | --- |
+| Working time | PMS-BRD-M2-AMS §17.1, anchor §13.1 | Shifts, breaks, overnight work (one continuous same-day period in the POC, C-AMS-01) |
+| Capture | PMS-BRD-M2-AMS §17.1 | Clock-in or biometric integration |
+| Entry | PMS-BRD-M2-AMS §3.2, §17.1 | Entering several days at once |
+| Calendar | FR-CMN-004, D-148 | Public-holiday calendar for the missing-day reminder |
+| Caching | OI-P03-03, D-147 | In-memory copies of EIMS data only if load tests miss NFR-01 (new decision) |
+| Notifications | C-05, D-57 | Email notifications (NM, Phase 2); in-app items only in the POC |
+
+### 5.2 Open items
+
+| Id | Question | Owner | Status |
+| --- | --- | --- | --- |
+| OI-P02M2-01 | Message wording missing in the BRD and UX for VR-AMS-03 "before the date of joining" (AMS-VAL-004), VR-AMS-06 "15-minute steps" (AMS-VAL-008) and the reopen refusal "salary record not disputed" (AMS-BUS-004) | Product owner – set consistency check | Open |
+| OI-P02M2-02 | Reopen for an inactive owner (allowed by BR-CMN-06, D-152) leaves the day unpaid because the owner cannot resubmit: confirm, or allow only Keep as is for inactive owners | Product owner – set consistency check (BRD anchor BR-CMN-06, BR-CMN-15) | Open |
+| OI-P02M2-03 | The dashboard counts missing weekdays of the current and the previous month (D-155), while FR-CMN-004 counts from the date of joining; the calendar still shows older gaps: confirm the dashboard window | Product owner – set consistency check (FR-CMN-004) | Open |
+
+### 5.3 Items brought forward
+
+Not in the template; records how this document settled the items handed over by the prompt of this document (as in the EIMS document and the anchors).
+
+| Item | Source | Outcome in this document |
+| --- | --- | --- |
+| (a) OI-P02-02 Check-then-act across ams and lms and the date-of-joining check | Part02 anchor §10.1; Part03 anchor §9.1 | Settled (D-147): save and submit checks unchanged; approval re-checks leave and the date of joining per item (AMS0060, D-151) and LMS0050 re-checks attendance through AMS0110 (D-154); the same-instant double approval is accepted for the POC; no new entity, job or ADR. Anchors updated at the close-out (Part02 §10.1 rev 0.7, Part03 §9.1 rev 0.6) |
+| (b) OI-P03-03 Lifetime of in-memory copies | Part03 anchor §9.1 | Settled (D-147): AMS keeps no copy and reads EIMS on every request, one batched call per request; the rule for LMS and SMS; a copy only after a load-test miss as a new decision. Part03 anchor §2.2, §5 and §9.1 updated at the close-out (rev 0.6) |
+| (c) OI-P01a-07 Dead-letter inspection and replay | Part01a §7; Part02 anchor §6.2 | Reference only (D-147, D-153): AMS0090 designs the publish side; redelivery, dead-letter and replay stay with the SMS subscription and docs/04-standards/api-and-integration (planned) |
+| (d) Event payloads, from and to time (OI-P03-02) | Part02 anchor §6.2; Part03 anchor §5 | Settled (D-147, D-153): the approved event carries fromTime and toTime with the hours; schemas v1 in `contracts/events`; OI-P03-02 stays free for PMS-HLD-Part03-M4-SMS without an AMS change |
+| Requirements handed to other module documents | This document | PMS-HLD-Part02-M3-LMS: LMS0070 as one INT-06 leave-dates read of up to 31 days (D-148); LMS0050 re-check through AMS0110 (D-147). PMS-HLD-Part02-M4-SMS: SMS0110 batch status read of up to 100 attendance ids (D-150); salary-record responses with attendanceId and attendanceVersion for the SMS0070 dialog (D-152). PMS-HLD-Part03-M2-AMS: one active entry per employee and date (database rule), reopened flag (D-155), outbox write-order sequence and sent time, two JOB_LOCK rows (D-153) |
