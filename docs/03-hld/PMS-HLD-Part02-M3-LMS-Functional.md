@@ -15,13 +15,14 @@ Date: December 2026
 | 1.0 | 0.1 | 04-Dec-2026 | Rajesh Verma | First draft of §1–§2 and §3.1, based on the approved BRD set v1.0 (D-107), UX v1.1 (D-105), PMS-HLD-Part01 v1.0 rev 0.9, Part01a v1.0 rev 0.8, the Part02 anchor v1.0 rev 0.7, the Part03 anchor v1.0 rev 0.7 and the AMS and EIMS module documents as pattern; LMS Part02 design answers of 4 Dec 2026 – attendance check of long requests in windows of at most 366 days, INT-09 counts every status except Cancelled, date of joining and attendance re-checked at approval, review grouping (D-162) |
 | 1.0 | 0.2 | 04-Dec-2026 | Rajesh Verma | §3.2.1 LMS0010 my leave drafted: API-LMS-01 one read with tiles for the current year and one page of requests, order by Request Date, EIMS details and approver read per call (503 when unavailable), Team tab count from the LMS0090 approval-items read (D-163) |
 | 1.0 | 0.3 | 04-Dec-2026 | Rajesh Verma | §3.2.2 LMS0020 and §3.2.3 LMS0030 drafted: API-LMS-02 to 05 (open with decider name, submit new, resubmit with the form, cancel), attendance check in windows of at most 366 days, overlap backstop in the database, cancel without remote calls; OI-P02M3-01 (D-164) |
+| 1.0 | 0.4 | 04-Dec-2026 | Rajesh Verma | §3.2.4 LMS0040 team leave drafted: API-LMS-06 with Pending and History views, scope from API-EIMS-25 my approvees, "Also away" of active reports in one query per page, History by date overlap with the current month as default, decider names through API-EIMS-23 (D-165) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-162); §3.2.1 LMS0010 approved (D-163); §3.2.2–§3.2.3 LMS0020–LMS0030 approved (D-164) |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-162); §3.2.1 LMS0010 approved (D-163); §3.2.2–§3.2.3 LMS0020–LMS0030 approved (D-164) |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-162); §3.2.1 LMS0010 approved (D-163); §3.2.2–§3.2.3 LMS0020–LMS0030 approved (D-164); §3.2.4 LMS0040 approved (D-165) |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-162); §3.2.1 LMS0010 approved (D-163); §3.2.2–§3.2.3 LMS0020–LMS0030 approved (D-164); §3.2.4 LMS0040 approved (D-165) |
 | Business analyst | | | |
 | Dev lead | | | |
 
@@ -181,7 +182,7 @@ Business statuses and transitions are defined in PMS-BRD-M3-LMS §6.1. Technical
 | LMS0010 | View my leave – tiles, list, filters, team tab entry (FR-LMS-001 to 003, 006 to 009) | Screen | SCR-LMS-01 | POC | Approved |
 | LMS0020 | Submit or resubmit a leave request (FR-LMS-010 to 016; INT-04, INT-06) | Screen | SCR-LMS-02 | POC | Approved |
 | LMS0030 | Cancel a submitted leave request (FR-LMS-004, 005) | Screen | SCR-LMS-01 | POC | Approved |
-| LMS0040 | View team leave – pending with "Also away", history (FR-LMS-020 to 022, 026 to 028) | Screen | SCR-LMS-03 | POC | Not started |
+| LMS0040 | View team leave – pending with "Also away", history (FR-LMS-020 to 022, 026 to 028) | Screen | SCR-LMS-03 | POC | Approved |
 | LMS0050 | Approve leave, one or several (FR-LMS-023, 025; INT-03, INT-04, INT-06) | Screen | SCR-LMS-03, SCR-SH-04 | POC | Not started |
 | LMS0060 | Reject leave with remarks (FR-LMS-024) | Screen | SCR-LMS-03, SCR-SH-04 | POC | Not started |
 | LMS0070 | Provide leave dates in a range for AMS (INT-06) | API | – | POC | Not started |
@@ -806,4 +807,216 @@ Only what is not already in the UX summary:
 ##### 3.2.3.6 Notes, issues & assumptions
 
 1. Note: cancelling approved leave is Future scope (D-84, BRD §17.1).
+
+#### 3.2.4 LMS0040 – View team leave (Module: LMS, Approved)
+
+##### 3.2.4.1 Purpose, trigger and conditions
+
+The approver sees the leave requests waiting for their decision, with who else in the team is away on those dates, and the decided requests of their team, and starts an approval or a rejection.
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | Manager opens Leave > Team (Pending or History), or "Open" on a leave row in the approvals inbox (SCR-SH-04); Admin through "Open" in the inbox; filter, page or sort change; return after a decision |
+| Pre-conditions | Signed in as Manager or Admin |
+| Post-conditions | None – read only |
+
+##### 3.2.4.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Employee | None – route refused (LMS-ACC-002) | – |
+| Manager | Read; starts LMS0050 and LMS0060 | Requests of the current approvees (API-EIMS-25): direct reports, active and inactive; never the manager's own requests (BR-CMN-08, FR-LMS-027) |
+| Admin | Read; starts LMS0050 and LMS0060 | Requests of the top-level employee only (D-58, D-63) |
+
+##### 3.2.4.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-LMS-020 to 022, 026 to 028; RPT-LMS-05 |
+| BRD business / validation rules | BR-LMS-01, BR-LMS-09; BR-CMN-01, BR-CMN-06, BR-CMN-08 |
+| BRD NFRs | NFR-01, NFR-02, NFR-03, NFR-04 |
+| UX | UJ-LMS-04; SCR-LMS-03, SCR-SH-04 |
+| Decisions | D-24, D-58, D-63, D-84, D-88, D-104, D-124, D-130, D-138, D-147, D-150, D-165 |
+| Related functions – depends on | EIMS0180 (API-EIMS-25 my approvees), EIMS0170 (API-EIMS-23 decider names), UM0060, UM0070, ADM0030, ADM0040 |
+| Related functions – used by | LMS0050, LMS0060 (row and bulk actions); LMS0010 (Team tab entry); XF-08 (team view after a manager change) |
+
+##### 3.2.4.4 Navigation & prototype reference
+
+**Navigation:** Menu > Leave > Team > Pending / History (Manager); Approvals > Leave > "Open" (Manager, Admin)
+
+**Prototype:** `docs/01-ux/mockups/html/scr-lms-03-team-review.html` · UX summary `docs/01-ux/ux-summary/scr-lms-03-team-review.md`
+
+##### 3.2.4.5 Solution approach
+
+###### 3.2.4.5.1 Design description
+
+The [View team leave] function lets users work with the following sections / activities:
+
+1. Pending view with "Also away"
+2. History view
+3. Filters, paging and order
+
+**Pending view with "Also away"**
+
+1. Submitted requests of the approvees with employee, type, dates, days (BR-LMS-01) and submitted time of the last submission (FR-LMS-021); no date range, so no waiting request is hidden; the tab count is `totalItems` (FR-LMS-020).
+2. Data fetched via [API-LMS-06 : GET /api/lms/v1/team-leave (Purpose : the approver's team requests – Pending with "Also away" or History – in the caller's approvees scope)] with `view` = PENDING.
+3. DB entity: [LEAVE_REQUEST]
+4. "Also away" (FR-LMS-022, BR-LMS-09, D-165): for each row, the caller's other **active** approvees with Submitted or Approved leave overlapping the row's dates, as names and a count. The owner of the row is never in their own list. For the Admin's view – the top-level employee's requests – it is always empty (BR-LMS-09).
+5. With nothing pending: "Nothing pending – All leave requests have been decided." (FR-LMS-028).
+
+**History view**
+
+1. Approved and Rejected requests of the approvees (D-165) with decision, approver, decision time, remarks and status (FR-LMS-026); Cancelled requests are not listed – they were never decided and stay in the owner's list.
+2. Same API with `view` = HISTORY and a date range `from` ≤ `to`: a request is listed when its leave dates overlap the range; default the first to the last day of the current month (IST), so leave later in the month is included (FR-LMS-020, D-165).
+3. Reports who became inactive are included and marked "Inactive" from the approvees response (FR-LMS-020, BR-CMN-06).
+4. The approver of a decided request is shown by name: the stored approver ids of the page are resolved in one call to API-EIMS-23 with the LMS service token (names only, D-138), because the decider may be a former manager outside the caller's scope (XF-08); the Admin is shown as "Admin". If that call fails, the page is returned with the names left out (`decidersAvailable` = false).
+
+**Filters, paging and order**
+
+1. Filters: team member (`employeeId`, Manager only – the Admin view has no team-member filter, UX summary §2) and leave type; History also `from` / `to`. An `employeeId` outside the approvees gives an empty list.
+2. Paging per anchor §6.1. Default order (D-165): Pending by from date ascending (soonest leave first), History by from date descending, then employee name, the request id last; sortable `fromDate`, `employeeName`, `submittedAt`, `approvedAt` (History).
+
+###### 3.2.4.5.2 Design notes
+
+1. **Scope read on every call (D-147, D-150 pattern).** The approvees come from API-EIMS-25 with the relayed user token: a manager's direct reports, active and inactive, or the Admin's top-level employee; the caller is never among them. After a manager change only the new manager sees the employee, with the full history (XF-08). No stored approver is used for scope. If EIMS cannot be read, the view is refused with 503 LMS-SYS-002, never shown from an old reporting line.
+2. **Names without copies.** Employee names and the Inactive marker come from the approvees response of the same call; names are joined to the rows in the service, and the `employeeName` sort uses the same response.
+3. **"Also away" in one query per page.** After the page is read, one lms query returns the active Submitted and Approved requests of the other active approvees that overlap the earliest from date and the latest to date of the page's rows; the service matches them per row. A team of a manager is small (direct reports only), so the read stays cheap.
+4. **History range by overlap (D-165).** Leave is a date range, so the History filter selects requests whose dates touch the range, the same rule a calendar view would use; a request across the month end appears in both months.
+5. **Fresh at decision time.** The list may be outdated when the approver acts: a request cancelled meanwhile or decided by someone else fails in LMS0050 / LMS0060 with its own message (FR-LMS-025).
+
+###### 3.2.4.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  actor U as Manager / Admin
+  participant FE as Shell / LMS package
+  participant GW as API gateway
+  participant L as LMS service
+  participant E as EIMS
+  participant DB as lms database
+  U->>FE: Open Team Pending or History, filter, page or sort
+  FE->>GW: GET /api/lms/v1/team-leave?view&employeeId&leaveType&from&to&page&size&sort
+  GW->>L: Same request (access token, X-Flow-Ref)
+  alt Employee role
+    L-->>FE: 403 LMS-ACC-002
+  else Manager or Admin
+    L->>L: Validate parameters
+    L->>E: API-EIMS-25 my approvees (user token relayed)
+    alt EIMS not available
+      L-->>FE: 503 LMS-SYS-002
+    else Approvees read
+      L->>DB: One page of requests of the approvees for the view
+      DB-->>L: Rows and total
+      opt Pending view, not the Admin
+        L->>DB: Submitted or Approved leave of the other active approvees overlapping the page dates
+        DB-->>L: Overlapping requests
+      end
+      opt History view
+        L->>E: API-EIMS-23 decider names (service token)
+        E-->>L: Names, or no answer
+      end
+      L-->>FE: 200 page with names, Inactive marker, Also away or decision fields
+      FE-->>U: Pending or History table
+    end
+  end
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call, user token relayed | LMS → EIMS | API-EIMS-25 (INT-04) | Read only; required |
+| 2 | Sync call, service token | LMS → EIMS | API-EIMS-23 (INT-03), History only | Read only; optional – failure leaves the decider names out |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | User → frontend → gateway → LMS | GET team-leave with view, filters, paging and sort | Employee role: 403 LMS-ACC-002 |
+| 2 | LMS | Validate parameters | Invalid: 400 LMS-VAL-001 |
+| 3 | LMS → EIMS | My approvees (API-EIMS-25, user token) | Approvees with names and active flag; failure: 503 LMS-SYS-002 |
+| 4 | LMS → database | One page of the approvees' requests for the view | Rows and total |
+| 5 | LMS → database (Pending, Manager) | Leave of the other active approvees overlapping the page's dates | Matched per row as "Also away" |
+| 6 | LMS → EIMS (History) | Decider names (API-EIMS-23, service token) | Names, or `decidersAvailable` = false |
+| 7 | LMS → frontend → user | 200 page | Pending or History table |
+
+###### 3.2.4.5.4 Frontend
+
+Only what is not already in the UX summary:
+
+1. View, filters, page and sort are kept in the page URL query; the History range defaults are filled by the service and echoed in the response (`from`, `to`).
+2. "Also away" is rendered as names and the count in text, never colour only (UX summary §8).
+3. The Admin view hides the team-member filter and the "My leave" tab (UX summary §2).
+4. Row checkboxes feed the bulk bar of LMS0050; after a decision the view is reloaded (anchor §6.5).
+
+###### 3.2.4.5.5 Backend
+
+| API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
+| --- | --- | --- | --- | --- | --- | --- |
+| API-LMS-06 | Get team leave | GET /api/lms/v1/team-leave | Pending (with "Also away") or History of the caller's approvees | Query: `view` (PENDING, HISTORY), `employeeId`, `leaveType`, `from`, `to` (History), `page`, `size`, `sort` | view, from, to, decidersAvailable (History); items[]: id, employeeId, employeeName, employeeActive, leaveType, fromDate, toDate, days, submittedAt, status, version; Pending: alsoAway[] (employeeId, name), alsoAwayCount; History: approverId, deciderName, approvedAt, remarks; page, size, totalItems | Manager, Admin |
+
+1. Server-side validation: `view` required; codes, dates (`from` ≤ `to`), paging and sort fields per anchor §6.1; otherwise LMS-VAL-001.
+2. Read only; idempotent and safe; reads may be retried. Calls to EIMS follow the resilience defaults (Part01 §8.5).
+
+###### 3.2.4.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| LEAVE_REQUEST | R | One page of the approvees' Submitted requests (Pending) or Approved and Rejected requests overlapping the range (History); Submitted and Approved requests of the other active approvees overlapping the page's dates ("Also away") |
+
+No in-memory copy of other services' data (D-147). Index needs for the per-employee and date-range reads are settled in PMS-HLD-Part03-M3-LMS.
+
+###### 3.2.4.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| FR-LMS-020 – `from` ≤ `to`; anchor §6.1 parameters | UI / API | LMS-VAL-001 | 400 | Generic validation message |
+| BRD §4.2 – Employee has no access | Gateway / API | LMS-ACC-002 | 403 | "You don't have access to this page." |
+| FR-LMS-027 – member outside the approvees | API | – | 200, empty list | Empty state |
+| EIMS unavailable (approvees) | API | LMS-SYS-002 | 503 | Alert with Retry and the reference |
+| EIMS unavailable (decider names, History) | API | – | 200 with `decidersAvailable` = false | Names left out |
+| – | API | LMS-SYS-001 | 500 | Generic message with the reference |
+
+###### 3.2.4.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-LMS-06: gateway route for Manager and Admin; rows limited in the query to the approvees from API-EIMS-25; the caller's own requests never listed |
+| Sensitive fields | None – leave is Internal (D-87) |
+| Masking (UI / API response) | "Also away" carries names only – no type or dates of the other reports' leave |
+| Encryption (in transit / at rest / field-level) | TLS at the edge; encrypted storage |
+| Logging rule | Caller, view, filters and counts; never remarks |
+| Threat review – TB-1 browser → gateway | S: session theft – HttpOnly cookie, idle timeout. D: repeated reloads – rate limit per user |
+| Threat review – TB-2 gateway → LMS | E: Employee calling the route – route per role and service role check (LMS-ACC-002). E / I: reading leave outside the team – scope from API-EIMS-25 in the query; an `employeeId` outside it gives an empty list. T: injected parameters – contract validation and parameterised queries |
+| Threat review – TB-3 LMS → EIMS | S: LMS impersonated – relayed user token for the approvees (EIMS derives them from the token, never from a parameter, D-138), service token for decider names, network policies. I: EIMS returns names only for the service-token read |
+| Threat review – TB-5 LMS → database | I: encrypted storage. No writes |
+
+###### 3.2.4.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Team view requested | None (C-05); NOT-LMS-01 and 04 are shown as rows appearing and leaving Pending | `process` API-LMS-06; steps `validated`, `approvees-read`, `listed` (row count), `deciders-read` or `deciders-unavailable` (History) | None – read only |
+| Refused (Employee role) | None | Event type `refused` with the reason (FR-ADM-117) | None |
+
+###### 3.2.4.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| LMS0040-S01 | Pending with count | Positive | FR-LMS-020, 021 | 3 Submitted requests of 2 reports | 3 rows by from date ascending; totalItems 3; submitted time of the last submission | API, E2E |
+| LMS0040-S02 | Also away | Positive | FR-LMS-022 | Two other reports with approved leave overlapping one of the dates | Row shows both names and "2" | API, E2E |
+| LMS0040-S03 | Also away ignores inactive and cancelled | Edge | BR-LMS-09, D-165 | Overlapping leave of an inactive report and a Cancelled request of an active report | Neither listed | API |
+| LMS0040-S04 | Admin view | Positive | D-58, BR-LMS-09 | Top-level employee has a Submitted request | Admin sees only that request; Also away empty | API, E2E |
+| LMS0040-S05 | Own requests never listed | Negative | FR-LMS-027, BR-CMN-08 | Manager has a Submitted request of their own | Not in Pending | API |
+| LMS0040-S06 | History default | Positive | FR-LMS-020, 026 | Approved leave 28-Nov to 03-Dec; today 19-Nov | Default range 01- to 30-Nov lists it with approver, decision time and status | API |
+| LMS0040-S07 | Inactive report in History | Positive | FR-LMS-020 | Report deactivated last week with October leave | Listed in October, marked Inactive | API, E2E |
+| LMS0040-S08 | Cancelled not in History | Edge | D-165 | A cancelled request in the range | Not listed | API |
+| LMS0040-S09 | Manager change | Edge | XF-08 | Employee moved to a new manager with a Submitted request | New manager sees it in Pending and the full History; old manager does not | API |
+| LMS0040-S10 | Decider names unavailable | Failure | D-165 | EIMS answers API-EIMS-25 but not API-EIMS-23 | 200 History with decidersAvailable false, names left out | API |
+| LMS0040-S11 | EIMS unavailable | Failure | NFR-02 | EIMS down | 503 LMS-SYS-002 | API |
+| LMS0040-S12 | Employee calls the API | Negative | BRD §4.2 | Employee session | 403 LMS-ACC-002 | API |
+| LMS0040-S13 | Nothing pending | Positive | FR-LMS-028 | No Submitted requests | Empty list; empty message | E2E |
+| LMS0040-S14 | Response time | Performance | NFR-01 | Manager with 10 reports, 25 rows | Service p95 ≤ 500 ms at 25 users | Performance |
+
+##### 3.2.4.6 Notes, issues & assumptions
+
+1. Note: the inbox Leave tab (SCR-SH-04) lists the same Submitted requests through the LMS0090 approval-items read; LMS0040 is the module review screen behind "Open".
 
