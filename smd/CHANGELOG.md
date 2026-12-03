@@ -1,5 +1,14 @@
 # SMD changelog
 
+## 2026-12-03 23:55 IST – refresh (HLD Part03 AMS module data model all sections approved)
+
+- Refreshed from commit `ca65aaa` (8 commits since `3fa5428`: `1c789fe` to `ca65aaa`, including the previous dashboard refresh); clean working tree.
+- **Stage 3 Solution Design In Progress, 40% → 45%**: PMS-HLD-Part03-M2-AMS-Datamodel, the second module data model, drafted and reviewed in five reviews (D-157 to D-161), v1.0 rev 0.5 – attendance record with hours computed by the database, reopened flag and one active entry per employee and date; event outbox in write order; job-lock table with two leases (the pattern for the salary service); audited fields. HLD Part02 AMS rev 0.11 (audit correction), Part03 anchor rev 0.7. Step S3.3 In Progress (LMS, SMS, SUP not started); milestone M3.0i completed. Session prompts for the LMS documents prepared.
+- Health **Green** (unchanged): no Critical or High findings open; Stage 3 within its planned dates (to 11 Dec 2026); 5 module documents, 12 standards and the gate remain – the plan is to be reviewed after the HLD documents.
+- Findings: none opened or closed. New review RV-19.
+- Data: 58 artifacts (46 approved, 8 in review), 167 decisions / ADRs (+5), 51 open items / findings (24 open), 19 reviews (+RV-19), 8 risks, 94 linked repository files (+1).
+- Warnings: the HLD Part02 anchor lists the AMS functional design at rev 0.10 (now 0.11, audit correction) – set consistency check; planned Part03 module placeholder now covers LMS and SMS; Stage 7 step S7.2 still names the former cloud target.
+
 ## 2026-12-03 23:20 IST – refresh (HLD Part02 AMS module document all sections approved)
 
 - Refreshed from commit `3fa5428` (15 commits since `30a6ae0`: `c544acf` to `3fa5428`, including the previous dashboard refresh); clean working tree.
