@@ -18,13 +18,14 @@ Date: December 2026
 | 1.0 | 0.4 | 04-Dec-2026 | Rajesh Verma | §3.2.4 LMS0040 team leave drafted: API-LMS-06 with Pending and History views, scope from API-EIMS-25 my approvees, "Also away" of active reports in one query per page, History by date overlap with the current month as default, decider names through API-EIMS-23 (D-165) |
 | 1.0 | 0.5 | 04-Dec-2026 | Rajesh Verma | §3.2.5 LMS0050 approve and §3.2.6 LMS0060 reject drafted: API-LMS-07 bulk approve with one transaction per item and the re-check of attendance (per owner span) and date of joining, cancelled-meanwhile code, API-LMS-08 reject with remarks (D-166) |
 | 1.0 | 0.6 | 04-Dec-2026 | Rajesh Verma | §3.2.7 LMS0070 and §3.2.8 LMS0080 drafted: internal APIs API-LMS-09 (INT-06 leave dates, one item per date, up to 31 days) and API-LMS-10 (INT-09 leave other than Cancelled before a date, count and up to 50 requests) (D-167) |
+| 1.0 | 0.7 | 04-Dec-2026 | Rajesh Verma | §3.2.9 LMS0090 drafted: API-LMS-11 dashboard card (Leave this month, to-do items per rejected request and one pending summary, waiting count) and API-LMS-12 approval items, oldest submission first, counts from totalItems; all 9 functions drafted (D-168) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-162); §3.2.1 LMS0010 approved (D-163); §3.2.2–§3.2.3 LMS0020–LMS0030 approved (D-164); §3.2.4 LMS0040 approved (D-165); §3.2.5–§3.2.6 LMS0050–LMS0060 approved (D-166); §3.2.7–§3.2.8 LMS0070–LMS0080 approved (D-167) |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-162); §3.2.1 LMS0010 approved (D-163); §3.2.2–§3.2.3 LMS0020–LMS0030 approved (D-164); §3.2.4 LMS0040 approved (D-165); §3.2.5–§3.2.6 LMS0050–LMS0060 approved (D-166); §3.2.7–§3.2.8 LMS0070–LMS0080 approved (D-167) |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-162); §3.2.1 LMS0010 approved (D-163); §3.2.2–§3.2.3 LMS0020–LMS0030 approved (D-164); §3.2.4 LMS0040 approved (D-165); §3.2.5–§3.2.6 LMS0050–LMS0060 approved (D-166); §3.2.7–§3.2.8 LMS0070–LMS0080 approved (D-167); §3.2.9 LMS0090 approved (D-168) |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-162); §3.2.1 LMS0010 approved (D-163); §3.2.2–§3.2.3 LMS0020–LMS0030 approved (D-164); §3.2.4 LMS0040 approved (D-165); §3.2.5–§3.2.6 LMS0050–LMS0060 approved (D-166); §3.2.7–§3.2.8 LMS0070–LMS0080 approved (D-167); §3.2.9 LMS0090 approved (D-168) |
 | Business analyst | | | |
 | Dev lead | | | |
 
@@ -189,7 +190,7 @@ Business statuses and transitions are defined in PMS-BRD-M3-LMS §6.1. Technical
 | LMS0060 | Reject leave with remarks (FR-LMS-024) | Screen | SCR-LMS-03, SCR-SH-04 | POC | Approved |
 | LMS0070 | Provide leave dates in a range for AMS (INT-06) | API | – | POC | Approved |
 | LMS0080 | Check leave before a new date of joining (INT-09) | API | – | POC | Approved |
-| LMS0090 | Supply LMS dashboard tiles, to-do items and inbox items (INT-07) | API | SCR-SH-03, SCR-SH-04 | POC | Not started |
+| LMS0090 | Supply LMS dashboard tiles, to-do items and inbox items (INT-07) | API | SCR-SH-03, SCR-SH-04 | POC | Approved |
 
 Review grouping (each review adds a revision row): R1 §1–§3.1 · R2 LMS0010 · R3 LMS0020–LMS0030 · R4 LMS0040 · R5 LMS0050–LMS0060 · R6 LMS0070–LMS0080 · R7 LMS0090 · R8 §4–§5.
 
@@ -1690,4 +1691,188 @@ Read only; idempotent and safe; reads may be retried; never routed by the gatewa
 ##### 3.2.8.6 Notes, issues & assumptions
 
 1. Note: EIMS0040 shows the refusal (EIMS-BUS-001) from the AMS and LMS answers; the wording is in PMS-HLD-Part02-M1-EIMS.
+
+#### 3.2.9 LMS0090 – Supply LMS dashboard tiles, to-do items and inbox items (Module: LMS, Approved)
+
+##### 3.2.9.1 Purpose, trigger and conditions
+
+LMS supplies the shell with the Leave card of the dashboard – the "Leave this month" tile, the leave to-do items and the manager's waiting count – and with the leave items of the approvals inbox and their count (BRD §5.3, §12, INT-07, XF-05).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | User opens Home (SCR-SH-03) or Approvals (SCR-SH-04); the menu's pending count on every page (SCR-SH-00); the Team tab count of SCR-LMS-01 (LMS0010) |
+| Pre-conditions | Signed in |
+| Post-conditions | None – read only |
+
+##### 3.2.9.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Employee | Read – Leave card | Own requests only (owner from the token) |
+| Manager | Read – Leave card with waiting count; approval items | Own requests; Submitted requests of the current approvees (API-EIMS-25) |
+| Admin | Read – waiting count only (no personal tiles, D-24); approval items | Submitted requests of the top-level employee (D-58) |
+
+##### 3.2.9.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-CMN-001 to 003, 006, 010, 011; FR-LMS-009; RPT-LMS-01 to 03; NOT-LMS-01, 02, 04, 05 |
+| BRD business / validation rules | BR-LMS-01, BR-LMS-08; BR-CMN-01, BR-CMN-08 |
+| BRD NFRs | NFR-01, NFR-02 |
+| UX | UJ-SH-03, UJ-SH-04; SCR-SH-03, SCR-SH-04, SCR-SH-00, SCR-LMS-01 |
+| Decisions | D-24, D-58, D-104, D-124, D-130, D-138, D-147, D-155, D-163, D-168 |
+| Related functions – depends on | EIMS0180 (API-EIMS-24 own approver, API-EIMS-25 my approvees), UM0060, ADM0030, ADM0040 |
+| Related functions – used by | SH0020 (dashboard), SH0030 (menu count), SH0040 (inbox Leave tab; decisions through API-LMS-07 / 08), LMS0010 (Team tab count) |
+
+##### 3.2.9.4 Navigation & prototype reference
+
+**Navigation:** Home (Leave card, "View" on a leave to-do item → SCR-LMS-01 / SCR-LMS-02); Approvals > Leave tab; menu Approvals count
+
+**Prototype:** `docs/01-ux/mockups/html/scr-sh-03-dashboard.html`, `docs/01-ux/mockups/html/scr-sh-04-approvals.html` · UX summaries `scr-sh-03-dashboard.md`, `scr-sh-04-approvals.md`
+
+##### 3.2.9.5 Solution approach
+
+###### 3.2.9.5.1 Design description
+
+The [Supply LMS dashboard tiles, to-do items and inbox items] function lets the shell work with the following sections:
+
+1. The Leave card of the dashboard
+2. The leave items of the approvals inbox and their count
+
+**The Leave card of the dashboard**
+
+1. Data fetched via [API-LMS-11 : GET /api/lms/v1/dashboard-card (Purpose : the caller's role-shaped Leave card – tile, to-do items and waiting count)].
+2. DB entity: [LEAVE_REQUEST]
+3. Employee and Manager (RPT-LMS-01, 02): "Leave this month" – approved days falling in the current IST month, a request counted only for its days inside the month (BR-LMS-08), and the pending count; to-do items (D-168): one item per active Rejected request, "Leave <range> returned – please correct" (NOT-LMS-02), opening the fix form, newest decision first; one summary item when requests are Submitted, "<n> leave request(s) waiting for <approver>" (NOT-LMS-05), with the current approver from API-EIMS-24.
+4. Manager also (RPT-LMS-03): the waiting count – Submitted requests of the approvees (API-EIMS-25), shown in "Waiting for your approval". Admin: only the waiting count of the top-level employee's requests – no personal tile or to-do items (D-24, D-58).
+
+**The leave items of the approvals inbox and their count**
+
+1. Data fetched via [API-LMS-12 : GET /api/lms/v1/approval-items (Purpose : one page of the Submitted requests of the caller's approvees for the inbox; totalItems for the tab, menu and Team tab counts)].
+2. DB entity: [LEAVE_REQUEST]
+3. Manager and Admin: Submitted requests of the approvees with employee, type, date range, days, submitted time and version (SCR-SH-04 fields, NOT-LMS-01), oldest submission first, then request id (D-168), as the AMS inbox items (D-155). `totalItems` feeds the inbox Leave tab, the menu count (`size=1`) and the Team tab count of LMS0010 (D-163). A request cancelled by the employee leaves the list at the next load (NOT-LMS-04). Decisions use API-LMS-07 and API-LMS-08 (LMS0050, LMS0060).
+
+###### 3.2.9.5.2 Design notes
+
+1. **Two reads (D-138, D-155 pattern).** The card is read once per dashboard load; the items are paged and also serve every count, so the shell never counts on its own.
+2. **Scope at read time (D-147).** Approver and approvees are read from EIMS on every call; after a manager change the waiting items appear at once for the new manager (XF-08, D-104).
+3. **Failures (D-168).** EIMS unavailable fails only this card or the Leave tab with 503 LMS-SYS-002; the shell shows "Couldn't load. Retry" on that card and leaves leave out of the menu count until LMS answers (FR-CMN-008, XF-05).
+4. **Leave days for the missing-attendance reminder.** BRD §3.3 lists them as an LMS hand-over to the shell; they reach the dashboard through AMS0130, which calls LMS0070 (D-155), so this card carries no leave dates.
+
+###### 3.2.9.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  actor U as User
+  participant SH as Shell
+  participant GW as API gateway
+  participant L as LMS service
+  participant E as EIMS
+  participant DB as lms database
+  U->>SH: Open Home or Approvals
+  SH->>GW: GET /api/lms/v1/dashboard-card, or approval-items?page&size
+  GW->>L: Same request (access token, X-Flow-Ref)
+  par Approver or approvees by role
+    L->>E: API-EIMS-24 own approver and, for Manager or Admin, API-EIMS-25 my approvees (user token relayed)
+    E-->>L: Approver name, approvees
+  and Own requests
+    L->>DB: Month tile, pending count, Rejected requests of the caller (card, Employee or Manager)
+    DB-->>L: Tile and items
+  end
+  alt EIMS not available
+    L-->>SH: 503 LMS-SYS-002
+    SH-->>U: Leave card or tab shows Couldn't load and Retry
+  else Read
+    L->>DB: Submitted requests of the approvees (waiting count or one page of items)
+    DB-->>L: Count or page
+    L-->>SH: 200 card or page
+    SH-->>U: Leave card, inbox Leave tab and counts
+  end
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call, user token relayed | LMS → EIMS | API-EIMS-24, API-EIMS-25 (INT-04) | Read only; failure fails only this card or tab (FR-CMN-008) |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | User → shell → gateway → LMS | Leave card, or one page of approval items | Employee asking for approval items: 403 LMS-ACC-002 |
+| 2 | LMS → EIMS, in parallel with step 3 | Own approver; approvees for Manager and Admin | Failure: 503 LMS-SYS-002, card or tab shows Retry |
+| 3 | LMS → database | Month tile, pending count and Rejected requests of the caller (card) | Tile and to-do items |
+| 4 | LMS → database | Submitted requests of the approvees | Waiting count (card) or one page (items) |
+| 5 | LMS → shell → user | 200 card or page | Leave card, inbox Leave tab, counts |
+
+###### 3.2.9.5.4 Frontend
+
+Only what is not already in the UX summaries and the anchor §6.5:
+
+1. The LMS package registers its dashboard card and its inbox Leave tab with the shell (ADR-001); the shell calls the two reads, one call per card, and renders each on its own.
+2. "View" on a rejected item opens SCR-LMS-02 for that request; the pending summary opens SCR-LMS-01.
+
+###### 3.2.9.5.5 Backend
+
+| API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
+| --- | --- | --- | --- | --- | --- | --- |
+| API-LMS-11 | Get LMS dashboard card | GET /api/lms/v1/dashboard-card | Role-shaped Leave card | – | role; leaveThisMonth (approvedDays, pendingCount) and toDo[] (type REJECTED: id, leaveType, fromDate, toDate, decidedAt; type PENDING: count, approverName) for Employee and Manager; waitingCount for Manager and Admin | Employee, Manager, Admin |
+| API-LMS-12 | Get leave approval items | GET /api/lms/v1/approval-items | One page of the approvees' Submitted requests for the inbox | Query: `page`, `size` | items[]: id, employeeId, employeeName, leaveType, fromDate, toDate, days, submittedAt, version; page, size, totalItems | Manager, Admin |
+
+Read only; idempotent and safe; reads may be retried. LMS-VAL-001 for paging parameters.
+
+###### 3.2.9.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| LEAVE_REQUEST | R | Caller's Approved requests overlapping the current month, Submitted count and active Rejected requests (card); Submitted requests of the approvees (waiting count, approval items) |
+
+###### 3.2.9.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| Anchor §6.1 – paging parameters | API | LMS-VAL-001 | 400 | Generic validation message |
+| BRD §4.2 – Employee asking for approval items | Gateway / API | LMS-ACC-002 | 403 | "You don't have access to this page." |
+| FR-CMN-008 – EIMS unavailable | API | LMS-SYS-002 | 503 | Card or tab: "Couldn't load. Retry" with the reference |
+| – | API | LMS-SYS-001 | 500 | As above |
+
+###### 3.2.9.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-LMS-11: any signed-in role, owner from the token, waiting count from API-EIMS-25; API-LMS-12: Manager and Admin, rows limited to the approvees; the caller's own requests never among them (BR-CMN-08) |
+| Sensitive fields | None (D-87) |
+| Masking (UI / API response) | No remarks on the card or in the items; remarks only on the fix form (LMS0020) |
+| Encryption (in transit / at rest / field-level) | TLS at the edge; encrypted storage |
+| Logging rule | Caller, role and counts |
+| Threat review – TB-1 browser → gateway | S: session theft – HttpOnly cookie, idle timeout. D: menu count on every page – one `size=1` read, gateway rate limit |
+| Threat review – TB-2 gateway → LMS | E / I: items outside the team – scope from API-EIMS-25 in the query; Employee refused on approval items (LMS-ACC-002) |
+| Threat review – TB-3 LMS → EIMS | S: relayed user token, network policy; EIMS derives approver and approvees from the token (D-138) |
+| Threat review – TB-5 LMS → database | I: encrypted storage. No writes |
+
+###### 3.2.9.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Card requested | None (C-05); NOT-LMS-02 and 05 are the to-do items | `process` API-LMS-11; steps `approver-read`, `approvees-read` (Manager, Admin), `composed` | None – read only |
+| Approval items requested | None; NOT-LMS-01 and 04 are items appearing and leaving the inbox | `process` API-LMS-12; steps `validated`, `approvees-read`, `listed` (count) | None – read only |
+
+###### 3.2.9.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| LMS0090-S01 | Leave this month | Positive | RPT-LMS-01, BR-LMS-08 | Approved leave 28-Nov to 03-Dec; today in November | approvedDays 3; pendingCount as Submitted | API |
+| LMS0090-S02 | To-do items | Positive | NOT-LMS-02, 05 | 2 Rejected, 3 Submitted requests | Two REJECTED items and one PENDING item with count 3 and the approver name | API, E2E |
+| LMS0090-S03 | Manager waiting count | Positive | RPT-LMS-03 | 4 Submitted requests of reports | waitingCount 4 | API |
+| LMS0090-S04 | Admin card | Positive | D-24, D-58 | Top-level employee has 1 Submitted request | Only waitingCount 1; no tile, no to-do items | API |
+| LMS0090-S05 | Inbox items order | Positive | SCR-SH-04, D-168 | 3 Submitted requests submitted at different times | Oldest submission first; totalItems 3 | API |
+| LMS0090-S06 | Menu count | Positive | FR-CMN-010 | – | `size=1` gives totalItems | API |
+| LMS0090-S07 | Manager change | Edge | XF-08, D-104 | Report moved to a new manager | Waiting item appears for the new manager at once | API |
+| LMS0090-S08 | EIMS unavailable | Failure | FR-CMN-008 | EIMS down | 503 LMS-SYS-002; only the Leave card or tab shows Retry | API, E2E |
+| LMS0090-S09 | Employee asks for items | Negative | BRD §4.2 | Employee session | 403 LMS-ACC-002 | API |
+| LMS0090-S10 | Response time | Performance | NFR-01, NFR-02 | Dashboard load | Service p95 ≤ 500 ms at 25 users; page p95 ≤ 2 s with all cards | Performance |
+
+##### 3.2.9.6 Notes, issues & assumptions
+
+1. Note: the Part02 anchor §7.1 INT-07 row for LMS is split into API-LMS-11 and API-LMS-12 at the close-out, as for EIMS (D-138) and AMS (D-155).
 
