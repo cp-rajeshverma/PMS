@@ -1,5 +1,14 @@
 # SMD changelog
 
+## 2026-12-04 01:50 IST – refresh (HLD Part02 LMS module document all sections approved)
+
+- Refreshed from commit `d0246b9` (12 commits since `ca65aaa`: `563b162` to `d0246b9`, including the previous dashboard refresh); the working tree holds the drafted last review of the LMS data model, not yet approved and not reflected.
+- **Stage 3 Solution Design In Progress, 45% → 50%**: PMS-HLD-Part02-M3-LMS-Functional, the third module document, drafted and reviewed in eight reviews (D-162 to D-169), v1.0 rev 0.8 – 9 system functions LMS0010 to LMS0090, 12 APIs, 20 error codes, no events or scheduled jobs; approval re-checks attendance and the date of joining; long requests checked against attendance in windows of at most 366 days. HLD Part02 anchor rev 0.8. PMS-HLD-Part03-M3-LMS-Datamodel started: sections 1–2 and the leave request approved (D-170, D-171), rev 0.2 – leave days computed by the database and a database rule against overlapping requests. Milestone M3.0j completed.
+- Health **Green** (unchanged): no Critical or High findings open; Stage 3 within its planned dates (to 11 Dec 2026); the LMS data model, 3 further module documents, 12 standards and the gate remain – the plan is to be reviewed after the HLD documents.
+- Findings: OI-P02M3-01 added (Low, message wording, set consistency check). New review RV-20.
+- Data: 60 artifacts (46 approved, 9 in review, 1 draft), 177 decisions / ADRs (+10), 52 open items / findings (25 open), 20 reviews (+RV-20), 8 risks, 96 linked repository files (+2).
+- Warnings: the HLD Part02 anchor coverage rows and flow step tables still show the AMS and LMS documents as planned – set consistency check; planned module placeholders now cover SMS only; Stage 7 step S7.2 still names the former cloud target.
+
 ## 2026-12-03 23:55 IST – refresh (HLD Part03 AMS module data model all sections approved)
 
 - Refreshed from commit `ca65aaa` (8 commits since `3fa5428`: `1c789fe` to `ca65aaa`, including the previous dashboard refresh); clean working tree.
