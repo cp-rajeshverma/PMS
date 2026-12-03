@@ -14,13 +14,14 @@ Date: December 2026
 | --- | --- | --- | --- | --- |
 | 1.0 | 0.1 | 03-Dec-2026 | Rajesh Verma | First draft of §1–§2 and §3.1, based on the approved BRD set v1.0 (D-107), UX v1.1 (D-105), PMS-HLD-Part01 v1.0 rev 0.9, Part01a v1.0 rev 0.8, the Part02 anchor v1.0 rev 0.6, the Part03 anchor v1.0 rev 0.5 and the EIMS module documents as pattern; AMS Part02 design answers of 3 Dec 2026 – OI-P02-02 re-check at approval, OI-P03-03 no in-memory copy, approved event with from and to time, review grouping (D-147) |
 | 1.0 | 0.2 | 03-Dec-2026 | Rajesh Verma | §3.2.1 AMS0010 my attendance drafted: API-AMS-01 one month read, INT-06 leave-dates range read from LMS0070, missing weekdays with any active entry, leave unavailable hides missing days (D-148) |
+| 1.0 | 0.3 | 03-Dec-2026 | Rajesh Verma | §3.2.2 to §3.2.4 AMS0020 to AMS0040 drafted: API-AMS-02 to 06 (open, create with submit flag, save draft, submit with the form, discard), Rejected entry stays Rejected on save, leave check on create, save and submit, server-enforced 12-hour confirmation, discard without remote calls; OI-P02M2-01 (D-149) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148) |
-| Product owner | Rajesh Verma | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148) |
+| Architect | Rajesh Verma (Enterprise Architect) | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149) |
+| Product owner | Rajesh Verma | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149) |
 | Business analyst | | | |
 | Dev lead | | | |
 
@@ -199,9 +200,9 @@ Business statuses and transitions are defined in PMS-BRD-M2-AMS §6.1. Technical
 | Function id | System function | Type (screen / API / backend job) | UX screen | Delivery phase | Design status |
 | --- | --- | --- | --- | --- | --- |
 | AMS0010 | View my attendance – month calendar or list, tiles, missing weekdays, leave days (FR-AMS-001 to 008) | Screen | SCR-AMS-01 | POC | Approved |
-| AMS0020 | Save an attendance draft (FR-AMS-010, 011, 014, 015; INT-06) | Screen | SCR-AMS-02 | POC | Not started |
-| AMS0030 | Submit or resubmit attendance (FR-AMS-012 to 014, 016; INT-04, INT-06) | Screen | SCR-AMS-02 | POC | Not started |
-| AMS0040 | Discard a Draft or Rejected entry (FR-AMS-017) | Screen | SCR-AMS-01, SCR-AMS-02 | POC | Not started |
+| AMS0020 | Save an attendance draft (FR-AMS-010, 011, 014, 015; INT-06) | Screen | SCR-AMS-02 | POC | Approved |
+| AMS0030 | Submit or resubmit attendance (FR-AMS-012 to 014, 016; INT-04, INT-06) | Screen | SCR-AMS-02 | POC | Approved |
+| AMS0040 | Discard a Draft or Rejected entry (FR-AMS-017) | Screen | SCR-AMS-01, SCR-AMS-02 | POC | Approved |
 | AMS0050 | View team attendance – pending and history, "Salary disputed" marker (FR-AMS-020, 021, 024, 026, 027; INT-10) | Screen | SCR-AMS-03 | POC | Not started |
 | AMS0060 | Approve attendance, one or several, and record the hand-over event (FR-AMS-022, 030; INT-01) | Screen | SCR-AMS-03, SCR-SH-04 | POC | Not started |
 | AMS0070 | Reject attendance with remarks (FR-AMS-023) | Screen | SCR-AMS-03, SCR-SH-04 | POC | Not started |
@@ -436,3 +437,599 @@ No in-memory copy of other services' data (OI-P03-03, D-147).
 1. Note: the INT-06 leave-dates read (range of at most 31 days, date, type and status) is designed by LMS in PMS-HLD-Part02-M3-LMS as LMS0070; the Part02 anchor §7.1 row is updated at the close-out of this document (D-148).
 2. Note: hours are shown as calculated by BR-AMS-01; whether they are stored on ATTENDANCE is decided in PMS-HLD-Part03-M2-AMS-Datamodel.
 3. Assumption: no public-holiday calendar in the POC, so a holiday on a weekday shows as Missing (reminder only, FR-CMN-004).
+
+#### 3.2.2 AMS0020 – Save an attendance draft (Module: AMS, Approved)
+
+##### 3.2.2.1 Purpose, trigger and conditions
+
+The employee opens an entry for a day, or starts a new one, and saves it as a draft without submitting it (FR-AMS-010, 011, 014, 015).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | SCR-AMS-02 opened from a day, "+ Enter attendance" or a dashboard "Fix" / "Enter" item; "Save draft" |
+| Pre-conditions | Own profile Approved (VR-AMS-05); for a new entry no other active entry on the date (VR-AMS-01); for an existing entry status Draft or Rejected and the loaded version |
+| Post-conditions | New entry: Draft, version 1, `created` audit. Existing entry: times saved, status kept – a Draft stays Draft, a Rejected entry stays Rejected with its remarks (D-149); version + 1. No event; no inbox item |
+
+##### 3.2.2.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Employee | Read-write (own) | Own entries; Employee Id from the token, never from the request |
+| Manager | Read-write (own) | As Employee |
+| Admin | None – route refused (AMS-ACC-002) | – |
+
+##### 3.2.2.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-AMS-005, 010, 011, 014, 015, 016 |
+| BRD business / validation rules | VR-AMS-01, 03, 04, 05, 06, 07; BR-AMS-05; BR-CMN-04, 05, 07, 09, 10, 18, 19 |
+| BRD NFRs | NFR-01, NFR-03, NFR-05, NFR-06 |
+| UX | UJ-AMS-01, UJ-AMS-02; SCR-AMS-02 |
+| Decisions | D-03, D-31, D-77, D-123, D-124, D-138, D-147, D-148, D-149 |
+| Related functions – depends on | AMS0010 (entry point); EIMS0170 (API-EIMS-22, own details); LMS0070 (INT-06 leave on the date); UM0060, ADM0010, ADM0030, ADM0040 |
+| Related functions – used by | AMS0030 (submit), AMS0040 (discard); AMS0010 and AMS0130 (needs-action items) |
+
+##### 3.2.2.4 Navigation & prototype reference
+
+**Navigation:** Menu > Attendance > My attendance > a day or "+ Enter attendance" > Attendance entry > Save draft
+
+**Prototype:** `docs/01-ux/mockups/html/scr-ams-02-entry.html` · UX summary `docs/01-ux/ux-summary/scr-ams-02-entry.md`
+
+##### 3.2.2.5 Solution approach
+
+###### 3.2.2.5.1 Design description
+
+The [Save an attendance draft] function lets users work with the following sections / activities:
+
+1. Open an entry
+2. Save a new draft
+3. Save changes to a Draft or Rejected entry
+
+**Open an entry**
+
+1. An existing entry is loaded with its status banner and actions (FR-AMS-016); a new entry starts with the date from the calendar (or blank) and From 09:00 (FR-AMS-010).
+2. Data fetched via [API-AMS-02 : GET /api/ams/v1/attendance-entries/{id} (Purpose : open one own entry with its status, remarks, version and the leave-on-date flag)].
+3. DB entity: [ATTENDANCE]
+4. For a Draft or Rejected entry the service asks LMS whether leave now covers the date (INT-06, one date) and returns `leaveOnDay`; when true the banner says the entry can only be discarded (D-77). If LMS cannot answer, `leaveAvailable` = false and the entry still opens (as AMS0010).
+
+**Save a new draft**
+
+1. Date (required) and, optionally, from and to time; hours shown live (BR-AMS-01).
+2. Saved via [API-AMS-03 : POST /api/ams/v1/attendance-entries (Purpose : create an own entry as Draft, or as Submitted when `submit` is true – AMS0030)] with `submit` = false.
+3. DB entities: [ATTENDANCE], [AUDIT_ENTRY]
+4. Rules (date rules only, FR-AMS-011): VR-AMS-07 date required; VR-AMS-05 profile Approved; VR-AMS-03 not in the future (IST) and not before the date of joining; VR-AMS-01 no other active entry on the date; VR-AMS-04 / BR-CMN-10 no submitted or approved leave on the date (D-149). Times, when given, must be valid times of day in 15-minute steps from 00:00 to 23:45 (VR-AMS-06 format); their order, the minimum and the 12-hour confirmation are checked only on submit.
+
+**Save changes to a Draft or Rejected entry**
+
+1. From and to time can be changed; the date is read only once the entry exists (FR-AMS-015, BR-AMS-05) and is not part of the request.
+2. Saved via [API-AMS-04 : PUT /api/ams/v1/attendance-entries/{id} (Purpose : save the times of an own Draft or Rejected entry, status kept)].
+3. DB entities: [ATTENDANCE], [AUDIT_ENTRY]
+4. Rules: status Draft or Rejected (BR-AMS-02, BR-CMN-05); version; time format as above; no submitted or approved leave on the date (D-149) – an entry whose date has since got leave can only be discarded (AMS0040). A Rejected entry stays Rejected with its remarks until it is resubmitted (D-149).
+
+###### 3.2.2.5.2 Design notes
+
+1. **Owner from the token.** The create request has no Employee Id; the entry belongs to the token's Employee Id. Get, save, submit and discard find the entry by id and owner together; any other id answers 404 AMS-ACC-001 (anchor §6.3, neutral).
+2. **Remote checks before the transaction.** The service reads the own employee details (API-EIMS-22: profile status, date of joining) and asks LMS for leave on the date (INT-06) before it opens the local transaction, in parallel where both are needed, so no database lock is held during a remote call. If EIMS or LMS cannot answer, the save is refused with AMS-SYS-002 or AMS-SYS-003 and a retry message – the checks are never skipped (Part01 §8.2 row 7). Check-then-act across the two databases is closed at approval (OI-P02-02, D-147).
+3. **One active entry per date.** Checked in the service and backed by a database rule on the active entries of an employee and date (PMS-HLD-Part03-M2-AMS); two creates for the same date at the same moment give one entry and one AMS-VAL-005 carrying the existing entry's id for the "Open it" link (FR-AMS-014).
+4. **Rejected stays Rejected (D-149).** The BRD lifecycle has no Rejected → Draft transition (BRD §6.1); saving a Rejected entry keeps its status, remarks and decision fields until it is resubmitted, as EIMS (D-135).
+5. **Concurrency.** Save, submit and discard lock the entry row, then check status and version (AMS-BUS-001, AMS-CON-001); the update raises the version by 1 (anchor §6.1).
+6. **Hours.** Calculated by the service from the saved times (BR-AMS-01); when the times are incomplete the hours are empty.
+
+###### 3.2.2.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  actor U as Employee / Manager
+  participant FE as Shell / AMS package
+  participant GW as API gateway
+  participant A as AMS service
+  participant E as EIMS
+  participant L as LMS
+  participant DB as ams database
+  U->>FE: Save draft (new entry or changes)
+  FE->>GW: POST attendance-entries or PUT attendance-entries/id (CSRF token)
+  GW->>A: Same request (access token, X-Flow-Ref)
+  A->>A: Validate input (date, time format)
+  alt Field errors
+    A-->>FE: 400 with one AMS-VAL code per field
+  else Valid
+    par New entry only
+      A->>E: API-EIMS-22 own details (user token relayed)
+      E-->>A: Profile status, date of joining
+    and Every save
+      A->>L: INT-06 leave on the date (service token)
+      L-->>A: Leave found or none
+    end
+    alt EIMS or LMS not available
+      A-->>FE: 503 AMS-SYS-002 or AMS-SYS-003
+    else Profile not approved, date rule or leave on the date
+      A-->>FE: 400 AMS-VAL code
+    else Checks pass
+      A->>DB: Begin, insert Draft or lock row and check status and version
+      alt Entry exists on the date, status or version changed
+        A->>DB: Rollback
+        A-->>FE: 400 AMS-VAL-005, 422 AMS-BUS-001 or 409 AMS-CON-001
+      else OK
+        A->>DB: Save times, version, audit, commit
+        A-->>FE: 201 or 200 entry with new version
+        FE-->>U: Draft saved.
+      end
+    end
+  end
+```
+
+Cross-service steps (read only):
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call, user token relayed (new entry) | AMS → EIMS | API-EIMS-22 (INT-03) | Read only; required |
+| 2 | Sync call, service token | AMS → LMS | INT-06 leave on the date (LMS0070) | Read only; required; local transaction after the check (XF-06); conflicts left by simultaneous submissions refused at approval (D-147) |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | User → frontend → gateway → AMS | Save draft: POST for a new entry, PUT with the version for an existing one | – |
+| 2 | AMS | Validate date and time format | Errors: 400 per field, nothing saved |
+| 3 | AMS → EIMS (new entry), in parallel with step 4 | Own details (API-EIMS-22) | Profile status, date of joining |
+| 4 | AMS → LMS | Leave on the date (INT-06) | Found or none |
+| 5 | AMS | Dependency, profile, date and leave checks | 503 AMS-SYS-002 / 003, or 400 AMS-VAL code |
+| 6 | AMS → database | Insert the Draft, or lock the row and check status and version | Entry on the date: 400 AMS-VAL-005; changed: 422 AMS-BUS-001 or 409 AMS-CON-001 |
+| 7 | AMS → database | Save times, version, audit; commit | – |
+| 8 | AMS → frontend → user | 201 / 200 with the new version | "Draft saved." |
+
+###### 3.2.2.5.4 Frontend
+
+Only what is not already in the UX summary:
+
+1. One entry component serves new and existing entries; banner and buttons follow `status`, `leaveOnDay` and `isActive` from the response (FR-AMS-016, D-77); the date input is read only once the entry has an id.
+2. Time inputs offer only 15-minute steps from 00:00 to 23:45; hours are calculated live in the browser for display, the service's value is authoritative.
+3. Required, date and time-order checks also run in the browser for quick feedback; the "already exists – Open it" message links to the entry id returned in the error (FR-AMS-014).
+4. Buttons are disabled while a request runs; after a save the entry reloads with its new version; Cancel returns to SCR-AMS-01 without a call.
+
+###### 3.2.2.5.5 Backend
+
+| API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
+| --- | --- | --- | --- | --- | --- | --- |
+| API-AMS-02 | Get my attendance entry | GET /api/ams/v1/attendance-entries/{id} | Open one own entry | – | id, workDate, fromTime, toTime, hours, status, remarks, approvedAt, submittedAt, isActive, leaveOnDay, leaveAvailable, version | Employee, Manager (own) |
+| API-AMS-03 | Create attendance entry | POST /api/ams/v1/attendance-entries | Create an own entry as Draft, or as Submitted when `submit` is true (AMS0030) | workDate, fromTime, toTime, submit, confirmOverTwelveHours | 201 with the entry as API-AMS-02; approverName when submitted | Employee, Manager (own) |
+| API-AMS-04 | Save attendance draft | PUT /api/ams/v1/attendance-entries/{id} | Save the times of an own Draft or Rejected entry; status kept | fromTime, toTime, version | 200 with the entry and the new version | Employee, Manager (own) |
+
+1. One local transaction per command; no events; not retried automatically (anchor §6.1).
+2. The time-format checks of VR-AMS-06 run on every save; required times, order, minimum and the 12-hour confirmation only on submit (FR-AMS-011).
+
+###### 3.2.2.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| ATTENDANCE | C, R, U | Create the Draft (version 1); read the own entry; save times, version + 1; active entry on the date (VR-AMS-01) |
+| AUDIT_ENTRY | C | `created` with the initial values; one entry per changed time |
+
+###### 3.2.2.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| VR-AMS-07 (date for a draft) | UI, API | AMS-VAL-002 | 400 | Required-field message |
+| VR-AMS-03 (future) | UI, API | AMS-VAL-003 | 400 | "Date cannot be in the future" |
+| VR-AMS-03 (before date of joining) | UI, API | AMS-VAL-004 | 400 | Before-joining message (wording OI-P02M2-01) |
+| VR-AMS-01 | API, DB | AMS-VAL-005 | 400 | "Attendance for this date already exists – Open it" (existing entry id in `errors[]`) |
+| VR-AMS-04, BR-CMN-10 | API | AMS-VAL-006 | 400 | "You have leave on <date>" |
+| VR-AMS-06 (format) | UI, API | AMS-VAL-008 | 400 | Time-step message (wording OI-P02M2-01) |
+| VR-AMS-05, BR-CMN-09 | UI, API | AMS-VAL-010 | 400 | "Your profile must be approved before you can enter attendance." |
+| BR-AMS-02, BR-AMS-05, BR-CMN-05 – status no longer Draft or Rejected | API | AMS-BUS-001 | 422 | Action not possible in the current status; refresh |
+| FR-CMN-014 | API | AMS-CON-001 | 409 | Refresh message |
+| Not own or not found | API | AMS-ACC-001 | 404 | "You don't have access to this page." |
+| BRD §4.2 – Admin | Gateway, API | AMS-ACC-002 | 403 | "You don't have access to this page." |
+| – EIMS / LMS unavailable | API | AMS-SYS-002 / AMS-SYS-003 | 503 | "Attendance could not be saved. Please try again." with the reference |
+| – | API | AMS-SYS-001 | 500 | As above |
+
+###### 3.2.2.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-AMS-02 to 04: Employee and Manager route; owner from the token; entry found by id and owner together |
+| Sensitive fields | None (Internal, D-80) |
+| Masking (UI / API response) | Not needed – own data |
+| Encryption (in transit / at rest / field-level) | TLS; encrypted storage |
+| Logging rule | Ids, dates, statuses and field names of validation results; never remarks |
+| Threat review – TB-1 browser → gateway | T: forged save – CSRF token (ADR-004). S: session theft – HttpOnly cookie, idle timeout |
+| Threat review – TB-2 gateway → AMS | E: saving another employee's entry – owner from the token, neutral 404 for any other id. T: lost update – version check under the row lock |
+| Threat review – TB-3 AMS → EIMS, LMS | S: AMS impersonated – relayed user token to EIMS, service token to LMS, network policies (Part01 §9.9). I: only the token's Employee Id and the date are sent to LMS |
+| Threat review – TB-5 AMS → database | R: audit entries in the same transaction (Part03 anchor §2.5). T: a duplicate active entry – database rule on employee and date |
+
+###### 3.2.2.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Entry opened | None | `process` API-AMS-02; steps `loaded`, `leave-read` or `leave-unavailable` | None – read only |
+| Draft created or saved | None (C-05) | `process` API-AMS-03 or API-AMS-04; steps `validated`, `employee-read` (new entry), `leave-checked`, `version-checked` (existing entry), `saved` | ATTENDANCE `created` with initial values, or one entry per changed time; changed_by Employee Id |
+
+###### 3.2.2.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| AMS0020-S01 | New draft without a to time | Positive | FR-AMS-011 | Profile Approved, no entry on 12-Nov | 201 Draft, hours empty; "Draft saved." | API, E2E |
+| AMS0020-S02 | Future date | Negative | VR-AMS-03 | – | 400 AMS-VAL-003 | API |
+| AMS0020-S03 | Before the date of joining | Negative | VR-AMS-03 | Joined 15-Oct | 12-Oct → 400 AMS-VAL-004 | API |
+| AMS0020-S04 | Second entry on a date | Negative | VR-AMS-01, FR-AMS-014 | Active entry on 12-Nov | 400 AMS-VAL-005 with the existing id; link opens it | API, E2E |
+| AMS0020-S05 | Date after a discarded entry | Positive | D-77 | Discarded entry on 12-Nov | New draft on 12-Nov accepted | API |
+| AMS0020-S06 | Leave on the date | Negative | VR-AMS-04, BR-CMN-10 | Approved leave on 12-Nov | 400 AMS-VAL-006 "You have leave on 12-Nov-2026" | API |
+| AMS0020-S07 | Save a Draft whose date now has leave | Negative | D-77, D-149 | Draft on 12-Nov, leave approved afterwards | PUT refused AMS-VAL-006; open shows `leaveOnDay`; only Discard offered | API, E2E |
+| AMS0020-S08 | Save a Rejected entry | Positive | D-149 | Rejected with remarks | 200; status stays Rejected, remarks kept; version + 1 | API |
+| AMS0020-S09 | Save a Submitted entry | Negative | BR-AMS-02 | Submitted | 422 AMS-BUS-001 | API |
+| AMS0020-S10 | Stale version | Concurrency | FR-CMN-014 | Saved in another tab | 409 AMS-CON-001 | API |
+| AMS0020-S11 | Two creates for one date at once | Concurrency | VR-AMS-01 | Two tabs | One 201, one 400 AMS-VAL-005 (database rule) | API |
+| AMS0020-S12 | Another employee's entry id | Negative | FR-UM-015 | Entry of EMP0002 | 404 AMS-ACC-001; refused entry in the activity log | API |
+| AMS0020-S13 | LMS unavailable | Failure | Part01 §8.2 row 7 | LMS down | 503 AMS-SYS-003; nothing saved | API |
+| AMS0020-S14 | Profile not approved | Negative | VR-AMS-05 | Profile Submitted | 400 AMS-VAL-010 | API |
+
+##### 3.2.2.6 Notes, issues & assumptions
+
+1. Note: the database rule for one active entry per employee and date and the soft-delete column are defined in PMS-HLD-Part03-M2-AMS-Datamodel.
+2. Open item OI-P02M2-01: the BRD and UX give no message text for VR-AMS-03 "before the date of joining" and VR-AMS-06 "15-minute steps"; the screen controls normally prevent the second; wording to be confirmed at the set consistency check.
+
+#### 3.2.3 AMS0030 – Submit or resubmit attendance (Module: AMS, Approved)
+
+##### 3.2.3.1 Purpose, trigger and conditions
+
+The employee submits a new or Draft entry, or resubmits a Rejected one, for approval (FR-AMS-012, 013, 016).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | "Submit for approval" on SCR-AMS-02 |
+| Pre-conditions | Own profile Approved; new entry, or own entry in Draft or Rejected with the loaded version; all rules pass (VR-AMS-01 to 07); above 12 hours the times are confirmed (BR-AMS-03) |
+| Post-conditions | Times saved and status Submitted in one transaction; submission time set; decision fields of an earlier rejection or reopen cleared on the record (kept in the audit, D-123 (5)); version + 1; item for the approver (AMS0130); "Attendance for <date> submitted to <approver>." No event |
+
+##### 3.2.3.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Employee | Read-write (own) | Own entries from the token |
+| Manager | Read-write (own) | As Employee; never approves own attendance (BR-CMN-08) |
+| Admin | None – route refused (AMS-ACC-002) | – |
+
+##### 3.2.3.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-AMS-012, 013, 014, 016; NOT-AMS-02 |
+| BRD business / validation rules | VR-AMS-01 to 07; BR-AMS-01, 02, 03; BR-CMN-01, 02, 04, 08, 09, 10 |
+| BRD NFRs | NFR-01, NFR-03, NFR-05, NFR-06 |
+| UX | UJ-AMS-01, UJ-AMS-02; SCR-AMS-02; PT-02 (Part01 §14) |
+| Decisions | D-03, D-31, D-77, D-123, D-138, D-147, D-149 |
+| Related functions – depends on | AMS0020 (open, shared checks); EIMS0170 (API-EIMS-22), EIMS0180 (API-EIMS-24 approver name); LMS0070 (INT-06); UM0060, ADM0010, ADM0030, ADM0040 |
+| Related functions – used by | AMS0050 (pending list), AMS0060, AMS0070 (decision); AMS0130 (inbox item and count) |
+
+##### 3.2.3.4 Navigation & prototype reference
+
+**Navigation:** Menu > Attendance > My attendance > a day > Attendance entry > Submit for approval
+
+**Prototype:** `docs/01-ux/mockups/html/scr-ams-02-entry.html` · UX summary `docs/01-ux/ux-summary/scr-ams-02-entry.md`
+
+##### 3.2.3.5 Solution approach
+
+###### 3.2.3.5.1 Design description
+
+The [Submit or resubmit attendance] function covers one activity:
+
+1. Submit with all rules
+
+**Submit with all rules**
+
+1. Validates the whole entry, saves it and sets the status Submitted in one step; on errors the fields are highlighted and nothing changes (FR-AMS-012, 014). Above 12 hours the screen asks "Over 12 hours – please confirm the times." and sends the confirmation with the submit (FR-AMS-013).
+2. Saved via [API-AMS-03 : POST /api/ams/v1/attendance-entries (Purpose : create and submit a new entry when `submit` is true)] for a new entry, or [API-AMS-05 : POST /api/ams/v1/attendance-entries/{id}/submit (Purpose : save and submit an own Draft or Rejected entry)] for an existing one.
+3. DB entities: [ATTENDANCE], [AUDIT_ENTRY]
+4. Rules: VR-AMS-07 date, from and to required; VR-AMS-02 to after from on the same day; VR-AMS-06 15-minute steps, minimum 0.25 h; VR-AMS-03 and VR-AMS-05 re-checked against the current employee details (the date of joining may have moved, XF-07); VR-AMS-01; VR-AMS-04 / BR-CMN-10 through INT-06; BR-AMS-03 – hours above 12 need `confirmOverTwelveHours` = true (D-149); status Draft or Rejected (BR-AMS-02, BR-CMN-04).
+
+###### 3.2.3.5.2 Design notes
+
+1. **Save and submit in one command.** The submit carries the times, so what is validated is exactly what is submitted, as EIMS (D-135); a new entry is created and submitted in one transaction (`submit` = true), so a failure never leaves an unwanted Draft (D-149).
+2. **Remote reads before the transaction, in parallel.** Own employee details (API-EIMS-22: profile status, date of joining), the approver name for the message (API-EIMS-24 for the own Employee Id, user token relayed) and leave on the date (INT-06, service token). Any of them failing refuses the submit with AMS-SYS-002 or AMS-SYS-003; nothing is skipped.
+3. **Waiting item without approver (D-123 (5)).** The approver is only shown, never stored: on submit the decision fields of an earlier rejection or reopen are cleared on the record and remain in the audit history; the approver is resolved from the current Manager Id whenever the item is listed or decided (XF-08).
+4. **Over 12 hours (D-149).** Enforced by the service, so the rule holds for any client; drafts are never blocked.
+5. **Check-then-act.** A leave request submitted in the same moment can pass the LMS-side check; the conflict is refused when either record is approved (OI-P02-02, D-147).
+6. **No withdrawal.** A Submitted entry is read only for the owner (BR-AMS-02, D-31); only the approver's reject returns it.
+
+###### 3.2.3.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  actor U as Employee / Manager
+  participant FE as Shell / AMS package
+  participant GW as API gateway
+  participant A as AMS service
+  participant E as EIMS
+  participant L as LMS
+  participant DB as ams database
+  U->>FE: Submit for approval (confirm if over 12 hours)
+  FE->>GW: POST attendance-entries with submit, or POST attendance-entries/id/submit (CSRF token)
+  GW->>A: Same request (access token, X-Flow-Ref)
+  A->>A: Validate all fields (VR-AMS-02, 06, 07, BR-AMS-03)
+  alt Field errors
+    A-->>FE: 400 with one AMS-VAL code per field
+  else Valid
+    par Own details and approver
+      A->>E: API-EIMS-22 and API-EIMS-24 for the own Employee Id (user token relayed)
+      E-->>A: Profile status, date of joining, approver name
+    and Leave on the date
+      A->>L: INT-06 leave on the date (service token)
+      L-->>A: Leave found or none
+    end
+    alt EIMS or LMS not available
+      A-->>FE: 503 AMS-SYS-002 or AMS-SYS-003
+    else Profile, date or leave rule fails
+      A-->>FE: 400 AMS-VAL code
+    else Checks pass
+      A->>DB: Begin, insert or lock row, check entry on the date, status and version
+      alt Changed or duplicate
+        A->>DB: Rollback
+        A-->>FE: 400 AMS-VAL-005, 422 AMS-BUS-001 or 409 AMS-CON-001
+      else OK
+        A->>DB: Times, status Submitted, submitted time, clear decision fields, version, audit, commit
+        A-->>FE: 200 or 201 entry, approverName, new version
+        FE-->>U: Attendance for date submitted to approver
+      end
+    end
+  end
+```
+
+Cross-service steps (read only):
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call, user token relayed | AMS → EIMS | API-EIMS-22 (INT-03), API-EIMS-24 (INT-04) | Read only; required |
+| 2 | Sync call, service token | AMS → LMS | INT-06 leave on the date (LMS0070) | Read only; required; conflicts from simultaneous submissions refused at approval (D-147) |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | User → frontend → gateway → AMS | Submit: POST with `submit` for a new entry, or POST …/submit with the times, confirmation and version | – |
+| 2 | AMS | Validate all fields and the 12-hour confirmation | Errors: 400 per field, nothing changed |
+| 3 | AMS → EIMS, in parallel with step 4 | Own details and approver (API-EIMS-22, 24) | Profile status, date of joining, approver name |
+| 4 | AMS → LMS | Leave on the date (INT-06) | Found or none |
+| 5 | AMS | Dependency, profile, date and leave checks | 503 AMS-SYS-002 / 003, or 400 AMS-VAL code |
+| 6 | AMS → database | Insert, or lock the row; check entry on the date, status and version | 400 AMS-VAL-005, 422 AMS-BUS-001 or 409 AMS-CON-001 |
+| 7 | AMS → database | Times, status Submitted, submitted time, decision fields cleared, version, audit; commit | – |
+| 8 | AMS → frontend → user | 200 / 201 with approverName and the new version | "Attendance for <date> submitted to <approver>." |
+
+###### 3.2.3.5.4 Frontend
+
+Only what is not already in the UX summary:
+
+1. The "Confirm over 12 hours" checkbox appears when the calculated hours exceed 12 and its value is sent as `confirmOverTwelveHours`; Submit stays disabled until it is ticked (FR-AMS-013).
+2. After success the app returns to SCR-AMS-01, which reloads the month and shows the message as a toast.
+
+###### 3.2.3.5.5 Backend
+
+| API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
+| --- | --- | --- | --- | --- | --- | --- |
+| API-AMS-03 | Create attendance entry (with `submit` = true) | POST /api/ams/v1/attendance-entries | Create and submit a new own entry in one transaction | workDate, fromTime, toTime, submit, confirmOverTwelveHours | 201 entry with status SUBMITTED, approverName, version 1 | Employee, Manager (own) |
+| API-AMS-05 | Submit attendance entry | POST /api/ams/v1/attendance-entries/{id}/submit | Save and submit an own Draft or Rejected entry | fromTime, toTime, confirmOverTwelveHours, version | 200 entry with status SUBMITTED, approverName, new version | Employee, Manager (own) |
+
+One local transaction; no events (the hand-over starts only at approval); not retried automatically.
+
+###### 3.2.3.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| ATTENDANCE | C, R, U | Create and submit, or update times, status SUBMITTED, submission time, decision fields cleared, version + 1 |
+| AUDIT_ENTRY | C | `created` with initial values, or changed times; `status` old → SUBMITTED; cleared decision fields |
+
+###### 3.2.3.5.7 Validation & error handling
+
+As AMS0020 (AMS-VAL-002 to 006, 010; AMS-BUS-001; AMS-CON-001; AMS-ACC-001, 002; AMS-SYS-001 to 003), plus:
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| VR-AMS-07 (date, from and to to submit) | UI, API | AMS-VAL-002 | 400 | Required-field message |
+| VR-AMS-02 | UI, API | AMS-VAL-007 | 400 | "To time must be after From time" |
+| VR-AMS-06 (steps, minimum 0.25 h) | UI, API | AMS-VAL-008 | 400 | Time-step message (wording OI-P02M2-01) |
+| BR-AMS-03 | UI, API | AMS-VAL-009 | 400 | "Over 12 hours – please confirm the times." |
+| – EIMS / LMS unavailable | API | AMS-SYS-002 / AMS-SYS-003 | 503 | "Attendance could not be saved. Please try again." with the reference |
+
+###### 3.2.3.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-AMS-03, 05: Employee and Manager route; owner from the token |
+| Sensitive fields | None (Internal, D-80) |
+| Masking (UI / API response) | Not needed – own data; the approver name only |
+| Encryption (in transit / at rest / field-level) | TLS; encrypted storage |
+| Logging rule | Ids, dates, statuses, field names of validation results; never remarks |
+| Threat review – TB-1 browser → gateway | T: forged submit – CSRF token |
+| Threat review – TB-2 gateway → AMS | E: submitting for someone else or choosing the approver – owner from the token, approver never taken from the request or stored on submit (BR-CMN-01, 08). T: lost update – version check |
+| Threat review – TB-3 AMS → EIMS, LMS | S: as AMS0020. I: EIMS returns only the own details and approver; LMS receives only the Employee Id and date |
+| Threat review – TB-5 AMS → database | R: audit of times and status in the same transaction |
+
+###### 3.2.3.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Entry submitted or resubmitted | None (C-05); NOT-AMS-02 is the approver's inbox item (AMS0130) | `process` API-AMS-03 or API-AMS-05; steps `validated`, `employee-read`, `approver-resolved`, `leave-checked`, `version-checked`, `submitted` | `created` or changed times; `status` old → SUBMITTED; cleared approver, decision time and remarks; changed_by Employee Id |
+
+###### 3.2.3.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| AMS0030-S01 | New entry submitted directly | Positive | FR-AMS-012 | No entry on 12-Nov; 09:00–17:30 | 201 Submitted, hours 8.50; message names the manager; item in the manager's inbox | API, E2E |
+| AMS0030-S02 | Draft submitted | Positive | FR-AMS-012 | Draft | 200 Submitted; version + 1 | API |
+| AMS0030-S03 | Rejected entry resubmitted | Positive | BR-CMN-04, FR-AMS-016 | Rejected with remarks | 200 Submitted; decision fields cleared, kept in the audit | API |
+| AMS0030-S04 | To before from | Negative | VR-AMS-02 | 17:00 to 09:00 | 400 AMS-VAL-007 | API |
+| AMS0030-S05 | Missing to time | Negative | VR-AMS-07 | Draft without to time | 400 AMS-VAL-002 at To | API |
+| AMS0030-S06 | Over 12 hours without confirmation | Negative | BR-AMS-03, FR-AMS-013 | 07:00 to 20:00 | 400 AMS-VAL-009; with confirmation 200 Submitted | API, E2E |
+| AMS0030-S07 | Leave on the date | Negative | VR-AMS-04 | Submitted leave on 12-Nov | 400 AMS-VAL-006 | API |
+| AMS0030-S08 | Date of joining moved after the draft | Negative | VR-AMS-03, XF-07 | Draft on 12-Oct; joining date changed to 15-Oct | 400 AMS-VAL-004 | API |
+| AMS0030-S09 | Submit a Submitted entry | Negative | BR-AMS-02 | Submitted | 422 AMS-BUS-001 | API |
+| AMS0030-S10 | Top-level employee submits | Edge | BR-CMN-01 | No manager | Message names the administrator; item in the Admin's inbox | API |
+| AMS0030-S11 | EIMS unavailable | Failure | Part01 §8.5 | EIMS down | 503 AMS-SYS-002; nothing changed | API |
+| AMS0030-S12 | Evening peak | Performance | NFR-01, PT-02 | 30 users, 450 submits at 2× | Service p95 ≤ 500 ms | Performance |
+
+##### 3.2.3.6 Notes, issues & assumptions
+
+1. Note: the approver name is shown only; the approver is resolved again when the item is listed (AMS0050, AMS0130) and decided (AMS0060, AMS0070).
+
+#### 3.2.4 AMS0040 – Discard a Draft or Rejected entry (Module: AMS, Approved)
+
+##### 3.2.4.1 Purpose, trigger and conditions
+
+The owner removes a Draft or Rejected entry they created by mistake, for a day they did not work, or that now clashes with leave; the entry is kept inactive and the date becomes free (FR-AMS-017, D-77).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | "Discard" on SCR-AMS-02 (also offered for a "Leave on this day – discard" entry), confirmed in the dialog |
+| Pre-conditions | Own active entry in Draft or Rejected; the loaded version |
+| Post-conditions | `is_active` = false, status kept; version + 1; the entry leaves calendar, list, tiles and to-do items; the date can be entered again; for a weekday up to yesterday it shows as Missing; "Attendance for <date> discarded." No event – a Rejected entry has no non-voided salary record (a reopen already voided it, BR-CMN-15) |
+
+##### 3.2.4.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Employee | Read-write (own) | Own entries from the token |
+| Manager | Read-write (own) | As Employee |
+| Admin | None – route refused (AMS-ACC-002) | – |
+
+##### 3.2.4.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-AMS-007, 017 |
+| BRD business / validation rules | BR-AMS-04; BR-CMN-06, 15, 19 |
+| BRD NFRs | NFR-05, NFR-06 |
+| UX | UJ-AMS-01, UJ-AMS-02; SCR-AMS-02 (dialog), SCR-AMS-01 |
+| Decisions | D-77, D-105, D-124, D-149 |
+| Related functions – depends on | AMS0020 (open entry); UM0060, ADM0010, ADM0030, ADM0040 |
+| Related functions – used by | AMS0010, AMS0130 (date missing again) |
+
+##### 3.2.4.4 Navigation & prototype reference
+
+**Navigation:** Menu > Attendance > My attendance > a Draft or Rejected day > Attendance entry > Discard
+
+**Prototype:** `docs/01-ux/mockups/html/scr-ams-02-entry.html` · UX summary `docs/01-ux/ux-summary/scr-ams-02-entry.md`
+
+##### 3.2.4.5 Solution approach
+
+###### 3.2.4.5.1 Design description
+
+The [Discard a Draft or Rejected entry] function covers one activity:
+
+1. Discard after confirmation
+
+**Discard after confirmation**
+
+1. The confirmation dialog (anchor §6.5) names the date; on confirm the entry is marked inactive with its status kept (BRD §6.1).
+2. Saved via [API-AMS-06 : POST /api/ams/v1/attendance-entries/{id}/discard (Purpose : soft-delete an own Draft or Rejected entry)].
+3. DB entities: [ATTENDANCE], [AUDIT_ENTRY]
+4. Rules: BR-AMS-04 – only Draft or Rejected, only by the owner; Submitted and Approved cannot be discarded (BR-AMS-02, BR-CMN-05); version.
+
+###### 3.2.4.5.2 Design notes
+
+1. **No remote call (D-149).** Discard needs neither EIMS nor LMS: the owner, status and version are all in ams, so it works while LMS is down – the way out of a "Leave on this day – discard" entry.
+2. **Soft delete.** No DELETE method and no physical delete (anchor §6.1, BR-CMN-06); the database rule for one active entry per date ignores inactive rows, so the date is free at once (PMS-HLD-Part03-M2-AMS).
+3. **Concurrency.** Row lock, status and version checks as AMS0020; a discard racing a submit in another tab leaves exactly one of the two (AMS-BUS-001 or AMS-CON-001 for the other).
+
+###### 3.2.4.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  actor U as Employee / Manager
+  participant FE as Shell / AMS package
+  participant GW as API gateway
+  participant A as AMS service
+  participant DB as ams database
+  U->>FE: Discard, then confirm
+  FE->>GW: POST attendance-entries/id/discard (version, CSRF token)
+  GW->>A: Same request (access token, X-Flow-Ref)
+  A->>DB: Begin, lock own entry, check status and version
+  alt Not own or not found
+    A-->>FE: 404 AMS-ACC-001
+  else Status not Draft or Rejected, or version changed
+    A->>DB: Rollback
+    A-->>FE: 422 AMS-BUS-001 or 409 AMS-CON-001
+  else OK
+    A->>DB: Inactive, version, audit, commit
+    A-->>FE: 200 entry, new version
+    FE-->>U: Attendance for date discarded
+  end
+```
+
+Single-service synchronous command: no cross-service or asynchronous steps.
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | User → frontend → gateway → AMS | Discard with the version, after confirmation | – |
+| 2 | AMS → database | Begin, lock the own entry, check status and version | Not own: 404 AMS-ACC-001; changed: 422 AMS-BUS-001 or 409 AMS-CON-001 |
+| 3 | AMS → database | Set inactive, version + 1, audit; commit | – |
+| 4 | AMS → frontend → user | 200 | "Attendance for <date> discarded." |
+
+###### 3.2.4.5.4 Frontend
+
+Only what is not already in the UX summary:
+
+1. Discard is shown only for an own active Draft or Rejected entry; after success the app returns to SCR-AMS-01, which reloads the month.
+
+###### 3.2.4.5.5 Backend
+
+| API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
+| --- | --- | --- | --- | --- | --- | --- |
+| API-AMS-06 | Discard attendance entry | POST /api/ams/v1/attendance-entries/{id}/discard | Soft-delete an own Draft or Rejected entry | version | 200 entry with isActive false and the new version | Employee, Manager (own) |
+
+One local transaction; no events; not retried automatically.
+
+###### 3.2.4.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| ATTENDANCE | R, soft-D | Lock the own entry; `is_active` = false, status kept, version + 1 |
+| AUDIT_ENTRY | C | `is_active` true → false |
+
+###### 3.2.4.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| BR-AMS-04, BR-AMS-02, BR-CMN-05 | UI, API | AMS-BUS-001 | 422 | Action not possible in the current status; refresh |
+| FR-CMN-014 | API | AMS-CON-001 | 409 | Refresh message |
+| Not own or not found | API | AMS-ACC-001 | 404 | "You don't have access to this page." |
+| BRD §4.2 – Admin | Gateway, API | AMS-ACC-002 | 403 | "You don't have access to this page." |
+| – | API | AMS-SYS-001 | 500 | Generic message with the reference |
+
+###### 3.2.4.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-AMS-06: Employee and Manager route; owner from the token |
+| Sensitive fields | None (Internal, D-80) |
+| Masking (UI / API response) | Not needed |
+| Encryption (in transit / at rest / field-level) | TLS; encrypted storage |
+| Logging rule | Id, date and status only |
+| Threat review – TB-1 browser → gateway | T: forged discard – CSRF token |
+| Threat review – TB-2 gateway → AMS | E: discarding another employee's entry or a Submitted / Approved one – owner from the token, status check under the row lock |
+| Threat review – TB-5 AMS → database | R: `is_active` audited in the same transaction; nothing physically deleted (BR-CMN-06) |
+
+###### 3.2.4.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Entry discarded | None (C-05) | `process` API-AMS-06; steps `version-checked`, `discarded` | `is_active` true → false; changed_by Employee Id |
+
+###### 3.2.4.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| AMS0040-S01 | Discard a Draft | Positive | FR-AMS-017 | Draft on 12-Nov | 200 inactive, status Draft kept; day shows Missing; a new entry on 12-Nov is accepted | API, E2E |
+| AMS0040-S02 | Discard a reopened entry for a day not worked | Positive | FR-AMS-017, BR-CMN-15 | Rejected after reopen; salary record Voided | 200 inactive; no event; no salary record generated | API |
+| AMS0040-S03 | Discard an entry flagged "Leave on this day" while LMS is down | Edge | FR-AMS-007, D-149 | Draft on a leave date; LMS down | 200 inactive | API |
+| AMS0040-S04 | Discard a Submitted entry | Negative | BR-AMS-04 | Submitted | 422 AMS-BUS-001 | API |
+| AMS0040-S05 | Discard an Approved entry | Negative | BR-CMN-05 | Approved | 422 AMS-BUS-001 | API |
+| AMS0040-S06 | Discard after the entry was submitted in another tab | Concurrency | FR-CMN-014 | Version 2 loaded, now 3 | 409 AMS-CON-001 | API |
+| AMS0040-S07 | Another employee's entry | Negative | FR-UM-015 | Entry of EMP0002 | 404 AMS-ACC-001 | API |
+
+##### 3.2.4.6 Notes, issues & assumptions
+
+1. Note: a discarded entry cannot be restored; the owner enters the date again (D-77).
