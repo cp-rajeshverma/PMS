@@ -18,6 +18,7 @@ Date: November 2026
 | 1.0 | 0.4 | 23-Nov-2026 | Rajesh Verma | Draft of §9 (open items OI-P03-01 to 03, OI-P02-02 data-side options; items brought forward from Part02 and Part01a); all sections drafted (D-129) |
 | 1.0 | 0.5 | 24-Nov-2026 | Rajesh Verma | EIMS module data model written: §2.1 references, §2.3 note on business-key references inside one database, §3.1 M1-EIMS v1.0 rev 0.5, §3.2 EMPLOYEE, PROFILE_CHANGE_REQUEST and EMPLOYEE_ID_COUNTER Approved, §6 hourly wage rate row, §9.2 EIMS items (D-140 to D-144) |
 | 1.0 | 0.6 | 03-Dec-2026 | Rajesh Verma | From PMS-HLD-Part02-M2-AMS v1.0 rev 0.10 (D-147, D-153, D-156): §2.2 and §5 no in-memory copies of employee and approver details – read on every request (OI-P03-03); §3.2 JOB_LOCK (ams) holds the outbox-relay lease and the JOB-AMS-01 lock; §5 and §9.1 OI-P02-02 settled by a re-check at approval; §9.1 OI-P03-03 settled; §9.2 rows aligned |
+| 1.0 | 0.7 | 03-Dec-2026 | Rajesh Verma | AMS module data model written: §2.1 references, §3.1 M2-AMS v1.0 rev 0.5, §3.2 ATTENDANCE, OUTBOX_EVENT and JOB_LOCK (ams) Approved, JOB_LOCK (sms) follows the AMS layout and lease rule, §9.2 AMS row (D-157 to D-161) |
 
 ### 1.2 Review and approval
 
@@ -55,7 +56,7 @@ Reading rules:
 | 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.6 | Principles and patterns catalogue (group DATA); ADR register |
 | 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.4 and PMS-HLD-Part02-M1-EIMS to M4-SMS-Functional (planned) | Functional design: function index, cross-module flows XF-01 to XF-09, API, event and audit conventions (§6) |
 | 4 | PMS-HLD-Part02-M5-SUP-Functional (planned) | Supporting modules (UM, AUTH, ADM) |
-| 5 | PMS-HLD-Part03-M1-EIMS-Datamodel v1.0 rev 0.5; PMS-HLD-Part03-M2-AMS to M4-SMS-Datamodel (planned) | Module data models (entity definitions) |
+| 5 | PMS-HLD-Part03-M1-EIMS-Datamodel v1.0 rev 0.5; PMS-HLD-Part03-M2-AMS-Datamodel v1.0 rev 0.5; PMS-HLD-Part03-M3-LMS and M4-SMS-Datamodel (planned) | Module data models (entity definitions) |
 | 6 | PMS-HLD-Part03-M5-SUP-Datamodel (planned) | Supporting-module data model (need basis) |
 | 7 | Contracts (`contracts/openapi`, `contracts/events`) | API and event schemas |
 
@@ -135,7 +136,7 @@ Index `ix_audit_entry_record (record_type, record_id, changed_at)` serves the hi
 | Module | Document | Service / database | Version | Status |
 | --- | --- | --- | --- | --- |
 | EIMS | PMS-HLD-Part03-M1-EIMS-Datamodel | EIMS service / eims | v1.0 rev 0.5 | In review – all sections reviewed (D-140 to D-144); final approval at the Stage 3 gate |
-| AMS | PMS-HLD-Part03-M2-AMS-Datamodel | AMS service / ams | – | Not started |
+| AMS | PMS-HLD-Part03-M2-AMS-Datamodel | AMS service / ams | v1.0 rev 0.5 | In review – all sections reviewed (D-157 to D-161); final approval at the Stage 3 gate |
 | LMS | PMS-HLD-Part03-M3-LMS-Datamodel | LMS service / lms | – | Not started |
 | SMS | PMS-HLD-Part03-M4-SMS-Datamodel | SMS service / sms | – | Not started |
 | SUP (UM, AUTH, ADM) | PMS-HLD-Part03-M5-SUP-Datamodel | Identity provider (need basis); common audit entry §2.5 | – | Not started |
@@ -152,7 +153,7 @@ Status "Not started" with document section "Module document (planned)" until the
 | --- | --- | --- | --- | --- | --- |
 | 1 | EMPLOYEE | PMS-HLD-Part03-M1-EIMS §3.1 | EIMS | Master | Approved (D-141) |
 | 2 | PROFILE_CHANGE_REQUEST | PMS-HLD-Part03-M1-EIMS §3.2 | EIMS | Transaction | Approved (D-142) |
-| 3 | ATTENDANCE | PMS-HLD-Part03-M2-AMS – Module document (planned) | AMS | Transaction | Not started |
+| 3 | ATTENDANCE | PMS-HLD-Part03-M2-AMS §3.1 | AMS | Transaction | Approved |
 | 4 | LEAVE_REQUEST | PMS-HLD-Part03-M3-LMS – Module document (planned) | LMS | Transaction | Not started |
 | 5 | SALARY_RECORD | PMS-HLD-Part03-M4-SMS – Module document (planned) | SMS | Transaction | Not started |
 
@@ -162,13 +163,13 @@ Status "Not started" with document section "Module document (planned)" until the
 | --- | --- | --- | --- | --- | --- |
 | 6 | AUDIT_ENTRY | This anchor §2.5 (structure); each module document lists what it audits (EIMS: PMS-HLD-Part03-M1-EIMS §3.3.2) | EIMS, AMS, LMS, SMS (one table in each database) | History | Draft (§2.5) |
 | 7 | EMPLOYEE_ID_COUNTER | PMS-HLD-Part03-M1-EIMS §3.3.1 | EIMS | Control – one row, last Employee Id number issued (§2.3) | Approved (D-143) |
-| 8 | OUTBOX_EVENT | PMS-HLD-Part03-M2-AMS – Module document (planned) | AMS | Log – events written with the status change, published by AMS0090; sent rows kept 90 days (§7) | Not started |
-| 9 | JOB_LOCK (ams) | PMS-HLD-Part03-M2-AMS – Module document (planned) | AMS | Control – two rows: the outbox-relay lease (one active publisher, AMS0090) and the JOB-AMS-01 lock (one clean-up run at a time) (D-153) | Not started |
+| 8 | OUTBOX_EVENT | PMS-HLD-Part03-M2-AMS §3.2 | AMS | Log – events written with the status change, published by AMS0090; sent rows kept 90 days (§7) | Approved |
+| 9 | JOB_LOCK (ams) | PMS-HLD-Part03-M2-AMS §3.3 | AMS | Control – two rows: the outbox-relay lease (one active publisher, AMS0090) and the JOB-AMS-01 lock (one clean-up run at a time) (D-153) | Approved |
 | 10 | ATTENDANCE_APPLIED_VERSION | PMS-HLD-Part03-M4-SMS – Module document (planned) | SMS | Control – one row per attendance id with the last applied version; its row lock serialises two SMS instances on one attendance (Part02 §6.2) | Not started |
 | 11 | PROCESSED_EVENT | PMS-HLD-Part03-M4-SMS – Module document (planned) | SMS | Log – one row per consumed event id (unique), kept 90 days (§7) | Not started |
 | 12 | RECONCILIATION_RUN | PMS-HLD-Part03-M4-SMS – Module document (planned) | SMS | Log – one row per nightly run: start, end, result, counts, flow reference; last run on the Admin dashboard (SMS0120) | Not started |
 | 13 | RECONCILIATION_MISMATCH | PMS-HLD-Part03-M4-SMS – Module document (planned) | SMS | Log – one row per mismatch found by a run (FR-SMS-044), linked to the run | Not started |
-| 14 | JOB_LOCK (sms) | PMS-HLD-Part03-M4-SMS – Module document (planned) | SMS | Control – one run at a time of JOB-CMN-01 (Part01 §8.3) | Not started |
+| 14 | JOB_LOCK (sms) | PMS-HLD-Part03-M4-SMS – Module document (planned) | SMS | Control – one run at a time of JOB-CMN-01 (Part01 §8.3); same layout and lease rule as JOB_LOCK (ams) (PMS-HLD-Part03-M2-AMS §3.3, D-160) | Not started |
 
 User accounts, credentials, roles, sessions and security events are held by the identity provider and are not PMS entities (§2.2); PMS-HLD-Part03-M5-SUP records the need-basis result.
 
@@ -330,3 +331,4 @@ Not in the template; records how this anchor settled the items handed over (as P
 | Identity-provider data | ADR-003; BRD M5-SUP §11.1 | Not PMS entities – §2.2, §6; need-basis result in PMS-HLD-Part03-M5-SUP |
 | Replicated read copies | Part01 §12 | None; no in-memory copies either (§2.2, §5, D-147) |
 | EIMS module data model | PMS-HLD-Part03-M1-EIMS (D-140 to D-144) | EMPLOYEE, PROFILE_CHANGE_REQUEST, EMPLOYEE_ID_COUNTER defined; backstops for email, the one active top-level employee and the one open change request; business-key references inside eims (§2.3 note); EIMS audit list; OI-P02M1-01 data side settled without a column; new open item OI-P03M1-01 (email length in the BRD, set consistency check) |
+| AMS module data model | PMS-HLD-Part03-M2-AMS (D-157 to D-161) | ATTENDANCE (generated hours, reopened flag, one active entry per employee and date as a partial unique index, time and status checks), OUTBOX_EVENT (event id as key, identity sequence, foreign key to ATTENDANCE, partial index on unsent rows) and JOB_LOCK (two lease rows on the database clock, pattern for SMS) defined; audit list as EIMS; no new open item |

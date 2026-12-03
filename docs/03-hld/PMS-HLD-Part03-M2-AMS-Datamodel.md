@@ -16,13 +16,14 @@ Date: December 2026
 | 1.0 | 0.2 | 03-Dec-2026 | Rajesh Verma | §3.1 ATTENDANCE drafted: 18 columns with generated hours and the reopened flag, partial unique key on employee and work date for active rows, time and status checks, no further index, classification (D-158) |
 | 1.0 | 0.3 | 03-Dec-2026 | Rajesh Verma | §3.2 OUTBOX_EVENT drafted: event id as key, identity sequence for the write order, foreign key to ATTENDANCE, envelope as jsonb, sent time, partial index on unsent rows, no attempt columns (D-159) |
 | 1.0 | 0.4 | 03-Dec-2026 | Rajesh Verma | §3.3 JOB_LOCK (two lease rows, conditional-update lease on the database clock, pattern for SMS) and the AMS audit list drafted; PMS-HLD-Part02-M2-AMS audit columns aligned with the list (rev 0.11) (D-160) |
+| 1.0 | 0.5 | 03-Dec-2026 | Rajesh Verma | §4 ER diagram, §5 volumetrics, §6 sample data (entry to re-approval after a reopen), open items (none) and items brought forward drafted; all sections drafted (D-161) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 03-Dec-2026 | §1–§2 approved (D-157); §3.1 ATTENDANCE approved (D-158); §3.2 OUTBOX_EVENT approved (D-159); §3.3 JOB_LOCK and audit list approved (D-160) |
-| Product owner | Rajesh Verma | 03-Dec-2026 | §1–§2 approved (D-157); §3.1 ATTENDANCE approved (D-158); §3.2 OUTBOX_EVENT approved (D-159); §3.3 JOB_LOCK and audit list approved (D-160) |
+| Architect | Rajesh Verma (Enterprise Architect) | 03-Dec-2026 | §1–§2 approved (D-157); §3.1 ATTENDANCE approved (D-158); §3.2 OUTBOX_EVENT approved (D-159); §3.3 JOB_LOCK and audit list approved (D-160); §4–§6 approved, all sections reviewed (D-161) – final approval with the HLD set at the Stage 3 gate |
+| Product owner | Rajesh Verma | 03-Dec-2026 | §1–§2 approved (D-157); §3.1 ATTENDANCE approved (D-158); §3.2 OUTBOX_EVENT approved (D-159); §3.3 JOB_LOCK and audit list approved (D-160); §4–§6 approved, all sections reviewed (D-161) – final approval with the HLD set at the Stage 3 gate |
 | Data / DB lead | | | |
 | Dev lead | | | |
 
@@ -229,3 +230,131 @@ AUDIT_ENTRY is defined in the anchor §2.5 and not repeated. AMS writes the entr
 | ATTENDANCE | id | is_active | Discard (API-AMS-06) | true → false |
 
 Not audited (D-160): id and employee_id (never change); work_date after creation (never changes, BR-AMS-05); hours (generated from the audited times); approver_id, approved_at and submitted_at – the entry's `changed_by` and `changed_at` record who decided or submitted and when; reopened – a reopen is the `status` entry APPROVED → REJECTED with its remarks; the common columns created_by to row_version; OUTBOX_EVENT (a log, its own sent time) and JOB_LOCK (control). The history of one attendance is extracted by `ix_audit_entry_record` (anchor §2.5, ADM0020).
+
+## 4. ER diagram
+
+AMS entities with their keys and main columns (full column lists in §3); entities of other services are stubs with the key that links them to AMS. Dotted lines are references without a foreign key (anchor §2.2).
+
+```mermaid
+erDiagram
+  ATTENDANCE ||--o{ OUTBOX_EVENT : "has events (subject_id)"
+  ATTENDANCE ||..o{ AUDIT_ENTRY : "is recorded by"
+  EMPLOYEE ||..o{ ATTENDANCE : "owns (employee_id, eims)"
+  ATTENDANCE ||..o{ SALARY_RECORD : "is paid by (attendance_id, sms)"
+  ATTENDANCE {
+    uuid id PK
+    varchar employee_id UK "with work_date, active rows"
+    date work_date UK "IST date, never changed"
+    time from_time "15-minute steps"
+    time to_time "after from_time"
+    numeric hours "generated"
+    varchar status "DRAFT SUBMITTED APPROVED REJECTED"
+    timestamptz submitted_at
+    boolean reopened "true only while REJECTED"
+    varchar approver_id "set only with a decision"
+    boolean is_active "false after discard"
+    integer row_version "event subject version"
+  }
+  OUTBOX_EVENT {
+    uuid id PK "event id"
+    bigint seq UK "write order"
+    varchar event_type "approved or reopened"
+    uuid subject_id FK
+    integer subject_version
+    jsonb envelope
+    timestamptz sent_at "empty while unsent"
+  }
+  JOB_LOCK {
+    varchar job_name PK "outbox-relay or JOB-AMS-01"
+    varchar holder
+    timestamptz locked_until
+  }
+  AUDIT_ENTRY {
+    uuid id PK
+    varchar record_type "ATTENDANCE"
+    varchar record_id "attendance id"
+  }
+  EMPLOYEE {
+    varchar employee_id "stub, eims"
+  }
+  SALARY_RECORD {
+    uuid attendance_id "stub, sms"
+  }
+```
+
+**Text version of the diagram**
+
+| Entity | Related entity | Relationship (verb) | Cardinality | Same / cross-service |
+| --- | --- | --- | --- | --- |
+| OUTBOX_EVENT | ATTENDANCE | carries an approved or reopened event of (subject_id) | 0..n : 1 | Same (ams), foreign key `fk_outbox_event_attendance` |
+| AUDIT_ENTRY | ATTENDANCE | records each change (record_type, record_id) | 0..n : 1 | Same (ams), no foreign key (anchor §2.5) |
+| JOB_LOCK | – | holds the outbox-relay lease and the JOB-AMS-01 lock | 2 rows | Same (ams), no relationship |
+| ATTENDANCE | EMPLOYEE | belongs to (employee_id held in ams); at most one active entry per employee and date | 0..n : 1 | Cross-service, no foreign key; read through INT-03, INT-04 (anchor §5) |
+| SALARY_RECORD | ATTENDANCE | is generated from (attendance_id held in sms); at most one non-voided record | 0..n : 1 | Cross-service, no foreign key; events INT-01, INT-02 and the reconciliation read (anchor §5) |
+
+## 5. Module volumetrics & retention
+
+Figures from PMS-BRD-M2-AMS §13 and the anchor §7 (about 100 employees, 22 working days a month, 0 % growth, 20 % headroom).
+
+| Entity | Initial volume | Growth (per month) | 3-year volume | Retention | Archival / purge approach |
+| --- | --- | --- | --- | --- | --- |
+| ATTENDANCE | 0 | About 2,200 (plus discarded entries) | About 79,200 | Never deleted (BR-CMN-06) | None |
+| OUTBOX_EVENT | 0 | About 2,200 plus reopens | About 6,600 at any time | Sent rows 90 days after sending; unsent rows never deleted | JOB-AMS-01, daily 02:00 IST, batches of 500 (D-153) |
+| JOB_LOCK | 2 rows (created free) | 0 | 2 rows | Kept | None |
+| AUDIT_ENTRY (ams part) | 0 | About 15,000 (estimate: about 7 entries per entry – creation with 4 initial values, submit, decision) | About 0.55 million, the largest share of the anchor's 1.5 million | As long as the record (FR-ADM-103) | None |
+
+The ams database stays at about 0.2 GB in year 3; no archival is needed (Part01 §17).
+
+## 6. Appendix
+
+### 6.1 Sample data – entry, approval, reopen after a salary dispute, re-approval
+
+Synthetic data only (R-04). Ravi Test (EMP0002) reports to Kiran Sample (EMP0001). Times in IST; stored in UTC.
+
+| # | When | Action / actor | Entities affected |
+| --- | --- | --- | --- |
+| 1 | Install | Migrations create the two JOB_LOCK rows | JOB_LOCK `outbox-relay`, `JOB-AMS-01`, both free |
+| 2 | 12-Jan-2027 18:00 | Ravi saves a draft for 12-Jan, From 09:00, no To (API-AMS-03, `submit` false) | ATTENDANCE a-1 DRAFT, hours empty, version 1; audit `created` + work_date, from_time, status |
+| 3 | 12-Jan-2027 18:05 | Ravi submits 09:00–17:30 (API-AMS-05) | a-1 SUBMITTED, to_time 17:30, hours 8.50 (generated), submitted_at set, version 2; audit to_time and `status` |
+| 4 | 13-Jan-2027 09:30 | Kiran approves (API-AMS-08) | a-1 APPROVED, approver_id EMP0001, approved_at set, version 3; OUTBOX_EVENT e-1 seq 1 `ams.attendance.approved`, subject a-1 version 3; audit `status` |
+| 5 | 13-Jan-2027 09:30:02 | Relay holding the lease publishes e-1 | e-1 sent_at set; SMS generates the salary record |
+| 6 | 20-Jan-2027 11:00 | Ravi disputes the salary record in SMS; Kiran reopens with remarks "Left at 17:00" (API-AMS-10, salary status Disputed) | a-1 REJECTED, reopened true, remarks set, approver_id EMP0001, approved_at set, version 4; e-2 seq 2 `ams.attendance.reopened`, version 4; audit `status` with the remarks |
+| 7 | 20-Jan-2027 11:00:02 | Relay publishes e-2 | e-2 sent; SMS voids the salary record |
+| 8 | 20-Jan-2027 14:00 | Ravi corrects to 09:00–17:00 and resubmits (API-AMS-05) | a-1 SUBMITTED, hours 8.00, reopened false, approver_id, approved_at and remarks cleared, version 5; audit to_time and `status` |
+| 9 | 21-Jan-2027 09:15 | Kiran approves (API-AMS-08) | a-1 APPROVED, version 6; e-3 seq 3 `ams.attendance.approved`, version 6; published; SMS generates a new record |
+| 10 | 23-Apr-2027 02:00 | JOB-AMS-01 under its lease | e-1 and e-2, sent more than 90 days ago, deleted; e-3 kept until 90 days after its sending |
+
+Rows after step 9 (selected columns):
+
+| Table | Row |
+| --- | --- |
+| ATTENDANCE | a-1 · EMP0002 · 2027-01-12 · 09:00 · 17:00 · hours 8.00 · APPROVED · reopened false · approver_id EMP0001 · is_active true · row_version 6 |
+| OUTBOX_EVENT | e-1 · seq 1 · approved · a-1 · version 3 · sent |
+| OUTBOX_EVENT | e-2 · seq 2 · reopened · a-1 · version 4 · sent |
+| OUTBOX_EVENT | e-3 · seq 3 · approved · a-1 · version 6 · sent |
+| JOB_LOCK | `outbox-relay` · held by the active AMS instance · locked_until about 30 s ahead; `JOB-AMS-01` · free |
+
+A second draft by Ravi for 12-Jan would have been refused by the service (AMS-VAL-005) and, failing that, by `uk_attendance_employee_work_date`; a late redelivery of e-1 after step 7 is ignored by SMS because version 3 is lower than the applied version 4 (anchor §6.2).
+
+### 6.2 Open items
+
+| Id | Question | Owner | Status |
+| --- | --- | --- | --- |
+| – | None of this document; the AMS business items stay with PMS-HLD-Part02-M2-AMS §5.2 (OI-P02M2-01 to 03) | – | – |
+
+### 6.3 Items brought forward
+
+Not in the template; records how this document settled the items handed over by its prompt (as in the EIMS data model).
+
+| Item | Source | Outcome in this document |
+| --- | --- | --- |
+| (a) ATTENDANCE columns – hours, submission time, reopened flag | PMS-HLD-Part02-M2-AMS §3.2.1, §5.3; D-155 | Hours as a generated column, reopened as a boolean (D-157); 18 columns with submitted_at (D-158) |
+| (b) One active entry per employee and date | VR-AMS-01, D-149 | Partial unique index `uk_attendance_employee_work_date` on active rows (D-158) |
+| (c) Time rules as database checks | VR-AMS-02, 06, 07 | Steps, order and completeness checks, plus status and decision-field checks (D-157, D-158) |
+| (d) OUTBOX_EVENT layout | D-153 | Event id as key, identity sequence, foreign key to ATTENDANCE, jsonb envelope, sent time, partial index on unsent rows, no attempt columns (D-159) |
+| (e) JOB_LOCK layout | D-153 | Two lease rows on the database clock; the pattern for the SMS JOB_LOCK (D-160) |
+| (f) Index plan | Part02-M2-AMS reads, PT-06 | Primary and partial unique keys only on ATTENDANCE, one partial index on OUTBOX_EVENT; more only after a load-test miss (D-158, D-159) |
+| (g) Audit list | Anchor §2.5 | ATTENDANCE creation, times, status with remarks and is_active; decision fields recorded by changed_by and changed_at as EIMS (D-160); PMS-HLD-Part02-M2-AMS rev 0.11 aligned |
+| OI-P03-02 attendance times in salary records | Part03 anchor §9.1 | Not an AMS item; the approved event carries the from and to time (D-147); stays with PMS-HLD-Part03-M4-SMS |
+| OI-P03-01 Part01 §12 and §17 alignment | Part03 anchor §9.1 | Reference only – set consistency check |
+| OI-P02M2-01 to 03 | PMS-HLD-Part02-M2-AMS §5.2 | Reference only – product owner at the set consistency check; no data-model impact |

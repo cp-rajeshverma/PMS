@@ -4,9 +4,9 @@
 | --- | --- |
 | Document | docs/03-hld/PMS-HLD-Part03-M2-AMS-Datamodel.md |
 | Template | templates/03-hld/hld-part03-module-datamodel-template.md |
-| Used | – |
-| Outcome | – |
-| Status | Ready for the next session |
+| Used | 3 Dec 2026 |
+| Outcome | PMS-HLD-Part03-M2-AMS-Datamodel v1.0 rev 0.5, all sections reviewed (D-157 to D-161): ATTENDANCE (18 columns, generated hours, reopened flag, one active entry per employee and date, time and status checks), OUTBOX_EVENT (event id key, identity sequence, FK to ATTENDANCE, unsent index), JOB_LOCK (two lease rows, pattern for SMS), audit list as EIMS; Part02-M2-AMS rev 0.11 (audit correction), Part03 anchor rev 0.7; no new ADR |
+| Status | Used – final approval at the Stage 3 gate |
 
 ## Prompt
 
