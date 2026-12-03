@@ -40,3 +40,35 @@ Status: templates frozen 17 Nov 2026 (D-35 to D-42); data model split 18 Nov 202
 ## Reference material
 
 NPQMS-HLD PDFs were used only as structural references in the Claude Project. They are never copied into the repo or `docs/`, and can be removed from the Project now that templates are frozen.
+
+## BMAD output layout (D-145, 3 Dec 2026)
+
+Every BMAD workflow saves its output in a module sub-folder; the BMAD configuration keeps pointing at the three parent folders.
+
+| Parent folder | Sub-folders |
+| --- | --- |
+| `_bmad-output/planning-artifacts/` | `common/`, `eims/`, `ams/`, `lms/`, `sms/` |
+| `_bmad-output/implementation-artifacts/` | as above |
+| `_bmad-output/test-artifacts/` | as above |
+
+- `common/` – project-level and cross-module work: product brief, PRD overview, architecture overview, shell, SUP (UM, AUTH, ADM), platform (gateway, observability, CI/CD), cross-module flows XF-01 to XF-09.
+- `eims/`, `ams/`, `lms/`, `sms/` – that module's PRD part, architecture notes, epics, stories and test artifacts.
+- Module codes, not domain names (they match the HLD documents and `services/<module>`); file names carry the module prefix, e.g. `ams/epic-ams-01-attendance-entry.md`.
+
+## Pending: mind maps in HLD Part01 (D-146, 3 Dec 2026)
+
+Add 11 Mermaid mind maps, each with a text-version table, to PMS-HLD-Part01-Architecture-and-Design before the Stage 3 gate (one Part01 revision and decision); decide then whether the frozen Part01 template guidance gets an optional mind-map line.
+
+| # | Mind map | Part01 section |
+| --- | --- | --- |
+| 1 | PMS at a glance | §2.2 Application overview |
+| 2 | Design artifact set | §3.1 Design-before-build checklist |
+| 3 | Architecture principles & patterns | §4, after §4.1 |
+| 4 | Functional capability map | §5.1 Functional building blocks |
+| 5 | Domain and micro-application map | §5.3 |
+| 6 | Integration landscape | §8.1 |
+| 7 | Security & identity | start of §9 |
+| 8 | Observability | §10.1 |
+| 9 | Technology stack | §11 |
+| 10 | Quality attributes (NFRs) | §16.3 |
+| 11 | Future scope / roadmap | §20 |

@@ -42,7 +42,7 @@ the Part03 anchor, not columns.
    - the latest handoff notes in memory/sessions/ (2026-11-24.md: EIMS Part03 handoff and the
      SMD refresh; 2026-12-03.md: this prompt pair)
    - docs/decisions/decision-log.md (newest first; use the next free D-id after the newest entry,
-     D-145 at the time of writing) and docs/decisions/adr/ (ADR-001 to ADR-006, above all ADR-006
+     D-147 at the time of writing) and docs/decisions/adr/ (ADR-001 to ADR-006, above all ADR-006
      AMS → SMS outbox, idempotent consumer and nightly reconciliation)
    - docs/03-hld/PMS-HLD-Part02-Functional.md v1.0 rev 0.6 – conventions, index and roll-ups to
      follow: §2 reading rules, §3.2 dependency map, §4 (AMS0010 to AMS0130 and the EIMS, LMS, SMS

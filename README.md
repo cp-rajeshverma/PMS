@@ -6,7 +6,7 @@ Lightweight POC to test an AI-enabled, end-to-end SDLC. Four microservices (EIMS
 
 | Path | Purpose |
 | --- | --- |
-| `_bmad/`, `_bmad-output/` | BMAD install and BMAD-generated artifacts (planning, implementation, test) |
+| `_bmad/`, `_bmad-output/` | BMAD install and BMAD-generated artifacts (planning, implementation, test), each with sub-folders `common/`, `eims/`, `ams/`, `lms/`, `sms/` (D-145) |
 | `templates/` | Frozen design templates in `01-ux/`, `02-brd/`, `03-hld/` (same numbering as `docs/`) (D-35 to D-51): UX journey index, UX summary, BRD anchor, BRD module, BRD SUP, HLD Part01 architecture & design, Part01a principles, patterns & decisions (incl. ADR format), Part02 functional anchor, Part02 module functional, Part02 SUP, Part03 data model anchor, Part03 module data model, Part03 SUP data model |
 | `docs/` | Project knowledge base read by BMAD (`project_knowledge`) |
 | `docs/01-ux/` | Clickable HTML mockups and one UX summary per mockup (Step 2) |
