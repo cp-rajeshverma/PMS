@@ -13,13 +13,14 @@ Date: December 2026
 | Version | Revision | Date | Author | Change remark |
 | --- | --- | --- | --- | --- |
 | 1.0 | 0.1 | 04-Dec-2026 | Rajesh Verma | First draft of §1–§2 and §3.1, based on the approved BRD set v1.0 (D-107), UX v1.1 (D-105), PMS-HLD-Part01 v1.0 rev 0.9, Part01a v1.0 rev 0.8, the Part02 anchor v1.0 rev 0.7, the Part03 anchor v1.0 rev 0.7 and the AMS and EIMS module documents as pattern; LMS Part02 design answers of 4 Dec 2026 – attendance check of long requests in windows of at most 366 days, INT-09 counts every status except Cancelled, date of joining and attendance re-checked at approval, review grouping (D-162) |
+| 1.0 | 0.2 | 04-Dec-2026 | Rajesh Verma | §3.2.1 LMS0010 my leave drafted: API-LMS-01 one read with tiles for the current year and one page of requests, order by Request Date, EIMS details and approver read per call (503 when unavailable), Team tab count from the LMS0090 approval-items read (D-163) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-162) |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-162) |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-162); §3.2.1 LMS0010 approved (D-163) |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-162); §3.2.1 LMS0010 approved (D-163) |
 | Business analyst | | | |
 | Dev lead | | | |
 
@@ -176,7 +177,7 @@ Business statuses and transitions are defined in PMS-BRD-M3-LMS §6.1. Technical
 
 | Function id | System function | Type (screen / API / backend job) | UX screen | Delivery phase | Design status |
 | --- | --- | --- | --- | --- | --- |
-| LMS0010 | View my leave – tiles, list, filters, team tab entry (FR-LMS-001 to 003, 006 to 009) | Screen | SCR-LMS-01 | POC | Not started |
+| LMS0010 | View my leave – tiles, list, filters, team tab entry (FR-LMS-001 to 003, 006 to 009) | Screen | SCR-LMS-01 | POC | Approved |
 | LMS0020 | Submit or resubmit a leave request (FR-LMS-010 to 016; INT-04, INT-06) | Screen | SCR-LMS-02 | POC | Not started |
 | LMS0030 | Cancel a submitted leave request (FR-LMS-004, 005) | Screen | SCR-LMS-01 | POC | Not started |
 | LMS0040 | View team leave – pending with "Also away", history (FR-LMS-020 to 022, 026 to 028) | Screen | SCR-LMS-03 | POC | Not started |
@@ -189,4 +190,211 @@ Business statuses and transitions are defined in PMS-BRD-M3-LMS §6.1. Technical
 Review grouping (each review adds a revision row): R1 §1–§3.1 · R2 LMS0010 · R3 LMS0020–LMS0030 · R4 LMS0040 · R5 LMS0050–LMS0060 · R6 LMS0070–LMS0080 · R7 LMS0090 · R8 §4–§5.
 
 ### 3.2 LMS system functions
+
+#### 3.2.1 LMS0010 – View my leave (Module: LMS, Approved)
+
+##### 3.2.1.1 Purpose, trigger and conditions
+
+The employee sees their own leave requests with their status and the year's tiles, filters the list, and starts a new request, a fix of a rejected request or a cancel.
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | Employee or Manager opens "Leave" (menu or dashboard to-do), changes a filter or a page, or returns from SCR-LMS-02 or a cancel |
+| Pre-conditions | Signed in as Employee or Manager |
+| Post-conditions | None – read only |
+
+##### 3.2.1.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Employee | Read; starts LMS0020 ("+ Request leave", Edit) and LMS0030 (Cancel) | Own requests only: Employee Id from the token, never from the request |
+| Manager | Read (own requests, as Employee); the "Team" tab opens LMS0040 | Own requests only |
+| Admin | None – route refused (LMS-ACC-002); the Admin has no leave of their own (D-24, D-58) | – |
+
+##### 3.2.1.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-LMS-001 to 003, 006 to 009; RPT-LMS-04; NOT-LMS-03, 05 |
+| BRD business / validation rules | VR-LMS-06; BR-LMS-01, 03, 07, 08; BR-CMN-09, BR-CMN-18 |
+| BRD NFRs | NFR-01, NFR-02, NFR-03, NFR-04 |
+| UX | UJ-LMS-01, UJ-LMS-02, UJ-LMS-03; SCR-LMS-01 |
+| Decisions | D-04, D-24, D-32, D-58, D-84, D-105, D-124, D-130, D-138, D-147, D-162 |
+| Related functions – depends on | EIMS0170 (API-EIMS-22, own details), EIMS0180 (API-EIMS-24, own approver), UM0060, UM0070, ADM0030, ADM0040 |
+| Related functions – used by | LMS0020 ("+ Request leave", Edit), LMS0030 (Cancel), LMS0040 ("Team" tab, count from the LMS0090 approval-items read) |
+
+##### 3.2.1.4 Navigation & prototype reference
+
+**Navigation:** Menu > Leave > My leave (Team tab for a manager)
+
+**Prototype:** `docs/01-ux/mockups/html/scr-lms-01-my-leave.html` · UX summary `docs/01-ux/ux-summary/scr-lms-01-my-leave.md`
+
+##### 3.2.1.5 Solution approach
+
+###### 3.2.1.5.1 Design description
+
+The [View my leave] function lets users work with the following sections / activities:
+
+1. Tiles and the information note
+2. Request list with filters and row actions
+3. Profile banner and the Team tab
+
+**Tiles and the information note**
+
+1. Four tiles: approved Casual, Sick and Earned days in the current calendar year, and the pending requests with "Waiting for <approver>" (FR-LMS-001, RPT-LMS-04). The information note on balances and calendar days is static text of the page (FR-LMS-002, BR-LMS-03).
+2. Data fetched via [API-LMS-01 : GET /api/lms/v1/my-leave (Purpose : the caller's leave tiles for the current year and one page of their requests, with the profile flag and the approver name)].
+3. DB entity: [LEAVE_REQUEST]
+4. Approved days per type = the days of the caller's Approved requests that fall in the current calendar year (IST): a request across the year end counts only its days inside the year (BR-LMS-01, BR-LMS-08; FR-LMS-001 example 30-Dec to 02-Jan gives 2 days in 2026). Pending = the count of Submitted requests. The approver name is the caller's current approver from EIMS (API-EIMS-24), so after a manager change it shows the new manager (XF-08). Tiles ignore the list filters and the page.
+
+**Request list with filters and row actions**
+
+1. One page of the caller's requests in every status, Cancelled included (shown dimmed by the frontend), with dates, type, days (BR-LMS-01), requested date (Request Date, BR-LMS-07), status and remarks (FR-LMS-003).
+2. Order: Request Date descending, then the request id descending, so a resubmitted request keeps its place (D-162); no sort parameter. Server-side paging per anchor §6.1 (`page`, `size` default 25); optional filters `status` and `leaveType`, one code each.
+3. Row actions are derived from the status in the response: Cancel only on Submitted (LMS0030, FR-LMS-004), Edit only on Rejected (LMS0020, FR-LMS-006), none on Approved and Cancelled (BR-LMS-05, BR-LMS-06). The service enforces the same rules on the commands.
+
+**Profile banner and the Team tab**
+
+1. `profileApproved` comes from the caller's own employee details (API-EIMS-22, relayed user token); when false the banner is shown and "+ Request leave" is disabled (FR-LMS-007, VR-LMS-06, BR-CMN-09). The read itself is allowed, so existing requests stay visible.
+2. The Team tab and its pending count are shown for the Manager role only (FR-LMS-009). The count comes from the LMS0090 approval-items read with `size=1` (`totalItems`), as the AMS inbox count; API-LMS-01 never reads the approvees (D-162).
+
+###### 3.2.1.5.2 Design notes
+
+1. **One read, paged (D-162).** One API returns the tiles, the flags and one page of the list, so the page makes one call; a filter or page change calls it again. The tiles are computed over all of the caller's requests on every call (about 12 requests a year per employee, BRD §13), which is cheap and keeps tiles and list consistent.
+2. **Calls per request (OI-P03-03, D-147).** Each call reads the caller's own details (API-EIMS-22: profile status) and approver (API-EIMS-24: approver name) from EIMS in parallel with the lms reads; nothing is kept between requests.
+3. **Failure handling (D-162).** Profile status and approver name come from EIMS: if EIMS cannot be read, the read is refused with 503 LMS-SYS-002 and the page shows the alert with Retry and the reference (FR-LMS-008), as AMS0010.
+4. **Year.** The current calendar year is the IST year of the service clock (BR-CMN-18), returned as `year`; no other year is offered in the POC (FR-LMS-001).
+
+###### 3.2.1.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  actor U as Employee / Manager
+  participant FE as Shell / LMS package
+  participant GW as API gateway
+  participant L as LMS service
+  participant E as EIMS
+  participant DB as lms database
+  U->>FE: Open My leave, change a filter or a page
+  FE->>GW: GET /api/lms/v1/my-leave?status&leaveType&page&size (session cookie)
+  GW->>GW: Session valid, route allowed for Employee or Manager
+  alt Admin role
+    GW-->>FE: 403 LMS-ACC-002
+    FE-->>U: No-access page (UM0070)
+  else Employee or Manager
+    GW->>L: Same request (access token, X-Flow-Ref)
+    L->>L: Validate filters and paging
+    par Own details and approver
+      L->>E: API-EIMS-22 own details and API-EIMS-24 own approver (user token relayed)
+      E-->>L: Profile status, approver name
+    and Requests
+      L->>DB: Tiles for the year and one page of own requests
+      DB-->>L: Tiles, page, total
+    end
+    alt EIMS not available
+      L-->>FE: 503 LMS-SYS-002
+    else Valid
+      L-->>FE: 200 tiles, flags, page of requests
+      FE-->>U: Tiles, note, list, banner if needed
+    end
+  end
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call, user token relayed | LMS → EIMS | API-EIMS-22 (INT-03), API-EIMS-24 (INT-04) | Read only; required |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | User → frontend | Open the screen, change a filter or a page | – |
+| 2 | Frontend → gateway | GET my-leave with filters and paging | Session cookie |
+| 3 | Gateway | Session and route check | Admin role: 403 LMS-ACC-002, no-access page |
+| 4 | Gateway → LMS | Same request with access token and flow reference | – |
+| 5 | LMS | Validate filters and paging | Invalid: 400 LMS-VAL-001 |
+| 6 | LMS → EIMS, in parallel with step 7 | Own details and own approver | Profile status, approver name; failure: 503 LMS-SYS-002 |
+| 7 | LMS → database | Tiles for the current year and one page of own requests | Tiles, items, total |
+| 8 | LMS → frontend → user | 200 with tiles, flags and the page | Tiles, note, list, banner |
+
+###### 3.2.1.5.4 Frontend
+
+Only what is not already in the UX summary:
+
+1. Filters and page are kept in the page URL query, so refresh and back return to the same view.
+2. Days, row actions and the dimmed style come from the response (`days`, `status`); the frontend computes no rule.
+3. The Team tab is rendered for the Manager role only; its count is read from the LMS0090 approval-items read with `size=1` and fails on its own (no count shown) without affecting the list.
+4. On return from SCR-LMS-02 or after a cancel, the page is reloaded (anchor §6.5 state handling).
+5. States per UX summary §7: table skeleton; empty message (FR-LMS-008); profile banner from `profileApproved`; system error alert with Retry and "Reference: <flow reference>".
+
+###### 3.2.1.5.5 Backend
+
+| API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
+| --- | --- | --- | --- | --- | --- | --- |
+| API-LMS-01 | Get my leave | GET /api/lms/v1/my-leave | The caller's tiles for the current year and one page of their requests | Query: `status` (SUBMITTED, APPROVED, REJECTED, CANCELLED; optional), `leaveType` (CASUAL, SICK, EARNED; optional), `page`, `size` | year, today, profileApproved; tiles: casualDays, sickDays, earnedDays, pendingCount, approverName; items[]: id, leaveType, fromDate, toDate, days, requestDate, submittedAt, status, remarks, version; page, size, totalItems | Employee, Manager (own) |
+
+1. Server-side validation: filter codes and paging per anchor §6.1; anything else is refused with LMS-VAL-001.
+2. Read only: one read transaction for tiles and page; no audit entry, no events.
+3. Idempotent and safe; reads may be retried (anchor §6.1). Calls to EIMS follow the resilience defaults (Part01 §8.5).
+
+###### 3.2.1.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| LEAVE_REQUEST | R | The caller's Approved requests overlapping the current year (tiles), Submitted count, one page of all their requests ordered by Request Date and id |
+
+No in-memory copy of other services' data (OI-P03-03, D-147). Index needs for the per-employee reads are settled in PMS-HLD-Part03-M3-LMS.
+
+###### 3.2.1.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| Anchor §6.1 – filter codes and paging | UI (filter lists) / API | LMS-VAL-001 | 400 | Generic validation message (not reachable from the screen controls) |
+| BRD §4.2 – Admin has no access | Gateway / API | LMS-ACC-002 | 403 | "You don't have access to this page." (FR-UM-015) |
+| FR-LMS-008 – EIMS unavailable | API | LMS-SYS-002 | 503 | Alert with Retry and "Reference: <flow reference>" |
+| – | API | LMS-SYS-001 | 500 | Generic message with "Reference: <flow reference>" |
+
+###### 3.2.1.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-LMS-01: gateway route for Employee and Manager; service checks the role claim and reads only the caller's own requests (Employee Id from the token) |
+| Sensitive fields | None – leave, the Sick type included, is Internal (D-87, Part03 anchor §6) |
+| Masking (UI / API response) | Not needed; only the caller's own data is returned |
+| Encryption (in transit / at rest / field-level) | TLS at the edge; encrypted storage; no field-level encryption (Part03 anchor §6) |
+| Logging rule | Activity log holds caller, filters and counts; never remarks (free text, Part01 §10.8) |
+| Threat review – TB-1 browser → gateway | S: session theft – HttpOnly cookie, idle timeout (ADR-004, Part01 §9.6). I: data in transit – TLS and HSTS. D: repeated reloads – gateway rate limit per user (Part01 §9.8) |
+| Threat review – TB-2 gateway → LMS | E: Admin calling the route – gateway route per role and service role check (LMS-ACC-002). E / I: reading another employee's leave – no Employee Id parameter, owner from the token (Part01 §9.7). T: injected filter value – contract validation and parameterised queries (Part01 §16.2 A03) |
+| Threat review – TB-3 LMS → EIMS | S: LMS impersonated – relayed user token, network policy per service pair (Part01 §9.9). I: EIMS applies the caller's own scope to API-EIMS-22 and 24 (D-138) |
+| Threat review – TB-5 LMS → database | I: data at rest – encrypted storage and backups (Part03 anchor §6). No writes |
+
+###### 3.2.1.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| My leave requested | None (C-05); NOT-LMS-03 and 05 are shown in place – status and tiles, "Waiting for <approver>" | `process` API-LMS-01; steps `validated`, `employee-read`, `listed` (item count); exit with result and duration | None – read only |
+| Refused (Admin role) | None | Event type `refused` with the reason and user (FR-ADM-117) | None |
+
+###### 3.2.1.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| LMS0010-S01 | Tiles for the year | Positive | FR-LMS-001 | Approved Casual 3 days and Sick 1 day in 2026; 1 Submitted, 1 Rejected | casualDays 3, sickDays 1, earnedDays 0, pendingCount 1 with the approver name | API, E2E |
+| LMS0010-S02 | Request across the year end | Edge | FR-LMS-001, BR-LMS-08 | Approved Casual 30-Dec-2026 to 02-Jan-2027 | 2026 tile counts 2 days; the row shows 4 days | API |
+| LMS0010-S03 | Order and filters | Positive | FR-LMS-003 | 5 requests; one Rejected request resubmitted last | List by Request Date descending, the resubmitted one keeps its place; `status=REJECTED` lists only Rejected | API |
+| LMS0010-S04 | Cancelled shown | Positive | FR-LMS-003 | 1 Cancelled request | Listed with status CANCELLED, no action | API, E2E |
+| LMS0010-S05 | Row actions | Positive | FR-LMS-004, 006 | Submitted, Rejected, Approved rows | Cancel only on Submitted, Edit only on Rejected, none on Approved | E2E |
+| LMS0010-S06 | Profile not approved | Positive | FR-LMS-007, BR-CMN-09 | Profile Submitted | 200 with profileApproved false; banner; "+ Request leave" disabled | API, E2E |
+| LMS0010-S07 | No requests | Positive | FR-LMS-008 | New employee | Empty items; empty message | E2E |
+| LMS0010-S08 | EIMS unavailable | Failure | FR-LMS-008, NFR-02 | EIMS down | 503 LMS-SYS-002 with flow reference; alert with Retry | API |
+| LMS0010-S09 | Manager change | Edge | XF-08 | Manager changed while a request is Submitted | Pending tile names the new manager | API |
+| LMS0010-S10 | Team tab | Positive | FR-LMS-009 | Manager with 2 pending team requests; Employee without the role | Manager sees Team with 2; Employee sees no Team tab | E2E |
+| LMS0010-S11 | Admin calls the API | Negative | BRD §4.2, FR-UM-015 | Admin session | 403 LMS-ACC-002; refused entry in the activity log | API |
+| LMS0010-S12 | Invalid filter | Negative | Anchor §6.1 | – | `status=DRAFT` → 400 LMS-VAL-001 | API |
+| LMS0010-S13 | Response time | Performance | NFR-01 | Employee with 40 requests | Service p95 ≤ 500 ms at 25 users; page p95 ≤ 2 s | Performance |
+
+##### 3.2.1.6 Notes, issues & assumptions
+
+1. Note: the API id of the LMS0090 approval-items read used for the Team tab count is assigned with LMS0090 (review R7).
+2. Note: Approved requests that fall partly in the current year count only their days inside the year; the dashboard "Leave this month" tile applies the same split per month (LMS0090, BR-LMS-08).
 
