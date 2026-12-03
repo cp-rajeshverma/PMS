@@ -14,13 +14,14 @@ Date: December 2026
 | --- | --- | --- | --- | --- |
 | 1.0 | 0.1 | 04-Dec-2026 | Rajesh Verma | First draft of §1–§2 and §3.1, based on the approved BRD set v1.0 (D-107), UX v1.1 (D-105), PMS-HLD-Part01 v1.0 rev 0.9, Part01a v1.0 rev 0.8, the Part02 anchor v1.0 rev 0.7, the Part03 anchor v1.0 rev 0.7 and the AMS and EIMS module documents as pattern; LMS Part02 design answers of 4 Dec 2026 – attendance check of long requests in windows of at most 366 days, INT-09 counts every status except Cancelled, date of joining and attendance re-checked at approval, review grouping (D-162) |
 | 1.0 | 0.2 | 04-Dec-2026 | Rajesh Verma | §3.2.1 LMS0010 my leave drafted: API-LMS-01 one read with tiles for the current year and one page of requests, order by Request Date, EIMS details and approver read per call (503 when unavailable), Team tab count from the LMS0090 approval-items read (D-163) |
+| 1.0 | 0.3 | 04-Dec-2026 | Rajesh Verma | §3.2.2 LMS0020 and §3.2.3 LMS0030 drafted: API-LMS-02 to 05 (open with decider name, submit new, resubmit with the form, cancel), attendance check in windows of at most 366 days, overlap backstop in the database, cancel without remote calls; OI-P02M3-01 (D-164) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-162); §3.2.1 LMS0010 approved (D-163) |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-162); §3.2.1 LMS0010 approved (D-163) |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-162); §3.2.1 LMS0010 approved (D-163); §3.2.2–§3.2.3 LMS0020–LMS0030 approved (D-164) |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-162); §3.2.1 LMS0010 approved (D-163); §3.2.2–§3.2.3 LMS0020–LMS0030 approved (D-164) |
 | Business analyst | | | |
 | Dev lead | | | |
 
@@ -178,8 +179,8 @@ Business statuses and transitions are defined in PMS-BRD-M3-LMS §6.1. Technical
 | Function id | System function | Type (screen / API / backend job) | UX screen | Delivery phase | Design status |
 | --- | --- | --- | --- | --- | --- |
 | LMS0010 | View my leave – tiles, list, filters, team tab entry (FR-LMS-001 to 003, 006 to 009) | Screen | SCR-LMS-01 | POC | Approved |
-| LMS0020 | Submit or resubmit a leave request (FR-LMS-010 to 016; INT-04, INT-06) | Screen | SCR-LMS-02 | POC | Not started |
-| LMS0030 | Cancel a submitted leave request (FR-LMS-004, 005) | Screen | SCR-LMS-01 | POC | Not started |
+| LMS0020 | Submit or resubmit a leave request (FR-LMS-010 to 016; INT-04, INT-06) | Screen | SCR-LMS-02 | POC | Approved |
+| LMS0030 | Cancel a submitted leave request (FR-LMS-004, 005) | Screen | SCR-LMS-01 | POC | Approved |
 | LMS0040 | View team leave – pending with "Also away", history (FR-LMS-020 to 022, 026 to 028) | Screen | SCR-LMS-03 | POC | Not started |
 | LMS0050 | Approve leave, one or several (FR-LMS-023, 025; INT-03, INT-04, INT-06) | Screen | SCR-LMS-03, SCR-SH-04 | POC | Not started |
 | LMS0060 | Reject leave with remarks (FR-LMS-024) | Screen | SCR-LMS-03, SCR-SH-04 | POC | Not started |
@@ -397,4 +398,412 @@ No in-memory copy of other services' data (OI-P03-03, D-147). Index needs for th
 
 1. Note: the API id of the LMS0090 approval-items read used for the Team tab count is assigned with LMS0090 (review R7).
 2. Note: Approved requests that fall partly in the current year count only their days inside the year; the dashboard "Leave this month" tile applies the same split per month (LMS0090, BR-LMS-08).
+
+#### 3.2.2 LMS0020 – Submit or resubmit a leave request (Module: LMS, Approved)
+
+##### 3.2.2.1 Purpose, trigger and conditions
+
+The employee requests full-day leave for a date range and submits it directly to the approver, or corrects a rejected request and resubmits it; every rule is checked, including the attendance check with AMS (XF-06).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | "+ Request leave" or "Edit" on a Rejected row in SCR-LMS-01, then "Submit for approval" on SCR-LMS-02 |
+| Pre-conditions | Signed in as Employee or Manager; for a resubmit, an own request in status Rejected |
+| Post-conditions | Request Submitted: Request Date set on the first submission, Submitted Date on every submission (BR-LMS-07); decision fields of an earlier rejection cleared; item listed for the approver (LMS0040, LMS0090) |
+
+##### 3.2.2.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Employee | Read-write | Own requests only: owner from the token; another employee's request returns the neutral 404 |
+| Manager | Read-write (own requests, as Employee) | Own requests only |
+| Admin | None – route refused (LMS-ACC-002) | – |
+
+##### 3.2.2.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-LMS-006, 010 to 016; NOT-LMS-01, 02 |
+| BRD business / validation rules | VR-LMS-01 to 07; BR-LMS-01, 02, 05, 07; BR-CMN-04, BR-CMN-09, BR-CMN-10, BR-CMN-18 |
+| BRD NFRs | NFR-01, NFR-02, NFR-03, NFR-06 |
+| UX | UJ-LMS-01, UJ-LMS-03; SCR-LMS-02 |
+| Decisions | D-04, D-07, D-32, D-77, D-84, D-123, D-124, D-130, D-138, D-147, D-154, D-162, D-164 |
+| Related functions – depends on | EIMS0170 (API-EIMS-22: own details; decider name), EIMS0180 (API-EIMS-24: own approver), AMS0110 (API-AMS-12, INT-06), UM0060, ADM0030, ADM0040 |
+| Related functions – used by | LMS0010 (return to the list), LMS0040, LMS0050, LMS0060, LMS0090 (the submitted request) |
+
+##### 3.2.2.4 Navigation & prototype reference
+
+**Navigation:** Menu > Leave > My leave > "+ Request leave" or "Edit" > Leave request
+
+**Prototype:** `docs/01-ux/mockups/html/scr-lms-02-request.html` · UX summary `docs/01-ux/ux-summary/scr-lms-02-request.md`
+
+##### 3.2.2.5 Solution approach
+
+###### 3.2.2.5.1 Design description
+
+The [Submit or resubmit a leave request] function lets users work with the following sections / activities:
+
+1. Open a rejected request for the fix
+2. Submit a new request
+3. Resubmit a corrected request
+
+**Open a rejected request for the fix**
+
+1. "Edit" on a Rejected row opens the form filled in with type and dates, and the red banner with the approver's name, decision date and remarks (FR-LMS-006, FR-LMS-015, NOT-LMS-02).
+2. Data fetched via [API-LMS-02 : GET /api/lms/v1/leave-requests/{id} (Purpose : open one own request with its status, decision fields, decider name and version)].
+3. DB entity: [LEAVE_REQUEST]
+4. The decider name is read for the stored approver id: an Employee Id through API-EIMS-22 with the LMS service token (INT-03 names only, D-138); the Admin's user name is shown as "Admin". If EIMS cannot be read, the form opens without the name (`deciderName` empty) – the fix is not blocked. A request that is not Rejected opens read only (no Submit).
+
+**Submit a new request**
+
+1. Type (Casual pre-selected), from and to date; days and range are shown live by the frontend (BR-LMS-01, FR-LMS-010); the rules panel is static text (FR-LMS-012).
+2. Saved via [API-LMS-03 : POST /api/lms/v1/leave-requests (Purpose : create a new own request directly in status Submitted)].
+3. DB entities: [LEAVE_REQUEST], [AUDIT_ENTRY]
+4. Rules: VR-LMS-07 required fields, VR-LMS-05 type, VR-LMS-01 to ≥ from; VR-LMS-06 profile approved and VR-LMS-02 from date not before the date of joining, both from the current employee details (API-EIMS-22); VR-LMS-03 no overlap with own Submitted or Approved requests; VR-LMS-04 no Submitted or Approved attendance on any date (API-AMS-12, BR-CMN-10). No limit on past or future dates or on the length (FR-LMS-011). Request Date = the IST date of this submission, Submitted Date = now (BR-LMS-07).
+
+**Resubmit a corrected request**
+
+1. Type and both dates may change (FR-LMS-015, D-84); Submit sends the request back to Submitted.
+2. Saved via [API-LMS-04 : POST /api/lms/v1/leave-requests/{id}/submit (Purpose : resubmit an own Rejected request with the corrected form)].
+3. DB entities: [LEAVE_REQUEST], [AUDIT_ENTRY]
+4. Rules as for a new request; the request itself is never counted as an overlap (VR-LMS-03); status Rejected (BR-LMS-05, BR-CMN-04); version as sent. Submitted Date = now, Request Date kept (BR-LMS-07); approver id, decision time and remarks are cleared on the record and stay in the audit history.
+
+###### 3.2.2.5.2 Design notes
+
+1. **Create and submit action (D-164).** No draft (D-32): a new request is created Submitted in one transaction (API-LMS-03, 201), a Rejected one is resubmitted with the whole form through the action sub-resource (API-LMS-04), as AMS (D-149) and the anchor resource naming (§6.1). Cancel is LMS0030.
+2. **Remote reads before the transaction, in parallel.** Own employee details (API-EIMS-22: profile status, date of joining), the own approver for the success message (API-EIMS-24) and the attendance dates (API-AMS-12, LMS service token) for the request's range – split into consecutive windows of at most 366 days, called in parallel, when the range is longer (D-162). Any read failing refuses the submit: EIMS with 503 LMS-SYS-002, AMS with 503 LMS-SYS-003 and "Leave request could not be submitted. Please try again." (FR-LMS-014); the check is never skipped (XF-06, Part01 §8.2 row 7).
+3. **Attendance conflicts (D-164).** Every date returned by AMS is a conflict (AMS returns only active Submitted or Approved entries, D-77): the error is given at the date fields with the first date in the message "You already have attendance on <date>" (FR-LMS-014) and every conflicting date listed in `errors[]`.
+4. **Overlap with own leave, also when two submissions arrive at once (D-164).** The service checks VR-LMS-03 inside the transaction against the employee's active Submitted and Approved requests, excluding the request itself. As a backstop, PMS-HLD-Part03-M3-LMS adds a database rule that no two active Submitted or Approved requests of one employee have overlapping date ranges; a refusal by that rule – the second of two simultaneous submissions – is returned as the same overlap error (LMS-VAL-006). No lock table.
+5. **Waiting request without approver (D-123 (5)).** The approver is only shown, never stored on a waiting request; it is resolved from the current Manager Id whenever the request is listed or decided (XF-08).
+6. **Check-then-act with AMS.** Attendance submitted at the same moment can pass the AMS-side check; the conflict is refused when either record is approved (LMS0050, AMS0060, D-147).
+
+###### 3.2.2.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  actor U as Employee / Manager
+  participant FE as Shell / LMS package
+  participant GW as API gateway
+  participant L as LMS service
+  participant E as EIMS
+  participant A as AMS
+  participant DB as lms database
+  U->>FE: Submit for approval
+  FE->>GW: POST leave-requests, or POST leave-requests/id/submit (CSRF token)
+  GW->>L: Same request (access token, X-Flow-Ref)
+  L->>L: Validate fields (VR-LMS-01, 05, 07)
+  alt Field errors
+    L-->>FE: 400 with one LMS-VAL code per field
+  else Valid
+    par Own details and approver
+      L->>E: API-EIMS-22 and API-EIMS-24 for the own Employee Id (user token relayed)
+      E-->>L: Profile status, date of joining, approver name
+    and Attendance on the dates
+      L->>A: API-AMS-12 per window of at most 366 days (service token)
+      A-->>L: Dates with Submitted or Approved attendance
+    end
+    alt EIMS or AMS not available
+      L-->>FE: 503 LMS-SYS-002 or LMS-SYS-003
+    else Profile, joining date or attendance rule fails
+      L-->>FE: 400 LMS-VAL code with the dates
+    else Checks pass
+      L->>DB: Begin, insert or lock the row, check status, version and overlap
+      alt Changed, wrong status or overlap
+        L->>DB: Rollback
+        L-->>FE: 409 LMS-CON-001, 422 LMS-BUS-001 or 400 LMS-VAL-006
+      else OK
+        L->>DB: Type, dates, status Submitted, dates of submission, clear decision fields, version, audit, commit
+        L-->>FE: 201 or 200 request, approverName, version
+        FE-->>U: Type leave range submitted to approver
+      end
+    end
+  end
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call, user token relayed | LMS → EIMS | API-EIMS-22 (INT-03), API-EIMS-24 (INT-04) | Read only; required |
+| 2 | Sync call, service token | LMS → AMS | API-AMS-12 (INT-06), one call per window of at most 366 days | Read only; required, never skipped; conflicts from simultaneous submissions refused at approval (D-147) |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | User → frontend → gateway → LMS | Submit: POST leave-requests for a new request, or POST …/submit with type, dates and version | – |
+| 2 | LMS | Validate required fields, type and from ≤ to | Errors: 400 per field, nothing changed |
+| 3 | LMS → EIMS, in parallel with step 4 | Own details and approver (API-EIMS-22, 24) | Profile status, date of joining, approver name |
+| 4 | LMS → AMS | Attendance dates for the range, one call per window (API-AMS-12) | Conflicting dates or none |
+| 5 | LMS | Dependency, profile, joining-date and attendance checks | 503 LMS-SYS-002 / 003, or 400 LMS-VAL code |
+| 6 | LMS → database | Insert, or lock the row; check status, version and overlap (database backstop for simultaneous submissions) | 409 LMS-CON-001, 422 LMS-BUS-001 or 400 LMS-VAL-006 |
+| 7 | LMS → database | Type, dates, status Submitted, Request Date (first submission) and Submitted Date, decision fields cleared, version, audit; commit | – |
+| 8 | LMS → frontend → user | 201 / 200 with approverName and the new version | "<Type> leave <range> submitted to <approver>." |
+
+###### 3.2.2.5.4 Frontend
+
+Only what is not already in the UX summary:
+
+1. Days and range are computed in the browser for display only (to − from + 1); the service computes them again and returns `days`.
+2. The to date defaults to the from date; the client checks VR-LMS-01 and VR-LMS-07 before sending, the service checks again.
+3. Field errors from `errors[]` are shown at the date fields; for an attendance conflict the message names the first date and the field hint lists the others.
+4. Submit is disabled while the request runs (FR-LMS-014); after success the app returns to SCR-LMS-01, which reloads and shows the message as a toast. Cancel on the form calls no API (FR-LMS-016).
+
+###### 3.2.2.5.5 Backend
+
+| API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
+| --- | --- | --- | --- | --- | --- | --- |
+| API-LMS-02 | Get my leave request | GET /api/lms/v1/leave-requests/{id} | Open one own request | – | id, leaveType, fromDate, toDate, days, requestDate, submittedAt, status, remarks, approvedAt, deciderName, version | Employee, Manager (own) |
+| API-LMS-03 | Submit leave request | POST /api/lms/v1/leave-requests | Create a new own request in status Submitted | leaveType, fromDate, toDate | 201 request with status SUBMITTED, days, approverName, version 1 | Employee, Manager (own) |
+| API-LMS-04 | Resubmit leave request | POST /api/lms/v1/leave-requests/{id}/submit | Resubmit an own Rejected request with the corrected form | leaveType, fromDate, toDate, version | 200 request with status SUBMITTED, days, approverName, new version | Employee, Manager (own) |
+
+1. Server-side validation as §3.2.2.5.1; one local transaction for the row and its audit entries.
+2. Not idempotent: a repeated submit is refused by the overlap rule (new) or the status and version check (resubmit) – no idempotency key (anchor §6.1). No events.
+3. API-LMS-02 is read only; idempotent and safe.
+
+###### 3.2.2.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| LEAVE_REQUEST | C / R / U | Create Submitted; lock and update a Rejected request; read own Submitted and Approved requests for the overlap check |
+| AUDIT_ENTRY | C | `created` with initial values and `status` (new); changed type and dates and `status` (resubmit) |
+
+Database rule for PMS-HLD-Part03-M3-LMS (D-164): no two active Submitted or Approved requests of one employee with overlapping date ranges. No in-memory copy of other services' data (D-147).
+
+###### 3.2.2.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| VR-LMS-07 – type, from and to required | UI / API | LMS-VAL-002 | 400 | Required-field message |
+| VR-LMS-05 – type Casual, Sick or Earned | UI / API | LMS-VAL-003 | 400 | Generic validation message (not reachable from the option buttons) |
+| VR-LMS-01 – to on or after from | UI / API | LMS-VAL-004 | 400 | "To date must be on or after From date" |
+| VR-LMS-02 – from not before the date of joining | API | LMS-VAL-005 | 400 | Before-joining message (wording OI-P02M3-01) |
+| VR-LMS-03 – overlap with own Submitted or Approved leave | API / DB backstop | LMS-VAL-006 | 400 | "Overlaps your submitted <type> leave (<range>)" (approved likewise) |
+| VR-LMS-04, BR-CMN-10 – Submitted or Approved attendance on a date | API (through API-AMS-12) | LMS-VAL-007 | 400 | "You already have attendance on <date>"; all dates in `errors[]` |
+| VR-LMS-06, BR-CMN-09 – profile not approved | API | LMS-VAL-008 | 400 | Profile-not-approved message (FR-LMS-007 banner text) |
+| BR-LMS-05, BR-CMN-04 – resubmit only from Rejected | API | LMS-BUS-001 | 422 | Action not possible in the current status; refresh |
+| FR-CMN-014 – version mismatch | API | LMS-CON-001 | 409 | "This item was changed by someone else. Refresh to see the latest." |
+| Not own or not found | API | LMS-ACC-001 | 404 | "You don't have access to this page." |
+| BRD §4.2 – Admin | Gateway / API | LMS-ACC-002 | 403 | "You don't have access to this page." |
+| EIMS unavailable | API | LMS-SYS-002 | 503 | "Leave request could not be submitted. Please try again." with the reference |
+| AMS unavailable – attendance check not possible, never skipped | API | LMS-SYS-003 | 503 | As above |
+| – | API | LMS-SYS-001 | 500 | Generic message with the reference |
+
+###### 3.2.2.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-LMS-02, 03, 04: gateway route for Employee and Manager; owner from the token; a request of another employee returns LMS-ACC-001 (neutral) |
+| Sensitive fields | None – leave is Internal (D-87) |
+| Masking (UI / API response) | Not needed; own data only; the decider is returned by name only |
+| Encryption (in transit / at rest / field-level) | TLS at the edge; encrypted storage (Part03 anchor §6) |
+| Logging rule | Activity log holds caller, request id, type, range and outcome; never remarks |
+| Threat review – TB-1 browser → gateway | T: forged submit – CSRF token on every POST (ADR-004). S: session theft – HttpOnly cookie, idle timeout. D: repeated submits – rate limit (Part01 §9.8) |
+| Threat review – TB-2 gateway → LMS | E: submitting for another employee – no Employee Id in the body, owner from the token. E: resubmitting another employee's request – owner check, neutral 404. T: tampered dates or type – server-side validation of every rule; parameterised queries |
+| Threat review – TB-3 LMS → EIMS, AMS | S: LMS impersonated – relayed user token to EIMS, service token to AMS and for the decider name, network policies (Part01 §9.9). I: AMS returns only dates and statuses (API-AMS-12); EIMS returns only INT-03 names for the service-token read |
+| Threat review – TB-5 LMS → database | T / R: row and audit entries in one transaction, insert-only audit grant (Part03 anchor §2.5); database backstop for the overlap rule |
+
+###### 3.2.2.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Request submitted or resubmitted | None (C-05); NOT-LMS-01 is the approver's inbox item (LMS0090) | `process` API-LMS-03 or API-LMS-04; steps `validated`, `employee-read`, `attendance-checked` (window count, conflict count), `submitted`; exit with result and duration | New: LEAVE_REQUEST `created` with type, from date, to date and status. Resubmit: changed type, from date, to date and `status` |
+| Fix form opened | None; NOT-LMS-02 is the red banner | `process` API-LMS-02; steps `validated`, `decider-read` or `decider-unavailable` | None – read only |
+| Refused (scope, status, version, rule) | None | Event type `refused` or the error code with the reason (FR-ADM-117) | None |
+
+###### 3.2.2.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| LMS0020-S01 | Submit a new request | Positive | FR-LMS-010, 013 | Profile approved; no conflicts | Fri 13-Nov to Mon 16-Nov: 201, 4 days, status SUBMITTED, Request Date today; message names the approver | API, E2E |
+| LMS0020-S02 | Past sick leave | Positive | FR-LMS-011 | From date three weeks ago, after the date of joining | Submitted | API |
+| LMS0020-S03 | To before from | Negative | VR-LMS-01 | – | 400 LMS-VAL-004 at the to date | API, E2E |
+| LMS0020-S04 | Before the date of joining | Negative | VR-LMS-02 | Joined 15-Oct-2026 | From 10-Oct → 400 LMS-VAL-005 | API |
+| LMS0020-S05 | Overlap with own leave | Negative | VR-LMS-03 | Submitted Casual 20- to 22-Nov | New request 22- to 23-Nov → 400 LMS-VAL-006 naming Casual 20–22 Nov | API, E2E |
+| LMS0020-S06 | Attendance on a date | Negative | VR-LMS-04, FR-LMS-014 | Submitted attendance on Tue 10-Nov | Leave 09- to 11-Nov → 400 LMS-VAL-007 naming 10-Nov; nothing saved | API, E2E |
+| LMS0020-S07 | Draft attendance does not block | Edge | VR-LMS-04, D-77 | Draft attendance on 10-Nov | Leave 09- to 11-Nov submitted | API |
+| LMS0020-S08 | Long request | Edge | FR-LMS-011, D-162 | Range of 400 days | Two API-AMS-12 calls (366 + 34 days) in parallel; submitted when both return no dates | API |
+| LMS0020-S09 | AMS unavailable | Failure | XF-06, FR-LMS-014 | AMS down | 503 LMS-SYS-003; nothing saved; "Leave request could not be submitted. Please try again." | API |
+| LMS0020-S10 | EIMS unavailable | Failure | NFR-02 | EIMS down | 503 LMS-SYS-002; nothing saved | API |
+| LMS0020-S11 | Profile not approved | Negative | VR-LMS-06 | Profile Submitted | 400 LMS-VAL-008 | API |
+| LMS0020-S12 | Resubmit with new dates | Positive | FR-LMS-015, D-84 | Rejected Earned 22–26 Dec | Changed to 22–24 Dec: 200, SUBMITTED, own earlier dates not an overlap; Request Date kept, Submitted Date now; remarks cleared, kept in audit | API, E2E |
+| LMS0020-S13 | Resubmit a Submitted request | Negative | BR-LMS-05 | Request already Submitted, current version | 422 LMS-BUS-001 | API |
+| LMS0020-S14 | Stale version | Concurrency | FR-CMN-014 | Version 3 sent, row at 4 | 409 LMS-CON-001 | API |
+| LMS0020-S15 | Two submissions at once | Concurrency | VR-LMS-03, D-164 | Two overlapping requests submitted in parallel by one employee | One 201; the other 400 LMS-VAL-006 from the database backstop | API |
+| LMS0020-S16 | Another employee's request | Negative | FR-UM-015 | Id of a colleague's request | 404 LMS-ACC-001 | API |
+| LMS0020-S17 | Fix form | Positive | FR-LMS-006, 015 | Rejected by the manager | API-LMS-02 returns remarks, decision time and deciderName; EIMS down gives the form without the name | API, E2E |
+| LMS0020-S18 | Response time | Performance | NFR-01 | Request of 5 days | Service p95 ≤ 500 ms at 25 users | Performance |
+
+##### 3.2.2.6 Notes, issues & assumptions
+
+1. Issue: the BRD and UX give no message text for VR-LMS-02 (before the date of joining) and VR-LMS-06 at submit; wording is open item OI-P02M3-01, like OI-P02M2-01 for AMS.
+2. Note: a long request is checked in windows of at most 366 days (D-162); with no realistic request over a year, one call is the normal case.
+3. Assumption: until AMS is delivered, LMS can be built against a stub of API-AMS-12 that returns no dates (DEP-LMS-02).
+
+#### 3.2.3 LMS0030 – Cancel a submitted leave request (Module: LMS, Approved)
+
+##### 3.2.3.1 Purpose, trigger and conditions
+
+The employee withdraws an own request that is still waiting for the approver; the request becomes Cancelled, final, and frees its dates (BR-LMS-04).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | "Cancel" on a Submitted row in SCR-LMS-01, confirmed in the dialog (FR-LMS-004) |
+| Pre-conditions | Signed in as Employee or Manager; own request in status Submitted |
+| Post-conditions | Request Cancelled; no longer listed for the approver (NOT-LMS-04); its dates no longer block attendance or other leave |
+
+##### 3.2.3.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Employee | Read-write | Own requests only: owner from the token; another employee's request returns the neutral 404 |
+| Manager | Read-write (own requests, as Employee) | Own requests only |
+| Admin | None – route refused (LMS-ACC-002) | – |
+
+##### 3.2.3.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-LMS-004, 005, 025 (approver side); NOT-LMS-04 |
+| BRD business / validation rules | BR-LMS-04, 05, 06; BR-CMN-06 |
+| BRD NFRs | NFR-01, NFR-06 |
+| UX | UJ-LMS-02; SCR-LMS-01 |
+| Decisions | D-07, D-32, D-84, D-124, D-130, D-164 |
+| Related functions – depends on | LMS0020 (the Submitted request), UM0060, ADM0030, ADM0040 |
+| Related functions – used by | LMS0010 (row action and reload); LMS0050, LMS0060 (a cancelled item fails with the cancelled message) |
+
+##### 3.2.3.4 Navigation & prototype reference
+
+**Navigation:** Menu > Leave > My leave > "Cancel" on a Submitted row > confirmation dialog
+
+**Prototype:** `docs/01-ux/mockups/html/scr-lms-01-my-leave.html` · UX summary `docs/01-ux/ux-summary/scr-lms-01-my-leave.md`
+
+##### 3.2.3.5 Solution approach
+
+###### 3.2.3.5.1 Design description
+
+The [Cancel a submitted leave request] function covers one activity:
+
+1. Cancel with confirmation
+
+**Cancel with confirmation**
+
+1. The dialog explains that the request is withdrawn before the manager decides and cannot be undone (FR-LMS-004); on confirmation the request becomes Cancelled: "Leave request cancelled."
+2. Saved via [API-LMS-05 : POST /api/lms/v1/leave-requests/{id}/cancel (Purpose : cancel an own Submitted request)].
+3. DB entities: [LEAVE_REQUEST], [AUDIT_ENTRY]
+4. Rules: own request (scope), status Submitted (BR-LMS-04), version as shown in the list; Rejected and Approved requests cannot be cancelled (BR-LMS-05, BR-LMS-06). The request stays in the list, dimmed (BR-CMN-06).
+
+###### 3.2.3.5.2 Design notes
+
+1. **No remote calls.** Cancelling needs neither EIMS nor AMS: the owner comes from the token and the status from the lms database, so the cancel works while other services are down.
+2. **Decided meanwhile (FR-LMS-005).** An approval or rejection raises the version, so the cancel carrying the list's version is refused with 409 LMS-CON-001 and the refresh message; the request keeps the approver's decision. A request whose version still matches but whose status is not Submitted is refused with 422 LMS-BUS-001 (not reachable from the screen).
+3. **Approver side.** A cancelled request leaves the Pending view and the inbox at their next load; an approver acting on it meanwhile gets "This request was cancelled by the employee." (LMS0050, LMS0060, FR-LMS-025).
+
+###### 3.2.3.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  actor U as Employee / Manager
+  participant FE as Shell / LMS package
+  participant GW as API gateway
+  participant L as LMS service
+  participant DB as lms database
+  U->>FE: Cancel on a Submitted row and confirm
+  FE->>GW: POST leave-requests/id/cancel with version (CSRF token)
+  GW->>L: Same request (access token, X-Flow-Ref)
+  L->>DB: Begin, lock the own request
+  alt Not found or not own
+    L-->>FE: 404 LMS-ACC-001
+  else Version changed
+    L->>DB: Rollback
+    L-->>FE: 409 LMS-CON-001
+  else Status not Submitted
+    L->>DB: Rollback
+    L-->>FE: 422 LMS-BUS-001
+  else OK
+    L->>DB: Status Cancelled, version, audit, commit
+    L-->>FE: 200 request with status CANCELLED
+    FE-->>U: Leave request cancelled, list reloaded
+  end
+```
+
+Single-service synchronous function: no cross-service steps.
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | User → frontend | Cancel on a Submitted row, confirmed | – |
+| 2 | Frontend → gateway → LMS | POST …/cancel with the version | – |
+| 3 | LMS → database | Lock the own request | Not found or not own: 404 LMS-ACC-001 |
+| 4 | LMS | Check version and status | 409 LMS-CON-001 or 422 LMS-BUS-001, nothing changed |
+| 5 | LMS → database | Status Cancelled, version, audit; commit | – |
+| 6 | LMS → frontend → user | 200; list reloaded | "Leave request cancelled." |
+
+###### 3.2.3.5.4 Frontend
+
+Only what is not already in the UX summary:
+
+1. The dialog sends the version of the row as listed; on 409 the refresh message is shown and the list is reloaded, showing the decided status (FR-LMS-005).
+
+###### 3.2.3.5.5 Backend
+
+| API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
+| --- | --- | --- | --- | --- | --- | --- |
+| API-LMS-05 | Cancel leave request | POST /api/lms/v1/leave-requests/{id}/cancel | Cancel an own Submitted request | version | 200 request with status CANCELLED, new version | Employee, Manager (own) |
+
+1. One local transaction for the status change and its audit entry; no events.
+2. Not idempotent: a repeated cancel is refused by the version check (anchor §6.1).
+
+###### 3.2.3.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| LEAVE_REQUEST | R / U | Lock the own request; set status Cancelled (is_active stays true, D-85) |
+| AUDIT_ENTRY | C | `status` Submitted → Cancelled |
+
+###### 3.2.3.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| BR-LMS-04 to 06 – only Submitted | UI (no Cancel action) / API | LMS-BUS-001 | 422 | Action not possible in the current status; refresh |
+| FR-LMS-005, FR-CMN-014 – decided meanwhile | API | LMS-CON-001 | 409 | "This item was changed by someone else. Refresh to see the latest." |
+| Not own or not found | API | LMS-ACC-001 | 404 | "You don't have access to this page." |
+| BRD §4.2 – Admin | Gateway / API | LMS-ACC-002 | 403 | "You don't have access to this page." |
+| – | API | LMS-SYS-001 | 500 | Generic message with the reference |
+
+###### 3.2.3.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-LMS-05: gateway route for Employee and Manager; owner from the token; another employee's request returns LMS-ACC-001 (neutral) |
+| Sensitive fields | None (D-87) |
+| Masking (UI / API response) | Not needed; own data only |
+| Encryption (in transit / at rest / field-level) | TLS at the edge; encrypted storage |
+| Logging rule | Caller, request id and outcome |
+| Threat review – TB-1 browser → gateway | T: forged cancel – CSRF token on POST (ADR-004). S: session theft – HttpOnly cookie, idle timeout |
+| Threat review – TB-2 gateway → LMS | E: cancelling another employee's request – owner check in the query, neutral 404. R: cancel without trace – audit entry and activity log with the flow reference |
+| Threat review – TB-5 LMS → database | T / R: status change and audit entry in one transaction, insert-only audit grant |
+
+###### 3.2.3.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Request cancelled | None (C-05); NOT-LMS-04 is the item leaving the approver's inbox and the message if the approver acts on it | `process` API-LMS-05; steps `validated`, `cancelled`; exit with result and duration | `status` SUBMITTED → CANCELLED |
+| Refused | None | Error code with the reason (FR-ADM-117) | None |
+
+###### 3.2.3.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| LMS0030-S01 | Cancel a Submitted request | Positive | FR-LMS-004 | Own Submitted request | 200 CANCELLED; "Leave request cancelled."; row dimmed; dates free for attendance | API, E2E |
+| LMS0030-S02 | Approved meanwhile | Concurrency | FR-LMS-005 | Approver approved after the list loaded | 409 LMS-CON-001; request stays Approved; refresh message | API, E2E |
+| LMS0030-S03 | Rejected request | Negative | BR-LMS-05 | Own Rejected request, current version | 422 LMS-BUS-001; no Cancel action on the screen | API |
+| LMS0030-S04 | Another employee's request | Negative | FR-UM-015 | Colleague's request id | 404 LMS-ACC-001 | API |
+| LMS0030-S05 | Approver acts after the cancel | Concurrency | FR-LMS-025 | Request cancelled while the approver's page is open | Approve or reject of that item fails with "This request was cancelled by the employee." (LMS0050, LMS0060) | API, E2E |
+| LMS0030-S06 | EIMS and AMS down | Failure | Design note 1 | EIMS and AMS unavailable | Cancel still succeeds | API |
+
+##### 3.2.3.6 Notes, issues & assumptions
+
+1. Note: cancelling approved leave is Future scope (D-84, BRD §17.1).
 
