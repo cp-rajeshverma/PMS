@@ -16,13 +16,14 @@ Date: December 2026
 | 1.0 | 0.2 | 03-Dec-2026 | Rajesh Verma | §3.2.1 AMS0010 my attendance drafted: API-AMS-01 one month read, INT-06 leave-dates range read from LMS0070, missing weekdays with any active entry, leave unavailable hides missing days (D-148) |
 | 1.0 | 0.3 | 03-Dec-2026 | Rajesh Verma | §3.2.2 to §3.2.4 AMS0020 to AMS0040 drafted: API-AMS-02 to 06 (open, create with submit flag, save draft, submit with the form, discard), Rejected entry stays Rejected on save, leave check on create, save and submit, server-enforced 12-hour confirmation, discard without remote calls; OI-P02M2-01 (D-149) |
 | 1.0 | 0.4 | 03-Dec-2026 | Rajesh Verma | §3.2.5 AMS0050 team attendance drafted: API-AMS-07 one list with Pending and History views, scope from API-EIMS-25 my approvees, INT-10 salary status in one batched call per page, sort defaults (D-150) |
+| 1.0 | 0.5 | 03-Dec-2026 | Rajesh Verma | §3.2.6 AMS0060 approve and §3.2.7 AMS0070 reject drafted: API-AMS-08 bulk approve with one transaction and outbox row per item, approval re-check of leave and date of joining with remote reads batched per owner, API-AMS-09 reject with remarks (D-151) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149); §3.2.5 AMS0050 approved (D-150) |
-| Product owner | Rajesh Verma | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149); §3.2.5 AMS0050 approved (D-150) |
+| Architect | Rajesh Verma (Enterprise Architect) | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149); §3.2.5 AMS0050 approved (D-150); §3.2.6–§3.2.7 AMS0060–AMS0070 approved (D-151) |
+| Product owner | Rajesh Verma | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149); §3.2.5 AMS0050 approved (D-150); §3.2.6–§3.2.7 AMS0060–AMS0070 approved (D-151) |
 | Business analyst | | | |
 | Dev lead | | | |
 
@@ -205,8 +206,8 @@ Business statuses and transitions are defined in PMS-BRD-M2-AMS §6.1. Technical
 | AMS0030 | Submit or resubmit attendance (FR-AMS-012 to 014, 016; INT-04, INT-06) | Screen | SCR-AMS-02 | POC | Approved |
 | AMS0040 | Discard a Draft or Rejected entry (FR-AMS-017) | Screen | SCR-AMS-01, SCR-AMS-02 | POC | Approved |
 | AMS0050 | View team attendance – pending and history, "Salary disputed" marker (FR-AMS-020, 021, 024, 026, 027; INT-10) | Screen | SCR-AMS-03 | POC | Approved |
-| AMS0060 | Approve attendance, one or several, and record the hand-over event (FR-AMS-022, 030; INT-01) | Screen | SCR-AMS-03, SCR-SH-04 | POC | Not started |
-| AMS0070 | Reject attendance with remarks (FR-AMS-023) | Screen | SCR-AMS-03, SCR-SH-04 | POC | Not started |
+| AMS0060 | Approve attendance, one or several, and record the hand-over event (FR-AMS-022, 030; INT-01) | Screen | SCR-AMS-03, SCR-SH-04 | POC | Approved |
+| AMS0070 | Reject attendance with remarks (FR-AMS-023) | Screen | SCR-AMS-03, SCR-SH-04 | POC | Approved |
 | AMS0080 | Reopen approved attendance after a salary dispute (FR-AMS-025, 031; INT-10, INT-02) | Screen | SCR-AMS-03, SCR-SMS-02, SCR-SH-04 | POC | Not started |
 | AMS0090 | Publish attendance events from the outbox (INT-01, INT-02); outbox clean-up JOB-AMS-01 | Backend process | – | POC | Not started |
 | AMS0100 | Provide approved attendance for the nightly reconciliation (FR-AMS-032; JOB-CMN-01) | API | – | POC | Not started |
@@ -1246,3 +1247,385 @@ No in-memory copy of other services' data (OI-P03-03, D-147).
 
 1. Note: the INT-10 salary-status read (a list of up to 100 attendance ids, relayed user token, status per id) is designed by SMS in PMS-HLD-Part02-M4-SMS as SMS0110; AMS0080 and AMS0130 use the same read.
 2. Note: the decision column shows the approver id stored with the decision (UX summary §4); a name for it is not part of the POC screens.
+
+#### 3.2.6 AMS0060 – Approve attendance (Module: AMS, Approved)
+
+##### 3.2.6.1 Purpose, trigger and conditions
+
+The approver approves one or several submitted entries; each approved entry is locked and handed to SMS, which generates its salary record (FR-AMS-022, 030; XF-02).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | "Approve" on a Pending row or "Approve selected" on SCR-AMS-03; "Approve" or "Approve selected" on attendance items of the approvals inbox (SH0040) |
+| Pre-conditions | Each item Submitted, owned by one of the caller's approvees (never the caller, BR-CMN-08), at the version the approver loaded; no submitted or approved leave on its date and the date not before the employee's date of joining (re-check at approval, D-147) |
+| Post-conditions | Per item, in its own transaction: status Approved, approver and decision time stored, version + 1, audit entries and one outbox row `ams.attendance.approved`; failed items unchanged with their own error. Outbox rows are published by AMS0090; SMS generates the salary record (SMS0080, normally within 1 minute, NFR-01) |
+
+##### 3.2.6.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Employee | None – route refused (AMS-ACC-002) | – |
+| Manager | Approve | Entries of current direct reports, active or inactive (BR-CMN-06), from API-EIMS-25 at decision time; never own entries |
+| Admin | Approve | Entries of the top-level employee only (D-58) |
+
+##### 3.2.6.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-AMS-022, 030; FR-CMN-011, 014; NOT-AMS-05 |
+| BRD business / validation rules | VR-AMS-03, VR-AMS-04; BR-CMN-01, 02, 05, 06, 08, 10, 12, 17, 19 |
+| BRD NFRs | NFR-01, NFR-05, NFR-06 |
+| UX | UJ-AMS-03, UJ-SH-04, UJ-SYS-01; SCR-AMS-03, SCR-SH-04; PT-03 (Part01 §14) |
+| Decisions | D-24, D-58, D-122, D-123, D-124, D-126, D-137, D-147, D-150, D-151; ADR-006 |
+| Related functions – depends on | AMS0050 (pending list); EIMS0180 (API-EIMS-25), EIMS0170 (API-EIMS-23); LMS0070 (INT-06); AMS0090 (publishes the outbox row); UM0060, ADM0010, ADM0030, ADM0040 |
+| Related functions – used by | SH0040 (inbox decisions); SMS0080 (consumes `ams.attendance.approved`); AMS0100 (approved attendance for JOB-CMN-01) |
+
+##### 3.2.6.4 Navigation & prototype reference
+
+**Navigation:** Menu > Attendance > Team > Pending > Approve / Approve selected · Approvals > Attendance tab > Approve / Approve selected
+
+**Prototype:** `docs/01-ux/mockups/html/scr-ams-03-team-review.html`, `docs/01-ux/mockups/html/scr-sh-04-approvals.html` · UX summaries `scr-ams-03-team-review.md`, `scr-sh-04-approvals.md`
+
+##### 3.2.6.5 Solution approach
+
+###### 3.2.6.5.1 Design description
+
+The [Approve attendance] function covers one activity:
+
+1. Approve one or several entries
+
+**Approve one or several entries**
+
+1. The selected rows (one or more) are sent with the versions the approver loaded; the answer has one result per item – approved items leave the Pending list, failed items stay selected with their own error (FR-AMS-022, FR-CMN-014). Messages: "Approved. Salary record will be generated." on SCR-AMS-03; "<n> item(s) approved." in the inbox.
+2. Saved via [API-AMS-08 : POST /api/ams/v1/attendance-entries/approve (Purpose : approve up to 100 submitted entries of the caller's approvees, one result per item)].
+3. DB entities: [ATTENDANCE], [AUDIT_ENTRY], [OUTBOX_EVENT]
+4. Rules: BR-CMN-01 and BR-CMN-08 (approver of the owner, never the owner); status Submitted; version per item; re-check of VR-AMS-04 / BR-CMN-10 (leave on the date) and VR-AMS-03 (date of joining) per item (D-147); BR-CMN-12 (several at once).
+
+###### 3.2.6.5.2 Design notes
+
+1. **One local transaction per item (D-137 pattern).** Items are processed in request order; each item's status change, decision fields, version, audit entries and outbox row are written in one local transaction, so an approved entry always has its event and a failed item changes nothing (ADR-006, anchor §6.2). The request answers 200 with a result per item whenever the request itself is valid (anchor §6.1).
+2. **Remote reads per request, not per item (D-151).** Before any transaction: one API-EIMS-25 call (the caller's approvees, relayed user token – the approver check, XF-08); one API-EIMS-23 call for the distinct owners of the items (date of joining); one INT-06 leave read per owner and 31-day window covering that owner's items, run in parallel. About 10 items of 3 employees need about 5 remote calls (PT-03).
+3. **Re-check at approval (OI-P02-02, D-147, D-151).** An item whose date now has submitted or approved leave fails with AMS-BUS-002; an item dated before the employee's current date of joining fails with AMS-BUS-003. Both stay Submitted and selected; the approver rejects them with remarks (AMS0070). No automatic decision. If LMS cannot answer for an owner, that owner's items fail with AMS-SYS-003 – the check is never skipped; if EIMS cannot answer, the whole request is refused with 503 AMS-SYS-002.
+4. **Approver check under the row lock.** In each item's transaction the row is locked, then the owner is checked against the approvees read for this request, the status against Submitted and the version against the item's version (AMS-ACC-001, AMS-BUS-001, AMS-CON-001). An entry of a report deactivated while waiting is still decided (BR-CMN-06).
+5. **Decision fields.** `approver_id` = the caller (Employee Id, or the Admin user name), `approved_at` = the transaction time (UTC); the approver is stored only now (D-123 (5)).
+6. **Outbox row.** One OUTBOX_EVENT row with the anchor §6.2 envelope: new `eventId`, `eventType` `ams.attendance.approved`, `eventVersion` 1, `occurredAt` = the decision time, `source` ams, `flowRef` and `traceparent` of the request, `actor` (EMPLOYEE with the Employee Id, or ADMIN with the user name), `subject` (attendance, id, the new version); payload attendanceId, employeeId, workDate, fromTime, toTime, hours, approverId, approvedAt (D-147). Schema and publishing in AMS0090.
+7. **Over 12 h.** Information only (BR-AMS-03); never refuses an approval.
+
+###### 3.2.6.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  actor M as Manager / Admin
+  participant FE as AMS package or shell inbox
+  participant GW as API gateway
+  participant A as AMS service
+  participant E as EIMS
+  participant L as LMS
+  participant DB as ams database
+  M->>FE: Approve one or selected rows
+  FE->>GW: POST attendance-entries/approve (items id and version, CSRF token)
+  GW->>A: Same request (access token, X-Flow-Ref)
+  A->>A: Validate request (1 to 100 items)
+  A->>E: API-EIMS-25 my approvees (user token relayed)
+  A->>DB: Read the items
+  A->>E: API-EIMS-23 details of the owners (date of joining)
+  alt EIMS not available
+    A-->>FE: 503 AMS-SYS-002
+  else Approvees and details read
+    par One leave read per owner and 31-day window
+      A->>L: INT-06 leave dates (service token)
+      L-->>A: Leave dates, or no answer
+    end
+    loop Each item in request order
+      alt Not in scope, leave or joining-date clash, or LMS not answering
+        A->>A: Item failed (AMS-ACC-001, AMS-BUS-002, AMS-BUS-003 or AMS-SYS-003)
+      else Checks pass
+        A->>DB: Begin, lock row, check owner, status and version
+        A->>DB: Approved, approver, decision time, version, audit, outbox row, commit
+      end
+    end
+    A-->>FE: 200 results per item
+    FE-->>M: Approved items removed, failed items stay selected with their error
+  end
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call, user token relayed | AMS → EIMS | API-EIMS-25 (INT-04), API-EIMS-23 (INT-03) | Read only; required |
+| 2 | Sync call, service token | AMS → LMS | INT-06 leave dates (LMS0070) | Read only; required per owner – failure fails that owner's items (AMS-SYS-003) |
+| 3 | Local transaction per item | AMS | – | Status, version, audit and outbox row in one transaction |
+| 4 | Event (asynchronous) | AMS (AMS0090) → SMS (SMS0080) | `ams.attendance.approved` (INT-01) | Transactional outbox, at-least-once, idempotent consumer by event id and version (XF-02, anchor §6.2); JOB-CMN-01 repairs (XF-04) |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | User → frontend → gateway → AMS | Approve with the items (id, version) | – |
+| 2 | AMS | Validate the request | Invalid: 400 AMS-VAL-012 |
+| 3 | AMS → EIMS, database | Approvees (API-EIMS-25), the items, owners' details (API-EIMS-23) | EIMS failure: 503 AMS-SYS-002 |
+| 4 | AMS → LMS | One leave read per owner and 31-day window, in parallel | Leave dates, or no answer for that owner |
+| 5 | AMS, per item | Scope, leave, joining-date and LMS-answer checks | Failed item: AMS-ACC-001, AMS-BUS-002, AMS-BUS-003 or AMS-SYS-003 |
+| 6 | AMS → database, per item | Begin, lock, check owner, status and version; Approved, decision fields, version, audit, outbox row; commit | Failed item: AMS-BUS-001 or AMS-CON-001 |
+| 7 | AMS → frontend → user | 200 with one result per item | Approved items leave the list; failed items stay selected with their error |
+| 8 | AMS0090 → broker → SMS | Outbox row published; salary record generated | XF-02 |
+
+###### 3.2.6.5.4 Frontend
+
+Only what is not already in the UX summary:
+
+1. A single-row Approve sends a one-item list; the bulk bar sends the selected rows (at most 100 – the page size).
+2. Results are matched by id: done items are removed and the Pending count reloads; failed items stay selected with the error message of their code (anchor §6.5).
+
+###### 3.2.6.5.5 Backend
+
+| API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
+| --- | --- | --- | --- | --- | --- | --- |
+| API-AMS-08 | Approve attendance | POST /api/ams/v1/attendance-entries/approve | Approve up to 100 submitted entries of the caller's approvees | items[]: id, version (1 to 100, ids unique) | results[]: id, outcome (done, failed), version, error (code, message) | Manager, Admin |
+
+1. One local transaction per item, outbox row included; no automatic retry of the command (anchor §6.1).
+2. Always 200 for a valid request, even when every item failed (FR-CMN-014); 400 AMS-VAL-012 for an invalid request; 503 AMS-SYS-002 when EIMS cannot be read.
+
+###### 3.2.6.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| ATTENDANCE | R, U | Read and lock each item; status APPROVED, approver_id, approved_at, version + 1 |
+| AUDIT_ENTRY | C | `status` SUBMITTED → APPROVED, `approver_id`, `approved_at`; process API-AMS-08 |
+| OUTBOX_EVENT | C | One `ams.attendance.approved` row per approved item, unsent |
+
+###### 3.2.6.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| Anchor §6.1 bulk request (1 to 100 unique items) | API | AMS-VAL-012 | 400 | Generic validation message |
+| BR-CMN-01, 08 – not the caller's approvee, or not found | API (per item) | AMS-ACC-001 | Item failed | "You don't have access to this page." |
+| BR-CMN-05 – status no longer Submitted | API (per item) | AMS-BUS-001 | Item failed | Action not possible in the current status; refresh |
+| BR-CMN-10, VR-AMS-04 – leave on the date (D-147) | API (per item) | AMS-BUS-002 | Item failed | "Leave on <date> – reject this entry instead." |
+| VR-AMS-03 – before the date of joining (D-147, XF-07) | API (per item) | AMS-BUS-003 | Item failed | "Date is before the employee's date of joining – reject this entry instead." |
+| FR-CMN-014 | API (per item) | AMS-CON-001 | Item failed | "This item was changed by someone else. Refresh to see the latest." |
+| BRD §4.2 – Employee | Gateway, API | AMS-ACC-002 | 403 | "You don't have access to this page." |
+| – LMS not answering for the owner | API (per item) | AMS-SYS-003 | Item failed | "Couldn't check leave – please try again." with the reference |
+| – EIMS unavailable | API | AMS-SYS-002 | 503 | Generic message with the reference |
+| – | API | AMS-SYS-001 | 500 | As above |
+
+###### 3.2.6.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-AMS-08: Manager and Admin route; each item's owner must be in the approvees read from EIMS for the token, checked under the row lock |
+| Sensitive fields | None in AMS (Internal, D-80); the event carries no wage data |
+| Masking (UI / API response) | Not needed within the scope |
+| Encryption (in transit / at rest / field-level) | TLS; encrypted storage; broker connection per Part01 §8.3 |
+| Logging rule | Caller, item count, outcome counts and per-item codes with ids; never remarks |
+| Threat review – TB-1 browser → gateway | T: forged approval – CSRF token. S: session theft – HttpOnly cookie, idle timeout |
+| Threat review – TB-2 gateway → AMS | E: approving own or another team's entries – approvees from EIMS for the token, never from the request; self never in the approvees (BR-CMN-08). T: lost update – version per item under the row lock. R: decision without a trace – approver and time stored, audit and flow reference |
+| Threat review – TB-3 AMS → EIMS, LMS, broker | S: AMS impersonated – relayed user token to EIMS, service token to LMS, broker credentials per service (Part01 §9.9, §8.3). T / R: event changed or unattributed – written in the same transaction as the decision, envelope with event id, actor, subject version and flow reference (anchor §6.2) |
+| Threat review – TB-5 AMS → database | R: audit entries and outbox row in the same transaction. T: change outside the application – service credentials, insert-only audit grant |
+
+###### 3.2.6.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Items approved | None (C-05); NOT-AMS-05 is the Approved status in the owner's calendar | `process` API-AMS-08; steps `validated`, `approvees-read`, `employees-read`, `leave-rechecked`, then per item `approved` with `outbox-written`, or `item-failed` with its code; exit with done and failed counts | Per item: `status` SUBMITTED → APPROVED, `approver_id`, `approved_at`; changed_by the approver |
+
+###### 3.2.6.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| AMS0060-S01 | Approve 5 selected rows | Positive | FR-AMS-022 | 5 Submitted entries of 2 reports | 200, 5 done; 5 outbox rows; 5 salary records in SMS within 1 minute | API, E2E |
+| AMS0060-S02 | One item changed meanwhile | Concurrency | FR-CMN-014 | 3 items, one approved in another tab | 2 done, 1 failed AMS-BUS-001 and stays selected | API, E2E |
+| AMS0060-S03 | Stale version | Concurrency | FR-CMN-014 | Item resubmitted after loading | Item failed AMS-CON-001 | API |
+| AMS0060-S04 | Leave approved after the attendance was submitted | Edge | BR-CMN-10, D-147 | Submitted entry and approved leave on 12-Nov (simultaneous submissions) | Item failed AMS-BUS-002; entry stays Submitted; no outbox row | API |
+| AMS0060-S05 | Date of joining moved after submit | Edge | VR-AMS-03, XF-07, D-147 | Entry on 12-Oct; joining date now 15-Oct | Item failed AMS-BUS-003 | API |
+| AMS0060-S06 | LMS unavailable | Failure | D-151 | LMS down | Every item failed AMS-SYS-003; nothing approved | API |
+| AMS0060-S07 | EIMS unavailable | Failure | XF-08 | EIMS down | 503 AMS-SYS-002; nothing approved | API |
+| AMS0060-S08 | Item of another team | Negative | BR-CMN-01, FR-UM-015 | Item of a non-report | Item failed AMS-ACC-001; refused entry in the activity log | API |
+| AMS0060-S09 | Manager's own entry | Negative | BR-CMN-08 | Own Submitted entry id | Item failed AMS-ACC-001 | API |
+| AMS0060-S10 | Admin approves the top-level employee | Positive | D-58 | Top-level employee's Submitted entry | Done; approver_id = Admin user name; event actor ADMIN | API |
+| AMS0060-S11 | Report deactivated while waiting | Edge | BR-CMN-06 | Owner inactive | Done; salary record generated | API |
+| AMS0060-S12 | Broker down at approval | Failure | ADR-006 | Broker unavailable | Approval succeeds; outbox rows stay unsent and are published when the broker is back | API |
+| AMS0060-S13 | 101 items | Negative | Anchor §6.1 | – | 400 AMS-VAL-012 | API |
+| AMS0060-S14 | Morning bulk approval | Performance | NFR-01, PT-03 | 15 users, 225 approvals of about 10 items at 2× | Service p95 ≤ 500 ms; salary records within 1 minute | Performance |
+
+##### 3.2.6.6 Notes, issues & assumptions
+
+1. Note: the approvals inbox (SH0040) calls API-AMS-08 for attendance items, one request per module (XF-05 step 6); its counts come from AMS0130.
+
+#### 3.2.7 AMS0070 – Reject attendance with remarks (Module: AMS, Approved)
+
+##### 3.2.7.1 Purpose, trigger and conditions
+
+The approver returns one submitted entry to its owner with remarks; the owner corrects and resubmits it, or discards it (FR-AMS-023).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | "Reject" on a Pending row of SCR-AMS-03 or on an attendance item of the approvals inbox (SH0040), confirmed in the remarks dialog |
+| Pre-conditions | Entry Submitted, owned by one of the caller's approvees; the loaded version; remarks given (BR-CMN-03) |
+| Post-conditions | Status Rejected with the remarks, approver and decision time stored, version + 1, audit; the entry is back with the owner (to-do item and red banner, NOT-AMS-03); "Rejected and returned to <name>." No event |
+
+##### 3.2.7.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Employee | None – route refused (AMS-ACC-002) | – |
+| Manager | Approve (reject) | As AMS0060 |
+| Admin | Approve (reject) | As AMS0060 – the top-level employee only |
+
+##### 3.2.7.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-AMS-023; FR-CMN-011; NOT-AMS-03 |
+| BRD business / validation rules | BR-CMN-01, 02, 03, 04, 06, 08, 12, 19 |
+| BRD NFRs | NFR-03, NFR-05 |
+| UX | UJ-AMS-03, UJ-SH-04; SCR-AMS-03, SCR-SH-04 (dialog) |
+| Decisions | D-24, D-58, D-123, D-137, D-150, D-151 |
+| Related functions – depends on | AMS0050 (pending list); EIMS0180 (API-EIMS-25); UM0060, ADM0010, ADM0030, ADM0040 |
+| Related functions – used by | SH0040; AMS0020, AMS0030, AMS0040 (owner corrects, resubmits or discards); AMS0130 (owner's to-do item) |
+
+##### 3.2.7.4 Navigation & prototype reference
+
+**Navigation:** Menu > Attendance > Team > Pending > Reject · Approvals > Attendance tab > Reject
+
+**Prototype:** `docs/01-ux/mockups/html/scr-ams-03-team-review.html`, `docs/01-ux/mockups/html/scr-sh-04-approvals.html` · UX summaries `scr-ams-03-team-review.md`, `scr-sh-04-approvals.md`
+
+##### 3.2.7.5 Solution approach
+
+###### 3.2.7.5.1 Design description
+
+The [Reject attendance with remarks] function covers one activity:
+
+1. Reject one entry with remarks
+
+**Reject one entry with remarks**
+
+1. The dialog requires remarks (not blank, at most 500 characters); one entry at a time (BR-CMN-12, D-24). Message: "Rejected and returned to <name>." (FR-AMS-023).
+2. Saved via [API-AMS-09 : POST /api/ams/v1/attendance-entries/{id}/reject (Purpose : reject one submitted entry of the caller's approvees with remarks)].
+3. DB entities: [ATTENDANCE], [AUDIT_ENTRY]
+4. Rules: BR-CMN-03 (remarks), BR-CMN-01 and 08 (approver of the owner), status Submitted, version.
+
+###### 3.2.7.5.2 Design notes
+
+1. **Scope as AMS0060.** One API-EIMS-25 call before the transaction; under the row lock the owner is checked against the approvees, the status against Submitted and the version (AMS-ACC-001 neutral 404, AMS-BUS-001, AMS-CON-001). The owner's name for the message comes from the approvees response.
+2. **No leave or joining-date check, no event (D-151).** A reject is always possible for a waiting entry – it is the way out of a re-check clash (AMS-BUS-002, 003); a Submitted entry has no salary record, so nothing is handed to SMS.
+3. **Decision fields.** `approver_id` = the caller, `approved_at` = the decision time, `remarks` = the reason (BR-CMN-02); they stay on the record until the owner resubmits (AMS0030 clears them, kept in the audit).
+
+###### 3.2.7.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  actor M as Manager / Admin
+  participant FE as AMS package or shell inbox
+  participant GW as API gateway
+  participant A as AMS service
+  participant E as EIMS
+  participant DB as ams database
+  M->>FE: Reject, enter remarks, confirm
+  FE->>GW: POST attendance-entries/id/reject (remarks, version, CSRF token)
+  GW->>A: Same request (access token, X-Flow-Ref)
+  A->>A: Validate remarks (required, at most 500)
+  alt Remarks missing or too long
+    A-->>FE: 400 AMS-VAL-013
+  else Valid
+    A->>E: API-EIMS-25 my approvees (user token relayed)
+    alt EIMS not available
+      A-->>FE: 503 AMS-SYS-002
+    else Approvees read
+      A->>DB: Begin, lock row, check owner, status and version
+      alt Not in scope, status or version changed
+        A->>DB: Rollback
+        A-->>FE: 404 AMS-ACC-001, 422 AMS-BUS-001 or 409 AMS-CON-001
+      else OK
+        A->>DB: Rejected, remarks, approver, decision time, version, audit, commit
+        A-->>FE: 200 entry, new version
+        FE-->>M: Rejected and returned to name
+      end
+    end
+  end
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call, user token relayed | AMS → EIMS | API-EIMS-25 (INT-04) | Read only; required |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | User → frontend → gateway → AMS | Reject with remarks and version | – |
+| 2 | AMS | Validate remarks | Missing or too long: 400 AMS-VAL-013 |
+| 3 | AMS → EIMS | My approvees (API-EIMS-25) | Failure: 503 AMS-SYS-002 |
+| 4 | AMS → database | Begin, lock, check owner, status and version | 404 AMS-ACC-001, 422 AMS-BUS-001 or 409 AMS-CON-001 |
+| 5 | AMS → database | Rejected with remarks, approver, decision time, version, audit; commit | – |
+| 6 | AMS → frontend → user | 200 | "Rejected and returned to <name>." |
+
+###### 3.2.7.5.4 Frontend
+
+Only what is not already in the UX summary:
+
+1. The remarks dialog (anchor §6.5) checks "Remarks are required to reject." and the 500-character limit before sending; the Pending list and count reload after success.
+
+###### 3.2.7.5.5 Backend
+
+| API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
+| --- | --- | --- | --- | --- | --- | --- |
+| API-AMS-09 | Reject attendance | POST /api/ams/v1/attendance-entries/{id}/reject | Reject one submitted entry of the caller's approvees with remarks | remarks, version | 200 entry with status REJECTED, employeeName, new version | Manager, Admin |
+
+One local transaction; no events; not retried automatically.
+
+###### 3.2.7.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| ATTENDANCE | R, U | Lock; status REJECTED, remarks, approver_id, approved_at, version + 1 |
+| AUDIT_ENTRY | C | `status` SUBMITTED → REJECTED with the remarks; `approver_id`, `approved_at`; process API-AMS-09 |
+
+###### 3.2.7.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| BR-CMN-03 | UI, API | AMS-VAL-013 | 400 | "Remarks are required to reject." / at most 500 characters |
+| BR-CMN-01, 08 – not the caller's approvee, or not found | API | AMS-ACC-001 | 404 | "You don't have access to this page." |
+| BR-CMN-05 – status no longer Submitted | API | AMS-BUS-001 | 422 | Action not possible in the current status; refresh |
+| FR-CMN-014 | API | AMS-CON-001 | 409 | "This item was changed by someone else. Refresh to see the latest." |
+| BRD §4.2 – Employee | Gateway, API | AMS-ACC-002 | 403 | "You don't have access to this page." |
+| – EIMS unavailable | API | AMS-SYS-002 | 503 | Generic message with the reference |
+| – | API | AMS-SYS-001 | 500 | As above |
+
+###### 3.2.7.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-AMS-09: Manager and Admin route; owner in the approvees read for the token, checked under the row lock |
+| Sensitive fields | None (Internal, D-80); remarks are free text |
+| Masking (UI / API response) | Not needed within the scope |
+| Encryption (in transit / at rest / field-level) | TLS; encrypted storage |
+| Logging rule | Ids, statuses and result; remarks never logged (Part01 §10.8) – kept only in the record and the audit |
+| Threat review – TB-1 browser → gateway | T: forged reject – CSRF token |
+| Threat review – TB-2 gateway → AMS | E: rejecting another team's or own entry – approvees from EIMS for the token, neutral 404. T: lost update – version check. R: approver, time and remarks stored and audited |
+| Threat review – TB-3 AMS → EIMS | S: relayed user token, network policies (Part01 §9.9) |
+| Threat review – TB-5 AMS → database | R: audit in the same transaction |
+
+###### 3.2.7.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Entry rejected | None (C-05); NOT-AMS-03 is the owner's to-do item and red banner | `process` API-AMS-09; steps `validated`, `approvees-read`, `version-checked`, `rejected` | `status` SUBMITTED → REJECTED with the remarks; `approver_id`, `approved_at`; changed_by the approver |
+
+###### 3.2.7.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| AMS0070-S01 | Reject with remarks | Positive | FR-AMS-023 | Submitted entry of a report | 200 Rejected; "Rejected and returned to <name>."; owner sees the red banner and a to-do item | API, E2E |
+| AMS0070-S02 | Empty remarks | Negative | BR-CMN-03 | – | 400 AMS-VAL-013 "Remarks are required to reject." | API, E2E |
+| AMS0070-S03 | 501 characters | Negative | BR-CMN-03 | – | 400 AMS-VAL-013 | API |
+| AMS0070-S04 | Reject after a re-check clash | Positive | D-147, D-151 | Approval failed AMS-BUS-002 | Reject succeeds; entry Rejected; owner discards it | API |
+| AMS0070-S05 | Already approved by someone else | Concurrency | FR-CMN-014 | Approved in another session | 422 AMS-BUS-001 | API |
+| AMS0070-S06 | Entry of another team | Negative | BR-CMN-01 | Non-report's entry | 404 AMS-ACC-001; refused entry in the activity log | API |
+| AMS0070-S07 | Inbox reject | Positive | FR-CMN-011 | Attendance item in SCR-SH-04 | Same result as S01; item leaves the inbox | E2E |
+
+##### 3.2.7.6 Notes, issues & assumptions
+
+1. Note: reject is one entry at a time (BR-CMN-12); there is no bulk reject API.
