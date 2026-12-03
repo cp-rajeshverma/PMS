@@ -15,13 +15,14 @@ Date: December 2026
 | 1.0 | 0.1 | 03-Dec-2026 | Rajesh Verma | First draft of §1–§2, based on PMS-BRD-M2-AMS v1.0 (D-107), PMS-HLD-Part03-Datamodel v1.0 rev 0.6, PMS-HLD-Part02-M2-AMS-Functional v1.0 rev 0.10 and the EIMS data model as pattern; AMS data-model design answers of 3 Dec 2026 – hours as a generated column, time checks in the database, reopened flag as a boolean, five reviews (D-157) |
 | 1.0 | 0.2 | 03-Dec-2026 | Rajesh Verma | §3.1 ATTENDANCE drafted: 18 columns with generated hours and the reopened flag, partial unique key on employee and work date for active rows, time and status checks, no further index, classification (D-158) |
 | 1.0 | 0.3 | 03-Dec-2026 | Rajesh Verma | §3.2 OUTBOX_EVENT drafted: event id as key, identity sequence for the write order, foreign key to ATTENDANCE, envelope as jsonb, sent time, partial index on unsent rows, no attempt columns (D-159) |
+| 1.0 | 0.4 | 03-Dec-2026 | Rajesh Verma | §3.3 JOB_LOCK (two lease rows, conditional-update lease on the database clock, pattern for SMS) and the AMS audit list drafted; PMS-HLD-Part02-M2-AMS audit columns aligned with the list (rev 0.11) (D-160) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 03-Dec-2026 | §1–§2 approved (D-157); §3.1 ATTENDANCE approved (D-158); §3.2 OUTBOX_EVENT approved (D-159) |
-| Product owner | Rajesh Verma | 03-Dec-2026 | §1–§2 approved (D-157); §3.1 ATTENDANCE approved (D-158); §3.2 OUTBOX_EVENT approved (D-159) |
+| Architect | Rajesh Verma (Enterprise Architect) | 03-Dec-2026 | §1–§2 approved (D-157); §3.1 ATTENDANCE approved (D-158); §3.2 OUTBOX_EVENT approved (D-159); §3.3 JOB_LOCK and audit list approved (D-160) |
+| Product owner | Rajesh Verma | 03-Dec-2026 | §1–§2 approved (D-157); §3.1 ATTENDANCE approved (D-158); §3.2 OUTBOX_EVENT approved (D-159); §3.3 JOB_LOCK and audit list approved (D-160) |
 | Data / DB lead | | | |
 | Dev lead | | | |
 
@@ -57,7 +58,7 @@ Reading rules:
 | --- | --- | --- | --- | --- |
 | 1 | ATTENDANCE | Transaction | One working day of one employee: work date, from and to time, hours, status, decision fields and the reopened flag; at most one active entry per employee and date (BRD §9.1, D-03, D-77, D-149, D-155) | Approved |
 | 2 | OUTBOX_EVENT | Log | Attendance events written in the decision transaction and published in write order by the outbox relay; sent rows kept 90 days (anchor §7, ADR-006, D-153) | Approved |
-| 3 | JOB_LOCK | Control | Two rows: the outbox-relay lease (one active publisher) and the JOB-AMS-01 lock (one clean-up run at a time) (anchor §3.2, D-153) | Draft |
+| 3 | JOB_LOCK | Control | Two rows: the outbox-relay lease (one active publisher) and the JOB-AMS-01 lock (one clean-up run at a time) (anchor §3.2, D-153) | Approved |
 | – | AUDIT_ENTRY | History | Defined in the anchor §2.5; AMS records and fields audited in §3.3 | Defined in the anchor |
 
 Not AMS entities: employee details, reporting line and approver (EIMS, read through INT-03 and INT-04 on every request, D-147); leave (LMS, INT-06); salary records and their status (SMS, INT-10); the approver of a waiting entry (resolved at read time, D-123 (5)); dashboard counts (computed at read time, AMS0130).
@@ -181,3 +182,50 @@ No other index (D-159): the daily clean-up scans about 6,600 rows once a day; no
 2. **Order and commit timing (D-159).** seq is taken at insert; a row with a lower seq that commits a moment after a higher one is read as unsent at the next poll. Rows of one attendance cannot interleave, because each decision holds that attendance's row lock, so the per-attendance order holds; across attendances SMS needs no order (anchor §6.2).
 3. **No attempt columns (D-159).** Publish attempts and failures are in the activity log with the event id (D-153); the table records what was written and when it was sent.
 4. **Restore.** After an ams restore, rows unsent at the backup point are published again; SMS ignores those already applied by event id and version (anchor §8).
+
+### 3.3 JOB_LOCK (Approved) and audit list
+
+#### 3.3.1 JOB_LOCK
+
+**Purpose:** One row per AMS background task that may run in only one AMS instance at a time: the outbox-relay lease (AMS0090, one active publisher) and the JOB-AMS-01 lock (one clean-up run) (anchor §3.2, D-153). A control table: none of the common columns, not audited. The same layout and lease rule are the pattern for the SMS JOB_LOCK of JOB-CMN-01 (PMS-HLD-Part03-M4-SMS), each service with its own table (D-160).
+
+| Column | Type | Null | Key | Default | Notes (allowed values, rule ref, source) |
+| --- | --- | --- | --- | --- | --- |
+| job_name | varchar(40) | N | PK | | `outbox-relay`, `JOB-AMS-01` |
+| holder | varchar(100) | Y | | | Id of the AMS instance holding the lease; empty when free |
+| locked_until | timestamptz | Y | | | End of the lease; empty when free; a lease past this time is free for any instance |
+| acquired_at | timestamptz | Y | | | When the current holder took the lease (activity log `lease-taken`, `lock-taken`) |
+
+**Constraints & indexes**
+
+| Name | Type | Columns | Purpose |
+| --- | --- | --- | --- |
+| pk_job_lock | PK | job_name | One row per task |
+| ck_job_lock_job_name | CHECK | job_name | The two AMS task names |
+| ck_job_lock_held | CHECK | holder, locked_until, acquired_at | All three filled (held) or all three empty (free) |
+
+No other index (two rows).
+
+**Lease rule (D-160).** An instance takes or renews a lease with one conditional update: set holder, locked_until = database time + lease length and acquired_at (on taking), where the row is free, its locked_until has passed, or the holder is the caller; one row changed means it holds the lease. Times come from the database clock, so instances with different clocks agree. Releasing clears the three columns.
+
+| Row | Lease length | Renewed | Released |
+| --- | --- | --- | --- |
+| `outbox-relay` | 30 seconds | Every 10 seconds while the instance runs (D-153) | When the instance stops; otherwise taken over 30 seconds after the last renewal |
+| `JOB-AMS-01` | 5 minutes | After each batch of 500 deletions | At the end of the run; a stopped run frees itself after 5 minutes, and the next day's run repeats it |
+
+**Seed rows.** Both rows are created free by the ams migrations (anchor §8); no other row is ever added.
+
+**Volumetrics & retention:** 2 rows, kept.
+
+#### 3.3.2 Audit list (AUDIT_ENTRY, anchor §2.5)
+
+AUDIT_ENTRY is defined in the anchor §2.5 and not repeated. AMS writes the entries below in the same local transaction as the change, one per changed field; `process` is the API id of the function, `changed_by` the acting Employee Id or Admin user name, `changed_at` the time of the change (D-160, as D-140).
+
+| Record type | record_id | Field (`field`) | Written when (process) | Values |
+| --- | --- | --- | --- | --- |
+| ATTENDANCE | id | `created`, then one entry per initial value: work_date, from_time, to_time, status | Create as draft or create and submit (API-AMS-03) | Old value empty |
+| ATTENDANCE | id | from_time, to_time | Save draft and submit (API-AMS-04, 05) | Old and new value |
+| ATTENDANCE | id | `status`, with `remarks` when set | Submit (API-AMS-03, 05), approve (API-AMS-08), reject (API-AMS-09), reopen (API-AMS-10) | Old and new status; rejection or reopen remarks |
+| ATTENDANCE | id | is_active | Discard (API-AMS-06) | true → false |
+
+Not audited (D-160): id and employee_id (never change); work_date after creation (never changes, BR-AMS-05); hours (generated from the audited times); approver_id, approved_at and submitted_at – the entry's `changed_by` and `changed_at` record who decided or submitted and when; reopened – a reopen is the `status` entry APPROVED → REJECTED with its remarks; the common columns created_by to row_version; OUTBOX_EVENT (a log, its own sent time) and JOB_LOCK (control). The history of one attendance is extracted by `ix_audit_entry_record` (anchor §2.5, ADM0020).

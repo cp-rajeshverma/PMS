@@ -22,6 +22,7 @@ Date: December 2026
 | 1.0 | 0.8 | 03-Dec-2026 | Rajesh Verma | §3.2.10 to §3.2.12 AMS0100 to AMS0120 drafted: internal APIs API-AMS-11 (approved attendance, full read with keyset paging), API-AMS-12 (INT-06 attendance dates, up to 366 days), API-AMS-13 (INT-09 any active entry before a date) (D-154) |
 | 1.0 | 0.9 | 03-Dec-2026 | Rajesh Verma | §3.2.13 AMS0130 drafted: API-AMS-14 dashboard card and API-AMS-15 approval items, missing-day window of the current and previous month, reopened flag set by AMS0080 and cleared on resubmit (AMS0010, AMS0020, AMS0030, AMS0070 and AMS0080 aligned); OI-P02M2-03 (D-155); all 13 functions drafted |
 | 1.0 | 0.10 | 03-Dec-2026 | Rajesh Verma | §4 (NFR summary, API inventory API-AMS-01 to 15, events, JOB-AMS-01, error catalogue of 24 codes) and §5 (future scope, open items OI-P02M2-01 to 03, items brought forward (a) to (d) and requirements handed to other documents) drafted; all sections drafted (D-156) |
+| 1.0 | 0.11 | 03-Dec-2026 | Rajesh Verma | Correction found while modelling the data: audit columns of §3.1.4 and AMS0030, AMS0060, AMS0070, AMS0080 aligned with the AMS audit list of PMS-HLD-Part03-M2-AMS §3.3.2 – approver and decision time recorded by the entry's changed_by and changed_at, not as separate entries (D-160) |
 
 ### 1.2 Review and approval
 
@@ -198,9 +199,9 @@ Business statuses and transitions are defined in PMS-BRD-M2-AMS §6.1. Technical
 | – → Submitted (submit directly) | AMS0030 | None | ATTENDANCE `created` with initial values and `status` |
 | Draft / Rejected → Submitted | AMS0030 | None | Changed fields and `status` |
 | Draft / Rejected → inactive (discard) | AMS0040 | None | `is_active` |
-| Submitted → Approved | AMS0060 | `ams.attendance.approved` (INT-01) through the outbox | `status`; approver and decision time |
-| Submitted → Rejected | AMS0070 | None | `status` with the remarks; approver and decision time |
-| Approved → Rejected (reopen) | AMS0080 | `ams.attendance.reopened` (INT-02) through the outbox | `status` with the reopen remarks; approver and decision time |
+| Submitted → Approved | AMS0060 | `ams.attendance.approved` (INT-01) through the outbox | `status`; approver and decision time recorded as the entry's changed_by and changed_at |
+| Submitted → Rejected | AMS0070 | None | `status` with the remarks; approver and decision time recorded as the entry's changed_by and changed_at |
+| Approved → Rejected (reopen) | AMS0080 | `ams.attendance.reopened` (INT-02) through the outbox | `status` with the reopen remarks; approver and decision time recorded as the entry's changed_by and changed_at |
 
 #### 3.1.5 System function index
 
@@ -824,7 +825,7 @@ One local transaction; no events (the hand-over starts only at approval); not re
 | Entity | Operation (C / R / U / soft-D) | Purpose in this function |
 | --- | --- | --- |
 | ATTENDANCE | C, R, U | Create and submit, or update times, status SUBMITTED, submission time, decision fields cleared, version + 1 |
-| AUDIT_ENTRY | C | `created` with initial values, or changed times; `status` old → SUBMITTED; cleared decision fields |
+| AUDIT_ENTRY | C | `created` with initial values, or changed times; `status` old → SUBMITTED |
 
 ###### 3.2.3.5.7 Validation & error handling
 
@@ -856,7 +857,7 @@ As AMS0020 (AMS-VAL-002 to 006, 010; AMS-BUS-001; AMS-CON-001; AMS-ACC-001, 002;
 
 | Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
 | --- | --- | --- | --- |
-| Entry submitted or resubmitted | None (C-05); NOT-AMS-02 is the approver's inbox item (AMS0130) | `process` API-AMS-03 or API-AMS-05; steps `validated`, `employee-read`, `approver-resolved`, `leave-checked`, `version-checked`, `submitted` | `created` or changed times; `status` old → SUBMITTED; cleared approver, decision time and remarks; changed_by Employee Id |
+| Entry submitted or resubmitted | None (C-05); NOT-AMS-02 is the approver's inbox item (AMS0130) | `process` API-AMS-03 or API-AMS-05; steps `validated`, `employee-read`, `approver-resolved`, `leave-checked`, `version-checked`, `submitted` | `created` or changed times; `status` old → SUBMITTED; changed_by Employee Id (cleared decision fields are not audited, PMS-HLD-Part03-M2-AMS §3.3.2) |
 
 ###### 3.2.3.5.10 Scenarios
 
@@ -1396,7 +1397,7 @@ Only what is not already in the UX summary:
 | Entity | Operation (C / R / U / soft-D) | Purpose in this function |
 | --- | --- | --- |
 | ATTENDANCE | R, U | Read and lock each item; status APPROVED, approver_id, approved_at, version + 1 |
-| AUDIT_ENTRY | C | `status` SUBMITTED → APPROVED, `approver_id`, `approved_at`; process API-AMS-08 |
+| AUDIT_ENTRY | C | `status` SUBMITTED → APPROVED; process API-AMS-08 |
 | OUTBOX_EVENT | C | One `ams.attendance.approved` row per approved item, unsent |
 
 ###### 3.2.6.5.7 Validation & error handling
@@ -1432,7 +1433,7 @@ Only what is not already in the UX summary:
 
 | Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
 | --- | --- | --- | --- |
-| Items approved | None (C-05); NOT-AMS-05 is the Approved status in the owner's calendar | `process` API-AMS-08; steps `validated`, `approvees-read`, `employees-read`, `leave-rechecked`, then per item `approved` with `outbox-written`, or `item-failed` with its code; exit with done and failed counts | Per item: `status` SUBMITTED → APPROVED, `approver_id`, `approved_at`; changed_by the approver |
+| Items approved | None (C-05); NOT-AMS-05 is the Approved status in the owner's calendar | `process` API-AMS-08; steps `validated`, `approvees-read`, `employees-read`, `leave-rechecked`, then per item `approved` with `outbox-written`, or `item-failed` with its code; exit with done and failed counts | Per item: `status` SUBMITTED → APPROVED; changed_by the approver |
 
 ###### 3.2.6.5.10 Scenarios
 
@@ -1585,7 +1586,7 @@ One local transaction; no events; not retried automatically.
 | Entity | Operation (C / R / U / soft-D) | Purpose in this function |
 | --- | --- | --- |
 | ATTENDANCE | R, U | Lock; status REJECTED, remarks, approver_id, approved_at, version + 1 |
-| AUDIT_ENTRY | C | `status` SUBMITTED → REJECTED with the remarks; `approver_id`, `approved_at`; process API-AMS-09 |
+| AUDIT_ENTRY | C | `status` SUBMITTED → REJECTED with the remarks; process API-AMS-09 |
 
 ###### 3.2.7.5.7 Validation & error handling
 
@@ -1617,7 +1618,7 @@ One local transaction; no events; not retried automatically.
 
 | Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
 | --- | --- | --- | --- |
-| Entry rejected | None (C-05); NOT-AMS-03 is the owner's to-do item and red banner | `process` API-AMS-09; steps `validated`, `approvees-read`, `version-checked`, `rejected` | `status` SUBMITTED → REJECTED with the remarks; `approver_id`, `approved_at`; changed_by the approver |
+| Entry rejected | None (C-05); NOT-AMS-03 is the owner's to-do item and red banner | `process` API-AMS-09; steps `validated`, `approvees-read`, `version-checked`, `rejected` | `status` SUBMITTED → REJECTED with the remarks; changed_by the approver |
 
 ###### 3.2.7.5.10 Scenarios
 
@@ -1775,7 +1776,7 @@ One local transaction with the outbox row; not retried automatically.
 | Entity | Operation (C / R / U / soft-D) | Purpose in this function |
 | --- | --- | --- |
 | ATTENDANCE | R, U | Lock; status REJECTED, remarks, approver_id, approved_at, version + 1 |
-| AUDIT_ENTRY | C | `status` APPROVED → REJECTED with the reopen remarks; `approver_id`, `approved_at`; process API-AMS-10 |
+| AUDIT_ENTRY | C | `status` APPROVED → REJECTED with the reopen remarks; process API-AMS-10 |
 | OUTBOX_EVENT | C | One `ams.attendance.reopened` row, unsent |
 
 ###### 3.2.8.5.7 Validation & error handling
@@ -1810,7 +1811,7 @@ One local transaction with the outbox row; not retried automatically.
 
 | Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
 | --- | --- | --- | --- |
-| Entry reopened | None (C-05); NOT-AMS-04 is the owner's to-do item and red banner | `process` API-AMS-10; steps `validated`, `approvees-read`, `salary-status-checked`, `version-checked`, `reopened`, `outbox-written` | `status` APPROVED → REJECTED with the remarks; `approver_id`, `approved_at`; changed_by the reopener |
+| Entry reopened | None (C-05); NOT-AMS-04 is the owner's to-do item and red banner | `process` API-AMS-10; steps `validated`, `approvees-read`, `salary-status-checked`, `version-checked`, `reopened`, `outbox-written` | `status` APPROVED → REJECTED with the remarks; changed_by the reopener |
 
 ###### 3.2.8.5.10 Scenarios
 
