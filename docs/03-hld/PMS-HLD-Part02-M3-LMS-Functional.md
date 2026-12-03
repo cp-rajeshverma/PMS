@@ -17,13 +17,14 @@ Date: December 2026
 | 1.0 | 0.3 | 04-Dec-2026 | Rajesh Verma | §3.2.2 LMS0020 and §3.2.3 LMS0030 drafted: API-LMS-02 to 05 (open with decider name, submit new, resubmit with the form, cancel), attendance check in windows of at most 366 days, overlap backstop in the database, cancel without remote calls; OI-P02M3-01 (D-164) |
 | 1.0 | 0.4 | 04-Dec-2026 | Rajesh Verma | §3.2.4 LMS0040 team leave drafted: API-LMS-06 with Pending and History views, scope from API-EIMS-25 my approvees, "Also away" of active reports in one query per page, History by date overlap with the current month as default, decider names through API-EIMS-23 (D-165) |
 | 1.0 | 0.5 | 04-Dec-2026 | Rajesh Verma | §3.2.5 LMS0050 approve and §3.2.6 LMS0060 reject drafted: API-LMS-07 bulk approve with one transaction per item and the re-check of attendance (per owner span) and date of joining, cancelled-meanwhile code, API-LMS-08 reject with remarks (D-166) |
+| 1.0 | 0.6 | 04-Dec-2026 | Rajesh Verma | §3.2.7 LMS0070 and §3.2.8 LMS0080 drafted: internal APIs API-LMS-09 (INT-06 leave dates, one item per date, up to 31 days) and API-LMS-10 (INT-09 leave other than Cancelled before a date, count and up to 50 requests) (D-167) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-162); §3.2.1 LMS0010 approved (D-163); §3.2.2–§3.2.3 LMS0020–LMS0030 approved (D-164); §3.2.4 LMS0040 approved (D-165); §3.2.5–§3.2.6 LMS0050–LMS0060 approved (D-166) |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-162); §3.2.1 LMS0010 approved (D-163); §3.2.2–§3.2.3 LMS0020–LMS0030 approved (D-164); §3.2.4 LMS0040 approved (D-165); §3.2.5–§3.2.6 LMS0050–LMS0060 approved (D-166) |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-162); §3.2.1 LMS0010 approved (D-163); §3.2.2–§3.2.3 LMS0020–LMS0030 approved (D-164); §3.2.4 LMS0040 approved (D-165); §3.2.5–§3.2.6 LMS0050–LMS0060 approved (D-166); §3.2.7–§3.2.8 LMS0070–LMS0080 approved (D-167) |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-162); §3.2.1 LMS0010 approved (D-163); §3.2.2–§3.2.3 LMS0020–LMS0030 approved (D-164); §3.2.4 LMS0040 approved (D-165); §3.2.5–§3.2.6 LMS0050–LMS0060 approved (D-166); §3.2.7–§3.2.8 LMS0070–LMS0080 approved (D-167) |
 | Business analyst | | | |
 | Dev lead | | | |
 
@@ -186,8 +187,8 @@ Business statuses and transitions are defined in PMS-BRD-M3-LMS §6.1. Technical
 | LMS0040 | View team leave – pending with "Also away", history (FR-LMS-020 to 022, 026 to 028) | Screen | SCR-LMS-03 | POC | Approved |
 | LMS0050 | Approve leave, one or several (FR-LMS-023, 025; INT-03, INT-04, INT-06) | Screen | SCR-LMS-03, SCR-SH-04 | POC | Approved |
 | LMS0060 | Reject leave with remarks (FR-LMS-024) | Screen | SCR-LMS-03, SCR-SH-04 | POC | Approved |
-| LMS0070 | Provide leave dates in a range for AMS (INT-06) | API | – | POC | Not started |
-| LMS0080 | Check leave before a new date of joining (INT-09) | API | – | POC | Not started |
+| LMS0070 | Provide leave dates in a range for AMS (INT-06) | API | – | POC | Approved |
+| LMS0080 | Check leave before a new date of joining (INT-09) | API | – | POC | Approved |
 | LMS0090 | Supply LMS dashboard tiles, to-do items and inbox items (INT-07) | API | SCR-SH-03, SCR-SH-04 | POC | Not started |
 
 Review grouping (each review adds a revision row): R1 §1–§3.1 · R2 LMS0010 · R3 LMS0020–LMS0030 · R4 LMS0040 · R5 LMS0050–LMS0060 · R6 LMS0070–LMS0080 · R7 LMS0090 · R8 §4–§5.
@@ -1400,4 +1401,293 @@ Only what is not already in the UX summaries:
 ##### 3.2.6.6 Notes, issues & assumptions
 
 1. Note: approver remarks are kept on the request until it is resubmitted, and in the audit history for good (FR-ADM-103).
+
+#### 3.2.7 LMS0070 – Provide leave dates in a range for AMS (Module: LMS, Approved)
+
+##### 3.2.7.1 Purpose, trigger and conditions
+
+An internal API tells AMS which dates of a range carry submitted or approved leave for one employee, with the leave type and status, so a date never carries both attendance and leave (BR-CMN-10, INT-06, XF-06) and the AMS views can show leave days.
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | AMS month view (AMS0010), save and submit check (AMS0020, AMS0030), approval re-check (AMS0060, D-147) and dashboard missing days (AMS0130) |
+| Pre-conditions | Called with the AMS service token |
+| Post-conditions | None – read only |
+
+##### 3.2.7.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| System – AMS service token | Read | The Employee Id in the path, the range asked (at most 31 days); dates, types and statuses only |
+| User tokens and other service clients | None – refused (LMS-ACC-002) | – |
+
+##### 3.2.7.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-AMS-001, 003, 007, 008, 011, 012, 014; FR-CMN-004 (consumers) |
+| BRD business / validation rules | BR-CMN-10; VR-AMS-04 |
+| BRD NFRs | NFR-01, NFR-02 |
+| UX | SCR-AMS-01, SCR-AMS-02, SCR-SH-03 (through AMS) |
+| Decisions | D-77, D-124, D-147, D-148, D-155, D-167 |
+| Related functions – depends on | LMS0020, LMS0030, LMS0050, LMS0060 (set the statuses read); ADM0030, ADM0040 |
+| Related functions – used by | AMS0010, AMS0020, AMS0030, AMS0060, AMS0130 |
+
+##### 3.2.7.4 Navigation & prototype reference
+
+**Navigation:** None – internal API
+
+**Prototype:** None
+
+##### 3.2.7.5 Solution approach
+
+###### 3.2.7.5.1 Design description
+
+The [Provide leave dates in a range for AMS] function covers one activity:
+
+1. Return the leave dates in a range
+
+**Return the leave dates in a range**
+
+1. AMS sends one Employee Id and a date range `from` ≤ `to` of at most 31 days (D-148); the save and submit check and the approval re-check send a one-day range.
+2. Data fetched via [API-LMS-09 : GET /api/lms/v1/internal/employees/{employeeId}/leave-dates (Purpose : dates in a range covered by active Submitted or Approved leave of one employee, with leave type and status)].
+3. DB entity: [LEAVE_REQUEST]
+4. One item per date (D-167): every date inside the asked range covered by a Submitted or Approved request, with its leave type and status, in date order; dates of the request outside the range are not returned. Rejected and Cancelled requests never block (BR-CMN-10, D-84). An unknown Employee Id simply returns no dates.
+
+###### 3.2.7.5.2 Design notes
+
+1. **One read for every AMS need (D-148).** The 31-day limit covers a month view; with no overlapping submitted or approved requests per employee (VR-LMS-03, database backstop D-164) a date appears at most once.
+2. **Dates expanded by LMS (D-167).** AMS receives the dates directly as D-148 describes and computes no leave rule; at most 31 items, so no paging.
+3. **Check-then-act.** The answer is true at the time of the read; a conflict created at the same moment is refused at approval in either module (OI-P02-02, D-147).
+
+###### 3.2.7.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  participant A as AMS (AMS0010 to AMS0060, AMS0130)
+  participant L as LMS service
+  participant DB as lms database
+  A->>L: GET internal/employees/id/leave-dates?from&to (AMS service token, X-Flow-Ref)
+  L->>L: Check the service client, range at most 31 days
+  L->>DB: Active Submitted or Approved requests of the employee overlapping the range
+  DB-->>L: Requests
+  L->>L: Expand to dates inside the range
+  L-->>A: 200 dates with leave type and status (empty if none)
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call, service token | AMS → LMS | API-LMS-09 (INT-06) | Read only; AMS refuses its save or submit, or fails the approval item, when the call fails (never skipped); the month view and dashboard degrade (D-148, D-155) |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | AMS → LMS | Leave dates for one employee and range, with the flow reference | Wrong client: 403 LMS-ACC-002; bad range: 400 LMS-VAL-001 |
+| 2 | LMS → database | Active Submitted or Approved requests overlapping the range | Requests |
+| 3 | LMS | Expand to the dates inside the range | Dates with type and status |
+| 4 | LMS → AMS | 200 with the dates (empty when none) | – |
+
+###### 3.2.7.5.4 Frontend
+
+None – internal API.
+
+###### 3.2.7.5.5 Backend
+
+| API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
+| --- | --- | --- | --- | --- | --- | --- |
+| API-LMS-09 | Leave dates in a range (INT-06) | GET /api/lms/v1/internal/employees/{employeeId}/leave-dates | Dates in a range covered by active Submitted or Approved leave | Path: employeeId; query: `from`, `to` (at most 31 days) | items[]: date, leaveType, status | AMS service token only |
+
+Read only; idempotent and safe; reads may be retried (Part01 §8.5); never routed by the gateway (anchor §6.1).
+
+###### 3.2.7.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| LEAVE_REQUEST | R | Active Submitted or Approved requests of one employee overlapping the range |
+
+###### 3.2.7.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| D-148 – dates, `from` ≤ `to`, at most 31 days | API | LMS-VAL-001 | 400 | Generic validation message |
+| Not the AMS service client | API | LMS-ACC-002 | 403 | Not allowed |
+| – | API | LMS-SYS-001 | 500 | Generic message with the flow reference |
+
+###### 3.2.7.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-LMS-09: service token of the AMS client only; user tokens refused; not routed by the gateway |
+| Sensitive fields | None – leave, the Sick type included, is Internal (D-87) |
+| Masking (UI / API response) | Dates, types and statuses only – no remarks, request ids or decision fields |
+| Encryption (in transit / at rest / field-level) | Cluster-internal call per Part01 §9.9; encrypted storage |
+| Logging rule | Employee Id, range and count |
+| Threat review – TB-3 AMS → LMS | S: caller not AMS – client credentials and client check, network policy. E: internal API from the browser – never routed. I: response limited to dates, types and statuses (INT-06); AMS sends only the Employee Id of its own caller (D-148) |
+| Threat review – TB-5 LMS → database | I: encrypted storage. No writes |
+
+###### 3.2.7.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Dates requested | None | `process` API-LMS-09 with the caller's flow reference; steps `validated`, `listed` (date count) | None – read only |
+
+###### 3.2.7.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| LMS0070-S01 | Approved leave in the month | Positive | BR-CMN-10 | Approved Casual 10- to 12-Nov | Range 01- to 30-Nov returns 10, 11, 12-Nov CASUAL APPROVED | API |
+| LMS0070-S02 | Request across the range end | Edge | D-167 | Submitted Sick 29-Nov to 02-Dec | Range 01- to 30-Nov returns 29 and 30-Nov only | API |
+| LMS0070-S03 | Rejected and Cancelled | Edge | BR-CMN-10 | Rejected and Cancelled requests on 15-Nov | Empty | API |
+| LMS0070-S04 | One-day check | Positive | XF-06 | Submitted leave on 12-Nov | Range 12- to 12-Nov returns 12-Nov SUBMITTED | API |
+| LMS0070-S05 | Range over 31 days | Negative | D-148 | – | 400 LMS-VAL-001 | API |
+| LMS0070-S06 | Wrong caller | Negative | Anchor §6.1 | Employee token or the EIMS client | 403 LMS-ACC-002 | API |
+
+##### 3.2.7.6 Notes, issues & assumptions
+
+1. Note: the Part02 anchor §7.1 row of the INT-06 leave-dates read gets API-LMS-09 and its endpoint at the close-out of this document (D-148).
+
+#### 3.2.8 LMS0080 – Check leave before a new date of joining (Module: LMS, Approved)
+
+##### 3.2.8.1 Purpose, trigger and conditions
+
+An internal API tells EIMS whether an employee has leave before a proposed new date of joining, so the date is moved only when no leave other than Cancelled lies before it (D-71, INT-09, XF-07).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | The Admin saves a new date of joining (EIMS0040) |
+| Pre-conditions | Called with the EIMS service token |
+| Post-conditions | None – read only |
+
+##### 3.2.8.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| System – EIMS service token | Read | The Employee Id in the path; dates, types and statuses of requests before the date |
+| User tokens and other service clients | None – refused (LMS-ACC-002) | – |
+
+##### 3.2.8.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-EIMS-015 (consumer) |
+| BRD business / validation rules | D-71 rule on the date of joining; VR-LMS-02 |
+| BRD NFRs | NFR-01, NFR-02 |
+| UX | SCR-EIMS-02 (through EIMS) |
+| Decisions | D-71, D-124, D-147, D-154, D-162, D-167 |
+| Related functions – depends on | LMS0020 to LMS0060 (set the statuses read); ADM0030, ADM0040 |
+| Related functions – used by | EIMS0040 (EIMS-BUS-001) |
+
+##### 3.2.8.4 Navigation & prototype reference
+
+**Navigation:** None – internal API
+
+**Prototype:** None
+
+##### 3.2.8.5 Solution approach
+
+###### 3.2.8.5.1 Design description
+
+The [Check leave before a new date of joining] function covers one activity:
+
+1. Return the leave before a date
+
+**Return the leave before a date**
+
+1. EIMS sends one Employee Id and the proposed date.
+2. Data fetched via [API-LMS-10 : GET /api/lms/v1/internal/employees/{employeeId}/leave-before (Purpose : count and up to 50 requests other than Cancelled whose from date lies before the date)].
+3. DB entity: [LEAVE_REQUEST]
+4. Every active request in status Submitted, Approved or Rejected whose from date is before `date` counts (D-162): `totalItems` and up to 50 requests, oldest from date first, each with from date, to date, leave type and status – shaped like API-AMS-13 (D-154).
+
+###### 3.2.8.5.2 Design notes
+
+1. **Rejected counts (D-162).** A Rejected request can still be resubmitted for its dates, so it blocks the move as the D-71 wording "leave other than Cancelled" says.
+2. **Check-then-act.** A backdated request submitted while the Admin moves the date is refused at approval by the date-of-joining re-check of LMS0050 (D-162).
+
+###### 3.2.8.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  participant E as EIMS (EIMS0040)
+  participant L as LMS service
+  participant DB as lms database
+  E->>L: GET internal/employees/id/leave-before?date (EIMS service token, X-Flow-Ref)
+  L->>L: Check the service client and the date
+  L->>DB: Active requests other than Cancelled with from date before the date
+  DB-->>L: Count and the oldest 50
+  L-->>E: 200 totalItems and items
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call, service token | EIMS → LMS | API-LMS-10 (INT-09) | Read only; EIMS refuses the change when the call fails (Part01 §8.2 row 10) |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | EIMS → LMS | Leave before the date for one employee, with the flow reference | Wrong client: 403 LMS-ACC-002; bad date: 400 LMS-VAL-001 |
+| 2 | LMS → database | Active requests other than Cancelled with from date before the date | Count and the oldest 50 |
+| 3 | LMS → EIMS | 200 with totalItems and items (0 when none) | – |
+
+###### 3.2.8.5.4 Frontend
+
+None – internal API.
+
+###### 3.2.8.5.5 Backend
+
+| API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
+| --- | --- | --- | --- | --- | --- | --- |
+| API-LMS-10 | Leave before a date of joining (INT-09) | GET /api/lms/v1/internal/employees/{employeeId}/leave-before | Count and up to 50 requests other than Cancelled before the date | Path: employeeId; query: `date` | totalItems; items[]: fromDate, toDate, leaveType, status | EIMS service token only |
+
+Read only; idempotent and safe; reads may be retried; never routed by the gateway.
+
+###### 3.2.8.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| LEAVE_REQUEST | R | Active Submitted, Approved and Rejected requests of one employee with from date before the date |
+
+###### 3.2.8.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| `date` missing or not a date | API | LMS-VAL-001 | 400 | Generic validation message |
+| Not the EIMS service client | API | LMS-ACC-002 | 403 | Not allowed |
+| – | API | LMS-SYS-001 | 500 | Generic message with the flow reference |
+
+###### 3.2.8.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-LMS-10: service token of the EIMS client only; user tokens refused; not routed by the gateway |
+| Sensitive fields | None (D-87) |
+| Masking (UI / API response) | Dates, types and statuses only – no remarks |
+| Encryption (in transit / at rest / field-level) | Cluster-internal call per Part01 §9.9; encrypted storage |
+| Logging rule | Employee Id, date and count |
+| Threat review – TB-3 EIMS → LMS | S: caller not EIMS – client credentials and client check, network policy. E: internal API from the browser – never routed. I: response limited to dates, types and statuses (INT-09) |
+| Threat review – TB-5 LMS → database | I: encrypted storage. No writes |
+
+###### 3.2.8.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Check requested | None | `process` API-LMS-10 with the caller's flow reference; steps `validated`, `listed` (count) | None – read only |
+
+###### 3.2.8.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| LMS0080-S01 | Approved leave before the date | Positive | D-71 | Approved leave 05- to 06-Oct; proposed date 15-Oct | totalItems 1 with the request | API |
+| LMS0080-S02 | Rejected counts | Edge | D-162 | Only a Rejected request on 05-Oct | totalItems 1 | API |
+| LMS0080-S03 | Cancelled does not count | Edge | D-71 | Only a Cancelled request on 05-Oct | totalItems 0 | API |
+| LMS0080-S04 | Request across the date | Edge | D-162 | Submitted leave 14- to 16-Oct; proposed date 15-Oct | Counted (from date before the date) | API |
+| LMS0080-S05 | More than 50 | Edge | D-154 pattern | 60 requests before the date | totalItems 60, 50 items, oldest first | API |
+| LMS0080-S06 | Wrong caller | Negative | Anchor §6.1 | AMS client | 403 LMS-ACC-002 | API |
+
+##### 3.2.8.6 Notes, issues & assumptions
+
+1. Note: EIMS0040 shows the refusal (EIMS-BUS-001) from the AMS and LMS answers; the wording is in PMS-HLD-Part02-M1-EIMS.
 
