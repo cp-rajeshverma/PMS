@@ -1,5 +1,14 @@
 # SMD changelog
 
+## 2026-12-03 23:20 IST – refresh (HLD Part02 AMS module document all sections approved)
+
+- Refreshed from commit `3fa5428` (15 commits since `30a6ae0`: `c544acf` to `3fa5428`, including the previous dashboard refresh); clean working tree.
+- **Stage 3 Solution Design In Progress, 35% → 40%**: PMS-HLD-Part02-M2-AMS-Functional, the second module document, drafted and reviewed in ten reviews (D-147 to D-156), v1.0 rev 0.10 – 13 system functions AMS0010 to AMS0130, 15 APIs, 24 error codes, approval and reopen handed to salary through the transactional outbox with versioned events, threat review per function. HLD Part02 anchor rev 0.7, Part03 anchor rev 0.6. Step S3.2 In Progress (LMS, SMS, SUP not started); milestone M3.0h completed. Delivery output folders per module (D-145) and Part01 mind maps planned (D-146).
+- Health **Green** (unchanged): no Critical or High findings open; Stage 3 within its planned dates (to 11 Dec 2026); 6 module documents, 12 standards and the gate remain – the plan is to be reviewed after the HLD documents.
+- Findings: OI-P02-02 (simultaneous attendance and leave submissions) and OI-P03-03 (in-memory copies) closed; OI-P02M2-01 to 03 added (Low, set consistency check). New review RV-18.
+- Data: 57 artifacts (46 approved, 7 in review), 162 decisions / ADRs (+12), 51 open items / findings (24 open), 18 reviews (+RV-18), 8 risks, 93 linked repository files (+1).
+- Warnings: D-145 and one commit name the delivery framework and are shown neutrally; planned Part02 module placeholder now covers LMS and SMS; Stage 7 step S7.2 still names the former cloud target.
+
 ## 2026-11-24 14:05 IST – refresh (HLD Part03 EIMS module data model all sections approved)
 
 - Refreshed from commit `30a6ae0` (8 commits since `b2cfdb4`: `fb84995` to `30a6ae0`, including the previous dashboard refresh); clean working tree.
