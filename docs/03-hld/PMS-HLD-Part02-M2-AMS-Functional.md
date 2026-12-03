@@ -18,13 +18,14 @@ Date: December 2026
 | 1.0 | 0.4 | 03-Dec-2026 | Rajesh Verma | §3.2.5 AMS0050 team attendance drafted: API-AMS-07 one list with Pending and History views, scope from API-EIMS-25 my approvees, INT-10 salary status in one batched call per page, sort defaults (D-150) |
 | 1.0 | 0.5 | 03-Dec-2026 | Rajesh Verma | §3.2.6 AMS0060 approve and §3.2.7 AMS0070 reject drafted: API-AMS-08 bulk approve with one transaction and outbox row per item, approval re-check of leave and date of joining with remote reads batched per owner, API-AMS-09 reject with remarks (D-151) |
 | 1.0 | 0.6 | 03-Dec-2026 | Rajesh Verma | §3.2.8 AMS0080 reopen drafted: API-AMS-10 with remarks and attendance version (from AMS0050 or the SMS0070 dialog), server-side INT-10 check, reopener as decision fields, outbox row in the same transaction; OI-P02M2-02 inactive owner (D-152) |
+| 1.0 | 0.7 | 03-Dec-2026 | Rajesh Verma | §3.2.9 AMS0090 outbox relay and JOB-AMS-01 drafted: one active relay under a lease, polling every 2 s up to 50 rows, stop at the head with backoff and a 5-minute alert, event schemas v1, clean-up in batches under the job lock (D-153) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149); §3.2.5 AMS0050 approved (D-150); §3.2.6–§3.2.7 AMS0060–AMS0070 approved (D-151); §3.2.8 AMS0080 approved (D-152) |
-| Product owner | Rajesh Verma | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149); §3.2.5 AMS0050 approved (D-150); §3.2.6–§3.2.7 AMS0060–AMS0070 approved (D-151); §3.2.8 AMS0080 approved (D-152) |
+| Architect | Rajesh Verma (Enterprise Architect) | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149); §3.2.5 AMS0050 approved (D-150); §3.2.6–§3.2.7 AMS0060–AMS0070 approved (D-151); §3.2.8 AMS0080 approved (D-152); §3.2.9 AMS0090 approved (D-153) |
+| Product owner | Rajesh Verma | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149); §3.2.5 AMS0050 approved (D-150); §3.2.6–§3.2.7 AMS0060–AMS0070 approved (D-151); §3.2.8 AMS0080 approved (D-152); §3.2.9 AMS0090 approved (D-153) |
 | Business analyst | | | |
 | Dev lead | | | |
 
@@ -210,7 +211,7 @@ Business statuses and transitions are defined in PMS-BRD-M2-AMS §6.1. Technical
 | AMS0060 | Approve attendance, one or several, and record the hand-over event (FR-AMS-022, 030; INT-01) | Screen | SCR-AMS-03, SCR-SH-04 | POC | Approved |
 | AMS0070 | Reject attendance with remarks (FR-AMS-023) | Screen | SCR-AMS-03, SCR-SH-04 | POC | Approved |
 | AMS0080 | Reopen approved attendance after a salary dispute (FR-AMS-025, 031; INT-10, INT-02) | Screen | SCR-AMS-03, SCR-SMS-02, SCR-SH-04 | POC | Approved |
-| AMS0090 | Publish attendance events from the outbox (INT-01, INT-02); outbox clean-up JOB-AMS-01 | Backend process | – | POC | Not started |
+| AMS0090 | Publish attendance events from the outbox (INT-01, INT-02); outbox clean-up JOB-AMS-01 | Backend process | – | POC | Approved |
 | AMS0100 | Provide approved attendance for the nightly reconciliation (FR-AMS-032; JOB-CMN-01) | API | – | POC | Not started |
 | AMS0110 | Check attendance on leave dates for LMS (INT-06) | API | – | POC | Not started |
 | AMS0120 | Check attendance before a new date of joining (INT-09) | API | – | POC | Not started |
@@ -1828,3 +1829,221 @@ One local transaction with the outbox row; not retried automatically.
 
 1. Note: SMS salary-record responses must carry `attendanceId` and `attendanceVersion` for the SMS0070 dialog (D-152) – a requirement for PMS-HLD-Part02-M4-SMS.
 2. Open item OI-P02M2-02: reopen for an inactive owner leaves the day unpaid – confirm (BR-CMN-06) or allow only Keep as is (product owner, set consistency check).
+
+#### 3.2.9 AMS0090 – Publish attendance events from the outbox (Module: AMS, Approved)
+
+##### 3.2.9.1 Purpose, trigger and conditions
+
+A backend process in the AMS service publishes the attendance events written by AMS0060 and AMS0080 to the broker topic in the order they were written, so SMS generates and voids salary records within a minute (INT-01, INT-02; ADR-006). Its daily clean-up step JOB-AMS-01 deletes outbox rows sent more than 90 days ago (Part03 anchor §7, D-128).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | Relay: continuously while the AMS service runs, polling every 2 seconds (D-153). Clean-up: schedule, daily 02:00 IST (JOB-AMS-01) |
+| Pre-conditions | Relay: the instance holds the outbox-relay lease in JOB_LOCK. Clean-up: the instance takes the JOB-AMS-01 lock in JOB_LOCK |
+| Post-conditions | Relay: each unsent row published once confirmed by the broker and marked sent with the time; delivery to SMS at least once (anchor §6.2). Clean-up: rows sent more than 90 days ago deleted, unsent rows never; count in the activity log |
+
+##### 3.2.9.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| System (AMS service) | Read-write on OUTBOX_EVENT and JOB_LOCK; publish to the attendance events topic with the AMS broker credentials | All outbox rows |
+| Employee, Manager, Admin | None – no user interface, no API | – |
+
+##### 3.2.9.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-AMS-030, 031; FR-SMS-040, 042 (consumer side); FR-ADM-111, 112 |
+| BRD business / validation rules | BR-CMN-15, 17 |
+| BRD NFRs | NFR-01 (salary record within 1 minute), NFR-02, NFR-06, NFR-09 |
+| UX | UJ-SYS-01, UJ-SYS-03 |
+| Decisions | D-16, D-110, D-111, D-122, D-124, D-126, D-128, D-147, D-151, D-152, D-153; ADR-006 |
+| Related functions – depends on | AMS0060, AMS0080 (write the outbox rows); ADM0030, ADM0040 (activity log, flow reference) |
+| Related functions – used by | SMS0080, SMS0090 (consumers); SMS0100 (JOB-CMN-01 repairs what delivery missed) |
+
+##### 3.2.9.4 Navigation & prototype reference
+
+**Navigation:** None – backend process
+
+**Prototype:** None
+
+##### 3.2.9.5 Solution approach
+
+###### 3.2.9.5.1 Design description
+
+The [Publish attendance events from the outbox] function covers these activities:
+
+1. Relay lease
+2. Publish in write order
+3. Event schemas
+4. Outbox clean-up JOB-AMS-01
+
+**Relay lease**
+
+1. Every AMS instance runs the relay, but only the instance holding the outbox-relay lease publishes (D-153); the lease is a row in [JOB_LOCK] with the holder and an expiry, taken by a conditional update when it is free or expired and renewed every 10 seconds; an instance takes over when the lease is more than 30 seconds stale.
+2. One active publisher keeps the write order without competing publishers; the volume is small (about 100 events a day, peaks of a few per minute, BRD §13).
+
+**Publish in write order**
+
+1. Every 2 seconds the relay reads up to 50 unsent rows of [OUTBOX_EVENT] in write order (again at once when the batch was full) (D-153).
+2. For each row it publishes the stored envelope to the attendance events topic as a persistent message with the message id = `eventId` and the attendance id as the message key, waits for the broker's confirmation, then marks the row sent with the time in its own short transaction.
+3. If the broker refuses or does not confirm, the relay stops at that row – later rows wait, so the order holds – and retries it with backoff from 1 second, doubling up to 60 seconds, without end; nothing is dropped or skipped (D-153).
+4. A row published but not yet marked sent (instance stops between the two steps) is published again by the next lease holder: delivery is at least once, and SMS ignores the duplicate by event id (anchor §6.2).
+
+**Event schemas**
+
+1. The relay publishes the envelope exactly as AMS0060 and AMS0080 wrote it; schemas in `contracts/events/ams.attendance.approved-v1.json` and `contracts/events/ams.attendance.reopened-v1.json` (JSON Schema), `eventVersion` 1 (anchor §6.2, D-147).
+
+| Part | Field | Type / format | Approved | Reopened |
+| --- | --- | --- | --- | --- |
+| Envelope | eventId | uuid | Required | Required |
+| Envelope | eventType | `ams.attendance.approved` / `ams.attendance.reopened` | Required | Required |
+| Envelope | eventVersion | integer, 1 | Required | Required |
+| Envelope | occurredAt | UTC timestamp (decision time) | Required | Required |
+| Envelope | source | `ams` | Required | Required |
+| Envelope | flowRef, traceparent | Flow reference of the user action (Part01 §10.5); W3C Trace Context | Required | Required |
+| Envelope | actor | type (EMPLOYEE, ADMIN), id (Employee Id or Admin user name) | Required | Required |
+| Envelope | subject | type `attendance`, id (attendance id, uuid), version (record version after the change) | Required | Required |
+| Data | attendanceId, employeeId, workDate | uuid; Employee Id; ISO date (IST) | Required | Required |
+| Data | fromTime, toTime | `HH:mm`, 15-minute steps | Required (D-147) | – |
+| Data | hours | decimal, 2 places (BR-AMS-01) | Required | – |
+| Data | approverId, approvedAt | Employee Id or Admin user name; UTC timestamp | Required | – |
+| Data | remarks | text, at most 500 characters (reopen reason) | – | Required |
+| Data | reopenedBy, reopenedAt | Employee Id or Admin user name; UTC timestamp | – | Required |
+
+**Outbox clean-up JOB-AMS-01**
+
+1. Daily at 02:00 IST the AMS scheduler in each instance tries the JOB-AMS-01 lock in [JOB_LOCK]; the instance that gets it runs, the others skip (Part03 anchor §7).
+2. It deletes [OUTBOX_EVENT] rows sent more than 90 days ago in batches of 500, one transaction per batch; unsent rows are never deleted; it logs the count with its own flow reference and releases the lock.
+
+###### 3.2.9.5.2 Design notes
+
+1. **Ordering.** Write order is kept by one active publisher that stops at an unconfirmed row; arrival order at SMS is still not guaranteed (redelivery, two SMS instances), so SMS applies the version rule per attendance (D-122, anchor §6.2) – the relay need not do more.
+2. **Latency.** Polling every 2 seconds publishes normally within 2 to 3 seconds of the decision, inside NFR-01's 1 minute together with SMS processing; no signal between the decision transaction and the relay is needed (D-153).
+3. **Broker outage.** Approvals and reopens continue – their rows wait unsent. A metric for the age of the oldest unsent row raises an operational alert to IT operations when it passes 5 minutes (Part01 §10.7, D-111 (4), D-153); when the broker is back the relay catches up in write order.
+4. **Dead letter (OI-P01a-07).** AMS's part ends with the broker's confirmation; redelivery, the dead-letter queue after 5 attempts and its alert belong to the SMS subscription (anchor §6.2); inspection and replay stay with docs/04-standards/api-and-integration (planned). A replayed event passes SMS's id and version checks; the outbox row stays as the record of what was sent for 90 days.
+5. **Restore.** After an ams restore, rows unsent at the backup are published again and SMS ignores those already applied; JOB-CMN-01 repairs the rest (Part03 anchor §8).
+6. **Tracing.** Each publish is logged with the event's flow reference and a span linked to the stored `traceparent`, so a decision can be followed from the API call to SMS (Part01 §10.5, US-ADM-02). Payloads are never logged (Part03 anchor §6).
+7. **Scheduler.** JOB-AMS-01 runs inside the AMS service like JOB-CMN-01 in SMS (D-110 (7)), not as a separate deployment; JOB_LOCK holds one row for the relay lease and one for JOB-AMS-01, created by the migrations (Part03 anchor §8; columns in PMS-HLD-Part03-M2-AMS).
+
+###### 3.2.9.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  participant R as Outbox relay (AMS instance)
+  participant DB as ams database
+  participant B as Broker topic
+  participant S as SMS subscription
+  loop Every 10 s
+    R->>DB: Take or renew the outbox-relay lease
+  end
+  loop Every 2 s while holding the lease
+    R->>DB: Read up to 50 unsent rows in write order
+    DB-->>R: Rows
+    loop Each row in order
+      R->>B: Publish envelope (message id = eventId, key = attendance id)
+      alt Broker confirms
+        B-->>R: Confirmed
+        R->>DB: Mark row sent with the time
+        B->>S: Deliver (durable subscription, at least once)
+      else Refused or no confirmation
+        R->>R: Stop at this row, back off 1 s doubling up to 60 s, retry
+      end
+    end
+  end
+  Note over R,DB: Daily 02:00 IST JOB-AMS-01 under its lock deletes rows sent more than 90 days ago
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Event publish | AMS (AMS0090) → broker topic | `ams.attendance.approved` (INT-01), `ams.attendance.reopened` (INT-02) | Transactional outbox; marked sent after broker confirmation; at least once |
+| 2 | Event delivery | Broker → SMS (SMS0080, SMS0090) | As step 1 | Idempotent consumer by event id and version; dead-letter after 5 attempts (anchor §6.2) |
+| 3 | Job | AMS (JOB-AMS-01) | – | One run at a time under the JOB-AMS-01 lock; one transaction per batch of 500 |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | Relay → database | Take or renew the outbox-relay lease every 10 s | Only the holder publishes; takeover after 30 s without renewal |
+| 2 | Relay → database | Read up to 50 unsent rows in write order every 2 s | Rows |
+| 3 | Relay → broker | Publish each envelope (message id = eventId, key = attendance id) | Confirmed, or refused / no confirmation |
+| 4 | Relay → database | Mark the confirmed row sent with the time | Next row |
+| 5 | Relay | On failure: stop at the row, back off 1 s doubling up to 60 s, retry | Order kept; alert when the oldest unsent row is older than 5 minutes |
+| 6 | Broker → SMS | Deliver through the durable subscription | At least once; SMS0080 / SMS0090 |
+| 7 | JOB-AMS-01 → database | Daily 02:00 IST under its lock: delete rows sent more than 90 days ago in batches | Count logged; unsent rows never deleted |
+
+###### 3.2.9.5.4 Frontend
+
+None – backend process.
+
+###### 3.2.9.5.5 Backend
+
+No API. Components inside the AMS service:
+
+| Component | Runs | Reads / writes | Output |
+| --- | --- | --- | --- |
+| Outbox relay | Continuously, every instance; publishes only with the lease | JOB_LOCK (lease), OUTBOX_EVENT (unsent rows, sent time) | Events on the attendance events topic |
+| JOB-AMS-01 outbox clean-up | Daily 02:00 IST, one instance under the lock | JOB_LOCK (lock), OUTBOX_EVENT (delete sent rows older than 90 days) | Count in the activity log |
+| Oldest-unsent metric | Continuously | OUTBOX_EVENT | Metric and the 5-minute alert (Part01 §10.7) |
+
+Timeouts and retries: broker publish confirmation within the Part01 §8.5 async defaults; relay retries without end with backoff (D-153); the clean-up job is repeated by the next day's run if it fails.
+
+###### 3.2.9.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| OUTBOX_EVENT | R, U, D (clean-up only) | Unsent rows in write order; sent time set after confirmation; rows sent more than 90 days ago deleted by JOB-AMS-01 (the only physical delete in ams, Part03 anchor §2.3, §7) |
+| JOB_LOCK | R, U | Outbox-relay lease (holder, expiry); JOB-AMS-01 lock |
+
+The outbox needs a write-order sequence, the subject id and version, the event id and type, the envelope as jsonb and the sent time; columns and indexes in PMS-HLD-Part03-M2-AMS-Datamodel.
+
+###### 3.2.9.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| Broker refuses or does not confirm | Relay | – (activity log `publish-failed`) | – | None to users; retry with backoff; alert after 5 minutes of an unsent row |
+| Lease lost while publishing | Relay | – | – | The current row is not marked sent; the new holder publishes it again (duplicate ignored by SMS) |
+| Clean-up batch fails | JOB-AMS-01 | – (activity log, operational alert) | – | Batch rolled back; next run repeats |
+| Event schema | Contract test | – | – | A row whose envelope does not match the schema fails the contract tests in CI (Part01 §11), never at run time |
+
+###### 3.2.9.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | No API; the relay publishes with the AMS broker credentials, allowed to publish to the attendance events topic only (Part01 §8.2 row 1, §9.10) |
+| Sensitive fields | None – attendance data and reopen remarks are Internal (D-80, Part03 anchor §6); no wage data |
+| Masking (UI / API response) | Not applicable |
+| Encryption (in transit / at rest / field-level) | Broker connection per Part01 §8.3 and §16; encrypted storage of the ams database and the broker volume |
+| Logging rule | Event id, type, subject id and version, attempt and result; never the payload or remarks (Part03 anchor §6) |
+| Threat review – TB-3 AMS → broker | S: another component publishing as AMS – broker credentials per service, publish right on the topic only (Part01 §9.10). T: event altered after the decision – the envelope is written in the decision transaction and published as stored; event id and subject version let SMS reject duplicates and stale versions. R: publication without a trace – activity log per publish with the event id and flow reference. D: broker outage – rows wait, alert after 5 minutes. I: payload limited to the INT-01 / INT-02 fields |
+| Threat review – TB-5 AMS → database | T: outbox row changed outside the application – service credentials; R: sent time recorded; clean-up deletes only sent rows older than 90 days |
+
+###### 3.2.9.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Event published | None (C-05) | `process` = event type, flow reference of the event; steps `lease-held`, `published`, `marked-sent`; or `publish-failed` with the attempt | None – the decision was audited by AMS0060 / AMS0080 |
+| Lease taken over | None | `process` AMS0090; step `lease-taken` with the instance | None |
+| Oldest unsent row older than 5 minutes | Operational alert to IT operations (not a business notification) | Metric breach | None |
+| JOB-AMS-01 run | None | `process` JOB-AMS-01, own flow reference; steps `lock-taken`, `deleted` (count), `lock-released`; exit with result and duration | None – system table, not audited (Part03 anchor §2.5) |
+
+###### 3.2.9.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| AMS0090-S01 | Approval published | Positive | FR-AMS-030, NFR-01 | One approval committed | Event on the topic within about 3 s; row marked sent; salary record within 1 minute | Integration |
+| AMS0090-S02 | Write order kept | Positive | ADR-006 | Approve then reopen the same attendance | Approved event published before the reopened event | Integration |
+| AMS0090-S03 | Broker down for 10 minutes | Failure | NFR-02 | Broker stopped | Approvals succeed; rows wait; alert after 5 minutes; all published in order when it is back | Integration |
+| AMS0090-S04 | Instance stops after publish, before marking sent | Failure | Anchor §6.2 | Instance killed | New lease holder publishes again; SMS ignores the duplicate by event id | Integration |
+| AMS0090-S05 | Two instances | Concurrency | D-110, D-153 | 2 AMS instances | Only the lease holder publishes; takeover within about 30 s when it stops | Integration |
+| AMS0090-S06 | Clean-up | Positive | D-128 | Rows sent 91 and 89 days ago; an unsent row from 100 days ago | Only the 91-day row deleted | Integration |
+| AMS0090-S07 | Clean-up on two instances | Concurrency | Part03 anchor §7 | 2 instances at 02:00 IST | One run; the other skips | Integration |
+| AMS0090-S08 | Envelope matches the schema | Positive | Anchor §6.2 | Approved and reopened rows | Both validate against the v1 schemas; approved carries fromTime and toTime | Contract |
+| AMS0090-S09 | Payload not logged | Negative | Part03 anchor §6 | Reopen with remarks | Activity log shows ids and type only | Log review |
+| AMS0090-S10 | Restore of ams | Failure | Part03 anchor §8 | Restore to yesterday's backup | Unsent rows republished; SMS ignores applied events; JOB-CMN-01 repairs | Integration |
+
+##### 3.2.9.6 Notes, issues & assumptions
+
+1. Note: the broker product and its confirmation and message-key features are chosen in Part01 §11; the design needs only persistent messages, publish confirmation, a message id and a durable subscription with dead-lettering (Part01 §8.3).
+2. Note: the outbox-relay lease row is a second JOB_LOCK row next to JOB-AMS-01's lock; the Part03 anchor §3.2 entity description (one run at a time of the clean-up job) is widened at the close-out of this document.
