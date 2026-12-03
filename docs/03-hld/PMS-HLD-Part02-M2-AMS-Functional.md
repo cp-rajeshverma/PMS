@@ -19,13 +19,14 @@ Date: December 2026
 | 1.0 | 0.5 | 03-Dec-2026 | Rajesh Verma | §3.2.6 AMS0060 approve and §3.2.7 AMS0070 reject drafted: API-AMS-08 bulk approve with one transaction and outbox row per item, approval re-check of leave and date of joining with remote reads batched per owner, API-AMS-09 reject with remarks (D-151) |
 | 1.0 | 0.6 | 03-Dec-2026 | Rajesh Verma | §3.2.8 AMS0080 reopen drafted: API-AMS-10 with remarks and attendance version (from AMS0050 or the SMS0070 dialog), server-side INT-10 check, reopener as decision fields, outbox row in the same transaction; OI-P02M2-02 inactive owner (D-152) |
 | 1.0 | 0.7 | 03-Dec-2026 | Rajesh Verma | §3.2.9 AMS0090 outbox relay and JOB-AMS-01 drafted: one active relay under a lease, polling every 2 s up to 50 rows, stop at the head with backoff and a 5-minute alert, event schemas v1, clean-up in batches under the job lock (D-153) |
+| 1.0 | 0.8 | 03-Dec-2026 | Rajesh Verma | §3.2.10 to §3.2.12 AMS0100 to AMS0120 drafted: internal APIs API-AMS-11 (approved attendance, full read with keyset paging), API-AMS-12 (INT-06 attendance dates, up to 366 days), API-AMS-13 (INT-09 any active entry before a date) (D-154) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149); §3.2.5 AMS0050 approved (D-150); §3.2.6–§3.2.7 AMS0060–AMS0070 approved (D-151); §3.2.8 AMS0080 approved (D-152); §3.2.9 AMS0090 approved (D-153) |
-| Product owner | Rajesh Verma | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149); §3.2.5 AMS0050 approved (D-150); §3.2.6–§3.2.7 AMS0060–AMS0070 approved (D-151); §3.2.8 AMS0080 approved (D-152); §3.2.9 AMS0090 approved (D-153) |
+| Architect | Rajesh Verma (Enterprise Architect) | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149); §3.2.5 AMS0050 approved (D-150); §3.2.6–§3.2.7 AMS0060–AMS0070 approved (D-151); §3.2.8 AMS0080 approved (D-152); §3.2.9 AMS0090 approved (D-153); §3.2.10–§3.2.12 AMS0100–AMS0120 approved (D-154) |
+| Product owner | Rajesh Verma | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149); §3.2.5 AMS0050 approved (D-150); §3.2.6–§3.2.7 AMS0060–AMS0070 approved (D-151); §3.2.8 AMS0080 approved (D-152); §3.2.9 AMS0090 approved (D-153); §3.2.10–§3.2.12 AMS0100–AMS0120 approved (D-154) |
 | Business analyst | | | |
 | Dev lead | | | |
 
@@ -212,9 +213,9 @@ Business statuses and transitions are defined in PMS-BRD-M2-AMS §6.1. Technical
 | AMS0070 | Reject attendance with remarks (FR-AMS-023) | Screen | SCR-AMS-03, SCR-SH-04 | POC | Approved |
 | AMS0080 | Reopen approved attendance after a salary dispute (FR-AMS-025, 031; INT-10, INT-02) | Screen | SCR-AMS-03, SCR-SMS-02, SCR-SH-04 | POC | Approved |
 | AMS0090 | Publish attendance events from the outbox (INT-01, INT-02); outbox clean-up JOB-AMS-01 | Backend process | – | POC | Approved |
-| AMS0100 | Provide approved attendance for the nightly reconciliation (FR-AMS-032; JOB-CMN-01) | API | – | POC | Not started |
-| AMS0110 | Check attendance on leave dates for LMS (INT-06) | API | – | POC | Not started |
-| AMS0120 | Check attendance before a new date of joining (INT-09) | API | – | POC | Not started |
+| AMS0100 | Provide approved attendance for the nightly reconciliation (FR-AMS-032; JOB-CMN-01) | API | – | POC | Approved |
+| AMS0110 | Check attendance on leave dates for LMS (INT-06) | API | – | POC | Approved |
+| AMS0120 | Check attendance before a new date of joining (INT-09) | API | – | POC | Approved |
 | AMS0130 | Supply AMS dashboard tiles, to-do items, missing days and inbox items (INT-07) | API | SCR-SH-03, SCR-SH-04 | POC | Not started |
 
 Review grouping (each review adds a revision row): R1 §1–§3.1 · R2 AMS0010 · R3 AMS0020–AMS0040 · R4 AMS0050 · R5 AMS0060–AMS0070 · R6 AMS0080 · R7 AMS0090 · R8 AMS0100–AMS0120 · R9 AMS0130 · R10 §4–§5.
@@ -2047,3 +2048,433 @@ The outbox needs a write-order sequence, the subject id and version, the event i
 
 1. Note: the broker product and its confirmation and message-key features are chosen in Part01 §11; the design needs only persistent messages, publish confirmation, a message id and a durable subscription with dead-lettering (Part01 §8.3).
 2. Note: the outbox-relay lease row is a second JOB_LOCK row next to JOB-AMS-01's lock; the Part03 anchor §3.2 entity description (one run at a time of the clean-up job) is widened at the close-out of this document.
+
+#### 3.2.10 AMS0100 – Provide approved attendance for the nightly reconciliation (Module: AMS, Approved)
+
+##### 3.2.10.1 Purpose, trigger and conditions
+
+An internal API gives the SMS reconciliation job every approved attendance entry, so that SMS can create missing salary records and void stale ones (FR-AMS-032; JOB-CMN-01; XF-04).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | JOB-CMN-01 in SMS, daily 01:00 IST, page by page (SMS0100) |
+| Pre-conditions | Called with the SMS service token (client credentials, Part01 §9.9) |
+| Post-conditions | None – read only |
+
+##### 3.2.10.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| System – SMS service token (SYS-REC) | Read | All active Approved entries of all employees |
+| User tokens (Employee, Manager, Admin) | None – refused (AMS-ACC-002); `/internal/` is never routed by the gateway (anchor §6.1) | – |
+
+##### 3.2.10.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-AMS-032; FR-SMS-043 to 045 (consumer) |
+| BRD business / validation rules | BR-CMN-15, 17 |
+| BRD NFRs | NFR-01 (run under 5 minutes), NFR-06 |
+| UX | UJ-SYS-02 |
+| Decisions | D-90, D-110 (7), D-122, D-123 (6), D-124, D-154; ADR-006 |
+| Related functions – depends on | AMS0060, AMS0080 (set the statuses read); ADM0030, ADM0040 |
+| Related functions – used by | SMS0100 (JOB-CMN-01) |
+
+##### 3.2.10.4 Navigation & prototype reference
+
+**Navigation:** None – internal API
+
+**Prototype:** None
+
+##### 3.2.10.5 Solution approach
+
+###### 3.2.10.5.1 Design description
+
+The [Provide approved attendance for the nightly reconciliation] function covers one activity:
+
+1. Read all approved attendance page by page
+
+**Read all approved attendance page by page**
+
+1. SMS reads pages of at most 100 entries ordered by attendance id until no page follows (D-154).
+2. Data fetched via [API-AMS-11 : GET /api/ams/v1/internal/approved-attendance (Purpose : every active Approved entry with the event fields and version, in attendance-id order, keyset paged)].
+3. DB entity: [ATTENDANCE]
+4. Each item carries the fields of the approved event (AMS0090) and the record version, so SMS creates a missing record exactly as SMS0080 would and stores the version for the ordering rule (anchor §6.2, D-123 (6)); SMS voids any non-voided record whose attendance is not in the set (XF-04).
+
+###### 3.2.10.5.2 Design notes
+
+1. **Full read with keyset paging (D-154).** "All approved attendance" (FR-AMS-032) is read in full every night: about 79,200 entries in year 3, about 800 calls of 100, well inside the 5-minute run (NFR-01). Pages continue after the last attendance id (`after`), not by page number, so an approval or reopen during the run never shifts later pages; this one internal read departs from the page-number paging of anchor §6.1 (anchor note at the close-out of this document).
+2. **Snapshot per page.** Each page is its own read. An entry approved after its page was read is handled by its event or the next run; one reopened after its page was read is voided by its reopened event, whose higher version wins (anchor §6.2).
+3. **Caller restriction.** Only the SMS service client may call (token audience and client checked, Part01 §9.9); the network policy allows SMS → AMS (Part01 §8.3).
+
+###### 3.2.10.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  participant J as SMS JOB-CMN-01
+  participant A as AMS service
+  participant DB as ams database
+  loop Until no next page
+    J->>A: GET internal/approved-attendance?after&size (SMS service token, X-Flow-Ref of the run)
+    A->>A: Check the service client and parameters
+    A->>DB: Active Approved entries with id after the key, ordered by id, limit size
+    DB-->>A: Entries
+    A-->>J: 200 items, nextAfter (empty at the end)
+  end
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync paged call, service token | SMS (JOB-CMN-01) → AMS | API-AMS-11 | Read only; SMS stores the version read like an event (XF-04) |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | SMS job → AMS | Read the next page after the last attendance id, with the run's flow reference | Wrong client: 403 AMS-ACC-002; bad parameters: 400 AMS-VAL-011 |
+| 2 | AMS → database | Active Approved entries after the key, ordered by id | Up to 100 entries |
+| 3 | AMS → SMS job | 200 with items and `nextAfter` | Loop ends when `nextAfter` is empty |
+
+###### 3.2.10.5.4 Frontend
+
+None – internal API.
+
+###### 3.2.10.5.5 Backend
+
+| API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
+| --- | --- | --- | --- | --- | --- | --- |
+| API-AMS-11 | Approved attendance for reconciliation | GET /api/ams/v1/internal/approved-attendance | Every active Approved entry, keyset paged by attendance id | Query: `after` (attendance id, empty for the first page), `size` (1 to 100, default 100) | items[]: attendanceId, employeeId, workDate, fromTime, toTime, hours, approverId, approvedAt, version; `nextAfter` | SMS service token only |
+
+Read only; idempotent and safe; SMS retries a failed page per Part01 §8.5 and the run as XF-04.
+
+###### 3.2.10.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| ATTENDANCE | R | Active Approved entries in attendance-id order after the key (index in PMS-HLD-Part03-M2-AMS) |
+
+###### 3.2.10.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| Anchor §6.1 – parameters | API | AMS-VAL-011 | 400 | Generic validation message |
+| Anchor §6.1 – not the SMS service client | API | AMS-ACC-002 | 403 | Not allowed |
+| – | API | AMS-SYS-001 | 500 | Generic message with the run's flow reference |
+
+###### 3.2.10.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-AMS-11: service token of the SMS client only; user tokens refused; not routed by the gateway |
+| Sensitive fields | None (Internal, D-80) |
+| Masking (UI / API response) | Not applicable |
+| Encryption (in transit / at rest / field-level) | Cluster-internal call per Part01 §9.9; encrypted storage |
+| Logging rule | Page key, size and count only |
+| Threat review – TB-3 SMS → AMS | S: another component reading as SMS – client credentials per service, client checked, network policy (Part01 §9.9). E: internal API from the browser – never routed by the gateway. I: only the fields a salary record needs. D: heavy reads – one job run at a time under the SMS job lock, size at most 100 |
+| Threat review – TB-5 AMS → database | I: data at rest – encrypted storage. No writes |
+
+###### 3.2.10.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Page read | None | `process` API-AMS-11 with the run's flow reference (JOB-CMN-01); steps `validated`, `listed` (count) | None – read only |
+
+###### 3.2.10.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| AMS0100-S01 | Missed hand-over repaired | Positive | FR-AMS-032 | Approved entry whose event went to the dead-letter queue | Entry returned with its version; SMS creates the missing record | Integration |
+| AMS0100-S02 | Reopened entry not returned | Positive | XF-04 | Reopened (Rejected) entry with a non-voided record | Not in the set; SMS voids the record | Integration |
+| AMS0100-S03 | Paging while approvals continue | Concurrency | D-154 | Approval during the run | No entry skipped or repeated across pages | API |
+| AMS0100-S04 | Discarded entry | Edge | D-77 | Inactive entry | Never returned | API |
+| AMS0100-S05 | User token | Negative | Anchor §6.1 | Manager token | 403 AMS-ACC-002 | API |
+| AMS0100-S06 | Year-3 volume | Performance | NFR-01 | About 79,200 approved entries | All pages read well within the 5-minute run | Performance |
+
+##### 3.2.10.6 Notes, issues & assumptions
+
+1. Note: the keyset paging of API-AMS-11 is noted in the Part02 anchor §6.1 at the close-out of this document (D-154).
+
+#### 3.2.11 AMS0110 – Check attendance on leave dates for LMS (Module: AMS, Approved)
+
+##### 3.2.11.1 Purpose, trigger and conditions
+
+An internal API tells LMS which dates of a leave range already carry submitted or approved attendance for one employee, so a date never carries both (BR-CMN-10, INT-06, XF-06).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | LMS submits a leave request (LMS0020) or approves leave (LMS0050, re-check at approval, D-147) |
+| Pre-conditions | Called with the LMS service token |
+| Post-conditions | None – read only |
+
+##### 3.2.11.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| System – LMS service token | Read | The Employee Id in the path, the date range asked; dates and statuses only |
+| User tokens | None – refused (AMS-ACC-002) | – |
+
+##### 3.2.11.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-LMS-012 to 014 (consumer) |
+| BRD business / validation rules | BR-CMN-10; VR-AMS-04 |
+| BRD NFRs | NFR-01, NFR-02 |
+| UX | SCR-LMS-02 |
+| Decisions | D-03, D-77, D-124, D-147, D-154 |
+| Related functions – depends on | AMS0030, AMS0060 (set the statuses read); ADM0030, ADM0040 |
+| Related functions – used by | LMS0020 (submit), LMS0050 (approval re-check) |
+
+##### 3.2.11.4 Navigation & prototype reference
+
+**Navigation:** None – internal API
+
+**Prototype:** None
+
+##### 3.2.11.5 Solution approach
+
+###### 3.2.11.5.1 Design description
+
+The [Check attendance on leave dates for LMS] function covers one activity:
+
+1. Return the attendance dates in a range
+
+**Return the attendance dates in a range**
+
+1. LMS sends one Employee Id and a date range of at most 366 days, `from` ≤ `to` (D-154).
+2. Data fetched via [API-AMS-12 : GET /api/ams/v1/internal/employees/{employeeId}/attendance-dates (Purpose : dates in a range that carry active Submitted or Approved attendance, with the status)].
+3. DB entity: [ATTENDANCE]
+4. Only active Submitted and Approved entries are returned; Draft and Rejected entries do not block leave (BR-CMN-10, D-77). An unknown Employee Id simply returns no dates.
+
+###### 3.2.11.5.2 Design notes
+
+1. **One call per leave request (D-154).** The 366-day limit covers any realistic request, so LMS needs one call for a submit and one per owner for an approval (as AMS0060 does towards LMS).
+2. **Check-then-act.** The answer is true at the time of the read; a conflict created at the same moment is refused at approval in either module (OI-P02-02, D-147).
+
+###### 3.2.11.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  participant L as LMS (LMS0020 or LMS0050)
+  participant A as AMS service
+  participant DB as ams database
+  L->>A: GET internal/employees/id/attendance-dates?from&to (LMS service token, X-Flow-Ref)
+  A->>A: Check the service client, range at most 366 days
+  A->>DB: Active Submitted or Approved entries of the employee in the range
+  DB-->>A: Dates and statuses
+  A-->>L: 200 dates with status (empty if none)
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call, service token | LMS → AMS | API-AMS-12 (INT-06) | Read only; LMS refuses its action when the call fails (never skipped) |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | LMS → AMS | Attendance dates for one employee and range, with the flow reference | Wrong client: 403 AMS-ACC-002; bad range: 400 AMS-VAL-011 |
+| 2 | AMS → database | Active Submitted or Approved entries in the range | Dates and statuses |
+| 3 | AMS → LMS | 200 with the dates (empty when none) | – |
+
+###### 3.2.11.5.4 Frontend
+
+None – internal API.
+
+###### 3.2.11.5.5 Backend
+
+| API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
+| --- | --- | --- | --- | --- | --- | --- |
+| API-AMS-12 | Attendance on dates (INT-06) | GET /api/ams/v1/internal/employees/{employeeId}/attendance-dates | Dates in a range with active Submitted or Approved attendance | Path: employeeId; query: `from`, `to` (at most 366 days) | items[]: workDate, status | LMS service token only |
+
+Read only; idempotent and safe; reads may be retried (Part01 §8.5).
+
+###### 3.2.11.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| ATTENDANCE | R | Active Submitted or Approved entries of one employee in the range |
+
+###### 3.2.11.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| D-154 – dates, `from` ≤ `to`, at most 366 days | API | AMS-VAL-011 | 400 | Generic validation message |
+| Not the LMS service client | API | AMS-ACC-002 | 403 | Not allowed |
+| – | API | AMS-SYS-001 | 500 | Generic message with the flow reference |
+
+###### 3.2.11.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-AMS-12: service token of the LMS client only; user tokens refused; not routed by the gateway |
+| Sensitive fields | None (Internal, D-80) |
+| Masking (UI / API response) | Dates and statuses only – no times, hours or remarks |
+| Encryption (in transit / at rest / field-level) | Cluster-internal call per Part01 §9.9; encrypted storage |
+| Logging rule | Employee Id, range and count |
+| Threat review – TB-3 LMS → AMS | S: caller not LMS – client credentials and client check, network policy. E: internal API from the browser – never routed. I: response limited to dates and statuses (INT-06) |
+| Threat review – TB-5 AMS → database | I: encrypted storage. No writes |
+
+###### 3.2.11.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Check requested | None | `process` API-AMS-12 with the caller's flow reference; steps `validated`, `listed` (count) | None – read only |
+
+###### 3.2.11.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| AMS0110-S01 | Submitted attendance in the range | Positive | BR-CMN-10 | Submitted entry on 12-Nov | Range 10- to 14-Nov returns 12-Nov SUBMITTED | API |
+| AMS0110-S02 | Only a Draft | Edge | D-77 | Draft on 12-Nov | Empty – Draft does not block leave | API |
+| AMS0110-S03 | Discarded entry | Edge | D-77 | Inactive entry | Not returned | API |
+| AMS0110-S04 | Range over 366 days | Negative | D-154 | – | 400 AMS-VAL-011 | API |
+| AMS0110-S05 | User token | Negative | Anchor §6.1 | Employee token | 403 AMS-ACC-002 | API |
+
+##### 3.2.11.6 Notes, issues & assumptions
+
+1. Note: LMS0050 calls this API at leave approval (re-check, D-147); designed in PMS-HLD-Part02-M3-LMS.
+
+#### 3.2.12 AMS0120 – Check attendance before a new date of joining (Module: AMS, Approved)
+
+##### 3.2.12.1 Purpose, trigger and conditions
+
+An internal API tells EIMS whether an employee has attendance before a proposed new date of joining, so the Admin's change is refused while such entries exist (FR-EIMS-015, INT-09, XF-07).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | EIMS0040 when the Admin changes the date of joining, in parallel with LMS0080 |
+| Pre-conditions | Called with the EIMS service token |
+| Post-conditions | None – read only |
+
+##### 3.2.12.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| System – EIMS service token | Read | The Employee Id in the path; dates and statuses of entries before the date |
+| User tokens | None – refused (AMS-ACC-002) | – |
+
+##### 3.2.12.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-EIMS-015 (consumer) |
+| BRD business / validation rules | VR-AMS-03; BR-CMN-13 |
+| BRD NFRs | NFR-01, NFR-02 |
+| UX | SCR-EIMS-02 |
+| Decisions | D-71, D-124, D-133, D-147, D-154 |
+| Related functions – depends on | AMS0020, AMS0030 (create the entries read); ADM0030, ADM0040 |
+| Related functions – used by | EIMS0040 (EIMS-BUS-001 lists the blocking records) |
+
+##### 3.2.12.4 Navigation & prototype reference
+
+**Navigation:** None – internal API
+
+**Prototype:** None
+
+##### 3.2.12.5 Solution approach
+
+###### 3.2.12.5.1 Design description
+
+The [Check attendance before a new date of joining] function covers one activity:
+
+1. Return the entries before a date
+
+**Return the entries before a date**
+
+1. EIMS sends one Employee Id and the proposed date; AMS returns the number of active entries dated before it and up to 50 of them, oldest first (D-154).
+2. Data fetched via [API-AMS-13 : GET /api/ams/v1/internal/employees/{employeeId}/attendance-before (Purpose : active entries in any status dated before a given date)].
+3. DB entity: [ATTENDANCE]
+4. Every active entry blocks, in any status – Draft, Submitted, Approved, Rejected; discarded entries do not (D-154). The Admin can ask the employee to discard drafts first.
+
+###### 3.2.12.5.2 Design notes
+
+1. **Any active entry (D-154).** INT-09 allows the change only when no attendance lies before the new date; keeping Drafts and Rejected entries in scope means no entry is left before the joining date.
+2. **Check-then-act.** An entry saved before the new date at the same moment as the change is refused at approval (AMS0060 re-check, D-147) and at submit (VR-AMS-03 against the current details, D-149).
+
+###### 3.2.12.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  participant E as EIMS (EIMS0040)
+  participant A as AMS service
+  participant DB as ams database
+  E->>A: GET internal/employees/id/attendance-before?date (EIMS service token, X-Flow-Ref)
+  A->>A: Check the service client and the date
+  A->>DB: Count and first 50 active entries before the date, oldest first
+  DB-->>A: Count, dates and statuses
+  A-->>E: 200 totalItems and items (empty if none)
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call, service token | EIMS → AMS | API-AMS-13 (INT-09) | Read only; EIMS refuses the change when the call fails (EIMS-SYS-003) |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | EIMS → AMS | Entries before the proposed date for one employee, with the flow reference | Wrong client: 403 AMS-ACC-002; bad date: 400 AMS-VAL-011 |
+| 2 | AMS → database | Count and the first 50 active entries before the date | Count, dates, statuses |
+| 3 | AMS → EIMS | 200 with totalItems and items | Empty when none |
+
+###### 3.2.12.5.4 Frontend
+
+None – internal API; EIMS shows the list in SCR-EIMS-02 (EIMS-BUS-001).
+
+###### 3.2.12.5.5 Backend
+
+| API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
+| --- | --- | --- | --- | --- | --- | --- |
+| API-AMS-13 | Attendance before a date (INT-09) | GET /api/ams/v1/internal/employees/{employeeId}/attendance-before | Active entries in any status dated before a given date | Path: employeeId; query: `date` | totalItems; items[] (up to 50, oldest first): workDate, status | EIMS service token only |
+
+Read only; idempotent and safe; reads may be retried (Part01 §8.5).
+
+###### 3.2.12.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| ATTENDANCE | R | Count and first 50 active entries of one employee before the date |
+
+###### 3.2.12.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| Anchor §6.1 – `date` required, ISO date | API | AMS-VAL-011 | 400 | Generic validation message |
+| Not the EIMS service client | API | AMS-ACC-002 | 403 | Not allowed |
+| – | API | AMS-SYS-001 | 500 | Generic message with the flow reference |
+
+###### 3.2.12.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-AMS-13: service token of the EIMS client only; user tokens refused; not routed by the gateway |
+| Sensitive fields | None (Internal, D-80) |
+| Masking (UI / API response) | Dates and statuses only |
+| Encryption (in transit / at rest / field-level) | Cluster-internal call per Part01 §9.9; encrypted storage |
+| Logging rule | Employee Id, date and count |
+| Threat review – TB-3 EIMS → AMS | S: caller not EIMS – client credentials and client check, network policy. E: internal API from the browser – never routed. I: response limited to dates and statuses (INT-09) |
+| Threat review – TB-5 AMS → database | I: encrypted storage. No writes |
+
+###### 3.2.12.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Check requested | None | `process` API-AMS-13 with the caller's flow reference; steps `validated`, `listed` (count) | None – read only |
+
+###### 3.2.12.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| AMS0120-S01 | No entries before the date | Positive | FR-EIMS-015 | Entries from 15-Oct | `date=2026-10-15` → totalItems 0 | API |
+| AMS0120-S02 | Draft before the date | Edge | D-154 | Draft on 12-Oct | `date=2026-10-15` → totalItems 1, 12-Oct DRAFT; EIMS refuses (EIMS-BUS-001) | API, E2E |
+| AMS0120-S03 | Discarded entry before the date | Edge | D-77 | Inactive entry on 12-Oct | totalItems 0 | API |
+| AMS0120-S04 | More than 50 entries | Edge | D-154 | 60 entries before the date | totalItems 60, 50 items oldest first | API |
+| AMS0120-S05 | User token | Negative | Anchor §6.1 | Admin token | 403 AMS-ACC-002 | API |
+
+##### 3.2.12.6 Notes, issues & assumptions
+
+1. Note: EIMS0040 calls AMS0120 and LMS0080 in parallel before its transaction (D-133).
