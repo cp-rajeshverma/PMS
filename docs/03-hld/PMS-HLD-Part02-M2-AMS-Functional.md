@@ -15,13 +15,14 @@ Date: December 2026
 | 1.0 | 0.1 | 03-Dec-2026 | Rajesh Verma | First draft of §1–§2 and §3.1, based on the approved BRD set v1.0 (D-107), UX v1.1 (D-105), PMS-HLD-Part01 v1.0 rev 0.9, Part01a v1.0 rev 0.8, the Part02 anchor v1.0 rev 0.6, the Part03 anchor v1.0 rev 0.5 and the EIMS module documents as pattern; AMS Part02 design answers of 3 Dec 2026 – OI-P02-02 re-check at approval, OI-P03-03 no in-memory copy, approved event with from and to time, review grouping (D-147) |
 | 1.0 | 0.2 | 03-Dec-2026 | Rajesh Verma | §3.2.1 AMS0010 my attendance drafted: API-AMS-01 one month read, INT-06 leave-dates range read from LMS0070, missing weekdays with any active entry, leave unavailable hides missing days (D-148) |
 | 1.0 | 0.3 | 03-Dec-2026 | Rajesh Verma | §3.2.2 to §3.2.4 AMS0020 to AMS0040 drafted: API-AMS-02 to 06 (open, create with submit flag, save draft, submit with the form, discard), Rejected entry stays Rejected on save, leave check on create, save and submit, server-enforced 12-hour confirmation, discard without remote calls; OI-P02M2-01 (D-149) |
+| 1.0 | 0.4 | 03-Dec-2026 | Rajesh Verma | §3.2.5 AMS0050 team attendance drafted: API-AMS-07 one list with Pending and History views, scope from API-EIMS-25 my approvees, INT-10 salary status in one batched call per page, sort defaults (D-150) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149) |
-| Product owner | Rajesh Verma | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149) |
+| Architect | Rajesh Verma (Enterprise Architect) | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149); §3.2.5 AMS0050 approved (D-150) |
+| Product owner | Rajesh Verma | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149); §3.2.5 AMS0050 approved (D-150) |
 | Business analyst | | | |
 | Dev lead | | | |
 
@@ -203,7 +204,7 @@ Business statuses and transitions are defined in PMS-BRD-M2-AMS §6.1. Technical
 | AMS0020 | Save an attendance draft (FR-AMS-010, 011, 014, 015; INT-06) | Screen | SCR-AMS-02 | POC | Approved |
 | AMS0030 | Submit or resubmit attendance (FR-AMS-012 to 014, 016; INT-04, INT-06) | Screen | SCR-AMS-02 | POC | Approved |
 | AMS0040 | Discard a Draft or Rejected entry (FR-AMS-017) | Screen | SCR-AMS-01, SCR-AMS-02 | POC | Approved |
-| AMS0050 | View team attendance – pending and history, "Salary disputed" marker (FR-AMS-020, 021, 024, 026, 027; INT-10) | Screen | SCR-AMS-03 | POC | Not started |
+| AMS0050 | View team attendance – pending and history, "Salary disputed" marker (FR-AMS-020, 021, 024, 026, 027; INT-10) | Screen | SCR-AMS-03 | POC | Approved |
 | AMS0060 | Approve attendance, one or several, and record the hand-over event (FR-AMS-022, 030; INT-01) | Screen | SCR-AMS-03, SCR-SH-04 | POC | Not started |
 | AMS0070 | Reject attendance with remarks (FR-AMS-023) | Screen | SCR-AMS-03, SCR-SH-04 | POC | Not started |
 | AMS0080 | Reopen approved attendance after a salary dispute (FR-AMS-025, 031; INT-10, INT-02) | Screen | SCR-AMS-03, SCR-SMS-02, SCR-SH-04 | POC | Not started |
@@ -1033,3 +1034,215 @@ One local transaction; no events; not retried automatically.
 ##### 3.2.4.6 Notes, issues & assumptions
 
 1. Note: a discarded entry cannot be restored; the owner enters the date again (D-77).
+
+#### 3.2.5 AMS0050 – View team attendance (Module: AMS, Approved)
+
+##### 3.2.5.1 Purpose, trigger and conditions
+
+The approver sees the attendance waiting for a decision and the decided history of the people whose records they decide, with the "Over 12 h", "Inactive" and "Salary disputed" markers, and starts approve, reject and reopen from the rows.
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | Manager opens Attendance > "Team" (Pending or History); Admin or Manager opens the screen from the approvals inbox ("Open") or from SCR-SMS-02 ("Resolve"); any change of view, filter, sort or page |
+| Pre-conditions | Signed in as Manager or Admin |
+| Post-conditions | None – read only |
+
+##### 3.2.5.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Employee | None – route refused (AMS-ACC-002) | – |
+| Manager | Read; starts AMS0060, AMS0070, AMS0080 | Current direct reports, active and inactive (API-EIMS-25 my approvees); never own entries (BR-CMN-08, FR-AMS-026) |
+| Admin | Read; starts AMS0060, AMS0070, AMS0080 | The top-level employee only (API-EIMS-25 for the Admin); no team-member filter, no "My attendance" tab (D-58, D-63) |
+
+##### 3.2.5.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-AMS-020, 021, 024, 026, 027; FR-CMN-013; RPT-AMS-05 |
+| BRD business / validation rules | BR-AMS-03; BR-CMN-01, 06, 08, 15, 18 |
+| BRD NFRs | NFR-01, NFR-02, NFR-03 |
+| UX | UJ-AMS-03, UJ-AMS-04, UJ-SMS-03; SCR-AMS-03; PT-06 (Part01 §14) |
+| Decisions | D-24, D-31, D-58, D-63, D-77, D-104, D-122, D-123, D-138, D-147, D-150 |
+| Related functions – depends on | EIMS0180 (API-EIMS-25 my approvees); SMS0110 (INT-10 salary status); UM0060, UM0070, ADM0030, ADM0040 |
+| Related functions – used by | AMS0060, AMS0070 (row and bulk actions on Pending), AMS0080 (Reopen on History); SH0030 and SMS0070 open this screen |
+
+##### 3.2.5.4 Navigation & prototype reference
+
+**Navigation:** Manager: Menu > Attendance > Team > Pending / History · Admin and Manager: Approvals > an attendance item > Open · Manager: Salary > Team > a disputed record > Resolve
+
+**Prototype:** `docs/01-ux/mockups/html/scr-ams-03-team-review.html` · UX summary `docs/01-ux/ux-summary/scr-ams-03-team-review.md`
+
+##### 3.2.5.5 Solution approach
+
+###### 3.2.5.5.1 Design description
+
+The [View team attendance] function lets users work with the following sections / activities:
+
+1. Pending sub-tab with count
+2. History sub-tab with the "Salary disputed" marker
+3. Filters, sort and paging
+
+**Pending sub-tab with count**
+
+1. Submitted entries of the approvees: employee (with "Inactive"), date, from, to, hours with the "Over 12 h" flag (BR-AMS-03), submitted time; checkboxes and row actions Approve and Reject (FR-AMS-021, D-24). The tab count is the view's `totalItems`. With nothing waiting: "Nothing pending – All attendance in this range has been decided." (FR-AMS-027).
+2. Data fetched via [API-AMS-07 : GET /api/ams/v1/team-attendance (Purpose : pending or decided attendance of the caller's approvees, filtered, sorted and paged)] with `view` = PENDING.
+3. DB entity: [ATTENDANCE]
+4. The date range is optional for Pending and empty by default, so no waiting entry is hidden (D-150).
+
+**History sub-tab with the "Salary disputed" marker**
+
+1. Decided entries – Approved and Rejected – with the decision (approver id, decision time), remarks and status; Rejected rows show "With employee"; Approved rows whose salary record is Disputed show "Salary disputed" and Reopen (FR-AMS-024, D-122).
+2. Data fetched via [API-AMS-07 : GET /api/ams/v1/team-attendance (Purpose : as above)] with `view` = HISTORY; salary status via INT-10 (SMS0110; API id and endpoint in PMS-HLD-Part02-M4-SMS) for the Approved rows of the page.
+3. DB entity: [ATTENDANCE]
+4. Date range `from` ≤ `to`, default the first day of the current month to today (IST); includes reports who became inactive, marked "Inactive" (FR-AMS-020, D-77). Discarded entries are never listed (D-77).
+
+**Filters, sort and paging**
+
+1. Team member (`employeeId`, Manager only) and date range; sort and paging per anchor §6.1 (`page` from 1, `size` default 25, maximum 100).
+2. Default sort (D-150): Pending by work date ascending, then employee name; History by work date descending, then employee name. Sortable: `workDate`, `employeeName`, `submittedAt` (Pending), `approvedAt` (History); the attendance id is always the final key, so pages are stable.
+
+###### 3.2.5.5.2 Design notes
+
+1. **Scope from the current reporting line (D-150).** Every call first reads the caller's approvees from EIMS (API-EIMS-25, relayed user token: a manager's direct reports, active and inactive, or the Admin's top-level employee) and lists only their entries; the caller never appears in the list (BR-CMN-08). After a manager change the old manager no longer sees the moved employee, and the new manager sees the full history at once (XF-08); no stored approver is used for scope (D-123 (5)). An `employeeId` filter outside the approvees gives an empty list, so nothing is revealed about other employees.
+2. **One API, two views (D-150).** `view` = PENDING or HISTORY share the scope, filters, row shape and paging; the Pending count is the Pending view's `totalItems`.
+3. **Names and markers without extra calls.** Names and the "Inactive" marker come from the approvees response; "Over 12 h" is computed from the hours (more than 12.00).
+4. **Salary status in one batched call per page (D-150).** For the Approved rows of a History page (at most 100), AMS calls SMS0110 once with their attendance ids and the relayed user token, so SMS applies the same scope. A row is marked "Salary disputed" with `canReopen` when its salary status is DISPUTED. If SMS cannot answer, the page still loads with `salaryStatusAvailable` = false, no marker, "Salary status unavailable – Retry" and no Reopen offered (anchor XF-03 step 2, Part01 §8.2 row 11). The reopen itself checks the status again on the server (AMS0080, D-122).
+5. **No copy.** Approvees and salary status are read on every call (OI-P03-03, D-147); the list carries each entry's version for the decision commands.
+6. **EIMS needed.** Without the approvees there is no scope: if EIMS cannot answer, the view fails with 503 AMS-SYS-002 and Retry, never falling back to an old reporting line (XF-08).
+
+###### 3.2.5.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  actor M as Manager / Admin
+  participant FE as Shell / AMS package
+  participant GW as API gateway
+  participant A as AMS service
+  participant E as EIMS
+  participant S as SMS
+  participant DB as ams database
+  M->>FE: Open Team Pending or History, filter, sort, page
+  FE->>GW: GET /api/ams/v1/team-attendance?view&employeeId&from&to&page&size&sort
+  GW->>GW: Session valid, route allowed for Manager or Admin
+  alt Employee role
+    GW-->>FE: 403 AMS-ACC-002
+  else Manager or Admin
+    GW->>A: Same request (access token, X-Flow-Ref)
+    A->>A: Validate parameters
+    A->>E: API-EIMS-25 my approvees (user token relayed)
+    alt EIMS not available
+      A-->>FE: 503 AMS-SYS-002
+    else Approvees read
+      E-->>A: Employee Ids, names, active flags
+      A->>DB: Select page and count for the approvees, view, filters
+      DB-->>A: Rows, totalItems
+      opt History with Approved rows
+        A->>S: INT-10 salary status for the attendance ids (user token relayed)
+        S-->>A: Status per attendance id, or no answer
+      end
+      A-->>FE: 200 items with markers, page, size, totalItems, salaryStatusAvailable
+      FE-->>M: Table, count, or Nothing pending
+    end
+  end
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call, user token relayed | AMS → EIMS | API-EIMS-25 (INT-04) | Read only; required (scope) |
+| 2 | Sync call, user token relayed (History only) | AMS → SMS | INT-10 salary status (SMS0110) | Read only; optional – failure gives `salaryStatusAvailable` = false, no Reopen |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | User → frontend → gateway | GET team-attendance with view, filters, sort and page | Employee role: 403 AMS-ACC-002 |
+| 2 | Gateway → AMS | Same request with access token and flow reference | Invalid parameters: 400 AMS-VAL-011 |
+| 3 | AMS → EIMS | My approvees (API-EIMS-25) | Employee Ids, names, active flags; failure: 503 AMS-SYS-002 |
+| 4 | AMS → database | Select one page and the count for the approvees and the view | Rows and totalItems |
+| 5 | AMS → SMS (History, Approved rows only) | Salary status for the attendance ids of the page (INT-10) | Status per id, or `salaryStatusAvailable` = false |
+| 6 | AMS → frontend → user | 200 with rows, markers and paging | Table, count or the empty message |
+
+###### 3.2.5.5.4 Frontend
+
+Only what is not already in the UX summary:
+
+1. View, team member, date range, sort and page are kept in the page URL query; switching sub-tab resets to page 1. "Open" from the inbox and "Resolve" from SCR-SMS-02 open the screen with the employee and date (and, for Resolve, the History view) in the URL.
+2. The Pending count in the sub-tab comes from the Pending view's `totalItems`; after a decision the current view and the count reload (anchor §6.5).
+3. The Admin variant hides the team-member filter and the "My attendance" tab (UX summary §2); the role claim chooses the variant, never as the only check.
+4. "Salary status unavailable – Retry" reloads the History page; Reopen is shown only on rows with `canReopen`.
+
+###### 3.2.5.5.5 Backend
+
+| API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
+| --- | --- | --- | --- | --- | --- | --- |
+| API-AMS-07 | List team attendance | GET /api/ams/v1/team-attendance | Pending or decided attendance of the caller's approvees, filtered, sorted and paged | Query: `view` (PENDING, HISTORY), `employeeId`, `from`, `to`, `page`, `size`, `sort` | `items[]`: id, employeeId, employeeName, employeeActive, workDate, fromTime, toTime, hours, overTwelveHours, status, submittedAt, approverId, approvedAt, remarks, salaryStatus (History, Approved rows), canReopen, version; `page`, `size`, `totalItems`, `salaryStatusAvailable` | Manager (direct reports), Admin (top-level employee) |
+
+1. Server-side validation: `view` required; dates ISO, `from` ≤ `to`; `page` ≥ 1, `size` 1 to 100; `sort` from the listed fields; anything else is refused with AMS-VAL-011.
+2. Read only: one read transaction for the page and the count; no audit entry, no events.
+3. Idempotent and safe; reads may be retried (anchor §6.1). Calls to EIMS and SMS follow the resilience defaults (Part01 §8.5).
+
+###### 3.2.5.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| ATTENDANCE | R | Active entries of the approvees by status (Submitted, or Approved and Rejected), work-date range, page and count; index plan in PMS-HLD-Part03-M2-AMS (PT-06) |
+
+No in-memory copy of other services' data (OI-P03-03, D-147).
+
+###### 3.2.5.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| FR-AMS-020 (from ≤ to); anchor §6.1 paging and sort | UI, API | AMS-VAL-011 | 400 | Generic validation message (not reachable from the screen controls) |
+| BRD §4.2 – Employee has no access | Gateway, API | AMS-ACC-002 | 403 | "You don't have access to this page." (FR-UM-015) |
+| FR-AMS-027 – nothing pending | UI | – | 200 (empty list) | "Nothing pending – All attendance in this range has been decided." |
+| XF-03 – salary status unavailable | API, UI | – | 200 with `salaryStatusAvailable` = false | "Salary status unavailable – Retry"; Reopen not offered |
+| – EIMS unavailable | API | AMS-SYS-002 | 503 | Generic message with "Reference: <flow reference>" and Retry |
+| – | API | AMS-SYS-001 | 500 | As above |
+
+###### 3.2.5.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-AMS-07: gateway route for Manager and Admin; service checks the role claim and limits the query to the approvees read from EIMS for the token |
+| Sensitive fields | None in AMS (Internal, D-80); the salary status is a status code only, never an amount |
+| Masking (UI / API response) | Not needed within the scope |
+| Encryption (in transit / at rest / field-level) | TLS; encrypted storage |
+| Logging rule | Caller, view, whether filters were used, page, count, salary-status availability; never remarks or names |
+| Threat review – TB-1 browser → gateway | S: session theft – HttpOnly cookie, idle timeout (ADR-004). D: repeated list calls – gateway rate limit per user (Part01 §9.8) |
+| Threat review – TB-2 gateway → AMS | E: Employee calling the route – role check (AMS-ACC-002). E / I: reading another team through `employeeId` – scope from the approvees, empty list outside it. T: injected parameters – contract validation, parameterised queries (Part01 §16.2 A03) |
+| Threat review – TB-3 AMS → EIMS, SMS | S: AMS impersonated – relayed user token, network policies (Part01 §9.9). E: wider scope than the user's – EIMS and SMS apply the relayed user's own scope. I: SMS returns status codes only, no amounts |
+| Threat review – TB-5 AMS → database | I: data at rest – encrypted storage. No writes |
+
+###### 3.2.5.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| View requested | None (C-05); NOT-AMS-02 is shown as the Pending row and count | `process` API-AMS-07; steps `validated`, `approvees-read`, `listed` (count), `salary-status-read` or `salary-status-unavailable` (History); exit with result and duration | None – read only |
+| Refused (Employee role) | None | Event type `refused` with the reason and user (FR-ADM-117) | None |
+
+###### 3.2.5.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| AMS0050-S01 | Manager's pending list | Positive | FR-AMS-020, 021 | M1 with reports A, B; 3 Submitted entries; M1's own entry Submitted | 3 rows oldest first; M1's own entry not listed; count 3 | API, E2E |
+| AMS0050-S02 | Over 12 h flag | Positive | FR-AMS-021, BR-AMS-03 | 13-hour entry | overTwelveHours true; flag shown | API |
+| AMS0050-S03 | Old waiting entry outside the month | Edge | D-150 | Submitted entry from last month | Listed in Pending with no date range | API |
+| AMS0050-S04 | Nothing pending | Edge | FR-AMS-027 | No Submitted entries | Empty list; message shown | API, E2E |
+| AMS0050-S05 | History of an inactive report | Positive | FR-AMS-020, BR-CMN-06 | Report deactivated last week | October entries listed with employeeActive false, "Inactive" shown | API, E2E |
+| AMS0050-S06 | Salary disputed marker | Positive | FR-AMS-024, INT-10 | Approved day with a Disputed salary record | salaryStatus DISPUTED, canReopen true | API, E2E |
+| AMS0050-S07 | Accepted salary – no Reopen | Negative | FR-AMS-024 | Approved day with an Accepted record | canReopen false | API |
+| AMS0050-S08 | SMS unavailable | Failure | XF-03, NFR-02 | SMS down | 200, salaryStatusAvailable false; no marker, no Reopen; Retry note | API, E2E |
+| AMS0050-S09 | Admin sees only the top-level employee | Positive | D-58, FR-AMS-026 | Admin session | Only the top-level employee's entries | API |
+| AMS0050-S10 | Manager change | Edge | XF-08, D-150 | B moved from M1 to M2 | B's pending and history listed for M2 at once; none for M1 | API |
+| AMS0050-S11 | Filter by an employee outside the team | Negative | FR-UM-015 | employeeId of another team | 200 with an empty list | API |
+| AMS0050-S12 | Employee calls the API | Negative | BRD §4.2 | Employee session | 403 AMS-ACC-002; refused entry in the activity log | API |
+| AMS0050-S13 | From after To | Negative | FR-AMS-020 | from 2026-11-30, to 2026-11-01 | 400 AMS-VAL-011 | API |
+| AMS0050-S14 | Heaviest read | Performance | NFR-01, PT-06 | 10 users, 150 at 2×, one month of a team | Service p95 ≤ 500 ms including the EIMS and SMS calls | Performance |
+
+##### 3.2.5.6 Notes, issues & assumptions
+
+1. Note: the INT-10 salary-status read (a list of up to 100 attendance ids, relayed user token, status per id) is designed by SMS in PMS-HLD-Part02-M4-SMS as SMS0110; AMS0080 and AMS0130 use the same read.
+2. Note: the decision column shows the approver id stored with the decision (UX summary §4); a name for it is not part of the POC screens.
