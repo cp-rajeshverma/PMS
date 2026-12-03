@@ -20,13 +20,14 @@ Date: December 2026
 | 1.0 | 0.6 | 03-Dec-2026 | Rajesh Verma | §3.2.8 AMS0080 reopen drafted: API-AMS-10 with remarks and attendance version (from AMS0050 or the SMS0070 dialog), server-side INT-10 check, reopener as decision fields, outbox row in the same transaction; OI-P02M2-02 inactive owner (D-152) |
 | 1.0 | 0.7 | 03-Dec-2026 | Rajesh Verma | §3.2.9 AMS0090 outbox relay and JOB-AMS-01 drafted: one active relay under a lease, polling every 2 s up to 50 rows, stop at the head with backoff and a 5-minute alert, event schemas v1, clean-up in batches under the job lock (D-153) |
 | 1.0 | 0.8 | 03-Dec-2026 | Rajesh Verma | §3.2.10 to §3.2.12 AMS0100 to AMS0120 drafted: internal APIs API-AMS-11 (approved attendance, full read with keyset paging), API-AMS-12 (INT-06 attendance dates, up to 366 days), API-AMS-13 (INT-09 any active entry before a date) (D-154) |
+| 1.0 | 0.9 | 03-Dec-2026 | Rajesh Verma | §3.2.13 AMS0130 drafted: API-AMS-14 dashboard card and API-AMS-15 approval items, missing-day window of the current and previous month, reopened flag set by AMS0080 and cleared on resubmit (AMS0010, AMS0020, AMS0030, AMS0070 and AMS0080 aligned); OI-P02M2-03 (D-155); all 13 functions drafted |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149); §3.2.5 AMS0050 approved (D-150); §3.2.6–§3.2.7 AMS0060–AMS0070 approved (D-151); §3.2.8 AMS0080 approved (D-152); §3.2.9 AMS0090 approved (D-153); §3.2.10–§3.2.12 AMS0100–AMS0120 approved (D-154) |
-| Product owner | Rajesh Verma | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149); §3.2.5 AMS0050 approved (D-150); §3.2.6–§3.2.7 AMS0060–AMS0070 approved (D-151); §3.2.8 AMS0080 approved (D-152); §3.2.9 AMS0090 approved (D-153); §3.2.10–§3.2.12 AMS0100–AMS0120 approved (D-154) |
+| Architect | Rajesh Verma (Enterprise Architect) | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149); §3.2.5 AMS0050 approved (D-150); §3.2.6–§3.2.7 AMS0060–AMS0070 approved (D-151); §3.2.8 AMS0080 approved (D-152); §3.2.9 AMS0090 approved (D-153); §3.2.10–§3.2.12 AMS0100–AMS0120 approved (D-154); §3.2.13 AMS0130 approved (D-155) |
+| Product owner | Rajesh Verma | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149); §3.2.5 AMS0050 approved (D-150); §3.2.6–§3.2.7 AMS0060–AMS0070 approved (D-151); §3.2.8 AMS0080 approved (D-152); §3.2.9 AMS0090 approved (D-153); §3.2.10–§3.2.12 AMS0100–AMS0120 approved (D-154); §3.2.13 AMS0130 approved (D-155) |
 | Business analyst | | | |
 | Dev lead | | | |
 
@@ -216,7 +217,7 @@ Business statuses and transitions are defined in PMS-BRD-M2-AMS §6.1. Technical
 | AMS0100 | Provide approved attendance for the nightly reconciliation (FR-AMS-032; JOB-CMN-01) | API | – | POC | Approved |
 | AMS0110 | Check attendance on leave dates for LMS (INT-06) | API | – | POC | Approved |
 | AMS0120 | Check attendance before a new date of joining (INT-09) | API | – | POC | Approved |
-| AMS0130 | Supply AMS dashboard tiles, to-do items, missing days and inbox items (INT-07) | API | SCR-SH-03, SCR-SH-04 | POC | Not started |
+| AMS0130 | Supply AMS dashboard tiles, to-do items, missing days and inbox items (INT-07) | API | SCR-SH-03, SCR-SH-04 | POC | Approved |
 
 Review grouping (each review adds a revision row): R1 §1–§3.1 · R2 AMS0010 · R3 AMS0020–AMS0040 · R4 AMS0050 · R5 AMS0060–AMS0070 · R6 AMS0080 · R7 AMS0090 · R8 AMS0100–AMS0120 · R9 AMS0130 · R10 §4–§5.
 
@@ -373,7 +374,7 @@ Only what is not already in the UX summary:
 
 | API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
 | --- | --- | --- | --- | --- | --- | --- |
-| API-AMS-01 | Get my attendance month | GET /api/ams/v1/my-attendance | One month of the caller's attendance with tiles, leave days, missing weekdays and flags | Query: `month` (yyyy-mm, default current month) | month, today, firstMonth, lastMonth, dateOfJoining, profileApproved, leaveAvailable; tiles: approvedHours, approvedDays, waitingCount, needsActionCount, missingCount (left out when leave is unavailable); entries[]: id, workDate, fromTime, toTime, hours, status, remarks, leaveOnDay, version; leaveDays[]: date, leaveType, status; missingDates[] | Employee, Manager (own) |
+| API-AMS-01 | Get my attendance month | GET /api/ams/v1/my-attendance | One month of the caller's attendance with tiles, leave days, missing weekdays and flags | Query: `month` (yyyy-mm, default current month) | month, today, firstMonth, lastMonth, dateOfJoining, profileApproved, leaveAvailable; tiles: approvedHours, approvedDays, waitingCount, needsActionCount, missingCount (left out when leave is unavailable); entries[]: id, workDate, fromTime, toTime, hours, status, remarks, reopened, leaveOnDay, version; leaveDays[]: date, leaveType, status; missingDates[] | Employee, Manager (own) |
 
 1. Server-side validation: `month` in the form yyyy-mm and within `firstMonth` to `lastMonth`; anything else is refused with AMS-VAL-001.
 2. Read only: one read transaction for the entries; no audit entry, no events.
@@ -598,7 +599,7 @@ Only what is not already in the UX summary:
 
 | API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
 | --- | --- | --- | --- | --- | --- | --- |
-| API-AMS-02 | Get my attendance entry | GET /api/ams/v1/attendance-entries/{id} | Open one own entry | – | id, workDate, fromTime, toTime, hours, status, remarks, approvedAt, submittedAt, isActive, leaveOnDay, leaveAvailable, version | Employee, Manager (own) |
+| API-AMS-02 | Get my attendance entry | GET /api/ams/v1/attendance-entries/{id} | Open one own entry | – | id, workDate, fromTime, toTime, hours, status, remarks, reopened, approvedAt, submittedAt, isActive, leaveOnDay, leaveAvailable, version | Employee, Manager (own) |
 | API-AMS-03 | Create attendance entry | POST /api/ams/v1/attendance-entries | Create an own entry as Draft, or as Submitted when `submit` is true (AMS0030) | workDate, fromTime, toTime, submit, confirmOverTwelveHours | 201 with the entry as API-AMS-02; approverName when submitted | Employee, Manager (own) |
 | API-AMS-04 | Save attendance draft | PUT /api/ams/v1/attendance-entries/{id} | Save the times of an own Draft or Rejected entry; status kept | fromTime, toTime, version | 200 with the entry and the new version | Employee, Manager (own) |
 
@@ -686,7 +687,7 @@ The employee submits a new or Draft entry, or resubmits a Rejected one, for appr
 | Delivery phase | POC |
 | Trigger | "Submit for approval" on SCR-AMS-02 |
 | Pre-conditions | Own profile Approved; new entry, or own entry in Draft or Rejected with the loaded version; all rules pass (VR-AMS-01 to 07); above 12 hours the times are confirmed (BR-AMS-03) |
-| Post-conditions | Times saved and status Submitted in one transaction; submission time set; decision fields of an earlier rejection or reopen cleared on the record (kept in the audit, D-123 (5)); version + 1; item for the approver (AMS0130); "Attendance for <date> submitted to <approver>." No event |
+| Post-conditions | Times saved and status Submitted in one transaction; submission time set; decision fields of an earlier rejection or reopen and the reopened flag cleared on the record (kept in the audit, D-123 (5), D-155); version + 1; item for the approver (AMS0130); "Attendance for <date> submitted to <approver>." No event |
 
 ##### 3.2.3.2 Actor & data scope
 
@@ -1513,7 +1514,7 @@ The [Reject attendance with remarks] function covers one activity:
 
 1. **Scope as AMS0060.** One API-EIMS-25 call before the transaction; under the row lock the owner is checked against the approvees, the status against Submitted and the version (AMS-ACC-001 neutral 404, AMS-BUS-001, AMS-CON-001). The owner's name for the message comes from the approvees response.
 2. **No leave or joining-date check, no event (D-151).** A reject is always possible for a waiting entry – it is the way out of a re-check clash (AMS-BUS-002, 003); a Submitted entry has no salary record, so nothing is handed to SMS.
-3. **Decision fields.** `approver_id` = the caller, `approved_at` = the decision time, `remarks` = the reason (BR-CMN-02); they stay on the record until the owner resubmits (AMS0030 clears them, kept in the audit).
+3. **Decision fields.** `approver_id` = the caller, `approved_at` = the decision time, `remarks` = the reason (BR-CMN-02); they stay on the record until the owner resubmits (AMS0030 clears them, kept in the audit); the reopened flag stays clear, so the owner sees "returned – please correct" (NOT-AMS-03, D-155).
 
 ###### 3.2.7.5.3 Sequence & orchestration
 
@@ -1691,7 +1692,7 @@ The [Reopen approved attendance after a salary dispute] function covers one acti
 
 1. **Version from either caller (D-152).** The body always carries remarks and the attendance version (anchor §6.1). AMS0050 has the version in its rows; the SMS0070 dialog gets `attendanceId` and `attendanceVersion` from the SMS salary-record responses – the version SMS last applied, which equals the current version of an Approved entry because only a reopen changes it (requirement for PMS-HLD-Part02-M4-SMS).
 2. **Server-side salary check (D-122).** Before the transaction AMS reads API-EIMS-25 (approvees) and the salary status of this attendance through INT-10 (SMS0110, one id, relayed user token). Not DISPUTED refuses the reopen (AMS-BUS-004); SMS not answering refuses it with a retry message and the reference (AMS-SYS-004, anchor XF-03) – a reopen is never done without the check.
-3. **One transaction with the outbox row.** Under the row lock: owner in the approvees, status Approved, version; then status Rejected, `remarks` = the reopen remarks, `approver_id` = the reopener, `approved_at` = the reopen time (the latest decision, D-152), version + 1, audit, and one OUTBOX_EVENT row – envelope per anchor §6.2 (`eventType` `ams.attendance.reopened`, actor, subject with the new version); payload attendanceId, employeeId, workDate, remarks, reopenedBy, reopenedAt (anchor §6.2, FR-SMS-042). The earlier approval stays in the audit trail and the approved event.
+3. **One transaction with the outbox row.** Under the row lock: owner in the approvees, status Approved, version; then status Rejected, `remarks` = the reopen remarks, the reopened flag set (D-155), `approver_id` = the reopener, `approved_at` = the reopen time (the latest decision, D-152), version + 1, audit, and one OUTBOX_EVENT row – envelope per anchor §6.2 (`eventType` `ams.attendance.reopened`, actor, subject with the new version); payload attendanceId, employeeId, workDate, remarks, reopenedBy, reopenedAt (anchor §6.2, FR-SMS-042). The earlier approval stays in the audit trail and the approved event.
 4. **Race with Keep as is.** If another approver closes the dispute with Keep as is between the check and the reopen, the reopen still applies and SMS voids the record, because the attendance is no longer Approved (BR-CMN-15, anchor XF-03); the window is the time of one request.
 5. **Inactive owner (D-152).** BR-CMN-06 keeps a salary dispute decidable after the owner is deactivated, so reopen is allowed; the day then stays unpaid because the owner cannot resubmit. Open item OI-P02M2-02 asks the product owner to confirm this or to allow only Keep as is for inactive owners.
 6. **Order of events.** The reopened event carries a higher version than the approved event, so SMS ignores a late approved event (anchor §6.2, D-122); a later re-approval publishes a new approved event with a still higher version (XF-03 step 8).
@@ -2478,3 +2479,199 @@ Read only; idempotent and safe; reads may be retried (Part01 §8.5).
 ##### 3.2.12.6 Notes, issues & assumptions
 
 1. Note: EIMS0040 calls AMS0120 and LMS0080 in parallel before its transaction (D-133).
+
+#### 3.2.13 AMS0130 – Supply AMS dashboard tiles, to-do items, missing days and inbox items (Module: AMS, Approved)
+
+##### 3.2.13.1 Purpose, trigger and conditions
+
+AMS supplies its dashboard card and its approvals-inbox items to the shell, one call per card (INT-07, XF-05).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | User opens Home (SCR-SH-03) or Approvals (SCR-SH-04); the shell's menu count on every page |
+| Pre-conditions | Signed in |
+| Post-conditions | None – read only |
+
+##### 3.2.13.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Employee | Read | Own attendance |
+| Manager | Read | Own attendance; waiting entries of current direct reports (API-EIMS-25) |
+| Admin | Read | Waiting entries of the top-level employee only; no personal tiles (D-24, D-58) |
+
+##### 3.2.13.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-CMN-002, 003, 004, 006, 007, 008, 010, 013; FR-AMS-003; RPT-AMS-01, 02, 03; NOT-AMS-01 to 04 |
+| BRD business / validation rules | BR-AMS-03, 06; BR-CMN-01, 08 |
+| BRD NFRs | NFR-01, NFR-02 |
+| UX | UJ-SH-03, UJ-SH-04; SCR-SH-03, SCR-SH-04 |
+| Decisions | D-24, D-28, D-58, D-104, D-122, D-123, D-138, D-147, D-148, D-150, D-155 |
+| Related functions – depends on | EIMS0170 (API-EIMS-22), EIMS0180 (API-EIMS-25); LMS0070 (INT-06); the missing-day rule of AMS0010 (D-148); UM0060, ADM0030, ADM0040 |
+| Related functions – used by | SH0020, SH0030, SH0040 (anchor §5.5, §6.5); AMS0050 to AMS0070 (Open, Approve, Reject from the inbox) |
+
+##### 3.2.13.4 Navigation & prototype reference
+
+**Navigation:** Home (AMS card: Hours this month, Things to do, Waiting for your approval) · Approvals > Attendance tab · menu Approvals count
+
+**Prototype:** `docs/01-ux/mockups/html/scr-sh-03-dashboard.html`, `scr-sh-04-approvals.html` · UX summaries `scr-sh-03-dashboard.md`, `scr-sh-04-approvals.md`
+
+##### 3.2.13.5 Solution approach
+
+###### 3.2.13.5.1 Design description
+
+The [Supply AMS dashboard tiles, to-do items, missing days and inbox items] function offers two reads, as EIMS0200 (D-138):
+
+1. AMS dashboard card
+2. AMS approval items
+
+**AMS dashboard card**
+
+1. Role-shaped content:
+   - Employee and Manager: "Hours this month" – approved hours and days of the current month (FR-CMN-002, RPT-AMS-01); to-do items (FR-CMN-003, RPT-AMS-02): each active Rejected entry – "Attendance for <date> returned – please correct" (NOT-AMS-03) or, when the reopened flag is set, "Attendance for <date> reopened – salary record voided" (NOT-AMS-04), with "Fix" to SCR-AMS-02 – and "Attendance missing for <n> day(s)" with "Enter" (NOT-AMS-01); a Manager also gets the count of attendance entries waiting for them (FR-CMN-006, RPT-AMS-03).
+   - Admin: the count of the top-level employee's attendance entries waiting for the Admin (FR-CMN-007); no personal tiles.
+2. [API-AMS-14 : GET /api/ams/v1/dashboard-card (Purpose : the AMS card of the caller's dashboard)]
+3. DB entity: [ATTENDANCE]
+4. Missing days (D-155): the AMS0010 rule (D-148) over the window from the later of the date of joining and the first day of the previous month up to yesterday; `oldestMissingDate` lets "Enter" open My attendance at that month. If LMS cannot answer, the missing item is left out and `missingAvailable` = false; the rest of the card shows.
+
+**AMS approval items**
+
+1. Submitted entries the caller decides now, oldest submission first: id, Employee Id, name, work date, from, to, hours, "Over 12 h" flag, submitted time and version (FR-CMN-010, SCR-SH-04 §4); `totalItems` gives the Attendance tab count and the AMS part of the menu count.
+2. [API-AMS-15 : GET /api/ams/v1/approval-items (Purpose : AMS items waiting for the caller's decision, paged)]
+3. DB entity: [ATTENDANCE]
+4. Approvees from API-EIMS-25; never the caller's own entries (BR-CMN-08). Decisions go to AMS0060 / AMS0070 (API-AMS-08, 09); "Open" leads to SCR-AMS-03 (AMS0050). Disputed salary items are SMS items (SMS0120); their "Reopen attendance" calls AMS0080 through the SMS0070 dialog (D-152).
+
+###### 3.2.13.5.2 Design notes
+
+1. **Two calls (as D-138).** The dashboard calls only API-AMS-14; the inbox and the menu count call API-AMS-15 (the menu with `size=1`, reading `totalItems`). The card never carries the inbox list.
+2. **Missing-day window (D-155).** FR-CMN-004 counts from the date of joining; the dashboard counts the current and the previous month – at most two INT-06 reads of up to 31 days (D-148), in parallel – so the card stays inside NFR-01 and month-end catch-up stays visible. Older gaps still show as Missing in the calendar (AMS0010). Open item OI-P02M2-03 confirms the window with the product owner at the set consistency check.
+3. **Reopened flag (D-155).** A Rejected entry cannot tell a rejection from a reopen by its status, so AMS0080 sets a reopened flag on ATTENDANCE in its transaction and AMS0030 clears it on resubmit; AMS0010, AMS0020 and this card return it to choose the NOT-AMS-03 or NOT-AMS-04 text. Column in PMS-HLD-Part03-M2-AMS.
+4. **Fresh, scoped reads.** Own details (API-EIMS-22: date of joining) and approvees (API-EIMS-25) are read on every call (OI-P03-03, D-147); the waiting items move at once after a manager change (XF-08). If EIMS is unavailable only the AMS card or tab fails with Retry (FR-CMN-008); a failed LMS read only hides the missing item.
+5. **No INT-10.** The card and the inbox items carry no salary status; "Salary disputed" belongs to the SMS card and items (SMS0120) and to AMS0050 History.
+
+###### 3.2.13.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  actor U as User
+  participant SH as Shell
+  participant GW as API gateway
+  participant A as AMS service
+  participant E as EIMS
+  participant L as LMS
+  participant DB as ams database
+  U->>SH: Open Home
+  SH->>GW: GET /api/ams/v1/dashboard-card
+  GW->>A: Same request (access token, X-Flow-Ref)
+  par Own details
+    A->>E: API-EIMS-22 own details (Employee, Manager)
+  and Approvees
+    A->>E: API-EIMS-25 my approvees (Manager, Admin)
+  and Leave for the missing-day window
+    A->>L: INT-06 leave dates, previous and current month (service token)
+  end
+  A->>DB: Approved hours this month, Rejected entries, entries in the window, waiting count
+  A-->>SH: 200 card (missingAvailable false if LMS did not answer)
+  U->>SH: Open Approvals or any page (menu count)
+  SH->>GW: GET /api/ams/v1/approval-items?page&size
+  GW->>A: Same request
+  A->>E: API-EIMS-25 my approvees
+  A->>DB: Submitted entries of the approvees, oldest first, page and count
+  A-->>SH: 200 items, totalItems
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call, user token relayed | AMS → EIMS | API-EIMS-22 (INT-03), API-EIMS-25 (INT-04) | Read only; required – failure fails the AMS card or tab only (FR-CMN-008) |
+| 2 | Sync call, service token | AMS → LMS | INT-06 leave dates (LMS0070), up to two reads | Read only; optional – failure hides the missing item |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | User → shell → gateway → AMS | Open Home: AMS card | – |
+| 2 | AMS → EIMS, LMS, in parallel | Own details, approvees (Manager, Admin), leave for the previous and current month | Failure of EIMS: 503 AMS-SYS-002, card shows "Couldn't load" with Retry; failure of LMS: `missingAvailable` = false |
+| 3 | AMS → database | Approved hours this month, Rejected entries with the reopened flag, entries in the missing-day window, waiting count | – |
+| 4 | AMS → shell | 200 card | Tiles and to-do items render |
+| 5 | Shell → gateway → AMS | Approval items (inbox tab, or `size=1` for the menu count) | – |
+| 6 | AMS → EIMS, database | Approvees; Submitted entries of the approvees, oldest first, page and count | 200 items and totalItems |
+
+###### 3.2.13.5.4 Frontend
+
+Only what is not already in the UX summaries:
+
+1. The AMS package registers its dashboard card and its "Attendance" inbox tab with the shell (anchor §6.5); the shell calls API-AMS-14 and API-AMS-15 and renders each on its own.
+2. The to-do text follows the reopened flag; "Enter" opens SCR-AMS-01 at `oldestMissingDate`'s month; "Fix" opens SCR-AMS-02 for the entry.
+3. Inbox rows show the "Over 12 h" flag; Approve and Reject call API-AMS-08 and 09 with the row's version (XF-05 step 6).
+
+###### 3.2.13.5.5 Backend
+
+| API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
+| --- | --- | --- | --- | --- | --- | --- |
+| API-AMS-14 | AMS dashboard card (INT-07) | GET /api/ams/v1/dashboard-card | The AMS card of the caller's dashboard | – | Employee, Manager: hoursThisMonth, approvedDaysThisMonth, toDo[]: entryId, workDate, reopened; missingCount, oldestMissingDate, missingAvailable; Manager also waitingCount. Admin: waitingCount | Employee, Manager, Admin |
+| API-AMS-15 | AMS approval items (INT-07) | GET /api/ams/v1/approval-items | AMS items waiting for the caller's decision, paged | Query: `page`, `size` | items[]: id, employeeId, employeeName, workDate, fromTime, toTime, hours, overTwelveHours, submittedAt, version; `page`, `size`, `totalItems` | Manager, Admin |
+
+1. Read only; idempotent and safe; reads may be retried (anchor §6.1).
+2. API-AMS-15 validates paging as anchor §6.1 (AMS-VAL-011); an Employee calling it is refused (AMS-ACC-002).
+
+###### 3.2.13.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| ATTENDANCE | R | Own approved hours of the current month; own active Rejected entries with the reopened flag; own entries in the missing-day window; Submitted entries of the approvees (count, page) |
+
+No in-memory copy of other services' data (OI-P03-03, D-147).
+
+###### 3.2.13.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| Anchor §6.1 – paging (API-AMS-15) | API | AMS-VAL-011 | 400 | Generic validation message |
+| BRD §4.2 – Employee calls API-AMS-15 | API | AMS-ACC-002 | 403 | Not allowed |
+| FR-CMN-008 – EIMS unavailable | API, shell | AMS-SYS-002 | 503 | "Couldn't load. Retry" on the AMS card or tab only |
+| FR-AMS-008 by analogy – LMS unavailable | API | – | 200 with `missingAvailable` = false | Missing item left out |
+| – | API | AMS-SYS-001 | 500 | As above, with the reference |
+
+###### 3.2.13.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-AMS-14: any signed-in role, content shaped by the role claim and the caller's own Employee Id. API-AMS-15: Manager and Admin; approvees from EIMS for the token |
+| Sensitive fields | None (Internal, D-80) |
+| Masking (UI / API response) | Not needed within the scope |
+| Encryption (in transit / at rest / field-level) | TLS; encrypted storage |
+| Logging rule | Counts only; never remarks or names |
+| Threat review – TB-1 browser → gateway | S: session theft – HttpOnly cookie. D: the menu count on every page – `size=1`, gateway rate limit (Part01 §9.8) |
+| Threat review – TB-2 gateway → AMS | E / I: another person's items or counts – own Employee Id and approvees from the token only; no parameters select a person |
+| Threat review – TB-3 AMS → EIMS, LMS | S: relayed user token and service token, network policies (Part01 §9.9). I: LMS receives only the caller's Employee Id and the window |
+| Threat review – TB-5 AMS → database | I: encrypted storage. No writes |
+
+###### 3.2.13.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Card requested | None (C-05); NOT-AMS-01, 03, 04 are its to-do items | `process` API-AMS-14; steps `employee-read`, `approvees-read` (Manager, Admin), `leave-read` or `leave-unavailable`, `composed` | None – read only |
+| Approval items requested | None; NOT-AMS-02 is the inbox item | `process` API-AMS-15; steps `validated`, `approvees-read`, `listed` (count) | None – read only |
+
+###### 3.2.13.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| AMS0130-S01 | Employee card | Positive | FR-CMN-002, 003 | 3 approved days of 8 h this month; 1 Rejected entry; 2 missing weekdays | hoursThisMonth 24.00; to-do "returned – please correct"; "Attendance missing for 2 day(s)" | API, E2E |
+| AMS0130-S02 | Reopened entry to-do | Positive | NOT-AMS-04, D-155 | Entry reopened | to-do "reopened – salary record voided"; after resubmit the flag is clear | API, E2E |
+| AMS0130-S03 | Missing day last month | Edge | D-155 | Missing weekday on the 28th of last month | Counted; "Enter" opens last month | API |
+| AMS0130-S04 | Missing day two months ago | Edge | D-155, OI-P02M2-03 | Missing weekday 2 months back | Not counted on the card; shown in the calendar | API |
+| AMS0130-S05 | LMS unavailable | Failure | FR-CMN-008 | LMS down | Card shows hours and returned entries; no missing item | API, E2E |
+| AMS0130-S06 | EIMS unavailable | Failure | FR-CMN-008 | EIMS down | 503; only the AMS card shows "Couldn't load. Retry" | E2E |
+| AMS0130-S07 | Manager waiting count and inbox | Positive | FR-CMN-006, 010 | 4 Submitted entries of reports, 1 own | waitingCount 4; inbox lists 4 oldest first with "Over 12 h" where due | API, E2E |
+| AMS0130-S08 | Admin | Positive | FR-CMN-007, D-58 | Top-level employee has 2 Submitted entries | Card waitingCount 2, no personal tiles; inbox lists those 2 | API |
+| AMS0130-S09 | Menu count | Positive | FR-CMN-015 | – | `size=1` returns totalItems only | API |
+| AMS0130-S10 | Manager change | Edge | XF-08 | Report moved to M2 | Waiting items in M2's inbox at once, not M1's | API |
+
+##### 3.2.13.6 Notes, issues & assumptions
+
+1. Open item OI-P02M2-03: the dashboard counts missing weekdays of the current and the previous month only, while FR-CMN-004 counts from the date of joining (D-155) – confirm with the product owner at the set consistency check.
+2. Note: the reopened flag (D-155) is a column of ATTENDANCE in PMS-HLD-Part03-M2-AMS; it is not a status (BRD §6.1 unchanged).
