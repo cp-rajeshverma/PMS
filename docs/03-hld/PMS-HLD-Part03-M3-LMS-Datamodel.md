@@ -128,3 +128,115 @@ Rules left to the service, because they need today's date, another service or th
 4. **Concurrency.** Commands lock the row and compare row_version (LMS-CON-001); two overlapping submissions of one employee race on the exclusion constraint, and the loser gets LMS-VAL-006 (D-164).
 5. **Not stored.** The approver of a waiting request (resolved at read time), the employee's name, "Also away", tiles, month and year splits and counts – all derived when read.
 
+### 3.2 Audit list (AUDIT_ENTRY, anchor §2.5) (Draft)
+
+AUDIT_ENTRY is defined in the anchor §2.5 and not repeated. LMS writes the entries below in the same local transaction as the change, one per changed field; `process` is the API id of the function, `changed_by` the acting Employee Id or Admin user name, `changed_at` the time of the change (as the AMS and EIMS lists, D-160, D-140).
+
+| Record type | record_id | Field (`field`) | Written when (process) | Values |
+| --- | --- | --- | --- | --- |
+| LEAVE_REQUEST | id | `created`, then one entry per initial value: leave_type, from_date, to_date, status | Submit a new request (API-LMS-03) | Old value empty |
+| LEAVE_REQUEST | id | leave_type, from_date, to_date (only those changed) | Resubmit (API-LMS-04) | Old and new value |
+| LEAVE_REQUEST | id | `status`, with `remarks` when set | Resubmit (API-LMS-04), cancel (API-LMS-05), approve (API-LMS-07), reject (API-LMS-08) | Old and new status; rejection remarks |
+
+Not audited (D-172): id and employee_id (never change); days (generated from the audited dates); request_date (set once on creation, the same day as the `created` entry); submitted_at, approver_id and approved_at – the entry's `changed_by` and `changed_at` record who submitted or decided and when; remarks cleared on resubmit (the earlier value stays in the rejection's `status` entry); is_active (always true); the common columns created_by to row_version. The history of one request is extracted by `ix_audit_entry_record` (anchor §2.5, ADM0020).
+
+## 4. ER diagram
+
+LMS entities with their keys and main columns (full column list in §3.1); entities of other services are stubs with the key that links them to LMS. Dotted lines are references without a foreign key (anchor §2.2).
+
+```mermaid
+erDiagram
+  LEAVE_REQUEST ||..o{ AUDIT_ENTRY : "is recorded by"
+  EMPLOYEE ||..o{ LEAVE_REQUEST : "owns (employee_id, eims)"
+  LEAVE_REQUEST {
+    uuid id PK
+    varchar employee_id "EX with the date range"
+    varchar leave_type "CASUAL SICK EARNED"
+    date from_date "inclusive, IST"
+    date to_date "on or after from_date"
+    integer days "generated"
+    date request_date "first submission, never changed"
+    timestamptz submitted_at "every submission"
+    varchar status "SUBMITTED APPROVED REJECTED CANCELLED"
+    varchar approver_id "set only with a decision"
+    boolean is_active "always true"
+    integer row_version
+  }
+  AUDIT_ENTRY {
+    uuid id PK
+    varchar record_type "LEAVE_REQUEST"
+    varchar record_id "request id"
+  }
+  EMPLOYEE {
+    varchar employee_id "stub, eims"
+  }
+  ATTENDANCE {
+    date work_date "stub, ams, checked by INT-06"
+  }
+```
+
+**Text version of the diagram**
+
+| Entity | Related entity | Relationship (verb) | Cardinality | Same / cross-service |
+| --- | --- | --- | --- | --- |
+| AUDIT_ENTRY | LEAVE_REQUEST | records each change (record_type, record_id) | 0..n : 1 | Same (lms), no foreign key (anchor §2.5) |
+| LEAVE_REQUEST | EMPLOYEE | belongs to (employee_id held in lms); no two active Submitted or Approved requests of one employee overlap | 0..n : 1 | Cross-service, no foreign key; read through INT-03, INT-04 (anchor §5) |
+| LEAVE_REQUEST | ATTENDANCE | checked against on the same employee and date; no stored reference | – | Cross-service check INT-06 (AMS0110, LMS0070), re-checked at approval in both modules (anchor §5, D-147) |
+
+## 5. Module volumetrics & retention
+
+Figures from PMS-BRD-M3-LMS §13 and the anchor §7 (about 100 employees, about one request per employee a month, 0 % growth, 20 % headroom).
+
+| Entity | Initial volume | Growth (per month) | 3-year volume | Retention | Archival / purge approach |
+| --- | --- | --- | --- | --- | --- |
+| LEAVE_REQUEST | 0 | About 100 | About 3,600 | Never deleted (BR-CMN-06) | None |
+| AUDIT_ENTRY (lms part) | 0 | About 700 (estimate: about 7 entries per request – creation with 4 initial values, decision, an occasional resubmit or cancel) | About 25,000 | As long as the record (FR-ADM-103) | None |
+
+The lms database stays under 20 MB in year 3; no archival is needed (Part01 §17).
+
+## 6. Appendix
+
+### 6.1 Sample data – submit, overlap refused, reject, fix and approve, cancel
+
+Synthetic data only (R-04). Ravi Test (EMP0002) reports to Kiran Sample (EMP0001). Times in IST; stored in UTC.
+
+| # | When | Action / actor | Entities affected |
+| --- | --- | --- | --- |
+| 1 | 04-Jan-2027 10:00 | Ravi submits Earned leave 22- to 26-Jan (API-LMS-03) | LEAVE_REQUEST l-1 SUBMITTED, days 5 (generated), request_date 2027-01-04, submitted_at set, version 1; audit `created` + leave_type, from_date, to_date, status |
+| 2 | 04-Jan-2027 10:00 | A second tab submits Casual leave 26- to 27-Jan at the same moment (API-LMS-03) | Refused by `ex_leave_request_no_overlap` – 26-Jan already in l-1; LMS-VAL-006; nothing stored |
+| 3 | 05-Jan-2027 09:00 | Kiran rejects l-1 with remarks "Team release on 26-Jan" (API-LMS-08) | l-1 REJECTED, approver_id EMP0001, approved_at set, remarks set, version 2; audit `status` with the remarks |
+| 4 | 05-Jan-2027 12:00 | Ravi fixes l-1 to 22- to 24-Jan and resubmits (API-LMS-04) | l-1 SUBMITTED, days 3, submitted_at new, request_date kept 2027-01-04, approver_id, approved_at and remarks cleared, version 3; audit to_date and `status` |
+| 5 | 06-Jan-2027 09:15 | Kiran approves l-1 (API-LMS-07; AMS shows no attendance on 22- to 24-Jan) | l-1 APPROVED, approver_id EMP0001, approved_at set, version 4; audit `status` |
+| 6 | 10-Jan-2027 08:00 | Ravi submits Sick leave 12-Jan (API-LMS-03) and cancels it at 09:00 (API-LMS-05) | l-2 SUBMITTED, days 1, version 1, then CANCELLED, version 2; audit `created` + values, then `status`; 12-Jan free again for attendance |
+
+Rows after step 6 (selected columns):
+
+| Table | Row |
+| --- | --- |
+| LEAVE_REQUEST | l-1 · EMP0002 · EARNED · 2027-01-22 · 2027-01-24 · days 3 · request_date 2027-01-04 · APPROVED · approver_id EMP0001 · is_active true · row_version 4 |
+| LEAVE_REQUEST | l-2 · EMP0002 · SICK · 2027-01-12 · 2027-01-12 · days 1 · request_date 2027-01-10 · CANCELLED · approver_id empty · is_active true · row_version 2 |
+
+In step 4 the exclusion constraint does not compare l-1 with itself: the old dates were on a Rejected row, outside its condition (VR-LMS-03 "own earlier dates do not count", D-84). An INT-06 read by AMS for January after step 6 returns 22, 23 and 24-Jan as EARNED APPROVED and nothing for 12-Jan (LMS0070).
+
+### 6.2 Open items
+
+| Id | Question | Owner | Status |
+| --- | --- | --- | --- |
+| – | None of this document; the LMS business item stays with PMS-HLD-Part02-M3-LMS §5.2 (OI-P02M3-01) | – | – |
+
+### 6.3 Items brought forward
+
+Not in the template; records how this document settled the items handed over by its prompt (as in the EIMS and AMS data models).
+
+| Item | Source | Outcome in this document |
+| --- | --- | --- |
+| (a) LEAVE_REQUEST columns – days, request date, submission time, is_active | PMS-HLD-Part02-M3-LMS §5.3; BR-LMS-01, BR-LMS-07; D-85 | Days as a generated column (D-170); request_date `date` set once and submitted_at on every submission; is_active kept and held true by a check (D-171) |
+| (b) Overlap backstop | VR-LMS-03, D-164 | Exclusion constraint `ex_leave_request_no_overlap` on active Submitted and Approved rows, `btree_gist` extension (D-170, D-171) |
+| (c) Checks | VR-LMS-01, VR-LMS-05, BRD §6.1, D-158 | Leave type, status, date order, decision fields, remarks and is_active checks (D-171) |
+| (d) Index plan | Part02-M3-LMS reads, Part01 §14 | Primary key and the exclusion constraint's GiST index only; more only after a load-test miss (D-170, D-171) |
+| (e) Audit list | Anchor §2.5 | LEAVE_REQUEST creation, type and dates, status with remarks; submission and decision recorded by changed_by and changed_at as AMS (D-172) |
+| No outbox, job lock or other system table | Anchor §2.2; PMS-HLD-Part02-M3-LMS §4.3, §4.4 | Confirmed (D-162, D-170) |
+| OI-P03-01 Part01 §12 and §17 alignment | Part03 anchor §9.1 | Reference only – set consistency check |
+| OI-P03-02 attendance times in salary records | Part03 anchor §9.1 | Not an LMS item; stays with PMS-HLD-Part03-M4-SMS |
+| OI-P02M3-01 | PMS-HLD-Part02-M3-LMS §5.2 | Reference only – product owner at the set consistency check; no data-model impact |
+
