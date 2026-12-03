@@ -19,13 +19,14 @@ Date: December 2026
 | 1.0 | 0.5 | 04-Dec-2026 | Rajesh Verma | §3.2.5 LMS0050 approve and §3.2.6 LMS0060 reject drafted: API-LMS-07 bulk approve with one transaction per item and the re-check of attendance (per owner span) and date of joining, cancelled-meanwhile code, API-LMS-08 reject with remarks (D-166) |
 | 1.0 | 0.6 | 04-Dec-2026 | Rajesh Verma | §3.2.7 LMS0070 and §3.2.8 LMS0080 drafted: internal APIs API-LMS-09 (INT-06 leave dates, one item per date, up to 31 days) and API-LMS-10 (INT-09 leave other than Cancelled before a date, count and up to 50 requests) (D-167) |
 | 1.0 | 0.7 | 04-Dec-2026 | Rajesh Verma | §3.2.9 LMS0090 drafted: API-LMS-11 dashboard card (Leave this month, to-do items per rejected request and one pending summary, waiting count) and API-LMS-12 approval items, oldest submission first, counts from totalItems; all 9 functions drafted (D-168) |
+| 1.0 | 0.8 | 04-Dec-2026 | Rajesh Verma | §4 (NFR summary, API inventory API-LMS-01 to 12, no events or jobs, error catalogue of 20 codes) and §5 (future scope, open item OI-P02M3-01, items brought forward (a) to (d) and requirements handed to PMS-HLD-Part03-M3-LMS) drafted; all sections reviewed (D-169) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-162); §3.2.1 LMS0010 approved (D-163); §3.2.2–§3.2.3 LMS0020–LMS0030 approved (D-164); §3.2.4 LMS0040 approved (D-165); §3.2.5–§3.2.6 LMS0050–LMS0060 approved (D-166); §3.2.7–§3.2.8 LMS0070–LMS0080 approved (D-167); §3.2.9 LMS0090 approved (D-168) |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-162); §3.2.1 LMS0010 approved (D-163); §3.2.2–§3.2.3 LMS0020–LMS0030 approved (D-164); §3.2.4 LMS0040 approved (D-165); §3.2.5–§3.2.6 LMS0050–LMS0060 approved (D-166); §3.2.7–§3.2.8 LMS0070–LMS0080 approved (D-167); §3.2.9 LMS0090 approved (D-168) |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-162); §3.2.1 LMS0010 approved (D-163); §3.2.2–§3.2.3 LMS0020–LMS0030 approved (D-164); §3.2.4 LMS0040 approved (D-165); §3.2.5–§3.2.6 LMS0050–LMS0060 approved (D-166); §3.2.7–§3.2.8 LMS0070–LMS0080 approved (D-167); §3.2.9 LMS0090 approved (D-168); §4–§5 approved, all sections reviewed (D-169) – final approval with the HLD set at the Stage 3 gate |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-162); §3.2.1 LMS0010 approved (D-163); §3.2.2–§3.2.3 LMS0020–LMS0030 approved (D-164); §3.2.4 LMS0040 approved (D-165); §3.2.5–§3.2.6 LMS0050–LMS0060 approved (D-166); §3.2.7–§3.2.8 LMS0070–LMS0080 approved (D-167); §3.2.9 LMS0090 approved (D-168); §4–§5 approved, all sections reviewed (D-169) – final approval with the HLD set at the Stage 3 gate |
 | Business analyst | | | |
 | Dev lead | | | |
 
@@ -1875,4 +1876,111 @@ Read only; idempotent and safe; reads may be retried. LMS-VAL-001 for paging par
 ##### 3.2.9.6 Notes, issues & assumptions
 
 1. Note: the Part02 anchor §7.1 INT-07 row for LMS is split into API-LMS-11 and API-LMS-12 at the close-out, as for EIMS (D-138) and AMS (D-155).
+
+## 4. NFR summary & inventories
+
+### 4.1 NFR summary
+
+NFR detail is kept out of each function's design description; functions reference an NFR id, and the authoritative value lives in the BRD (anchor §8; PMS-BRD-M3-LMS §13 adds no module NFR) and PMS-HLD-Part01 §14 and §16.3.
+
+| Seq | NFR id | Category | Requirement | Design approach | Applicable function(s) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | NFR-01 | Performance | Page p95 ≤ 2 s, service p95 ≤ 500 ms at 25 users | One read per screen or card (D-163, D-165, D-168); remote reads in parallel and batched per request or page – EIMS details and approver once, approvees once, attendance once per window (submit) or per owner span (approval), decider names once per page (D-164 to D-166); "Also away" in one query per page (D-165); load tests (Part01 §14) | LMS0010, LMS0020, LMS0040, LMS0050, LMS0090 |
+| 2 | NFR-02 | Availability | 99 % in business hours; one module down does not stop the others | AMS down refuses only submit and the affected approval items (D-164, D-166); EIMS down fails only LMS reads and decisions that need scope or details, and the Leave card on its own (FR-CMN-008, D-168); decider names degrade without failing (D-164, D-165); cancel needs no other service (D-164) | All |
+| 3 | NFR-03 | Security | Role and data scope on every request | Owner from the token for own requests (D-163, D-164); approvees from EIMS for every team read and decision, checked under the row lock (D-165, D-166); neutral 404 for every miss; internal APIs only for the named service client (D-167); CSRF token; STRIDE threat review at the boundaries crossed (§2) | All |
+| 4 | NFR-04 | Usability and accessibility | Consistent layout, WCAG 2.1 AA, desktop 1366 px | Shared design system and shell conventions (anchor §6.5); BRD and UX messages; field errors at the date fields; per-item bulk results; "Also away" as text and count | LMS0010 to LMS0060, LMS0090 |
+| 5 | NFR-05 | Auditability | Who created, changed and approved every record | Audit entry per changed field and status in the same transaction; approver and decision time stored with every decision and recorded as the request's changed_by and changed_at (D-160 pattern) | LMS0020, LMS0030, LMS0050, LMS0060 |
+| 6 | NFR-06 | Data integrity | No overlapping leave, no date with both attendance and leave, no lost updates | Version on every command; overlap check with a database backstop (D-164); attendance check at submit and re-check with the date of joining at approval (D-147, D-162, D-166) | LMS0020, LMS0030, LMS0050, LMS0060 |
+| 7 | NFR-07 | Scalability | Each module scales on its own | Stateless LMS service; no jobs, no events, no in-memory copies (D-147, D-162) | All |
+| 8 | NFR-08 | Maintainability | Technology-neutral, contract per module | OpenAPI contract `lms-v1` with API-LMS-01 to 12; gateway and identity provider named by role | All |
+| 9 | NFR-09 | Logging and observability | One flow reference per action across modules | Named activity-log steps per function; flow reference passed to EIMS and AMS and carried from AMS and EIMS on the internal reads | All |
+
+### 4.2 API inventory
+
+Roll-up of the per-function API tables (§3.2.n.5.5); the API id is the key. Base path `/api/lms/v1`.
+
+| API id | API name | Purpose | Method & endpoint | Request (key fields) | Roles | Idempotent | Function |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| API-LMS-01 | Get my leave | Own tiles for the current year and one page of own requests | GET /my-leave | status, leaveType, page, size | Employee, Manager | Yes (read) | LMS0010 |
+| API-LMS-02 | Get my leave request | Open one own request (fix form) | GET /leave-requests/{id} | – | Employee, Manager | Yes (read) | LMS0020 |
+| API-LMS-03 | Submit leave request | Create a new own request in status Submitted | POST /leave-requests | leaveType, fromDate, toDate | Employee, Manager | No (overlap rule) | LMS0020 |
+| API-LMS-04 | Resubmit leave request | Resubmit an own Rejected request with the corrected form | POST /leave-requests/{id}/submit | leaveType, fromDate, toDate, version | Employee, Manager | No (version check) | LMS0020 |
+| API-LMS-05 | Cancel leave request | Cancel an own Submitted request | POST /leave-requests/{id}/cancel | version | Employee, Manager | No (version check) | LMS0030 |
+| API-LMS-06 | Get team leave | Pending (with "Also away") or History of the approvees | GET /team-leave | view, employeeId, leaveType, from, to, page, size, sort | Manager, Admin | Yes (read) | LMS0040 |
+| API-LMS-07 | Approve leave requests | Approve up to 100 Submitted requests, one result per item | POST /leave-requests/approve | items[] id, version | Manager, Admin | No (version check per item) | LMS0050 |
+| API-LMS-08 | Reject leave request | Reject one Submitted request with remarks | POST /leave-requests/{id}/reject | remarks, version | Manager, Admin | No (version check) | LMS0060 |
+| API-LMS-09 | Leave dates in a range (INT-06) | Dates covered by Submitted or Approved leave, one item per date | GET /internal/employees/{employeeId}/leave-dates | from, to (at most 31 days) | AMS service token | Yes (read) | LMS0070 |
+| API-LMS-10 | Leave before a date of joining (INT-09) | Count and up to 50 requests other than Cancelled before the date | GET /internal/employees/{employeeId}/leave-before | date | EIMS service token | Yes (read) | LMS0080 |
+| API-LMS-11 | LMS dashboard card (INT-07) | The Leave card of the caller's dashboard | GET /dashboard-card | – | Employee, Manager, Admin | Yes (read) | LMS0090 |
+| API-LMS-12 | LMS approval items (INT-07) | Leave items waiting for the caller's decision | GET /approval-items | page, size | Manager, Admin | Yes (read) | LMS0090 |
+
+Calls LMS makes: API-EIMS-22, 23, 24, 25 (INT-03, INT-04; relayed user token, and the LMS service token for decider names through API-EIMS-22 and 23, D-164, D-165); API-AMS-12 (INT-06, service token; windows of at most 366 days, D-162). Resilience defaults (timeouts, retries, circuit breaker, idempotency): Part01 §8.5.
+
+### 4.3 Event inventory
+
+None. LMS publishes and consumes no events (PMS-BRD-M3-LMS §11, D-162): approved leave earns no wage, so nothing is handed to SMS (BR-CMN-17).
+
+### 4.4 Scheduled job inventory
+
+None. LMS has no scheduled job (PMS-BRD-M3-LMS §11, D-162).
+
+### 4.5 Error code catalogue
+
+Problem details per anchor §6.3; every VAL and BUS code names the BRD rule it enforces. Within bulk approval (API-LMS-07) the codes appear per item inside a 200 response.
+
+| Error code | HTTP status | Meaning | Message |
+| --- | --- | --- | --- |
+| LMS-VAL-001 | 400 | Invalid list or query parameters (anchor §6.1; FR-LMS-020 from ≤ to; internal ranges and dates, D-148, D-167) | Generic validation message |
+| LMS-VAL-002 | 400 | Required field missing – type, from or to date (VR-LMS-07) | Required-field message |
+| LMS-VAL-003 | 400 | Leave type not Casual, Sick or Earned (VR-LMS-05) | Generic validation message |
+| LMS-VAL-004 | 400 | To date before from date (VR-LMS-01) | "To date must be on or after From date" |
+| LMS-VAL-005 | 400 | From date before the date of joining (VR-LMS-02) | Before-joining message (wording OI-P02M3-01) |
+| LMS-VAL-006 | 400 | Overlap with own Submitted or Approved leave, also from the database backstop (VR-LMS-03, D-164) | "Overlaps your submitted <type> leave (<range>)" |
+| LMS-VAL-007 | 400 | Submitted or Approved attendance on a date; all dates in `errors[]` (VR-LMS-04, BR-CMN-10) | "You already have attendance on <date>" |
+| LMS-VAL-008 | 400 | Profile not approved (VR-LMS-06, BR-CMN-09) | Profile-not-approved message (wording OI-P02M3-01) |
+| LMS-VAL-009 | 400 | Invalid bulk request – 1 to 100 unique items with version (anchor §6.1) | Generic validation message |
+| LMS-VAL-010 | 400 | Remarks missing or over 500 characters (BR-CMN-03) | "Remarks are required to reject." |
+| LMS-BUS-001 | 422 | Status no longer allows the action (BR-LMS-04 to 06, BR-CMN-04, BR-CMN-05) | Action not possible in the current status; refresh |
+| LMS-BUS-002 | 422 / item | Attendance on a date found at approval (BR-CMN-10, D-147) | "Attendance on <date> – reject this request instead." |
+| LMS-BUS-003 | 422 / item | From date before the current date of joining found at approval (VR-LMS-02, D-162) | "From date is before the employee's date of joining – reject this request instead." |
+| LMS-BUS-004 | 422 (/ item) | Request cancelled by the employee meanwhile (FR-LMS-025, D-166) | "This request was cancelled by the employee." |
+| LMS-CON-001 | 409 (/ item) | Changed by someone else (FR-CMN-014, FR-LMS-005) | "This item was changed by someone else. Refresh to see the latest." |
+| LMS-ACC-001 | 404 (/ item) | Record not found or outside the data scope (FR-UM-015, neutral) | "You don't have access to this page." |
+| LMS-ACC-002 | 403 | Route not allowed for the role, or internal API called by another client | "You don't have access to this page." / not allowed |
+| LMS-SYS-001 | 500 | Unexpected error | Generic message with "Reference: <flow reference>" |
+| LMS-SYS-002 | 503 | EIMS unavailable | Retry message with the reference ("Leave request could not be submitted. Please try again." on submit) |
+| LMS-SYS-003 | 503 (/ item) | AMS unavailable – attendance check not possible, never skipped | "Leave request could not be submitted. Please try again." / "Couldn't check attendance – please try again." with the reference |
+
+## 5. Appendix
+
+### 5.1 Future scope (not designed in this phase)
+
+| Area | Requirement ref | Note |
+| --- | --- | --- |
+| Leave types | PMS-BRD-M3-LMS §17.1, anchor §13.1 | Half-day leave |
+| Entitlement | PMS-BRD-M3-LMS §17.1 | Leave balances, accruals and entitlement checks |
+| Changes | PMS-BRD-M3-LMS §3.2, D-84 | Cancelling approved leave |
+| Calendar | PMS-BRD-M3-LMS §17.1 | Holiday calendar and weekend rules |
+| Caching | OI-P03-03, D-147 | In-memory copies of EIMS data only if load tests miss NFR-01 (new decision) |
+| Notifications | C-05, D-57 | Email notifications (NM, Phase 2); in-app items only in the POC |
+
+### 5.2 Open items
+
+| Id | Question | Owner | Status |
+| --- | --- | --- | --- |
+| OI-P02M3-01 | Message wording missing in the BRD and UX for VR-LMS-02 "from date before the date of joining" (LMS-VAL-005) and VR-LMS-06 "profile not approved" at submit (LMS-VAL-008) | Product owner – set consistency check | Open |
+
+### 5.3 Items brought forward
+
+Not in the template; records how this document settled the items handed over by the prompt of this document (as in the EIMS and AMS documents).
+
+| Item | Source | Outcome in this document |
+| --- | --- | --- |
+| (a) LMS0070 – INT-06 as one internal leave-dates read | PMS-HLD-Part02-M2-AMS §5.3; D-148 | Settled (D-167): [API-LMS-09 : GET /api/lms/v1/internal/employees/{employeeId}/leave-dates], AMS service token, one Employee Id, at most 31 days, one item per date with leave type and status of Submitted or Approved leave. Part02 anchor §7.1 row updated at the close-out |
+| (b) LMS0020 submit check and LMS0050 approval re-check of attendance through AMS0110 | PMS-HLD-Part02-M2-AMS §5.3; D-147, D-151, D-154 | Settled (D-164, D-166): submit reads API-AMS-12 before the transaction; approval reads it once per owner span, all owners in parallel (as AMS0060); never skipped – AMS down refuses the submit (LMS-SYS-003) or fails that owner's items |
+| (c) API-AMS-12 limit of 366 days against requests of any length | Prompt; FR-LMS-011, VR-LMS-02, D-154 | Settled (D-162): LMS splits a longer range into consecutive windows of at most 366 days, called in parallel; no change to AMS or the BRD |
+| (d) LMS0080 – INT-09 for EIMS0040, Rejected requests | Prompt; D-71, D-154 | Settled (D-162, D-167): every status except Cancelled counts (Rejected included); [API-LMS-10 : GET /api/lms/v1/internal/employees/{employeeId}/leave-before], count and up to 50 requests, shaped like API-AMS-13 |
+| XF-07 LMS side – backdated leave during a date-of-joining change | Part02 anchor §5.7 | Settled (D-162, D-166): LMS0050 re-checks the from date against the current date of joining at approval (LMS-BUS-003) |
+| Events and scheduled jobs | Prompt; BRD §11 | Confirmed none (D-162) |
+| Requirements handed to other documents | This document | PMS-HLD-Part03-M3-LMS-Datamodel: database backstop – no two active Submitted or Approved requests of one employee with overlapping date ranges (D-164); Request Date (IST date of the first submission) and Submitted Date on every submission (BR-LMS-07); decision fields cleared on resubmit and allowed only on Approved and Rejected requests; is_active always true in the POC (D-85); audit list as §3.1.4 with approver and decision time as changed_by and changed_at (D-160 pattern); indexes for the per-employee and date-range reads (LMS0010, LMS0040, LMS0070, LMS0080, LMS0090). PMS-HLD-Part02-M2-AMS: none – its references to LMS0070 stay valid; the API id API-LMS-09 is recorded in the Part02 anchor §7.1 (set consistency check aligns the AMS text) |
 

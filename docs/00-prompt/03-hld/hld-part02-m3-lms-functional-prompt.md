@@ -4,9 +4,9 @@
 | --- | --- |
 | Document | docs/03-hld/PMS-HLD-Part02-M3-LMS-Functional.md |
 | Template | templates/03-hld/hld-part02-module-functional-template.md |
-| Used | – |
-| Outcome | – |
-| Status | Ready for the next session |
+| Used | 4 Dec 2026 |
+| Outcome | PMS-HLD-Part02-M3-LMS-Functional v1.0 rev 0.8, all sections reviewed (D-162 to D-169): 9 functions LMS0010 to LMS0090, API-LMS-01 to 12, 20 error codes, no events or jobs; (c) attendance check in windows of at most 366 days, (d) INT-09 counts every status except Cancelled, approval re-checks attendance (API-AMS-12) and the date of joining, overlap backstop handed to PMS-HLD-Part03-M3-LMS; OI-P02M3-01; Part02 anchor rev 0.8; Part03 anchor and AMS document unchanged; no new ADR |
+| Status | Used – final approval at the Stage 3 gate |
 
 ## Prompt
 

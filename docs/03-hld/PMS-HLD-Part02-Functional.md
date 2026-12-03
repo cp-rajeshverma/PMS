@@ -19,6 +19,7 @@ Date: November 2026
 | 1.0 | 0.5 | 23-Nov-2026 | Rajesh Verma | §7.3: JOB-AMS-01 outbox clean-up added and the processed-event clean-up step of JOB-CMN-01, from the PMS-HLD-Part03 anchor (D-128) |
 | 1.0 | 0.6 | 23-Nov-2026 | Rajesh Verma | From PMS-HLD-Part02-M1-EIMS v1.0 rev 0.10 (D-130 to D-139): §2.2 EIMS document status; §4 design status and sections of EIMS0010 to EIMS0200; §6.3 EIMS error-code row; §7.1 EIMS API ids and endpoints – API-EIMS-01 to 28 (INT-07 split into card and approval items); §10.1 OI-P02-01 settled for EIMS, UM side with PMS-HLD-Part02-M5-SUP |
 | 1.0 | 0.7 | 03-Dec-2026 | Rajesh Verma | From PMS-HLD-Part02-M2-AMS v1.0 rev 0.10 (D-147 to D-156): §2.2 AMS document status; §4 design status and sections of AMS0010 to AMS0130; §6.1 keyset paging of the reconciliation read API-AMS-11; §6.2 event schemas v1; §6.3 AMS error-code row; §7.1 AMS API ids and endpoints API-AMS-01 to 15, notes on the LMS INT-06 leave-dates read and the SMS INT-10 batch read; §7.2 payload note; §10.1 OI-P02-02 settled by a re-check at approval, with XF-06 and XF-07 failure handling and the §9 rows of BR-CMN-10 and INT-06 aligned |
+| 1.0 | 0.8 | 04-Dec-2026 | Rajesh Verma | From PMS-HLD-Part02-M3-LMS v1.0 rev 0.8 (D-162 to D-169): §2.2 LMS document status; §4 design status and sections of LMS0010 to LMS0090 (LMS0050 references INT-03, INT-04, INT-06; LMS0070 renamed "Provide leave dates in a range for AMS"); §5.7 LMS re-check of the date of joining at approval; §6.3 LMS error-code row; §7.1 LMS API ids and endpoints API-LMS-01 to 12 replacing the three planned rows; §10.1 OI-P02-02 LMS side designed |
 
 ### 1.2 Review and approval
 
@@ -59,7 +60,7 @@ Reading rules:
 | --- | --- | --- | --- | --- |
 | EIMS | PMS-HLD-Part02-M1-EIMS-Functional | EIMS service (/eims) | v1.0 rev 0.10 | In review – all sections reviewed (D-130 to D-139); final approval at the Stage 3 gate |
 | AMS | PMS-HLD-Part02-M2-AMS-Functional | AMS service (/ams) | v1.0 rev 0.10 | In review – all sections reviewed (D-147 to D-156); final approval at the Stage 3 gate |
-| LMS | PMS-HLD-Part02-M3-LMS-Functional | LMS service (/lms) | – | Not started |
+| LMS | PMS-HLD-Part02-M3-LMS-Functional | LMS service (/lms) | v1.0 rev 0.8 | In review – all sections reviewed (D-162 to D-169); final approval at the Stage 3 gate |
 | SMS | PMS-HLD-Part02-M4-SMS-Functional | SMS service (/sms), incl. JOB-CMN-01 | – | Not started |
 | SUP (UM, AUTH, ADM) | PMS-HLD-Part02-M5-SUP-Functional | Identity provider, API gateway, shell; audit and activity log in every service | – | Not started |
 
@@ -163,15 +164,15 @@ One function is one user action on a screen or one system process (D-122); ids `
 | AMS0110 | Check attendance on leave dates for LMS (INT-06) | AMS | API | – | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.11 |
 | AMS0120 | Check attendance before a new date of joining (INT-09) | AMS | API | – | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.12 |
 | AMS0130 | Supply AMS dashboard tiles, to-do items, missing days and inbox items (INT-07) | AMS | API | SCR-SH-03, SCR-SH-04 | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.13 |
-| LMS0010 | View my leave – tiles, list, filters, team tab entry (FR-LMS-001 to 003, 006 to 009) | LMS | Screen | SCR-LMS-01 | POC | Not started | PMS-HLD-Part02-M3-LMS (planned) |
-| LMS0020 | Submit or resubmit a leave request (FR-LMS-010 to 016; INT-04, INT-06) | LMS | Screen | SCR-LMS-02 | POC | Not started | PMS-HLD-Part02-M3-LMS (planned) |
-| LMS0030 | Cancel a submitted leave request (FR-LMS-004, 005) | LMS | Screen | SCR-LMS-01 | POC | Not started | PMS-HLD-Part02-M3-LMS (planned) |
-| LMS0040 | View team leave – pending with "Also away", history (FR-LMS-020 to 022, 026 to 028) | LMS | Screen | SCR-LMS-03 | POC | Not started | PMS-HLD-Part02-M3-LMS (planned) |
-| LMS0050 | Approve leave, one or several (FR-LMS-023, 025) | LMS | Screen | SCR-LMS-03, SCR-SH-04 | POC | Not started | PMS-HLD-Part02-M3-LMS (planned) |
-| LMS0060 | Reject leave with remarks (FR-LMS-024) | LMS | Screen | SCR-LMS-03, SCR-SH-04 | POC | Not started | PMS-HLD-Part02-M3-LMS (planned) |
-| LMS0070 | Check leave on an attendance date for AMS (INT-06) | LMS | API | – | POC | Not started | PMS-HLD-Part02-M3-LMS (planned) |
-| LMS0080 | Check leave before a new date of joining (INT-09) | LMS | API | – | POC | Not started | PMS-HLD-Part02-M3-LMS (planned) |
-| LMS0090 | Supply LMS dashboard tiles, to-do items and inbox items (INT-07) | LMS | API | SCR-SH-03, SCR-SH-04 | POC | Not started | PMS-HLD-Part02-M3-LMS (planned) |
+| LMS0010 | View my leave – tiles, list, filters, team tab entry (FR-LMS-001 to 003, 006 to 009) | LMS | Screen | SCR-LMS-01 | POC | Approved | PMS-HLD-Part02-M3-LMS §3.2.1 |
+| LMS0020 | Submit or resubmit a leave request (FR-LMS-010 to 016; INT-04, INT-06) | LMS | Screen | SCR-LMS-02 | POC | Approved | PMS-HLD-Part02-M3-LMS §3.2.2 |
+| LMS0030 | Cancel a submitted leave request (FR-LMS-004, 005) | LMS | Screen | SCR-LMS-01 | POC | Approved | PMS-HLD-Part02-M3-LMS §3.2.3 |
+| LMS0040 | View team leave – pending with "Also away", history (FR-LMS-020 to 022, 026 to 028) | LMS | Screen | SCR-LMS-03 | POC | Approved | PMS-HLD-Part02-M3-LMS §3.2.4 |
+| LMS0050 | Approve leave, one or several (FR-LMS-023, 025; INT-03, INT-04, INT-06) | LMS | Screen | SCR-LMS-03, SCR-SH-04 | POC | Approved | PMS-HLD-Part02-M3-LMS §3.2.5 |
+| LMS0060 | Reject leave with remarks (FR-LMS-024) | LMS | Screen | SCR-LMS-03, SCR-SH-04 | POC | Approved | PMS-HLD-Part02-M3-LMS §3.2.6 |
+| LMS0070 | Provide leave dates in a range for AMS (INT-06) | LMS | API | – | POC | Approved | PMS-HLD-Part02-M3-LMS §3.2.7 |
+| LMS0080 | Check leave before a new date of joining (INT-09) | LMS | API | – | POC | Approved | PMS-HLD-Part02-M3-LMS §3.2.8 |
+| LMS0090 | Supply LMS dashboard tiles, to-do items and inbox items (INT-07) | LMS | API | SCR-SH-03, SCR-SH-04 | POC | Approved | PMS-HLD-Part02-M3-LMS §3.2.9 |
 | SMS0010 | View my salary – period, tiles, records, voided toggle, total (FR-SMS-001 to 006, 012 to 014) | SMS | Screen | SCR-SMS-01 | POC | Not started | PMS-HLD-Part02-M4-SMS (planned) |
 | SMS0020 | Accept salary records, one or several (FR-SMS-007, 008, 011) | SMS | Screen | SCR-SMS-01 | POC | Not started | PMS-HLD-Part02-M4-SMS (planned) |
 | SMS0030 | Dispute a salary record with a remark (FR-SMS-009 to 011) | SMS | Screen | SCR-SMS-01 | POC | Not started | PMS-HLD-Part02-M4-SMS (planned) |
@@ -537,7 +538,7 @@ sequenceDiagram
 | 3 | LMS | LMS0080 | Sync API (INT-09), service token | Records before date – Module document (planned) | Read only |
 | 4 | EIMS | EIMS0040 | Internal | – | Local transaction and audit |
 
-**Failure handling & compensation:** If either check cannot be made, the change is refused with the flow reference (Part01 §8.2 row 10). A backdated record saved in AMS or LMS during the change is the same check-then-act case as XF-06: AMS0060 re-checks the date of joining at approval (D-147); the LMS side in PMS-HLD-Part02-M3-LMS.
+**Failure handling & compensation:** If either check cannot be made, the change is refused with the flow reference (Part01 §8.2 row 10). A backdated record saved in AMS or LMS during the change is the same check-then-act case as XF-06: AMS0060 re-checks the date of joining at approval (D-147); LMS0050 re-checks the from date of each leave request against the current date of joining at approval (PMS-HLD-Part02-M3-LMS, D-162, D-166).
 
 **Reconciliation:** None.
 
@@ -677,7 +678,7 @@ Every error response uses problem details (RFC 9457) with three PMS fields:
 | --- | --- | --- |
 | EIMS | EIMS-VAL-001 to 015, EIMS-BUS-001 to 007, EIMS-CON-001, EIMS-ACC-001, 002, EIMS-SYS-001 to 003 | PMS-HLD-Part02-M1-EIMS §4.5 |
 | AMS | AMS-VAL-001 to 013, AMS-BUS-001 to 004, AMS-CON-001, AMS-ACC-001, 002, AMS-SYS-001 to 004 | PMS-HLD-Part02-M2-AMS §4.5 |
-| LMS | LMS-… | PMS-HLD-Part02-M3-LMS (planned) |
+| LMS | LMS-VAL-001 to 010, LMS-BUS-001 to 004, LMS-CON-001, LMS-ACC-001, 002, LMS-SYS-001 to 003 | PMS-HLD-Part02-M3-LMS §4.5 |
 | SMS | SMS-… | PMS-HLD-Part02-M4-SMS (planned) |
 | API gateway | GW-… (session expired, CSRF token missing, rate limit, downstream unavailable) | PMS-HLD-Part02-M5-SUP (planned) |
 | Shell | SH-… (client-side errors, e.g. a card that cannot load) | This anchor §6.5 |
@@ -790,9 +791,18 @@ API ids `API-<MOD>-nn` and endpoints are assigned in the module documents (§6.1
 | API-AMS-13 | Attendance before a date of joining (INT-09) | AMS | GET /api/ams/v1/internal/employees/{employeeId}/attendance-before | Service token (EIMS) | Yes (read) | AMS0120 |
 | API-AMS-14 | AMS dashboard card (INT-07) | AMS | GET /api/ams/v1/dashboard-card | Employee, Manager, Admin | Yes (read) | AMS0130 |
 | API-AMS-15 | AMS approval items (INT-07) | AMS | GET /api/ams/v1/approval-items (paged) | Manager, Admin | Yes (read) | AMS0130 |
-| API-LMS-nn (planned) | Leave dates in a range (INT-06): one Employee Id, at most 31 days, date, type and status of submitted or approved leave – month view, save, submit, approval re-check and dashboard of AMS (PMS-HLD-Part02-M2-AMS, D-148) | LMS | GET /api/lms/v1/internal/… – Module document (planned) | Service token (AMS) | Yes (read) | LMS0070 |
-| API-LMS-nn (planned) | Leave before a date of joining (INT-09) | LMS | GET /api/lms/v1/internal/… – Module document (planned) | Service token (EIMS) | Yes (read) | LMS0080 |
-| API-LMS-nn (planned) | LMS dashboard card and inbox items (INT-07) | LMS | GET /api/lms/v1/… – Module document (planned) | Employee, Manager, Admin | Yes (read) | LMS0090 |
+| API-LMS-01 | Get my leave | LMS | GET /api/lms/v1/my-leave | Employee, Manager | Yes (read) | LMS0010 |
+| API-LMS-02 | Get my leave request | LMS | GET /api/lms/v1/leave-requests/{id} | Employee, Manager | Yes (read) | LMS0020 |
+| API-LMS-03 | Submit leave request | LMS | POST /api/lms/v1/leave-requests | Employee, Manager | No (overlap rule) | LMS0020 |
+| API-LMS-04 | Resubmit leave request | LMS | POST /api/lms/v1/leave-requests/{id}/submit | Employee, Manager | No (version check) | LMS0020 |
+| API-LMS-05 | Cancel leave request | LMS | POST /api/lms/v1/leave-requests/{id}/cancel | Employee, Manager | No (version check) | LMS0030 |
+| API-LMS-06 | Get team leave | LMS | GET /api/lms/v1/team-leave | Manager, Admin | Yes (read) | LMS0040 |
+| API-LMS-07 | Approve leave requests | LMS | POST /api/lms/v1/leave-requests/approve | Manager, Admin | No (version check per item) | LMS0050 |
+| API-LMS-08 | Reject leave request | LMS | POST /api/lms/v1/leave-requests/{id}/reject | Manager, Admin | No (version check) | LMS0060 |
+| API-LMS-09 | Leave dates in a range (INT-06) | LMS | GET /api/lms/v1/internal/employees/{employeeId}/leave-dates (at most 31 days, one item per date) | Service token (AMS) | Yes (read) | LMS0070 |
+| API-LMS-10 | Leave before a date of joining (INT-09) | LMS | GET /api/lms/v1/internal/employees/{employeeId}/leave-before | Service token (EIMS) | Yes (read) | LMS0080 |
+| API-LMS-11 | LMS dashboard card (INT-07) | LMS | GET /api/lms/v1/dashboard-card | Employee, Manager, Admin | Yes (read) | LMS0090 |
+| API-LMS-12 | LMS approval items (INT-07) | LMS | GET /api/lms/v1/approval-items (paged) | Manager, Admin | Yes (read) | LMS0090 |
 | API-SMS-nn (planned) | Salary status for approved attendance (INT-10): batch of up to 100 attendance ids, status per id (PMS-HLD-Part02-M2-AMS, D-150, D-152) | SMS | GET /api/sms/v1/… – Module document (planned) | User token relayed (AMS) | Yes (read) | SMS0110 |
 | API-SMS-nn (planned) | SMS dashboard card, inbox items and last reconciliation (INT-07) | SMS | GET /api/sms/v1/… – Module document (planned) | Employee, Manager, Admin | Yes (read) | SMS0120 |
 | – | Identity provider admin API (INT-08) | SUP (UM) | Identity provider admin interface – PMS-HLD-Part02-M5-SUP (planned) | Service account (EIMS) | Keyed by Employee Id | UM0010 to UM0050 |
@@ -1057,7 +1067,7 @@ Every functional requirement of the approved BRD set (175 FR ids) is assigned to
 | Id | Question | Owner | Status |
 | --- | --- | --- | --- |
 | OI-P02-01 | Onboarding and account changes (XF-01, XF-09): order of the identity-provider call and the EIMS commit, retry of a half-done onboarding by the same Employee Id, any gap in the Employee Id sequence, and recovery when the second step fails | Enterprise Architect – PMS-HLD-Part02-M5-SUP (Part01 §8.2 row 9) | Settled for EIMS in PMS-HLD-Part02-M1-EIMS (D-132 to D-134): every UM call inside the EIMS local transaction, commit after its success, rollback on failure; a failed commit repaired by the next onboarding (account take-over keyed by Employee Id) or by repeating the Admin action; restore case OI-P02M1-01. Open for the UM side (take-over, identity-provider operations) in PMS-HLD-Part02-M5-SUP |
-| OI-P02-02 | Attendance / leave date check and date-of-joining check (XF-06, XF-07) are check-then-act across two databases: simultaneous submissions for the same employee and date can pass both checks. Decide prevention or detection | Enterprise Architect – before PMS-HLD-Part02-M2-AMS | Settled in PMS-HLD-Part02-M2-AMS (D-147): save and submit checks unchanged; the approval re-checks leave and the date of joining per item (AMS0060, D-151) and LMS0050 re-checks attendance through AMS0110 (PMS-HLD-Part02-M3-LMS); the same-instant double approval is accepted for the POC; no new entity, job or ADR |
+| OI-P02-02 | Attendance / leave date check and date-of-joining check (XF-06, XF-07) are check-then-act across two databases: simultaneous submissions for the same employee and date can pass both checks. Decide prevention or detection | Enterprise Architect – before PMS-HLD-Part02-M2-AMS | Settled in PMS-HLD-Part02-M2-AMS (D-147): save and submit checks unchanged; the approval re-checks leave and the date of joining per item (AMS0060, D-151) and LMS0050 re-checks attendance through AMS0110 and the date of joining (PMS-HLD-Part02-M3-LMS, D-162, D-166 – designed); the same-instant double approval is accepted for the POC; no new entity, job or ADR |
 
 ### 10.2 Items brought forward from Part01 and Part01a
 
