@@ -14,13 +14,14 @@ Date: December 2026
 | --- | --- | --- | --- | --- |
 | 1.0 | 0.1 | 04-Dec-2026 | Rajesh Verma | First draft of §1–§2, based on the approved BRD set v1.0 (D-107), UX v1.1 (D-105), PMS-HLD-Part01 v1.0 rev 0.9, Part01a v1.0 rev 0.8, the Part02 anchor v1.0 rev 0.9, the Part03 anchor v1.0 rev 0.9 and the EIMS, AMS, LMS and SMS module documents as pattern and callers; SUP Part02 design answers of 4 Dec 2026 – UM realised as identity-provider admin operations called directly by EIMS, sessions ended at the identity provider with back-channel logout to the gateway, identity-provider pages for sign-in and passwords with the gateway holding the session, review grouping (D-187) |
 | 1.0 | 0.2 | 04-Dec-2026 | Rajesh Verma | §3 drafted: coverage of the audited record types; ADM0010 audit writer in the service template with a contract test (no shared library); ADM0020 history extract as an operations procedure with a read-only audit role and a protected CSV; ADM0030 activity log by allow-list, no new trust boundary for log shipping; ADM0040 flow reference always created by the gateway (browser value ignored), carried on calls and events, created for jobs and missing references, sign-in linked by session id; ADM0050 reference line in system errors (OI-P02M5-01 for the no-response case); ADM0060 refused requests with the real reason; §3.2 master data Phase 2 (D-188) |
+| 1.0 | 0.3 | 04-Dec-2026 | Rajesh Verma | §4.1 drafted: overview and requirement map, role catalogue, INT-08 operations API-UM-01 to 07 named by role; UM0010 create or take over; UM0020 `pmsadmin` from the realm configuration with a temporary initial password from the secret store; UM0030 to UM0050 identity-provider steps with end of all sessions; UM0060 gateway route policy from the anchor §7.1 roles plus service checks in the query; UM0070 no-access page decided by the server (D-189) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§2 approved (D-187); §3 ADM0010–ADM0060 approved (D-188) |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§2 approved (D-187); §3 ADM0010–ADM0060 approved (D-188) |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§2 approved (D-187); §3 ADM0010–ADM0060 approved (D-188); §4.1 UM0010–UM0070 approved (D-189) |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§2 approved (D-187); §3 ADM0010–ADM0060 approved (D-188); §4.1 UM0010–UM0070 approved (D-189) |
 | Business analyst | | | |
 | Security lead | | | |
 | Dev lead | | | |
@@ -102,13 +103,13 @@ Reading rules:
 | ADM0040 | Create and carry the flow reference (FR-ADM-113) | ADM | Backend process | – | POC | Approved |
 | ADM0050 | Show "Reference: <flow reference>" in system error messages (FR-ADM-114) | ADM | Screen | SCR-SH-00 and every screen | POC | Approved |
 | ADM0060 | Log refused requests (FR-ADM-117) | ADM | Backend process | – | POC | Approved |
-| UM0010 | Create the user account at onboarding (FR-UM-001, 002; INT-08) | UM | Backend process (identity-provider admin operations) | – | POC | Not started |
-| UM0020 | Set up the PMS Administrator account at installation (FR-UM-004, 005) | UM | Configuration | – | POC | Not started |
-| UM0030 | Replace the password with a temporary one, clear the lock and end sessions (FR-UM-006) | UM | Backend process (identity-provider admin operations) | – | POC | Not started |
-| UM0040 | Disable the account and end sessions on deactivation (FR-UM-003, 007) | UM | Backend process (identity-provider admin operations) | – | POC | Not started |
-| UM0050 | Change the role and end sessions (FR-UM-010, 011) | UM | Backend process (identity-provider admin operations) | – | POC | Not started |
-| UM0060 | Check role and data scope on every request (FR-UM-013, 014) | UM | Backend process (gateway and every service) | – | POC | Not started |
-| UM0070 | Return the neutral no-access response and page (FR-UM-015) | UM | Screen | SCR-SH-00 | POC | Not started |
+| UM0010 | Create the user account at onboarding (FR-UM-001, 002; INT-08) | UM | Backend process (identity-provider admin operations) | – | POC | Approved |
+| UM0020 | Set up the PMS Administrator account at installation (FR-UM-004, 005) | UM | Configuration | – | POC | Approved |
+| UM0030 | Replace the password with a temporary one, clear the lock and end sessions (FR-UM-006) | UM | Backend process (identity-provider admin operations) | – | POC | Approved |
+| UM0040 | Disable the account and end sessions on deactivation (FR-UM-003, 007) | UM | Backend process (identity-provider admin operations) | – | POC | Approved |
+| UM0050 | Change the role and end sessions (FR-UM-010, 011) | UM | Backend process (identity-provider admin operations) | – | POC | Approved |
+| UM0060 | Check role and data scope on every request (FR-UM-013, 014) | UM | Backend process (gateway and every service) | – | POC | Approved |
+| UM0070 | Return the neutral no-access response and page (FR-UM-015) | UM | Screen | SCR-SH-00 | POC | Approved |
 | AUTH0010 | Sign in (FR-AUTH-001 to 008, 014) | AUTH | Screen (identity-provider page) | SCR-SH-01 | POC | Not started |
 | AUTH0020 | Set password at first sign-in or after a reset (FR-AUTH-006, 010, 012, 013, 015) | AUTH | Screen (identity-provider page) | SCR-SH-02 | POC | Not started |
 | AUTH0030 | Change my password (FR-AUTH-011, 012, 015, 022) | AUTH | Screen (identity-provider page) | SCR-SH-02 | POC | Not started |
@@ -1028,3 +1029,969 @@ Need-basis result: **Not applicable in the POC – Phase 2 (D-57).** No business
 | Manage business calendar / holidays | Non-working days | Not applicable – not required by the BRD set |
 | Master data loader | File-based bulk load | Not applicable – employees are onboarded one by one (EIMS0020) |
 | Audit viewer | Screen for audit and activity log | Phase 2 (PMS-BRD-M5-SUP §3.1); POC uses ADM0020 and log search |
+
+## 4. Supporting non-functional modules
+
+### 4.1 User & access management
+
+#### 4.1.0 Overview & requirement map
+
+UM owns the user account, its one role and the role and data-scope checks (PMS-BRD-M5-SUP §5). Where each part is mastered:
+
+| Item | Mastered in | Changed by | Read by |
+| --- | --- | --- | --- |
+| User account – user name (Employee Id or `pmsadmin`), enabled, temporary-password flag, failed-attempt count, lock | Identity provider (ADR-003; not a PMS entity, Part03 anchor §2.2) | EIMS through INT-08 (UM0010, UM0030 to UM0050); the identity provider itself (sign-in, lockout) | Identity provider; IT operations through its console |
+| Role (EMPLOYEE, MANAGER, ADMIN) | Identity provider; copy on EMPLOYEE for the directory and rules (D-131) | EIMS through INT-08 (UM0010, UM0050) and its own copy in the same transaction | Every service from the token role claim (Part01 §9.5) |
+| Reporting line (Manager Id) | EIMS (BR-CMN-01) | EIMS0040 | Every service through INT-04 (data scope, FR-UM-014) |
+| Features, feature elements, user groups, delegation, hierarchy screens | Not applicable in the POC – the menu per role is fixed (FR-UM-012); delegation Future (R-02) | – | – |
+
+| Requirement id | Requirement | Priority | System function | Actor |
+| --- | --- | --- | --- | --- |
+| FR-UM-001, 002 | One account per employee, created at onboarding; no self-registration | Must | UM0010 (with EIMS0020); AUTH0010 (no registration) | Admin (through EIMS) |
+| FR-UM-003 | Account never removed, user name never reused | Must | UM0040; EIMS0030 counter | Admin |
+| FR-UM-004, 005 | One PMS Administrator account at installation; not an employee | Must | UM0020 | IT operations |
+| FR-UM-006 | Password reset: temporary password, lock cleared, sessions ended | Must | UM0030 (with EIMS0060) | Admin |
+| FR-UM-007 | Deactivation: account disabled, sessions ended | Must | UM0040 (with EIMS0050) | Admin |
+| FR-UM-010, 011 | One role, chosen by the Admin, effective at next sign-in | Must | UM0050 (with EIMS0040), UM0010 | Admin |
+| FR-UM-012 | Menu per role | Must | SH0010 (anchor), from the role claim | All |
+| FR-UM-013, 014 | Role and data scope on every request; scope follows the current Manager Id | Must | UM0060 | All |
+| FR-UM-015 | Neutral no-access page, attempt logged | Must | UM0070, ADM0060 | All |
+
+**Role catalogue**
+
+| Seq | Role id | Role name | Role type (business / system / external) | Description |
+| --- | --- | --- | --- | --- |
+| 1 | ROLE-EMP | Employee (identity-provider role EMPLOYEE) | Business | Own records (PMS-BRD §4.2) |
+| 2 | ROLE-MGR | Manager (MANAGER) | Business | Own records plus direct reports by the current Manager Id (D-63) |
+| 3 | ROLE-ADM | PMS Administrator (ADMIN) | Business | One account (UM0020); all EIMS employee master data; the top-level employee's records for review and decision only (D-58) |
+| 4 | SYS-EIMS, SYS-AMS, SYS-LMS, SYS-SMS, SYS-REC | Service identities | System | As Part01 §9.1; the EIMS user-management client is limited to the INT-08 operations |
+
+**Role × feature matrix.** Not repeated: the menu per role is FR-UM-012 and the UX Journey Index navigation map; the role × action access per module is in PMS-BRD §4.3 and the module BRDs §4.2, and each API's roles are in the anchor §7.1 "Roles" column, which is also the source of the gateway route policy (UM0060).
+
+**INT-08 – identity-provider admin operations.** EIMS calls these operations with the user-management service client (client credentials, Part01 §9.2, §9.9) through the identity provider's admin interface; endpoints are named by role (`/idp-admin/…`), the product mapping is in the design notes of UM0010. Timeouts per Part01 §8.5 (connect 1 s, response 5 s); reads retried up to 2 times, changes never retried automatically (D-132).
+
+| API id | Operation | Method & endpoint (by role) | Idempotent | Used by |
+| --- | --- | --- | --- | --- |
+| API-UM-01 | Find account by user name | [API-UM-01 : GET /idp-admin/users?username={employeeId}&exact=true (Purpose : find the account and its internal id)] | Yes (read) | UM0010 (take-over), UM0030 to UM0050 |
+| API-UM-02 | Create account | [API-UM-02 : POST /idp-admin/users (Purpose : create an enabled account with the Employee Id as user name)] | Keyed by Employee Id – "user exists" leads to take-over | UM0010 |
+| API-UM-03 | Set the one role | [API-UM-03 : PUT /idp-admin/users/{accountId}/role (Purpose : grant EMPLOYEE or MANAGER and remove the other)] | Yes | UM0010, UM0050 |
+| API-UM-04 | Set a temporary password | [API-UM-04 : PUT /idp-admin/users/{accountId}/temporary-password (Purpose : replace the credential, must be changed at next sign-in)] | Repeat replaces the unseen password (D-134) | UM0010, UM0030 |
+| API-UM-05 | Clear the lock | [API-UM-05 : DELETE /idp-admin/users/{accountId}/lock (Purpose : end a lock and reset the failed-attempt count)] | Yes | UM0010 (take-over), UM0030 |
+| API-UM-06 | Enable or disable | [API-UM-06 : PUT /idp-admin/users/{accountId}/enabled (Purpose : enable at take-over, disable at deactivation)] | Yes | UM0010 (take-over), UM0040 |
+| API-UM-07 | End all sessions | [API-UM-07 : POST /idp-admin/users/{accountId}/logout (Purpose : end every session of the user, back-channel logout to the gateway)] | Yes | UM0010 (take-over), UM0030, UM0040, UM0050 |
+
+#### 4.1.1 UM0010 – Create the user account at onboarding (Module: UM, Approved)
+
+##### 4.1.1.1 Purpose, trigger and conditions
+
+The user account of a new employee is created in the identity provider – or an orphan account with the same Employee Id is taken over – as a step of the EIMS onboarding transaction (XF-01 step 3; FR-UM-001, 002; INT-08).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | EIMS0020 calls UM0010 inside its local transaction, after inserting the employee and before the commit (D-132) |
+| Pre-conditions | Employee Id and temporary password generated (EIMS0030); role EMPLOYEE or MANAGER chosen by the Admin (FR-UM-010) |
+| Post-conditions | One enabled account with the Employee Id as user name, the chosen role, the temporary password marked for change at next sign-in, no lock, no session; or a failure returned to EIMS, which rolls back |
+
+##### 4.1.1.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| System (EIMS user-management client) | Create, read and update accounts through INT-08 | Accounts with an Employee Id user name; never the `pmsadmin` account |
+| Admin | Indirectly, through EIMS0020 | – |
+
+##### 4.1.1.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-UM-001, 002, 003; FR-EIMS-010, 040, 041; FR-AUTH-006, 013 |
+| BRD business / validation rules | BR-UM-01, BR-UM-03, BR-AUTH-03 |
+| BRD NFRs | NFR-03, NFR-SUP-01 |
+| UX | UJ-EIMS-01, UJ-SYS-04; SCR-EIMS-02 |
+| Decisions | D-29, D-71, D-97, D-104, D-111, D-131, D-132, D-187, D-189; ADR-003 |
+| Related functions – depends on | EIMS0020, EIMS0030 (caller and temporary password); ADM0040 |
+| Related functions – used by | AUTH0010, AUTH0020 (first sign-in) |
+
+##### 4.1.1.4 Navigation & prototype reference
+
+**Navigation:** None – backend process called by EIMS0020
+
+**Prototype:** None
+
+##### 4.1.1.5 Solution approach
+
+###### 4.1.1.5.1 Design description
+
+The [Create the user account at onboarding] function covers these activities:
+
+1. Create the account
+2. Take over an existing account
+3. Return the outcome to EIMS
+
+**Create the account**
+
+1. EIMS obtains (or reuses until expiry) a client-credentials token of its user-management client.
+2. [API-UM-02 : POST /idp-admin/users (Purpose : create an enabled account with the Employee Id as user name)] with user name = Employee Id, enabled, the temporary password marked "must change at next sign-in" (API-UM-04 semantics), and the role (API-UM-03 semantics). The identity provider stores the user name in lower case; sign-in is not case-sensitive (FR-AUTH-001).
+3. Where the identity provider needs separate calls for credential and role, UM0010 makes them in the order create → temporary password → role, and the function succeeds only when all have succeeded.
+
+**Take over an existing account**
+
+1. If the create is answered "user exists" (conflict), UM0010 reads the account with [API-UM-01 : GET /idp-admin/users?username={employeeId}&exact=true (Purpose : find the account and its internal id)].
+2. It then sets the chosen role (API-UM-03), a new temporary password (API-UM-04), enabled (API-UM-06), clears any lock (API-UM-05) and ends any sessions (API-UM-07), so the account is in the same state as a newly created one (D-132, D-187).
+3. Why this is safe: the Employee Id comes from the EIMS counter, which is raised only when an onboarding commits; an account with a free Id exists only after a rolled-back or failed commit (D-132). The restore case, where the counter is behind the accounts, is OI-P02M1-01.
+
+**Return the outcome to EIMS**
+
+1. Success: EIMS commits and returns the temporary password once (EIMS0020).
+2. Any other answer, a timeout or no connection: UM0010 returns a failure; EIMS rolls back and answers EIMS-SYS-002 with the flow reference (D-132). A timeout may hide a successful create; the next onboarding takes that account over.
+
+###### 4.1.1.5.2 Design notes
+
+1. **Product mapping (identity provider as selected in Part01 §9.2).** API-UM-01 users search with exact user name; API-UM-02 create user with `enabled`, a credential with `temporary=true` and the realm role mapping; API-UM-03 realm role mappings of the user (add one of EMPLOYEE / MANAGER, remove the other); API-UM-04 reset password with `temporary=true`; API-UM-05 clear the brute-force record of the user; API-UM-06 update user `enabled`; API-UM-07 log out the user (all sessions). Exact paths are kept in the realm configuration notes, not in this design.
+2. **The service client can do only this.** The user-management client holds only the user-management rights needed by API-UM-01 to 07 (D-111); it cannot change realm settings, clients or the `pmsadmin` account (refused by a guard in EIMS: user names not in the Employee Id format are never sent).
+3. **Passwords pass through, never stay.** The temporary password is in EIMS memory only for the request; it is sent over TLS to the identity provider and returned once to the Admin; never stored, audited or logged (D-132 (2), NFR-SUP-01).
+
+###### 4.1.1.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  participant E as EIMS (EIMS0020 transaction)
+  participant IDP as Identity provider admin interface
+  E->>IDP: API-UM-02 create account (Employee Id, role, temporary password)
+  alt Created
+    IDP-->>E: Created
+  else User exists
+    IDP-->>E: Conflict
+    E->>IDP: API-UM-01 find by user name
+    E->>IDP: API-UM-03 role, API-UM-04 temporary password, API-UM-06 enabled
+    E->>IDP: API-UM-05 clear lock, API-UM-07 end sessions
+    IDP-->>E: Done
+  else Error or timeout
+    IDP-->>E: Failure
+    E->>E: Roll back, EIMS-SYS-002
+  end
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call | EIMS → identity provider | API-UM-02 (INT-08) | Inside the EIMS local transaction; commit only after success (D-132) |
+| 2 | Sync call | EIMS → identity provider | API-UM-01, 03 to 07 (take-over) | As 1; repeatable by the next onboarding |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | EIMS → identity provider | Create account | Created: EIMS commits |
+| 2 | Identity provider → EIMS | User exists | Take-over path |
+| 3 | EIMS → identity provider | Find, set role, temporary password, enabled, clear lock, end sessions | Account as new; EIMS commits |
+| 4 | Identity provider → EIMS | Error or timeout | EIMS rolls back, EIMS-SYS-002 |
+
+###### 4.1.1.5.4 Frontend
+
+None – the Admin sees the EIMS0020 result (SCR-EIMS-02).
+
+###### 4.1.1.5.5 Backend
+
+Calls API-UM-01 to API-UM-07 (table in §4.1.0) from the EIMS service; no PMS API of its own.
+
+###### 4.1.1.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| User account (identity provider, not a PMS entity) | C, R, U | Account, role, credential, enabled, lock, sessions |
+| AUDIT_ENTRY (eims) | C (by EIMS0020) | USER_ACCOUNT `created` with role and enabled, no password (ADM0010) |
+
+###### 4.1.1.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| BR-UM-01 – user exists | Identity provider | – (take-over, step `account-taken-over`) | – | – |
+| FR-UM-001 – identity provider error, timeout or unreachable | EIMS | EIMS-SYS-002 | 503 | EIMS0020 message with "Reference: <flow reference>" |
+
+###### 4.1.1.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | User-management client with user-management rights only; EIMS0020 is Admin only (gateway and service) |
+| Sensitive fields | Temporary password (secret) – in transit only |
+| Masking (UI / API response) | Not applicable |
+| Encryption (in transit / at rest / field-level) | TLS to the identity provider; credentials hashed by the identity provider (ADR-003) |
+| Logging rule | Employee Id, role and outcome; never the password or the client secret |
+| Threat review – TB-4 EIMS → identity provider | S: another caller using the client – client secret in the platform secret store, readable only by EIMS (Part01 §9.10); E: more than user management – client rights limited, `pmsadmin` never sent (design note 2); I: password in transit or logs – TLS, never logged; D: identity provider down – Admin action refused, nothing half-saved in EIMS |
+
+###### 4.1.1.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Account created or taken over | None (C-05); the Admin passes the temporary password outside PMS (D-104) | EIMS0020 steps `account-created` or `account-taken-over`, or `account-failed` (D-132); identity-provider admin event (AUTH0060) | USER_ACCOUNT `created` (role, enabled) by EIMS0020 |
+
+###### 4.1.1.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| UM0010-S01 | New account | Positive | FR-UM-001 | Onboard EMP0013 as Employee | Account emp0013, EMPLOYEE, enabled; first sign-in opens Set password | Integration |
+| UM0010-S02 | Take-over | Edge | D-132 | Orphan account EMP0013 left by a failed commit, locked | Next onboarding gets EMP0013; account has the new role and temporary password, unlocked | Integration |
+| UM0010-S03 | Identity provider down | Failure | D-132 | Identity provider unreachable | EIMS-SYS-002; no employee; counter unchanged | Integration |
+| UM0010-S04 | Timeout hides success | Failure | D-132 | Create succeeds but the answer times out | Rollback; the next onboarding takes the account over | Integration |
+| UM0010-S05 | Admin account guarded | Negative | FR-UM-005 | Call with user name `pmsadmin` | Refused in EIMS before any call | Component |
+
+##### 4.1.1.6 Notes, issues & assumptions
+
+1. Assumption: the identity provider answers a create for an existing user name with a conflict that UM0010 can tell apart from other errors (EIMS0020 note 3).
+2. Reference: OI-P02M1-01 (restore with the identity provider) – docs/04-standards/database-and-data.
+
+#### 4.1.2 UM0020 – Set up the PMS Administrator account at installation (Module: UM, Approved)
+
+##### 4.1.2.1 Purpose, trigger and conditions
+
+One PMS Administrator account is created when PMS is installed in an environment, with a fixed user name not in the Employee Id format and an initial password that must be replaced at the first sign-in (FR-UM-004, 005; BR-UM-02; D-24, D-97).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | Installation of an environment: the pipeline applies the identity-provider realm configuration (Part01 §9.2) |
+| Pre-conditions | The environment's secret store holds the initial Admin password |
+| Post-conditions | Account `pmsadmin`, enabled, role ADMIN, initial password marked temporary; no employee record |
+
+##### 4.1.2.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| IT operations (through the pipeline and the identity-provider console inside the cluster) | Create at installation; reset the password later | The `pmsadmin` account |
+| Admin | Signs in; sets own password (AUTH0020) | Own account |
+
+##### 4.1.2.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-UM-004, 005; FR-AUTH-006, 024 |
+| BRD business / validation rules | BR-UM-02 |
+| BRD NFRs | NFR-03, NFR-SUP-01 |
+| UX | SCR-SH-01, SCR-SH-02 |
+| Decisions | D-24, D-58, D-97, D-111, D-189 |
+| Related functions – depends on | – |
+| Related functions – used by | AUTH0010, AUTH0020; EIMS0010 (never lists it) |
+
+##### 4.1.2.4 Navigation & prototype reference
+
+**Navigation:** None – configuration
+
+**Prototype:** None
+
+##### 4.1.2.5 Solution approach
+
+###### 4.1.2.5.1 Design description
+
+The [Set up the PMS Administrator account at installation] function covers these activities:
+
+1. Create the account from configuration
+2. Hand over and first sign-in
+3. Keep it out of PMS administration
+
+**Create the account from configuration**
+
+1. The realm configuration kept as code defines the account: user name `pmsadmin` (not in the EMP + 4 digits format), enabled, role ADMIN, display name "PMS Administrator" (FR-AUTH-024), and an initial password read at apply time from the environment's secret store and marked temporary (D-189). Applying the configuration again does not reset an existing account's password.
+
+**Hand over and first sign-in**
+
+1. IT operations give the initial password to the PMS Administrator outside PMS; the first sign-in opens Set password and no other screen can be reached before a new password is saved (AUTH0020, FR-UM-004). Policy, lockout and idle timeout are the same as for every user (FR-UM-004).
+2. A forgotten or locked Admin password is reset by IT operations in the identity-provider console, reachable only inside the cluster (Part01 §9.1), with a new temporary password (FR-UM-005).
+
+**Keep it out of PMS administration**
+
+1. The account has no EMPLOYEE record, so EIMS never lists it, never offers it as a manager and offers no Reset password, Edit or Deactivate for it (FR-UM-005, BR-EIMS-08). The EIMS user-management client never sends a user name outside the Employee Id format (UM0010 design note 2).
+
+###### 4.1.2.5.2 Design notes
+
+1. The header shows "PMS Administrator" without an Employee Id, from the display name and the ADMIN role claim (FR-AUTH-024, SH0010).
+2. The user name `pmsadmin` is a deployment setting (§5.5); changing it later is a configuration change, not a PMS function.
+
+###### 4.1.2.5.3 Sequence & orchestration
+
+None – configuration applied by the pipeline; first sign-in as AUTH0010 and AUTH0020.
+
+###### 4.1.2.5.4 Frontend
+
+None.
+
+###### 4.1.2.5.5 Backend
+
+None – identity-provider realm configuration.
+
+###### 4.1.2.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| User account (identity provider) | C | The `pmsadmin` account |
+
+###### 4.1.2.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| BR-UM-02 – one Admin | Configuration | – | – | Pipeline fails the installation if the secret is missing |
+
+###### 4.1.2.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | Not applicable |
+| Sensitive fields | Initial password (secret store only, never in the repository) |
+| Masking (UI / API response) | Not applicable |
+| Encryption (in transit / at rest / field-level) | Secret store; hashed by the identity provider |
+| Logging rule | Pipeline logs never print the secret (Part01 §9.10) |
+| Threat review – TB-4 | S: initial password known to others – temporary, replaced at first sign-in; E: Admin changed through PMS – not possible (design note, FR-UM-005) |
+
+###### 4.1.2.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Account created; password reset by IT operations | None | Identity-provider admin event (AUTH0060) | None in PMS (not an employee) |
+
+###### 4.1.2.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| UM0020-S01 | First Admin sign-in | Positive | FR-UM-004 | New installation | Set password opens; nothing else reachable until saved | End-to-end |
+| UM0020-S02 | Not an employee | Positive | FR-UM-005 | Admin opens Employees | Admin account not listed; no actions for it | UI |
+| UM0020-S03 | Re-apply configuration | Edge | D-189 | Admin already set an own password | Password unchanged | Operational acceptance |
+
+##### 4.1.2.6 Notes, issues & assumptions
+
+1. None.
+
+#### 4.1.3 UM0030 – Replace the password with a temporary one, clear the lock and end sessions (Module: UM, Approved)
+
+##### 4.1.3.1 Purpose, trigger and conditions
+
+Behind the Admin's password reset, the identity provider replaces the user's password with a new temporary one, clears any lock and the failed-attempt count, and ends all the user's open sessions (XF-09; FR-UM-006).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | EIMS0060 calls UM0030 inside its local transaction (D-134) |
+| Pre-conditions | Active employee (EIMS-BUS-003); new temporary password from EIMS0030 |
+| Post-conditions | Only the new temporary password works, marked for change at next sign-in; no lock; failed-attempt count 0; no open session |
+
+##### 4.1.3.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| System (EIMS user-management client) | Update through INT-08 | The employee's account |
+| Admin | Indirectly, through EIMS0060 | Any active employee |
+
+##### 4.1.3.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-UM-006; FR-EIMS-005; FR-AUTH-005, 013, 022 |
+| BRD business / validation rules | BR-AUTH-01, 03, 04 |
+| BRD NFRs | NFR-03, NFR-SUP-01 |
+| UX | UJ-EIMS-08; SCR-EIMS-01 |
+| Decisions | D-07, D-97, D-111, D-134, D-187 |
+| Related functions – depends on | EIMS0060, EIMS0030 |
+| Related functions – used by | AUTH0040 (back-channel logout at the gateway), AUTH0020 (next sign-in) |
+
+##### 4.1.3.4 Navigation & prototype reference
+
+**Navigation:** None – backend process called by EIMS0060
+
+**Prototype:** None
+
+##### 4.1.3.5 Solution approach
+
+###### 4.1.3.5.1 Design description
+
+The [Replace the password with a temporary one, clear the lock and end sessions] function covers these activities:
+
+1. Find the account
+2. Replace the password and clear the lock
+3. End all sessions
+
+**Find the account**
+
+1. [API-UM-01 : GET /idp-admin/users?username={employeeId}&exact=true (Purpose : find the account and its internal id)]. No account: failure with step `account-missing` – EIMS rolls back (EIMS-SYS-002) and IT operations repair the account (should not occur, D-132).
+
+**Replace the password and clear the lock**
+
+1. [API-UM-04 : PUT /idp-admin/users/{accountId}/temporary-password (Purpose : replace the credential, must be changed at next sign-in)]: the earlier password and any earlier temporary password stop working (FR-UM-006, BR-AUTH-03).
+2. [API-UM-05 : DELETE /idp-admin/users/{accountId}/lock (Purpose : end a lock and reset the failed-attempt count)] (FR-AUTH-005, D-97 (5)).
+
+**End all sessions**
+
+1. [API-UM-07 : POST /idp-admin/users/{accountId}/logout (Purpose : end every session of the user, back-channel logout to the gateway)] – the gateway drops each session (AUTH0040), so the user's next action opens the sign-in page (FR-AUTH-022).
+2. Any failure of steps 1 to 3 returns a failure; EIMS rolls back. A partly done reset (for example the password replaced but sessions not ended) is repaired by the Admin repeating the reset (D-134).
+
+###### 4.1.3.5.2 Design notes
+
+1. **Order.** Password first, then lock, then sessions: a session ended before the password change could sign in again with the old password in between.
+
+###### 4.1.3.5.3 Sequence & orchestration
+
+As XF-09 (anchor §5.9) steps 2 and 3: find, temporary password, clear lock, end sessions, back-channel logout to the gateway.
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call | EIMS → identity provider | API-UM-01, 04, 05, 07 (INT-08) | Inside the EIMS transaction; repeat by the Admin repairs a partial reset (D-134) |
+| 2 | Back-channel | Identity provider → gateway | OIDC back-channel logout | Gateway drops the sessions (AUTH0040) |
+
+###### 4.1.3.5.4 Frontend
+
+None – the Admin sees the EIMS0060 result with the temporary password shown once.
+
+###### 4.1.3.5.5 Backend
+
+Calls API-UM-01, 04, 05, 07.
+
+###### 4.1.3.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| User account (identity provider) | R, U | Credential, lock, sessions |
+| AUDIT_ENTRY (eims) | C (by EIMS0060) | USER_ACCOUNT `password-reset`, no values |
+
+###### 4.1.3.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| FR-UM-006 – account missing, error, timeout | EIMS | EIMS-SYS-002 | 503 | EIMS0060 message with the reference |
+
+###### 4.1.3.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | As UM0010 |
+| Sensitive fields | Temporary password – in transit only |
+| Masking (UI / API response) | Not applicable |
+| Encryption (in transit / at rest / field-level) | TLS |
+| Logging rule | Employee Id and outcome; never the password |
+| Threat review – TB-4 | As UM0010; T: forged back-channel logout at the gateway – signed logout token checked (AUTH0040) |
+
+###### 4.1.3.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Reset | None (C-05) | EIMS0060 step `password-reset` (D-134); gateway `back-channel-logout`; identity-provider admin event (AUTH0060) | USER_ACCOUNT `password-reset` without values |
+
+###### 4.1.3.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| UM0030-S01 | Locked user signed in elsewhere | Positive | FR-UM-006 | EMP0007 locked and signed in on another browser | Other session at sign-in at its next action; old password refused; new temporary password signs in and opens Set password | End-to-end |
+| UM0030-S02 | Second reset | Edge | BR-AUTH-03 | Reset twice | Only the second temporary password works | Integration |
+| UM0030-S03 | Identity provider down | Failure | D-134 | Unreachable | EIMS-SYS-002; nothing changed | Integration |
+
+##### 4.1.3.6 Notes, issues & assumptions
+
+1. Assumption: ending sessions through the admin interface sends the back-channel logout to the gateway client; verified in the first integration test – otherwise a session lasts at most until its next refresh (5 minutes, D-111).
+
+#### 4.1.4 UM0040 – Disable the account and end sessions on deactivation (Module: UM, Approved)
+
+##### 4.1.4.1 Purpose, trigger and conditions
+
+Behind the Admin's deactivation of an employee, the account is disabled at once and all the user's open sessions end; the account is kept and its user name never reused (XF-09; FR-UM-003, 007).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | EIMS0050 calls UM0040 inside its local transaction (D-134) |
+| Pre-conditions | No active direct reports (BR-CMN-14, checked by EIMS) |
+| Post-conditions | Account disabled and kept; no open session; sign-in with the correct password shows the inactive message (FR-AUTH-004) |
+
+##### 4.1.4.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| System (EIMS user-management client) | Update through INT-08 | The employee's account |
+| Admin | Indirectly, through EIMS0050 | Any active employee |
+
+##### 4.1.4.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-UM-003, 007; FR-EIMS-018; FR-AUTH-004, 022 |
+| BRD business / validation rules | BR-CMN-06, BR-UM-01, BR-AUTH-04 |
+| BRD NFRs | NFR-03 |
+| UX | UJ-EIMS-07; SCR-EIMS-02 |
+| Decisions | D-71, D-97, D-134, D-187 |
+| Related functions – depends on | EIMS0050 |
+| Related functions – used by | AUTH0010 (inactive message), AUTH0040 |
+
+##### 4.1.4.4 Navigation & prototype reference
+
+**Navigation:** None – backend process called by EIMS0050
+
+**Prototype:** None
+
+##### 4.1.4.5 Solution approach
+
+###### 4.1.4.5.1 Design description
+
+The [Disable the account and end sessions on deactivation] function covers these activities:
+
+1. Find and disable the account
+2. End all sessions
+
+**Find and disable the account**
+
+1. API-UM-01, then [API-UM-06 : PUT /idp-admin/users/{accountId}/enabled (Purpose : enable at take-over, disable at deactivation)] with enabled = false. A disabled account cannot sign in or refresh a token. The account is never deleted (FR-UM-003).
+
+**End all sessions**
+
+1. API-UM-07, back-channel logout to the gateway (AUTH0040). Any failure returns a failure and EIMS rolls back; disabling an already disabled account is harmless, so the Admin's repeat repairs a partial deactivation (D-134).
+
+###### 4.1.4.5.2 Design notes
+
+1. No reactivation in the POC (BR-EIMS-07); API-UM-06 with enabled = true is used only by the UM0010 take-over.
+
+###### 4.1.4.5.3 Sequence & orchestration
+
+As XF-09 steps 2 and 3.
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call | EIMS → identity provider | API-UM-01, 06, 07 | Inside the EIMS transaction; repeat repairs (D-134) |
+
+###### 4.1.4.5.4 Frontend
+
+None.
+
+###### 4.1.4.5.5 Backend
+
+Calls API-UM-01, 06, 07.
+
+###### 4.1.4.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| User account (identity provider) | R, U | Enabled = false; sessions |
+| AUDIT_ENTRY (eims) | C (by EIMS0050) | USER_ACCOUNT `enabled` true → false |
+
+###### 4.1.4.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| FR-UM-007 – account missing, error, timeout | EIMS | EIMS-SYS-002 | 503 | EIMS0050 message with the reference |
+
+###### 4.1.4.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | As UM0010 |
+| Sensitive fields | None |
+| Masking (UI / API response) | Not applicable |
+| Encryption (in transit / at rest / field-level) | TLS |
+| Logging rule | Employee Id and outcome |
+| Threat review – TB-4 | As UM0010; S: leaver keeps a session – sessions ended, refresh refused for a disabled account (at most 5 minutes) |
+
+###### 4.1.4.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Deactivation | None (C-05) | EIMS0050 step `account-disabled` (D-134); gateway `back-channel-logout`; identity-provider admin event | USER_ACCOUNT `enabled` |
+
+###### 4.1.4.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| UM0040-S01 | Signed-in user deactivated | Positive | FR-UM-007 | EMP0009 signed in | Next action opens sign-in; correct password shows the inactive message | End-to-end |
+| UM0040-S02 | User name kept | Positive | FR-UM-003 | EMP0009 deactivated, new onboarding | New account is not EMP0009; EMP0009 still exists, disabled | Integration |
+| UM0040-S03 | Repeat after a failed commit | Edge | D-134 | Account disabled, EIMS commit failed | Repeat succeeds; employee Inactive | Integration |
+
+##### 4.1.4.6 Notes, issues & assumptions
+
+1. As UM0030 note 1.
+
+#### 4.1.5 UM0050 – Change the role and end sessions (Module: UM, Approved)
+
+##### 4.1.5.1 Purpose, trigger and conditions
+
+Behind the Admin's role change, the identity provider holds the new role and all the user's sessions end, so the new role applies to every request and to the menu from the next sign-in (XF-09; FR-UM-010, 011; D-111 (6)).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | EIMS0040 calls UM0050 inside its transaction, only when the role changes (D-133) |
+| Pre-conditions | Manager → Employee only without active direct reports (FR-EIMS-016, checked by EIMS) |
+| Post-conditions | Account holds exactly the new role; no open session |
+
+##### 4.1.5.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| System (EIMS user-management client) | Update through INT-08 | The employee's account |
+| Admin | Indirectly, through EIMS0040 | Any active employee |
+
+##### 4.1.5.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-UM-010, 011; FR-EIMS-012, 016 |
+| BRD business / validation rules | BR-UM-03 |
+| BRD NFRs | NFR-03 |
+| UX | UJ-EIMS-06; SCR-EIMS-02 |
+| Decisions | D-29, D-97 (4), D-111 (6), D-131, D-133, D-187 |
+| Related functions – depends on | EIMS0040 |
+| Related functions – used by | UM0060 (role claim), SH0010 (menu), AUTH0040 |
+
+##### 4.1.5.4 Navigation & prototype reference
+
+**Navigation:** None – backend process called by EIMS0040
+
+**Prototype:** None
+
+##### 4.1.5.5 Solution approach
+
+###### 4.1.5.5.1 Design description
+
+The [Change the role and end sessions] function covers these activities:
+
+1. Set the role
+2. End all sessions
+
+**Set the role**
+
+1. API-UM-01, then [API-UM-03 : PUT /idp-admin/users/{accountId}/role (Purpose : grant EMPLOYEE or MANAGER and remove the other)] – the account always holds exactly one of the two roles (FR-UM-010).
+
+**End all sessions**
+
+1. API-UM-07: the user signs in again and receives a token with the new role (FR-UM-011); until the back-channel logout arrives, the old token is limited to its 5-minute lifetime and every service checks the token's role on every request (UM0060).
+2. A failure rolls back EIMS; the Admin's next save of the new role repeats UM0050 and brings the copy on EMPLOYEE in step (D-133).
+
+###### 4.1.5.5.2 Design notes
+
+1. FR-UM-011 says the menu changes at the next sign-in; because the role change ends the sessions (D-111 (6)), the next sign-in follows at the user's next action.
+
+###### 4.1.5.5.3 Sequence & orchestration
+
+As XF-09 steps 2 and 3.
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call | EIMS → identity provider | API-UM-01, 03, 07 | Inside the EIMS transaction; next save repairs (D-133) |
+
+###### 4.1.5.5.4 Frontend
+
+None.
+
+###### 4.1.5.5.5 Backend
+
+Calls API-UM-01, 03, 07.
+
+###### 4.1.5.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| User account (identity provider) | R, U | Role; sessions |
+| EMPLOYEE (eims) role copy, AUDIT_ENTRY | U, C (by EIMS0040) | Role copy (D-131); USER_ACCOUNT `role` old → new |
+
+###### 4.1.5.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| FR-UM-010 – account missing, error, timeout | EIMS | EIMS-SYS-002 | 503 | EIMS0040 message with the reference |
+
+###### 4.1.5.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | As UM0010; ADMIN is never granted through API-UM-03 (only EMPLOYEE or MANAGER) |
+| Sensitive fields | None |
+| Masking (UI / API response) | Not applicable |
+| Encryption (in transit / at rest / field-level) | TLS |
+| Logging rule | Employee Id, old and new role, outcome |
+| Threat review – TB-4 | E: escalation to ADMIN – role values limited to EMPLOYEE and MANAGER in EIMS and by the client's rights |
+
+###### 4.1.5.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Role change | None (C-05) | EIMS0040 step `role-changed` (D-133); gateway `back-channel-logout`; identity-provider admin event | USER_ACCOUNT `role` |
+
+###### 4.1.5.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| UM0050-S01 | Employee → Manager | Positive | FR-UM-011 | EMP0007 signed in as Employee | Next action opens sign-in; after sign-in Approvals is in the menu | End-to-end |
+| UM0050-S02 | Manager → Employee | Positive | FR-UM-011, 015 | Signed-in manager changed to Employee | Session ended at once (at most 5 minutes if the back-channel logout is missed); after sign-in Team attendance is refused (no-access page) | Integration |
+| UM0050-S03 | Never ADMIN | Negative | FR-UM-010 | Request with role ADMIN | Refused by EIMS (VR), no call made | API |
+
+##### 4.1.5.6 Notes, issues & assumptions
+
+1. As UM0030 note 1.
+
+#### 4.1.6 UM0060 – Check role and data scope on every request (Module: UM, Approved)
+
+##### 4.1.6.1 Purpose, trigger and conditions
+
+Every request – opening a screen, reading data, taking an action – is checked against the user's role and data scope, at the gateway by route and in the service by operation and query, never only by hiding menu items (FR-UM-013, 014; BR-UM-04; NFR-03, NFR-SUP-02).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | Every request through the gateway; every relayed call between services |
+| Pre-conditions | Valid session at the gateway; valid access token at the service (Part01 §9.8) |
+| Post-conditions | The request runs only on data in the user's scope, or is refused with the neutral response (UM0070) and logged (ADM0060) |
+
+##### 4.1.6.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Employee | Per the API roles | Own records (owner = token `preferred_username`) |
+| Manager | Per the API roles | Own records plus direct reports by the current Manager Id (INT-04, no skip-level, D-63) |
+| Admin | Per the API roles | All EIMS employee master data; in AMS, LMS and SMS only the top-level employee's records for review and decision (D-58) |
+| Service identities | Per the internal API | As Part01 §9.1 |
+
+##### 4.1.6.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-UM-012, 013, 014; FR-CMN-015 |
+| BRD business / validation rules | BR-UM-04; BR-CMN-01, 08 |
+| BRD NFRs | NFR-03, NFR-SUP-02 |
+| UX | UX Journey Index navigation map; SCR-SH-00 |
+| Decisions | D-58, D-63, D-99, D-104, D-111, D-122, D-189 |
+| Related functions – depends on | EIMS0180 (INT-04 approver and approvees) |
+| Related functions – used by | Every module function (§n.n.n.5.8 "Authorization check per API"); UM0070; ADM0060 |
+
+##### 4.1.6.4 Navigation & prototype reference
+
+**Navigation:** None – backend process
+
+**Prototype:** None
+
+##### 4.1.6.5 Solution approach
+
+###### 4.1.6.5.1 Design description
+
+The [Check role and data scope on every request] function covers these activities:
+
+1. Route check at the gateway
+2. Operation and data-scope check in the service
+3. Menu as a convenience only
+
+**Route check at the gateway**
+
+1. The gateway route policy is derived from the "Roles" column of the anchor §7.1 API inventory: one rule per route (method and path template) listing the roles allowed (D-189). The policy is kept as configuration next to the gateway routes and regenerated when §7.1 changes; a route missing from the policy is refused.
+2. A role not listed gets 403 with the module's `<MOD>-ACC-002` body and the refusal is logged as `role-not-allowed` (ADM0060). Paths under `/internal/` are never routed from the browser (anchor §6.1).
+
+**Operation and data-scope check in the service**
+
+1. The service validates the token again (signature, issuer, own audience, expiry; Part01 §9.8) and checks the operation's roles from the token role claim – the gateway is a first filter, not the only check (Part01 §9.7).
+2. Data scope is applied in the query, so data outside the scope is never read: Employee – owner = `preferred_username`; Manager – owner in the manager's current approvees, read from EIMS at the moment of the request (INT-04, API-EIMS-25; no copy, D-147), so a manager change applies at once (FR-UM-014, D-104); Admin – all employees in EIMS, and in AMS, LMS and SMS only the records whose approver is the Admin, that is the top-level employee's (INT-04, D-58). No one approves their own records (BR-CMN-08).
+3. Out of scope or not found → the same neutral 404 `<MOD>-ACC-001` (D-99); the real reason is logged (ADM0060).
+4. Each module document designs the exact check of each operation in its §n.n.n.5.8; this function is the rule they follow.
+
+**Menu as a convenience only**
+
+1. The shell builds the menu from the role claim (SH0010, FR-UM-012); hiding an item never replaces the checks above (NFR-SUP-02).
+
+###### 4.1.6.5.2 Design notes
+
+1. **Role source.** The token role claim, issued by the identity provider (ADR-003); the EIMS role copy (D-131) is never used for an access decision.
+2. **Policy drift.** A test in the gateway pipeline compares the route policy with the §7.1 rows and the module contracts; every role × route combination is tested by direct call (NFR-SUP-02).
+
+###### 4.1.6.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  participant B as Browser
+  participant GW as API gateway
+  participant S as Module service
+  participant E as EIMS (INT-04)
+  participant DB as Module database
+  B->>GW: Request with session cookie
+  GW->>GW: Route policy for the role
+  alt Role not allowed
+    GW-->>B: 403 MOD-ACC-002
+  else Allowed
+    GW->>S: Request with access token and flow reference
+    S->>S: Validate token, check operation roles
+    opt Manager or Admin scope
+      S->>E: Approvees or approver (relayed token)
+      E-->>S: Ids
+    end
+    S->>DB: Query limited to the scope
+    alt Nothing in scope
+      S-->>B: 404 MOD-ACC-001 (neutral)
+    else Found
+      S-->>B: Data or result
+    end
+  end
+```
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | Browser → gateway | Request with cookie | – |
+| 2 | Gateway | Route policy from §7.1 roles | Not allowed: 403 `<MOD>-ACC-002` |
+| 3 | Gateway → service | Request with token | – |
+| 4 | Service | Token and operation roles | – |
+| 5 | Service → EIMS | Approvees or approver (Manager, Admin) | Ids in scope |
+| 6 | Service → database | Query limited to the scope | Nothing: neutral 404; otherwise the result |
+
+###### 4.1.6.5.4 Frontend
+
+Menu per role (SH0010); no-access page for refusals (UM0070).
+
+###### 4.1.6.5.5 Backend
+
+Gateway route policy (configuration); token, role and scope checks in the service template and each module operation.
+
+###### 4.1.6.5.6 Database
+
+None of its own – scope conditions in each module's queries.
+
+###### 4.1.6.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| BR-UM-04 – route not for the role | Gateway / service | `<MOD>-ACC-002` | 403 | "You don't have access to this page." |
+| BR-UM-04 – outside scope or missing | Service | `<MOD>-ACC-001` | 404 | "You don't have access to this page." |
+| – no or expired session | Gateway | GW-… session expired (§5.6) | 401 | "Your session has expired. Please sign in again." (FR-CMN-016) |
+
+###### 4.1.6.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | This function |
+| Sensitive fields | None added |
+| Masking (UI / API response) | Neutral response; role-shaped responses per module (e.g. BR-EIMS-10) |
+| Encryption (in transit / at rest / field-level) | TLS |
+| Logging rule | Refusals with the real reason (ADM0060) |
+| Threat review – TB-1 | S: stolen session – HttpOnly cookie and CSRF token (ADR-004) |
+| Threat review – TB-2 | E: route or record outside the role or scope – gateway policy plus service check in the query; S: call without a valid user – token validated again in the service |
+
+###### 4.1.6.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Every request | None | Module step `scope-applied` (module documents); refusals per ADM0060 | None |
+
+###### 4.1.6.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| UM0060-S01 | Manager reads a non-report | Negative | FR-UM-013 | M1 manages B, not C | C's data not returned; 404 neutral | API |
+| UM0060-S02 | Manager change | Positive | FR-UM-014 | B moved from M1 to M2 | M1 no longer sees B; M2 does, at once | Integration |
+| UM0060-S03 | Admin and attendance | Negative | D-58 | Admin requests a non-top-level employee's attendance | 404 neutral | API |
+| UM0060-S04 | Direct link for every role | Negative | NFR-SUP-02 | Every role × screen by direct link | Only allowed combinations return data | Security test |
+| UM0060-S05 | Gateway bypass attempt | Negative | Part01 §9.7 | Route policy wrongly open | Service still refuses by role | API |
+
+##### 4.1.6.6 Notes, issues & assumptions
+
+1. None.
+
+#### 4.1.7 UM0070 – Return the neutral no-access response and page (Module: UM, Approved)
+
+##### 4.1.7.1 Purpose, trigger and conditions
+
+A request outside the user's role or data scope shows a neutral page "You don't have access to this page." with a link to Home; no record data is shown and the page does not reveal whether the record exists (FR-UM-015, D-99).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | A 403 or 404 response with an ACC code to any page or action, for example from a saved link |
+| Pre-conditions | User signed in |
+| Post-conditions | No-access page shown in the content area; layout and menu usable; refusal logged (ADM0060) |
+
+##### 4.1.7.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Employee, Manager, Admin | See the page | – (no data shown) |
+
+##### 4.1.7.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-UM-015 |
+| BRD business / validation rules | BR-UM-04 |
+| BRD NFRs | NFR-03, NFR-SUP-02 |
+| UX | SCR-SH-00 (No access state) |
+| Decisions | D-99, D-105, D-124, D-189 |
+| Related functions – depends on | UM0060, ADM0060 |
+| Related functions – used by | SH0010 and every module screen (shared API client, anchor §6.5) |
+
+##### 4.1.7.4 Navigation & prototype reference
+
+**Navigation:** Any address → no-access page in the content area → Home (SCR-SH-03)
+
+**Prototype:** `docs/01-ux/mockups/html/scr-sh-00*.html` (mockup control "no access")
+
+##### 4.1.7.5 Solution approach
+
+###### 4.1.7.5.1 Design description
+
+The [Return the neutral no-access response and page] function covers these activities:
+
+1. Let the server decide
+2. Show the page
+
+**Let the server decide**
+
+1. The shell does not decide access by itself for an address it knows: every page loads its data first, so a page outside the role or scope is refused by the API, which logs the refusal (ADM0060, FR-UM-015). An address that matches no route shows the same page (no server call, nothing to log).
+
+**Show the page**
+
+1. The shared API client maps 403 and 404 with an ACC code to the no-access page (anchor §6.5): the text "You don't have access to this page." and a link to Home, in the content area with the layout and menu; the address stays as requested, so Back works. Nothing from the refused response is shown; the reference line is not shown (not a system error, ADM0050).
+
+###### 4.1.7.5.2 Design notes
+
+1. A 404 for a record that does not exist and one outside the scope look the same to the user by design (D-99).
+
+###### 4.1.7.5.3 Sequence & orchestration
+
+As UM0060 steps 2 and 6, then the shell shows the page.
+
+###### 4.1.7.5.4 Frontend
+
+| Item | Detail |
+| --- | --- |
+| Screen behaviour | No-access component (anchor §6.5) with the fixed text and Home link |
+| Client-side validation | None |
+| State handling | Nothing from the refused response kept |
+| Reusable components | No-access page, layout (SCR-SH-00) |
+
+###### 4.1.7.5.5 Backend
+
+None beyond UM0060 and ADM0060.
+
+###### 4.1.7.5.6 Database
+
+None.
+
+###### 4.1.7.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| FR-UM-015 | UI | `<MOD>-ACC-001`, `<MOD>-ACC-002` | 404, 403 | "You don't have access to this page." |
+
+###### 4.1.7.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | UM0060 |
+| Sensitive fields | None shown |
+| Masking (UI / API response) | Neutral body without record data |
+| Encryption (in transit / at rest / field-level) | TLS |
+| Logging rule | By the server (ADM0060) |
+| Threat review – TB-1 | I: record existence revealed – same page and body for missing and out-of-scope |
+
+###### 4.1.7.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| No-access page shown | None | ADM0060 `refused` record by the server | None |
+
+###### 4.1.7.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| UM0070-S01 | Employee opens SCR-EIMS-02 link | Positive | FR-UM-015 | Saved Admin link | No-access page, Home link, no employee data; refusal logged | End-to-end |
+| UM0070-S02 | Missing vs out of scope | Positive | D-99 | One missing id, one other employee's id | Identical page and response | API |
+| UM0070-S03 | Unknown address | Edge | – | Address matches no route | Same page | UI |
+
+##### 4.1.7.6 Notes, issues & assumptions
+
+1. None.
