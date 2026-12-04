@@ -14,13 +14,14 @@ Date: December 2026
 | --- | --- | --- | --- | --- |
 | 1.0 | 0.1 | 04-Dec-2026 | Rajesh Verma | First draft of §1–§2, based on PMS-BRD-M3-LMS v1.0 (D-107), PMS-HLD-Part03-Datamodel v1.0 rev 0.7, PMS-HLD-Part02-M3-LMS-Functional v1.0 rev 0.8 and the AMS and EIMS data models as pattern; LMS data-model design answers of 4 Dec 2026 – leave days as a generated column, overlap backstop as an exclusion constraint, no further index, three reviews (D-170) |
 | 1.0 | 0.2 | 04-Dec-2026 | Rajesh Verma | §3.1 LEAVE_REQUEST drafted: 18 columns with generated days, request date and submission time, exclusion constraint against overlapping Submitted or Approved requests, type, status, date-order, decision-field, remarks and is_active checks, no further index, classification (D-171) |
+| 1.0 | 0.3 | 04-Dec-2026 | Rajesh Verma | §3.2 audit list, §4 ER diagram, §5 volumetrics, §6 sample data (submit, overlap refused, reject, fix and approve, cancel), open items (none) and items brought forward drafted; all sections reviewed (D-172) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§2 approved (D-170); §3.1 LEAVE_REQUEST approved (D-171) |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§2 approved (D-170); §3.1 LEAVE_REQUEST approved (D-171) |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§2 approved (D-170); §3.1 LEAVE_REQUEST approved (D-171); audit list and §4–§6 approved, all sections reviewed (D-172) – final approval with the HLD set at the Stage 3 gate |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§2 approved (D-170); §3.1 LEAVE_REQUEST approved (D-171); audit list and §4–§6 approved, all sections reviewed (D-172) – final approval with the HLD set at the Stage 3 gate |
 | Data / DB lead | | | |
 | Dev lead | | | |
 
@@ -128,7 +129,7 @@ Rules left to the service, because they need today's date, another service or th
 4. **Concurrency.** Commands lock the row and compare row_version (LMS-CON-001); two overlapping submissions of one employee race on the exclusion constraint, and the loser gets LMS-VAL-006 (D-164).
 5. **Not stored.** The approver of a waiting request (resolved at read time), the employee's name, "Also away", tiles, month and year splits and counts – all derived when read.
 
-### 3.2 Audit list (AUDIT_ENTRY, anchor §2.5) (Draft)
+### 3.2 Audit list (AUDIT_ENTRY, anchor §2.5) (Approved)
 
 AUDIT_ENTRY is defined in the anchor §2.5 and not repeated. LMS writes the entries below in the same local transaction as the change, one per changed field; `process` is the API id of the function, `changed_by` the acting Employee Id or Admin user name, `changed_at` the time of the change (as the AMS and EIMS lists, D-160, D-140).
 

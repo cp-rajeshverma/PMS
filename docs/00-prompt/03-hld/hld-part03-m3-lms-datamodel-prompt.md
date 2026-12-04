@@ -4,9 +4,9 @@
 | --- | --- |
 | Document | docs/03-hld/PMS-HLD-Part03-M3-LMS-Datamodel.md |
 | Template | templates/03-hld/hld-part03-module-datamodel-template.md |
-| Used | – |
-| Outcome | – |
-| Status | Ready – run after PMS-HLD-Part02-M3-LMS-Functional is reviewed |
+| Used | 4 Dec 2026 |
+| Outcome | PMS-HLD-Part03-M3-LMS-Datamodel v1.0 rev 0.3, all sections reviewed (D-170 to D-172): LEAVE_REQUEST (18 columns, generated days, request_date and submitted_at, `ex_leave_request_no_overlap` with `btree_gist`, type, status, date-order, decision-field, remarks and is_active checks, no further index), LMS audit list, ER, volumetrics, sample data; Part03 anchor rev 0.8; LMS Part02 unchanged; no new ADR |
+| Status | Used – final approval at the Stage 3 gate |
 
 ## Prompt
 
