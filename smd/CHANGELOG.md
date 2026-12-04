@@ -1,5 +1,14 @@
 # SMD changelog
 
+## 2026-12-05 00:45 IST – refresh (HLD Part02 SUP functional design and Part03 SUP data model all sections approved; all 14 HLD documents written)
+
+- Refreshed from commit `089cdfa` (16 commits since `a35b68b`: `3e13ce4` to `089cdfa`, including the previous dashboard refresh and its usage log); clean working tree.
+- **Stage 3 Solution Design In Progress, 65% → 75%**: PMS-HLD-Part02-M5-SUP-Functional drafted and reviewed in five reviews (D-187 to D-191), now v1.0 rev 0.6 – 19 supporting functions on a need basis (audit log, activity log and flow reference; user accounts through the identity provider's admin interface; sign-in, passwords and session at the identity provider and the gateway), identity-provider admin operations API-UM-01 to 07, gateway session endpoints API-AUTH-01 to 06, six gateway error codes; HLD Part02 anchor rev 0.10. PMS-HLD-Part03-M5-SUP-Datamodel drafted and reviewed in three reviews (D-192 to D-194), v1.0 rev 0.3 – no new table, read-only audit role, audit estimate per database; HLD Part03 anchor rev 0.10; SMS data model rev 0.6. Steps S3.2 and S3.3 completed (final approval at the gate).
+- Health **Green** (unchanged): no Critical or High findings open; Stage 3 within its planned dates (to 11 Dec 2026); set consistency check, 12 standards, mind maps and the gate remain.
+- Findings: OI-P02-01 (account consistency) and OI-P03M4-01 (audit roll-up) closed; OI-P02M5-01 (message wording) and OI-P02M5-02 (identity-provider checks at build start) added, both Low. New reviews RV-24, RV-25.
+- Data: 62 artifacts (46 approved, 14 in review, 2 superseded placeholders), 200 decisions / ADRs (+8), 56 open items / findings (26 open), 25 reviews (+2), 8 risks, 100 linked repository files (+2).
+- Warnings: the HLD Part02 anchor coverage rows still show module documents as planned; the SUP threat-review boundary wording – both for the set consistency check; Stage 7 step S7.2 still names the former cloud target.
+
 ## 2026-12-04 19:45 IST – refresh (HLD Part02 SMS module document and Part03 SMS module data model all sections approved)
 
 - Refreshed from commit `a35b68b` (16 commits since `93741e1`: `771567d` to `a35b68b`, including the previous dashboard refresh and its usage log); clean working tree.
