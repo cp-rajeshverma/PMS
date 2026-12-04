@@ -13,13 +13,14 @@ Date: December 2026
 | Version | Revision | Date | Author | Change remark |
 | --- | --- | --- | --- | --- |
 | 1.0 | 0.1 | 05-Dec-2026 | Rajesh Verma | First draft of §1–§3, based on the approved BRD set v1.0 (D-107), PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.5 (D-187 to D-191), the Part03 anchor v1.0 rev 0.9, PMS-HLD-Part01 v1.0 rev 0.9 and the EIMS, AMS, LMS and SMS data-model documents as pattern; SUP data-model answers of 5 Dec 2026 – no new PMS entity, read-only audit role defined here and referenced in the anchor §2.3, OI-P03M4-01 closed here, review grouping (D-192) |
+| 1.0 | 0.2 | 05-Dec-2026 | Rajesh Verma | §4 drafted per group – identity-provider store described as a provided capability (items, link by Employee Id, backup, seed) and gateway sessions in memory; Notification, Reference & master data and Document Phase 2; Audit & activity log – AUDIT_ENTRY by reference, USER_ACCOUNT record type, read-only role `audit_reader`, activity-log record mapped to the BRD entry; Integration & messaging by reference to the AMS and SMS tables; §5 ER view with stubs (D-193) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 05-Dec-2026 | §1–§3 approved (D-192) |
-| Product owner | Rajesh Verma | 05-Dec-2026 | §1–§3 approved (D-192) |
+| Architect | Rajesh Verma (Enterprise Architect) | 05-Dec-2026 | §1–§3 approved (D-192); §4–§5 approved (D-193) |
+| Product owner | Rajesh Verma | 05-Dec-2026 | §1–§3 approved (D-192); §4–§5 approved (D-193) |
 | Data / DB lead | | | |
 | Security lead | | | |
 | Dev lead | | | |
@@ -67,3 +68,117 @@ Reading rules:
 | Reference & master data | No – Phase 2 (D-57, D-97) | Statuses and types as check constraints (anchor §2.3); fixed values as deployment settings (PMS-HLD-Part02-M5-SUP §5.5); employee master data in EIMS | None (§4.4) | – | – |
 | Document | No – Phase 2 (D-57) | – | None (§4.5) | – | – |
 | Integration & messaging | Yes | OUTBOX_EVENT and JOB_LOCK (ams), PROCESSED_EVENT, ATTENDANCE_APPLIED_VERSION and JOB_LOCK (sms) – each in the service that needs it, defined in its module document; no interface log table (activity log instead) | None new – by reference (§4.6) | AMS, SMS | AMS, SMS |
+
+## 4. Database design
+
+### 4.1 User & access management
+
+**Provided by the identity provider – not modelled here** (ADR-003, Part03 anchor §2.2). PMS defines no table for users, roles, credentials or sessions; the identity provider keeps them in its own database (one per environment, Part01 §9.2, §12). What it holds and how PMS relies on it:
+
+| Item held by the identity provider | Key / link to PMS | Mastered by | Changed by | Classification | Notes |
+| --- | --- | --- | --- | --- | --- |
+| User account | User name = Employee Id (stored in lower case, sign-in not case-sensitive) or `pmsadmin`; internal account id used only inside INT-08 calls | Identity provider | EIMS through INT-08 (UM0010, UM0040); IT operations for `pmsadmin` (UM0020) | Internal | Never deleted; user name never reused (FR-UM-003) |
+| Role (one of EMPLOYEE, MANAGER, ADMIN) | On the account; issued as the token role claim | Identity provider (authority) | EIMS through INT-08 (UM0010, UM0050) | Internal | EIMS keeps a copy on EMPLOYEE for the directory and rules, never for access (D-131, D-141, D-189) |
+| Credential (own or temporary password) | On the account | Identity provider | User (AUTH0020, AUTH0030); EIMS (UM0010, UM0030 – temporary) | Secret – hashed only, never readable (ADR-003, NFR-SUP-01) | Temporary flag = change required at next sign-in; no expiry (FR-AUTH-013) |
+| Enabled state | On the account | Identity provider | EIMS (UM0010 take-over, UM0040) | Internal | Disabled = inactive employee (BR-CMN-06) |
+| Failed-attempt count and lock | On the account | Identity provider | Sign-in (AUTH0010); EIMS clears it (UM0030) | Internal | 5 failures → 15 minutes (BR-AUTH-01) |
+| Identity-provider sessions | Session id (`sid` in tokens) | Identity provider | Sign-in, log out, limits, admin "end all sessions" | Secret (session secrets) | 30 minutes idle, 10 hours absolute (D-111) |
+| Security events (user and admin) | User name, session id, time | Identity provider | Recorded automatically (AUTH0060) | Internal – no passwords, admin events without request bodies | 90 days, also forwarded to the log store (D-190) |
+| Realm settings, clients, policies | – | Realm configuration as code (Part01 §9.2) | Pipeline at installation and release | Client secrets in the secret store | Deployment settings (PMS-HLD-Part02-M5-SUP §5.5) |
+
+**Link to EIMS.** The Employee Id is the only key shared between the identity provider and PMS; there is no foreign key across the two stores (Part03 anchor §2.3). EIMS writes the account change and its USER_ACCOUNT audit entries in one local transaction around the INT-08 call (D-132 to D-134).
+
+**Backup and restore.** The identity provider's database is in the environment's database server and is backed up with the others: daily logical backup, RPO 24 h, RTO 8 h (Part01 §12, D-112). A restore of eims or of the identity-provider database may leave accounts and employees out of step (accounts above the restored Employee Id counter): the compare-and-repair procedure is OI-P02M1-01 (docs/04-standards/database-and-data, planned), reference only.
+
+**Installation seed.** The realm configuration creates the realm roles EMPLOYEE, MANAGER and ADMIN, the clients and the `pmsadmin` account with a temporary initial password from the secret store (UM0020, Part03 anchor §8). In Dev and QA the seed job creates about 20 synthetic accounts through the identity-provider admin interface together with the employees (Part01 §13); in Production employees and accounts are created only by onboarding (D-104).
+
+**Gateway sessions (AUTH, ADR-004).** **Kept in gateway memory – not modelled here.** Each gateway instance holds its own sessions: session id (the random cookie value), Employee Id or `pmsadmin`, identity-provider session id, the access, refresh and ID tokens, the CSRF token, sign-in time and last request time. Classification: Secret (tokens and session secrets); never logged or written to disk; ended by the idle and absolute limits, log out or back-channel logout (AUTH0040, AUTH0050); lost on a gateway restart (users sign in again); session affinity at the edge sends a browser to the instance that holds its session (D-110 (6)). A shared session store is Future; it would then be modelled here with its keys, expiry and classification.
+
+### 4.2 Notification
+
+**Not applicable in the POC – Phase 2 (C-05, D-57).** No notification template, rule or transaction table.
+
+### 4.3 Audit & activity log
+
+**AUDIT_ENTRY – defined in the anchor §2.5, not repeated here.** One table in each service database, written in the same local transaction as the change (ADM0010). SUP-related record type:
+
+| Record type | Database | Written by | Fields audited | Notes |
+| --- | --- | --- | --- | --- |
+| USER_ACCOUNT | eims | EIMS0020 (with UM0010), EIMS0040 (with UM0050), EIMS0050 (with UM0040), EIMS0060 (with UM0030) | `created` (with the role), `role`, `enabled`, `password-reset` (no old or new value) | record_id = Employee Id; never a password (FR-ADM-104); listed in PMS-HLD-Part03-M1-EIMS audit list |
+
+**Read-only audit role (ADM0020, D-188, D-192).**
+
+| Item | Definition |
+| --- | --- |
+| Name | `audit_reader` – one in each service database (eims, ams, lms, sms) |
+| Rights | SELECT on `audit_entry` only; no other table, no write right, no schema rights |
+| Login | The role itself has no login; IT operations' named database accounts are granted it in Production by the operations procedure of ADM0020, with credentials in the platform secret store (Part01 §9.10) |
+| Created by | Each service's migrations, with the schema-owner user (Part03 anchor §8) |
+| Used by | ADM0020 history extract only; every extraction recorded in the IT operations request record |
+| Index used | `ix_audit_entry_record (record_type, record_id, changed_at)` (anchor §2.5) |
+
+**Activity log – a log record in the log store, not an entity.** The standard log record of Part01 §10.3 (timestamp, level, service, environment, correlation_id = flow reference, trace ids, user_id, event_type, message, business keys, error code, module, operation, process, result, duration_ms) is written by every service and the gateway (ADM0030) and kept in the log store of the logging platform: 90 days in Production, 14 days in Dev and QA (FR-ADM-116, Part01 §10.8). Fields are allow-listed – ids, statuses, codes, counts, outcomes; never request bodies, sensitive attributes, wage rates, amounts, remarks, passwords, tokens or cookies (FR-ADM-115, BR-ADM-02). The BRD's activity log entry (PMS-BRD-M5-SUP §11.3) maps to it: flow reference → correlation_id; module, operation, process → module, operation, process; stage → event_type; result and reason → result and error code; duration → duration_ms; user → user_id; logged at → timestamp.
+
+**Security records.** Identity-provider events (AUTH0060) and gateway session records (`session-start`, `session-end`, `back-channel-logout`, `refused`) are log records of the same store, 90 days in Production (Part01 §10.2).
+
+### 4.4 Reference & master data
+
+**Not applicable in the POC – Phase 2 (D-57, D-97).** No lookup, configuration-parameter or calendar table: statuses and types are check constraints (anchor §2.3); fixed business values are deployment settings (PMS-HLD-Part02-M5-SUP §5.5); employee master data is EIMS (PMS-HLD-Part03-M1-EIMS).
+
+### 4.5 Document
+
+**Not applicable in the POC – Phase 2 (D-57).** No document table.
+
+### 4.6 Integration & messaging
+
+**Provided by the module documents – not modelled here.** Each service holds its own copy of the tables it needs; there is no shared integration database.
+
+| Table | Service / database | Purpose | Defined in |
+| --- | --- | --- | --- |
+| OUTBOX_EVENT | AMS / ams | Events written with the status change, published by the relay (ADR-006) | PMS-HLD-Part03-M2-AMS §3.2 |
+| JOB_LOCK | AMS / ams; SMS / sms | One active relay or job run at a time (lease) | PMS-HLD-Part03-M2-AMS §3.3; PMS-HLD-Part03-M4-SMS §3.6 |
+| PROCESSED_EVENT | SMS / sms | Idempotent consumer – one row per consumed event id | PMS-HLD-Part03-M4-SMS §3.3 |
+| ATTENDANCE_APPLIED_VERSION | SMS / sms | Ordering rule per attendance | PMS-HLD-Part03-M4-SMS §3.2 |
+| RECONCILIATION_RUN, RECONCILIATION_MISMATCH | SMS / sms | Job run log and mismatches (instead of a generic job-run log) | PMS-HLD-Part03-M4-SMS §3.4, §3.5 |
+| Interface log | – | Not needed – the activity log records every call, event and job step with the flow reference (ADM0030) | – |
+
+## 5. ER diagram
+
+Supporting data and its links; entities of functional modules and provided stores are shown as stubs with their key only.
+
+```mermaid
+erDiagram
+  IDP_USER_ACCOUNT ||--o| EMPLOYEE : "user name equals employee_id"
+  IDP_USER_ACCOUNT ||--o{ IDP_SESSION : "has"
+  IDP_USER_ACCOUNT ||--o{ IDP_SECURITY_EVENT : "is subject of"
+  IDP_SESSION ||--o| GATEWAY_SESSION : "backs"
+  EMPLOYEE ||--o{ AUDIT_ENTRY : "changes recorded as EMPLOYEE and USER_ACCOUNT"
+  IDP_USER_ACCOUNT {
+    string user_name "Employee Id or pmsadmin - identity provider"
+  }
+  EMPLOYEE {
+    string employee_id "stub - eims"
+  }
+  IDP_SESSION {
+    string sid "identity provider"
+  }
+  IDP_SECURITY_EVENT {
+    string event_type "identity provider - 90 days"
+  }
+  GATEWAY_SESSION {
+    string session_id "gateway memory"
+  }
+  AUDIT_ENTRY {
+    string record_id "anchor section 2.5 - eims"
+  }
+```
+
+**Text version of the diagram**
+
+| Entity | Related entity | Relationship (verb) | Cardinality | Same / cross-service |
+| --- | --- | --- | --- | --- |
+| User account (identity provider) | EMPLOYEE (eims) | User name equals `employee_id`; the `pmsadmin` account has no employee | 1 : 0..1 | Cross-store, no foreign key (anchor §2.3) |
+| User account | Identity-provider session | Has | 1 : 0..n (several sessions allowed, FR-AUTH-021) | Same (identity provider) |
+| User account | Security event | Is subject of | 1 : 0..n | Same (identity provider); also in the log store |
+| Identity-provider session | Gateway session | Backs | 1 : 0..1 | Cross-component (`sid` held in gateway memory) |
+| EMPLOYEE | AUDIT_ENTRY | Changes recorded with record_type EMPLOYEE or USER_ACCOUNT and record_id = employee_id | 1 : 0..n | Same (eims), no foreign key (anchor §2.5) |

@@ -17,13 +17,14 @@ Date: December 2026
 | 1.0 | 0.3 | 04-Dec-2026 | Rajesh Verma | §4.1 drafted: overview and requirement map, role catalogue, INT-08 operations API-UM-01 to 07 named by role; UM0010 create or take over; UM0020 `pmsadmin` from the realm configuration with a temporary initial password from the secret store; UM0030 to UM0050 identity-provider steps with end of all sessions; UM0060 gateway route policy from the anchor §7.1 roles plus service checks in the query; UM0070 no-access page decided by the server (D-189) |
 | 1.0 | 0.4 | 04-Dec-2026 | Rajesh Verma | §4.2 drafted: responsibility matrix, user categories, identity-provider parameters, gateway session endpoints API-AUTH-01 to 06; AUTH0010 sign-in with the BR-AUTH-02 message order; AUTH0020 set password as a required step; AUTH0030 change password on one identity-provider page with the current password through the PMS identity-provider extension; AUTH0040 idle and absolute limits ending the gateway and identity-provider session, back-channel logout relayed between gateway instances; AUTH0050 log out; AUTH0060 events in the identity-provider store and the log store, 90 days (D-190) |
 | 1.0 | 0.5 | 05-Dec-2026 | Rajesh Verma | §4.3 NM and §4.4 DM Phase 2 stubs; §5 NFR summary, API inventory (API-UM-01 to 07, API-AUTH-01 to 06), no events or jobs, deployment settings, error catalogue with six GW codes and no SUP codes; §6 future scope, open items OI-P02M5-01 and 02, requirements handed to PMS-HLD-Part03-M5-SUP, items brought forward (a) to (f) and OI-P02-01; all sections drafted (D-191) |
+| 1.0 | 0.6 | 05-Dec-2026 | Rajesh Verma | Correction found while modelling the data: USER_ACCOUNT `created` audit entry holds the role only (no enabled value), as the EIMS audit list (PMS-HLD-Part03-M1-EIMS, D-144) – UM0010 database and audit cells (D-193) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§2 approved (D-187); §3 ADM0010–ADM0060 approved (D-188); §4.1 UM0010–UM0070 approved (D-189); §4.2 AUTH0010–AUTH0060 approved (05-Dec-2026, D-190); §4.3–§6 approved, all sections reviewed (D-191) – final approval with the HLD set at the Stage 3 gate |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§2 approved (D-187); §3 ADM0010–ADM0060 approved (D-188); §4.1 UM0010–UM0070 approved (D-189); §4.2 AUTH0010–AUTH0060 approved (05-Dec-2026, D-190); §4.3–§6 approved, all sections reviewed (D-191) – final approval with the HLD set at the Stage 3 gate |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§2 approved (D-187); §3 ADM0010–ADM0060 approved (D-188); §4.1 UM0010–UM0070 approved (D-189); §4.2 AUTH0010–AUTH0060 approved (05-Dec-2026, D-190); §4.3–§6 approved, all sections reviewed (D-191); audit cells corrected (D-193) – final approval with the HLD set at the Stage 3 gate |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§2 approved (D-187); §3 ADM0010–ADM0060 approved (D-188); §4.1 UM0010–UM0070 approved (D-189); §4.2 AUTH0010–AUTH0060 approved (05-Dec-2026, D-190); §4.3–§6 approved, all sections reviewed (D-191); audit cells corrected (D-193) – final approval with the HLD set at the Stage 3 gate |
 | Business analyst | | | |
 | Security lead | | | |
 | Dev lead | | | |
@@ -198,7 +199,7 @@ The [Write audit log entries for every data change] function covers these activi
 1. The entries are inserted in the same local transaction as the change (D-110 (12)); if an insert fails, the whole change is rolled back and the caller gets the module's SYS error with the flow reference – there is never a change without its audit.
 2. `changed_at` is the change time of the record (UTC); `changed_by` is the token's `preferred_username` (Employee Id or the Admin user name), the event envelope's actor for event-driven changes, or `SYSTEM` for jobs (FR-ADM-102, anchor §6.2); `process` is the API id, the job id or the event type (anchor §6.4).
 3. Values are written as text in their API format: ISO dates and times, amounts with 2 decimals, upper-case codes. Sensitive values are kept in full and protected like the record (FR-ADM-104, Part03 anchor §6).
-4. Passwords and temporary passwords are never written. A user-account change through EIMS is written as record type USER_ACCOUNT with the Employee Id as record id: `created`, `role`, `enabled` and `password-reset` – the last without old or new value (FR-ADM-104, D-132 to D-134).
+4. Passwords and temporary passwords are never written. A user-account change through EIMS is written as record type USER_ACCOUNT with the Employee Id as record id: `created` (with the role), `role`, `enabled` and `password-reset` – the last without old or new value (FR-ADM-104, D-132 to D-134).
 
 **Keep the entries unchanged**
 
@@ -1201,7 +1202,7 @@ Calls API-UM-01 to API-UM-07 (table in §4.1.0) from the EIMS service; no PMS AP
 | Entity | Operation (C / R / U / soft-D) | Purpose in this function |
 | --- | --- | --- |
 | User account (identity provider, not a PMS entity) | C, R, U | Account, role, credential, enabled, lock, sessions |
-| AUDIT_ENTRY (eims) | C (by EIMS0020) | USER_ACCOUNT `created` with role and enabled, no password (ADM0010) |
+| AUDIT_ENTRY (eims) | C (by EIMS0020) | USER_ACCOUNT `created` with the role, no password (ADM0010) |
 
 ###### 4.1.1.5.7 Validation & error handling
 
@@ -1225,7 +1226,7 @@ Calls API-UM-01 to API-UM-07 (table in §4.1.0) from the EIMS service; no PMS AP
 
 | Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
 | --- | --- | --- | --- |
-| Account created or taken over | None (C-05); the Admin passes the temporary password outside PMS (D-104) | EIMS0020 steps `account-created` or `account-taken-over`, or `account-failed` (D-132); identity-provider admin event (AUTH0060) | USER_ACCOUNT `created` (role, enabled) by EIMS0020 |
+| Account created or taken over | None (C-05); the Admin passes the temporary password outside PMS (D-104) | EIMS0020 steps `account-created` or `account-taken-over`, or `account-failed` (D-132); identity-provider admin event (AUTH0060) | USER_ACCOUNT `created` with the role by EIMS0020 |
 
 ###### 4.1.1.5.10 Scenarios
 
