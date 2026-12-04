@@ -16,13 +16,14 @@ Date: December 2026
 | 1.0 | 0.2 | 04-Dec-2026 | Rajesh Verma | §3 drafted: coverage of the audited record types; ADM0010 audit writer in the service template with a contract test (no shared library); ADM0020 history extract as an operations procedure with a read-only audit role and a protected CSV; ADM0030 activity log by allow-list, no new trust boundary for log shipping; ADM0040 flow reference always created by the gateway (browser value ignored), carried on calls and events, created for jobs and missing references, sign-in linked by session id; ADM0050 reference line in system errors (OI-P02M5-01 for the no-response case); ADM0060 refused requests with the real reason; §3.2 master data Phase 2 (D-188) |
 | 1.0 | 0.3 | 04-Dec-2026 | Rajesh Verma | §4.1 drafted: overview and requirement map, role catalogue, INT-08 operations API-UM-01 to 07 named by role; UM0010 create or take over; UM0020 `pmsadmin` from the realm configuration with a temporary initial password from the secret store; UM0030 to UM0050 identity-provider steps with end of all sessions; UM0060 gateway route policy from the anchor §7.1 roles plus service checks in the query; UM0070 no-access page decided by the server (D-189) |
 | 1.0 | 0.4 | 04-Dec-2026 | Rajesh Verma | §4.2 drafted: responsibility matrix, user categories, identity-provider parameters, gateway session endpoints API-AUTH-01 to 06; AUTH0010 sign-in with the BR-AUTH-02 message order; AUTH0020 set password as a required step; AUTH0030 change password on one identity-provider page with the current password through the PMS identity-provider extension; AUTH0040 idle and absolute limits ending the gateway and identity-provider session, back-channel logout relayed between gateway instances; AUTH0050 log out; AUTH0060 events in the identity-provider store and the log store, 90 days (D-190) |
+| 1.0 | 0.5 | 05-Dec-2026 | Rajesh Verma | §4.3 NM and §4.4 DM Phase 2 stubs; §5 NFR summary, API inventory (API-UM-01 to 07, API-AUTH-01 to 06), no events or jobs, deployment settings, error catalogue with six GW codes and no SUP codes; §6 future scope, open items OI-P02M5-01 and 02, requirements handed to PMS-HLD-Part03-M5-SUP, items brought forward (a) to (f) and OI-P02-01; all sections drafted (D-191) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§2 approved (D-187); §3 ADM0010–ADM0060 approved (D-188); §4.1 UM0010–UM0070 approved (D-189); §4.2 AUTH0010–AUTH0060 approved (05-Dec-2026, D-190) |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§2 approved (D-187); §3 ADM0010–ADM0060 approved (D-188); §4.1 UM0010–UM0070 approved (D-189); §4.2 AUTH0010–AUTH0060 approved (05-Dec-2026, D-190) |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§2 approved (D-187); §3 ADM0010–ADM0060 approved (D-188); §4.1 UM0010–UM0070 approved (D-189); §4.2 AUTH0010–AUTH0060 approved (05-Dec-2026, D-190); §4.3–§6 approved, all sections reviewed (D-191) – final approval with the HLD set at the Stage 3 gate |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§2 approved (D-187); §3 ADM0010–ADM0060 approved (D-188); §4.1 UM0010–UM0070 approved (D-189); §4.2 AUTH0010–AUTH0060 approved (05-Dec-2026, D-190); §4.3–§6 approved, all sections reviewed (D-191) – final approval with the HLD set at the Stage 3 gate |
 | Business analyst | | | |
 | Security lead | | | |
 | Dev lead | | | |
@@ -763,7 +764,7 @@ When a system error is shown to a user, the message includes "Reference: <flow r
 | Item | Detail |
 | --- | --- |
 | Delivery phase | POC |
-| Trigger | A response with a SYS error (500 or 503) or a gateway error GW-… of the system kind (§5.6), on any screen or dashboard card |
+| Trigger | A response with a SYS error (500 or 503) or a gateway system error GW-SYS-001 or GW-SYS-002 (§5.6), on any screen or dashboard card |
 | Pre-conditions | The response carries `flowRef` in its body or `X-Flow-Ref` in its header |
 | Post-conditions | Error panel or message with Retry and "Reference: <flow reference>"; the menu stays usable |
 
@@ -1849,7 +1850,7 @@ None of its own – scope conditions in each module's queries.
 | --- | --- | --- | --- | --- |
 | BR-UM-04 – route not for the role | Gateway / service | `<MOD>-ACC-002` | 403 | "You don't have access to this page." |
 | BR-UM-04 – outside scope or missing | Service | `<MOD>-ACC-001` | 404 | "You don't have access to this page." |
-| – no or expired session | Gateway | GW-… session expired (§5.6) | 401 | "Your session has expired. Please sign in again." (FR-CMN-016) |
+| – no or expired session | Gateway | GW-ACC-001 | 401 | "Your session has expired. Please sign in again." (FR-CMN-016) |
 
 ###### 4.1.6.5.8 Security & data privacy
 
@@ -2093,7 +2094,7 @@ The [Sign in] function covers these activities:
 **Start the flow at the gateway**
 
 1. The shell, on 401 or with no session, navigates the browser to [API-AUTH-01 : GET /api/auth/v1/login?reason={expired} (Purpose : start the authorization code flow and redirect to the sign-in page)]; the gateway creates the PKCE verifier and state and redirects to the identity provider's sign-in page. `reason=expired` makes the page show "Your session has expired. Please sign in again." (FR-CMN-016, AUTH0040); without it the page shows no message (after log out, FR-AUTH-023).
-2. If the identity provider cannot be reached, the gateway shows its own unavailable page "PMS is unavailable right now. Please try again shortly." (FR-AUTH-008, GW system code §5.6); no attempt is counted.
+2. If the identity provider cannot be reached, the gateway shows its own unavailable page "PMS is unavailable right now. Please try again shortly." (FR-AUTH-008, GW-SYS-001); no attempt is counted.
 
 **Check the credentials at the identity provider**
 
@@ -2177,7 +2178,7 @@ API-AUTH-01, 02, 03 at the gateway; identity-provider sign-in step.
 | BR-AUTH-02 – wrong or unknown | Identity provider | – | – | "Employee Id or password is incorrect. Please try again." |
 | BR-AUTH-01 – locked | Identity provider | – | – | "Too many failed attempts. Your account is locked for 15 minutes." |
 | BR-CMN-06 – inactive, correct password | Identity provider | – | – | "Your account is inactive. Contact your PMS administrator." |
-| FR-AUTH-008 – identity provider unreachable | Gateway | GW system code (§5.6) | 503 | "PMS is unavailable right now. Please try again shortly." |
+| FR-AUTH-008 – identity provider unreachable | Gateway | GW-SYS-001 | 503 | "PMS is unavailable right now. Please try again shortly." |
 
 ###### 4.2.4.5.8 Security & data privacy
 
@@ -2544,7 +2545,7 @@ The [End the session after 30 minutes idle or at the absolute limit] function co
 
 **Next request after the end**
 
-1. The gateway answers 401 with the session-expired code (§5.6); the shell navigates to API-AUTH-01 with `reason=expired` for a time limit, so the sign-in page shows "Your session has expired. Please sign in again."; unsaved entries are lost; no warning before the timeout (Future).
+1. The gateway answers 401 with GW-ACC-001; the shell navigates to API-AUTH-01 with `reason=expired` for a time limit, so the sign-in page shows "Your session has expired. Please sign in again."; unsaved entries are lost; no warning before the timeout (Future).
 2. Sessions are held in gateway memory with session affinity at the edge (ADR-004, D-110 (6)); a gateway restart ends its sessions, and users sign in again (handed to PMS-HLD-Part03-M5-SUP).
 
 ###### 4.2.7.5.2 Design notes
@@ -2601,7 +2602,7 @@ Gateway session limits; API-AUTH-06; logout call to the identity provider.
 
 | Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
 | --- | --- | --- | --- | --- |
-| BR-AUTH-04 – session ended | Gateway | GW session-expired code (§5.6) | 401 | "Your session has expired. Please sign in again." |
+| BR-AUTH-04 – session ended | Gateway | GW-ACC-001 | 401 | "Your session has expired. Please sign in again." |
 | – invalid logout token | Gateway | – (WARN `logout-token-invalid`) | 400 | – |
 
 ###### 4.2.7.5.8 Security & data privacy
@@ -2716,7 +2717,7 @@ API-AUTH-05 at the gateway.
 
 | Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
 | --- | --- | --- | --- | --- |
-| – CSRF token missing | Gateway | GW CSRF code (§5.6) | 403 | Generic message with reference |
+| – CSRF token missing | Gateway | GW-ACC-002 | 403 | Generic message with reference |
 
 ###### 4.2.8.5.8 Security & data privacy
 
@@ -2864,3 +2865,162 @@ Identity-provider event configuration and listener; collector.
 ##### 4.2.9.6 Notes, issues & assumptions
 
 1. Event store sizing (about 100 users) is part of PMS-HLD-Part03-M5-SUP (identity-provider store, need basis).
+
+### 4.3 Notification management
+
+#### 4.3.0 Overview
+
+Need-basis result: **Not applicable in the POC – Phase 2 (C-05, D-57).** PMS sends no email or SMS. Users are guided in the application by dashboard to-do items, the approvals inbox and list statuses (anchor §6.4, XF-05); the in-app items of the module BRDs §10 (NOT-EIMS, NOT-AMS, NOT-LMS, NOT-SMS) are designed in the module documents as tiles, to-do items and inbox items. The temporary password is passed on by the Admin outside PMS (D-104). Operational alerts to IT operations (Part01 §10.7) are not business notifications.
+
+| NOT id | Notification type | Trigger (event / schedule) | Mode (real-time / batch) | Recipients | In-app | Email | Template id |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| – | None in the POC (channels, templates, preferences, reminders, escalation – Phase 2) | – | – | – | – | – | – |
+
+#### 4.3.1 NM0010 – Notification engine (Module: NM, Deferred)
+
+Phase 2 (C-05, D-57) – not designed in this phase.
+
+#### 4.3.2 NM0020 – Notification bell & history (Module: NM, Deferred)
+
+Phase 2 – not designed in this phase.
+
+#### 4.3.3 NM0030 – Manage notification rules & templates (Module: NM, Deferred)
+
+Phase 2 – not designed in this phase.
+
+### 4.4 Document management
+
+#### 4.4.1 DM0010 – Manage document (Module: DM, Deferred)
+
+Need-basis result: **Not applicable in the POC – Phase 2 (D-57).** No module stores attachments or documents (PMS-BRD-M1-EIMS to M4-SMS); file types, size, malware scanning, storage and retention are Phase 2.
+
+## 5. NFR summary & inventories
+
+### 5.1 NFR summary
+
+| Seq | NFR id | Category | Requirement | Design approach | Applicable function(s) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | NFR-01 | Performance | Sign-in and password pages within the page-load target | Identity-provider pages served from the same host; no PMS call during sign-in; one `/session` read after it | AUTH0010 to AUTH0030 |
+| 2 | NFR-02 | Availability | Identity provider part of PMS availability | Identity provider and gateway health checks and alerts (Part01 §10.7); Admin account actions refused with the reference when the identity provider is down (UM0010 to UM0050); unavailable page at sign-in (AUTH0010) | UM0010 to UM0050, AUTH0010 |
+| 3 | NFR-03 | Security | Role and scope on every request; generic sign-in messages; no readable passwords | Gateway route policy plus service checks in the query (UM0060); neutral response (UM0070); BR-AUTH-02 message order (AUTH0010); passwords only at the identity provider (ADR-003) | UM0060, UM0070, AUTH0010 to AUTH0030 |
+| 4 | NFR-05 | Auditability | Who changed what and when | Audit writer in every service, same transaction (ADM0010); security events (AUTH0060) | ADM0010, ADM0020, AUTH0060 |
+| 5 | NFR-09 | Logging and observability | Activity log with one flow reference | Entry, step and exit records; gateway-created reference carried on calls, events and jobs (ADM0030, ADM0040) | ADM0030 to ADM0060 |
+| 6 | NFR-SUP-01 | Security | No readable passwords anywhere | Passwords only on identity-provider pages and in transit to it; never stored, audited or logged by PMS; admin events without request bodies | UM0010, UM0030, AUTH0010 to AUTH0030, AUTH0060 |
+| 7 | NFR-SUP-02 | Security | Every role × screen and action checked, incl. direct links | Server decides (UM0070); deny-by-default route policy with a pipeline test; direct-link tests per role | UM0060, UM0070 |
+| 8 | NFR-SUP-03 | Security | No user-name enumeration; lockout | Same message for unknown and wrong; inactive only after the correct password; 5 failures → 15 minutes | AUTH0010 |
+| 9 | NFR-SUP-04 | Privacy | No unmasked personal data in logs | Allow-list logging and collector masking; log review in security testing | ADM0030 |
+| 10 | NFR-SUP-05 | Auditability | Every change found; every flow traceable | ADM0010, ADM0020, ADM0040 | ADM0010 to ADM0040 |
+
+### 5.2 API inventory
+
+Roll-up of the APIs designed in this document; the API id is the key. Resilience defaults: Part01 §8.5.
+
+| API id | API name | Purpose | Method & endpoint | Request (key fields) | Roles | Idempotent | Function |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| API-UM-01 | Find account | Find the account by user name (INT-08) | GET /idp-admin/users?username={employeeId}&exact=true | Employee Id | EIMS user-management client | Yes (read) | UM0010, UM0030 to UM0050 |
+| API-UM-02 | Create account | Create an enabled account (INT-08) | POST /idp-admin/users | Employee Id, role, temporary password | As above | Keyed by Employee Id (take-over) | UM0010 |
+| API-UM-03 | Set role | Grant EMPLOYEE or MANAGER, remove the other | PUT /idp-admin/users/{accountId}/role | Role | As above | Yes | UM0010, UM0050 |
+| API-UM-04 | Set temporary password | Replace the credential, change required | PUT /idp-admin/users/{accountId}/temporary-password | Temporary password | As above | Repeat replaces | UM0010, UM0030 |
+| API-UM-05 | Clear lock | End a lock, reset the failed count | DELETE /idp-admin/users/{accountId}/lock | – | As above | Yes | UM0010, UM0030 |
+| API-UM-06 | Enable or disable | Set enabled | PUT /idp-admin/users/{accountId}/enabled | Enabled | As above | Yes | UM0010, UM0040 |
+| API-UM-07 | End all sessions | End every session, back-channel logout | POST /idp-admin/users/{accountId}/logout | – | As above | Yes | UM0010, UM0030 to UM0050 |
+| API-AUTH-01 | Start sign-in | Authorization code flow, redirect to sign-in | GET /api/auth/v1/login | `reason` (optional) | Public | Yes | AUTH0010, AUTH0040 |
+| API-AUTH-02 | Sign-in callback | Code exchange, session, cookie | GET /api/auth/v1/callback | code, state | Public (state, PKCE) | No | AUTH0010, AUTH0020 |
+| API-AUTH-03 | Current session | User name, display name, role, CSRF token | GET /api/auth/v1/session | – | Any signed-in user | Yes (read) | AUTH0010, SH0010 |
+| API-AUTH-04 | Change password | Redirect to the change-password page | GET /api/auth/v1/change-password | – | Any signed-in user | Yes | AUTH0030 |
+| API-AUTH-05 | Log out | End the gateway and identity-provider session | POST /api/auth/v1/logout | CSRF token | Any signed-in user | Yes | AUTH0050 |
+| API-AUTH-06 | Back-channel logout | End sessions named by the logout token, relay | POST /api/auth/v1/internal/backchannel-logout | Logout token | Identity provider, peer gateway instances (cluster-internal) | Yes | AUTH0040 |
+
+### 5.3 Event inventory
+
+| Seq | Event | Producer | Consumer(s) | Queue / topic | Key payload fields | Function |
+| --- | --- | --- | --- | --- | --- | --- |
+| – | None – SUP publishes and consumes no broker events. Security events of the identity provider go to the log store, not the broker (AUTH0060) | – | – | – | – | – |
+
+### 5.4 Scheduled job inventory
+
+| Seq | Job | Schedule | Purpose | Function |
+| --- | --- | --- | --- | --- |
+| – | None in PMS. Event expiry (90 days) is a setting of the identity provider; log retention a setting of the log store | – | – | AUTH0060, ADM0030 |
+
+### 5.5 Configuration parameter inventory
+
+Deployment settings per environment, changed by release or deployment only, never by the Admin (PMS-BRD-M5-SUP §4, D-97, D-111).
+
+| Parameter | Default | Unit | Changeable by | Used by function(s) |
+| --- | --- | --- | --- | --- |
+| Session idle timeout (gateway and identity provider) | 30 | minutes | Deployment setting | AUTH0040 |
+| Session absolute limit | 10 | hours | Deployment setting | AUTH0040 |
+| Access-token lifetime | 5 | minutes | Deployment setting | AUTH0040, UM0060 |
+| Failed sign-ins before lock | 5 | attempts in a row | Deployment setting | AUTH0010 |
+| Lock duration | 15 | minutes | Deployment setting | AUTH0010, UM0030 |
+| Password policy | 8 characters; upper, lower, digit, special; not the user name; history 1 | – | Deployment setting | AUTH0020, AUTH0030 |
+| PMS Administrator user name | `pmsadmin` | – | Deployment setting | UM0020 |
+| INT-08 timeouts | connect 1, response 5 | seconds | Deployment setting | UM0010 to UM0050 |
+| Identity-provider event expiry | 90 | days | Deployment setting | AUTH0060 |
+| Activity and security log retention | 90 Production; 14 Dev and QA | days | Deployment setting (log store) | ADM0030, AUTH0060 |
+| Gateway payload limit | 1 | MB | Deployment setting | §5.6 GW-VAL-001 |
+| Gateway rate limits per user and route; edge limit per client address on sign-in | Set in the security standard | requests per minute | Deployment setting | §5.6 GW-ACC-003, AUTH0010 |
+
+### 5.6 Error code catalogue
+
+Owned by this document: the gateway codes (anchor §6.3 row "API gateway"). There are no UM-, AUTH- or ADM- codes: UM failures surface through the calling EIMS function as EIMS-SYS-002, AUTH messages are texts of the identity provider's pages (§4.2.4 to §4.2.6), and ADM has no API (D-191).
+
+| Error code | HTTP status | Meaning | Message |
+| --- | --- | --- | --- |
+| GW-ACC-001 | 401 | No session or session ended (idle, absolute, back-channel, log out) | Shell goes to sign-in: "Your session has expired. Please sign in again." (FR-CMN-016) |
+| GW-ACC-002 | 403 | CSRF token missing or invalid on POST or PUT | Generic system message with "Reference: <flow reference>" |
+| GW-ACC-003 | 429 | Rate limit reached | Wording open – OI-P02M5-01 |
+| GW-VAL-001 | 413 | Request body over 1 MB | Wording open – OI-P02M5-01 |
+| GW-SYS-001 | 503 | Module service or identity provider unavailable, or circuit open; at sign-in the unavailable page | Generic system message with the reference; sign-in: "PMS is unavailable right now. Please try again shortly." (FR-AUTH-008) |
+| GW-SYS-002 | 504 | Module service did not answer in time | Generic system message with the reference |
+
+## 6. Appendix
+
+### 6.1 Future scope (not designed in this phase)
+
+| Area | Requirement ref | Note |
+| --- | --- | --- |
+| Audit viewer, Admin configuration, lookups and master data | PMS-BRD-M5-SUP §3.1, §4 | Phase 2 (ADM) |
+| Notifications (email, SMS, preferences, reminders) | PMS-BRD-M5-SUP §7, C-05 | Phase 2 (NM) |
+| Documents and attachments | PMS-BRD-M5-SUP §9 | Phase 2 (DM) |
+| Self-service password reset; single sign-on; MFA (Admin first) | C-06, D-07, Part01 §9.4 | Future; MFA by identity-provider configuration |
+| Password history and expiry; warning before the idle timeout | D-97 | Future |
+| Reactivation of a deactivated account | D-71, BR-EIMS-07 | Future (API-UM-06 already supports it) |
+| Delegation of approvals; skip-level manager view | R-02, D-63 | Future |
+| Shared gateway session store (sessions survive a gateway restart) | D-110 (6) | Future |
+
+### 6.2 Open items
+
+| Id | Question | Owner | Status |
+| --- | --- | --- | --- |
+| OI-P02M5-01 | Message wording for cases the BRD and UX do not cover: system error when no response arrived and no reference exists (ADM0050); rate limit (GW-ACC-003); request too large (GW-VAL-001) | Product owner – set consistency check | Open; interim: generic system message (without the reference line when none exists) |
+| OI-P02M5-02 | Identity-provider extension (D-190): confirm at build start whether the selected product's standard sign-in step already meets BR-AUTH-02; and that ending sessions through the admin interface sends the back-channel logout (D-189) | Dev lead – build start | Open |
+
+### 6.3 Requirements handed to PMS-HLD-Part03-M5-SUP-Datamodel
+
+| # | Requirement | Source |
+| --- | --- | --- |
+| 1 | User account, credentials, role, sessions and security events stay in the identity provider's own store – need basis records them, not PMS entities; event expiry 90 days; sizing for about 101 accounts | UM0010 to UM0050, AUTH0060; Part03 anchor §2.2 |
+| 2 | USER_ACCOUNT audit entries are written in eims AUDIT_ENTRY (record type USER_ACCOUNT, record id = Employee Id; fields `created`, `role`, `enabled`, `password-reset` without values) – no change to the common structure | ADM0010, D-132 to D-134 |
+| 3 | A read-only audit database role per module database (select on AUDIT_ENTRY only) for the history extract | ADM0020, D-188 |
+| 4 | Gateway sessions are kept in gateway memory with session affinity (no PMS store in the POC); a restart ends them; shared store Future | AUTH0040, D-110 (6), D-190 |
+| 5 | Activity log and security records are in the log store (not a PMS database), 90 days Production; audit and activity log volumes for the anchor §7 roll-up and Part01 §17 (OI-P03M4-01) | ADM0030, AUTH0060 |
+| 6 | `flow_ref` char(14) on AUDIT_ENTRY, OUTBOX_EVENT and RECONCILIATION_RUN as already defined; format of ADM0040 | ADM0040 |
+
+### 6.4 Items brought forward
+
+Not in the template; records how the prompt points and open items were settled.
+
+| Item | Source | Outcome in this document |
+| --- | --- | --- |
+| (a) UM realisation, API ids, idempotency | SUP Part02 prompt | No SUP service; INT-08 operations API-UM-01 to 07, keyed by Employee Id (D-187, D-189) |
+| (b) Identity-provider side of XF-01 and XF-09; ending sessions | SUP Part02 prompt | Create or take over; every account change ends all sessions with back-channel logout and refresh backstop (D-187, D-189) |
+| (c) Identity-provider pages vs gateway session; security events | SUP Part02 prompt | Pages and policy at the identity provider with the PMS extension; session at the gateway; events 90 days in the identity-provider store and the log store (D-187, D-190) |
+| (d) Audit, activity log, flow reference, refused requests | SUP Part02 prompt | ADM0010 to ADM0060 (D-188) |
+| (e) GW and SUP error codes; configuration parameters | SUP Part02 prompt | §5.6 six GW codes, no SUP codes; §5.5 deployment settings (D-191) |
+| (f) Threat review and masking | SUP Part02 prompt | TB-1, TB-4 owned, TB-2, TB-5 shared (D-187); no new boundary for log shipping (D-188); masking by allow-list (ADM0030) |
+| OI-P02-01 | Part02 anchor §10.1 | Closed: EIMS side D-132 to D-134; identity-provider side D-187, D-189 |
+| OI-P02M1-01 restore with the identity provider | PMS-HLD-Part02-M1-EIMS | Reference only – docs/04-standards/database-and-data; UM0010 take-over noted |
+| OI-P01a-05 service template | Part01a §7 | Reference: audit writer, logging component and flow-reference handling are part of it (ADM0010, ADM0030, ADM0040) |
+| OI-P01a-07, OI-P01a-11 | Part01a §7 | Reference only – no SUP impact |

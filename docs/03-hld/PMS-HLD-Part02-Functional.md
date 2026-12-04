@@ -21,6 +21,7 @@ Date: November 2026
 | 1.0 | 0.7 | 03-Dec-2026 | Rajesh Verma | From PMS-HLD-Part02-M2-AMS v1.0 rev 0.10 (D-147 to D-156): §2.2 AMS document status; §4 design status and sections of AMS0010 to AMS0130; §6.1 keyset paging of the reconciliation read API-AMS-11; §6.2 event schemas v1; §6.3 AMS error-code row; §7.1 AMS API ids and endpoints API-AMS-01 to 15, notes on the LMS INT-06 leave-dates read and the SMS INT-10 batch read; §7.2 payload note; §10.1 OI-P02-02 settled by a re-check at approval, with XF-06 and XF-07 failure handling and the §9 rows of BR-CMN-10 and INT-06 aligned |
 | 1.0 | 0.8 | 04-Dec-2026 | Rajesh Verma | From PMS-HLD-Part02-M3-LMS v1.0 rev 0.8 (D-162 to D-169): §2.2 LMS document status; §4 design status and sections of LMS0010 to LMS0090 (LMS0050 references INT-03, INT-04, INT-06; LMS0070 renamed "Provide leave dates in a range for AMS"); §5.7 LMS re-check of the date of joining at approval; §6.3 LMS error-code row; §7.1 LMS API ids and endpoints API-LMS-01 to 12 replacing the three planned rows; §10.1 OI-P02-02 LMS side designed |
 | 1.0 | 0.9 | 04-Dec-2026 | Rajesh Verma | From PMS-HLD-Part02-M4-SMS v1.0 rev 0.9 (D-173 to D-181): §2.2 SMS document status; §4 design status and sections of SMS0010 to SMS0120; §6.3 SMS error-code row; §7.1 SMS API ids and endpoints API-SMS-01 to 09, INT-10 as API-SMS-07 (SMS0070 has no SMS API, it calls API-AMS-10); §7.2 and §7.3 unchanged (consumers and JOB-CMN-01 as listed) |
+| 1.0 | 0.10 | 05-Dec-2026 | Rajesh Verma | From PMS-HLD-Part02-M5-SUP v1.0 rev 0.5 (D-187 to D-191): §2.2 SUP document status; §4 design status and sections of UM0010 to UM0070, AUTH0010 to AUTH0060, ADM0010 to ADM0060; §6.3 API gateway error-code row (GW-ACC-001 to 003, GW-VAL-001, GW-SYS-001, 002) and note that SUP has no UM-, AUTH- or ADM- codes; §7.1 INT-08 as API-UM-01 to 07 and the gateway session endpoints API-AUTH-01 to 06; §10.1 OI-P02-01 closed |
 
 ### 1.2 Review and approval
 
@@ -63,7 +64,7 @@ Reading rules:
 | AMS | PMS-HLD-Part02-M2-AMS-Functional | AMS service (/ams) | v1.0 rev 0.10 | In review – all sections reviewed (D-147 to D-156); final approval at the Stage 3 gate |
 | LMS | PMS-HLD-Part02-M3-LMS-Functional | LMS service (/lms) | v1.0 rev 0.8 | In review – all sections reviewed (D-162 to D-169); final approval at the Stage 3 gate |
 | SMS | PMS-HLD-Part02-M4-SMS-Functional | SMS service (/sms), incl. JOB-CMN-01 | v1.0 rev 0.9 (rev 0.10 audit-cell correction, D-186) | In review – all sections reviewed (D-173 to D-181); final approval at the Stage 3 gate |
-| SUP (UM, AUTH, ADM) | PMS-HLD-Part02-M5-SUP-Functional | Identity provider, API gateway, shell; audit and activity log in every service | – | Not started |
+| SUP (UM, AUTH, ADM) | PMS-HLD-Part02-M5-SUP-Functional | Identity provider, API gateway, shell; audit and activity log in every service | v1.0 rev 0.5 | In review – all sections reviewed (D-187 to D-191); final approval at the Stage 3 gate |
 
 The shell (layout, menu, dashboard, approvals inbox) has no module document of its own: its composition is designed in this anchor (§5 XF-05, §6.5), and each module document designs the tiles, to-do items and inbox items its module supplies (BRD §5.3).
 
@@ -186,25 +187,25 @@ One function is one user action on a screen or one system process (D-122); ids `
 | SMS0100 | Nightly salary reconciliation (FR-SMS-043 to 045; JOB-CMN-01) | SMS | Backend job | – | POC | Approved | PMS-HLD-Part02-M4-SMS §3.2.10 |
 | SMS0110 | Provide salary status for approved attendance (FR-SMS-046; INT-10) | SMS | API | – | POC | Approved | PMS-HLD-Part02-M4-SMS §3.2.11 |
 | SMS0120 | Supply SMS dashboard tiles, to-do items, inbox items and last reconciliation run (INT-07) | SMS | API | SCR-SH-03, SCR-SH-04 | POC | Approved | PMS-HLD-Part02-M4-SMS §3.2.12 |
-| UM0010 | Create the user account at onboarding (FR-UM-001, 002; INT-08) | SUP (UM) | Backend process | – | POC | Not started | PMS-HLD-Part02-M5-SUP (planned) |
-| UM0020 | Set up the PMS Administrator account at installation (FR-UM-004, 005) | SUP (UM) | Configuration | – | POC | Not started | PMS-HLD-Part02-M5-SUP (planned) |
-| UM0030 | Replace the password with a temporary one, clear the lock and end sessions (FR-UM-006) | SUP (UM) | Backend process | – | POC | Not started | PMS-HLD-Part02-M5-SUP (planned) |
-| UM0040 | Disable the account and end sessions on deactivation (FR-UM-003, 007) | SUP (UM) | Backend process | – | POC | Not started | PMS-HLD-Part02-M5-SUP (planned) |
-| UM0050 | Change the role and end sessions (FR-UM-010, 011) | SUP (UM) | Backend process | – | POC | Not started | PMS-HLD-Part02-M5-SUP (planned) |
-| UM0060 | Check role and data scope on every request (FR-UM-013, 014) | SUP (UM) | Backend process | – | POC | Not started | PMS-HLD-Part02-M5-SUP (planned) |
-| UM0070 | Return the neutral no-access response and page (FR-UM-015) | SUP (UM) | Screen | SCR-SH-00 | POC | Not started | PMS-HLD-Part02-M5-SUP (planned) |
-| AUTH0010 | Sign in (FR-AUTH-001 to 008, 014) | SUP (AUTH) | Screen | SCR-SH-01 | POC | Not started | PMS-HLD-Part02-M5-SUP (planned) |
-| AUTH0020 | Set password at first sign-in or after a reset (FR-AUTH-006, 010, 012, 013, 015) | SUP (AUTH) | Screen | SCR-SH-02 | POC | Not started | PMS-HLD-Part02-M5-SUP (planned) |
-| AUTH0030 | Change my password (FR-AUTH-011, 012, 015, 022) | SUP (AUTH) | Screen | SCR-SH-02 | POC | Not started | PMS-HLD-Part02-M5-SUP (planned) |
-| AUTH0040 | End the session after 30 minutes idle or at the absolute limit (FR-AUTH-020, 021; FR-CMN-016) | SUP (AUTH) | Backend process | SCR-SH-01 | POC | Not started | PMS-HLD-Part02-M5-SUP (planned) |
-| AUTH0050 | Log out (FR-AUTH-023) | SUP (AUTH) | Screen | SCR-SH-00 | POC | Not started | PMS-HLD-Part02-M5-SUP (planned) |
-| AUTH0060 | Record security events (FR-AUTH-030) | SUP (AUTH) | Backend process | – | POC | Not started | PMS-HLD-Part02-M5-SUP (planned) |
-| ADM0010 | Write audit log entries for every data change (FR-ADM-101 to 104) | SUP (ADM) | Backend process | – | POC | Not started | PMS-HLD-Part02-M5-SUP (planned) |
-| ADM0020 | Extract a record's audit history on request (FR-ADM-105) | SUP (ADM) | Configuration (operations procedure) | – | POC | Not started | PMS-HLD-Part02-M5-SUP (planned) |
-| ADM0030 | Write activity log entries for operations, jobs and events (FR-ADM-111, 112, 115, 116) | SUP (ADM) | Backend process | – | POC | Not started | PMS-HLD-Part02-M5-SUP (planned) |
-| ADM0040 | Create and carry the flow reference (FR-ADM-113) | SUP (ADM) | Backend process | – | POC | Not started | PMS-HLD-Part02-M5-SUP (planned) |
-| ADM0050 | Show "Reference: <flow reference>" in system error messages (FR-ADM-114) | SUP (ADM) | Screen | SCR-SH-00 and every screen | POC | Not started | PMS-HLD-Part02-M5-SUP (planned) |
-| ADM0060 | Log refused requests (FR-ADM-117) | SUP (ADM) | Backend process | – | POC | Not started | PMS-HLD-Part02-M5-SUP (planned) |
+| UM0010 | Create the user account at onboarding (FR-UM-001, 002; INT-08) | SUP (UM) | Backend process | – | POC | Approved | PMS-HLD-Part02-M5-SUP §4.1.1 |
+| UM0020 | Set up the PMS Administrator account at installation (FR-UM-004, 005) | SUP (UM) | Configuration | – | POC | Approved | PMS-HLD-Part02-M5-SUP §4.1.2 |
+| UM0030 | Replace the password with a temporary one, clear the lock and end sessions (FR-UM-006) | SUP (UM) | Backend process | – | POC | Approved | PMS-HLD-Part02-M5-SUP §4.1.3 |
+| UM0040 | Disable the account and end sessions on deactivation (FR-UM-003, 007) | SUP (UM) | Backend process | – | POC | Approved | PMS-HLD-Part02-M5-SUP §4.1.4 |
+| UM0050 | Change the role and end sessions (FR-UM-010, 011) | SUP (UM) | Backend process | – | POC | Approved | PMS-HLD-Part02-M5-SUP §4.1.5 |
+| UM0060 | Check role and data scope on every request (FR-UM-013, 014) | SUP (UM) | Backend process | – | POC | Approved | PMS-HLD-Part02-M5-SUP §4.1.6 |
+| UM0070 | Return the neutral no-access response and page (FR-UM-015) | SUP (UM) | Screen | SCR-SH-00 | POC | Approved | PMS-HLD-Part02-M5-SUP §4.1.7 |
+| AUTH0010 | Sign in (FR-AUTH-001 to 008, 014) | SUP (AUTH) | Screen | SCR-SH-01 | POC | Approved | PMS-HLD-Part02-M5-SUP §4.2.4 |
+| AUTH0020 | Set password at first sign-in or after a reset (FR-AUTH-006, 010, 012, 013, 015) | SUP (AUTH) | Screen | SCR-SH-02 | POC | Approved | PMS-HLD-Part02-M5-SUP §4.2.5 |
+| AUTH0030 | Change my password (FR-AUTH-011, 012, 015, 022) | SUP (AUTH) | Screen | SCR-SH-02 | POC | Approved | PMS-HLD-Part02-M5-SUP §4.2.6 |
+| AUTH0040 | End the session after 30 minutes idle or at the absolute limit (FR-AUTH-020, 021; FR-CMN-016) | SUP (AUTH) | Backend process | SCR-SH-01 | POC | Approved | PMS-HLD-Part02-M5-SUP §4.2.7 |
+| AUTH0050 | Log out (FR-AUTH-023) | SUP (AUTH) | Screen | SCR-SH-00 | POC | Approved | PMS-HLD-Part02-M5-SUP §4.2.8 |
+| AUTH0060 | Record security events (FR-AUTH-030) | SUP (AUTH) | Backend process | – | POC | Approved | PMS-HLD-Part02-M5-SUP §4.2.9 |
+| ADM0010 | Write audit log entries for every data change (FR-ADM-101 to 104) | SUP (ADM) | Backend process | – | POC | Approved | PMS-HLD-Part02-M5-SUP §3.1.1 |
+| ADM0020 | Extract a record's audit history on request (FR-ADM-105) | SUP (ADM) | Configuration (operations procedure) | – | POC | Approved | PMS-HLD-Part02-M5-SUP §3.1.2 |
+| ADM0030 | Write activity log entries for operations, jobs and events (FR-ADM-111, 112, 115, 116) | SUP (ADM) | Backend process | – | POC | Approved | PMS-HLD-Part02-M5-SUP §3.1.3 |
+| ADM0040 | Create and carry the flow reference (FR-ADM-113) | SUP (ADM) | Backend process | – | POC | Approved | PMS-HLD-Part02-M5-SUP §3.1.4 |
+| ADM0050 | Show "Reference: <flow reference>" in system error messages (FR-ADM-114) | SUP (ADM) | Screen | SCR-SH-00 and every screen | POC | Approved | PMS-HLD-Part02-M5-SUP §3.1.5 |
+| ADM0060 | Log refused requests (FR-ADM-117) | SUP (ADM) | Backend process | – | POC | Approved | PMS-HLD-Part02-M5-SUP §3.1.6 |
 
 Totals: 77 functions – Shell 4, EIMS 20, AMS 13, LMS 9, SMS 12, SUP (UM) 7, SUP (AUTH) 6, SUP (ADM) 6.
 
@@ -681,7 +682,7 @@ Every error response uses problem details (RFC 9457) with three PMS fields:
 | AMS | AMS-VAL-001 to 013, AMS-BUS-001 to 004, AMS-CON-001, AMS-ACC-001, 002, AMS-SYS-001 to 004 | PMS-HLD-Part02-M2-AMS §4.5 |
 | LMS | LMS-VAL-001 to 010, LMS-BUS-001 to 004, LMS-CON-001, LMS-ACC-001, 002, LMS-SYS-001 to 003 | PMS-HLD-Part02-M3-LMS §4.5 |
 | SMS | SMS-VAL-001 to 004, SMS-BUS-001, 002, SMS-CON-001, SMS-ACC-001, 002, SMS-SYS-001, 002 | PMS-HLD-Part02-M4-SMS §4.5 |
-| API gateway | GW-… (session expired, CSRF token missing, rate limit, downstream unavailable) | PMS-HLD-Part02-M5-SUP (planned) |
+| API gateway | GW-ACC-001 (401 no or ended session), GW-ACC-002 (403 CSRF token), GW-ACC-003 (429 rate limit), GW-VAL-001 (413 payload over 1 MB), GW-SYS-001 (503 service or identity provider unavailable), GW-SYS-002 (504 timeout); SUP has no UM-, AUTH- or ADM- codes – UM failures surface as EIMS-SYS-002, AUTH messages are identity-provider page texts (D-191) | PMS-HLD-Part02-M5-SUP §5.6 |
 | Shell | SH-… (client-side errors, e.g. a card that cannot load) | This anchor §6.5 |
 
 Rules:
@@ -813,7 +814,19 @@ API ids `API-<MOD>-nn` and endpoints are assigned in the module documents (§6.1
 | API-SMS-07 | Salary status for approved attendance (INT-10): 1 to 100 attendance ids, status per id, NONE or NOT_IN_SCOPE from the SMS scope check (D-150, D-152, D-173) | SMS | GET /api/sms/v1/salary-status?attendanceIds= | Manager, Admin – user token relayed by AMS | Yes (read) | SMS0110 |
 | API-SMS-08 | SMS dashboard card with the Admin last reconciliation run (INT-07) | SMS | GET /api/sms/v1/dashboard-card | Employee, Manager, Admin | Yes (read) | SMS0120 |
 | API-SMS-09 | SMS approval items (INT-07) | SMS | GET /api/sms/v1/approval-items (paged) | Manager, Admin | Yes (read) | SMS0120 |
-| – | Identity provider admin API (INT-08) | SUP (UM) | Identity provider admin interface – PMS-HLD-Part02-M5-SUP (planned) | Service account (EIMS) | Keyed by Employee Id | UM0010 to UM0050 |
+| API-UM-01 | Find account by user name (INT-08) | SUP (UM) | GET /idp-admin/users?username={employeeId}&exact=true | EIMS user-management client | Yes (read) | UM0010, UM0030 to UM0050 |
+| API-UM-02 | Create account (INT-08) | SUP (UM) | POST /idp-admin/users | EIMS user-management client | Keyed by Employee Id (take-over) | UM0010 |
+| API-UM-03 | Set role (INT-08) | SUP (UM) | PUT /idp-admin/users/{accountId}/role | EIMS user-management client | Yes | UM0010, UM0050 |
+| API-UM-04 | Set temporary password (INT-08) | SUP (UM) | PUT /idp-admin/users/{accountId}/temporary-password | EIMS user-management client | Repeat replaces (D-134) | UM0010, UM0030 |
+| API-UM-05 | Clear lock (INT-08) | SUP (UM) | DELETE /idp-admin/users/{accountId}/lock | EIMS user-management client | Yes | UM0010, UM0030 |
+| API-UM-06 | Enable or disable (INT-08) | SUP (UM) | PUT /idp-admin/users/{accountId}/enabled | EIMS user-management client | Yes | UM0010, UM0040 |
+| API-UM-07 | End all sessions (INT-08) | SUP (UM) | POST /idp-admin/users/{accountId}/logout | EIMS user-management client | Yes | UM0010, UM0030 to UM0050 |
+| API-AUTH-01 | Start sign-in | SUP (AUTH), gateway | GET /api/auth/v1/login | Public | Yes | AUTH0010, AUTH0040 |
+| API-AUTH-02 | Sign-in callback | SUP (AUTH), gateway | GET /api/auth/v1/callback | Public (state, PKCE) | No | AUTH0010, AUTH0020 |
+| API-AUTH-03 | Current session | SUP (AUTH), gateway | GET /api/auth/v1/session | Any signed-in user | Yes (read) | AUTH0010, SH0010 |
+| API-AUTH-04 | Change password | SUP (AUTH), gateway | GET /api/auth/v1/change-password | Any signed-in user | Yes | AUTH0030 |
+| API-AUTH-05 | Log out | SUP (AUTH), gateway | POST /api/auth/v1/logout | Any signed-in user | Yes | AUTH0050 |
+| API-AUTH-06 | Back-channel logout | SUP (AUTH), gateway | POST /api/auth/v1/internal/backchannel-logout | Identity provider, peer gateway instances | Yes | AUTH0040 |
 
 ### 7.2 Event inventory
 
@@ -1074,7 +1087,7 @@ Every functional requirement of the approved BRD set (175 FR ids) is assigned to
 
 | Id | Question | Owner | Status |
 | --- | --- | --- | --- |
-| OI-P02-01 | Onboarding and account changes (XF-01, XF-09): order of the identity-provider call and the EIMS commit, retry of a half-done onboarding by the same Employee Id, any gap in the Employee Id sequence, and recovery when the second step fails | Enterprise Architect – PMS-HLD-Part02-M5-SUP (Part01 §8.2 row 9) | Settled for EIMS in PMS-HLD-Part02-M1-EIMS (D-132 to D-134): every UM call inside the EIMS local transaction, commit after its success, rollback on failure; a failed commit repaired by the next onboarding (account take-over keyed by Employee Id) or by repeating the Admin action; restore case OI-P02M1-01. Open for the UM side (take-over, identity-provider operations) in PMS-HLD-Part02-M5-SUP |
+| OI-P02-01 | Onboarding and account changes (XF-01, XF-09): order of the identity-provider call and the EIMS commit, retry of a half-done onboarding by the same Employee Id, any gap in the Employee Id sequence, and recovery when the second step fails | Enterprise Architect – PMS-HLD-Part02-M5-SUP (Part01 §8.2 row 9) | Closed (D-191): EIMS side in PMS-HLD-Part02-M1-EIMS (D-132 to D-134) – every UM call inside the EIMS local transaction, commit after its success, rollback on failure, repair by repeating; identity-provider side in PMS-HLD-Part02-M5-SUP (D-187, D-189) – UM0010 create or take over keyed by Employee Id, account changes end all sessions with back-channel logout and refresh backstop; restore case stays OI-P02M1-01 |
 | OI-P02-02 | Attendance / leave date check and date-of-joining check (XF-06, XF-07) are check-then-act across two databases: simultaneous submissions for the same employee and date can pass both checks. Decide prevention or detection | Enterprise Architect – before PMS-HLD-Part02-M2-AMS | Settled in PMS-HLD-Part02-M2-AMS (D-147): save and submit checks unchanged; the approval re-checks leave and the date of joining per item (AMS0060, D-151) and LMS0050 re-checks attendance through AMS0110 and the date of joining (PMS-HLD-Part02-M3-LMS, D-162, D-166 – designed); the same-instant double approval is accepted for the POC; no new entity, job or ADR |
 
 ### 10.2 Items brought forward from Part01 and Part01a

@@ -4,9 +4,9 @@
 | --- | --- |
 | Document | docs/03-hld/PMS-HLD-Part02-M5-SUP-Functional.md |
 | Template | templates/03-hld/hld-part02-sup-functional-template.md |
-| Used | – |
-| Outcome | – |
-| Status | Ready for the next session |
+| Used | 4–5 Dec 2026 |
+| Outcome | PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.5, all sections reviewed (D-187 to D-191): 19 functions ADM0010 to ADM0060, UM0010 to UM0070, AUTH0010 to AUTH0060; (a) no SUP service, INT-08 as API-UM-01 to 07 called by EIMS; (b) create or take over, every account change ends all sessions with back-channel logout; (c) identity-provider pages with a PMS extension (change password, sign-in message order), gateway session API-AUTH-01 to 06, security events 90 days; (d) audit writer in the service template, history extract procedure, allow-list activity log, gateway-created flow reference; (e) six GW codes, no SUP codes, deployment settings; (f) TB-1 and TB-4 owned, no log-shipping boundary; OI-P02-01 closed; OI-P02M5-01, 02; six requirements handed to PMS-HLD-Part03-M5-SUP; Part02 anchor rev 0.10 |
+| Status | Used – final approval at the Stage 3 gate |
 
 ## Prompt
 
