@@ -4,9 +4,9 @@
 | --- | --- |
 | Document | docs/03-hld/PMS-HLD-Part03-M4-SMS-Datamodel.md |
 | Template | templates/03-hld/hld-part03-module-datamodel-template.md |
-| Used | – |
-| Outcome | – |
-| Status | Ready – run after PMS-HLD-Part02-M4-SMS-Functional is reviewed |
+| Used | 4 Dec 2026 |
+| Outcome | PMS-HLD-Part03-M4-SMS-Datamodel v1.0 rev 0.5, all sections reviewed (D-182 to D-186): SALARY_RECORD (25 columns, generated hours and amount, copied times, rate and attendance version, voided_at, partial unique key on non-voided records per attendance, per-employee index), ATTENDANCE_APPLIED_VERSION, PROCESSED_EVENT, RECONCILIATION_RUN, RECONCILIATION_MISMATCH, JOB_LOCK (sms); SMS audit list; OI-P03-02 settled; OI-P03M4-01; Part03 anchor rev 0.9; SMS Part02 rev 0.10 (audit cells); no new ADR |
+| Status | Used – final approval at the Stage 3 gate |
 
 ## Prompt
 

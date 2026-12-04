@@ -62,7 +62,7 @@ Reading rules:
 | EIMS | PMS-HLD-Part02-M1-EIMS-Functional | EIMS service (/eims) | v1.0 rev 0.10 | In review – all sections reviewed (D-130 to D-139); final approval at the Stage 3 gate |
 | AMS | PMS-HLD-Part02-M2-AMS-Functional | AMS service (/ams) | v1.0 rev 0.10 | In review – all sections reviewed (D-147 to D-156); final approval at the Stage 3 gate |
 | LMS | PMS-HLD-Part02-M3-LMS-Functional | LMS service (/lms) | v1.0 rev 0.8 | In review – all sections reviewed (D-162 to D-169); final approval at the Stage 3 gate |
-| SMS | PMS-HLD-Part02-M4-SMS-Functional | SMS service (/sms), incl. JOB-CMN-01 | v1.0 rev 0.9 | In review – all sections reviewed (D-173 to D-181); final approval at the Stage 3 gate |
+| SMS | PMS-HLD-Part02-M4-SMS-Functional | SMS service (/sms), incl. JOB-CMN-01 | v1.0 rev 0.9 (rev 0.10 audit-cell correction, D-186) | In review – all sections reviewed (D-173 to D-181); final approval at the Stage 3 gate |
 | SUP (UM, AUTH, ADM) | PMS-HLD-Part02-M5-SUP-Functional | Identity provider, API gateway, shell; audit and activity log in every service | – | Not started |
 
 The shell (layout, menu, dashboard, approvals inbox) has no module document of its own: its composition is designed in this anchor (§5 XF-05, §6.5), and each module document designs the tiles, to-do items and inbox items its module supplies (BRD §5.3).

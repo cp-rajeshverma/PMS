@@ -21,13 +21,14 @@ Date: December 2026
 | 1.0 | 0.7 | 04-Dec-2026 | Rajesh Verma | §3.2.10 SMS0100 nightly reconciliation drafted: JOB-CMN-01 under the 15-minute JOB_LOCK (sms) lease, API-AMS-11 keyset pages of 100 merged with the non-voided records by attendance-id range, missing records created under the applied-version lock with the version read, stale records voided only if created before the run start with an unchanged applied version, mismatch kinds incl. VERSION_DIFFERS, 3 retries then FAILED with an alert, 90-day processed-event clean-up, run and mismatch rows (D-179) |
 | 1.0 | 0.8 | 04-Dec-2026 | Rajesh Verma | §3.2.11 SMS0110 and §3.2.12 SMS0120 drafted: API-SMS-07 salary status of 1 to 100 attendance ids with the relayed user token and the SMS scope check (NONE, NOT_IN_SCOPE), API-SMS-08 role-shaped Salary card (earnings this month, to-review summary, waiting count, Admin last finished run; the Employee card never calls EIMS), API-SMS-09 approval items with disputes first then oldest, attendanceId and attendanceVersion; all 12 functions drafted (D-180) |
 | 1.0 | 0.9 | 04-Dec-2026 | Rajesh Verma | §4 (NFR summary, API inventory API-SMS-01 to 09, consumed events, JOB-CMN-01, error catalogue of 11 codes) and §5 (future scope, open item OI-P02M4-01, items brought forward (a) to (d) and OI-P03-02, requirements handed to PMS-HLD-Part03-M4-SMS) drafted; all sections reviewed (D-181) |
+| 1.0 | 0.10 | 04-Dec-2026 | Rajesh Verma | Correction found while modelling the data: audit columns of SMS0020, SMS0030, SMS0050, SMS0060 and SMS0090 aligned with the SMS audit list – approver, decision, accepted, disputed and void times recorded by the audit entry's changed_by and changed_at, not as separate fields (PMS-HLD-Part03-M4-SMS §3.7, D-186, as D-160) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176); §3.2.5–§3.2.7 SMS0050–SMS0070 approved (D-177); §3.2.8–§3.2.9 SMS0080–SMS0090 approved (D-178); §3.2.10 SMS0100 approved (D-179); §3.2.11–§3.2.12 SMS0110–SMS0120 approved (D-180); §4–§5 approved, all sections reviewed (D-181) – final approval with the HLD set at the Stage 3 gate |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176); §3.2.5–§3.2.7 SMS0050–SMS0070 approved (D-177); §3.2.8–§3.2.9 SMS0080–SMS0090 approved (D-178); §3.2.10 SMS0100 approved (D-179); §3.2.11–§3.2.12 SMS0110–SMS0120 approved (D-180); §4–§5 approved, all sections reviewed (D-181) – final approval with the HLD set at the Stage 3 gate |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176); §3.2.5–§3.2.7 SMS0050–SMS0070 approved (D-177); §3.2.8–§3.2.9 SMS0080–SMS0090 approved (D-178); §3.2.10 SMS0100 approved (D-179); §3.2.11–§3.2.12 SMS0110–SMS0120 approved (D-180); §4–§5 approved, all sections reviewed (D-181); audit cells corrected (D-186) – final approval with the HLD set at the Stage 3 gate |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176); §3.2.5–§3.2.7 SMS0050–SMS0070 approved (D-177); §3.2.8–§3.2.9 SMS0080–SMS0090 approved (D-178); §3.2.10 SMS0100 approved (D-179); §3.2.11–§3.2.12 SMS0110–SMS0120 approved (D-180); §4–§5 approved, all sections reviewed (D-181); audit cells corrected (D-186) – final approval with the HLD set at the Stage 3 gate |
 | Business analyst | | | |
 | Dev lead | | | |
 
@@ -202,11 +203,11 @@ Business statuses and transitions are defined in PMS-BRD-M4-SMS §6.1. Technical
 | Transition | Enforced in | Event emitted | Audit / activity entry |
 | --- | --- | --- | --- |
 | – → Generated | SMS0080 (event), SMS0100 (reconciliation) | None | SALARY_RECORD `created` with initial values; actor from the approved event, or SYSTEM |
-| Generated → Manager Approved | SMS0050 | None | `status`; approver id and approved date |
-| Manager Approved → Accepted | SMS0020 | None | `status`; Accepted Date |
-| Manager Approved → Disputed | SMS0030 | None | `status`, dispute remark; Disputed Date |
-| Disputed → Manager Approved | SMS0060 | None | `status`, resolution explanation; approver id and approved date |
-| Generated, Manager Approved, Disputed → Voided | SMS0090 (event), SMS0100 (reconciliation) | None | `status` with the void reason (reopen remarks and date, or the reconciliation reason); actor from the reopened event, or SYSTEM |
+| Generated → Manager Approved | SMS0050 | None | `status`; approver and decision time recorded as the entry's changed_by and changed_at |
+| Manager Approved → Accepted | SMS0020 | None | `status`; acceptance time recorded as the entry's changed_at |
+| Manager Approved → Disputed | SMS0030 | None | `status`, dispute remark; dispute time as the entry's changed_at |
+| Disputed → Manager Approved | SMS0060 | None | `status`, resolution explanation; approver and decision time as changed_by and changed_at |
+| Generated, Manager Approved, Disputed → Voided | SMS0090 (event), SMS0100 (reconciliation) | None | `status` with the void reason (reopen remarks, or the reconciliation reason); actor from the reopened event, or SYSTEM; void time as changed_at |
 
 #### 3.1.5 System function index
 
@@ -574,7 +575,7 @@ Only what is not already in the UX summary:
 | Entity | Operation (C / R / U / soft-D) | Purpose in this function |
 | --- | --- | --- |
 | SALARY_RECORD | R, U | Lock and check the record; set status, Accepted Date, changed_by, changed_at and version |
-| AUDIT_ENTRY | C | `status` MANAGER_APPROVED → ACCEPTED and the Accepted Date (Part03 anchor §2.5) |
+| AUDIT_ENTRY | C | `status` MANAGER_APPROVED → ACCEPTED (Part03 anchor §2.5) |
 
 ###### 3.2.2.5.7 Validation & error handling
 
@@ -604,7 +605,7 @@ Only what is not already in the UX summary:
 
 | Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
 | --- | --- | --- | --- |
-| Records accepted | None (C-05); the To review tile and the dashboard to-do (NOT-SMS-02, 03) no longer count them | `process` API-SMS-02; steps `validated`, `item-accepted` or `item-failed` (code) per item; exit with counts and duration | `status` MANAGER_APPROVED → ACCEPTED; Accepted Date |
+| Records accepted | None (C-05); the To review tile and the dashboard to-do (NOT-SMS-02, 03) no longer count them | `process` API-SMS-02; steps `validated`, `item-accepted` or `item-failed` (code) per item; exit with counts and duration | `status` MANAGER_APPROVED → ACCEPTED |
 
 ###### 3.2.2.5.10 Scenarios
 
@@ -618,7 +619,7 @@ Only what is not already in the UX summary:
 | SMS0020-S06 | Accept twice | Edge | Anchor §6.1 | Same request sent again | Every item failed SMS-CON-001; nothing changed | API |
 | SMS0020-S07 | 101 items | Negative | Anchor §6.1 | – | 400 SMS-VAL-001 | API |
 | SMS0020-S08 | Admin calls the API | Negative | BRD §4.2 | Admin session | 403 SMS-ACC-002 | API |
-| SMS0020-S09 | Audit | Positive | BR-CMN-07, NFR-05 | Accept one | One audit entry with old and new status and the Accepted Date | API |
+| SMS0020-S09 | Audit | Positive | BR-CMN-07, NFR-05 | Accept one | One audit entry with old and new status, changed_by the owner and changed_at the acceptance time | API |
 
 ##### 3.2.2.6 Notes, issues & assumptions
 
@@ -757,7 +758,7 @@ Only what is not already in the UX summary:
 | Entity | Operation (C / R / U / soft-D) | Purpose in this function |
 | --- | --- | --- |
 | SALARY_RECORD | R, U | Lock and check; set status, dispute remark, Disputed Date, changed_by, changed_at and version |
-| AUDIT_ENTRY | C | `status` MANAGER_APPROVED → DISPUTED with the remark; dispute remark; Disputed Date (Part03 anchor §2.5) |
+| AUDIT_ENTRY | C | `status` MANAGER_APPROVED → DISPUTED with the remark; dispute remark (Part03 anchor §2.5) |
 
 ###### 3.2.3.5.7 Validation & error handling
 
@@ -789,7 +790,7 @@ Only what is not already in the UX summary:
 
 | Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
 | --- | --- | --- | --- |
-| Record disputed | None (C-05); NOT-SMS-04 is the approver's inbox item, Approvals count and dashboard card (SMS0120) and the first rows of Needs action (SMS0040) | `process` API-SMS-03; steps `validated`, `disputed`, `approver-read` (available or not); exit with result and duration | `status` MANAGER_APPROVED → DISPUTED with the remark; dispute remark; Disputed Date |
+| Record disputed | None (C-05); NOT-SMS-04 is the approver's inbox item, Approvals count and dashboard card (SMS0120) and the first rows of Needs action (SMS0040) | `process` API-SMS-03; steps `validated`, `disputed`, `approver-read` (available or not); exit with result and duration | `status` MANAGER_APPROVED → DISPUTED with the remark; dispute remark |
 
 ###### 3.2.3.5.10 Scenarios
 
@@ -1159,7 +1160,7 @@ Only what is not already in the UX summary:
 | --- | --- | --- |
 | SALARY_RECORD | R, U | Lock and check; set status, approver id, approved date, changed_by, changed_at and version |
 | ATTENDANCE_APPLIED_VERSION | R | Last applied version of the record's attendance (attendance still Approved, D-177) |
-| AUDIT_ENTRY | C | `status` GENERATED → MANAGER_APPROVED; approver id and approved date |
+| AUDIT_ENTRY | C | `status` GENERATED → MANAGER_APPROVED |
 
 The record's attendance version stored at generation is a requirement for PMS-HLD-Part03-M4-SMS (D-177).
 
@@ -1193,7 +1194,7 @@ The record's attendance version stored at generation is a requirement for PMS-HL
 
 | Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
 | --- | --- | --- | --- |
-| Records approved | None (C-05); NOT-SMS-02 is the employee's To review tile and dashboard to-do (SMS0010, SMS0120) | `process` API-SMS-05; steps `validated`, `approvees-read`, `item-approved` or `item-failed` (code) per item; exit with counts | `status` GENERATED → MANAGER_APPROVED; approver id; approved date |
+| Records approved | None (C-05); NOT-SMS-02 is the employee's To review tile and dashboard to-do (SMS0010, SMS0120) | `process` API-SMS-05; steps `validated`, `approvees-read`, `item-approved` or `item-failed` (code) per item; exit with counts | `status` GENERATED → MANAGER_APPROVED |
 
 ###### 3.2.5.5.10 Scenarios
 
@@ -1347,7 +1348,7 @@ Only what is not already in the UX summary:
 | Entity | Operation (C / R / U / soft-D) | Purpose in this function |
 | --- | --- | --- |
 | SALARY_RECORD | R, U | Lock and check; set status, resolution explanation, approver id, approved date, changed_by, changed_at and version |
-| AUDIT_ENTRY | C | `status` DISPUTED → MANAGER_APPROVED with the explanation; resolution explanation; approver id; approved date |
+| AUDIT_ENTRY | C | `status` DISPUTED → MANAGER_APPROVED with the explanation; resolution explanation |
 
 ###### 3.2.6.5.7 Validation & error handling
 
@@ -1379,7 +1380,7 @@ Only what is not already in the UX summary:
 
 | Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
 | --- | --- | --- | --- |
-| Dispute kept as is | None (C-05); NOT-SMS-05 is the record back in the employee's To review with the explanation and the dashboard to-do | `process` API-SMS-06; steps `validated`, `approvees-read`, `kept`; exit with result | `status` DISPUTED → MANAGER_APPROVED with the explanation; resolution explanation; approver id; approved date |
+| Dispute kept as is | None (C-05); NOT-SMS-05 is the record back in the employee's To review with the explanation and the dashboard to-do | `process` API-SMS-06; steps `validated`, `approvees-read`, `kept`; exit with result | `status` DISPUTED → MANAGER_APPROVED with the explanation; resolution explanation |
 
 ###### 3.2.6.5.10 Scenarios
 
@@ -1918,7 +1919,7 @@ No API. Consumer of `ams.attendance.reopened` v1 on the SMS subscription (§4.3)
 
 | Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
 | --- | --- | --- | --- |
-| Reopened event applied | None (C-05); NOT-SMS-06 is the Voided row with its reason; the item leaves Needs action and the inbox | `process` consumer SMS0090 with the event's flow reference; steps `validated`, `pre-checked`, `voided` or `nothing-to-void`; exit with outcome | `status` → VOIDED with the void reason and date; actor from the event |
+| Reopened event applied | None (C-05); NOT-SMS-06 is the Voided row with its reason; the item leaves Needs action and the inbox | `process` consumer SMS0090 with the event's flow reference; steps `validated`, `pre-checked`, `voided` or `nothing-to-void`; exit with outcome | `status` → VOIDED with the void reason; actor from the event |
 
 ###### 3.2.9.5.10 Scenarios
 

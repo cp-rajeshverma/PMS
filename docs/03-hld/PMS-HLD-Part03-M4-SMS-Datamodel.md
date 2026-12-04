@@ -16,13 +16,14 @@ Date: December 2026
 | 1.0 | 0.2 | 04-Dec-2026 | Rajesh Verma | §3.1 SALARY_RECORD drafted: 25 columns with copied attendance values and version, generated hours and amount, copied rate, separate dispute remark, explanation, disputed, accepted and voided times, void reason in remarks; partial unique key on attendance_id for non-voided rows, per-employee work-date index, status, time, rate, decision, accepted, disputed, explanation, void and is_active checks; classification (D-183) |
 | 1.0 | 0.3 | 04-Dec-2026 | Rajesh Verma | §3.2 ATTENDANCE_APPLIED_VERSION (attendance id, applied version, applied by, applied at; row lock of the ordering rule; never deleted) and §3.3 PROCESSED_EVENT (event id, type, subject id and version, processed at; only applied events stored; 90-day clean-up by age index) drafted (D-184) |
 | 1.0 | 0.4 | 04-Dec-2026 | Rajesh Verma | §3.4 RECONCILIATION_RUN (run log with status RUNNING, SUCCEEDED, FAILED, four counts, failing step, flow reference and holder; a run left RUNNING closed by the next run), §3.5 RECONCILIATION_MISMATCH (one row per salary record involved, four kinds, non-sensitive detail, FK to the run) and §3.6 JOB_LOCK (row JOB-CMN-01, AMS layout and lease rule, 15-minute lease, seed row) drafted (D-185) |
+| 1.0 | 0.5 | 04-Dec-2026 | Rajesh Verma | §3.7 audit list, §4 ER diagram, §5 volumetrics, §6 sample data (generate, duplicate, approve, dispute, reopen and void, regenerate at a new rate, nightly run), open item OI-P03M4-01 and items brought forward drafted; §3.3 processed-event volume aligned with the anchor (about 6,600 rows); all sections reviewed (D-186) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§2 approved (D-182); §3.1 SALARY_RECORD approved (D-183); §3.2–§3.3 ATTENDANCE_APPLIED_VERSION and PROCESSED_EVENT approved (D-184); §3.4–§3.6 RECONCILIATION_RUN, RECONCILIATION_MISMATCH and JOB_LOCK approved (D-185) |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§2 approved (D-182); §3.1 SALARY_RECORD approved (D-183); §3.2–§3.3 ATTENDANCE_APPLIED_VERSION and PROCESSED_EVENT approved (D-184); §3.4–§3.6 RECONCILIATION_RUN, RECONCILIATION_MISMATCH and JOB_LOCK approved (D-185) |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§2 approved (D-182); §3.1 SALARY_RECORD approved (D-183); §3.2–§3.3 ATTENDANCE_APPLIED_VERSION and PROCESSED_EVENT approved (D-184); §3.4–§3.6 RECONCILIATION_RUN, RECONCILIATION_MISMATCH and JOB_LOCK approved (D-185); audit list and §4–§6 approved, all sections reviewed (D-186) – final approval with the HLD set at the Stage 3 gate |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§2 approved (D-182); §3.1 SALARY_RECORD approved (D-183); §3.2–§3.3 ATTENDANCE_APPLIED_VERSION and PROCESSED_EVENT approved (D-184); §3.4–§3.6 RECONCILIATION_RUN, RECONCILIATION_MISMATCH and JOB_LOCK approved (D-185); audit list and §4–§6 approved, all sections reviewed (D-186) – final approval with the HLD set at the Stage 3 gate |
 | Data / DB lead | | | |
 | Dev lead | | | |
 
@@ -202,7 +203,7 @@ No other index: every read is by attendance id.
 
 **What is stored.** Only events that were applied – including those that changed no salary record because one already existed or there was nothing to void (D-178), since their version was stored. Duplicates, stale events and invalid events are not stored; they are logged with their outcome in the activity log (Part02 anchor §6.4). Payloads are never stored or logged (anchor §6).
 
-**Volumetrics & retention:** about 100 events a day (anchor §7, BRD §13), so about 9,000 rows within the 90-day window, under 2 MB. Rows older than 90 days are deleted by JOB-CMN-01 – the only hard delete in sms (D-128). After 90 days a replayed event is still harmless: its version is not above the applied version (§3.2), so it is acknowledged as stale.
+**Volumetrics & retention:** about 2,200 events a month plus reopens (anchor §7, BRD §13), so about 6,600 rows within the 90-day window, under 2 MB. Rows older than 90 days are deleted by JOB-CMN-01 – the only hard delete in sms (D-128). After 90 days a replayed event is still harmless: its version is not above the applied version (§3.2), so it is acknowledged as stale.
 
 ### 3.4 RECONCILIATION_RUN (Approved)
 
@@ -292,14 +293,171 @@ No other index: about 365 rows a year; the last finished run is the newest row b
 
 **Volumetrics & retention:** 1 row, kept.
 
+### 3.7 Audit list (AUDIT_ENTRY, anchor §2.5)
+
+AUDIT_ENTRY is defined in the anchor §2.5 and not repeated. SMS writes the entries below in the same local transaction as the change, one per changed field; `process` is the API id of the user function, the event type for the consumers or `JOB-CMN-01` for the reconciliation; `changed_by` is the acting Employee Id or Admin user name, the event's envelope actor (Part02 anchor §6.2) or `SYSTEM` for the reconciliation; `changed_at` the time of the change (as D-160).
+
+| Record type | record_id | Field (`field`) | Written when (process) | Values |
+| --- | --- | --- | --- | --- |
+| SALARY_RECORD | id | `created`, then one entry per initial value: attendance_id, employee_id, work_date, from_time, to_time, day_wage_rate, attendance_version, status | Generate (`ams.attendance.approved` – SMS0080; `JOB-CMN-01` – SMS0100) | Old value empty; changed_by the envelope actor or `SYSTEM` |
+| SALARY_RECORD | id | `status` | Approve (API-SMS-05), accept (API-SMS-02) | Old and new status |
+| SALARY_RECORD | id | `status`, dispute_remark | Dispute (API-SMS-03) | Old and new status; the new remark (the earlier one is in the previous entry) |
+| SALARY_RECORD | id | `status`, resolution_explanation | Keep as is (API-SMS-06) | Old and new status; the new explanation |
+| SALARY_RECORD | id | `status` with `remarks` | Void (`ams.attendance.reopened` – SMS0090; `JOB-CMN-01` – SMS0100) | Old status → VOIDED; the void reason; changed_by the envelope actor or `SYSTEM` |
+
+Not audited (as D-160): id (never changes); copied values and the rate after creation (never change, BR-SMS-04); day_hours and day_wage_amount (generated from audited values); approver_id, approved_at, accepted_at, disputed_at and voided_at – the entry's `changed_by` and `changed_at` record who decided, accepted, disputed or voided and when; is_active (never changes); the common columns created_by to row_version; the system tables ATTENDANCE_APPLIED_VERSION, PROCESSED_EVENT, RECONCILIATION_RUN, RECONCILIATION_MISMATCH and JOB_LOCK (logs and control, anchor §2.5). The history of one salary record – every dispute round, explanation, approval and void – is extracted by `ix_audit_entry_record` (anchor §2.5, ADM0020, BR-SMS-12). Rate and amounts are audited only as the rate value at creation, protected like the record (anchor §6, FR-ADM-104).
+
 ## 4. ER diagram
 
-Drafted in R5.
+SMS entities with their keys and main columns (full column lists in §3); entities of other services are stubs with the key that links them to SMS. Dotted lines are references without a foreign key (anchor §2.2).
+
+```mermaid
+erDiagram
+  SALARY_RECORD ||..o{ AUDIT_ENTRY : "is recorded by"
+  EMPLOYEE ||..o{ SALARY_RECORD : "owns (employee_id, eims)"
+  ATTENDANCE ||..o{ SALARY_RECORD : "is paid by (attendance_id, ams)"
+  ATTENDANCE ||..o| ATTENDANCE_APPLIED_VERSION : "last applied version (attendance_id)"
+  RECONCILIATION_RUN ||--o{ RECONCILIATION_MISMATCH : "finds"
+  SALARY_RECORD ||..o{ RECONCILIATION_MISMATCH : "is named in (salary_record_id)"
+  SALARY_RECORD {
+    uuid id PK
+    uuid attendance_id "UK where not VOIDED"
+    varchar employee_id "IX with work_date"
+    date work_date "copied"
+    time from_time "copied"
+    time to_time "copied"
+    numeric day_hours "generated"
+    numeric day_wage_rate "copied from EIMS"
+    numeric day_wage_amount "generated"
+    integer attendance_version "copied"
+    varchar status "GENERATED MANAGER_APPROVED ACCEPTED DISPUTED VOIDED"
+    varchar dispute_remark "latest"
+    varchar resolution_explanation "latest"
+    timestamptz voided_at "with remarks"
+    integer row_version
+  }
+  ATTENDANCE_APPLIED_VERSION {
+    uuid attendance_id PK
+    integer applied_version
+    varchar applied_by
+    timestamptz applied_at
+  }
+  PROCESSED_EVENT {
+    uuid event_id PK
+    varchar event_type
+    uuid subject_id
+    integer subject_version
+    timestamptz processed_at "90 days"
+  }
+  RECONCILIATION_RUN {
+    uuid id PK
+    varchar status "RUNNING SUCCEEDED FAILED"
+    timestamptz started_at
+    integer records_created
+    integer records_voided
+  }
+  RECONCILIATION_MISMATCH {
+    uuid id PK
+    uuid run_id FK
+    varchar kind
+    uuid salary_record_id
+  }
+  JOB_LOCK {
+    varchar job_name PK "JOB-CMN-01"
+    timestamptz locked_until
+  }
+  AUDIT_ENTRY {
+    uuid id PK
+    varchar record_type "SALARY_RECORD"
+    varchar record_id "record id"
+  }
+  EMPLOYEE {
+    varchar employee_id "stub, eims"
+  }
+  ATTENDANCE {
+    uuid id "stub, ams"
+  }
+```
+
+**Text version of the diagram**
+
+| Entity | Related entity | Relationship (verb) | Cardinality | Same / cross-service |
+| --- | --- | --- | --- | --- |
+| AUDIT_ENTRY | SALARY_RECORD | records each change (record_type, record_id) | 0..n : 1 | Same (sms), no foreign key (anchor §2.5) |
+| SALARY_RECORD | EMPLOYEE | belongs to (employee_id copied at generation) | 0..n : 1 | Cross-service, no foreign key; read through INT-03, INT-04 (anchor §5) |
+| SALARY_RECORD | ATTENDANCE | is paid for (attendance_id); at most one non-voided record per attendance | 0..n : 1 | Cross-service, no foreign key; events INT-01, INT-02 and API-AMS-11 |
+| ATTENDANCE_APPLIED_VERSION | ATTENDANCE | holds the last applied version of (attendance_id) | 0..1 : 1 | Cross-service, no foreign key; no foreign key to SALARY_RECORD either (D-184) |
+| PROCESSED_EVENT | – | consumed event ids (subject_id = attendance id) | – | Log; no foreign key |
+| RECONCILIATION_MISMATCH | RECONCILIATION_RUN | found by (run_id) | 0..n : 1 | Same (sms), foreign key |
+| RECONCILIATION_MISMATCH | SALARY_RECORD | names (salary_record_id) | 0..n : 1 | Same (sms), no foreign key (D-185) |
+| JOB_LOCK | – | JOB-CMN-01 lease | – | Control row |
 
 ## 5. Module volumetrics & retention
 
-Drafted in R5.
+Figures from PMS-BRD-M4-SMS §13 and the anchor §7 (about 100 employees, one salary record per approved attendance day, 0 % growth, 20 % headroom).
+
+| Entity | Initial volume | Growth (per month) | 3-year volume | Retention | Archival / purge approach |
+| --- | --- | --- | --- | --- | --- |
+| SALARY_RECORD | 0 | About 2,200 plus regenerated after reopens | About 80,000 | Never deleted (BR-SMS-10, BR-CMN-06) | None |
+| ATTENDANCE_APPLIED_VERSION | 0 | About 2,200 | About 80,000 | Kept – the ordering rule needs it | None |
+| PROCESSED_EVENT | 0 | About 2,200 plus reopens | About 6,600 at any time | 90 days after processing | Clean-up step of JOB-CMN-01 (D-128) |
+| RECONCILIATION_RUN | 0 | About 30 | About 1,100 | Kept like business records | None |
+| RECONCILIATION_MISMATCH | 0 | Near 0 | Small | Kept with the run | None |
+| JOB_LOCK | 1 row | 0 | 1 row | Kept | None |
+| AUDIT_ENTRY (sms part) | 0 | About 24,000 (estimate: about 11 entries per record – creation with 8 initial values, approve, accept; more for disputes and voids) | About 870,000 | As long as the record (FR-ADM-103) | None |
+
+The sms database stays under 400 MB in year 3, most of it the audit trail; no archival is needed (Part01 §17). The sms audit estimate is above the share the anchor §7 roll-up assumed (about 41,000 entries a month for the four databases); the anchor row is refreshed at the set consistency check (OI-P03M4-01).
 
 ## 6. Appendix
 
-Drafted in R5.
+### 6.1 Sample data – generate, duplicate, approve, dispute, reopen and void, regenerate at a new rate, nightly run
+
+Synthetic data only, no real wage figures (R-04). Ravi Test (EMP0002) reports to Kiran Sample (EMP0001); Ravi's hourly wage rate is ₹ 200.00, raised to ₹ 210.00 on 08-Jan. Attendance a-1 is Ravi's day 04-Jan-2027. Times in IST; stored in UTC.
+
+| # | When | Action / actor | Entities affected |
+| --- | --- | --- | --- |
+| 1 | 05-Jan-2027 09:00:20 | Event e-1 `ams.attendance.approved` for a-1, version 2, 09:00–17:30, actor EMP0001 (SMS0080) | SALARY_RECORD s-1 GENERATED, from 09:00, to 17:30, day_hours 8.50 (generated), rate 200.00, amount 1700.00 (generated), attendance_version 2, created_by EMP0001, row_version 1; ATTENDANCE_APPLIED_VERSION a-1 = 2 by `ams.attendance.approved`; PROCESSED_EVENT e-1; audit `created` + 8 values |
+| 2 | 05-Jan-2027 09:00:40 | e-1 delivered again | Pre-check finds e-1 – acknowledged as `duplicate`; nothing stored |
+| 3 | 05-Jan-2027 10:00 | Kiran approves s-1 (API-SMS-05; a-1 applied version 2 = attendance_version 2) | s-1 MANAGER_APPROVED, approver_id EMP0001, approved_at set, row_version 2; audit `status` |
+| 4 | 06-Jan-2027 11:00 | Ravi disputes s-1 "Out time was 17:00" (API-SMS-03) | s-1 DISPUTED, dispute_remark set, disputed_at set, row_version 3; audit `status`, dispute_remark |
+| 5 | 06-Jan-2027 15:00 | Kiran reopens a-1 from the dialog (API-AMS-10 with version 2; AMS reads DISPUTED through API-SMS-07); event e-2 `ams.attendance.reopened`, version 3 (SMS0090) | s-1 VOIDED, remarks "Out time was 17:00 – please correct", voided_at 15:00, approver_id and approved_at kept, row_version 4; a-1 = 3 by `ams.attendance.reopened`; PROCESSED_EVENT e-2; audit `status` with the remarks, changed_by EMP0001 |
+| 6 | 08-Jan-2027 | Rate raised to 210.00 in EIMS | Nothing in sms – s-1 keeps 200.00 (BR-SMS-02) |
+| 7 | 09-Jan-2027 09:30 | Ravi corrects a-1 to 09:00–17:00 and resubmits, Kiran approves; event e-3, version 5 (SMS0080) | s-2 GENERATED, day_hours 8.00, rate 210.00, amount 1680.00, attendance_version 5; a-1 = 5; PROCESSED_EVENT e-3; the partial unique key allows s-2 because s-1 is VOIDED |
+| 8 | 10-Jan-2027 01:00 | Nightly run (SMS0100) | RECONCILIATION_RUN r-9 RUNNING, then SUCCEEDED, created 0, voided 0, mismatches 0, events deleted 0; JOB_LOCK taken and released |
+
+Rows after step 8 (selected columns):
+
+| Table | Row |
+| --- | --- |
+| SALARY_RECORD | s-1 · a-1 · EMP0002 · 2027-01-04 · 09:00–17:30 · 8.50 h · 200.00 · 1700.00 · version 2 · VOIDED · approver_id EMP0001 · remarks set · voided_at set · row_version 4 |
+| SALARY_RECORD | s-2 · a-1 · EMP0002 · 2027-01-04 · 09:00–17:00 · 8.00 h · 210.00 · 1680.00 · version 5 · GENERATED · approver_id empty · row_version 1 |
+| ATTENDANCE_APPLIED_VERSION | a-1 · applied_version 5 · `ams.attendance.approved` |
+| PROCESSED_EVENT | e-1, e-2, e-3 (deleted 90 days after processing) |
+| RECONCILIATION_RUN | r-9 · SUCCEEDED · 0 · 0 · 0 · 0 |
+
+A late redelivery of e-1 after step 7 is a `duplicate`; after 90 days, with e-1 deleted, its version 2 is not above 5, so it is `stale` (§3.3). INT-10 for a-1 after step 7 answers GENERATED with s-2 and version 5 (SMS0110).
+
+### 6.2 Open items
+
+| Id | Question | Owner | Status |
+| --- | --- | --- | --- |
+| OI-P03M4-01 | The anchor §7 AUDIT_ENTRY roll-up (about 41,000 entries a month for four databases) is below the sms estimate of §5 (about 24,000 a month alone); refresh the roll-up and the Part01 §17 sizing (no impact on the "no archival" conclusion) | Enterprise Architect – set consistency check | Open |
+
+### 6.3 Items brought forward
+
+Not in the template; records how this document settled the items handed over by its prompt (as in the EIMS, AMS and LMS data models).
+
+| Item | Source | Outcome in this document |
+| --- | --- | --- |
+| (a) SALARY_RECORD columns, generated or stored amount, OI-P03-02 | Prompt; PMS-HLD-Part02-M4-SMS §5.3; BR-SMS-05 | Hours and amount generated, times, values and attendance version copied, void time in voided_at (D-182, D-183) |
+| (b) One non-voided record per attendance | BR-SMS-01, D-25, NFR-06 | Partial unique index `uk_salary_record_attendance_id` where status <> VOIDED (D-182, D-183) |
+| (c) Checks | BRD §6.1, §9.1; D-158 pattern | Status, time, rate, version, decision, accepted, disputed, explanation, void and is_active checks; Voided only by the system left to the service (D-183) |
+| (d) ATTENDANCE_APPLIED_VERSION and PROCESSED_EVENT; 90-day clean-up | Part02 anchor §6.2; D-122, D-128 | Defined (D-184); only applied events stored; applied_at for the void guard |
+| (e) RECONCILIATION_RUN and RECONCILIATION_MISMATCH | D-179 | Defined (D-185); a run left RUNNING closed by the next run |
+| (f) JOB_LOCK (sms) | D-160 | AMS layout and lease rule, 15-minute lease, seed row (D-185) |
+| (g) Index plan | Part02-M4-SMS reads, Part01 §14 | Partial unique key on attendance_id and (employee_id, work_date) on SALARY_RECORD, processed_at on PROCESSED_EVENT, run_id on RECONCILIATION_MISMATCH; more only after a load-test miss (D-183 to D-185) |
+| (h) Audit list | Anchor §2.5, D-160 | SALARY_RECORD creation and status changes with remark, explanation or void reason; envelope actor or SYSTEM; decision times through changed_by and changed_at (D-186); PMS-HLD-Part02-M4-SMS audit cells aligned (rev 0.10) |
+| (i) Classification | Anchor §6 | Rate and amount Sensitive – pay, never logged (D-183) |
+| OI-P03-02 attendance times in salary records (data side) | Part03 anchor §9.1 | Settled (D-182): from_time and to_time copied at generation; anchor §9.1 closed |
+| OI-P03-01 Part01 §12 and §17 alignment | Part03 anchor §9.1 | Reference only – set consistency check |
+| OI-P02M4-01 | PMS-HLD-Part02-M4-SMS §5.2 | Reference only – product owner; the void reason text is a value of remarks, no data-model impact |
