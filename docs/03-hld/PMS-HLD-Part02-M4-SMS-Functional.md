@@ -13,13 +13,14 @@ Date: December 2026
 | Version | Revision | Date | Author | Change remark |
 | --- | --- | --- | --- | --- |
 | 1.0 | 0.1 | 04-Dec-2026 | Rajesh Verma | First draft of §1–§2 and §3.1, based on the approved BRD set v1.0 (D-107), UX v1.1 (D-105), PMS-HLD-Part01 v1.0 rev 0.9, Part01a v1.0 rev 0.8, the Part02 anchor v1.0 rev 0.8, the Part03 anchor v1.0 rev 0.8 and the AMS, LMS and EIMS module documents as pattern; SMS Part02 design answers of 4 Dec 2026 – INT-10 as one batched, scope-checked salary-status read, event consumers with a pre-check, rate read and one transaction, from and to time copied from the approved event (OI-P03-02, functional side), reconciliation under a lease with keyset paging, review grouping (D-173) |
+| 1.0 | 0.2 | 04-Dec-2026 | Rajesh Verma | §3.2.1 SMS0010 my salary drafted: API-SMS-01 one read with tiles and total over the period and one page of records, Show voided affects the list only, the three notes as separate values, the caller's current rate through API-EIMS-26 with the Employee Id of the token (shown as not available when EIMS is down), Team tab count from the SMS0120 approval-items read (D-174) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-173) |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-173) |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174) |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174) |
 | Business analyst | | | |
 | Dev lead | | | |
 
@@ -204,7 +205,7 @@ Business statuses and transitions are defined in PMS-BRD-M4-SMS §6.1. Technical
 
 | Function id | System function | Type (screen / API / backend job) | UX screen | Delivery phase | Design status |
 | --- | --- | --- | --- | --- | --- |
-| SMS0010 | View my salary – period, tiles, records, voided toggle, total (FR-SMS-001 to 006, 012 to 014) | Screen | SCR-SMS-01 | POC | Not started |
+| SMS0010 | View my salary – period, tiles, records, voided toggle, total (FR-SMS-001 to 006, 012 to 014) | Screen | SCR-SMS-01 | POC | Approved |
 | SMS0020 | Accept salary records, one or several (FR-SMS-007, 008, 011) | Screen | SCR-SMS-01 | POC | Not started |
 | SMS0030 | Dispute a salary record with a remark (FR-SMS-009 to 011) | Screen | SCR-SMS-01 | POC | Not started |
 | SMS0040 | View team salary – needs action, all records, team totals (FR-SMS-020, 021, 023, 027 to 029) | Screen | SCR-SMS-02 | POC | Not started |
@@ -221,7 +222,220 @@ Review grouping (each review adds a revision row): R1 §1–§3.1 · R2 SMS0010 
 
 ### 3.2 SMS system functions
 
-Drafted review by review (R2 to R8).
+#### 3.2.1 SMS0010 – View my salary (Module: SMS, Approved)
+
+##### 3.2.1.1 Purpose, trigger and conditions
+
+The employee sees their own salary records for a period with the four tiles and the period total, shows or hides voided records, and starts an accept or a dispute.
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | Employee or Manager opens "Salary" (menu or the dashboard "Review" to-do), changes the period, the Show voided toggle or the page, or returns after an accept or a dispute |
+| Pre-conditions | Signed in as Employee or Manager |
+| Post-conditions | None – read only |
+
+##### 3.2.1.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Employee | Read; starts SMS0020 (Accept, Accept selected) and SMS0030 (Dispute) | Own records only: Employee Id from the token, never from the request |
+| Manager | Read (own records, as Employee); the "Team" tab opens SMS0040 | Own records only |
+| Admin | None – route refused (SMS-ACC-002); the Admin has no salary of their own (D-24, D-58) | – |
+
+##### 3.2.1.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-SMS-001 to 006, 012 to 014; RPT-SMS-05; NOT-SMS-02, 03, 05, 06 |
+| BRD business / validation rules | VR-SMS-03; BR-SMS-05, 07, 09, 10, 12; BR-CMN-16, BR-CMN-18 |
+| BRD NFRs | NFR-01, NFR-02, NFR-03, NFR-04, NFR-05 |
+| UX | UJ-SMS-02, UJ-SMS-04; SCR-SMS-01 |
+| Decisions | D-05, D-24, D-25, D-33, D-58, D-90, D-105, D-124, D-130, D-138, D-147, D-173, D-174 |
+| Related functions – depends on | EIMS0190 (API-EIMS-26, the caller's current rate, service token), UM0060, UM0070, ADM0030, ADM0040 |
+| Related functions – used by | SMS0020 (Accept), SMS0030 (Dispute), SMS0040 ("Team" tab, count from the SMS0120 approval-items read) |
+
+##### 3.2.1.4 Navigation & prototype reference
+
+**Navigation:** Menu > Salary > My salary (Team tab for a manager)
+
+**Prototype:** `docs/01-ux/mockups/html/scr-sms-01-my-salary.html` · UX summary `docs/01-ux/ux-summary/scr-sms-01-my-salary.md`
+
+##### 3.2.1.5 Solution approach
+
+###### 3.2.1.5.1 Design description
+
+The [View my salary] function lets users work with the following sections / activities:
+
+1. Period, Show voided and the tiles
+2. Current rate line
+3. Record list with notes and row actions, and the period total
+4. Team tab
+
+**Period, Show voided and the tiles**
+
+1. The period (`from`, `to`, work dates in IST) defaults to the first day of the current month to today (FR-SMS-002, BR-CMN-18); From must be on or before To (VR-SMS-03). Show voided is off by default (D-25).
+2. Data fetched via [API-SMS-01 : GET /api/sms/v1/my-salary (Purpose : the caller's tiles and total for a period and one page of their salary records, with the current rate)].
+3. DB entity: [SALARY_RECORD]
+4. Tiles over the caller's records whose work date lies in the period (FR-SMS-001, RPT-SMS-05): Earned = sum of the amounts of Manager Approved and Accepted records; To review = count and sum of the amounts of Manager Approved records; Waiting for manager = count of Generated records; Disputed = count of Disputed records. Voided records never count (BR-SMS-09, BR-CMN-16). Tiles and the total ignore the toggle and the page.
+
+**Current rate line**
+
+1. The caller's current hourly wage rate (FR-SMS-003) is read from EIMS through [API-EIMS-26 : GET /api/eims/v1/internal/employees/{employeeId}/hourly-wage-rate (Purpose : current hourly wage rate)] with the SMS service token, for the Employee Id taken from the caller's access token only (D-174). API-EIMS-22 does not return the rate to an employee (Admin-only field), so this is the one way SMS can show it without an EIMS change.
+2. The rate is display only and is never copied or cached by this function; the rates used for amounts are the ones copied into each record at generation (BR-SMS-02).
+3. If EIMS cannot be read, the response is still 200 with `rateAvailable` = false and no rate; the line shows "Rate not available" (D-174). Salary data never depends on EIMS.
+
+**Record list with notes and row actions, and the period total**
+
+1. One page of the caller's records in the period, newest work date first, then the record id descending (FR-SMS-003); server-side paging per anchor §6.1 (`page`, `size` default 25). With Show voided off, Voided records are left out; with it on they are listed and the frontend shows them greyed with the amount struck through and the "Voided" badge (FR-SMS-005).
+2. Each row carries date, from and to time (copied at generation, D-173), hours, rate, amount, status, the three notes as separate values – the latest dispute remark, the latest Keep as is explanation and the void reason (FR-SMS-004, BR-SMS-12, D-90) – the Accepted and Disputed dates, and the version for the commands.
+3. Row actions come from the status in the response: Accept, the checkbox for Accept selected, and Dispute only on Manager Approved (FR-SMS-007 to 011); none on Generated, Accepted, Disputed or Voided. The service enforces the same rules on the commands (VR-SMS-04).
+4. The footer total equals the Earned tile (FR-SMS-006): the sum of the rounded record amounts (BR-SMS-05).
+5. Manager Approved records stay listed and counted in To review until the employee acts (FR-SMS-012); nothing is accepted automatically (BR-SMS-07).
+
+**Team tab**
+
+1. The Team tab and its Needs action count are shown for the Manager role only (FR-SMS-014). The count comes from the SMS0120 approval-items read with `size=1` (`totalItems`: Generated and Disputed records of the caller's approvees), as in LMS and AMS; API-SMS-01 never reads the approvees.
+
+###### 3.2.1.5.2 Design notes
+
+1. **One read, paged (D-174).** One API returns the tiles, the total, the rate and one page of the list; a period, toggle or page change calls it again. Tiles and the total are computed over the whole period on every call (about 22 records a month per employee, BRD §13), which keeps tiles, total and list consistent.
+2. **Rate read per request (D-147, D-174).** The rate is read from EIMS in parallel with the sms reads on every call; nothing is kept between requests. The service token is used because EIMS returns the rate only to the Admin through relayed reads; the Employee Id is never taken from the request, so a caller can only ever see their own rate. That API-EIMS-26 also serves this display is recorded for the set consistency check (EIMS0190 names salary generation as its purpose).
+3. **Degraded rate, not a failed page (D-174).** Unlike AMS0010 and LMS0010, whose EIMS values gate actions, the rate here is display only; an EIMS failure leaves it out and the page still loads.
+4. **Amounts.** Amounts and totals are returned as decimal strings with 2 places (BR-SMS-05, anchor §6.1 number format); the frontend formats them as ₹ and never recomputes them.
+
+###### 3.2.1.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  actor U as Employee / Manager
+  participant FE as Shell / SMS package
+  participant GW as API gateway
+  participant S as SMS service
+  participant E as EIMS
+  participant DB as sms database
+  U->>FE: Open My salary, change the period, toggle or page
+  FE->>GW: GET /api/sms/v1/my-salary?from&to&showVoided&page&size (session cookie)
+  GW->>GW: Session valid, route allowed for Employee or Manager
+  alt Admin role
+    GW-->>FE: 403 SMS-ACC-002
+    FE-->>U: No-access page (UM0070)
+  else Employee or Manager
+    GW->>S: Same request (access token, X-Flow-Ref)
+    S->>S: Validate period, toggle and paging
+    par Current rate
+      S->>E: API-EIMS-26 rate of the caller (service token, Employee Id from the token)
+      E-->>S: Rate, or no answer
+    and Records
+      S->>DB: Tiles and total for the period, one page of own records
+      DB-->>S: Tiles, total, page
+    end
+    S-->>FE: 200 tiles, total, rate or rateAvailable false, page of records
+    FE-->>U: Tiles, rate line, list, total
+  end
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call, service token | SMS → EIMS | API-EIMS-26 (INT-05) | Read only; optional – failure gives `rateAvailable` = false |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | User → frontend | Open the screen, change the period, the toggle or the page | – |
+| 2 | Frontend → gateway | GET my-salary with period, toggle and paging | Session cookie |
+| 3 | Gateway | Session and route check | Admin role: 403 SMS-ACC-002, no-access page |
+| 4 | Gateway → SMS | Same request with access token and flow reference | – |
+| 5 | SMS | Validate period, toggle and paging | From after To: 400 SMS-VAL-002; other: 400 SMS-VAL-001 |
+| 6 | SMS → EIMS, in parallel with step 7 | Current rate of the caller | Rate; failure: `rateAvailable` = false |
+| 7 | SMS → database | Tiles and total for the period, one page of own records | Tiles, total, items, totalItems |
+| 8 | SMS → frontend → user | 200 with tiles, total, rate and the page | Tiles, rate line, list, total |
+
+###### 3.2.1.5.4 Frontend
+
+Only what is not already in the UX summary:
+
+1. Period, toggle and page are kept in the page URL query, so refresh and back return to the same view; a period or toggle change goes back to page 1.
+2. From ≤ To is checked in the form before the call (VR-SMS-03); the service checks it again.
+3. Row actions, checkboxes and the voided style come from `status`; amounts are shown as returned (decimal strings) with the ₹ sign; the frontend computes no rule or amount.
+4. The Team tab is rendered for the Manager role only; its count is read from the SMS0120 approval-items read with `size=1` and fails on its own (no count shown) without affecting the list.
+5. After an accept or a dispute the page is reloaded (anchor §6.5 state handling).
+6. States per UX summary: table skeleton; empty message "No salary records in this period." (FR-SMS-013); To review tile 0 and no checkboxes when nothing is Manager Approved; "Rate not available" when `rateAvailable` is false; system error alert with Retry and "Reference: <flow reference>".
+
+###### 3.2.1.5.5 Backend
+
+| API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
+| --- | --- | --- | --- | --- | --- | --- |
+| API-SMS-01 | Get my salary | GET /api/sms/v1/my-salary | The caller's tiles and total for a period and one page of their salary records, with the current rate | Query: `from`, `to` (dates; default first day of the current month and today), `showVoided` (default false), `page`, `size` | from, to, today; rateAvailable, currentRate; tiles: earnedAmount, toReviewCount, toReviewAmount, waitingCount, disputedCount; totalEarned; items[]: id, workDate, fromTime, toTime, hours, rate, amount, status, disputeRemark, resolutionExplanation, voidReason, disputedAt, acceptedAt, version; page, size, totalItems | Employee, Manager (own) |
+
+1. Server-side validation: dates, From ≤ To (SMS-VAL-002), `showVoided` boolean and paging per anchor §6.1; anything else is refused with SMS-VAL-001.
+2. Read only: one read transaction for tiles, total and page; no audit entry, no events.
+3. Idempotent and safe; reads may be retried (anchor §6.1). The EIMS call follows the resilience defaults (Part01 §8.5) with a short timeout; its failure never fails the read.
+
+###### 3.2.1.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| SALARY_RECORD | R | The caller's records with a work date in the period: tile sums and counts and the total (non-voided only), one page ordered by work date and id (Voided included only when the toggle is on) |
+
+No in-memory copy of other services' data (OI-P03-03, D-147). Index needs for the per-employee, per-period reads are settled in PMS-HLD-Part03-M4-SMS.
+
+###### 3.2.1.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| Anchor §6.1 – dates, toggle and paging | UI (date pickers) / API | SMS-VAL-001 | 400 | Generic validation message (not reachable from the screen controls) |
+| VR-SMS-03 – From on or before To | UI / API | SMS-VAL-002 | 400 | "From must be on or before To." |
+| BRD §4.2 – Admin has no access | Gateway / API | SMS-ACC-002 | 403 | "You don't have access to this page." (FR-UM-015) |
+| FR-SMS-013 – data cannot be loaded | API | SMS-SYS-001 | 500 | Alert with Retry and "Reference: <flow reference>" |
+
+###### 3.2.1.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-SMS-01: gateway route for Employee and Manager; service checks the role claim and reads only the caller's own records (Employee Id from the token) |
+| Sensitive fields | currentRate, rate, amount and the tile and total amounts – Sensitive – pay (D-71, D-93, Part03 anchor §6); returned only to the owner |
+| Masking (UI / API response) | Not needed; only the caller's own data is returned |
+| Encryption (in transit / at rest / field-level) | TLS at the edge and between services; encrypted storage; no field-level encryption (Part03 anchor §6) |
+| Logging rule | Activity log holds caller, period, toggle and counts; never rate, amounts, remarks or explanations (Part01 §10.8) |
+| Threat review – TB-1 browser → gateway | S: session theft – HttpOnly cookie, idle timeout (ADR-004, Part01 §9.6). I: pay data in transit – TLS and HSTS. D: repeated reloads – gateway rate limit per user (Part01 §9.8) |
+| Threat review – TB-2 gateway → SMS | E: Admin calling the route – gateway route per role and service role check (SMS-ACC-002). E / I: reading another employee's salary – no Employee Id parameter, owner from the token (Part01 §9.7). T: injected filter value – contract validation and parameterised queries (Part01 §16.2 A03) |
+| Threat review – TB-3 SMS → EIMS | E / I: the service token reads any employee's rate – SMS passes only the Employee Id of the caller's token, never a request value (D-174); network policy per service pair (Part01 §9.9); the rate is never logged |
+| Threat review – TB-5 SMS → database | I: pay data at rest – encrypted storage and backups (Part03 anchor §6). No writes |
+
+###### 3.2.1.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| My salary requested | None (C-05); NOT-SMS-02, 03, 05 and 06 are shown in place – To review tile, statuses, notes and the voided rows | `process` API-SMS-01; steps `validated`, `rate-read` (available or not), `listed` (item count); exit with result and duration | None – read only |
+| Refused (Admin role) | None | Event type `refused` with the reason and user (FR-ADM-117) | None |
+
+###### 3.2.1.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| SMS0010-S01 | Tiles for the period | Positive | FR-SMS-001, BR-SMS-09 | In the period: 1 Accepted ₹ 2,000.00, 2 Manager Approved ₹ 1,000.00 each, 1 Generated, 1 Disputed, 1 Voided | earnedAmount 4,000.00; toReviewCount 2, toReviewAmount 2,000.00; waitingCount 1; disputedCount 1; totalEarned 4,000.00 | API, E2E |
+| SMS0010-S02 | Default period | Positive | FR-SMS-002 | Opened on 19 Nov 2026 | from 2026-11-01, to 2026-11-19, voided hidden | API, E2E |
+| SMS0010-S03 | Row values | Positive | FR-SMS-003, BR-SMS-05 | Record Mon 02 Nov, 09:00–17:30, 8.50 h, rate 250.00 | Row 09:00–17:30, 8.50, 250.00, 2125.00 | API |
+| SMS0010-S04 | Notes after Keep as is | Positive | FR-SMS-004, D-90 | Disputed then kept as is | disputeRemark and resolutionExplanation both returned; Accept and Dispute offered | API, E2E |
+| SMS0010-S05 | Show voided | Positive | FR-SMS-005, BR-CMN-16 | Voided record and its replacement on one date | Toggle off: replacement only; on: both rows, voidReason on the voided one; totals unchanged | API, E2E |
+| SMS0010-S06 | Row actions | Positive | FR-SMS-011 | One row in each status | Accept, checkbox and Dispute only on Manager Approved | E2E |
+| SMS0010-S07 | Never auto-accepted | Positive | FR-SMS-012 | Manager Approved for 30 days | Still Manager Approved, counted in To review | API |
+| SMS0010-S08 | No records | Positive | FR-SMS-013 | New employee | Empty items; empty message; To review 0, no checkboxes | E2E |
+| SMS0010-S09 | EIMS unavailable | Failure | FR-SMS-003, D-174 | EIMS down | 200 with rateAvailable false; "Rate not available"; tiles and list shown | API |
+| SMS0010-S10 | Rate changed | Edge | BR-SMS-02 | Rate raised after two records were generated | currentRate shows the new rate; the two rows keep their copied rate and amount | API |
+| SMS0010-S11 | Paging | Positive | Anchor §6.1 | 30 records in the period | Page 1 has 25 rows, totalItems 30; tiles and total over all 30 | API |
+| SMS0010-S12 | Team tab | Positive | FR-SMS-014 | Manager with 3 Generated and 1 Disputed team records; Employee without the role | Manager sees Team with 4; Employee sees no Team tab | E2E |
+| SMS0010-S13 | Admin calls the API | Negative | BRD §4.2, FR-UM-015 | Admin session | 403 SMS-ACC-002; refused entry in the activity log | API |
+| SMS0010-S14 | From after To | Negative | VR-SMS-03 | – | 400 SMS-VAL-002 | API |
+| SMS0010-S15 | Response time | Performance | NFR-01 | Employee with a year of records, 366-day period | Service p95 ≤ 500 ms at 25 users; page p95 ≤ 2 s | Performance |
+
+##### 3.2.1.6 Notes, issues & assumptions
+
+1. Note: the API id of the SMS0120 approval-items read used for the Team tab count is assigned with SMS0120 (review R8).
+2. Note (set consistency check): SMS0010 also reads API-EIMS-26 for the caller's own current rate; PMS-HLD-Part02-M1-EIMS names salary generation as the purpose of EIMS0190 (D-174). No EIMS change is needed.
+
 
 ## 4. Module summaries
 
