@@ -1,5 +1,14 @@
 # SMD changelog
 
+## 2026-12-04 19:45 IST – refresh (HLD Part02 SMS module document and Part03 SMS module data model all sections approved)
+
+- Refreshed from commit `a35b68b` (16 commits since `93741e1`: `771567d` to `a35b68b`, including the previous dashboard refresh and its usage log); clean working tree.
+- **Stage 3 Solution Design In Progress, 55% → 65%**: PMS-HLD-Part02-M4-SMS-Functional, the fourth module document, drafted and reviewed in nine reviews (D-173 to D-181), now v1.0 rev 0.10 – 12 system functions SMS0010 to SMS0120, 9 APIs, 11 error codes, consumers of the approved and reopened attendance events, the nightly reconciliation; HLD Part02 anchor rev 0.9. PMS-HLD-Part03-M4-SMS-Datamodel, the fourth module data model, drafted and reviewed in five reviews (D-182 to D-186), v1.0 rev 0.5 – salary record with hours and amount computed by the database and one non-voided record per attendance, event-consumer and reconciliation tables, audited fields; HLD Part03 anchor rev 0.9. Milestones M3.0l and M3.0m completed; the planned module placeholders marked Superseded.
+- Health **Green** (unchanged): no Critical or High findings open; Stage 3 within its planned dates (to 11 Dec 2026); 2 module documents (SUP), 12 standards and the gate remain – the plan is to be reviewed after the HLD documents.
+- Findings: OI-P03-02 closed (attendance times copied into the salary record); OI-P02M4-01 (message wording) and OI-P03M4-01 (audit-volume roll-up) added, both Low, set consistency check. New reviews RV-22, RV-23.
+- Data: 62 artifacts (46 approved, 12 in review, 2 superseded placeholders), 192 decisions / ADRs (+14), 54 open items / findings (26 open), 23 reviews (+2), 8 risks, 98 linked repository files (+2).
+- Warnings: the HLD Part02 anchor coverage rows and flow step tables still show the AMS, LMS and SMS documents as planned – set consistency check; Stage 7 step S7.2 still names the former cloud target.
+
 ## 2026-12-04 16:50 IST – refresh (HLD Part03 LMS module data model all sections approved)
 
 - Refreshed from commit `93741e1` (3 commits since `364e41c`: `6b474f8` to `93741e1`); clean working tree.
