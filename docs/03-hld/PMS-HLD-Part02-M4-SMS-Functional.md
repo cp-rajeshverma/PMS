@@ -15,13 +15,14 @@ Date: December 2026
 | 1.0 | 0.1 | 04-Dec-2026 | Rajesh Verma | First draft of §1–§2 and §3.1, based on the approved BRD set v1.0 (D-107), UX v1.1 (D-105), PMS-HLD-Part01 v1.0 rev 0.9, Part01a v1.0 rev 0.8, the Part02 anchor v1.0 rev 0.8, the Part03 anchor v1.0 rev 0.8 and the AMS, LMS and EIMS module documents as pattern; SMS Part02 design answers of 4 Dec 2026 – INT-10 as one batched, scope-checked salary-status read, event consumers with a pre-check, rate read and one transaction, from and to time copied from the approved event (OI-P03-02, functional side), reconciliation under a lease with keyset paging, review grouping (D-173) |
 | 1.0 | 0.2 | 04-Dec-2026 | Rajesh Verma | §3.2.1 SMS0010 my salary drafted: API-SMS-01 one read with tiles and total over the period and one page of records, Show voided affects the list only, the three notes as separate values, the caller's current rate through API-EIMS-26 with the Employee Id of the token (shown as not available when EIMS is down), Team tab count from the SMS0120 approval-items read (D-174) |
 | 1.0 | 0.3 | 04-Dec-2026 | Rajesh Verma | §3.2.2 SMS0020 accept and §3.2.3 SMS0030 dispute drafted: API-SMS-02 accept 1 to 100 own Manager Approved records with one transaction and a result per record, API-SMS-03 dispute one record with a remark, approver name read from EIMS after the commit and optional, latest remark and explanation kept as separate values with earlier rounds in the audit; codes SMS-VAL-003, SMS-BUS-001, SMS-CON-001, SMS-ACC-001 (D-175) |
+| 1.0 | 0.4 | 04-Dec-2026 | Rajesh Verma | §3.2.4 SMS0040 team salary drafted: API-SMS-04 one read with Needs action (no date range, disputes first) and All records views, Needs action count on every response, team totals with All records (one row per approvee with non-voided records in the period, inactive marked), scope and names from API-EIMS-25 (503 when unavailable), attendanceId and attendanceVersion on each row (D-176) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175) |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175) |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176) |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176) |
 | Business analyst | | | |
 | Dev lead | | | |
 
@@ -209,7 +210,7 @@ Business statuses and transitions are defined in PMS-BRD-M4-SMS §6.1. Technical
 | SMS0010 | View my salary – period, tiles, records, voided toggle, total (FR-SMS-001 to 006, 012 to 014) | Screen | SCR-SMS-01 | POC | Approved |
 | SMS0020 | Accept salary records, one or several (FR-SMS-007, 008, 011) | Screen | SCR-SMS-01 | POC | Approved |
 | SMS0030 | Dispute a salary record with a remark (FR-SMS-009 to 011) | Screen | SCR-SMS-01 | POC | Approved |
-| SMS0040 | View team salary – needs action, all records, team totals (FR-SMS-020, 021, 023, 027 to 029) | Screen | SCR-SMS-02 | POC | Not started |
+| SMS0040 | View team salary – needs action, all records, team totals (FR-SMS-020, 021, 023, 027 to 029) | Screen | SCR-SMS-02 | POC | Approved |
 | SMS0050 | Approve generated salary records, one or several (FR-SMS-022, 024) | Screen | SCR-SMS-02, SCR-SH-04 | POC | Not started |
 | SMS0060 | Close a dispute with Keep as is (FR-SMS-025) | Screen | SCR-SMS-02, SCR-SH-04 | POC | Not started |
 | SMS0070 | Start a reopen from a disputed salary record – dialog calling AMS0080 (FR-SMS-026) | Screen | SCR-SMS-02, SCR-SH-04 | POC | Not started |
@@ -803,6 +804,212 @@ Only what is not already in the UX summary:
 ##### 3.2.3.6 Notes, issues & assumptions
 
 1. Note: the approver who decides the dispute is resolved when the item is listed or decided (SMS0040, SMS0050 to SMS0070), so a manager change between the dispute and the decision moves the item to the new manager (XF-08, D-104).
+
+#### 3.2.4 SMS0040 – View team salary (Module: SMS, Approved)
+
+##### 3.2.4.1 Purpose, trigger and conditions
+
+The approver sees the salary records of their approvees that need action – every Generated and Disputed record – and all records with team totals for a period, and starts an approve, a Keep as is or a reopen.
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | Manager opens the "Team" tab under Salary, or the Manager or Admin opens SCR-SMS-02 from the approvals inbox ("Open"); changes the sub-tab, a filter or the page; returns after an action |
+| Pre-conditions | Signed in as Manager or Admin |
+| Post-conditions | None – read only |
+
+##### 3.2.4.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Manager | Read; starts SMS0050 (Approve), SMS0060 (Keep as is), SMS0070 (Reopen attendance) | Records of the current approvees (API-EIMS-25): direct reports, active and inactive; never the manager's own records (BR-CMN-08, FR-SMS-028) |
+| Admin | Read; starts SMS0050 to SMS0070 | Records of the top-level employee only (D-58, D-63), as returned by API-EIMS-25 |
+| Employee | None – route refused (SMS-ACC-002) | – |
+
+##### 3.2.4.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-SMS-020, 021, 023, 027 to 029; RPT-SMS-03, 06, 07; NOT-SMS-01, 04, 06 |
+| BRD business / validation rules | VR-SMS-03; BR-SMS-05, 06, 09, 10, 12, 13; BR-CMN-01, 06, 08, 16 |
+| BRD NFRs | NFR-01, NFR-02, NFR-03, NFR-04 |
+| UX | UJ-SMS-01, UJ-SMS-03; SCR-SMS-02 |
+| Decisions | D-07, D-25, D-58, D-63, D-90, D-104, D-130, D-138, D-147, D-150, D-152, D-165, D-173, D-176 |
+| Related functions – depends on | EIMS0180 (API-EIMS-25 my approvees), UM0060, UM0070, ADM0030, ADM0040 |
+| Related functions – used by | SMS0050 (Approve), SMS0060 (Keep as is), SMS0070 (Reopen dialog with attendanceId and attendanceVersion), SH0040 inbox "Open" |
+
+##### 3.2.4.4 Navigation & prototype reference
+
+**Navigation:** Menu > Salary > Team (Needs action, All records); Approvals inbox > Salary > Open
+
+**Prototype:** `docs/01-ux/mockups/html/scr-sms-02-team-review.html` · UX summary `docs/01-ux/ux-summary/scr-sms-02-team-review.md`
+
+##### 3.2.4.5 Solution approach
+
+###### 3.2.4.5.1 Design description
+
+The [View team salary] function lets users work with the following sections / activities:
+
+1. Needs action
+2. All records with filters
+3. Team totals in period
+
+**Needs action**
+
+1. Every Generated and Disputed record of the approvees, regardless of the date range (FR-SMS-020, BR-SMS-13): Disputed first, then newest work date, then the record id. The team-member filter applies; the date range and Show voided do not.
+2. Data fetched via [API-SMS-04 : GET /api/sms/v1/team-salary (Purpose : Needs action or All records of the caller's approvees, paged, with the Needs action count and, for All records, the team totals)] with `view` = NEEDS_ACTION.
+3. DB entity: [SALARY_RECORD], [ATTENDANCE_APPLIED_VERSION]
+4. Rows (FR-SMS-021): employee name, Employee Id and Inactive mark (from the approvees response), date, from and to time, hours, rate, amount, status, the three notes as separate values (dispute remark, Keep as is explanation, void reason), Disputed Date, and `attendanceId` and `attendanceVersion` – the version SMS last applied for that attendance – for the SMS0070 dialog (D-152, D-173). Row actions: Approve and the checkbox only on Generated rows; Keep as is and Reopen attendance only on Disputed rows (FR-SMS-022, 025, 026); never a Reject (FR-SMS-023, D-07) – the screen states that generated records can only be approved and that a wrong wage is fixed at the attendance.
+
+**All records with filters**
+
+1. The same rows for every status in the date range (work date, default first day of the current month to today, From on or before To – VR-SMS-03), newest work date first, then the record id; team-member filter; Voided records only when Show voided is on, shown as in FR-SMS-005 (FR-SMS-020, 021).
+2. Inactive reports are included and marked Inactive (BR-SMS-13, BR-CMN-06).
+
+**Team totals in period**
+
+1. Returned with `view` = ALL for the same filters (team member, date range); one row per approvee with at least one non-voided record in the period, inactive reports included and marked (D-176): approved hours and earned amount (sums over Manager Approved and Accepted records) and open items (count of Generated and Disputed records) (FR-SMS-027, BR-SMS-09). Voided records never count, whatever the toggle (BR-CMN-16). The totals ignore the page.
+
+###### 3.2.4.5.2 Design notes
+
+1. **One read per screen (D-176, D-163 and D-165 pattern).** One API serves both sub-tabs; the Needs action count (`needsActionCount`) is returned with every response, so the sub-tab label stays current after an action.
+2. **Scope read on every call (D-147, D-150).** The approvees come from API-EIMS-25 with the relayed user token: a manager's direct reports, active and inactive, or the Admin's top-level employee; the caller is never among them. Names and the Inactive mark come from the same response, so no second EIMS read is needed. After a manager change only the new manager sees the employee's records, with their full history (XF-08, D-104). If EIMS cannot be read, the read is refused with 503 SMS-SYS-002: without the scope nothing may be shown.
+3. **Attendance version for the reopen dialog (D-152, D-173).** `attendanceVersion` is read from ATTENDANCE_APPLIED_VERSION for each row's attendance in the same query. For a Disputed record whose attendance is still Approved it equals the current AMS version, because only a reopen changes an Approved entry's version; AMS0080 refuses a stale one with its own conflict code.
+4. **Rate and amounts to the approver.** A manager sees the copied rate and amounts of the direct reports' records (FR-SMS-021); this is the salary record's own data within the scope (Part03 anchor §6), not the EIMS rate, which is never returned to a manager (BR-EIMS-10).
+5. **Volumes.** About 22 records per report per month; a manager with 10 reports has some 220 records a month, so pages of 25 with the totals computed in one aggregate query stay well within NFR-01.
+
+###### 3.2.4.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  actor M as Manager / Admin
+  participant FE as Shell / SMS package
+  participant GW as API gateway
+  participant S as SMS service
+  participant E as EIMS
+  participant DB as sms database
+  M->>FE: Open Team, change sub-tab, filter or page
+  FE->>GW: GET /api/sms/v1/team-salary?view&employeeId&from&to&showVoided&page&size
+  GW->>GW: Session valid, route allowed for Manager or Admin
+  alt Employee role
+    GW-->>FE: 403 SMS-ACC-002
+  else Manager or Admin
+    GW->>S: Same request (access token, X-Flow-Ref)
+    S->>S: Validate view, filters and paging
+    S->>E: API-EIMS-25 my approvees (user token relayed)
+    alt EIMS not available
+      E-->>S: No answer
+      S-->>FE: 503 SMS-SYS-002
+    else Approvees
+      E-->>S: Employee ids, names, active flags
+      S->>DB: Page of the view, Needs action count, totals for ALL, applied attendance versions
+      DB-->>S: Rows, count, totals
+      S-->>FE: 200 page, needsActionCount, totals
+      FE-->>M: Rows with actions, totals table
+    end
+  end
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call, user token relayed | SMS → EIMS | API-EIMS-25 (INT-04) | Read only; required |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | User → frontend | Open Team, change the sub-tab, a filter or the page | – |
+| 2 | Frontend → gateway | GET team-salary with view, filters and paging | Employee role: 403 SMS-ACC-002 |
+| 3 | Gateway → SMS | Same request with access token and flow reference | – |
+| 4 | SMS | Validate view, filters and paging | From after To: 400 SMS-VAL-002; other: 400 SMS-VAL-001; employeeId outside the approvees: 404 SMS-ACC-001 |
+| 5 | SMS → EIMS | My approvees | Ids, names, active flags; failure: 503 SMS-SYS-002 |
+| 6 | SMS → database | Page of the view, Needs action count, totals (ALL), applied attendance versions | Rows, count, totals |
+| 7 | SMS → frontend → user | 200 with the page, the count and the totals | Rows with actions; totals table |
+
+###### 3.2.4.5.4 Frontend
+
+Only what is not already in the UX summary:
+
+1. Sub-tab, filters and page are kept in the page URL query; a sub-tab or filter change goes back to page 1. The date range and Show voided are disabled on Needs action.
+2. The team-member filter lists the approvees returned in `members[]` (name, Inactive mark).
+3. Row actions and checkboxes come from `status`; the Reopen dialog takes `attendanceId` and `attendanceVersion` from the row (SMS0070).
+4. After an approve, Keep as is or reopen the page is reloaded (anchor §6.5).
+5. States per UX summary §7: skeleton; empty Needs action message (FR-SMS-029); system error alert with Retry and "Reference: <flow reference>".
+
+###### 3.2.4.5.5 Backend
+
+| API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
+| --- | --- | --- | --- | --- | --- | --- |
+| API-SMS-04 | Get team salary | GET /api/sms/v1/team-salary | Needs action or All records of the caller's approvees, paged, with the Needs action count and, for All records, the team totals | Query: `view` (NEEDS_ACTION, ALL), `employeeId` (optional), `from`, `to` (ALL; default first day of the current month and today), `showVoided` (ALL; default false), `page`, `size` | view, from, to; needsActionCount; members[]: employeeId, name, isActive; items[]: id, employeeId, employeeName, employeeActive, workDate, fromTime, toTime, hours, rate, amount, status, disputeRemark, resolutionExplanation, voidReason, disputedAt, approverId, approvedAt, attendanceId, attendanceVersion, version; totals[] (ALL): employeeId, employeeName, employeeActive, approvedHours, earnedAmount, openItems; page, size, totalItems | Manager, Admin |
+
+1. Server-side validation: `view` code, dates and From ≤ To, `showVoided` boolean, paging (anchor §6.1); `employeeId` must be one of the approvees, otherwise the neutral SMS-ACC-001.
+2. Read only: one read transaction for page, count and totals; no audit entry, no events.
+3. Idempotent and safe; the EIMS call follows the resilience defaults (Part01 §8.5).
+
+###### 3.2.4.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| SALARY_RECORD | R | Records of the approvees: Generated and Disputed (Needs action and its count); records in the date range (All records); per-employee sums and counts of non-voided records (totals) |
+| ATTENDANCE_APPLIED_VERSION | R | Last applied version per attendance id of the page (attendanceVersion) |
+
+No in-memory copy of other services' data (OI-P03-03, D-147). Index needs for the per-employee status and date-range reads are settled in PMS-HLD-Part03-M4-SMS.
+
+###### 3.2.4.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| Anchor §6.1 – view, dates, toggle and paging | API | SMS-VAL-001 | 400 | Generic validation message |
+| VR-SMS-03 – From on or before To | UI / API | SMS-VAL-002 | 400 | "From must be on or before To." |
+| FR-SMS-028 – employee outside the approvees | API | SMS-ACC-001 | 404 | "You don't have access to this page." – neutral |
+| BRD §4.2 – Employee has no access | Gateway / API | SMS-ACC-002 | 403 | "You don't have access to this page." |
+| FR-SMS-029 – EIMS unavailable | API | SMS-SYS-002 | 503 | Alert with Retry and "Reference: <flow reference>" |
+| – | API | SMS-SYS-001 | 500 | Generic message with "Reference: <flow reference>" |
+
+###### 3.2.4.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-SMS-04: gateway route for Manager and Admin; service limits every query to the approvees read from EIMS for this call; the caller's own records are never among them |
+| Sensitive fields | rate, amount, earnedAmount – Sensitive – pay (D-93); returned only within the approver's scope |
+| Masking (UI / API response) | Not needed within the scope; nothing outside the scope is read |
+| Encryption (in transit / at rest / field-level) | TLS; encrypted storage (Part03 anchor §6) |
+| Logging rule | Caller, view, filters and counts; never rate, amounts, remarks or explanations (Part01 §10.8) |
+| Threat review – TB-1 browser → gateway | S: session theft – HttpOnly cookie (ADR-004). I: pay data in transit – TLS and HSTS. D: reloads – rate limit (Part01 §9.8) |
+| Threat review – TB-2 gateway → SMS | E: Employee calling the route – route per role (SMS-ACC-002). E / I: records of another team or the caller's own – scope from API-EIMS-25 on every call, employeeId checked against it (SMS-ACC-001). T: injected filter – contract validation, parameterised queries |
+| Threat review – TB-3 SMS → EIMS | S: SMS impersonated – relayed user token, network policy (Part01 §9.9). I: EIMS returns only id, name and active flag (D-138) |
+| Threat review – TB-5 SMS → database | I: pay data at rest – encrypted storage. No writes |
+
+###### 3.2.4.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Team salary requested | None (C-05); NOT-SMS-01 and 04 are the Needs action rows (disputes first), NOT-SMS-06 the voided rows with Show voided | `process` API-SMS-04; steps `validated`, `approvees-read` (count), `listed` (item count); exit with result and duration | None – read only |
+| Refused (Employee role or outside the scope) | None | Event type `refused` with the reason and user (FR-ADM-117) | None |
+
+###### 3.2.4.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| SMS0040-S01 | Needs action order | Positive | FR-SMS-020 | 3 Generated and 2 Disputed records of reports, some outside the current month | All 5 listed, the 2 Disputed first, then newest date; needsActionCount 5 | API, E2E |
+| SMS0040-S02 | All records default | Positive | FR-SMS-020, BR-SMS-13 | Opened 19 Nov 2026 | from 2026-11-01, to 2026-11-19; voided hidden | API |
+| SMS0040-S03 | Inactive report | Positive | BR-SMS-13 | A report deactivated with records this month | Rows and totals row marked Inactive | API, E2E |
+| SMS0040-S04 | Team totals | Positive | FR-SMS-027, BR-CMN-16 | Report with one Accepted 8.00 h record and one Voided 9.00 h record | approvedHours 8.00; voided not counted with Show voided on or off | API |
+| SMS0040-S05 | Totals rows | Positive | D-176 | 4 reports, one with no records in the period | 3 totals rows | API |
+| SMS0040-S06 | Own records not listed | Negative | FR-SMS-028, BR-CMN-08 | Manager with own records | None of the caller's records in items or totals | API |
+| SMS0040-S07 | Admin scope | Positive | D-58, D-63 | Admin; top-level employee and others with Generated records | Only the top-level employee's records | API |
+| SMS0040-S08 | Employee outside the approvees | Negative | FR-UM-015 | employeeId of another team | 404 SMS-ACC-001; refused entry in the activity log | API |
+| SMS0040-S09 | Manager change | Edge | XF-08, D-104 | Report moved to another manager with a Generated record | Old manager no longer sees it; new manager sees it in Needs action | API |
+| SMS0040-S10 | Reopen data | Positive | D-152 | Disputed record, attendance at version 3 | Row carries attendanceId and attendanceVersion 3 | API |
+| SMS0040-S11 | No Reject | Positive | FR-SMS-023, D-07 | Generated row | Approve only; the explanation text is shown | E2E |
+| SMS0040-S12 | Nothing to act on | Positive | FR-SMS-029 | No Generated or Disputed records | Empty Needs action message | E2E |
+| SMS0040-S13 | EIMS unavailable | Failure | FR-SMS-029, NFR-02 | EIMS down | 503 SMS-SYS-002 with flow reference | API |
+| SMS0040-S14 | Employee calls the API | Negative | BRD §4.2 | Employee session | 403 SMS-ACC-002 | API |
+| SMS0040-S15 | Response time | Performance | NFR-01 | Manager with 10 reports, a year of records | Service p95 ≤ 500 ms at 25 users; page p95 ≤ 2 s | Performance |
+
+##### 3.2.4.6 Notes, issues & assumptions
+
+1. Note: whether a Generated record may still be approved (its attendance still Approved, VR-SMS-04) is decided at the approve itself (SMS0050, review R5); the list does not pre-check it.
 
 ## 4. Module summaries
 
