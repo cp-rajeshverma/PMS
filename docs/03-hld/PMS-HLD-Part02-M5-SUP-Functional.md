@@ -15,13 +15,14 @@ Date: December 2026
 | 1.0 | 0.1 | 04-Dec-2026 | Rajesh Verma | First draft of §1–§2, based on the approved BRD set v1.0 (D-107), UX v1.1 (D-105), PMS-HLD-Part01 v1.0 rev 0.9, Part01a v1.0 rev 0.8, the Part02 anchor v1.0 rev 0.9, the Part03 anchor v1.0 rev 0.9 and the EIMS, AMS, LMS and SMS module documents as pattern and callers; SUP Part02 design answers of 4 Dec 2026 – UM realised as identity-provider admin operations called directly by EIMS, sessions ended at the identity provider with back-channel logout to the gateway, identity-provider pages for sign-in and passwords with the gateway holding the session, review grouping (D-187) |
 | 1.0 | 0.2 | 04-Dec-2026 | Rajesh Verma | §3 drafted: coverage of the audited record types; ADM0010 audit writer in the service template with a contract test (no shared library); ADM0020 history extract as an operations procedure with a read-only audit role and a protected CSV; ADM0030 activity log by allow-list, no new trust boundary for log shipping; ADM0040 flow reference always created by the gateway (browser value ignored), carried on calls and events, created for jobs and missing references, sign-in linked by session id; ADM0050 reference line in system errors (OI-P02M5-01 for the no-response case); ADM0060 refused requests with the real reason; §3.2 master data Phase 2 (D-188) |
 | 1.0 | 0.3 | 04-Dec-2026 | Rajesh Verma | §4.1 drafted: overview and requirement map, role catalogue, INT-08 operations API-UM-01 to 07 named by role; UM0010 create or take over; UM0020 `pmsadmin` from the realm configuration with a temporary initial password from the secret store; UM0030 to UM0050 identity-provider steps with end of all sessions; UM0060 gateway route policy from the anchor §7.1 roles plus service checks in the query; UM0070 no-access page decided by the server (D-189) |
+| 1.0 | 0.4 | 04-Dec-2026 | Rajesh Verma | §4.2 drafted: responsibility matrix, user categories, identity-provider parameters, gateway session endpoints API-AUTH-01 to 06; AUTH0010 sign-in with the BR-AUTH-02 message order; AUTH0020 set password as a required step; AUTH0030 change password on one identity-provider page with the current password through the PMS identity-provider extension; AUTH0040 idle and absolute limits ending the gateway and identity-provider session, back-channel logout relayed between gateway instances; AUTH0050 log out; AUTH0060 events in the identity-provider store and the log store, 90 days (D-190) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§2 approved (D-187); §3 ADM0010–ADM0060 approved (D-188); §4.1 UM0010–UM0070 approved (D-189) |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§2 approved (D-187); §3 ADM0010–ADM0060 approved (D-188); §4.1 UM0010–UM0070 approved (D-189) |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§2 approved (D-187); §3 ADM0010–ADM0060 approved (D-188); §4.1 UM0010–UM0070 approved (D-189); §4.2 AUTH0010–AUTH0060 approved (05-Dec-2026, D-190) |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§2 approved (D-187); §3 ADM0010–ADM0060 approved (D-188); §4.1 UM0010–UM0070 approved (D-189); §4.2 AUTH0010–AUTH0060 approved (05-Dec-2026, D-190) |
 | Business analyst | | | |
 | Security lead | | | |
 | Dev lead | | | |
@@ -110,12 +111,12 @@ Reading rules:
 | UM0050 | Change the role and end sessions (FR-UM-010, 011) | UM | Backend process (identity-provider admin operations) | – | POC | Approved |
 | UM0060 | Check role and data scope on every request (FR-UM-013, 014) | UM | Backend process (gateway and every service) | – | POC | Approved |
 | UM0070 | Return the neutral no-access response and page (FR-UM-015) | UM | Screen | SCR-SH-00 | POC | Approved |
-| AUTH0010 | Sign in (FR-AUTH-001 to 008, 014) | AUTH | Screen (identity-provider page) | SCR-SH-01 | POC | Not started |
-| AUTH0020 | Set password at first sign-in or after a reset (FR-AUTH-006, 010, 012, 013, 015) | AUTH | Screen (identity-provider page) | SCR-SH-02 | POC | Not started |
-| AUTH0030 | Change my password (FR-AUTH-011, 012, 015, 022) | AUTH | Screen (identity-provider page) | SCR-SH-02 | POC | Not started |
-| AUTH0040 | End the session after 30 minutes idle or at the absolute limit (FR-AUTH-020, 021; FR-CMN-016) | AUTH | Backend process (gateway and identity provider) | SCR-SH-01 | POC | Not started |
-| AUTH0050 | Log out (FR-AUTH-023) | AUTH | Screen | SCR-SH-00 | POC | Not started |
-| AUTH0060 | Record security events (FR-AUTH-030) | AUTH | Backend process (identity provider) | – | POC | Not started |
+| AUTH0010 | Sign in (FR-AUTH-001 to 008, 014) | AUTH | Screen (identity-provider page) | SCR-SH-01 | POC | Approved |
+| AUTH0020 | Set password at first sign-in or after a reset (FR-AUTH-006, 010, 012, 013, 015) | AUTH | Screen (identity-provider page) | SCR-SH-02 | POC | Approved |
+| AUTH0030 | Change my password (FR-AUTH-011, 012, 015, 022) | AUTH | Screen (identity-provider page) | SCR-SH-02 | POC | Approved |
+| AUTH0040 | End the session after 30 minutes idle or at the absolute limit (FR-AUTH-020, 021; FR-CMN-016) | AUTH | Backend process (gateway and identity provider) | SCR-SH-01 | POC | Approved |
+| AUTH0050 | Log out (FR-AUTH-023) | AUTH | Screen | SCR-SH-00 | POC | Approved |
+| AUTH0060 | Record security events (FR-AUTH-030) | AUTH | Backend process (identity provider) | – | POC | Approved |
 
 Totals: 19 POC functions – ADM 6, UM 7, AUTH 6 (anchor §4). Phase 2 sub-modules keep their headings in §3.2, §4.3 and §4.4 without function ids.
 
@@ -1995,3 +1996,871 @@ None.
 ##### 4.1.7.6 Notes, issues & assumptions
 
 1. None.
+
+### 4.2 Authentication & authorization
+
+Architecture, token design, OIDC flows, MFA approach and API-level security are defined in Part01 §9; this section covers only the user-facing and session functions. Sign-in, set password and change password are pages of the identity provider styled to SCR-SH-01 and SCR-SH-02; the API gateway holds the session (D-187).
+
+#### 4.2.1 Responsibility matrix
+
+| Function | Owner (identity provider / application / gateway) |
+| --- | --- |
+| User authentication (credentials; no SSO, no MFA in the POC) | Identity provider – sign-in page, password check, lockout, messages (AUTH0010) |
+| Password policy, set and change password | Identity provider – pages and policy (AUTH0020, AUTH0030), with the PMS extension for the change page and the sign-in message order (D-190) |
+| Token issue, refresh and revocation | Identity provider; refresh by the gateway (Part01 §9.5) |
+| Token validation at the edge | Gateway, and again in every service (Part01 §9.8) |
+| Session (cookie, CSRF token, idle and absolute limits, several per user, log out) | Gateway (AUTH0040, AUTH0050; ADR-004) |
+| Application authorization (role, data scope) | Gateway route policy and every service (UM0060) |
+| Role & permission management | Identity provider, changed only by EIMS through INT-08 (UM0010, UM0050) |
+| Security events | Identity provider, forwarded to the log store (AUTH0060) |
+
+#### 4.2.2 User categories
+
+As Part01 §9.1: employees including managers (user name = Employee Id), the one PMS Administrator (`pmsadmin`, UM0020), service identities (client credentials) and IT operations (outside PMS). All users sign in the same way; no MFA in the POC (FR-AUTH-001, Part01 §9.4).
+
+#### 4.2.3 Identity provider integration parameters
+
+| Item | Value (per environment) |
+| --- | --- |
+| Protocol / flow | OIDC Authorization Code + PKCE; the gateway is the confidential client (Part01 §9.3) |
+| Issuer / realm | One realm `pms` per environment, served under `/auth` on the PMS host name (single origin, Part01 §9.8) |
+| Client(s) | Gateway client (authorization code, back-channel logout URL set); one client-credentials client per service; EIMS user-management client for INT-08 (Part01 §9.2) |
+| Redirect / logout URLs | Redirect only to `/api/auth/v1/callback`; after log out to the sign-in start `/api/auth/v1/login`; back-channel logout to the gateway's internal endpoint, reachable inside the cluster only |
+| Token lifetimes (access / refresh / idle session) | Access 5 minutes; identity-provider session and refresh bound to 30 minutes idle and 10 hours absolute; refresh rotated on every use (D-111) |
+| Claims consumed | `sub`, `preferred_username`, one realm role, `aud`, `azp`, `sid`, `exp`, `iat`; display name for the header (Part01 §9.5) |
+| Password policy and lockout | Length 8, upper case, lower case, digit, special character, not the user name, differs from the current password (history 1); 5 failures → 15 minutes temporary lock, no permanent lock; registration, social sign-in and "forgot password" off (Part01 §9.2) |
+| Events | User and admin events on, admin event details without request bodies, expiry 90 days, forwarded to the log store (AUTH0060, D-190) |
+| Secrets location | Platform secret store per environment; never in code or configuration files (Part01 §9.10) |
+
+**Gateway session endpoints (AUTH).** Served by the gateway under `/api/auth/v1`; not routed to any module service.
+
+| API id | Purpose | Method & endpoint | Roles | Used by |
+| --- | --- | --- | --- | --- |
+| API-AUTH-01 | Start sign-in | [API-AUTH-01 : GET /api/auth/v1/login?reason={expired} (Purpose : start the authorization code flow and redirect to the sign-in page)] | Public | AUTH0010, AUTH0040 |
+| API-AUTH-02 | Sign-in callback | [API-AUTH-02 : GET /api/auth/v1/callback (Purpose : exchange the code, create the session, set the cookie)] | Public (code checked) | AUTH0010, AUTH0020 |
+| API-AUTH-03 | Current session | [API-AUTH-03 : GET /api/auth/v1/session (Purpose : user name, display name, role and CSRF token for the shell)] | Any signed-in user | SH0010, AUTH0010 |
+| API-AUTH-04 | Change password | [API-AUTH-04 : GET /api/auth/v1/change-password (Purpose : redirect to the identity provider's change-password page)] | Any signed-in user | AUTH0030 |
+| API-AUTH-05 | Log out | [API-AUTH-05 : POST /api/auth/v1/logout (Purpose : end the gateway and identity-provider session)] | Any signed-in user (CSRF token) | AUTH0050 |
+| API-AUTH-06 | Back-channel logout | [API-AUTH-06 : POST /api/auth/v1/internal/backchannel-logout (Purpose : end the sessions named by the identity provider's logout token; relay to peer instances)] | Identity provider and peer gateway instances only (cluster-internal) | AUTH0040, UM0030 to UM0050 |
+
+#### 4.2.4 AUTH0010 – Sign in (Module: AUTH, Approved)
+
+##### 4.2.4.1 Purpose, trigger and conditions
+
+A user signs in with Employee Id (or `pmsadmin`) and password on the identity provider's sign-in page; a valid sign-in creates a gateway session and opens the dashboard, or Set password first for a temporary password (UJ-SH-01; FR-AUTH-001 to 008, 014).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | The shell gets 401 (no or expired session) or the user opens PMS without a session |
+| Pre-conditions | None |
+| Post-conditions | Gateway session with HttpOnly cookie and CSRF token; failed-attempt count 0; or a sign-in message and, after 5 failures in a row, a 15-minute lock |
+
+##### 4.2.4.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Any user (not yet signed in) | Sign-in page | Own account |
+
+##### 4.2.4.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-AUTH-001 to 008, 014; FR-UM-002; FR-CMN-001 |
+| BRD business / validation rules | VR-AUTH-03; BR-AUTH-01, 02, 03; BR-CMN-06 |
+| BRD NFRs | NFR-01, NFR-03, NFR-SUP-01, NFR-SUP-03 |
+| UX | SCR-SH-01; UJ-SH-01 |
+| Decisions | D-01, D-07, D-26, D-97, D-109, D-111, D-187, D-190; ADR-003, ADR-004, ADR-005 |
+| Related functions – depends on | UM0010, UM0020 (accounts), UM0040 (disabled), ADM0040 |
+| Related functions – used by | AUTH0020 (temporary password), SH0010, SH0020 |
+
+##### 4.2.4.4 Navigation & prototype reference
+
+**Navigation:** Any PMS address without a session → sign-in page → dashboard (SCR-SH-03), or Set password (SCR-SH-02) first
+
+**Prototype:** `docs/01-ux/mockups/html/scr-sh-01*.html`
+
+##### 4.2.4.5 Solution approach
+
+###### 4.2.4.5.1 Design description
+
+The [Sign in] function covers these activities:
+
+1. Start the flow at the gateway
+2. Check the credentials at the identity provider
+3. Create the session
+
+**Start the flow at the gateway**
+
+1. The shell, on 401 or with no session, navigates the browser to [API-AUTH-01 : GET /api/auth/v1/login?reason={expired} (Purpose : start the authorization code flow and redirect to the sign-in page)]; the gateway creates the PKCE verifier and state and redirects to the identity provider's sign-in page. `reason=expired` makes the page show "Your session has expired. Please sign in again." (FR-CMN-016, AUTH0040); without it the page shows no message (after log out, FR-AUTH-023).
+2. If the identity provider cannot be reached, the gateway shows its own unavailable page "PMS is unavailable right now. Please try again shortly." (FR-AUTH-008, GW system code §5.6); no attempt is counted.
+
+**Check the credentials at the identity provider**
+
+1. The page (theme styled to SCR-SH-01) requires both fields and shows "Enter your Employee Id." or "Enter your password." without sending (FR-AUTH-002, VR-AUTH-03); the button shows "Signing in…" and is disabled while sending; Show / Hide on the password only (FR-AUTH-014). The user name is not case-sensitive (FR-AUTH-001).
+2. Order of checks (BR-AUTH-02): (a) locked → "Too many failed attempts. Your account is locked for 15 minutes." even with the correct password (FR-AUTH-005); (b) wrong password or unknown user name → "Employee Id or password is incorrect. Please try again.", password cleared, the failed count of an existing account raised, unknown names never locked (FR-AUTH-003, 005); (c) correct password of a disabled account → "Your account is inactive. Contact your PMS administrator." (FR-AUTH-004); (d) correct password → failed count 0; temporary password → Set password (AUTH0020); otherwise redirect to the callback with a code.
+3. The page shows "Forgot your password? Contact your PMS administrator." and offers no registration or reset link (FR-AUTH-007, FR-UM-002).
+
+**Create the session**
+
+1. [API-AUTH-02 : GET /api/auth/v1/callback (Purpose : exchange the code, create the session, set the cookie)]: the gateway checks state, exchanges the code with the client secret and PKCE verifier, validates the tokens, stores them in the gateway session (never in the browser, ADR-004), sets the HttpOnly, Secure, SameSite=Lax cookie and redirects to the dashboard (FR-CMN-001) or the address first requested.
+2. The shell reads [API-AUTH-03 : GET /api/auth/v1/session (Purpose : user name, display name, role and CSRF token for the shell)] to build the header and menu (FR-AUTH-024, SH0010) and to send the CSRF token on every POST and PUT (anchor §6.1).
+
+###### 4.2.4.5.2 Design notes
+
+1. **Message order needs the extension (D-190).** Where the identity provider's standard sign-in step checks a disabled account before the password, or hides a temporary lock behind the generic message, the PMS identity-provider extension provides a sign-in step with the order (a) to (d) above. The extension is configuration and code of the identity provider only; PMS services are unchanged. It is listed for replatforming with the identity provider (Part01 §20).
+2. **Rate limit.** The edge limits requests per client address on the sign-in path, in addition to the lockout (Part01 §9.8).
+
+###### 4.2.4.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  participant B as Browser
+  participant GW as API gateway
+  participant IDP as Identity provider
+  B->>GW: API-AUTH-01 start sign-in
+  GW-->>B: Redirect to sign-in page (state, PKCE)
+  B->>IDP: Employee Id and password
+  alt Locked, wrong, unknown or inactive
+    IDP-->>B: Sign-in page with the message
+  else Temporary password
+    IDP-->>B: Set password page (AUTH0020)
+  else Valid
+    IDP-->>B: Redirect to callback with code
+    B->>GW: API-AUTH-02 callback
+    GW->>IDP: Exchange code (secret, PKCE verifier)
+    IDP-->>GW: Tokens
+    GW-->>B: Session cookie, redirect to dashboard
+  end
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call | Browser → gateway → identity provider | API-AUTH-01, OIDC authorization | – |
+| 2 | Sync call | Gateway → identity provider | OIDC token exchange (API-AUTH-02) | Session created only after valid tokens |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | Browser → gateway | Start sign-in | Redirect to the sign-in page |
+| 2 | Browser → identity provider | Employee Id and password | Message (locked, wrong or unknown, inactive), Set password, or code |
+| 3 | Browser → gateway | Callback with code | – |
+| 4 | Gateway ↔ identity provider | Code exchange | Tokens kept in the gateway |
+| 5 | Gateway → browser | Cookie, redirect | Dashboard |
+
+###### 4.2.4.5.4 Frontend
+
+| Item | Detail |
+| --- | --- |
+| Screen behaviour | Identity-provider page styled to SCR-SH-01 (theme with the PMS design tokens, anchor §6.5); messages exactly as FR-AUTH-002 to 008 |
+| Client-side validation | Required fields (VR-AUTH-03) |
+| State handling | Password cleared after a failure |
+| Reusable components | Theme only; no shell component |
+
+###### 4.2.4.5.5 Backend
+
+API-AUTH-01, 02, 03 at the gateway; identity-provider sign-in step.
+
+###### 4.2.4.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| User account (identity provider) | R, U | Credential check, failed count, lock |
+| Gateway session (in gateway memory, ADR-004) | C | Tokens and session data; handed to PMS-HLD-Part03-M5-SUP |
+
+###### 4.2.4.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| VR-AUTH-03 | Identity-provider page | – | – | "Enter your Employee Id." / "Enter your password." |
+| BR-AUTH-02 – wrong or unknown | Identity provider | – | – | "Employee Id or password is incorrect. Please try again." |
+| BR-AUTH-01 – locked | Identity provider | – | – | "Too many failed attempts. Your account is locked for 15 minutes." |
+| BR-CMN-06 – inactive, correct password | Identity provider | – | – | "Your account is inactive. Contact your PMS administrator." |
+| FR-AUTH-008 – identity provider unreachable | Gateway | GW system code (§5.6) | 503 | "PMS is unavailable right now. Please try again shortly." |
+
+###### 4.2.4.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-AUTH-01, 02 public with state and PKCE checks; API-AUTH-03 needs a session |
+| Sensitive fields | Password – only on the identity-provider page, over TLS |
+| Masking (UI / API response) | Password field masked, Show / Hide (FR-AUTH-014) |
+| Encryption (in transit / at rest / field-level) | TLS; password hashed by the identity provider (ADR-003) |
+| Logging rule | User name, outcome, session id; never the password; failed attempts as security events (AUTH0060) |
+| Threat review – TB-1 browser → edge, gateway, identity-provider pages | S: password guessing – lockout, edge rate limit; I: user-name enumeration – same message for unknown and wrong, inactive only after the correct password; T: forged callback – state and PKCE; D: sign-in flood – rate limit and WAF |
+| Threat review – TB-4 gateway → identity provider | S: code interception – PKCE and client secret; T: forged tokens – signature, issuer, audience checks |
+
+###### 4.2.4.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Sign-in success or failure | None | Gateway `session-start` with flow reference, user and `sid` (ADM0040); identity-provider events (AUTH0060) | None |
+
+###### 4.2.4.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| AUTH0010-S01 | Sign in, any case | Positive | FR-AUTH-001 | EMP0007 with own password | "emp0007" signs in; dashboard | End-to-end |
+| AUTH0010-S02 | Same message | Negative | FR-AUTH-003 | EMP9999 unknown, EMP0007 wrong password | Same message for both | Security test |
+| AUTH0010-S03 | Lock | Negative | FR-AUTH-005 | 4 failures | 5th locks; correct password refused 15 minutes | Integration |
+| AUTH0010-S04 | Inactive | Negative | FR-AUTH-004 | EMP0009 disabled | Correct password: inactive message; wrong: generic message | Security test |
+| AUTH0010-S05 | Identity provider down | Failure | FR-AUTH-008 | Unreachable | Unavailable message; nothing counted | Integration |
+| AUTH0010-S06 | Unknown never locked | Edge | BR-AUTH-01 | 6 failures for EMP9999 | Generic message each time | Integration |
+
+##### 4.2.4.6 Notes, issues & assumptions
+
+1. Assumption: the extension of D-190 is needed for the message order; verified against the selected identity provider at build start – if the standard step already meets BR-AUTH-02, only the change-password page needs it.
+
+#### 4.2.5 AUTH0020 – Set password at first sign-in or after a reset (Module: AUTH, Approved)
+
+##### 4.2.5.1 Purpose, trigger and conditions
+
+A user who signs in with a temporary password must set an own password before any other screen can be reached (UJ-SH-02; FR-AUTH-006, 010, 012, 013, 015).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | Valid sign-in with a temporary password (after UM0010, UM0020 or UM0030) |
+| Pre-conditions | Temporary credential marked "must change at next sign-in" |
+| Post-conditions | Own password set; temporary password no longer works; session created; dashboard with "Password saved." |
+
+##### 4.2.5.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Any user with a temporary password | Set password page | Own account |
+
+##### 4.2.5.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-AUTH-006, 010, 012, 013, 015; FR-UM-004 |
+| BRD business / validation rules | VR-AUTH-01, 02; BR-AUTH-03 |
+| BRD NFRs | NFR-03, NFR-SUP-01 |
+| UX | SCR-SH-02 (set mode); UJ-SH-02 |
+| Decisions | D-28, D-97, D-99, D-104, D-187, D-190 |
+| Related functions – depends on | AUTH0010; UM0010, UM0020, UM0030 |
+| Related functions – used by | SH0020 (dashboard) |
+
+##### 4.2.5.4 Navigation & prototype reference
+
+**Navigation:** Sign-in → Set password (no Cancel) → dashboard
+
+**Prototype:** `docs/01-ux/mockups/html/scr-sh-02*.html`
+
+##### 4.2.5.5 Solution approach
+
+###### 4.2.5.5.1 Design description
+
+The [Set password at first sign-in or after a reset] function covers these activities:
+
+1. Require the new password
+2. Save and continue
+
+**Require the new password**
+
+1. The identity provider's required "update password" step runs inside the sign-in, before the code is returned to the gateway, so no gateway session exists and no PMS page can be reached until it is done (FR-AUTH-006).
+2. The page (styled to SCR-SH-02, set mode) has New password and Confirm, with the checklist of VR-AUTH-01 shown as met (✓) or not (○), not by colour alone (FR-AUTH-012). No Cancel.
+
+**Save and continue**
+
+1. The identity provider applies the policy (§4.2.3): length, character classes, not the user name, differs from the current (temporary) password; otherwise "The new password does not meet all the rules below." or "Passwords do not match." (VR-AUTH-01, 02).
+2. On success the temporary flag is cleared, the sign-in completes, the gateway creates the session (API-AUTH-02) and the dashboard opens with "Password saved." (FR-AUTH-010). On a technical failure "Password could not be saved. Please try again." and the temporary password stays valid (FR-AUTH-015).
+
+###### 4.2.5.5.2 Design notes
+
+1. A temporary password does not expire (FR-AUTH-013): no expiry is set on the temporary credential; a later reset replaces it (UM0030).
+2. "Password saved." is shown by the shell from a flag the gateway adds to the post-sign-in redirect.
+
+###### 4.2.5.5.3 Sequence & orchestration
+
+As AUTH0010, with the Set password page between the credential check and the code redirect.
+
+###### 4.2.5.5.4 Frontend
+
+| Item | Detail |
+| --- | --- |
+| Screen behaviour | Identity-provider page styled to SCR-SH-02; live checklist |
+| Client-side validation | Checklist and match (VR-AUTH-01, 02), repeated by the identity provider |
+| State handling | Fields cleared after a refusal |
+| Reusable components | Theme |
+
+###### 4.2.5.5.5 Backend
+
+Identity-provider required action and password policy; API-AUTH-02 afterwards.
+
+###### 4.2.5.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| User account (identity provider) | U | Credential, temporary flag |
+
+###### 4.2.5.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| VR-AUTH-01 | Page and identity provider | – | – | "The new password does not meet all the rules below." |
+| VR-AUTH-02 | Page and identity provider | – | – | "Passwords do not match." |
+| FR-AUTH-015 | Identity provider | – | – | "Password could not be saved. Please try again." |
+
+###### 4.2.5.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | Inside an authenticated sign-in at the identity provider |
+| Sensitive fields | New password |
+| Masking (UI / API response) | Password fields masked |
+| Encryption (in transit / at rest / field-level) | TLS; hashed (ADR-003) |
+| Logging rule | Event "password set" without value (AUTH0060) |
+| Threat review – TB-1 | S: someone else uses the temporary password – shown once to the Admin only, replaced at first sign-in; I: password in transit – TLS |
+
+###### 4.2.5.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Password set | None | Identity-provider event "update password" (AUTH0060); gateway `session-start` | None |
+
+###### 4.2.5.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| AUTH0020-S01 | First sign-in | Positive | FR-AUTH-010 | New employee | Set password, then dashboard with "Password saved."; temporary password refused next time | End-to-end |
+| AUTH0020-S02 | Direct address | Negative | FR-AUTH-006 | Opens the dashboard address | Set password shown again | End-to-end |
+| AUTH0020-S03 | Contains the Employee Id | Negative | FR-AUTH-012 | "Emp0007!x" for EMP0007 | Refused | Integration |
+| AUTH0020-S04 | Old temporary password unused 10 days | Positive | FR-AUTH-013 | Issued 10 days ago | Set password opens | Integration |
+
+##### 4.2.5.6 Notes, issues & assumptions
+
+1. None.
+
+#### 4.2.6 AUTH0030 – Change my password (Module: AUTH, Approved)
+
+##### 4.2.6.1 Purpose, trigger and conditions
+
+Any signed-in user changes their password from the user menu, entering the current password, the new password and its confirmation on one page; the user's other sessions end and the current one continues (FR-AUTH-011, 012, 015, 022; D-100).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | User menu → Change password (SCR-SH-00) |
+| Pre-conditions | Signed in |
+| Post-conditions | New password; other sessions ended; this session continues; dashboard with "Password saved." – or Cancel back to the dashboard |
+
+##### 4.2.6.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Employee, Manager, Admin | Change own password | Own account |
+
+##### 4.2.6.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-AUTH-011, 012, 015, 022 |
+| BRD business / validation rules | VR-AUTH-01, 02; BR-AUTH-04 |
+| BRD NFRs | NFR-03, NFR-SUP-01 |
+| UX | SCR-SH-02 (change mode), SCR-SH-00 user menu |
+| Decisions | D-28, D-97, D-100, D-187, D-190 |
+| Related functions – depends on | AUTH0010 |
+| Related functions – used by | AUTH0040 (back-channel logout of the other sessions) |
+
+##### 4.2.6.4 Navigation & prototype reference
+
+**Navigation:** User menu → Change password → dashboard (save or Cancel)
+
+**Prototype:** `docs/01-ux/mockups/html/scr-sh-02*.html` (change mode)
+
+##### 4.2.6.5 Solution approach
+
+###### 4.2.6.5.1 Design description
+
+The [Change my password] function covers these activities:
+
+1. Open the change page
+2. Check and save at the identity provider
+3. End the other sessions and return
+
+**Open the change page**
+
+1. The menu item navigates to [API-AUTH-04 : GET /api/auth/v1/change-password (Purpose : redirect to the identity provider's change-password page)]; the gateway starts an application-initiated action at the identity provider for the signed-in user.
+
+**Check and save at the identity provider**
+
+1. The PMS change-password page of the identity provider (extension, D-190), styled to SCR-SH-02 change mode, shows Current password, New password, Confirm and the checklist, with Save and Cancel.
+2. It checks the current password ("Current password is incorrect.", VR-AUTH-02), then the policy and the match (VR-AUTH-01, 02); it saves the new password, or shows "Password could not be saved. Please try again." and keeps the old one (FR-AUTH-015).
+
+**End the other sessions and return**
+
+1. After saving, the identity provider ends every other session of the user (back-channel logout to the gateway, AUTH0040) and keeps the current one (D-100); the browser returns through the gateway to the dashboard with "Password saved.". Cancel returns to the dashboard without change.
+
+###### 4.2.6.5.2 Design notes
+
+1. **Extension (D-190).** The page and the current-password check are part of the PMS identity-provider extension; PMS services and the gateway never see a password (ADR-003). Listed for replatforming with the identity provider.
+
+###### 4.2.6.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  participant B as Browser
+  participant GW as API gateway
+  participant IDP as Identity provider
+  B->>GW: API-AUTH-04 change password
+  GW-->>B: Redirect to change-password action
+  B->>IDP: Current, new and confirm
+  alt Wrong current or policy not met
+    IDP-->>B: Page with the message
+  else Saved
+    IDP->>GW: Back-channel logout of the other sessions
+    IDP-->>B: Redirect back to the gateway
+    GW-->>B: Dashboard with Password saved
+  end
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call | Browser → gateway → identity provider | API-AUTH-04, application-initiated action | – |
+| 2 | Back-channel | Identity provider → gateway | API-AUTH-06 | Other sessions dropped |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | Browser → gateway | Change password | Redirect to the identity provider |
+| 2 | Browser → identity provider | Current, new, confirm | Message, or saved |
+| 3 | Identity provider → gateway | Back-channel logout of other sessions | Those sessions dropped |
+| 4 | Identity provider → gateway → browser | Return | Dashboard with "Password saved." |
+
+###### 4.2.6.5.4 Frontend
+
+User-menu item (SH0010); page as the identity-provider theme; toast on return.
+
+###### 4.2.6.5.5 Backend
+
+API-AUTH-04; identity-provider extension; API-AUTH-06 for the other sessions.
+
+###### 4.2.6.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| User account (identity provider) | R, U | Current-password check, new credential, sessions |
+| Gateway session | D (other sessions) | Dropped by AUTH0040 |
+
+###### 4.2.6.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| VR-AUTH-02 – current password | Identity provider | – | – | "Current password is incorrect." |
+| VR-AUTH-01, 02 | Identity provider | – | – | As AUTH0020 |
+| FR-AUTH-015 | Identity provider | – | – | "Password could not be saved. Please try again." |
+
+###### 4.2.6.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-AUTH-04 needs a session; the action applies only to the signed-in user |
+| Sensitive fields | Current and new password |
+| Masking (UI / API response) | Masked fields |
+| Encryption (in transit / at rest / field-level) | TLS; hashed |
+| Logging rule | Event "update password" without value |
+| Threat review – TB-1 | S: unattended session used to change the password – current password required; I: password in transit – TLS |
+| Threat review – TB-4 | T: forged back-channel logout – signed logout token checked by the gateway |
+
+###### 4.2.6.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Password changed | None | Identity-provider event (AUTH0060); gateway `back-channel-logout` for the other sessions | None |
+
+###### 4.2.6.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| AUTH0030-S01 | Change on two browsers | Positive | FR-AUTH-011, D-100 | EMP0007 on two browsers | Changed in one; the other opens sign-in at its next action; this one continues | End-to-end |
+| AUTH0030-S02 | Wrong current | Negative | FR-AUTH-011 | Wrong current password | "Current password is incorrect."; not changed | Integration |
+| AUTH0030-S03 | Same as current | Negative | FR-AUTH-012 | New equals current | Refused | Integration |
+| AUTH0030-S04 | Cancel | Positive | FR-AUTH-011 | Cancel | Dashboard, nothing changed | UI |
+
+##### 4.2.6.6 Notes, issues & assumptions
+
+1. As AUTH0010 note 1 (extension verified at build start).
+
+#### 4.2.7 AUTH0040 – End the session after 30 minutes idle or at the absolute limit (Module: AUTH, Approved)
+
+##### 4.2.7.1 Purpose, trigger and conditions
+
+A session ends after 30 minutes without activity or 10 hours after sign-in, and when the identity provider ends it (deactivation, password reset, role change, own password change on another browser); the next action opens the sign-in page (FR-AUTH-020, 021, 022; FR-CMN-016).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | Idle or absolute limit reached at the gateway; back-channel logout from the identity provider (API-AUTH-06) |
+| Pre-conditions | A gateway session exists |
+| Post-conditions | Gateway session dropped and its identity-provider session ended; next request 401 → sign-in page ("expired" message only for the time limits) |
+
+##### 4.2.7.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| System (gateway, identity provider) | End sessions | The session or the user's sessions |
+
+##### 4.2.7.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-AUTH-020, 021, 022; FR-CMN-016; FR-UM-006, 007, 011 |
+| BRD business / validation rules | BR-AUTH-04 |
+| BRD NFRs | NFR-03 |
+| UX | SCR-SH-00, SCR-SH-01 |
+| Decisions | D-26, D-97, D-100, D-110 (6), D-111, D-187, D-190; ADR-004 |
+| Related functions – depends on | AUTH0010; UM0030 to UM0050, AUTH0030 (back-channel logouts) |
+| Related functions – used by | Shell (401 handling, anchor §6.5) |
+
+##### 4.2.7.4 Navigation & prototype reference
+
+**Navigation:** Any screen → next action → sign-in page
+
+**Prototype:** None
+
+##### 4.2.7.5 Solution approach
+
+###### 4.2.7.5.1 Design description
+
+The [End the session after 30 minutes idle or at the absolute limit] function covers these activities:
+
+1. Time limits at the gateway
+2. Back-channel logout from the identity provider
+3. Next request after the end
+
+**Time limits at the gateway**
+
+1. The gateway records the sign-in time and the last request time of each session; a request after 30 minutes idle or 10 hours since sign-in finds the session expired (D-26, D-111). Every session of a user times out on its own (FR-AUTH-021).
+2. On expiry the gateway drops the session and ends that identity-provider session through the identity provider's logout endpoint with the session's tokens, so the refresh token can no longer be used (D-190). The identity-provider session has the same limits, so both normally end together.
+
+**Back-channel logout from the identity provider**
+
+1. [API-AUTH-06 : POST /api/auth/v1/internal/backchannel-logout (Purpose : end the sessions named by the identity provider's logout token; relay to peer instances)]: the gateway checks the logout token (signature, issuer, audience, event, `sid` or `sub`), drops the matching sessions and relays the token to its peer instances, which do the same (Part01 §9.3). Reachable only inside the cluster.
+2. A session missed by the relay (instance down at that moment) fails at its next refresh, at most 5 minutes later (D-111).
+
+**Next request after the end**
+
+1. The gateway answers 401 with the session-expired code (§5.6); the shell navigates to API-AUTH-01 with `reason=expired` for a time limit, so the sign-in page shows "Your session has expired. Please sign in again."; unsaved entries are lost; no warning before the timeout (Future).
+2. Sessions are held in gateway memory with session affinity at the edge (ADR-004, D-110 (6)); a gateway restart ends its sessions, and users sign in again (handed to PMS-HLD-Part03-M5-SUP).
+
+###### 4.2.7.5.2 Design notes
+
+1. After a back-channel logout the user returns to sign-in; the BRD gives no message for this case, and the page shows the expiry message (FR-CMN-016 wording applies to every ended session).
+
+###### 4.2.7.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  participant IDP as Identity provider
+  participant G1 as Gateway instance 1
+  participant G2 as Gateway instance 2
+  participant B as Browser
+  IDP->>G1: Back-channel logout token (sid or sub)
+  G1->>G1: Check token, drop sessions
+  G1->>G2: Relay logout token
+  G2->>G2: Drop sessions
+  B->>G2: Next request with old cookie
+  G2-->>B: 401 session expired
+  B->>G2: API-AUTH-01 with reason expired
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Back-channel | Identity provider → gateway | API-AUTH-06 | Relay to peers; refresh failure as backstop |
+| 2 | Sync call | Gateway → identity provider | Logout endpoint (time limits) | Both sessions ended |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | Identity provider → gateway 1 | Logout token | Token checked, sessions dropped |
+| 2 | Gateway 1 → gateway 2 | Relay | Sessions dropped |
+| 3 | Browser → gateway | Next request | 401 |
+| 4 | Browser → gateway | Start sign-in with `reason=expired` | Sign-in page with the expiry message |
+
+###### 4.2.7.5.4 Frontend
+
+Shared API client: 401 → API-AUTH-01 with `reason=expired` (anchor §6.5).
+
+###### 4.2.7.5.5 Backend
+
+Gateway session limits; API-AUTH-06; logout call to the identity provider.
+
+###### 4.2.7.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| Gateway session (memory) | U, D | Last request time; dropped at the end |
+| Identity-provider session | D | Ended with the gateway session |
+
+###### 4.2.7.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| BR-AUTH-04 – session ended | Gateway | GW session-expired code (§5.6) | 401 | "Your session has expired. Please sign in again." |
+| – invalid logout token | Gateway | – (WARN `logout-token-invalid`) | 400 | – |
+
+###### 4.2.7.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-AUTH-06 cluster-internal; logout token signature checked |
+| Sensitive fields | Tokens in gateway memory only |
+| Masking (UI / API response) | – |
+| Encryption (in transit / at rest / field-level) | TLS |
+| Logging rule | Session id, user, reason (`idle`, `absolute`, `back-channel`); never tokens or cookies |
+| Threat review – TB-1 | S: unattended or stolen session – idle and absolute limits, ended at the identity provider too |
+| Threat review – TB-4 | T: forged logout token – signature check, internal endpoint only; D: logout flood – internal only |
+
+###### 4.2.7.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Session ended | None | Gateway `session-end` with reason, or `back-channel-logout` | None |
+
+###### 4.2.7.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| AUTH0040-S01 | Idle 30 minutes | Positive | FR-AUTH-020 | Idle 30 minutes | Next click: sign-in page with the expiry message | End-to-end |
+| AUTH0040-S02 | Two browsers | Positive | FR-AUTH-021 | One idle, one active | Only the idle one ends | End-to-end |
+| AUTH0040-S03 | Relay | Positive | Part01 §9.3 | Session on instance 2, logout received by instance 1 | Session on instance 2 ended | Integration |
+| AUTH0040-S04 | Relay missed | Failure | D-111 | Instance 2 restarting during the logout | Session ends at its next refresh (≤ 5 minutes) | Integration |
+| AUTH0040-S05 | Absolute limit | Positive | D-111 | Active for 10 hours | Next request: sign-in | Integration |
+
+##### 4.2.7.6 Notes, issues & assumptions
+
+1. Reference: shared session store (Redis) is Future (D-110 (6)).
+
+#### 4.2.8 AUTH0050 – Log out (Module: AUTH, Approved)
+
+##### 4.2.8.1 Purpose, trigger and conditions
+
+Log out from the user menu, without confirmation, ends the session in PMS and in the identity provider and opens the sign-in page without a message; Back does not show PMS pages again (FR-AUTH-023, UJ-SH-05).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | User menu → Log out (SCR-SH-00) |
+| Pre-conditions | Signed in |
+| Post-conditions | This session ended at the gateway and the identity provider; cookie cleared; other sessions unaffected (FR-AUTH-021) |
+
+##### 4.2.8.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Employee, Manager, Admin | Log out | Own current session |
+
+##### 4.2.8.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-AUTH-021, 023 |
+| BRD business / validation rules | BR-AUTH-04 |
+| BRD NFRs | NFR-03 |
+| UX | SCR-SH-00; UJ-SH-05 |
+| Decisions | D-97 (10), D-187 |
+| Related functions – depends on | AUTH0010 |
+| Related functions – used by | SH0010 (user menu) |
+
+##### 4.2.8.4 Navigation & prototype reference
+
+**Navigation:** User menu → Log out → sign-in page
+
+**Prototype:** `docs/01-ux/mockups/html/scr-sh-00*.html`
+
+##### 4.2.8.5 Solution approach
+
+###### 4.2.8.5.1 Design description
+
+The [Log out] function covers these activities:
+
+1. End the session
+2. Return to the sign-in page
+
+**End the session**
+
+1. The shell sends [API-AUTH-05 : POST /api/auth/v1/logout (Purpose : end the gateway and identity-provider session)] with the CSRF token; the gateway ends the identity-provider session of this session (logout started by the application, Part01 §9.3), drops its session and clears the cookie. A failure to reach the identity provider does not keep the gateway session: it is dropped anyway and the identity-provider session ends at its idle limit.
+
+**Return to the sign-in page**
+
+1. The shell navigates to API-AUTH-01 without `reason`, so the sign-in page shows no message. Back shows no PMS data: API responses are not cached (Part01 §9.8) and any page opened again gets 401 and returns to sign-in.
+
+###### 4.2.8.5.2 Design notes
+
+1. POST with the CSRF token prevents a forged log-out link.
+
+###### 4.2.8.5.3 Sequence & orchestration
+
+Single call API-AUTH-05, then API-AUTH-01; no diagram.
+
+###### 4.2.8.5.4 Frontend
+
+User-menu item, no confirmation (D-97 (10)).
+
+###### 4.2.8.5.5 Backend
+
+API-AUTH-05 at the gateway.
+
+###### 4.2.8.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| Gateway session, identity-provider session | D | Ended |
+
+###### 4.2.8.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| – CSRF token missing | Gateway | GW CSRF code (§5.6) | 403 | Generic message with reference |
+
+###### 4.2.8.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | Session and CSRF token |
+| Sensitive fields | None |
+| Masking (UI / API response) | – |
+| Encryption (in transit / at rest / field-level) | TLS |
+| Logging rule | `session-end` reason `logout` |
+| Threat review – TB-1 | T: forged log out – POST with CSRF token; I: pages shown after log out – no caching, 401 on any call |
+
+###### 4.2.8.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Log out | None | Gateway `session-end` reason `logout`; identity-provider logout event | None |
+
+###### 4.2.8.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| AUTH0050-S01 | Log out and Back | Positive | FR-AUTH-023 | Signed in | Sign-in page without message; Back shows sign-in | End-to-end |
+| AUTH0050-S02 | Other browser | Positive | FR-AUTH-021 | Signed in on two browsers | The other stays signed in | End-to-end |
+
+##### 4.2.8.6 Notes, issues & assumptions
+
+1. None.
+
+#### 4.2.9 AUTH0060 – Record security events (Module: AUTH, Approved)
+
+##### 4.2.9.1 Purpose, trigger and conditions
+
+The identity provider records every successful and failed sign-in, lock, log out, password set, change and reset, account creation, role change and deactivation, with the user and the time, never the password; IT operations read them for investigation (FR-AUTH-030, D-97 (9)).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | Any of those events at the identity provider |
+| Pre-conditions | Events enabled in the realm (§4.2.3) |
+| Post-conditions | Event in the identity provider's event store (90 days) and in the log store as a security record (90 days Production, 14 days Dev and QA) |
+
+##### 4.2.9.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| System (identity provider) | Write | – |
+| IT operations | Read through log search (and the console inside the cluster) | All |
+| Employee, Manager, Admin | None (viewer Phase 2) | – |
+
+##### 4.2.9.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-AUTH-030; FR-ADM-104 |
+| BRD business / validation rules | BR-ADM-02 |
+| BRD NFRs | NFR-05, NFR-SUP-01, NFR-SUP-05 |
+| UX | None |
+| Decisions | D-97 (9), D-98, D-101, D-111, D-190 |
+| Related functions – depends on | AUTH0010 to AUTH0050, UM0010 to UM0050 |
+| Related functions – used by | ADM0020 (on request), KPI and alert on sign-in failures (Part01 §10.6, §10.7) |
+
+##### 4.2.9.4 Navigation & prototype reference
+
+**Navigation:** None – backend process
+
+**Prototype:** None
+
+##### 4.2.9.5 Solution approach
+
+###### 4.2.9.5.1 Design description
+
+The [Record security events] function covers these activities:
+
+1. Record at the identity provider
+2. Forward to the log store
+3. Show who performed an Admin change
+
+**Record at the identity provider**
+
+1. User events (sign-in, sign-in error with reason incl. lock and inactive, log out, password set and change) and admin events (account create, role change, credential reset, enable or disable, sessions ended) are stored in the identity provider's event store with event type, user name, session id, client and UTC time; expiry 90 days (D-190).
+2. Admin events are stored without request bodies, so a temporary password sent by UM0010 or UM0030 is never recorded (FR-ADM-104, NFR-SUP-01).
+
+**Forward to the log store**
+
+1. An event listener writes each event as a security record (Part01 §10.2, §10.3: `event_type`, user, session id, outcome, no personal values) to standard output; the collector ships it to the log store, kept 90 days in Production and 14 days in Dev and QA. The identity provider's own store is the fallback if forwarding is interrupted.
+
+**Show who performed an Admin change**
+
+1. The identity provider sees account changes as made by the EIMS user-management client. Who performed them (the Admin) is in the EIMS activity log and USER_ACCOUNT audit entry of the same change (EIMS0020, EIMS0040 to EIMS0060), with the flow reference; IT operations link the two by Employee Id and time (FR-AUTH-030 "who performed it").
+
+###### 4.2.9.5.2 Design notes
+
+1. Sign-ins are linked to the gateway's `session-start` by session id (ADM0040).
+
+###### 4.2.9.5.3 Sequence & orchestration
+
+None – event recording and log shipping (Part01 §10.1).
+
+###### 4.2.9.5.4 Frontend
+
+None.
+
+###### 4.2.9.5.5 Backend
+
+Identity-provider event configuration and listener; collector.
+
+###### 4.2.9.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| Identity-provider event store | C, expiry | User and admin events, 90 days |
+
+###### 4.2.9.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| – forwarding interrupted | Collector | – | – | Buffered; events kept in the identity-provider store |
+
+###### 4.2.9.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | No API; log search for IT operations only |
+| Sensitive fields | None recorded (no passwords, no request bodies) |
+| Masking (UI / API response) | Collector masking as second line |
+| Encryption (in transit / at rest / field-level) | Cluster-internal; identity-provider database storage |
+| Logging rule | This function |
+| Threat review – TB-4 | R: account change without a record – admin events plus the EIMS audit entry; I: secrets in events – request bodies off |
+
+###### 4.2.9.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Security event | None; alert to the Security / IT owner above the threshold (Part01 §10.7) | Security record in the log store | None in PMS databases |
+
+###### 4.2.9.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| AUTH0060-S01 | Admin reset | Positive | FR-AUTH-030 | Admin resets EMP0007 | Admin event for EMP0007 with time, no password; EIMS audit entry names the Admin | Integration |
+| AUTH0060-S02 | Failed sign-in and lock | Positive | FR-AUTH-030 | 5 failures | 5 error events and the lock | Integration |
+| AUTH0060-S03 | No password anywhere | Negative | NFR-SUP-01 | Any password change | No password in events or log store | Security test |
+
+##### 4.2.9.6 Notes, issues & assumptions
+
+1. Event store sizing (about 100 users) is part of PMS-HLD-Part03-M5-SUP (identity-provider store, need basis).
