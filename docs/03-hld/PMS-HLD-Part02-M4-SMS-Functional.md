@@ -18,13 +18,14 @@ Date: December 2026
 | 1.0 | 0.4 | 04-Dec-2026 | Rajesh Verma | §3.2.4 SMS0040 team salary drafted: API-SMS-04 one read with Needs action (no date range, disputes first) and All records views, Needs action count on every response, team totals with All records (one row per approvee with non-voided records in the period, inactive marked), scope and names from API-EIMS-25 (503 when unavailable), attendanceId and attendanceVersion on each row (D-176) |
 | 1.0 | 0.5 | 04-Dec-2026 | Rajesh Verma | §3.2.5 SMS0050 approve, §3.2.6 SMS0060 Keep as is and §3.2.7 SMS0070 reopen dialog drafted: API-SMS-05 bulk approve with one transaction per record and the attendance-still-Approved check from the applied attendance version (SMS-BUS-002), API-SMS-06 Keep as is with an explanation, the reopen dialog calling API-AMS-10 directly with attendanceId and attendanceVersion and no SMS state; codes SMS-VAL-004, SMS-BUS-002, SMS-SYS-002 (D-177) |
 | 1.0 | 0.6 | 04-Dec-2026 | Rajesh Verma | §3.2.8 SMS0080 generate and §3.2.9 SMS0090 void drafted: idempotent competing consumers of the v1 events – schema check with invalid or unknown-version events straight to the dead-letter queue, pre-check of event id and version, rate read through API-EIMS-26 before any lock (SMS0080), one transaction under the applied-version row lock with re-check, copied values and attendance version, void with the reopen remarks and date, version stored without a record; redelivery 5 times then dead-letter and alert (D-178) |
+| 1.0 | 0.7 | 04-Dec-2026 | Rajesh Verma | §3.2.10 SMS0100 nightly reconciliation drafted: JOB-CMN-01 under the 15-minute JOB_LOCK (sms) lease, API-AMS-11 keyset pages of 100 merged with the non-voided records by attendance-id range, missing records created under the applied-version lock with the version read, stale records voided only if created before the run start with an unchanged applied version, mismatch kinds incl. VERSION_DIFFERS, 3 retries then FAILED with an alert, 90-day processed-event clean-up, run and mismatch rows (D-179) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176); §3.2.5–§3.2.7 SMS0050–SMS0070 approved (D-177); §3.2.8–§3.2.9 SMS0080–SMS0090 approved (D-178) |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176); §3.2.5–§3.2.7 SMS0050–SMS0070 approved (D-177); §3.2.8–§3.2.9 SMS0080–SMS0090 approved (D-178) |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176); §3.2.5–§3.2.7 SMS0050–SMS0070 approved (D-177); §3.2.8–§3.2.9 SMS0080–SMS0090 approved (D-178); §3.2.10 SMS0100 approved (D-179) |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176); §3.2.5–§3.2.7 SMS0050–SMS0070 approved (D-177); §3.2.8–§3.2.9 SMS0080–SMS0090 approved (D-178); §3.2.10 SMS0100 approved (D-179) |
 | Business analyst | | | |
 | Dev lead | | | |
 
@@ -218,7 +219,7 @@ Business statuses and transitions are defined in PMS-BRD-M4-SMS §6.1. Technical
 | SMS0070 | Start a reopen from a disputed salary record – dialog calling AMS0080 (FR-SMS-026) | Screen | SCR-SMS-02, SCR-SH-04 | POC | Approved |
 | SMS0080 | Generate a salary record on attendance approved (FR-SMS-040, 041; INT-01, INT-05) | Backend process (event) | – | POC | Approved |
 | SMS0090 | Void the salary record on attendance reopened (FR-SMS-042; INT-02) | Backend process (event) | – | POC | Approved |
-| SMS0100 | Nightly salary reconciliation (FR-SMS-043 to 045; JOB-CMN-01) | Backend job | – | POC | Not started |
+| SMS0100 | Nightly salary reconciliation (FR-SMS-043 to 045; JOB-CMN-01) | Backend job | – | POC | Approved |
 | SMS0110 | Provide salary status for approved attendance (FR-SMS-046; INT-10) | API | – | POC | Not started |
 | SMS0120 | Supply SMS dashboard tiles, to-do items, inbox items and last reconciliation run (INT-07) | API | SCR-SH-03, SCR-SH-04 | POC | Not started |
 
@@ -1933,6 +1934,221 @@ No API. Consumer of `ams.attendance.reopened` v1 on the SMS subscription (§4.3)
 ##### 3.2.9.6 Notes, issues & assumptions
 
 1. Reference: OI-P01a-07 (dead-letter inspection and replay) – standard.
+
+#### 3.2.10 SMS0100 – Nightly salary reconciliation (Module: SMS, Approved)
+
+##### 3.2.10.1 Purpose, trigger and conditions
+
+A scheduled job in the SMS service makes sure every morning that each approved attendance has exactly one non-voided salary record: it creates missing records, voids records whose attendance is no longer Approved, logs every other mismatch and records the run for the Admin dashboard (XF-04, JOB-CMN-01; FR-SMS-043 to 045; KPI-04).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | Schedule, daily at 01:00 IST (D-24); the scheduler runs in every SMS instance, the one that takes the job lock runs the job |
+| Pre-conditions | No other run holds the JOB-CMN-01 lease in JOB_LOCK (sms) |
+| Post-conditions | Missing records created (Generated, current rate), stale records voided with the reconciliation reason, other mismatches logged unchanged; RECONCILIATION_RUN row with start, end, result and counts, RECONCILIATION_MISMATCH rows; processed event ids older than 90 days deleted; lease released |
+
+##### 3.2.10.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| System (SMS service, job SYS-REC) | Read-write on SALARY_RECORD, ATTENDANCE_APPLIED_VERSION, PROCESSED_EVENT, RECONCILIATION_RUN, RECONCILIATION_MISMATCH, JOB_LOCK, AUDIT_ENTRY; API-AMS-11 and API-EIMS-26 with the SMS service token | All salary records and all active Approved attendance |
+| Employee, Manager, Admin | None – no user interface; the Admin sees the last run through SMS0120 | – |
+
+##### 3.2.10.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-SMS-040, 041, 043 to 045; FR-AMS-032 (producer of the read); FR-CMN-007; FR-ADM-112; NOT-SMS-06, 07 |
+| BRD business / validation rules | BR-SMS-01, 02, 05, 10, 11; BR-CMN-13, 16 |
+| BRD NFRs | NFR-01 (run under 5 minutes), NFR-02, NFR-06, NFR-09 |
+| UX | UJ-SYS-02; SCR-SH-03 Admin last-run tile; XF-04 |
+| Decisions | D-24, D-25, D-90, D-122, D-128, D-147, D-154, D-160, D-173, D-177, D-178, D-179; ADR-006 |
+| Related functions – depends on | AMS0100 (API-AMS-11), EIMS0190 (API-EIMS-26), ADM0010, ADM0030, ADM0040 |
+| Related functions – used by | SMS0120 (last-run tile), SMS0040 and SMS0010 (records created or voided) |
+
+##### 3.2.10.4 Navigation & prototype reference
+
+**Navigation:** None – backend job
+
+**Prototype:** None
+
+##### 3.2.10.5 Solution approach
+
+###### 3.2.10.5.1 Design description
+
+The [Nightly salary reconciliation] function covers these activities:
+
+1. Job lease and run record
+2. Read approved attendance and merge
+3. Create missing records
+4. Void stale records
+5. Log other mismatches
+6. Processed-event clean-up and run end
+
+**Job lease and run record**
+
+1. At 01:00 IST each SMS instance tries to take the JOB-CMN-01 row of [JOB_LOCK] by a conditional update on the database clock – free or expired – with its holder id and an expiry 15 minutes ahead, the layout and lease rule of JOB_LOCK (ams) (D-160, D-173). The winner renews the lease every minute while it runs; the others log `skipped – lease held` and stop. A run whose instance dies leaves a lease that expires; there is no retry of the night's run, the next night repairs.
+2. The winner opens a new flow reference and inserts a [RECONCILIATION_RUN] row: start time, status RUNNING, flow reference.
+
+**Read approved attendance and merge**
+
+1. The job reads [API-AMS-11 : GET /api/ams/v1/internal/approved-attendance (Purpose : every active Approved entry with the event fields and version, in attendance-id order, keyset paged)] with the SMS service token, in pages of 100 (its maximum, D-154): `after` = the last attendance id of the previous page, until `nextAfter` is empty.
+2. For each page it reads the non-voided SALARY_RECORD rows whose attendance id lies in the page's id range (after the previous page's last id up to this page's last id; after the last page, every id above it) and merges the two sorted lists by attendance id. Each attendance id falls into one case: Approved without a non-voided record (missing), a non-voided record without Approved attendance (stale), both (compare), or – for ids seen twice in sms – more than one non-voided record.
+3. A page read that fails is retried 3 times with backoff from 2 seconds doubling; if it still fails the run ends FAILED (D-173).
+
+**Create missing records**
+
+1. For an Approved attendance without a non-voided record: the current rate through [API-EIMS-26] (service token, one read per record, D-173; 3 retries, then the run ends FAILED), then one local transaction under the attendance's ATTENDANCE_APPLIED_VERSION row lock, as SMS0080: re-check that no non-voided record exists and that the read version is above the applied version; insert a Generated record with the values of the API-AMS-11 row – Employee Id, work date, from and to time, hours, attendance version – the rate and the amount rounded half up (FR-SMS-043, BR-SMS-02, 05); store the version read as the applied version; audit with actor SYSTEM. If the re-check finds the record or a higher version (an event applied meanwhile), nothing is created.
+
+**Void stale records**
+
+1. For a non-voided record whose attendance is not in the Approved list: one local transaction under the applied-version row lock: re-read the record; it is voided only if it was created before the run started and its applied version has not changed since the run started (D-179) – otherwise an event was applied during the run and the record is left for the next night. Void: status VOIDED, void reason "Voided by the nightly reconciliation: attendance no longer approved", void date = now, version + 1; audit with actor SYSTEM (FR-SMS-043, BR-SMS-10). The applied version is left unchanged, because the job has no newer version to store; a later approved event with a higher version still generates a new record.
+
+**Log other mismatches**
+
+1. For an attendance with a non-voided record, compare: Employee Id and work date (kind OWNER_OR_DATE_DIFFER), hours (kind HOURS_DIFFER), and the record's attendance version against the version read (kind VERSION_DIFFERS – the record belongs to an earlier approval of the day, possible only when both the reopened and the new approved event were lost); for an attendance id with more than one non-voided record, kind MORE_THAN_ONE_NON_VOIDED. Each is inserted into [RECONCILIATION_MISMATCH] with the run, the kind, the attendance id and the salary record id(s); nothing is changed (FR-SMS-044, BR-SMS-11). Values are not copied into the mismatch row; the records hold them.
+
+**Processed-event clean-up and run end**
+
+1. Last step: delete PROCESSED_EVENT rows older than 90 days in batches (D-128, Part03 anchor §7). ATTENDANCE_APPLIED_VERSION rows are never deleted (the ordering rule needs them).
+2. The run row is closed: end time, result SUCCEEDED or FAILED, records created, records voided, mismatches logged, processed events deleted, and for FAILED the failing step; the lease is released. A FAILED run raises an alert to IT operations with the flow reference (Part01 §10.7). What was created or voided before a failure stays – each change is its own transaction – and the next run repeats the comparison.
+
+###### 3.2.10.5.2 Design notes
+
+1. **Race guard for voids (D-179).** The Approved list is read page by page while events keep arriving. A record created by an approved event after the run started is not in the list read earlier and would look stale; voiding only records created before the start and whose applied version is unchanged since the start keeps the job from undoing a fresh approval. Missing records are safe without such a guard: the re-check under the lock sees an event applied meanwhile.
+2. **One transaction per record.** A run that stops half-way leaves no partial record and can simply be repeated (XF-04).
+3. **Run time (NFR-01, < 5 minutes).** Year 1 about 26,400 approved entries (265 pages), year 3 about 80,000 (800 pages); with one read per page and the sms range read per page the run stays well under 5 minutes; creates and voids are rare. Load-test case in Part01 §14.
+4. **No in-memory copies (D-147).** The rate is read per record created; the API-AMS-11 page is held only while it is merged.
+5. **Ordering with the consumers.** The job stores the version it read when it creates a record, so a late approved event with that version is stale; when it voids it stores nothing, which is safe because a stale approved event carries a version not above the one already applied.
+
+###### 3.2.10.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  participant J as SMS reconciliation job
+  participant DB as sms database
+  participant A as AMS
+  participant E as EIMS
+  J->>DB: Take the JOB-CMN-01 lease (conditional update, 15 minutes)
+  alt Lease held by another instance
+    J->>J: Log skipped, stop
+  else Lease taken
+    J->>DB: Run row RUNNING, new flow reference
+    loop Each page of 100
+      J->>A: API-AMS-11 approved attendance after the last id (service token)
+      A-->>J: Items and nextAfter
+      J->>DB: Non-voided records in the id range
+      J->>J: Merge by attendance id
+      opt Missing record
+        J->>E: API-EIMS-26 rate (service token)
+        E-->>J: Rate
+        J->>DB: Re-check under the applied-version lock, Generated record, version, audit
+      end
+      opt Stale record
+        J->>DB: Re-check guard, Voided with the reconciliation reason, audit
+      end
+      opt Other mismatch
+        J->>DB: Mismatch row
+      end
+    end
+    J->>DB: Delete processed events older than 90 days
+    J->>DB: Run row SUCCEEDED or FAILED with counts, release the lease
+  end
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Job, database lease | SMS | JOB-CMN-01 | One run at a time (D-160) |
+| 2 | Sync paged call, service token | SMS → AMS | API-AMS-11 (AMS0100) | Read only; 3 retries per page |
+| 3 | Sync call, service token | SMS → EIMS | API-EIMS-26 (INT-05) | Read only; 3 retries |
+| 4 | Internal | SMS | – | Local transaction per created or voided record; version stored for creates |
+| 5 | Internal | SMS | – | Run row and mismatch rows; read by SMS0120 |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | Job → database | Take the JOB-CMN-01 lease | Held elsewhere: skipped |
+| 2 | Job → database | Run row RUNNING with a new flow reference | – |
+| 3 | Job → AMS, per page | Approved attendance after the last id | Items, nextAfter; failure after 3 retries: run FAILED |
+| 4 | Job → database, per page | Non-voided records in the page's id range; merge | Missing, stale, compare, more than one |
+| 5 | Job → EIMS → database | Rate, then create the Generated record under the lock | Created, or skipped if an event was applied meanwhile |
+| 6 | Job → database | Void a stale record created before the run start with an unchanged applied version | Voided, or left for the next night |
+| 7 | Job → database | Mismatch rows | Logged, nothing changed |
+| 8 | Job → database | Delete processed events older than 90 days | Count |
+| 9 | Job → database | Close the run with result and counts, release the lease | Last run for the Admin tile; alert on FAILED |
+
+###### 3.2.10.5.4 Frontend
+
+None – backend job. The Admin dashboard shows the last run (SMS0120).
+
+###### 3.2.10.5.5 Backend
+
+No API. Scheduled job JOB-CMN-01 (§4.4): daily 01:00 IST; lease 15 minutes renewed every minute; API-AMS-11 pages of 100; 3 retries with backoff for AMS and EIMS calls; processed-event retention 90 days.
+
+###### 3.2.10.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| JOB_LOCK (sms) | R, U | JOB-CMN-01 lease: take, renew, release |
+| RECONCILIATION_RUN | C, U | One row per run: start, end, status, counts, failing step, flow reference |
+| RECONCILIATION_MISMATCH | C | One row per mismatch: run, kind, attendance id, salary record id(s) |
+| SALARY_RECORD | R, C, U | Non-voided records per id range; create missing; void stale |
+| ATTENDANCE_APPLIED_VERSION | R, C, U | Lock and ordering re-check; store the version read for creates |
+| PROCESSED_EVENT | D | Delete rows older than 90 days (the only hard delete in sms, D-128) |
+| AUDIT_ENTRY | C | `created` and `status` → VOIDED with actor SYSTEM |
+
+Requirements for PMS-HLD-Part03-M4-SMS: JOB_LOCK (sms) row JOB-CMN-01 with the AMS layout; RECONCILIATION_RUN status codes RUNNING, SUCCEEDED, FAILED; mismatch kinds MORE_THAN_ONE_NON_VOIDED, HOURS_DIFFER, OWNER_OR_DATE_DIFFER, VERSION_DIFFERS; void reason and void date on the record; read by attendance id range over non-voided records (D-179).
+
+###### 3.2.10.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| Part01 §8.3 – one run at a time | Job | – (log `skipped`) | – | Instance stops |
+| XF-04 – AMS or EIMS not reachable after 3 retries | Job | – (run FAILED, step named) | – | Alert to IT operations with the flow reference; Admin tile shows the failed run |
+| D-179 – record changed during the run | Job | – (log `left-for-next-run`) | – | Not voided |
+| FR-SMS-044 – other mismatch | Job | – (mismatch row) | – | Logged, not changed |
+
+###### 3.2.10.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | No API; API-AMS-11 and API-EIMS-26 only with the SMS service token (Part01 §9.9) |
+| Sensitive fields | Rate and amount of created records – Sensitive – pay |
+| Masking (UI / API response) | Not applicable |
+| Encryption (in transit / at rest / field-level) | TLS; encrypted storage |
+| Logging rule | Run id, page count, counts, ids and kinds; never rate, amount or remarks |
+| Threat review – TB-3 SMS → AMS, EIMS | S: SMS impersonated – service token, network policy per service pair; `/internal/` APIs not routed by the gateway (anchor §6.1). D: a slow or failing dependency – retries, then a FAILED run and an alert; the next night repairs |
+| Threat review – TB-5 SMS → database | T / R: every change audited with actor SYSTEM in its transaction; run and mismatch rows are insert-then-close logs; the only hard delete is the 90-day processed-event clean-up |
+
+###### 3.2.10.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Run finished | None (C-05); NOT-SMS-07 is the Admin last-run tile (SMS0120); NOT-SMS-06 the voided rows; alert on FAILED (Part01 §10.7) | `job` JOB-CMN-01 with the run's flow reference; steps `lease-taken`, `page-read` (per page), `created`, `voided`, `mismatch`, `cleanup` (count), `finished` (result, counts, duration) | Created records: `created` with initial values, actor SYSTEM; voided records: `status` → VOIDED with the reconciliation reason, actor SYSTEM |
+
+###### 3.2.10.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| SMS0100-S01 | Missing record | Positive | FR-SMS-043 | Approved attendance whose event went to the dead-letter queue | GENERATED at the current rate; run created 1 | Integration |
+| SMS0100-S02 | Stale record | Positive | FR-SMS-043 | Disputed record whose reopened event was lost | VOIDED with the reconciliation reason; run voided 1 | Integration |
+| SMS0100-S03 | Hours differ | Positive | FR-SMS-044 | Record hours 8.00, attendance 7.50 | Mismatch HOURS_DIFFER; record unchanged | Integration |
+| SMS0100-S04 | Two non-voided records | Positive | FR-SMS-044 | Two non-voided records for one attendance (data repair case) | Mismatch MORE_THAN_ONE_NON_VOIDED; nothing changed | Integration |
+| SMS0100-S05 | Approved during the run | Concurrency | D-179 | Attendance approved after its page was read; event creates the record | Not voided; next night sees it Approved | Integration |
+| SMS0100-S06 | Event applied during a create | Concurrency | Anchor §6.2 | Approved event applied between the page read and the create | Re-check finds the record; nothing created | Integration |
+| SMS0100-S07 | Two instances | Concurrency | Part01 §8.3, D-160 | Both start at 01:00 | One runs, the other logs skipped | Integration |
+| SMS0100-S08 | AMS unavailable | Failure | XF-04 | AMS down for the run | Run FAILED after 3 retries, alert; Admin tile shows the failed run | Integration |
+| SMS0100-S09 | Instance stops mid-run | Failure | XF-04 | Instance killed after 100 pages | Records changed so far stay; lease expires; next night completes | Integration |
+| SMS0100-S10 | Clean-up | Positive | D-128 | Processed events 91 and 89 days old | The 91-day rows deleted, count logged | Integration |
+| SMS0100-S11 | Late approved event after a create | Edge | Anchor §6.2 | Job created the record with version 2; approved event version 2 arrives | `stale` in SMS0080; one record | Integration |
+| SMS0100-S12 | Run time | Performance | NFR-01 | 80,000 approved entries | Run under 5 minutes | Performance |
+
+##### 3.2.10.6 Notes, issues & assumptions
+
+1. Note: there is no manual run in the POC; a failed run is repaired by the next night's run (BRD §11).
+2. Note: the void guard (D-179) can leave a truly stale record for one more night when an event for the same attendance arrives during the run; the following run voids it.
 
 ## 4. Module summaries
 
