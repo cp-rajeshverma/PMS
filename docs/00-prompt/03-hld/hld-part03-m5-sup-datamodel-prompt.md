@@ -4,9 +4,9 @@
 | --- | --- |
 | Document | docs/03-hld/PMS-HLD-Part03-M5-SUP-Datamodel.md |
 | Template | templates/03-hld/hld-part03-sup-datamodel-template.md |
-| Used | – |
-| Outcome | – |
-| Status | Ready – run after the SUP Part02 is reviewed |
+| Used | 5 Dec 2026 |
+| Outcome | PMS-HLD-Part03-M5-SUP-Datamodel v1.0 rev 0.3, all sections reviewed (D-192 to D-194): (a) no new PMS entity per template group; (b) identity-provider store recorded as a provided capability with link, classification, backup and seed; (c) gateway sessions in memory, no store; (d) AUDIT_ENTRY by reference, USER_ACCOUNT entries, read-only role `audit_reader`, activity log as a log record; (e) ER view and volumetrics with the audit breakdown, OI-P03M4-01 closed; Part03 anchor rev 0.10; SMS data model rev 0.6; SUP Part02 rev 0.6 (audit cells) |
+| Status | Used – final approval at the Stage 3 gate |
 
 ## Prompt
 

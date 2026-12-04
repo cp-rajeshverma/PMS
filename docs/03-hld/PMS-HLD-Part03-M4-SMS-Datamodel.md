@@ -17,6 +17,7 @@ Date: December 2026
 | 1.0 | 0.3 | 04-Dec-2026 | Rajesh Verma | §3.2 ATTENDANCE_APPLIED_VERSION (attendance id, applied version, applied by, applied at; row lock of the ordering rule; never deleted) and §3.3 PROCESSED_EVENT (event id, type, subject id and version, processed at; only applied events stored; 90-day clean-up by age index) drafted (D-184) |
 | 1.0 | 0.4 | 04-Dec-2026 | Rajesh Verma | §3.4 RECONCILIATION_RUN (run log with status RUNNING, SUCCEEDED, FAILED, four counts, failing step, flow reference and holder; a run left RUNNING closed by the next run), §3.5 RECONCILIATION_MISMATCH (one row per salary record involved, four kinds, non-sensitive detail, FK to the run) and §3.6 JOB_LOCK (row JOB-CMN-01, AMS layout and lease rule, 15-minute lease, seed row) drafted (D-185) |
 | 1.0 | 0.5 | 04-Dec-2026 | Rajesh Verma | §3.7 audit list, §4 ER diagram, §5 volumetrics, §6 sample data (generate, duplicate, approve, dispute, reopen and void, regenerate at a new rate, nightly run), open item OI-P03M4-01 and items brought forward drafted; §3.3 processed-event volume aligned with the anchor (about 6,600 rows); all sections reviewed (D-186) |
+| 1.0 | 0.6 | 05-Dec-2026 | Rajesh Verma | §6.2 OI-P03M4-01 closed – roll-up confirmed in PMS-HLD-Part03-M5-SUP §6 (D-192, D-194) |
 
 ### 1.2 Review and approval
 
@@ -441,7 +442,7 @@ A late redelivery of e-1 after step 7 is a `duplicate`; after 90 days, with e-1 
 
 | Id | Question | Owner | Status |
 | --- | --- | --- | --- |
-| OI-P03M4-01 | The anchor §7 AUDIT_ENTRY roll-up (about 41,000 entries a month for four databases) is below the sms estimate of §5 (about 24,000 a month alone); refresh the roll-up and the Part01 §17 sizing (no impact on the "no archival" conclusion) | Enterprise Architect – set consistency check | Open |
+| OI-P03M4-01 | The anchor §7 AUDIT_ENTRY roll-up (about 41,000 entries a month for four databases) is below the sms estimate of §5 (about 24,000 a month alone); refresh the roll-up and the Part01 §17 sizing (no impact on the "no archival" conclusion) | Enterprise Architect – set consistency check | Closed (D-192): the module estimates add up to the anchor total (about 40,000 a month for four databases); the anchor row gained the breakdown – PMS-HLD-Part03-M5-SUP §6 |
 
 ### 6.3 Items brought forward
 

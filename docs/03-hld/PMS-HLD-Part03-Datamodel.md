@@ -21,6 +21,7 @@ Date: November 2026
 | 1.0 | 0.7 | 03-Dec-2026 | Rajesh Verma | AMS module data model written: §2.1 references, §3.1 M2-AMS v1.0 rev 0.5, §3.2 ATTENDANCE, OUTBOX_EVENT and JOB_LOCK (ams) Approved, JOB_LOCK (sms) follows the AMS layout and lease rule, §9.2 AMS row (D-157 to D-161) |
 | 1.0 | 0.8 | 04-Dec-2026 | Rajesh Verma | LMS module data model written: §2.1 references, §2.3 constraint prefix `ex_` for exclusion constraints, §3.1 M3-LMS v1.0 rev 0.3, §3.2 LEAVE_REQUEST Approved, §5 LMS0050 date-of-joining re-check, §8 `btree_gist` extension in the lms migrations, §9.2 LMS row (D-170 to D-172) |
 | 1.0 | 0.9 | 04-Dec-2026 | Rajesh Verma | SMS module data model written: §2.1 references, §3.1 M4-SMS v1.0 rev 0.5, §3.2 SALARY_RECORD, ATTENDANCE_APPLIED_VERSION, PROCESSED_EVENT, RECONCILIATION_RUN, RECONCILIATION_MISMATCH and JOB_LOCK (sms) Approved, §9.1 OI-P03-02 settled, §9.2 SMS row; §7 audit roll-up to be refreshed (OI-P03M4-01) (D-182 to D-186) |
+| 1.0 | 0.10 | 05-Dec-2026 | Rajesh Verma | SUP data model written (D-192 to D-194): §2.3 database users – read-only role `audit_reader` (PMS-HLD-Part03-M5-SUP §4.3); §3.1 M5-SUP v1.0 rev 0.3; §3.2 note – SUP need-basis result, no SUP entity; §7 AUDIT_ENTRY breakdown per database, totals unchanged (OI-P03M4-01 closed); §9.2 row (f) OI-P02-01 closed and identity-provider data row |
 
 ### 1.2 Review and approval
 
@@ -91,7 +92,7 @@ Rules: no foreign keys or joins across service databases; a reference to another
 | Optimistic locking | `row_version` on every business record (§2.4): integer, 1 on creation, raised by 1 on each change. It is the version carried in command bodies and returned with each record, and it is `subject.version` in attendance events (Part02 §6.1, §6.2; FR-CMN-014, NFR-06). An update states the version it was based on; no row changed means 409 (`<MOD>-CON-001`) |
 | Semi-structured data | `jsonb` only where the content is a message or a set of fields that varies per row: the outbox event (envelope and payload, Part02 §6.2). Any other use is decided in the module document with its reason |
 | Append-only and system tables | Audit, outbox, processed-event, version, run, mismatch, counter and job-lock tables have none of the common columns of §2.4; each module document defines their columns. The audit table is written with an insert-only database grant (§2.5) |
-| Database users | Per service, a schema owner used only by the migrations, and an application user with the rights its functions need – on AUDIT_ENTRY insert and select only (FR-ADM-103). Credentials per service and environment (Part01 §9.10) |
+| Database users | Per service, a schema owner used only by the migrations, and an application user with the rights its functions need – on AUDIT_ENTRY insert and select only (FR-ADM-103). Credentials per service and environment (Part01 §9.10); a read-only role `audit_reader` (SELECT on AUDIT_ENTRY only, no login of its own, granted to IT operations' named accounts in Production) for the history extract ADM0020 – PMS-HLD-Part03-M5-SUP §4.3 (D-188, D-193) |
 | Audit columns | §2.4; audit log §2.5 |
 
 ### 2.4 Common columns (apply to every business record unless stated)
@@ -141,7 +142,7 @@ Index `ix_audit_entry_record (record_type, record_id, changed_at)` serves the hi
 | AMS | PMS-HLD-Part03-M2-AMS-Datamodel | AMS service / ams | v1.0 rev 0.5 | In review – all sections reviewed (D-157 to D-161); final approval at the Stage 3 gate |
 | LMS | PMS-HLD-Part03-M3-LMS-Datamodel | LMS service / lms | v1.0 rev 0.3 | In review – all sections reviewed (D-170 to D-172); final approval at the Stage 3 gate |
 | SMS | PMS-HLD-Part03-M4-SMS-Datamodel | SMS service / sms | v1.0 rev 0.5 | In review – all sections reviewed (D-182 to D-186); final approval at the Stage 3 gate |
-| SUP (UM, AUTH, ADM) | PMS-HLD-Part03-M5-SUP-Datamodel | Identity provider (need basis); common audit entry §2.5 | – | Not started |
+| SUP (UM, AUTH, ADM) | PMS-HLD-Part03-M5-SUP-Datamodel | Identity provider (need basis); common audit entry §2.5 | v1.0 rev 0.3 | In review – all sections reviewed (D-192 to D-194); final approval at the Stage 3 gate |
 
 Each module document is written after its Part02 module document (D-108).
 
@@ -173,7 +174,7 @@ Status "Not started" with document section "Module document (planned)" until the
 | 13 | RECONCILIATION_MISMATCH | PMS-HLD-Part03-M4-SMS §3.5 | SMS | Log – one row per mismatch found by a run (FR-SMS-044), linked to the run | Approved |
 | 14 | JOB_LOCK (sms) | PMS-HLD-Part03-M4-SMS §3.6 | SMS | Control – one run at a time of JOB-CMN-01 (Part01 §8.3); same layout and lease rule as JOB_LOCK (ams) (PMS-HLD-Part03-M2-AMS §3.3, D-160) | Approved |
 
-User accounts, credentials, roles, sessions and security events are held by the identity provider and are not PMS entities (§2.2); PMS-HLD-Part03-M5-SUP records the need-basis result.
+User accounts, credentials, roles, sessions and security events are held by the identity provider and are not PMS entities (§2.2); gateway sessions are kept in gateway memory. PMS-HLD-Part03-M5-SUP records the need-basis result: no SUP entity is modelled; AUDIT_ENTRY by reference to §2.5, the activity log in the log store, integration tables in the AMS and SMS documents (D-192, D-193).
 
 ## 4. ER diagrams
 
@@ -278,7 +279,7 @@ Roll-up of the module documents; until they are written, figures from BRD anchor
 | ATTENDANCE | 0 | About 2,200 | About 79,200 | Never deleted | None |
 | LEAVE_REQUEST | 0 | About 100 | About 3,600 | Never deleted | None |
 | SALARY_RECORD | 0 | About 2,200 plus regenerated after reopens | About 79,200 plus voided | Never deleted; voided, never changed (AP-DATA-16) | None |
-| AUDIT_ENTRY (four databases) | 0 | About 41,000 | About 1.5 million (about 0.45 GB) | As long as the record (FR-ADM-103) | None; no archival needed – all databases stay below 3 GB in year 5 (Part01 §17) |
+| AUDIT_ENTRY (four databases) | 0 | About 41,000 (module estimates: eims a few hundred, ams about 15,000, lms about 700, sms about 24,000 – PMS-HLD-Part03-M5-SUP §6; OI-P03M4-01 closed, D-192) | About 1.5 million (about 0.45 GB) | As long as the record (FR-ADM-103) | None; no archival needed – all databases stay below 3 GB in year 5 (Part01 §17) |
 | OUTBOX_EVENT | 0 | About 2,200 plus reopens | About 6,600 at any time (90 days) | Sent rows deleted 90 days after they were sent; unsent rows never deleted | Daily clean-up job JOB-AMS-01 (below) |
 | PROCESSED_EVENT | 0 | About 2,200 plus reopens | About 6,600 at any time (90 days) | 90 days after processing | Clean-up step of JOB-CMN-01 (below) |
 | ATTENDANCE_APPLIED_VERSION | 0 | About 2,200 (one per approved attendance) | About 79,200 | Kept – needed for the ordering rule as long as the attendance can be reopened | None |
@@ -327,7 +328,8 @@ Not in the template; records how this anchor settled the items handed over (as P
 | (c) Outbox table and clean-up rule – ADR-006 follow-up | ADR-006; Part01 §17; Part01a AP-EIP-61, AP-DATA-11 | Sent rows deleted after 90 days by JOB-AMS-01; processed event ids after 90 days by a JOB-CMN-01 step – §7 (D-126, D-128); ADR-006 note, Part01a rev 0.7 and Part02 rev 0.5 (§7.3) updated; follow-up closed |
 | (d) Record version on every business record | Part02 §6.1 | `row_version`, 1 on creation, + 1 per change, on the 5 business records; none on system tables – §2.3, §2.4 (D-126) |
 | (e) Reconciliation run record | Part02 XF-04; D-93 | RECONCILIATION_RUN plus RECONCILIATION_MISMATCH rows linked to the run, kept like business records; SMS job lock – §3.2, §7 (D-126) |
-| (f) Employee Id sequence gaps – OI-P02-01, data side | Part02 §10.1 | Counter row raised in the EIMS transaction, no gap from a rolled-back onboarding – §2.3 (D-126); the order of the identity-provider call and recovery stay with PMS-HLD-Part02-M5-SUP; OI-P02-01 stays open |
+| (f) Employee Id sequence gaps – OI-P02-01, data side | Part02 §10.1 | Counter row raised in the EIMS transaction, no gap from a rolled-back onboarding – §2.3 (D-126); the order of the identity-provider call and recovery stay with PMS-HLD-Part02-M5-SUP; OI-P02-01 closed (D-191) – PMS-HLD-Part02-M1-EIMS and PMS-HLD-Part02-M5-SUP |
+| (g) Identity-provider data – need basis | §2.2, §3.2 | PMS-HLD-Part03-M5-SUP §3, §4.1: provided capability, no PMS columns; link by Employee Id; backup with the other databases; security events 90 days; gateway sessions in memory (D-192, D-193) |
 | OI-P02-02 check-then-act across databases | Part02 §10.1 | Not decided here; data-side options noted in §9.1; settled in PMS-HLD-Part02-M2-AMS (D-147) without a new entity |
 | OI-P01a-16 migration reversal plan | Part01a §7 | Stays with docs/04-standards/database-and-data; §8 gives only the approach |
 | Identity-provider data | ADR-003; BRD M5-SUP §11.1 | Not PMS entities – §2.2, §6; need-basis result in PMS-HLD-Part03-M5-SUP |

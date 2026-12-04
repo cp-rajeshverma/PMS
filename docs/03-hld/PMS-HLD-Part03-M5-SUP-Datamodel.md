@@ -14,13 +14,14 @@ Date: December 2026
 | --- | --- | --- | --- | --- |
 | 1.0 | 0.1 | 05-Dec-2026 | Rajesh Verma | First draft of §1–§3, based on the approved BRD set v1.0 (D-107), PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.5 (D-187 to D-191), the Part03 anchor v1.0 rev 0.9, PMS-HLD-Part01 v1.0 rev 0.9 and the EIMS, AMS, LMS and SMS data-model documents as pattern; SUP data-model answers of 5 Dec 2026 – no new PMS entity, read-only audit role defined here and referenced in the anchor §2.3, OI-P03M4-01 closed here, review grouping (D-192) |
 | 1.0 | 0.2 | 05-Dec-2026 | Rajesh Verma | §4 drafted per group – identity-provider store described as a provided capability (items, link by Employee Id, backup, seed) and gateway sessions in memory; Notification, Reference & master data and Document Phase 2; Audit & activity log – AUDIT_ENTRY by reference, USER_ACCOUNT record type, read-only role `audit_reader`, activity-log record mapped to the BRD entry; Integration & messaging by reference to the AMS and SMS tables; §5 ER view with stubs (D-193) |
+| 1.0 | 0.3 | 05-Dec-2026 | Rajesh Verma | §6 volumetrics and retention (identity-provider accounts, sessions and events, gateway sessions, audit breakdown per database, activity log) and §7 appendix (no open item of its own, items brought forward (a) to (e), the SUP Part02 hand-over and OI-P03M4-01 closed) drafted; all sections drafted (D-194) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 05-Dec-2026 | §1–§3 approved (D-192); §4–§5 approved (D-193) |
-| Product owner | Rajesh Verma | 05-Dec-2026 | §1–§3 approved (D-192); §4–§5 approved (D-193) |
+| Architect | Rajesh Verma (Enterprise Architect) | 05-Dec-2026 | §1–§3 approved (D-192); §4–§5 approved (D-193); §6–§7 approved, all sections reviewed (D-194) – final approval with the HLD set at the Stage 3 gate |
+| Product owner | Rajesh Verma | 05-Dec-2026 | §1–§3 approved (D-192); §4–§5 approved (D-193); §6–§7 approved, all sections reviewed (D-194) – final approval with the HLD set at the Stage 3 gate |
 | Data / DB lead | | | |
 | Security lead | | | |
 | Dev lead | | | |
@@ -182,3 +183,46 @@ erDiagram
 | User account | Security event | Is subject of | 1 : 0..n | Same (identity provider); also in the log store |
 | Identity-provider session | Gateway session | Backs | 1 : 0..1 | Cross-component (`sid` held in gateway memory) |
 | EMPLOYEE | AUDIT_ENTRY | Changes recorded with record_type EMPLOYEE or USER_ACCOUNT and record_id = employee_id | 1 : 0..n | Same (eims), no foreign key (anchor §2.5) |
+
+## 6. Volumetrics & retention
+
+Figures from Part01 §17, the Part03 anchor §7 and the module data-model documents (about 100 employees and 1 PMS Administrator, 0 % growth, 20 % headroom, load-tested to 2×). Initial volume none (greenfield) apart from the installation seed.
+
+| Entity | Initial volume | Growth (per month) | 3-year volume | Retention | Archival / purge approach |
+| --- | --- | --- | --- | --- | --- |
+| User accounts (identity provider) | 1 (`pmsadmin`); about 100 onboarded at go-live | About 0 (replacements only; disabled accounts kept) | About 101 plus disabled leavers | Never deleted (FR-UM-003) | None |
+| Identity-provider sessions | 0 | Transient – at most about 25 concurrent at peak, several per user allowed | Transient | Until idle (30 minutes), absolute limit (10 hours), log out or end by an account change | Ended by the identity provider |
+| Security events (identity-provider store and log store) | 0 | About 4,200 (about 50,000 a year, Part01 §17) | About 12,500 at any time (90 days) | 90 days (D-190) | Event expiry in the identity provider; log-store retention |
+| Gateway sessions (memory) | 0 | Transient, as identity-provider sessions | Transient | As the session | Dropped on end or restart |
+| AUDIT_ENTRY – eims | 0 | Go-live about 30 per onboarded and approved employee; then a few hundred a month (change requests, Admin changes, account changes) | Small share | As long as the record (FR-ADM-103) | None |
+| AUDIT_ENTRY – ams | 0 | About 15,000 | About 0.55 million | As above | None |
+| AUDIT_ENTRY – lms | 0 | About 700 | About 25,000 | As above | None |
+| AUDIT_ENTRY – sms | 0 | About 24,000 | About 0.87 million | As above | None |
+| AUDIT_ENTRY – all four databases | 0 | About 40,000 (anchor §7: about 41,000) | About 1.5 million (about 0.45 GB at 0.3 KB) | As above | None; all databases stay below 3 GB in year 5 (Part01 §17) |
+| Activity log and security records (log store) | 0 | About 20,000 records a day at year-1 usage, about 0.5 KB each | About 1 GB at any time (90 days) | 90 days Production; 14 days Dev and QA (FR-ADM-116) | Log-store retention |
+
+The audit breakdown closes OI-P03M4-01 (D-192): the module estimates add up to the anchor and Part01 §17 totals, so neither total changes; the anchor §7 row gains the breakdown.
+
+## 7. Appendix
+
+### 7.1 Open items
+
+| Id | Question | Owner | Status |
+| --- | --- | --- | --- |
+| – | No open item of this document. Open items that touch SUP data stay where they are: OI-P02M1-01 (restore with the identity provider – docs/04-standards/database-and-data), OI-P03-01 (Part01 §12 and §17 alignment – set consistency check), OI-P02M5-02 (identity-provider extension and back-channel logout – build start) | – | – |
+
+### 7.2 Items brought forward
+
+Not in the template; records how the prompt points and the items handed over were settled (as the module data-model documents).
+
+| Item | Source | Outcome in this document |
+| --- | --- | --- |
+| (a) Need-basis result per template group | SUP Part03 prompt | §3: no new PMS entity; each group provided, by reference or Phase 2 (D-192) |
+| (b) Identity-provider store as a provided capability | SUP Part03 prompt | §4.1: items, link by Employee Id, classification, backup 24 h / 8 h, security events 90 days, installation seed (D-193) |
+| (c) PMS-owned store for gateway sessions | SUP Part03 prompt; PMS-HLD-Part02-M5-SUP §6.3 item 4 | §4.1: in gateway memory, no store and no columns; Secret; shared store Future (D-192, D-193) |
+| (d) Audit and activity-log data side | SUP Part03 prompt | §4.3: AUDIT_ENTRY by reference, USER_ACCOUNT record type, `audit_reader` role, activity-log record mapped to the BRD entry (D-193) |
+| (e) ER view and volumetrics; audit roll-up | SUP Part03 prompt | §5 ER view; §6 with the audit breakdown; OI-P03M4-01 closed (D-192) |
+| PMS-HLD-Part02-M5-SUP §6.3 items 1 to 6 | SUP Part02 | 1 identity-provider store – §4.1; 2 USER_ACCOUNT entries – §4.3; 3 read-only role – §4.3; 4 gateway sessions – §4.1; 5 log store and volumes – §4.3, §6; 6 `flow_ref` – unchanged, as defined in the anchor §2.5 and the AMS and SMS documents |
+| OI-P03M4-01 audit roll-up | PMS-HLD-Part03-M4-SMS | Closed (D-192) – §6; anchor §7 row and the SMS document's open-item row updated at the close-out |
+| OI-P03-01 | Part03 anchor §9.1 | Reference only – set consistency check |
+| OI-P02M1-01 | PMS-HLD-Part02-M1-EIMS | Reference only – §4.1 backup and restore |
