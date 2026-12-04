@@ -15,13 +15,14 @@ Date: December 2026
 | 1.0 | 0.1 | 04-Dec-2026 | Rajesh Verma | First draft of §1–§2, based on PMS-BRD-M4-SMS v1.0 (D-107), PMS-HLD-Part03-Datamodel v1.0 rev 0.8, PMS-HLD-Part02-M4-SMS-Functional v1.0 rev 0.9 and the AMS, LMS and EIMS data models as pattern; SMS data-model design answers of 4 Dec 2026 – hours and amount as generated columns from the copied times and the copied rate, void date in its own column, the one-non-voided-record backstop as a partial unique index, five reviews (D-182) |
 | 1.0 | 0.2 | 04-Dec-2026 | Rajesh Verma | §3.1 SALARY_RECORD drafted: 25 columns with copied attendance values and version, generated hours and amount, copied rate, separate dispute remark, explanation, disputed, accepted and voided times, void reason in remarks; partial unique key on attendance_id for non-voided rows, per-employee work-date index, status, time, rate, decision, accepted, disputed, explanation, void and is_active checks; classification (D-183) |
 | 1.0 | 0.3 | 04-Dec-2026 | Rajesh Verma | §3.2 ATTENDANCE_APPLIED_VERSION (attendance id, applied version, applied by, applied at; row lock of the ordering rule; never deleted) and §3.3 PROCESSED_EVENT (event id, type, subject id and version, processed at; only applied events stored; 90-day clean-up by age index) drafted (D-184) |
+| 1.0 | 0.4 | 04-Dec-2026 | Rajesh Verma | §3.4 RECONCILIATION_RUN (run log with status RUNNING, SUCCEEDED, FAILED, four counts, failing step, flow reference and holder; a run left RUNNING closed by the next run), §3.5 RECONCILIATION_MISMATCH (one row per salary record involved, four kinds, non-sensitive detail, FK to the run) and §3.6 JOB_LOCK (row JOB-CMN-01, AMS layout and lease rule, 15-minute lease, seed row) drafted (D-185) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§2 approved (D-182); §3.1 SALARY_RECORD approved (D-183); §3.2–§3.3 ATTENDANCE_APPLIED_VERSION and PROCESSED_EVENT approved (D-184) |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§2 approved (D-182); §3.1 SALARY_RECORD approved (D-183); §3.2–§3.3 ATTENDANCE_APPLIED_VERSION and PROCESSED_EVENT approved (D-184) |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§2 approved (D-182); §3.1 SALARY_RECORD approved (D-183); §3.2–§3.3 ATTENDANCE_APPLIED_VERSION and PROCESSED_EVENT approved (D-184); §3.4–§3.6 RECONCILIATION_RUN, RECONCILIATION_MISMATCH and JOB_LOCK approved (D-185) |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§2 approved (D-182); §3.1 SALARY_RECORD approved (D-183); §3.2–§3.3 ATTENDANCE_APPLIED_VERSION and PROCESSED_EVENT approved (D-184); §3.4–§3.6 RECONCILIATION_RUN, RECONCILIATION_MISMATCH and JOB_LOCK approved (D-185) |
 | Data / DB lead | | | |
 | Dev lead | | | |
 
@@ -66,9 +67,9 @@ Reading rules:
 | 1 | SALARY_RECORD | Transaction | One salary record per approved attendance day: copied attendance values, generated hours, copied rate, generated amount, status, decision fields, dispute remark, Keep as is explanation, void reason and date; never deleted; at most one non-voided record per attendance (BRD §9.1, D-05, D-25, D-90) | Approved |
 | 2 | ATTENDANCE_APPLIED_VERSION | Control | One row per attendance whose event or reconciliation was applied: the last applied attendance version; its row lock serialises two SMS instances on one attendance (Part02 anchor §6.2, D-122) | Approved |
 | 3 | PROCESSED_EVENT | Log | One row per consumed event id; deleted after 90 days by the last step of JOB-CMN-01 (D-128) | Approved |
-| 4 | RECONCILIATION_RUN | Log | One row per nightly run: start, end, result, counts, failing step, flow reference; last finished run on the Admin dashboard (D-179) | Draft |
-| 5 | RECONCILIATION_MISMATCH | Log | One row per mismatch found by a run, linked to the run (FR-SMS-044, D-179) | Draft |
-| 6 | JOB_LOCK | Control | One row per job: the JOB-CMN-01 lease; layout and lease rule of JOB_LOCK (ams) (D-160) | Draft |
+| 4 | RECONCILIATION_RUN | Log | One row per nightly run: start, end, result, counts, failing step, flow reference; last finished run on the Admin dashboard (D-179) | Approved |
+| 5 | RECONCILIATION_MISMATCH | Log | One row per mismatch found by a run, linked to the run (FR-SMS-044, D-179) | Approved |
+| 6 | JOB_LOCK | Control | One row per job: the JOB-CMN-01 lease; layout and lease rule of JOB_LOCK (ams) (D-160) | Approved |
 | – | AUDIT_ENTRY | History | Defined in the anchor §2.5; SMS records and fields audited in §3.7 | Defined in the anchor |
 
 Not SMS entities: employee details, reporting line, approver and approvees (EIMS, read through INT-03 and INT-04 on every request, D-147); the current hourly wage rate (EIMS, INT-05 – copied into a record only as that record's own value, BR-SMS-02); attendance itself (AMS; events INT-01, INT-02 and API-AMS-11); the approver of a waiting record (resolved at read time, D-123 (5)); tiles, totals, team totals and dashboard counts (computed at read time, SMS0010, SMS0040, SMS0120). No outbox: SMS publishes no events (PMS-HLD-Part02-M4-SMS §4.3).
@@ -202,6 +203,94 @@ No other index: every read is by attendance id.
 **What is stored.** Only events that were applied – including those that changed no salary record because one already existed or there was nothing to void (D-178), since their version was stored. Duplicates, stale events and invalid events are not stored; they are logged with their outcome in the activity log (Part02 anchor §6.4). Payloads are never stored or logged (anchor §6).
 
 **Volumetrics & retention:** about 100 events a day (anchor §7, BRD §13), so about 9,000 rows within the 90-day window, under 2 MB. Rows older than 90 days are deleted by JOB-CMN-01 – the only hard delete in sms (D-128). After 90 days a replayed event is still harmless: its version is not above the applied version (§3.2), so it is acknowledged as stale.
+
+### 3.4 RECONCILIATION_RUN (Approved)
+
+**Purpose:** One row per nightly reconciliation run (JOB-CMN-01, SMS0100): start, end, result, counts, failing step and flow reference (FR-SMS-045, D-179). Inserted at the start of the run and closed at its end; the newest finished run is shown on the Admin dashboard (SMS0120, API-SMS-08). A log table: none of the common columns, not audited (anchor §2.3); kept like business records (anchor §3.2).
+
+| Column | Type | Null | Key | Default | Notes (allowed values, rule ref, source) |
+| --- | --- | --- | --- | --- | --- |
+| id | uuid | N | PK | generated by the service | Run id; referenced by RECONCILIATION_MISMATCH |
+| flow_ref | char(14) | N | | | Flow reference of the run (Part01 §10.5); in every log record, audit entry and alert of the run |
+| holder | varchar(100) | N | | | Id of the SMS instance that ran it (the JOB_LOCK holder) |
+| started_at | timestamptz | N | | database time | Start of the run (after the lease was taken) |
+| finished_at | timestamptz | Y | | | End of the run; empty while RUNNING |
+| status | varchar(20) | N | | `RUNNING` | `RUNNING`, `SUCCEEDED`, `FAILED` (D-179); BRD "result" |
+| records_created | integer | N | | 0 | Missing records created (FR-SMS-043, 045) |
+| records_voided | integer | N | | 0 | Stale records voided |
+| mismatches_logged | integer | N | | 0 | RECONCILIATION_MISMATCH rows written by the run (FR-SMS-044) |
+| events_deleted | integer | N | | 0 | PROCESSED_EVENT rows deleted by the clean-up step (D-128) |
+| failed_step | varchar(40) | Y | | | For FAILED: `page-read`, `rate-read`, `create`, `void`, `cleanup` or `instance-stopped` |
+
+**Constraints & indexes**
+
+| Name | Type | Columns | Purpose |
+| --- | --- | --- | --- |
+| pk_reconciliation_run | PK | id | Run id |
+| ck_reconciliation_run_status | CHECK | status | The three codes |
+| ck_reconciliation_run_finished | CHECK | status, finished_at | finished_at empty exactly when RUNNING |
+| ck_reconciliation_run_failed_step | CHECK | status, failed_step | failed_step filled exactly when FAILED, with one of the six values |
+| ck_reconciliation_run_counts | CHECK | records_created, records_voided, mismatches_logged, events_deleted | Each ≥ 0 |
+
+No other index: about 365 rows a year; the last finished run is the newest row by started_at with a status other than RUNNING (SMS0120).
+
+**Run left RUNNING (D-185).** A run whose instance stops leaves its row RUNNING while its lease expires (D-179). When the next run takes the lease it first closes every other RUNNING row as FAILED with `failed_step` = `instance-stopped` and finished_at = its own start, so the Admin tile and the run history never show a run as still going.
+
+**Volumetrics & retention:** 365 rows a year, about 1,100 after 3 years, well under 1 MB. Kept, never deleted (FR-SMS-045; the run history is the KPI-04 evidence).
+
+### 3.5 RECONCILIATION_MISMATCH (Approved)
+
+**Purpose:** One row per salary record involved in a mismatch found by a run that the reconciliation logs and does not change (FR-SMS-044, BR-SMS-11, D-179). Written by SMS0100; read for operations and data repair; no screen in the POC. A log table: none of the common columns, not audited.
+
+| Column | Type | Null | Key | Default | Notes (allowed values, rule ref, source) |
+| --- | --- | --- | --- | --- | --- |
+| id | uuid | N | PK | generated by the service | |
+| run_id | uuid | N | FK | | The run that found it (RECONCILIATION_RUN) |
+| kind | varchar(30) | N | | | `MORE_THAN_ONE_NON_VOIDED`, `HOURS_DIFFER`, `OWNER_OR_DATE_DIFFER`, `VERSION_DIFFERS` (D-179) |
+| attendance_id | uuid | N | | | The attendance concerned; no foreign key across databases |
+| salary_record_id | uuid | N | | | The salary record concerned; for MORE_THAN_ONE_NON_VOIDED one row per non-voided record of the attendance. No foreign key, so the log stays valid whatever happens to the record later |
+| detail | varchar(200) | Y | | | The differing non-sensitive values, e.g. "record 8.00 h, attendance 7.50 h" or "record version 2, attendance version 5"; never rate, amount or remarks (anchor §6) |
+| found_at | timestamptz | N | | database time | When the run logged it |
+
+**Constraints & indexes**
+
+| Name | Type | Columns | Purpose |
+| --- | --- | --- | --- |
+| pk_reconciliation_mismatch | PK | id | |
+| fk_reconciliation_mismatch_reconciliation_run | FK | run_id → reconciliation_run.id | Inside sms (anchor §2.3) |
+| ix_reconciliation_mismatch_run_id | Index | run_id | The mismatches of one run |
+| ck_reconciliation_mismatch_kind | CHECK | kind | The four kinds |
+
+**Volumetrics & retention:** expected rare – mismatches arise only from data repair or a double event loss; a few rows a year. Kept with their run, never deleted.
+
+### 3.6 JOB_LOCK (Approved)
+
+**Purpose:** One row per SMS job that may run in only one SMS instance at a time: the JOB-CMN-01 lease (SMS0100). Same layout and lease rule as JOB_LOCK (ams) (PMS-HLD-Part03-M2-AMS §3.3.1, D-160); each service has its own table. A control table: none of the common columns, not audited.
+
+| Column | Type | Null | Key | Default | Notes (allowed values, rule ref, source) |
+| --- | --- | --- | --- | --- | --- |
+| job_name | varchar(40) | N | PK | | `JOB-CMN-01` |
+| holder | varchar(100) | Y | | | Id of the SMS instance holding the lease; empty when free |
+| locked_until | timestamptz | Y | | | End of the lease; empty when free; a lease past this time is free for any instance |
+| acquired_at | timestamptz | Y | | | When the current holder took the lease (activity log `lease-taken`) |
+
+**Constraints & indexes**
+
+| Name | Type | Columns | Purpose |
+| --- | --- | --- | --- |
+| pk_job_lock | PK | job_name | One row per job |
+| ck_job_lock_job_name | CHECK | job_name | `JOB-CMN-01` |
+| ck_job_lock_held | CHECK | holder, locked_until, acquired_at | All three filled (held) or all three empty (free) |
+
+**Lease rule (D-160).** One conditional update takes or renews the lease – where the row is free, its locked_until has passed or the holder is the caller – setting holder, locked_until = database time + lease length and acquired_at (on taking); one row changed means the caller holds it. Times come from the database clock. Releasing clears the three columns.
+
+| Row | Lease length | Renewed | Released |
+| --- | --- | --- | --- |
+| `JOB-CMN-01` | 15 minutes | Every minute while the run is alive (D-179) | At the end of the run; a stopped run frees itself 15 minutes after the last renewal, and its run row is closed by the next run (D-185) |
+
+**Seed row.** Created free by the sms migrations (anchor §8); no other row is ever added.
+
+**Volumetrics & retention:** 1 row, kept.
 
 ## 4. ER diagram
 
