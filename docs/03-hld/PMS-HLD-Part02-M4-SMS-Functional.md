@@ -16,13 +16,14 @@ Date: December 2026
 | 1.0 | 0.2 | 04-Dec-2026 | Rajesh Verma | §3.2.1 SMS0010 my salary drafted: API-SMS-01 one read with tiles and total over the period and one page of records, Show voided affects the list only, the three notes as separate values, the caller's current rate through API-EIMS-26 with the Employee Id of the token (shown as not available when EIMS is down), Team tab count from the SMS0120 approval-items read (D-174) |
 | 1.0 | 0.3 | 04-Dec-2026 | Rajesh Verma | §3.2.2 SMS0020 accept and §3.2.3 SMS0030 dispute drafted: API-SMS-02 accept 1 to 100 own Manager Approved records with one transaction and a result per record, API-SMS-03 dispute one record with a remark, approver name read from EIMS after the commit and optional, latest remark and explanation kept as separate values with earlier rounds in the audit; codes SMS-VAL-003, SMS-BUS-001, SMS-CON-001, SMS-ACC-001 (D-175) |
 | 1.0 | 0.4 | 04-Dec-2026 | Rajesh Verma | §3.2.4 SMS0040 team salary drafted: API-SMS-04 one read with Needs action (no date range, disputes first) and All records views, Needs action count on every response, team totals with All records (one row per approvee with non-voided records in the period, inactive marked), scope and names from API-EIMS-25 (503 when unavailable), attendanceId and attendanceVersion on each row (D-176) |
+| 1.0 | 0.5 | 04-Dec-2026 | Rajesh Verma | §3.2.5 SMS0050 approve, §3.2.6 SMS0060 Keep as is and §3.2.7 SMS0070 reopen dialog drafted: API-SMS-05 bulk approve with one transaction per record and the attendance-still-Approved check from the applied attendance version (SMS-BUS-002), API-SMS-06 Keep as is with an explanation, the reopen dialog calling API-AMS-10 directly with attendanceId and attendanceVersion and no SMS state; codes SMS-VAL-004, SMS-BUS-002, SMS-SYS-002 (D-177) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176) |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176) |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176); §3.2.5–§3.2.7 SMS0050–SMS0070 approved (D-177) |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176); §3.2.5–§3.2.7 SMS0050–SMS0070 approved (D-177) |
 | Business analyst | | | |
 | Dev lead | | | |
 
@@ -211,9 +212,9 @@ Business statuses and transitions are defined in PMS-BRD-M4-SMS §6.1. Technical
 | SMS0020 | Accept salary records, one or several (FR-SMS-007, 008, 011) | Screen | SCR-SMS-01 | POC | Approved |
 | SMS0030 | Dispute a salary record with a remark (FR-SMS-009 to 011) | Screen | SCR-SMS-01 | POC | Approved |
 | SMS0040 | View team salary – needs action, all records, team totals (FR-SMS-020, 021, 023, 027 to 029) | Screen | SCR-SMS-02 | POC | Approved |
-| SMS0050 | Approve generated salary records, one or several (FR-SMS-022, 024) | Screen | SCR-SMS-02, SCR-SH-04 | POC | Not started |
-| SMS0060 | Close a dispute with Keep as is (FR-SMS-025) | Screen | SCR-SMS-02, SCR-SH-04 | POC | Not started |
-| SMS0070 | Start a reopen from a disputed salary record – dialog calling AMS0080 (FR-SMS-026) | Screen | SCR-SMS-02, SCR-SH-04 | POC | Not started |
+| SMS0050 | Approve generated salary records, one or several (FR-SMS-022, 024) | Screen | SCR-SMS-02, SCR-SH-04 | POC | Approved |
+| SMS0060 | Close a dispute with Keep as is (FR-SMS-025) | Screen | SCR-SMS-02, SCR-SH-04 | POC | Approved |
+| SMS0070 | Start a reopen from a disputed salary record – dialog calling AMS0080 (FR-SMS-026) | Screen | SCR-SMS-02, SCR-SH-04 | POC | Approved |
 | SMS0080 | Generate a salary record on attendance approved (FR-SMS-040, 041; INT-01, INT-05) | Backend process (event) | – | POC | Not started |
 | SMS0090 | Void the salary record on attendance reopened (FR-SMS-042; INT-02) | Backend process (event) | – | POC | Not started |
 | SMS0100 | Nightly salary reconciliation (FR-SMS-043 to 045; JOB-CMN-01) | Backend job | – | POC | Not started |
@@ -1010,6 +1011,559 @@ No in-memory copy of other services' data (OI-P03-03, D-147). Index needs for th
 ##### 3.2.4.6 Notes, issues & assumptions
 
 1. Note: whether a Generated record may still be approved (its attendance still Approved, VR-SMS-04) is decided at the approve itself (SMS0050, review R5); the list does not pre-check it.
+
+#### 3.2.5 SMS0050 – Approve generated salary records (Module: SMS, Approved)
+
+##### 3.2.5.1 Purpose, trigger and conditions
+
+The approver approves one Generated salary record or several selected ones; each approved record goes to the employee to accept or dispute.
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | Manager or Admin clicks Approve on a Generated row or Approve selected on SCR-SMS-02 Needs action, or approves Salary items in the approvals inbox (SCR-SH-04, SH0040) |
+| Pre-conditions | Each record belongs to one of the caller's current approvees, is Generated at the version shown, and its attendance is still Approved (VR-SMS-04) |
+| Post-conditions | Each record that passed: Manager Approved, approver id and approved date set, version + 1, audited; visible in the employee's To review (NOT-SMS-02). Each record that failed: unchanged, with its own error (FR-SMS-024) |
+
+##### 3.2.5.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Manager | Approve | Records of the current approvees (API-EIMS-25), active and inactive; never own records (BR-CMN-08) |
+| Admin | Approve | Records of the top-level employee only (D-58, D-63) |
+| Employee | None – route refused (SMS-ACC-002) | – |
+
+##### 3.2.5.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-SMS-022 to 024; FR-CMN-014; NOT-SMS-01, 02 |
+| BRD business / validation rules | VR-SMS-04; BR-SMS-06; BR-CMN-01, 02, 07, 08, 12 |
+| BRD NFRs | NFR-01, NFR-03, NFR-05 |
+| UX | UJ-SMS-01; SCR-SMS-02, SCR-SH-04 |
+| Decisions | D-07, D-58, D-63, D-90, D-122, D-147, D-151, D-166, D-173, D-176, D-177 |
+| Related functions – depends on | SMS0040 and SMS0120 (rows and versions), EIMS0180 (API-EIMS-25), UM0060, UM0070, ADM0010, ADM0030, ADM0040 |
+| Related functions – used by | SH0040 (inbox approve), SMS0010 (To review), SMS0120 (items and counts) |
+
+##### 3.2.5.4 Navigation & prototype reference
+
+**Navigation:** Menu > Salary > Team > Needs action > Approve / Approve selected; Approvals inbox > Salary > Approve
+
+**Prototype:** `docs/01-ux/mockups/html/scr-sms-02-team-review.html` · UX summaries `scr-sms-02-team-review.md`, `scr-sh-04-approvals.md`
+
+##### 3.2.5.5 Solution approach
+
+###### 3.2.5.5.1 Design description
+
+The [Approve generated salary records] function lets users work with the following sections / activities:
+
+1. Approve one row or the selected rows
+2. Result per record
+
+**Approve one row or the selected rows**
+
+1. Saved via [API-SMS-05 : POST /api/sms/v1/salary-records/approve (Purpose : approve 1 to 100 Generated records of the caller's approvees, one transaction per record)]. Only Generated rows can be selected (FR-SMS-022); there is no reject (FR-SMS-023, BR-SMS-06, D-07).
+2. DB entity: [SALARY_RECORD], [ATTENDANCE_APPLIED_VERSION], [AUDIT_ENTRY]
+3. Once per request: the approvees from API-EIMS-25 (relayed user token); if EIMS cannot be read the whole request is refused with 503 SMS-SYS-002.
+4. Per record, in its own local transaction: lock the row; check the owner is an approvee, status GENERATED and version; check the attendance is still Approved (D-177); set status MANAGER_APPROVED, approver id = the caller (Employee Id, or the Admin), approved date = now, version + 1; write the audit entries.
+
+**Attendance still Approved (VR-SMS-04, D-177)**
+
+1. SMS decides from its own data: the record's attendance version (stored at generation) must equal the last applied version of that attendance in ATTENDANCE_APPLIED_VERSION. A higher applied version means a reopened event (or a reconciliation finding) was applied after the record was generated; the item fails with SMS-BUS-002 "The attendance for this day is no longer approved. Refresh to see the latest." (FR-SMS-024).
+2. In practice a Generated record's attendance cannot be reopened, because AMS reopens only a day whose salary record is Disputed (D-122); a reopen that reached AMS without SMS has been voided by SMS0090 or, if its event was lost, by the next reconciliation (SMS0100). No AMS call is made and the approval never depends on AMS.
+
+**Result per record**
+
+1. One result per item: done with the new version, or failed with its code; failed rows stay selected with their own message (FR-SMS-024, FR-CMN-014). Messages: "Approved. <name> can now review it." / "<n> salary record(s) approved. Employees can now review them." (FR-SMS-022).
+
+###### 3.2.5.5.2 Design notes
+
+1. **One transaction per record (D-151, D-166, D-177).** As AMS and LMS bulk approvals; the whole request returns 200 with the per-item results.
+2. **Approvees read once per request.** The scope read is not repeated per item; a manager change in the middle of one request is accepted (the window of one request, as D-151).
+3. **Voided meanwhile.** A void raises the version: the item fails with SMS-CON-001.
+4. **Approver stored only with the decision (BR-CMN-02).** The approver id and approved date are set here and again by Keep as is (SMS0060); a Generated record holds no approver.
+
+###### 3.2.5.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  actor M as Manager / Admin
+  participant FE as SMS package or approvals inbox
+  participant GW as API gateway
+  participant S as SMS service
+  participant E as EIMS
+  participant DB as sms database
+  M->>FE: Approve a row or the selected rows
+  FE->>GW: POST /api/sms/v1/salary-records/approve (items with id and version)
+  GW->>S: Same request (access token, X-Flow-Ref)
+  S->>S: Validate items (1 to 100, no duplicates)
+  S->>E: API-EIMS-25 my approvees (user token relayed)
+  alt EIMS not available
+    S-->>FE: 503 SMS-SYS-002
+  else Approvees
+    E-->>S: Employee ids and names
+    loop Each item
+      S->>DB: Lock the record, check owner, status, version and applied attendance version
+      alt All checks pass
+        S->>DB: Manager Approved, approver, approved date, version + 1, audit (one transaction)
+      else A check fails
+        S->>S: Item failed with its code, nothing changed
+      end
+    end
+    S-->>FE: 200 results per item
+    FE-->>M: Success message, failed rows stay selected
+  end
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call through the gateway | Frontend → SMS | API-SMS-05 | Local transaction per item, version check |
+| 2 | Sync call, user token relayed | SMS → EIMS | API-EIMS-25 (INT-04) | Read only; required |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | User → frontend | Approve one row or the selected rows | – |
+| 2 | Frontend → gateway → SMS | POST approve with ids and versions | Employee role: 403 SMS-ACC-002 |
+| 3 | SMS | Validate the item list | Invalid: 400 SMS-VAL-001 |
+| 4 | SMS → EIMS | My approvees | Failure: 503 SMS-SYS-002 |
+| 5 | SMS → database, per item | Lock, check owner, status, version and the applied attendance version | Not an approvee or missing: SMS-ACC-001; changed: SMS-CON-001; not Generated: SMS-BUS-001; attendance no longer Approved: SMS-BUS-002 |
+| 6 | SMS → database, per item | Manager Approved, approver, approved date, version + 1, audit | Item done |
+| 7 | SMS → frontend → user | 200 with a result per item | Message; failed rows stay selected |
+
+###### 3.2.5.5.4 Frontend
+
+Only what is not already in the UX summary:
+
+1. Approve selected is enabled when at least one Generated row is checked; the inbox sends its selected Salary items through the same API (SH0040, one request per module, anchor XF-05).
+2. After the response the list is reloaded; failed rows stay selected with their message; the button is disabled while the call runs.
+
+###### 3.2.5.5.5 Backend
+
+| API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
+| --- | --- | --- | --- | --- | --- | --- |
+| API-SMS-05 | Approve salary records | POST /api/sms/v1/salary-records/approve | Approve 1 to 100 Generated records of the caller's approvees, one transaction per record | items[]: id, version | results[]: id, outcome (done, failed), status, approvedAt, employeeName, version, error (code, message) | Manager, Admin |
+
+1. Server-side validation: 1 to 100 items, unique ids, integer versions (SMS-VAL-001).
+2. Per item one local transaction with the row lock; audit in the same transaction; no events.
+3. A repeated call fails per item with SMS-CON-001 and changes nothing.
+
+###### 3.2.5.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| SALARY_RECORD | R, U | Lock and check; set status, approver id, approved date, changed_by, changed_at and version |
+| ATTENDANCE_APPLIED_VERSION | R | Last applied version of the record's attendance (attendance still Approved, D-177) |
+| AUDIT_ENTRY | C | `status` GENERATED → MANAGER_APPROVED; approver id and approved date |
+
+The record's attendance version stored at generation is a requirement for PMS-HLD-Part03-M4-SMS (D-177).
+
+###### 3.2.5.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| Anchor §6.1 – item list | API | SMS-VAL-001 | 400 | Generic validation message |
+| VR-SMS-04 – approve only on Generated | API (per item) | SMS-BUS-001 | 422 (item) | "This action is not possible in the record's current status. Refresh to see the latest." |
+| VR-SMS-04, FR-SMS-024 – attendance no longer Approved | API (per item) | SMS-BUS-002 | 422 (item) | "The attendance for this day is no longer approved. Refresh to see the latest." |
+| FR-CMN-014 – changed meanwhile | API / DB (per item) | SMS-CON-001 | 409 (item) | Refresh message |
+| BR-CMN-08, FR-SMS-028 – not an approvee's record or missing | API (per item) | SMS-ACC-001 | 404 (item) | Neutral, no record data |
+| BRD §4.2 – Employee has no access | Gateway / API | SMS-ACC-002 | 403 | "You don't have access to this page." |
+| EIMS unavailable | API | SMS-SYS-002 | 503 | Generic message with Retry and "Reference: <flow reference>" |
+
+###### 3.2.5.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-SMS-05: route for Manager and Admin; every record's owner checked against the approvees read for this request; own records never included |
+| Sensitive fields | None returned (no rate or amount in the response) |
+| Masking (UI / API response) | Not needed |
+| Encryption (in transit / at rest / field-level) | TLS; encrypted storage |
+| Logging rule | Ids, outcomes and codes; never amounts |
+| Threat review – TB-1 browser → gateway | T: forged request – CSRF token (ADR-004). D: repeated submits – rate limit, button disabled |
+| Threat review – TB-2 gateway → SMS | E: approving own or another team's record – scope from API-EIMS-25 per request (SMS-ACC-001). T: lost update – version per item. R: approver and time stored and audited |
+| Threat review – TB-3 SMS → EIMS | S: relayed user token, network policy (Part01 §9.9) |
+| Threat review – TB-5 SMS → database | R: audit in the same transaction, insert-only grant |
+
+###### 3.2.5.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Records approved | None (C-05); NOT-SMS-02 is the employee's To review tile and dashboard to-do (SMS0010, SMS0120) | `process` API-SMS-05; steps `validated`, `approvees-read`, `item-approved` or `item-failed` (code) per item; exit with counts | `status` GENERATED → MANAGER_APPROVED; approver id; approved date |
+
+###### 3.2.5.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| SMS0050-S01 | Approve one | Positive | FR-SMS-022 | Generated record of a report | MANAGER_APPROVED, approver and date set; "Approved. <name> can now review it." | API, E2E |
+| SMS0050-S02 | Approve 4 selected | Positive | FR-SMS-022 | 4 Generated records | All done; employees see them in To review | API, E2E |
+| SMS0050-S03 | One voided meanwhile | Concurrency | FR-SMS-024 | 3 selected, one voided after the list loaded | 2 done; the voided one failed SMS-CON-001 and stays selected | API |
+| SMS0050-S04 | Attendance no longer Approved | Negative | VR-SMS-04, D-177 | Generated record whose attendance has a higher applied version | Failed SMS-BUS-002 | API |
+| SMS0050-S05 | Own record | Negative | BR-CMN-08 | Manager sends the id of an own record | Failed SMS-ACC-001 | API |
+| SMS0050-S06 | Admin, top-level employee | Positive | D-58, D-63 | Admin approves the top-level employee's record | Done; approver = Admin | API |
+| SMS0050-S07 | Disputed record | Negative | VR-SMS-04 | Item for a Disputed record | Failed SMS-BUS-001 | API |
+| SMS0050-S08 | EIMS unavailable | Failure | NFR-02 | EIMS down | 503 SMS-SYS-002; nothing changed | API |
+| SMS0050-S09 | Approve from the inbox | Positive | XF-05 | Salary items selected in SCR-SH-04 | Same results per item | E2E |
+
+##### 3.2.5.6 Notes, issues & assumptions
+
+1. Requirement for PMS-HLD-Part03-M4-SMS: the salary record keeps the attendance version it was generated from (D-177).
+
+#### 3.2.6 SMS0060 – Close a dispute with Keep as is (Module: SMS, Approved)
+
+##### 3.2.6.1 Purpose, trigger and conditions
+
+The approver closes a dispute without changing the attendance: the record goes back to Manager Approved with the approver's explanation, and the employee can accept it or dispute it again.
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | Manager or Admin clicks Keep as is on a Disputed row of SCR-SMS-02 or a Disputed Salary item of the approvals inbox and confirms the dialog with an explanation |
+| Pre-conditions | Record of a current approvee, Disputed at the version shown (VR-SMS-04); explanation given (VR-SMS-02) |
+| Post-conditions | Record Manager Approved with the latest explanation, approver id and approved date, dispute remark kept, version + 1, audited; back in the employee's To review (NOT-SMS-05) |
+
+##### 3.2.6.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Manager | Approve (Keep as is) | Records of the current approvees; never own records (BR-CMN-08) |
+| Admin | Approve (Keep as is) | Records of the top-level employee only (D-58, D-63) |
+| Employee | None – route refused (SMS-ACC-002) | – |
+
+##### 3.2.6.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-SMS-010, 025; FR-CMN-014; NOT-SMS-05 |
+| BRD business / validation rules | VR-SMS-02, VR-SMS-04; BR-SMS-08, 12; BR-CMN-02, 03, 07, 08, 15 |
+| BRD NFRs | NFR-01, NFR-03, NFR-05 |
+| UX | UJ-SMS-03; SCR-SMS-02, SCR-SH-04; XF-03 step 3a |
+| Decisions | D-33, D-58, D-63, D-90, D-147, D-175, D-176, D-177 |
+| Related functions – depends on | SMS0040, SMS0120 (row and version), EIMS0180 (API-EIMS-25), UM0060, UM0070, ADM0010, ADM0030, ADM0040 |
+| Related functions – used by | SMS0010 (record back in To review with the explanation), SMS0030 (dispute again) |
+
+##### 3.2.6.4 Navigation & prototype reference
+
+**Navigation:** Menu > Salary > Team > Needs action > Keep as is (dialog); Approvals inbox > Salary > Keep as is
+
+**Prototype:** `docs/01-ux/mockups/html/scr-sms-02-team-review.html` · UX summaries `scr-sms-02-team-review.md`, `scr-sh-04-approvals.md`
+
+##### 3.2.6.5 Solution approach
+
+###### 3.2.6.5.1 Design description
+
+The [Close a dispute with Keep as is] function lets users work with the following sections / activities:
+
+1. Keep as is dialog
+2. Save and confirmation
+
+**Keep as is dialog**
+
+1. The dialog shows employee, date, amount and the employee's dispute remark from the loaded row, the explanation of FR-SMS-025, and asks for an explanation: required, not blank, up to 500 characters (VR-SMS-02).
+
+**Save and confirmation**
+
+1. Saved via [API-SMS-06 : POST /api/sms/v1/salary-records/{id}/keep-as-is (Purpose : close the dispute of one record of the caller's approvees with an explanation)].
+2. DB entity: [SALARY_RECORD], [AUDIT_ENTRY]
+3. Approvees read from API-EIMS-25 (relayed user token); EIMS unavailable refuses with 503 SMS-SYS-002.
+4. In one local transaction: lock the row; check owner is an approvee, status DISPUTED and version; set status MANAGER_APPROVED, resolution explanation = the new explanation (replacing the earlier one), approver id = the caller, approved date = now, version + 1; the dispute remark stays (D-90, D-175); write the audit entries with the explanation.
+5. Message: "Dispute closed. <name> can accept the record." with the employee name from the approvees response (FR-SMS-025).
+
+###### 3.2.6.5.2 Design notes
+
+1. **One record at a time.** The dialog asks for an explanation per record, so there is no bulk Keep as is.
+2. **Race with a reopen (anchor XF-03).** If another approver reopened the attendance through AMS just before, the record is still Disputed until the reopened event arrives; Keep as is may then succeed, and SMS0090 still voids the record because the attendance is no longer Approved (BR-CMN-15). The window is under one minute (NFR-01) and the outcome is correct.
+3. **No AMS call.** Keep as is changes only the salary record.
+
+###### 3.2.6.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  actor M as Manager / Admin
+  participant FE as SMS package or approvals inbox
+  participant GW as API gateway
+  participant S as SMS service
+  participant E as EIMS
+  participant DB as sms database
+  M->>FE: Keep as is, enter the explanation, confirm
+  FE->>GW: POST /api/sms/v1/salary-records/{id}/keep-as-is (explanation, version)
+  GW->>S: Same request (access token, X-Flow-Ref)
+  S->>S: Validate the explanation
+  S->>E: API-EIMS-25 my approvees (user token relayed)
+  alt EIMS not available
+    S-->>FE: 503 SMS-SYS-002
+  else Approvees
+    E-->>S: Employee ids and names
+    S->>DB: Lock the record, check owner, status and version
+    alt Approvee, Disputed, same version
+      S->>DB: Manager Approved, explanation, approver, approved date, version + 1, audit (one transaction)
+      S-->>FE: 200 record MANAGER_APPROVED, employeeName
+      FE-->>M: Dispute closed message
+    else Changed meanwhile or wrong status or not found
+      S-->>FE: 409 SMS-CON-001, 422 SMS-BUS-001 or 404 SMS-ACC-001
+    end
+  end
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call through the gateway | Frontend → SMS | API-SMS-06 | Local transaction, version check |
+| 2 | Sync call, user token relayed | SMS → EIMS | API-EIMS-25 (INT-04) | Read only; required |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | User → frontend | Keep as is, explanation, confirm | Dialog checks the explanation |
+| 2 | Frontend → gateway → SMS | POST keep-as-is with explanation and version | Employee role: 403 SMS-ACC-002 |
+| 3 | SMS | Validate the explanation | Blank or too long: 400 SMS-VAL-004 |
+| 4 | SMS → EIMS | My approvees | Failure: 503 SMS-SYS-002 |
+| 5 | SMS → database | Lock, check owner, status and version | Not an approvee or missing: 404 SMS-ACC-001; changed: 409 SMS-CON-001; not Disputed: 422 SMS-BUS-001 |
+| 6 | SMS → database | Manager Approved, explanation, approver, approved date, version + 1, audit | Saved |
+| 7 | SMS → frontend → user | 200 with the record and the employee name | "Dispute closed. <name> can accept the record." |
+
+###### 3.2.6.5.4 Frontend
+
+Only what is not already in the UX summary:
+
+1. The dialog is filled from the loaded row; counter for the 500-character limit; Confirm disabled while blank.
+2. On 409 or 422 the dialog closes with the refresh message and the list reloads; on 400 the message is shown at the field.
+
+###### 3.2.6.5.5 Backend
+
+| API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
+| --- | --- | --- | --- | --- | --- | --- |
+| API-SMS-06 | Keep salary record as is | POST /api/sms/v1/salary-records/{id}/keep-as-is | Close the dispute of one record of the caller's approvees with an explanation | explanation, version | 200 id, status MANAGER_APPROVED, resolutionExplanation, disputeRemark, approvedAt, employeeName, version | Manager, Admin |
+
+1. Server-side validation: explanation trimmed, not blank, at most 500 characters (VR-SMS-02, SMS-VAL-004); version as integer (SMS-VAL-001).
+2. One local transaction with the row lock; audit in the same transaction; no events.
+
+###### 3.2.6.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| SALARY_RECORD | R, U | Lock and check; set status, resolution explanation, approver id, approved date, changed_by, changed_at and version |
+| AUDIT_ENTRY | C | `status` DISPUTED → MANAGER_APPROVED with the explanation; resolution explanation; approver id; approved date |
+
+###### 3.2.6.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| VR-SMS-02, BR-CMN-03 – explanation required, up to 500 characters | UI / API | SMS-VAL-004 | 400 | "Please give an explanation (up to 500 characters)." |
+| Anchor §6.1 – version | API | SMS-VAL-001 | 400 | Generic validation message |
+| VR-SMS-04 – Keep as is only on Disputed | API | SMS-BUS-001 | 422 | Refresh message |
+| FR-CMN-014 – changed meanwhile | API / DB | SMS-CON-001 | 409 | Refresh message |
+| BR-CMN-08 – not an approvee's record or missing | API | SMS-ACC-001 | 404 | Neutral |
+| BRD §4.2 – Employee has no access | Gateway / API | SMS-ACC-002 | 403 | "You don't have access to this page." |
+| EIMS unavailable | API | SMS-SYS-002 | 503 | Generic message with Retry and the reference |
+
+###### 3.2.6.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-SMS-06: route for Manager and Admin; owner checked against the approvees read for this request |
+| Sensitive fields | None returned beyond status, remark and explanation |
+| Masking (UI / API response) | Not needed |
+| Encryption (in transit / at rest / field-level) | TLS; encrypted storage |
+| Logging rule | Id, outcome and code; never the explanation or remark (Part01 §10.8) |
+| Threat review – TB-1 browser → gateway | T: forged request – CSRF token. D: rate limit |
+| Threat review – TB-2 gateway → SMS | E: closing another team's dispute or one's own – scope from API-EIMS-25 (SMS-ACC-001). T: lost update – version; script in the explanation – stored as text, encoded on output. R: approver, time and explanation audited |
+| Threat review – TB-3 SMS → EIMS | S: relayed user token, network policy |
+| Threat review – TB-5 SMS → database | R: audit in the same transaction, insert-only grant |
+
+###### 3.2.6.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Dispute kept as is | None (C-05); NOT-SMS-05 is the record back in the employee's To review with the explanation and the dashboard to-do | `process` API-SMS-06; steps `validated`, `approvees-read`, `kept`; exit with result | `status` DISPUTED → MANAGER_APPROVED with the explanation; resolution explanation; approver id; approved date |
+
+###### 3.2.6.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| SMS0060-S01 | Keep as is | Positive | FR-SMS-025 | Disputed record of a report | MANAGER_APPROVED; explanation stored, remark kept; "Dispute closed. <name> can accept the record." | API, E2E |
+| SMS0060-S02 | Employee sees both notes | Positive | FR-SMS-004, 010 | After S01 | SMS0010 row shows remark and explanation; Accept and Dispute offered | E2E |
+| SMS0060-S03 | Second round | Positive | BR-SMS-08, D-90 | Disputed again after S01 | Keep as is again replaces the explanation; the first one is in the audit | API |
+| SMS0060-S04 | Blank explanation | Negative | VR-SMS-02 | – | 400 SMS-VAL-004 | API, E2E |
+| SMS0060-S05 | Not Disputed | Negative | VR-SMS-04 | Manager Approved record | 422 SMS-BUS-001 | API |
+| SMS0060-S06 | Reopen race | Concurrency | XF-03, BR-CMN-15 | Another approver reopened the attendance a moment before | Keep as is succeeds; the reopened event then voids the record | API |
+| SMS0060-S07 | Another team | Negative | BR-CMN-08 | Record of another manager's report | 404 SMS-ACC-001 | API |
+| SMS0060-S08 | EIMS unavailable | Failure | NFR-02 | EIMS down | 503 SMS-SYS-002 | API |
+
+##### 3.2.6.6 Notes, issues & assumptions
+
+1. None.
+
+#### 3.2.7 SMS0070 – Start a reopen from a disputed salary record (Module: SMS, Approved)
+
+##### 3.2.7.1 Purpose, trigger and conditions
+
+The approver decides that the attendance behind a disputed wage was wrong and reopens it from the salary screen; AMS sends the attendance back to the employee and SMS voids the record when the reopened event arrives.
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | Manager or Admin clicks Reopen attendance on a Disputed row of SCR-SMS-02 or a Disputed Salary item of the approvals inbox and confirms the dialog with remarks |
+| Pre-conditions | Record Disputed and of a current approvee; the row carries `attendanceId` and `attendanceVersion` (D-152, D-176); remarks given (BR-CMN-03) |
+| Post-conditions | In AMS: attendance Rejected with the remarks, reopened flag, version + 1, outbox row (AMS0080). In SMS, once the reopened event is applied (SMS0090, normally under 1 minute): record Voided with the reopen remarks and date. SMS stores nothing in this function |
+
+##### 3.2.7.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Manager | Approve (reopen) | Approvees' records as SMS0040; AMS0080 applies the same scope to the attendance |
+| Admin | Approve (reopen) | The top-level employee only (D-58, D-63) |
+| Employee | None | – |
+
+##### 3.2.7.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-SMS-026, 042; FR-AMS-025, 031; FR-CMN-014; NOT-SMS-06, NOT-AMS-04 |
+| BRD business / validation rules | BR-SMS-08, 10; BR-CMN-03, 15, 16 |
+| BRD NFRs | NFR-01, NFR-05 |
+| UX | UJ-SMS-03, UJ-AMS-04; SCR-SMS-02, SCR-SH-04; XF-03 step 3b |
+| Decisions | D-07, D-25, D-33, D-122, D-152, D-173, D-176, D-177 |
+| Related functions – depends on | SMS0040, SMS0120 (row with attendanceId and attendanceVersion), AMS0080 (API-AMS-10), SMS0110 (called by AMS0080 server-side), SMS0090 (void), UM0060 |
+| Related functions – used by | – |
+
+##### 3.2.7.4 Navigation & prototype reference
+
+**Navigation:** Menu > Salary > Team > Needs action > Reopen attendance (dialog); Approvals inbox > Salary > Reopen attendance
+
+**Prototype:** `docs/01-ux/mockups/html/scr-sms-02-team-review.html` · UX summaries `scr-sms-02-team-review.md`, `scr-sh-04-approvals.md`
+
+##### 3.2.7.5 Solution approach
+
+###### 3.2.7.5.1 Design description
+
+The [Start a reopen from a disputed salary record] function lets users work with the following sections / activities:
+
+1. Reopen dialog
+2. Call to AMS and the result
+3. The row until the void arrives
+
+**Reopen dialog**
+
+1. The dialog explains the effect – attendance back to the employee as Rejected, this salary record Voided, a new one generated when the corrected attendance is approved – and asks for remarks for the employee: required, not blank, up to 500 characters (FR-SMS-026, BR-CMN-03).
+
+**Call to AMS and the result**
+
+1. Saved via [API-AMS-10 : POST /api/ams/v1/attendance-entries/{id}/reopen (Purpose : reopen one approved entry of the caller's approvees whose salary record is disputed)], called by the SMS frontend package through the gateway with the shell's API client, `{id}` = the row's `attendanceId`, body remarks and `version` = the row's `attendanceVersion` (D-152, D-177). SMS has no API of its own for this function.
+2. AMS checks scope, status and version, checks server-side through SMS0110 that the salary record is Disputed (D-122), and in one transaction rejects the attendance and writes the outbox row (PMS-HLD-Part02-M2-AMS §3.2.8).
+3. On 200 the dialog closes with "Attendance reopened. Salary record voided." (FR-SMS-026) and the list reloads. AMS error responses are shown as returned: AMS-VAL-013 at the remarks field; AMS-BUS-004, AMS-BUS-001 and AMS-CON-001 with the refresh message; AMS-ACC-001 as the no-access message; AMS-SYS-004 and AMS-SYS-002 with Retry and the reference.
+
+**The row until the void arrives**
+
+1. SMS holds no "reopen pending" state (D-177). Until SMS0090 applies the reopened event the record is still Disputed; for the rest of that page session the frontend hides the row's actions and shows "Reopen sent – updating". The next reload after the void shows it Voided with the reason (hidden unless Show voided is on, FR-SMS-005).
+2. If the event is delayed or lost, the record stays Disputed until SMS0090 applies a redelivery or the next reconciliation voids it (SMS0100, XF-04). A Keep as is in that window succeeds but does not prevent the void (anchor XF-03, BR-CMN-15).
+
+###### 3.2.7.5.2 Design notes
+
+1. **Direct call, no proxy (D-177).** The reopen belongs to AMS (AMS0080); the SMS screen only collects the remarks and passes the attendance id and version it already has. This keeps one writer of the attendance and avoids an SMS-to-AMS write call.
+2. **Version.** `attendanceVersion` is the version SMS last applied; while the attendance is Approved it equals the AMS version, because only a reopen changes an Approved entry (D-152). A stale value is refused by AMS with AMS-CON-001.
+3. **Inactive owner.** A reopen for an owner who has since been deactivated is allowed by AMS; OI-P02M2-02 (product owner) stays open and is referenced only.
+
+###### 3.2.7.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  actor M as Manager / Admin
+  participant FE as SMS package or approvals inbox
+  participant GW as API gateway
+  participant A as AMS
+  participant S as SMS
+  participant B as Broker topic / SMS subscription
+  M->>FE: Reopen attendance, enter remarks, confirm
+  FE->>GW: POST /api/ams/v1/attendance-entries/{attendanceId}/reopen (remarks, attendanceVersion)
+  GW->>A: Same request (access token, X-Flow-Ref)
+  A->>S: INT-10 salary status of the attendance (user token relayed)
+  S-->>A: DISPUTED
+  A->>A: Rejected, version + 1, audit, outbox row (one transaction)
+  A-->>FE: 200 attendance REJECTED
+  FE-->>M: Attendance reopened message, row shows Reopen sent
+  A->>B: Outbox relay publishes attendance-reopened
+  B->>S: Deliver
+  S->>S: SMS0090 voids the record
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call through the gateway | SMS frontend → AMS | API-AMS-10 | Version check on the attendance (AMS0080) |
+| 2 | Sync call, user token relayed | AMS → SMS | INT-10 (SMS0110) | Read only; required by AMS (D-122) |
+| 3 | Event | AMS → SMS | `ams.attendance.reopened` v1 | Transactional outbox; idempotent consumer (SMS0090) |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | User → frontend | Reopen attendance, remarks, confirm | Dialog checks the remarks |
+| 2 | Frontend → gateway → AMS | POST reopen with remarks and the attendance version | – |
+| 3 | AMS → SMS | Salary status of the attendance (SMS0110) | DISPUTED; otherwise AMS refuses with AMS-BUS-004; no answer: AMS-SYS-004 |
+| 4 | AMS | Rejected, version + 1, audit, outbox row | – |
+| 5 | AMS → frontend → user | 200 | "Attendance reopened. Salary record voided."; row shows "Reopen sent – updating" |
+| 6 | AMS → broker → SMS | Reopened event | SMS0090 voids the record (normally under 1 minute) |
+
+###### 3.2.7.5.4 Frontend
+
+Only what is not already in the UX summary:
+
+1. The Reopen dialog is part of the SMS package and is also opened from the approvals inbox Salary items (SH0040); both pass `attendanceId` and `attendanceVersion` from the item.
+2. The "Reopen sent – updating" mark is kept in the page state only and is cleared by the next reload.
+3. Errors are mapped by the AMS code as listed in §3.2.7.5.1; the reference is always shown with SYS codes.
+
+###### 3.2.7.5.5 Backend
+
+No SMS API. The function uses [API-AMS-10] (PMS-HLD-Part02-M2-AMS §3.2.8) and is served on the SMS side by SMS0110 (status read) and SMS0090 (void).
+
+###### 3.2.7.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| – | – | None in sms; SALARY_RECORD is changed by SMS0090 when the event is applied |
+
+###### 3.2.7.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| BR-CMN-03 – remarks required, up to 500 characters | UI / AMS API | AMS-VAL-013 | 400 | Remarks required, at most 500 characters |
+| BR-CMN-15, D-122 – salary record not Disputed | AMS API | AMS-BUS-004 | 422 | Refresh message (wording OI-P02M2-01) |
+| FR-CMN-014 – attendance changed | AMS API | AMS-CON-001 | 409 | Refresh message |
+| XF-03 – SMS status not available | AMS API | AMS-SYS-004 | 503 | Retry with "Reference: <flow reference>" |
+
+###### 3.2.7.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-AMS-10: AMS checks route, approvees and the salary status with the relayed user token, so SMS0110 applies the same scope (D-122) |
+| Sensitive fields | None sent; remarks are free text |
+| Masking (UI / API response) | Not needed |
+| Encryption (in transit / at rest / field-level) | TLS |
+| Logging rule | Ids and result; never the remarks |
+| Threat review – TB-1 browser → gateway | T: forged request – CSRF token (ADR-004) |
+| Threat review – TB-2 gateway → AMS | E: reopening without a dispute or outside the scope – AMS0080 checks the approvees and the salary status server-side, never trusting the screen (D-122) |
+| Threat review – TB-3 AMS → SMS, broker → SMS | As SMS0110 and SMS0090 |
+
+###### 3.2.7.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Reopen confirmed | None (C-05); NOT-AMS-04 to the employee (AMS); NOT-SMS-06 when the record is voided (SMS0090) | In AMS: API-AMS-10 (AMS0080); in SMS: the INT-10 read (SMS0110) and the void (SMS0090), all with the same flow reference | In AMS (AMS0080); in SMS at the void (SMS0090) |
+
+###### 3.2.7.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| SMS0070-S01 | Reopen from SCR-SMS-02 | Positive | FR-SMS-026, D-152 | Disputed record, attendanceVersion 3 | API-AMS-10 called with version 3; message shown; within 1 minute the record is VOIDED with the remarks and date | E2E |
+| SMS0070-S02 | Blank remarks | Negative | BR-CMN-03 | – | AMS-VAL-013 at the field | E2E |
+| SMS0070-S03 | Kept as is meanwhile | Concurrency | D-122 | Another approver closed the dispute first | AMS-BUS-004; refresh message | E2E |
+| SMS0070-S04 | SMS status unavailable | Failure | XF-03 | SMS0110 not answering | AMS-SYS-004 with Retry and reference; nothing changed | API |
+| SMS0070-S05 | Event delayed | Edge | XF-04 | Reopened event in the dead-letter queue | Record Disputed until the reconciliation voids it at 01:00 IST | API |
+| SMS0070-S06 | Reopen from the inbox | Positive | XF-05 | Disputed Salary item in SCR-SH-04 | Same as S01 | E2E |
+
+##### 3.2.7.6 Notes, issues & assumptions
+
+1. Reference: OI-P02M2-02 (reopen for an inactive owner) stays with the product owner.
 
 ## 4. Module summaries
 
