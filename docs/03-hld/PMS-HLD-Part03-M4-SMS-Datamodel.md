@@ -14,13 +14,14 @@ Date: December 2026
 | --- | --- | --- | --- | --- |
 | 1.0 | 0.1 | 04-Dec-2026 | Rajesh Verma | First draft of §1–§2, based on PMS-BRD-M4-SMS v1.0 (D-107), PMS-HLD-Part03-Datamodel v1.0 rev 0.8, PMS-HLD-Part02-M4-SMS-Functional v1.0 rev 0.9 and the AMS, LMS and EIMS data models as pattern; SMS data-model design answers of 4 Dec 2026 – hours and amount as generated columns from the copied times and the copied rate, void date in its own column, the one-non-voided-record backstop as a partial unique index, five reviews (D-182) |
 | 1.0 | 0.2 | 04-Dec-2026 | Rajesh Verma | §3.1 SALARY_RECORD drafted: 25 columns with copied attendance values and version, generated hours and amount, copied rate, separate dispute remark, explanation, disputed, accepted and voided times, void reason in remarks; partial unique key on attendance_id for non-voided rows, per-employee work-date index, status, time, rate, decision, accepted, disputed, explanation, void and is_active checks; classification (D-183) |
+| 1.0 | 0.3 | 04-Dec-2026 | Rajesh Verma | §3.2 ATTENDANCE_APPLIED_VERSION (attendance id, applied version, applied by, applied at; row lock of the ordering rule; never deleted) and §3.3 PROCESSED_EVENT (event id, type, subject id and version, processed at; only applied events stored; 90-day clean-up by age index) drafted (D-184) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§2 approved (D-182); §3.1 SALARY_RECORD approved (D-183) |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§2 approved (D-182); §3.1 SALARY_RECORD approved (D-183) |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§2 approved (D-182); §3.1 SALARY_RECORD approved (D-183); §3.2–§3.3 ATTENDANCE_APPLIED_VERSION and PROCESSED_EVENT approved (D-184) |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§2 approved (D-182); §3.1 SALARY_RECORD approved (D-183); §3.2–§3.3 ATTENDANCE_APPLIED_VERSION and PROCESSED_EVENT approved (D-184) |
 | Data / DB lead | | | |
 | Dev lead | | | |
 
@@ -63,8 +64,8 @@ Reading rules:
 | # | Entity | Type | Purpose | Status |
 | --- | --- | --- | --- | --- |
 | 1 | SALARY_RECORD | Transaction | One salary record per approved attendance day: copied attendance values, generated hours, copied rate, generated amount, status, decision fields, dispute remark, Keep as is explanation, void reason and date; never deleted; at most one non-voided record per attendance (BRD §9.1, D-05, D-25, D-90) | Approved |
-| 2 | ATTENDANCE_APPLIED_VERSION | Control | One row per attendance whose event or reconciliation was applied: the last applied attendance version; its row lock serialises two SMS instances on one attendance (Part02 anchor §6.2, D-122) | Draft |
-| 3 | PROCESSED_EVENT | Log | One row per consumed event id; deleted after 90 days by the last step of JOB-CMN-01 (D-128) | Draft |
+| 2 | ATTENDANCE_APPLIED_VERSION | Control | One row per attendance whose event or reconciliation was applied: the last applied attendance version; its row lock serialises two SMS instances on one attendance (Part02 anchor §6.2, D-122) | Approved |
+| 3 | PROCESSED_EVENT | Log | One row per consumed event id; deleted after 90 days by the last step of JOB-CMN-01 (D-128) | Approved |
 | 4 | RECONCILIATION_RUN | Log | One row per nightly run: start, end, result, counts, failing step, flow reference; last finished run on the Admin dashboard (D-179) | Draft |
 | 5 | RECONCILIATION_MISMATCH | Log | One row per mismatch found by a run, linked to the run (FR-SMS-044, D-179) | Draft |
 | 6 | JOB_LOCK | Control | One row per job: the JOB-CMN-01 lease; layout and lease rule of JOB_LOCK (ams) (D-160) | Draft |
@@ -152,6 +153,55 @@ Rules left to the service, because they need the caller, another service or the 
 4. **Accepted is final.** The user APIs never change an `ACCEPTED` row; the checks above allow the system void path to keep accepted_at, should a reopen race a Keep as is and an accept within the event delay (PMS-HLD-Part02-M4-SMS §3.2.9).
 5. **Not stored.** The approver of a waiting record (resolved at read time), the employee's name and active flag, the current rate, tiles and totals, the salary status for AMS (read from status) – all derived when read.
 
+### 3.2 ATTENDANCE_APPLIED_VERSION (Approved)
+
+**Purpose:** One row per attendance whose approved or reopened event, or whose reconciliation create, SMS has applied: the last applied attendance version, used by the ordering rule (anchor §5, Part02 anchor §6.2, D-122). Its row lock serialises two SMS instances working on one attendance (SMS0080, SMS0090, SMS0100). Read by SMS0040, SMS0050, SMS0110 and SMS0120 for `attendanceVersion` and the attendance-still-Approved check (D-176, D-177). A control table: none of the common columns, not audited (anchor §2.3, §2.5).
+
+| Column | Type | Null | Key | Default | Notes (allowed values, rule ref, source) |
+| --- | --- | --- | --- | --- | --- |
+| attendance_id | uuid | N | PK | | The attendance (`subject.id`, or `attendanceId` of API-AMS-11); no foreign key across databases; no foreign key to SALARY_RECORD either – the row can exist without a record (reopened event first, D-178) |
+| applied_version | integer | N | | | The highest attendance version applied so far (`subject.version`, or `version` of API-AMS-11 for a reconciliation create); only ever raised (D-122) |
+| applied_by | varchar(60) | N | | | What applied it: `ams.attendance.approved`, `ams.attendance.reopened` or `JOB-CMN-01` – for diagnosis and the activity log |
+| applied_at | timestamptz | N | | database time | When the version was last raised; the reconciliation's void guard compares it with the run start (D-179) |
+
+**Constraints & indexes**
+
+| Name | Type | Columns | Purpose |
+| --- | --- | --- | --- |
+| pk_attendance_applied_version | PK | attendance_id | One row per attendance; the row the consumers and the reconciliation lock (D-178) |
+| ck_attendance_applied_version_version | CHECK | applied_version | ≥ 1 |
+| ck_attendance_applied_version_applied_by | CHECK | applied_by | The three values above |
+
+No other index: every read is by attendance id.
+
+**Use (D-178, D-179).** In the applying transaction the service inserts the row if it does not exist (a second instance's insert waits on the key, then re-reads it) or selects it for update, compares the new version with `applied_version`, and – only when the new version is higher – applies the salary change and sets `applied_version`, `applied_by` and `applied_at` in the same transaction. A reconciliation void does not change the row (D-179).
+
+**Volumetrics & retention:** one row per attendance ever approved: about 26,400 a year, about 80,000 after 3 years, a few MB. Never deleted – the ordering rule needs the version of every attendance for as long as a late event could arrive (anchor §7).
+
+### 3.3 PROCESSED_EVENT (Approved)
+
+**Purpose:** One row per consumed event that SMS applied, so a redelivered or replayed event is recognised by its id and changes nothing (Part02 anchor §6.2, ADR-006). Written by SMS0080 and SMS0090 in the applying transaction; read by their pre-check; rows older than 90 days deleted by the last step of JOB-CMN-01 (SMS0100, D-128). A log table: none of the common columns, not audited.
+
+| Column | Type | Null | Key | Default | Notes (allowed values, rule ref, source) |
+| --- | --- | --- | --- | --- | --- |
+| event_id | uuid | N | PK | | The envelope `eventId` (= AMS OUTBOX_EVENT id, D-159) |
+| event_type | varchar(60) | N | | | `ams.attendance.approved`, `ams.attendance.reopened` |
+| subject_id | uuid | N | | | The attendance id (`subject.id`) |
+| subject_version | integer | N | | | `subject.version` of the event |
+| processed_at | timestamptz | N | | database time | When the event was applied; the 90-day clean-up reads it |
+
+**Constraints & indexes**
+
+| Name | Type | Columns | Purpose |
+| --- | --- | --- | --- |
+| pk_processed_event | PK | event_id | Duplicate check; a second insert of the same id fails, so two instances cannot both apply one event |
+| ix_processed_event_processed_at | Index | processed_at | The 90-day clean-up deletes by age in batches (D-128) |
+| ck_processed_event_event_type | CHECK | event_type | The two event types |
+| ck_processed_event_subject_version | CHECK | subject_version | ≥ 1 |
+
+**What is stored.** Only events that were applied – including those that changed no salary record because one already existed or there was nothing to void (D-178), since their version was stored. Duplicates, stale events and invalid events are not stored; they are logged with their outcome in the activity log (Part02 anchor §6.4). Payloads are never stored or logged (anchor §6).
+
+**Volumetrics & retention:** about 100 events a day (anchor §7, BRD §13), so about 9,000 rows within the 90-day window, under 2 MB. Rows older than 90 days are deleted by JOB-CMN-01 – the only hard delete in sms (D-128). After 90 days a replayed event is still harmless: its version is not above the applied version (§3.2), so it is acknowledged as stale.
 
 ## 4. ER diagram
 
