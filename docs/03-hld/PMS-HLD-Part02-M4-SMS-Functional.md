@@ -19,13 +19,14 @@ Date: December 2026
 | 1.0 | 0.5 | 04-Dec-2026 | Rajesh Verma | §3.2.5 SMS0050 approve, §3.2.6 SMS0060 Keep as is and §3.2.7 SMS0070 reopen dialog drafted: API-SMS-05 bulk approve with one transaction per record and the attendance-still-Approved check from the applied attendance version (SMS-BUS-002), API-SMS-06 Keep as is with an explanation, the reopen dialog calling API-AMS-10 directly with attendanceId and attendanceVersion and no SMS state; codes SMS-VAL-004, SMS-BUS-002, SMS-SYS-002 (D-177) |
 | 1.0 | 0.6 | 04-Dec-2026 | Rajesh Verma | §3.2.8 SMS0080 generate and §3.2.9 SMS0090 void drafted: idempotent competing consumers of the v1 events – schema check with invalid or unknown-version events straight to the dead-letter queue, pre-check of event id and version, rate read through API-EIMS-26 before any lock (SMS0080), one transaction under the applied-version row lock with re-check, copied values and attendance version, void with the reopen remarks and date, version stored without a record; redelivery 5 times then dead-letter and alert (D-178) |
 | 1.0 | 0.7 | 04-Dec-2026 | Rajesh Verma | §3.2.10 SMS0100 nightly reconciliation drafted: JOB-CMN-01 under the 15-minute JOB_LOCK (sms) lease, API-AMS-11 keyset pages of 100 merged with the non-voided records by attendance-id range, missing records created under the applied-version lock with the version read, stale records voided only if created before the run start with an unchanged applied version, mismatch kinds incl. VERSION_DIFFERS, 3 retries then FAILED with an alert, 90-day processed-event clean-up, run and mismatch rows (D-179) |
+| 1.0 | 0.8 | 04-Dec-2026 | Rajesh Verma | §3.2.11 SMS0110 and §3.2.12 SMS0120 drafted: API-SMS-07 salary status of 1 to 100 attendance ids with the relayed user token and the SMS scope check (NONE, NOT_IN_SCOPE), API-SMS-08 role-shaped Salary card (earnings this month, to-review summary, waiting count, Admin last finished run; the Employee card never calls EIMS), API-SMS-09 approval items with disputes first then oldest, attendanceId and attendanceVersion; all 12 functions drafted (D-180) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176); §3.2.5–§3.2.7 SMS0050–SMS0070 approved (D-177); §3.2.8–§3.2.9 SMS0080–SMS0090 approved (D-178); §3.2.10 SMS0100 approved (D-179) |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176); §3.2.5–§3.2.7 SMS0050–SMS0070 approved (D-177); §3.2.8–§3.2.9 SMS0080–SMS0090 approved (D-178); §3.2.10 SMS0100 approved (D-179) |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176); §3.2.5–§3.2.7 SMS0050–SMS0070 approved (D-177); §3.2.8–§3.2.9 SMS0080–SMS0090 approved (D-178); §3.2.10 SMS0100 approved (D-179); §3.2.11–§3.2.12 SMS0110–SMS0120 approved (D-180) |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176); §3.2.5–§3.2.7 SMS0050–SMS0070 approved (D-177); §3.2.8–§3.2.9 SMS0080–SMS0090 approved (D-178); §3.2.10 SMS0100 approved (D-179); §3.2.11–§3.2.12 SMS0110–SMS0120 approved (D-180) |
 | Business analyst | | | |
 | Dev lead | | | |
 
@@ -220,8 +221,8 @@ Business statuses and transitions are defined in PMS-BRD-M4-SMS §6.1. Technical
 | SMS0080 | Generate a salary record on attendance approved (FR-SMS-040, 041; INT-01, INT-05) | Backend process (event) | – | POC | Approved |
 | SMS0090 | Void the salary record on attendance reopened (FR-SMS-042; INT-02) | Backend process (event) | – | POC | Approved |
 | SMS0100 | Nightly salary reconciliation (FR-SMS-043 to 045; JOB-CMN-01) | Backend job | – | POC | Approved |
-| SMS0110 | Provide salary status for approved attendance (FR-SMS-046; INT-10) | API | – | POC | Not started |
-| SMS0120 | Supply SMS dashboard tiles, to-do items, inbox items and last reconciliation run (INT-07) | API | SCR-SH-03, SCR-SH-04 | POC | Not started |
+| SMS0110 | Provide salary status for approved attendance (FR-SMS-046; INT-10) | API | – | POC | Approved |
+| SMS0120 | Supply SMS dashboard tiles, to-do items, inbox items and last reconciliation run (INT-07) | API | SCR-SH-03, SCR-SH-04 | POC | Approved |
 
 Review grouping (each review adds a revision row): R1 §1–§3.1 · R2 SMS0010 · R3 SMS0020–SMS0030 · R4 SMS0040 · R5 SMS0050–SMS0070 · R6 SMS0080–SMS0090 · R7 SMS0100 · R8 SMS0110–SMS0120 · R9 §4–§5.
 
@@ -2149,6 +2150,360 @@ Requirements for PMS-HLD-Part03-M4-SMS: JOB_LOCK (sms) row JOB-CMN-01 with the A
 
 1. Note: there is no manual run in the POC; a failed run is repaired by the next night's run (BRD §11).
 2. Note: the void guard (D-179) can leave a truly stale record for one more night when an event for the same attendance arrives during the run; the following run voids it.
+
+#### 3.2.11 SMS0110 – Provide salary status for approved attendance (Module: SMS, Approved)
+
+##### 3.2.11.1 Purpose, trigger and conditions
+
+SMS tells AMS, for a batch of attendance ids, the status of each one's non-voided salary record, so the approver's attendance history shows "Salary disputed" with Reopen, and AMS can refuse a reopen server-side unless the salary record is Disputed (INT-10; FR-SMS-046; XF-03; D-122, D-150, D-152).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | AMS0050 loads a History page (the Approved rows of the page); AMS0080 checks one attendance before a reopen |
+| Pre-conditions | Called by AMS with the approver's relayed user token; 1 to 100 attendance ids |
+| Post-conditions | None – read only |
+
+##### 3.2.11.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Manager (relayed by AMS) | Read | Salary records of the current approvees (API-EIMS-25); others answered NOT_IN_SCOPE |
+| Admin (relayed by AMS) | Read | The top-level employee's records only |
+| Employee | None – route refused (SMS-ACC-002) | – |
+
+##### 3.2.11.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-SMS-046; FR-AMS-024, 025 (callers) |
+| BRD business / validation rules | BR-CMN-01, 08, 15 |
+| BRD NFRs | NFR-01, NFR-02, NFR-03 |
+| UX | UJ-AMS-04, UJ-SMS-03; SCR-AMS-03 History marker; XF-03 steps 2 and 4 |
+| Decisions | D-122, D-138, D-147, D-150, D-152, D-173, D-176, D-180 |
+| Related functions – depends on | EIMS0180 (API-EIMS-25), UM0060, ADM0030, ADM0040 |
+| Related functions – used by | AMS0050 (History marker and Reopen), AMS0080 (server-side check), and through AMS0080 the SMS0070 dialog |
+
+##### 3.2.11.4 Navigation & prototype reference
+
+**Navigation:** None – API called by AMS
+
+**Prototype:** None
+
+##### 3.2.11.5 Solution approach
+
+###### 3.2.11.5.1 Design description
+
+The [Provide salary status for approved attendance] function covers these activities:
+
+1. Status read for a batch of attendance ids
+2. Scope check
+
+**Status read for a batch of attendance ids**
+
+1. Data fetched via [API-SMS-07 : GET /api/sms/v1/salary-status (Purpose : salary status of up to 100 attendance ids for the caller's approvees, INT-10)] with `attendanceIds` = 1 to 100 comma-separated attendance ids (D-150, D-173).
+2. DB entity: [SALARY_RECORD], [ATTENDANCE_APPLIED_VERSION]
+3. One result per requested id, in request order: `salaryStatus` = the status of the attendance's non-voided record (GENERATED, MANAGER_APPROVED, ACCEPTED, DISPUTED), NONE when there is no non-voided record (not generated yet, or voided), or NOT_IN_SCOPE; `salaryRecordId` and `attendanceVersion` (the version SMS last applied) when a record exists.
+4. AMS shows "Salary disputed" and offers Reopen only for DISPUTED; AMS0080 refuses a reopen for any other answer (AMS-BUS-004) and when SMS does not answer (AMS-SYS-004) (D-122).
+
+**Scope check**
+
+1. SMS reads the caller's approvees through API-EIMS-25 with the relayed user token and answers only for records whose owner is among them; any other id with a record is answered NOT_IN_SCOPE, never with its status (D-173). Ids without a non-voided record are answered NONE; they reveal nothing about another team.
+2. If EIMS cannot be read, the read is refused with 503 SMS-SYS-002; AMS then shows "status unknown" with Retry and offers no Reopen (anchor XF-03 step 2).
+
+###### 3.2.11.5.2 Design notes
+
+1. **One batched read (D-150).** AMS calls once per History page (its page size is at most 100) and once with one id before a reopen; SMS answers in one query.
+2. **Never trusting the caller (D-173).** AMS has already limited the ids to the approvees, but SMS applies its own scope, so the read cannot be used to probe other teams' salary.
+3. **Why the user token, not a service token.** The answer depends on who asks; relaying the user token lets SMS and EIMS apply the same scope (Part01 §9.9).
+4. **GET with ids in the query.** 100 ids of 36 characters fit within the gateway's URL limit (about 3.8 KB); a POST is not needed for a read (anchor §6.1).
+
+###### 3.2.11.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  participant A as AMS (AMS0050 or AMS0080)
+  participant S as SMS service
+  participant E as EIMS
+  participant DB as sms database
+  A->>S: GET /api/sms/v1/salary-status?attendanceIds (user token relayed, X-Flow-Ref)
+  S->>S: Validate 1 to 100 ids
+  S->>E: API-EIMS-25 my approvees (user token relayed)
+  alt EIMS not available
+    S-->>A: 503 SMS-SYS-002
+  else Approvees
+    E-->>S: Employee ids
+    S->>DB: Non-voided records and applied versions for the ids
+    DB-->>S: Records
+    S-->>A: 200 status per id (NOT_IN_SCOPE outside the approvees)
+  end
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call, user token relayed | AMS → SMS | API-SMS-07 (INT-10) | Read only |
+| 2 | Sync call, user token relayed | SMS → EIMS | API-EIMS-25 (INT-04) | Read only; required |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | AMS → SMS | Salary status for up to 100 attendance ids | Employee role: 403 SMS-ACC-002 |
+| 2 | SMS | Validate the ids | Invalid: 400 SMS-VAL-001 |
+| 3 | SMS → EIMS | My approvees | Failure: 503 SMS-SYS-002 |
+| 4 | SMS → database | Non-voided records and applied versions for the ids | Records |
+| 5 | SMS → AMS | 200 with one result per id | Status, record id and attendance version, or NONE, or NOT_IN_SCOPE |
+
+###### 3.2.11.5.4 Frontend
+
+None – called by AMS.
+
+###### 3.2.11.5.5 Backend
+
+| API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
+| --- | --- | --- | --- | --- | --- | --- |
+| API-SMS-07 | Get salary status | GET /api/sms/v1/salary-status | Salary status of up to 100 attendance ids for the caller's approvees (INT-10) | Query: `attendanceIds` (1 to 100, comma-separated) | items[]: attendanceId, salaryStatus (GENERATED, MANAGER_APPROVED, ACCEPTED, DISPUTED, NONE, NOT_IN_SCOPE), salaryRecordId, attendanceVersion | Manager, Admin (user token relayed by AMS) |
+
+1. Server-side validation: 1 to 100 ids, well-formed, no duplicates (SMS-VAL-001).
+2. Read only, one query; no audit entry.
+3. Idempotent and safe; AMS may retry (Part01 §8.5).
+
+###### 3.2.11.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| SALARY_RECORD | R | Non-voided record per attendance id with owner and status |
+| ATTENDANCE_APPLIED_VERSION | R | Last applied version per attendance id |
+
+Index need (lookup of non-voided records by attendance id) is covered by the rule of at most one non-voided record per attendance (PMS-HLD-Part03-M4-SMS).
+
+###### 3.2.11.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| Anchor §6.1 – ids | API | SMS-VAL-001 | 400 | Generic validation message |
+| BRD §4.2 – Employee | Gateway / API | SMS-ACC-002 | 403 | Neutral |
+| XF-03 – EIMS unavailable | API | SMS-SYS-002 | 503 | AMS shows status unknown with Retry; reopen refused |
+| – | API | SMS-SYS-001 | 500 | As above |
+
+###### 3.2.11.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-SMS-07: Manager and Admin with the relayed user token; scope from API-EIMS-25 applied per id |
+| Sensitive fields | None – status, record id and version only; no rate or amount |
+| Masking (UI / API response) | NOT_IN_SCOPE instead of a status outside the scope |
+| Encryption (in transit / at rest / field-level) | TLS between services |
+| Logging rule | Caller, id count and status counts; no ids beyond the count |
+| Threat review – TB-3 AMS → SMS | S: caller not AMS – relayed user token validated, network policy per service pair (Part01 §9.9). E / I: probing another team's salary – SMS scope check per id, NOT_IN_SCOPE (D-173). D: large batches – 100 ids at most |
+| Threat review – TB-3 SMS → EIMS | S: relayed user token, network policy |
+| Threat review – TB-5 SMS → database | No writes |
+
+###### 3.2.11.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Status read | None | `process` API-SMS-07 with AMS's flow reference; steps `validated`, `approvees-read`, `answered` (counts per status) | None – read only |
+
+###### 3.2.11.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| SMS0110-S01 | Disputed marker | Positive | FR-SMS-046, FR-AMS-024 | One Disputed, one Accepted, one Generated record of reports | DISPUTED, ACCEPTED, GENERATED with versions | API |
+| SMS0110-S02 | No record yet | Edge | XF-02 | Approved a moment ago, event not applied | NONE | API |
+| SMS0110-S03 | Voided record only | Edge | BR-CMN-16 | Record voided after a reopen | NONE | API |
+| SMS0110-S04 | Outside the scope | Negative | D-173 | Id of another manager's report | NOT_IN_SCOPE, no record id | API |
+| SMS0110-S05 | Reopen check | Positive | D-122 | AMS0080 sends one id, record Disputed | DISPUTED; AMS proceeds | Integration |
+| SMS0110-S06 | EIMS unavailable | Failure | XF-03 | EIMS down | 503 SMS-SYS-002; AMS shows status unknown, no Reopen | Integration |
+| SMS0110-S07 | 101 ids | Negative | D-150 | – | 400 SMS-VAL-001 | API |
+| SMS0110-S08 | Response time | Performance | NFR-01 | 100 ids | Service p95 ≤ 500 ms at 25 users | Performance |
+
+##### 3.2.11.6 Notes, issues & assumptions
+
+1. At close-out the anchor §7.1 INT-10 row gets API-SMS-07 and its endpoint (D-173).
+
+#### 3.2.12 SMS0120 – Supply SMS dashboard card, approval items and last reconciliation run (Module: SMS, Approved)
+
+##### 3.2.12.1 Purpose, trigger and conditions
+
+SMS supplies the shell with its role-shaped Salary card – earnings this month, salary records to review, the approver's waiting count and the Admin's last reconciliation run – and with the Salary items of the approvals inbox (INT-07; XF-05; FR-CMN-002, 003, 006, 007, 010).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | The shell loads the dashboard (SH0020) or the approvals inbox Salary tab and the menu count (SH0030, SH0040); SMS0010 reads the Team tab count |
+| Pre-conditions | Signed in |
+| Post-conditions | None – read only |
+
+##### 3.2.12.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Employee | Read – Salary card | Own records |
+| Manager | Read – Salary card with the waiting count; approval items | Own records; Generated and Disputed records of the current approvees (API-EIMS-25) |
+| Admin | Read – waiting count, last reconciliation run; approval items | The top-level employee's records; the run log (D-58, D-90) |
+
+##### 3.2.12.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-SMS-012, 014, 045; FR-CMN-002, 003, 006 to 008, 010; RPT-SMS-01 to 04; NOT-SMS-01 to 05, 07 |
+| BRD business / validation rules | BR-SMS-07, 09; BR-CMN-01, 08, 16 |
+| BRD NFRs | NFR-01, NFR-02 |
+| UX | SCR-SH-03 (earnings tile, to-do items, last reconciliation tile), SCR-SH-04 (Salary tab: approve only, Keep as is, Reopen attendance); XF-05 |
+| Decisions | D-24, D-33, D-58, D-90, D-147, D-152, D-155, D-163, D-168, D-174, D-176, D-177, D-179, D-180 |
+| Related functions – depends on | EIMS0180 (API-EIMS-25), UM0060, ADM0030, ADM0040 |
+| Related functions – used by | SH0020 to SH0040; SMS0010 (Team tab count); SMS0050 to SMS0070 (decisions on the items) |
+
+##### 3.2.12.4 Navigation & prototype reference
+
+**Navigation:** Home (dashboard); Approvals inbox > Salary
+
+**Prototype:** `docs/01-ux/mockups/html/` dashboard and approvals mockups · UX summaries `scr-sh-03-dashboard.md`, `scr-sh-04-approvals.md`
+
+##### 3.2.12.5 Solution approach
+
+###### 3.2.12.5.1 Design description
+
+The [Supply SMS dashboard card, approval items and last reconciliation run] function covers these activities:
+
+1. Salary card
+2. Approval items
+
+**Salary card**
+
+1. Data fetched via [API-SMS-08 : GET /api/sms/v1/dashboard-card (Purpose : the caller's role-shaped Salary card – earnings this month, records to review, waiting count, last reconciliation run)].
+2. DB entity: [SALARY_RECORD], [RECONCILIATION_RUN]
+3. Employee and Manager (RPT-SMS-01, 02): earnings this month – the sum of the amounts of the caller's Manager Approved and Accepted records with a work date in the current IST month up to today; Generated, Disputed and Voided excluded (FR-CMN-002, BR-SMS-09). To-do (NOT-SMS-02, 03, 05): one summary item when Manager Approved records wait – "<n> salary record(s) to review" with their amount, of any date, opening SCR-SMS-01 (FR-SMS-012: never accepted automatically, so it stays until acted on).
+4. Manager also (RPT-SMS-03): the waiting count – Generated and Disputed records of the approvees (API-EIMS-25).
+5. Admin (RPT-SMS-03, 04): the waiting count of the top-level employee's records and the last reconciliation run – start and end time, result, records created, voided and mismatches logged, from the newest closed RECONCILIATION_RUN row (FR-SMS-045, FR-CMN-007, NOT-SMS-07); no earnings tile or to-do, the Admin has no salary (D-24, D-58). A run still RUNNING is not shown; the tile shows the newest finished run.
+
+**Approval items**
+
+1. Data fetched via [API-SMS-09 : GET /api/sms/v1/approval-items (Purpose : one page of the Generated and Disputed records of the caller's approvees for the inbox; totalItems for the tab, menu and Team tab counts)].
+2. Items: Disputed first, then Generated; within each, oldest first (Disputed Date, or creation time), then the record id (D-180) – disputes first as in Needs action (FR-SMS-020). Fields as SCR-SH-04: type (GENERATED or DISPUTED), employee, work date, hours, amount, the dispute remark and the earlier Keep as is explanation as separate notes (D-90), time, version, and `attendanceId` and `attendanceVersion` for the Reopen dialog (D-152, D-173).
+3. Actions offered from the type: Approve only on Generated (no Reject, D-07); Keep as is and Reopen attendance on Disputed; they call SMS0050, SMS0060 and the SMS0070 dialog (anchor XF-05 step 6).
+4. `totalItems` feeds the inbox Salary tab, the menu count (`size=1`) and the Team tab count of SMS0010 (D-174).
+
+###### 3.2.12.5.2 Design notes
+
+1. **Employee card without EIMS (D-180).** The Employee's card reads only own records, so it never calls EIMS and never fails for EIMS.
+2. **Scope at read time (D-147).** For Manager and Admin the approvees are read from EIMS on every call; after a manager change the waiting items appear at once for the new manager (XF-08, D-104). EIMS unavailable fails only this card or the Salary tab with 503 SMS-SYS-002; the shell shows "Couldn't load. Retry" on that card and leaves salary out of the menu count until SMS answers (FR-CMN-008, D-168 pattern).
+3. **One read per card (D-155, D-168).** The card API returns all role parts in one response; inbox items are paged.
+
+###### 3.2.12.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  participant SH as Shell (dashboard or inbox)
+  participant GW as API gateway
+  participant S as SMS service
+  participant E as EIMS
+  participant DB as sms database
+  SH->>GW: GET /api/sms/v1/dashboard-card or approval-items
+  GW->>S: Same request (access token, X-Flow-Ref)
+  opt Manager or Admin
+    S->>E: API-EIMS-25 my approvees (user token relayed)
+    E-->>S: Employee ids and names, or no answer
+  end
+  alt EIMS needed and not available
+    S-->>SH: 503 SMS-SYS-002
+  else
+    S->>DB: Own tiles and to-do, waiting count or items, last finished run (Admin)
+    DB-->>S: Values
+    S-->>SH: 200 card or page of items
+  end
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call through the gateway | Shell → SMS | API-SMS-08, API-SMS-09 (INT-07) | Read only |
+| 2 | Sync call, user token relayed | SMS → EIMS | API-EIMS-25 (INT-04) | Read only; Manager and Admin only; failure fails only this card or tab |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | Shell → gateway → SMS | Card or approval items | Employee calling approval items: 403 SMS-ACC-002 |
+| 2 | SMS → EIMS (Manager, Admin) | My approvees | Failure: 503 SMS-SYS-002, card or tab shows Retry |
+| 3 | SMS → database | Own earnings and to-do; waiting count or one page of items; last finished run for the Admin | Values |
+| 4 | SMS → shell | 200 card or page | Card, tab and counts |
+
+###### 3.2.12.5.4 Frontend
+
+Only what is not already in the UX summaries:
+
+1. The shell renders the card from the role parts present in the response; amounts as returned with ₹.
+2. The Salary tab of the inbox shows the notes and the three actions from `type`; the Reopen dialog is the SMS package's (SMS0070).
+3. The last-run tile shows a FAILED run with its result and time; no reference is shown to the Admin beyond the result.
+
+###### 3.2.12.5.5 Backend
+
+| API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
+| --- | --- | --- | --- | --- | --- | --- |
+| API-SMS-08 | Get SMS dashboard card | GET /api/sms/v1/dashboard-card | Role-shaped Salary card | – | role; earningsThisMonth and toDo (toReviewCount, toReviewAmount) for Employee and Manager; waitingCount for Manager and Admin; lastRun (startedAt, finishedAt, result, created, voided, mismatches) for Admin | Employee, Manager, Admin |
+| API-SMS-09 | Get salary approval items | GET /api/sms/v1/approval-items | One page of the Generated and Disputed records of the approvees for the inbox | Query: `page`, `size` | items[]: id, type, employeeId, employeeName, workDate, hours, amount, disputeRemark, resolutionExplanation, itemTime, attendanceId, attendanceVersion, version; page, size, totalItems | Manager, Admin |
+
+1. Server-side validation: paging (SMS-VAL-001).
+2. Read only; no audit entry.
+3. Idempotent and safe.
+
+###### 3.2.12.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| SALARY_RECORD | R | Own earnings and to-review; approvees' Generated and Disputed records (count and page) |
+| ATTENDANCE_APPLIED_VERSION | R | attendanceVersion of the items |
+| RECONCILIATION_RUN | R | Newest finished run (Admin) |
+
+###### 3.2.12.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| Anchor §6.1 – paging | API | SMS-VAL-001 | 400 | Generic validation message |
+| BRD §4.2 – Employee calling approval items | Gateway / API | SMS-ACC-002 | 403 | Neutral |
+| FR-CMN-008 – EIMS unavailable (Manager, Admin) | API | SMS-SYS-002 | 503 | Card or tab: "Couldn't load. Retry" with the reference |
+| – | API | SMS-SYS-001 | 500 | As above |
+
+###### 3.2.12.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-SMS-08: any signed-in role, owner from the token, waiting count from API-EIMS-25; API-SMS-09: Manager and Admin, rows limited to the approvees; the caller's own records never among them (BR-CMN-08) |
+| Sensitive fields | Earnings and item amounts – Sensitive – pay; own or within the scope only |
+| Masking (UI / API response) | Not needed within the scope |
+| Encryption (in transit / at rest / field-level) | TLS; encrypted storage |
+| Logging rule | Role and counts; never amounts, remarks or explanations |
+| Threat review – TB-1 browser → gateway | S: session theft – HttpOnly cookie. D: dashboard reloads – rate limit |
+| Threat review – TB-2 gateway → SMS | E / I: items outside the team – scope from API-EIMS-25 in the query; Employee refused on approval items (SMS-ACC-002); run log only in the Admin part |
+| Threat review – TB-3 SMS → EIMS | S: relayed user token, network policy; EIMS derives the approvees from the token (D-138) |
+| Threat review – TB-5 SMS → database | No writes |
+
+###### 3.2.12.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Card or items requested | None (C-05); this function is where NOT-SMS-01 to 05 and 07 appear in-app | `process` API-SMS-08 or 09; steps `approvees-read` (Manager, Admin), `composed` (counts) | None – read only |
+
+###### 3.2.12.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| SMS0120-S01 | Earnings this month | Positive | FR-CMN-002, BR-SMS-09 | This month: Accepted 2,000.00, Manager Approved 1,000.00, Disputed 500.00, Voided 800.00 | earningsThisMonth 3,000.00 | API |
+| SMS0120-S02 | To review | Positive | FR-SMS-012 | 2 Manager Approved records, one from last month | toReviewCount 2 with their amount | API, E2E |
+| SMS0120-S03 | Manager waiting count | Positive | RPT-SMS-03 | 3 Generated and 1 Disputed records of reports | waitingCount 4 | API |
+| SMS0120-S04 | Admin card | Positive | FR-SMS-045, D-58 | Last run SUCCEEDED, 2 created | lastRun with result and "2 created"; waiting count of the top-level employee; no earnings | API, E2E |
+| SMS0120-S05 | Run in progress | Edge | FR-SMS-045 | Run RUNNING at 01:02 | Tile shows the previous finished run | API |
+| SMS0120-S06 | Inbox order | Positive | D-180 | 2 Generated, 1 Disputed | Disputed first, then the older Generated | API |
+| SMS0120-S07 | Inbox fields | Positive | D-90, D-152 | Disputed after an earlier Keep as is | Remark and explanation as separate notes; attendanceId and attendanceVersion present | API |
+| SMS0120-S08 | Employee card with EIMS down | Positive | D-180 | EIMS down, Employee | 200 card | API |
+| SMS0120-S09 | Manager card with EIMS down | Failure | FR-CMN-008 | EIMS down, Manager | 503 SMS-SYS-002; only the Salary card shows Retry | API, E2E |
+| SMS0120-S10 | Employee calls approval items | Negative | BRD §4.2 | Employee session | 403 SMS-ACC-002 | API |
+| SMS0120-S11 | Manager change | Edge | XF-08, D-104 | Report moved to another manager with a Disputed record | Item appears for the new manager at once | API |
+
+##### 3.2.12.6 Notes, issues & assumptions
+
+1. None.
 
 ## 4. Module summaries
 
