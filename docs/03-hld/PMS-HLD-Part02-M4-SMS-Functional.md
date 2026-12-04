@@ -17,13 +17,14 @@ Date: December 2026
 | 1.0 | 0.3 | 04-Dec-2026 | Rajesh Verma | §3.2.2 SMS0020 accept and §3.2.3 SMS0030 dispute drafted: API-SMS-02 accept 1 to 100 own Manager Approved records with one transaction and a result per record, API-SMS-03 dispute one record with a remark, approver name read from EIMS after the commit and optional, latest remark and explanation kept as separate values with earlier rounds in the audit; codes SMS-VAL-003, SMS-BUS-001, SMS-CON-001, SMS-ACC-001 (D-175) |
 | 1.0 | 0.4 | 04-Dec-2026 | Rajesh Verma | §3.2.4 SMS0040 team salary drafted: API-SMS-04 one read with Needs action (no date range, disputes first) and All records views, Needs action count on every response, team totals with All records (one row per approvee with non-voided records in the period, inactive marked), scope and names from API-EIMS-25 (503 when unavailable), attendanceId and attendanceVersion on each row (D-176) |
 | 1.0 | 0.5 | 04-Dec-2026 | Rajesh Verma | §3.2.5 SMS0050 approve, §3.2.6 SMS0060 Keep as is and §3.2.7 SMS0070 reopen dialog drafted: API-SMS-05 bulk approve with one transaction per record and the attendance-still-Approved check from the applied attendance version (SMS-BUS-002), API-SMS-06 Keep as is with an explanation, the reopen dialog calling API-AMS-10 directly with attendanceId and attendanceVersion and no SMS state; codes SMS-VAL-004, SMS-BUS-002, SMS-SYS-002 (D-177) |
+| 1.0 | 0.6 | 04-Dec-2026 | Rajesh Verma | §3.2.8 SMS0080 generate and §3.2.9 SMS0090 void drafted: idempotent competing consumers of the v1 events – schema check with invalid or unknown-version events straight to the dead-letter queue, pre-check of event id and version, rate read through API-EIMS-26 before any lock (SMS0080), one transaction under the applied-version row lock with re-check, copied values and attendance version, void with the reopen remarks and date, version stored without a record; redelivery 5 times then dead-letter and alert (D-178) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176); §3.2.5–§3.2.7 SMS0050–SMS0070 approved (D-177) |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176); §3.2.5–§3.2.7 SMS0050–SMS0070 approved (D-177) |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176); §3.2.5–§3.2.7 SMS0050–SMS0070 approved (D-177); §3.2.8–§3.2.9 SMS0080–SMS0090 approved (D-178) |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176); §3.2.5–§3.2.7 SMS0050–SMS0070 approved (D-177); §3.2.8–§3.2.9 SMS0080–SMS0090 approved (D-178) |
 | Business analyst | | | |
 | Dev lead | | | |
 
@@ -215,8 +216,8 @@ Business statuses and transitions are defined in PMS-BRD-M4-SMS §6.1. Technical
 | SMS0050 | Approve generated salary records, one or several (FR-SMS-022, 024) | Screen | SCR-SMS-02, SCR-SH-04 | POC | Approved |
 | SMS0060 | Close a dispute with Keep as is (FR-SMS-025) | Screen | SCR-SMS-02, SCR-SH-04 | POC | Approved |
 | SMS0070 | Start a reopen from a disputed salary record – dialog calling AMS0080 (FR-SMS-026) | Screen | SCR-SMS-02, SCR-SH-04 | POC | Approved |
-| SMS0080 | Generate a salary record on attendance approved (FR-SMS-040, 041; INT-01, INT-05) | Backend process (event) | – | POC | Not started |
-| SMS0090 | Void the salary record on attendance reopened (FR-SMS-042; INT-02) | Backend process (event) | – | POC | Not started |
+| SMS0080 | Generate a salary record on attendance approved (FR-SMS-040, 041; INT-01, INT-05) | Backend process (event) | – | POC | Approved |
+| SMS0090 | Void the salary record on attendance reopened (FR-SMS-042; INT-02) | Backend process (event) | – | POC | Approved |
 | SMS0100 | Nightly salary reconciliation (FR-SMS-043 to 045; JOB-CMN-01) | Backend job | – | POC | Not started |
 | SMS0110 | Provide salary status for approved attendance (FR-SMS-046; INT-10) | API | – | POC | Not started |
 | SMS0120 | Supply SMS dashboard tiles, to-do items, inbox items and last reconciliation run (INT-07) | API | SCR-SH-03, SCR-SH-04 | POC | Not started |
@@ -1564,6 +1565,374 @@ No SMS API. The function uses [API-AMS-10] (PMS-HLD-Part02-M2-AMS §3.2.8) and i
 ##### 3.2.7.6 Notes, issues & assumptions
 
 1. Reference: OI-P02M2-02 (reopen for an inactive owner) stays with the product owner.
+
+#### 3.2.8 SMS0080 – Generate a salary record on attendance approved (Module: SMS, Approved)
+
+##### 3.2.8.1 Purpose, trigger and conditions
+
+A backend consumer in the SMS service turns each `ams.attendance.approved` event into one Generated salary record at the employee's current hourly wage rate, exactly once per approval, within 1 minute of the approval (XF-02, INT-01, INT-05; ADR-006).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | Delivery of an `ams.attendance.approved` v1 event on the SMS durable subscription of the attendance events topic (AMS0090) |
+| Pre-conditions | Event valid against the v1 schema; event id not yet processed; subject version above the last applied version of the attendance (anchor §6.2, D-122) |
+| Post-conditions | One Generated record with the copied values and rate, unless a non-voided record already exists for the attendance (FR-SMS-041); event id and applied version stored; audit with the event's actor; event acknowledged. On failure: not acknowledged, redelivered, dead-letter after 5 attempts |
+
+##### 3.2.8.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| System (SMS service, consumer) | Consume on the SMS subscription with the SMS broker credentials; read-write on SALARY_RECORD, ATTENDANCE_APPLIED_VERSION, PROCESSED_EVENT, AUDIT_ENTRY; API-EIMS-26 with the service token | The attendance and employee of the event |
+| Employee, Manager, Admin | None – no user interface, no API | – |
+
+##### 3.2.8.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-SMS-040, 041; FR-AMS-030 (producer); NOT-SMS-01 |
+| BRD business / validation rules | BR-SMS-01 to 05; BR-CMN-12, 13, 17 |
+| BRD NFRs | NFR-01 (within 1 minute), NFR-02, NFR-06 (one non-voided record per attendance), NFR-09 |
+| UX | UJ-SYS-01; XF-02 steps 5 to 7 |
+| Decisions | D-05, D-25, D-90, D-122, D-124, D-126, D-128, D-147, D-153, D-173, D-177, D-178; ADR-006 |
+| Related functions – depends on | AMS0060 and AMS0090 (event), EIMS0190 (API-EIMS-26), ADM0010, ADM0030, ADM0040 |
+| Related functions – used by | SMS0040, SMS0050, SMS0120 (Generated record for the approver); SMS0100 (creates what this consumer missed) |
+
+##### 3.2.8.4 Navigation & prototype reference
+
+**Navigation:** None – backend process
+
+**Prototype:** None
+
+##### 3.2.8.5 Solution approach
+
+###### 3.2.8.5.1 Design description
+
+The [Generate a salary record on attendance approved] function covers these activities:
+
+1. Receive and validate
+2. Pre-check: duplicate and stale events
+3. Rate read
+4. Apply in one transaction
+5. Acknowledge, redeliver or dead-letter
+
+**Receive and validate**
+
+1. SMS instances share the one subscription queue as competing consumers (anchor §6.2, AP-CP-11); each delivery is handled by one instance within the 30-second processing limit (Part01 §8.5).
+2. The envelope and payload are checked against `contracts/events/ams.attendance.approved-v1.json` (PMS-HLD-Part02-M2-AMS §4.3, D-153): `eventVersion` 1, `eventType`, `subject.type` attendance, `subject.id` = `data.attendanceId`. An invalid event or an unknown `eventVersion` can never succeed: it is rejected without redelivery, so it goes straight to the dead-letter queue with an alert and the reason logged (D-178).
+3. The flow reference and trace context of the envelope are taken over, so the salary record can be followed from the approval click (Part01 §10.5).
+
+**Pre-check: duplicate and stale events**
+
+1. Without a transaction: if the event id is in PROCESSED_EVENT, or the subject version is not above the last applied version in ATTENDANCE_APPLIED_VERSION, the event is acknowledged with no change and logged as `duplicate` or `stale` (anchor §6.2, D-173). This avoids a rate read for events that will change nothing.
+
+**Rate read**
+
+1. The current hourly wage rate of `data.employeeId` is read through [API-EIMS-26 : GET /api/eims/v1/internal/employees/{employeeId}/hourly-wage-rate (Purpose : current hourly wage rate for salary generation)] with the SMS service token, before any lock is taken (XF-02 step 6, BR-SMS-02, BR-CMN-13). The rate is used for this record only.
+
+**Apply in one transaction**
+
+1. Lock the attendance's ATTENDANCE_APPLIED_VERSION row, or insert it if none exists (the insert of a second instance waits on the key and then re-reads); this serialises two instances on one attendance (anchor §6.2).
+2. Repeat both checks under the lock: event id not in PROCESSED_EVENT, subject version above the applied version. If either fails, write nothing and acknowledge (duplicate or stale).
+3. If a non-voided record already exists for the attendance (created by the reconciliation, or a missed reopen), no new record is created (FR-SMS-041, BR-SMS-01); otherwise insert one SALARY_RECORD as Generated with: Employee Id, attendance id, work date, from and to time and hours copied from the event (D-173, OI-P03-02), the attendance version = subject version (D-177), rate = the rate read, amount = hours × rate rounded half up to 2 decimals, INR (BR-SMS-05), version 1; created_by = the event's actor.
+4. Store the event id in PROCESSED_EVENT and set the applied version to the subject version; write the audit entries with the event's actor (anchor §6.2, FR-ADM-102). Commit.
+
+**Acknowledge, redeliver or dead-letter**
+
+1. After the commit the event is acknowledged. A failure before the commit – EIMS not answering or refusing the rate, database unavailable, the 30-second limit exceeded – leaves it unacknowledged: the broker redelivers up to 5 times with backoff from 1 second doubling, then moves it to the dead-letter queue and IT operations are alerted (Part01 §8.5, §10.7). The nightly reconciliation creates the missing record (XF-04); inspection and replay of the dead-letter queue stay with the standard (OI-P01a-07, reference only). A replay passes the same checks and never undoes a newer change.
+
+###### 3.2.8.5.2 Design notes
+
+1. **Why the pre-check and the re-check (D-173).** The pre-check spares EIMS for duplicates and stale events; the re-check under the row lock makes the outcome correct when two instances race or a reopened event for the same attendance is applied meanwhile.
+2. **No lock across the remote call.** The rate is read before the transaction, so a slow EIMS never holds the attendance row; a reopened event arriving meanwhile is applied first and this event becomes stale at the re-check.
+3. **Generated, not approved.** The record waits for the approver (BR-SMS-06); the approver is not stored with it (BR-CMN-02).
+4. **Applied version without a record.** When a non-voided record already exists, the event id and the version are still stored, so a later duplicate is recognised.
+5. **Volumes.** About 100 approvals a day with peaks at month-end approval catch-up (BRD §13); one instance handles them well within NFR-01; two instances give availability.
+
+###### 3.2.8.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  participant B as Broker topic / SMS subscription
+  participant S as SMS consumer
+  participant E as EIMS
+  participant DB as sms database
+  B->>S: Deliver ams.attendance.approved v1
+  S->>S: Validate against the v1 schema
+  alt Invalid or unknown version
+    S-->>B: Reject without redelivery (dead-letter, alert)
+  else Valid
+    S->>DB: Event id known? Version above last applied?
+    alt Duplicate or stale
+      S-->>B: Acknowledge, no change
+    else Applies
+      S->>E: API-EIMS-26 rate of the employee (service token)
+      alt EIMS fails
+        S-->>B: Not acknowledged (redelivery, dead-letter after 5)
+      else Rate
+        E-->>S: Hourly wage rate
+        S->>DB: Lock or insert applied version, re-check, Generated record unless one exists, event id, version, audit (one transaction)
+        S-->>B: Acknowledge
+      end
+    end
+  end
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Event | AMS → SMS | `ams.attendance.approved` v1 (INT-01) | At least once; idempotent consumer, ordering rule (anchor §6.2) |
+| 2 | Sync call, service token | SMS → EIMS | API-EIMS-26 (INT-05) | Read only; event not acknowledged until read |
+| 3 | Internal | SMS | – | Local transaction: record, processed event, applied version, audit |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | Broker → SMS | Approved event | – |
+| 2 | SMS | Schema and version check | Invalid: rejected to the dead-letter queue, alert |
+| 3 | SMS → database | Pre-check event id and version | Duplicate or stale: acknowledged, logged |
+| 4 | SMS → EIMS | Current rate of the employee | Failure: not acknowledged, redelivered; dead-letter after 5 |
+| 5 | SMS → database | Lock or insert the applied-version row, re-check, insert the Generated record unless a non-voided one exists, store event id and version, audit | Committed |
+| 6 | SMS → broker | Acknowledge | Done |
+
+###### 3.2.8.5.4 Frontend
+
+None – backend process. The new record appears in the approver's Needs action, inbox and dashboard at their next load (SMS0040, SMS0120).
+
+###### 3.2.8.5.5 Backend
+
+No API. Consumer of `ams.attendance.approved` v1 on the SMS subscription (§4.3). Settings from the resilience defaults (Part01 §8.5): processing limit 30 seconds, 5 redeliveries with backoff from 1 second doubling, then the dead-letter queue; EIMS call timeout within the processing limit.
+
+###### 3.2.8.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| PROCESSED_EVENT | R, C | Duplicate check; store the event id |
+| ATTENDANCE_APPLIED_VERSION | R, C, U | Ordering rule; row lock per attendance; store the subject version |
+| SALARY_RECORD | R, C | Non-voided record of the attendance; insert the Generated record with the copied values, attendance version and rate |
+| AUDIT_ENTRY | C | SALARY_RECORD `created` with its initial values, actor from the event |
+
+Requirements for PMS-HLD-Part03-M4-SMS: at most one non-voided record per attendance as a database rule (D-173); from and to time and the attendance version kept on the record (D-173, D-177).
+
+###### 3.2.8.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| Anchor §6.2 – v1 schema, known version | Consumer | – (log reason `invalid-event`) | – | Rejected to the dead-letter queue; alert (D-178) |
+| Anchor §6.2 – duplicate or stale | Consumer / DB | – (log `duplicate` or `stale`) | – | Acknowledged, no change |
+| BR-SMS-01, FR-SMS-041 – non-voided record exists | DB | – (log `exists`) | – | No new record; version and event id stored |
+| INT-05 – rate not available | Consumer | – (log `rate-unavailable`) | – | Not acknowledged; redelivery; dead-letter and alert after 5 |
+| – database or time limit | Consumer | – (log `failed`) | – | As above |
+
+Consumer outcomes are not API errors; they are written to the activity log with the event id and flow reference (anchor §6.4).
+
+###### 3.2.8.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | No API. Subscription consume right only for the SMS broker credentials (Part01 §9.10); API-EIMS-26 with the SMS service token |
+| Sensitive fields | Rate and amount – Sensitive – pay (D-93) |
+| Masking (UI / API response) | Not applicable |
+| Encryption (in transit / at rest / field-level) | TLS to the broker and EIMS; encrypted storage |
+| Logging rule | Event id, type, subject id and version, outcome and attempt; never the payload, rate or amount (Part03 anchor §6, Part01 §10.8) |
+| Threat review – TB-3 broker → SMS | S: another component publishing as AMS – publish right on the topic for AMS only (Part01 §9.10). T: forged or replayed event – schema check, event id and subject-version rules (anchor §6.2). D: poison message – rejected to the dead-letter queue at once (D-178); redelivery limit and processing time limit |
+| Threat review – TB-3 SMS → EIMS | S: SMS impersonated – service token, network policy (Part01 §9.9). I: the rate is returned only to the SMS service token (D-141) |
+| Threat review – TB-5 SMS → database | R: audit in the same transaction with the event's actor; insert-only grant |
+
+###### 3.2.8.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Approved event applied | None (C-05); NOT-SMS-01 is the Generated item in the approver's inbox, Needs action and dashboard (SMS0120, SMS0040) | `process` consumer SMS0080 with the event's flow reference; steps `validated`, `pre-checked`, `rate-read`, `generated` or `exists`; exit with outcome | SALARY_RECORD `created` with its initial values; actor from the event |
+| Duplicate, stale or invalid event | None; alert for invalid and for the dead-letter queue (Part01 §10.7) | Outcome `duplicate`, `stale` or `invalid-event` with event id and version | None |
+
+###### 3.2.8.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| SMS0080-S01 | Generate | Positive | FR-SMS-040 | Approved 09:00–17:30, 8.50 h; rate 250.00 | GENERATED, 8.50 × 250.00 = 2125.00, times and attendance version copied, within 1 minute | Integration |
+| SMS0080-S02 | Rounding | Edge | BR-SMS-05 | 7.25 h × 333.33 | Amount 2416.64 (half up) | Unit |
+| SMS0080-S03 | Same event twice | Positive | FR-SMS-041, NFR-06 | Event delivered again | One record; second delivery `duplicate` | Integration |
+| SMS0080-S04 | Late approved after reopen | Edge | Anchor §6.2, D-122 | Reopened version 3 applied; approved version 2 arrives | `stale`; no record | Integration |
+| SMS0080-S05 | Record already created by reconciliation | Edge | FR-SMS-041 | Non-voided record for the attendance exists | No new record; event id and version stored | Integration |
+| SMS0080-S06 | Approved again after a reopen | Positive | FR-SMS-041, XF-03 | Earlier record Voided; approved version 4 | New GENERATED record at the current rate | Integration |
+| SMS0080-S07 | Two instances, same attendance | Concurrency | Anchor §6.2 | Approved and reopened events of one attendance handled at once | Serialised by the applied-version row; the final state follows the higher version | Integration |
+| SMS0080-S08 | EIMS unavailable | Failure | XF-02, Part01 §8.5 | EIMS down for 2 minutes | Redelivered; record generated after EIMS returns | Integration |
+| SMS0080-S09 | EIMS down too long | Failure | Part01 §8.5 | 5 attempts fail | Dead-letter queue, alert; reconciliation creates the record at 01:00 IST | Integration |
+| SMS0080-S10 | Invalid event | Negative | D-178 | Missing `data.hours` or eventVersion 2 | Rejected to the dead-letter queue at once; alert; no record | Integration |
+| SMS0080-S11 | Rate changed later | Positive | BR-SMS-02 | Rate raised after generation | Record keeps the copied rate | Integration |
+| SMS0080-S12 | Throughput | Performance | NFR-01 | 200 approvals in one minute | Every record generated within 1 minute of its approval | Performance |
+
+##### 3.2.8.6 Notes, issues & assumptions
+
+1. Reference: OI-P01a-07 (dead-letter inspection and replay) stays with docs/04-standards/api-and-integration.
+
+#### 3.2.9 SMS0090 – Void the salary record on attendance reopened (Module: SMS, Approved)
+
+##### 3.2.9.1 Purpose, trigger and conditions
+
+A backend consumer in the SMS service applies each `ams.attendance.reopened` event: the non-voided salary record of the attendance becomes Voided with the reopen remarks and date (XF-03, INT-02; FR-SMS-042).
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | Delivery of an `ams.attendance.reopened` v1 event on the SMS subscription (AMS0080 via AMS0090) |
+| Pre-conditions | Event valid against the v1 schema; event id not yet processed; subject version above the last applied version (anchor §6.2) |
+| Post-conditions | The non-voided record of the attendance, if any, Voided with the void reason (reopen remarks) and void date (reopen time), version + 1; event id and applied version stored even without a record; audit with the event's actor; event acknowledged |
+
+##### 3.2.9.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| System (SMS service, consumer) | Consume on the SMS subscription; read-write on SALARY_RECORD, ATTENDANCE_APPLIED_VERSION, PROCESSED_EVENT, AUDIT_ENTRY | The attendance of the event |
+| Employee, Manager, Admin | None – no user interface, no API | – |
+
+##### 3.2.9.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-SMS-042; FR-AMS-031 (producer); NOT-SMS-06 |
+| BRD business / validation rules | BR-SMS-10; BR-CMN-15, 16 |
+| BRD NFRs | NFR-01, NFR-05 (void reason kept), NFR-06 |
+| UX | UJ-SYS-03; XF-03 steps 6 and 7 |
+| Decisions | D-25, D-90, D-122, D-152, D-153, D-173, D-177, D-178; ADR-006 |
+| Related functions – depends on | AMS0080 and AMS0090 (event), ADM0010, ADM0030, ADM0040 |
+| Related functions – used by | SMS0010, SMS0040 (Voided rows with the reason), SMS0050 (applied version makes an approve fail), SMS0100 (voids what this consumer missed) |
+
+##### 3.2.9.4 Navigation & prototype reference
+
+**Navigation:** None – backend process
+
+**Prototype:** None
+
+##### 3.2.9.5 Solution approach
+
+###### 3.2.9.5.1 Design description
+
+The [Void the salary record on attendance reopened] function covers these activities:
+
+1. Receive, validate and pre-check
+2. Apply in one transaction
+3. Acknowledge, redeliver or dead-letter
+
+**Receive, validate and pre-check**
+
+1. As SMS0080: competing consumers on the one subscription; check against `contracts/events/ams.attendance.reopened-v1.json` – an invalid event or unknown `eventVersion` goes straight to the dead-letter queue with an alert (D-178); pre-check event id and version without a transaction – duplicate or stale is acknowledged with no change (D-173). No remote call is needed.
+
+**Apply in one transaction**
+
+1. Lock or insert the attendance's ATTENDANCE_APPLIED_VERSION row; repeat both checks.
+2. If a non-voided record exists for the attendance – Disputed after a reopen from SCR-SMS-02 or AMS0050, or any other non-voided status if a Keep as is raced the reopen (BR-CMN-15, anchor XF-03) – set it to VOIDED with the void reason = the reopen remarks, the void date = `data.reopenedAt`, changed_by = the event's actor, version + 1 (FR-SMS-042, BR-SMS-10). A record already Voided is left as it is (the void is idempotent).
+3. Without a non-voided record nothing is voided, but the version is still stored, so a late approved event with a lower version is ignored (anchor §6.2).
+4. Store the event id and the applied version; write the audit entries with the event's actor. Commit and acknowledge.
+
+**Acknowledge, redeliver or dead-letter**
+
+1. As SMS0080: a database failure or the time limit leaves the event unacknowledged – 5 redeliveries, then the dead-letter queue and an alert; the nightly reconciliation voids the record if its attendance is no longer Approved (XF-04).
+
+###### 3.2.9.5.2 Design notes
+
+1. **The voided record is final (BR-SMS-10).** A new record follows only from a new approved event with a higher version (XF-03 step 8, SMS0080).
+2. **Effect on open approver actions.** The version rises, so a Keep as is, approve or accept still carrying the old version fails with SMS-CON-001; a Generated record's later approve fails with SMS-BUS-002 because the applied version is now higher (D-177).
+3. **Void reason.** Stored as the record's own values (remarks and date), shown in Notes (FR-SMS-004, 005); never logged.
+
+###### 3.2.9.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  participant B as Broker topic / SMS subscription
+  participant S as SMS consumer
+  participant DB as sms database
+  B->>S: Deliver ams.attendance.reopened v1
+  S->>S: Validate against the v1 schema
+  alt Invalid or unknown version
+    S-->>B: Reject without redelivery (dead-letter, alert)
+  else Valid
+    S->>DB: Event id known? Version above last applied?
+    alt Duplicate or stale
+      S-->>B: Acknowledge, no change
+    else Applies
+      S->>DB: Lock or insert applied version, re-check, void the non-voided record if any, event id, version, audit (one transaction)
+      S-->>B: Acknowledge
+    end
+  end
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Event | AMS → SMS | `ams.attendance.reopened` v1 (INT-02) | At least once; idempotent consumer, ordering rule |
+| 2 | Internal | SMS | – | Local transaction: void, processed event, applied version, audit |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | Broker → SMS | Reopened event | – |
+| 2 | SMS | Schema and version check | Invalid: dead-letter queue, alert |
+| 3 | SMS → database | Pre-check event id and version | Duplicate or stale: acknowledged |
+| 4 | SMS → database | Lock or insert the applied-version row, re-check, void the non-voided record if any, store event id and version, audit | Committed |
+| 5 | SMS → broker | Acknowledge | Done |
+
+###### 3.2.9.5.4 Frontend
+
+None – backend process. The record shows as Voided with its reason at the next load when Show voided is on (SMS0010, SMS0040).
+
+###### 3.2.9.5.5 Backend
+
+No API. Consumer of `ams.attendance.reopened` v1 on the SMS subscription (§4.3), same settings as SMS0080.
+
+###### 3.2.9.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| PROCESSED_EVENT | R, C | Duplicate check; store the event id |
+| ATTENDANCE_APPLIED_VERSION | R, C, U | Ordering rule; row lock; store the subject version |
+| SALARY_RECORD | R, U | Void the non-voided record: status, void reason, void date, changed_by, changed_at, version |
+| AUDIT_ENTRY | C | `status` → VOIDED with the void reason; actor from the event |
+
+###### 3.2.9.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| Anchor §6.2 – v1 schema, known version | Consumer | – (log `invalid-event`) | – | Dead-letter queue, alert (D-178) |
+| Anchor §6.2 – duplicate or stale | Consumer / DB | – (log `duplicate` or `stale`) | – | Acknowledged, no change |
+| FR-SMS-042 – no non-voided record | DB | – (log `nothing-to-void`) | – | Version and event id stored |
+| – database or time limit | Consumer | – (log `failed`) | – | Redelivery; dead-letter and alert after 5 |
+
+###### 3.2.9.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | No API; consume right on the SMS subscription only (Part01 §9.10) |
+| Sensitive fields | None read or written beyond status and the void reason |
+| Masking (UI / API response) | Not applicable |
+| Encryption (in transit / at rest / field-level) | TLS to the broker; encrypted storage |
+| Logging rule | Event id, type, subject id and version, outcome; never the payload or remarks |
+| Threat review – TB-3 broker → SMS | T: forged or replayed reopen – publish right for AMS only, schema check, event id and version rules; a replay never undoes a newer approval. D: poison message – dead-letter at once (D-178) |
+| Threat review – TB-5 SMS → database | R: audit with the event's actor in the same transaction |
+
+###### 3.2.9.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Reopened event applied | None (C-05); NOT-SMS-06 is the Voided row with its reason; the item leaves Needs action and the inbox | `process` consumer SMS0090 with the event's flow reference; steps `validated`, `pre-checked`, `voided` or `nothing-to-void`; exit with outcome | `status` → VOIDED with the void reason and date; actor from the event |
+
+###### 3.2.9.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| SMS0090-S01 | Void after a reopen | Positive | FR-SMS-042 | Disputed record; reopen with "Out time was 17:00" | VOIDED with those remarks and the reopen date, within 1 minute | Integration |
+| SMS0090-S02 | Duplicate | Positive | Anchor §6.2 | Same event again | `duplicate`; nothing changed | Integration |
+| SMS0090-S03 | Keep as is raced the reopen | Edge | BR-CMN-15, XF-03 | Record Manager Approved by Keep as is after the reopen | Voided anyway | Integration |
+| SMS0090-S04 | No record yet | Edge | Anchor §6.2 | Reopened version 3 arrives before approved version 2 | `nothing-to-void`, version 3 stored; approved version 2 then `stale` | Integration |
+| SMS0090-S05 | Then approved again | Positive | XF-03 step 8 | After S01, approved version 4 | New GENERATED record (SMS0080) | Integration |
+| SMS0090-S06 | Pending approve fails | Positive | D-177 | Approver approves with the old version after the void | SMS-CON-001 | API |
+| SMS0090-S07 | Database down | Failure | Part01 §8.5 | sms database unavailable | Redelivered; voided after recovery or by the reconciliation | Integration |
+| SMS0090-S08 | Invalid event | Negative | D-178 | `data.attendanceId` differs from `subject.id` | Dead-letter queue at once, alert | Integration |
+
+##### 3.2.9.6 Notes, issues & assumptions
+
+1. Reference: OI-P01a-07 (dead-letter inspection and replay) – standard.
 
 ## 4. Module summaries
 
