@@ -1,12 +1,12 @@
 {
   "meta": {
     "smd_version": "1.0",
-    "generated_at": "2026-12-04T01:50+05:30",
+    "generated_at": "2026-12-04T16:50+05:30",
     "generated_by": "SMD update run",
     "repo_root": "D:\\POC\\PMS",
-    "repo_commit": "d0246b9",
-    "working_tree_note": "Refreshed at d0246b9 (12 commits since ca65aaa: 563b162 to d0246b9, including the previous dashboard refresh); the working tree holds the drafted, not yet approved last review of the LMS data model, not reflected here.",
-    "previous_snapshot": "snapshots/2026-12-03_2355.json",
+    "repo_commit": "93741e1",
+    "working_tree_note": "Refreshed at 93741e1 (3 commits since 364e41c: 6b474f8 to 93741e1); clean working tree apart from this run.",
+    "previous_snapshot": "snapshots/2026-12-04_0150.json",
     "repo_rel_prefix": "../../",
     "remote_base_url": "https://github.com/cp-rajeshverma/PMS/blob/main/",
     "audience": "customer-facing (rule PR-03 applied)",
@@ -79,8 +79,8 @@
       },
       {
         "date": "2026-12-04",
-        "decisions": 177,
-        "commits": 204,
+        "decisions": 178,
+        "commits": 209,
         "artifacts_done": 46
       }
     ]
@@ -103,7 +103,7 @@
     },
     "target_go_live": "2027-01-29",
     "health": "G",
-    "health_reason": "Stage 3 Solution Design in progress (50%): HLD Part01 (rev 0.9), Part01a (rev 0.8), the HLD Part02 Functional anchor (rev 0.8), the HLD Part03 Data model anchor (rev 0.7), the EIMS and AMS functional designs and data models, and the LMS functional design (rev 0.8) reviewed section by section (D-109 to D-169); the LMS data model is in its last review (D-170, D-171); final approval with the HLD set at the Stage 3 gate. Stage 3 planned 23 Nov – 11 Dec 2026 and within its dates; the LMS data model, 3 further module documents, 12 standards and the gate remain, and the plan is to be reviewed after the HLD documents. No Critical or High findings open."
+    "health_reason": "Stage 3 Solution Design in progress (55%): HLD Part01 (rev 0.9), Part01a (rev 0.8), the HLD Part02 Functional anchor (rev 0.8), the HLD Part03 Data model anchor (rev 0.8), and the EIMS, AMS and LMS functional designs and data models reviewed section by section (D-109 to D-172); final approval with the HLD set at the Stage 3 gate. Stage 3 planned 23 Nov – 11 Dec 2026 and within its dates; 4 module documents (SMS, SUP), 12 standards and the gate remain, and the plan is to be reviewed after the HLD documents. No Critical or High findings open."
   },
   "people": [
     {
@@ -584,7 +584,7 @@
           "planned_end": "2026-12-11",
           "actual_start": "2026-11-21",
           "actual_end": null,
-          "percent": 50,
+          "percent": 55,
           "source": "declared",
           "gate": {
             "criteria": [
@@ -637,7 +637,7 @@
             },
             {
               "id": "S3.3",
-              "name": "Part03 Data model (anchor, modules, SUP) – anchor all sections reviewed (D-126 to D-129); EIMS module data model all sections reviewed (D-140 to D-144); AMS module data model all sections reviewed (D-157 to D-161); LMS module data model in review (D-170, D-171); SMS, SUP not started",
+              "name": "Part03 Data model (anchor, modules, SUP) – anchor all sections reviewed (D-126 to D-129); EIMS module data model all sections reviewed (D-140 to D-144); AMS module data model all sections reviewed (D-157 to D-161); LMS module data model all sections reviewed (D-170 to D-172); SMS, SUP not started",
               "agent": null,
               "status": "In Progress",
               "date": "2026-12-04",
@@ -727,6 +727,13 @@
             {
               "id": "M3.0j",
               "name": "HLD Part02 LMS module functional design – all sections approved (D-162 to D-169)",
+              "planned": null,
+              "actual": "2026-12-04",
+              "status": "Completed"
+            },
+            {
+              "id": "M3.0k",
+              "name": "HLD Part03 LMS module data model – all sections approved (D-170 to D-172)",
               "planned": null,
               "actual": "2026-12-04",
               "status": "Completed"
@@ -2799,10 +2806,10 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part03",
-      "version": "v1.0 rev 0.7",
+      "version": "v1.0 rev 0.8",
       "status": "In Review",
       "completed": null,
-      "last_updated": "2026-12-03",
+      "last_updated": "2026-12-04",
       "path": "docs/03-hld/PMS-HLD-Part03-Datamodel.md",
       "source": "declared",
       "depends_on": [
@@ -2890,8 +2897,8 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part03",
-      "version": "v1.0 rev 0.2",
-      "status": "Draft",
+      "version": "v1.0 rev 0.3",
+      "status": "In Review",
       "completed": null,
       "last_updated": "2026-12-04",
       "path": "docs/03-hld/PMS-HLD-Part03-M3-LMS-Datamodel.md",
@@ -2903,7 +2910,7 @@
         "PMS-HLD-Part02-M3-LMS-Functional",
         "PMS-HLD-Part03-M2-AMS-Datamodel"
       ],
-      "summary": "Third module data model, in progress: LEAVE_REQUEST (18 columns, leave days computed by the database, request date and last submission time, a database rule that no two waiting or approved requests of one employee overlap, type, status, date-order and decision-field checks, no further index) reviewed (D-170, D-171); the audit list, ER diagram, volumetrics and sample data are in the last review.",
+      "summary": "Third module data model: LEAVE_REQUEST (18 columns, leave days computed by the database, request date and last submission time, a database rule that no two waiting or approved requests of one employee overlap, type, status, date-order and decision-field checks, no further index) and the list of audited fields; ER diagram, volumetrics and synthetic sample data; no new open item. All sections reviewed in three reviews (D-170 to D-172); final approval with the HLD set at the Stage 3 gate.",
       "reviewers": [
         "Rajesh Verma"
       ],
@@ -3275,6 +3282,21 @@
       "verdict": "Approved",
       "path": "docs/decisions/decision-log.md",
       "title": "HLD Part02 LMS module functional design section-by-section review (D-162 to D-169)"
+    },
+    {
+      "id": "RV-21",
+      "type": "peer",
+      "artifacts": [
+        "PMS-HLD-Part03-M3-LMS-Datamodel",
+        "PMS-HLD-Part03-Datamodel"
+      ],
+      "reviewers": [
+        "Rajesh Verma"
+      ],
+      "date": "2026-12-04",
+      "verdict": "Approved",
+      "path": "docs/decisions/decision-log.md",
+      "title": "HLD Part03 LMS module data model section-by-section review (D-170 to D-172)"
     }
   ],
   "findings": [
@@ -3994,6 +4016,17 @@
     }
   ],
   "decisions": [
+    {
+      "id": "D-172",
+      "title": "HLD Part03 LMS audit list and §4–§6 approved; all sections reviewed",
+      "date": "2026-12-04",
+      "author": "Rajesh Verma",
+      "area": "Architecture",
+      "stage": 3,
+      "summary": "Audited fields as in the attendance module, ER diagram, volumetrics, synthetic sample data, no new open item; HLD Part03 anchor rev 0.8 updated for LMS (exclusion-constraint naming, database extension); final approval at the Stage 3 gate.",
+      "path": "docs/decisions/decision-log.md",
+      "status": "Approved"
+    },
     {
       "id": "D-171",
       "title": "HLD Part03 LMS leave request approved",
@@ -5948,6 +5981,22 @@
       "actor": "Rajesh Verma",
       "kind": "human",
       "type": "session",
+      "summary": "Working session: HLD Part03 LMS module data model completed – audit list, ER diagram, volumetrics and sample data approved (D-172); HLD Part03 anchor rev 0.8; session prompts for the SMS functional design and data model prepared; next: HLD Part02 SMS.",
+      "ref": "#/stage/3"
+    },
+    {
+      "date": "2026-12-04",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "status-change",
+      "summary": "Stage 3 Solution Design 50% → 55%: HLD Part03 LMS module data model all sections approved.",
+      "ref": "#/stage/3"
+    },
+    {
+      "date": "2026-12-04",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "session",
       "summary": "Working session: HLD Part02 LMS module functional design drafted and reviewed in eight reviews (D-162 to D-169) – 9 functions, 12 APIs, 20 error codes, no events or jobs; HLD Part02 anchor rev 0.8; then the LMS data model started – sections 1–2 and the leave request approved (D-170, D-171), last review drafted.",
       "ref": "#/stage/3"
     },
@@ -7541,7 +7590,7 @@
   ],
   "next_actions": [
     {
-      "item": "Finish the LMS data model (audit list, ER diagram, volumetrics, sample data; Part03 anchor update), then the HLD Part02 SMS module functional design (salary-status batch read and salary-record responses for attendance, attendance times in salary records OI-P03-02, job-lock pattern)",
+      "item": "Draft the HLD Part02 SMS module functional design (salary-status batch read, attendance id and version in salary-record responses, idempotent event consumers, nightly reconciliation under the job lock, attendance times in salary records OI-P03-02), then the SMS data model – session prompts prepared",
       "owner": "Rajesh Verma",
       "when": "Next working session",
       "ref": "#/stage/3"
@@ -7571,7 +7620,7 @@
       "ref": "#/stage/3"
     },
     {
-      "item": "Draft HLD Part02 and Part03 per module (EIMS, AMS and LMS functional done, LMS data model in review; then SMS, SUP, D-108 order)",
+      "item": "Draft HLD Part02 and Part03 per module (EIMS, AMS and LMS done; then SMS, SUP, D-108 order)",
       "owner": "Rajesh Verma",
       "when": "Stage 3, by 11 Dec 2026",
       "ref": "#/stage/3"
@@ -8523,7 +8572,7 @@
       "ext": ".md",
       "size": 138891,
       "created": "2026-11-15",
-      "last_updated": "2026-12-03",
+      "last_updated": "2026-12-04",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -8829,9 +8878,9 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 41155,
+      "size": 42154,
       "created": "2026-11-23",
-      "last_updated": "2026-12-03",
+      "last_updated": "2026-12-04",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -8913,7 +8962,7 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 15281,
+      "size": 24084,
       "created": "2026-12-04",
       "last_updated": "2026-12-04",
       "last_author": "cp-rajeshverma",
@@ -8927,84 +8976,49 @@
     {
       "entity": "stage",
       "id": "S3",
-      "change": "HLD Part02 LMS module document all sections approved",
-      "from": "In Progress · 45%",
-      "to": "In Progress · 50%"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part02-M3-LMS-Functional",
-      "change": "Drafted and reviewed section by section (D-162 to D-169); final approval at the Stage 3 gate",
-      "from": "Planned",
-      "to": "In Review · v1.0 rev 0.8"
+      "change": "HLD Part03 LMS module data model all sections approved",
+      "from": "In Progress · 50%",
+      "to": "In Progress · 55%"
     },
     {
       "entity": "artifact",
       "id": "PMS-HLD-Part03-M3-LMS-Datamodel",
-      "change": "Started; sections 1–2 and the leave request approved (D-170, D-171)",
-      "from": "Planned",
-      "to": "Draft · v1.0 rev 0.2"
+      "change": "Last review approved; all sections reviewed (D-170 to D-172); final approval at the Stage 3 gate",
+      "from": "Draft · v1.0 rev 0.2",
+      "to": "In Review · v1.0 rev 0.3"
     },
     {
       "entity": "artifact",
-      "id": "PMS-HLD-Part02-Functional",
-      "change": "LMS document status, function status, error codes and APIs (D-169)",
+      "id": "PMS-HLD-Part03-Datamodel",
+      "change": "LMS document and entity status, exclusion-constraint naming, database extension, items row (D-172)",
       "from": "v1.0 rev 0.7",
       "to": "v1.0 rev 0.8"
     },
     {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part02-M1..M4-Functional",
-      "change": "Planned placeholder now covers SMS",
-      "from": "Planned",
-      "to": "Planned"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part03-M1..M4-Datamodel",
-      "change": "Planned placeholder now covers SMS",
-      "from": "Planned",
-      "to": "Planned"
-    },
-    {
-      "entity": "step",
-      "id": "S3.2",
-      "change": "LMS module document reviewed; SMS, SUP not started",
-      "from": "In Progress",
-      "to": "In Progress"
-    },
-    {
       "entity": "step",
       "id": "S3.3",
-      "change": "LMS module data model in review",
+      "change": "LMS module data model reviewed; SMS, SUP not started",
       "from": "In Progress",
       "to": "In Progress"
     },
     {
       "entity": "milestone",
-      "id": "M3.0j",
-      "change": "HLD Part02 LMS module functional design – all sections approved",
+      "id": "M3.0k",
+      "change": "HLD Part03 LMS module data model – all sections approved",
       "from": "Not Started",
       "to": "Completed"
     },
     {
-      "entity": "finding",
-      "id": "OI-P02M3-01",
-      "change": "Opened (Low, set consistency check)",
-      "from": null,
-      "to": "Open"
-    },
-    {
       "entity": "review",
-      "id": "RV-20",
-      "change": "HLD Part02 LMS review recorded",
+      "id": "RV-21",
+      "change": "HLD Part03 LMS review recorded",
       "from": null,
       "to": "Approved"
     },
     {
       "entity": "decision",
-      "id": "D-162 to D-171",
-      "change": "10 decisions added",
+      "id": "D-172",
+      "change": "Decision added",
       "from": null,
       "to": "Approved"
     }
@@ -9032,8 +9046,7 @@
       "Decision D-145 and one commit name the delivery framework; shown with neutral wording in this customer-facing view.",
       "The HLD Part02 anchor §2.2 lists the AMS functional design at rev 0.10 while the document is at rev 0.11 (audit correction, D-160) – as for EIMS, to be aligned at the HLD set consistency check.",
       "The planned module placeholders 'HLD Part02 module functional' and 'HLD Part03 module data models' now cover SMS only.",
-      "The HLD Part02 anchor requirement-coverage rows and cross-module flow step tables still show the AMS and LMS module documents as planned – to be aligned at the HLD set consistency check.",
-      "The last review of the LMS data model is drafted but not yet approved; it is reflected once committed."
+      "The HLD Part02 anchor requirement-coverage rows and cross-module flow step tables still show the AMS and LMS module documents as planned – to be aligned at the HLD set consistency check."
     ]
   }
 }

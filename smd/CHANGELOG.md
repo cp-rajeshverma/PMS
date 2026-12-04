@@ -1,5 +1,14 @@
 # SMD changelog
 
+## 2026-12-04 16:50 IST – refresh (HLD Part03 LMS module data model all sections approved)
+
+- Refreshed from commit `93741e1` (3 commits since `364e41c`: `6b474f8` to `93741e1`); clean working tree.
+- **Stage 3 Solution Design In Progress, 50% → 55%**: PMS-HLD-Part03-M3-LMS-Datamodel, the third module data model, completed in three reviews (D-170 to D-172), v1.0 rev 0.3 – leave request with leave days computed by the database and a database rule against overlapping requests, audited fields, ER diagram, volumetrics and sample data. HLD Part03 anchor rev 0.8. Step S3.3 In Progress (SMS, SUP not started); milestone M3.0k completed. Session prompts for the SMS functional design and data model prepared.
+- Health **Green** (unchanged): no Critical or High findings open; Stage 3 within its planned dates (to 11 Dec 2026); 4 module documents (SMS, SUP), 12 standards and the gate remain – the plan is to be reviewed after the HLD documents.
+- Findings: none opened or closed. New review RV-21.
+- Data: 60 artifacts (46 approved, 10 in review), 178 decisions / ADRs (+1), 52 open items / findings (25 open), 21 reviews (+RV-21), 8 risks, 96 linked repository files.
+- Warnings: the HLD Part02 anchor coverage rows and flow step tables still show the AMS and LMS documents as planned – set consistency check; Stage 7 step S7.2 still names the former cloud target.
+
 ## 2026-12-04 01:50 IST – refresh (HLD Part02 LMS module document all sections approved)
 
 - Refreshed from commit `d0246b9` (12 commits since `ca65aaa`: `563b162` to `d0246b9`, including the previous dashboard refresh); the working tree holds the drafted last review of the LMS data model, not yet approved and not reflected.
