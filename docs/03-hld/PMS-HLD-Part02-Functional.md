@@ -20,6 +20,7 @@ Date: November 2026
 | 1.0 | 0.6 | 23-Nov-2026 | Rajesh Verma | From PMS-HLD-Part02-M1-EIMS v1.0 rev 0.10 (D-130 to D-139): §2.2 EIMS document status; §4 design status and sections of EIMS0010 to EIMS0200; §6.3 EIMS error-code row; §7.1 EIMS API ids and endpoints – API-EIMS-01 to 28 (INT-07 split into card and approval items); §10.1 OI-P02-01 settled for EIMS, UM side with PMS-HLD-Part02-M5-SUP |
 | 1.0 | 0.7 | 03-Dec-2026 | Rajesh Verma | From PMS-HLD-Part02-M2-AMS v1.0 rev 0.10 (D-147 to D-156): §2.2 AMS document status; §4 design status and sections of AMS0010 to AMS0130; §6.1 keyset paging of the reconciliation read API-AMS-11; §6.2 event schemas v1; §6.3 AMS error-code row; §7.1 AMS API ids and endpoints API-AMS-01 to 15, notes on the LMS INT-06 leave-dates read and the SMS INT-10 batch read; §7.2 payload note; §10.1 OI-P02-02 settled by a re-check at approval, with XF-06 and XF-07 failure handling and the §9 rows of BR-CMN-10 and INT-06 aligned |
 | 1.0 | 0.8 | 04-Dec-2026 | Rajesh Verma | From PMS-HLD-Part02-M3-LMS v1.0 rev 0.8 (D-162 to D-169): §2.2 LMS document status; §4 design status and sections of LMS0010 to LMS0090 (LMS0050 references INT-03, INT-04, INT-06; LMS0070 renamed "Provide leave dates in a range for AMS"); §5.7 LMS re-check of the date of joining at approval; §6.3 LMS error-code row; §7.1 LMS API ids and endpoints API-LMS-01 to 12 replacing the three planned rows; §10.1 OI-P02-02 LMS side designed |
+| 1.0 | 0.9 | 04-Dec-2026 | Rajesh Verma | From PMS-HLD-Part02-M4-SMS v1.0 rev 0.9 (D-173 to D-181): §2.2 SMS document status; §4 design status and sections of SMS0010 to SMS0120; §6.3 SMS error-code row; §7.1 SMS API ids and endpoints API-SMS-01 to 09, INT-10 as API-SMS-07 (SMS0070 has no SMS API, it calls API-AMS-10); §7.2 and §7.3 unchanged (consumers and JOB-CMN-01 as listed) |
 
 ### 1.2 Review and approval
 
@@ -61,7 +62,7 @@ Reading rules:
 | EIMS | PMS-HLD-Part02-M1-EIMS-Functional | EIMS service (/eims) | v1.0 rev 0.10 | In review – all sections reviewed (D-130 to D-139); final approval at the Stage 3 gate |
 | AMS | PMS-HLD-Part02-M2-AMS-Functional | AMS service (/ams) | v1.0 rev 0.10 | In review – all sections reviewed (D-147 to D-156); final approval at the Stage 3 gate |
 | LMS | PMS-HLD-Part02-M3-LMS-Functional | LMS service (/lms) | v1.0 rev 0.8 | In review – all sections reviewed (D-162 to D-169); final approval at the Stage 3 gate |
-| SMS | PMS-HLD-Part02-M4-SMS-Functional | SMS service (/sms), incl. JOB-CMN-01 | – | Not started |
+| SMS | PMS-HLD-Part02-M4-SMS-Functional | SMS service (/sms), incl. JOB-CMN-01 | v1.0 rev 0.9 | In review – all sections reviewed (D-173 to D-181); final approval at the Stage 3 gate |
 | SUP (UM, AUTH, ADM) | PMS-HLD-Part02-M5-SUP-Functional | Identity provider, API gateway, shell; audit and activity log in every service | – | Not started |
 
 The shell (layout, menu, dashboard, approvals inbox) has no module document of its own: its composition is designed in this anchor (§5 XF-05, §6.5), and each module document designs the tiles, to-do items and inbox items its module supplies (BRD §5.3).
@@ -173,18 +174,18 @@ One function is one user action on a screen or one system process (D-122); ids `
 | LMS0070 | Provide leave dates in a range for AMS (INT-06) | LMS | API | – | POC | Approved | PMS-HLD-Part02-M3-LMS §3.2.7 |
 | LMS0080 | Check leave before a new date of joining (INT-09) | LMS | API | – | POC | Approved | PMS-HLD-Part02-M3-LMS §3.2.8 |
 | LMS0090 | Supply LMS dashboard tiles, to-do items and inbox items (INT-07) | LMS | API | SCR-SH-03, SCR-SH-04 | POC | Approved | PMS-HLD-Part02-M3-LMS §3.2.9 |
-| SMS0010 | View my salary – period, tiles, records, voided toggle, total (FR-SMS-001 to 006, 012 to 014) | SMS | Screen | SCR-SMS-01 | POC | Not started | PMS-HLD-Part02-M4-SMS (planned) |
-| SMS0020 | Accept salary records, one or several (FR-SMS-007, 008, 011) | SMS | Screen | SCR-SMS-01 | POC | Not started | PMS-HLD-Part02-M4-SMS (planned) |
-| SMS0030 | Dispute a salary record with a remark (FR-SMS-009 to 011) | SMS | Screen | SCR-SMS-01 | POC | Not started | PMS-HLD-Part02-M4-SMS (planned) |
-| SMS0040 | View team salary – needs action, all records, team totals (FR-SMS-020, 021, 023, 027 to 029) | SMS | Screen | SCR-SMS-02 | POC | Not started | PMS-HLD-Part02-M4-SMS (planned) |
-| SMS0050 | Approve generated salary records, one or several (FR-SMS-022, 024) | SMS | Screen | SCR-SMS-02, SCR-SH-04 | POC | Not started | PMS-HLD-Part02-M4-SMS (planned) |
-| SMS0060 | Close a dispute with Keep as is (FR-SMS-025) | SMS | Screen | SCR-SMS-02, SCR-SH-04 | POC | Not started | PMS-HLD-Part02-M4-SMS (planned) |
-| SMS0070 | Start a reopen from a disputed salary record – dialog calling AMS0080 (FR-SMS-026) | SMS | Screen | SCR-SMS-02, SCR-SH-04 | POC | Not started | PMS-HLD-Part02-M4-SMS (planned) |
-| SMS0080 | Generate a salary record on attendance approved (FR-SMS-040, 041; INT-01, INT-05) | SMS | Backend process (event) | – | POC | Not started | PMS-HLD-Part02-M4-SMS (planned) |
-| SMS0090 | Void the salary record on attendance reopened (FR-SMS-042; INT-02) | SMS | Backend process (event) | – | POC | Not started | PMS-HLD-Part02-M4-SMS (planned) |
-| SMS0100 | Nightly salary reconciliation (FR-SMS-043 to 045; JOB-CMN-01) | SMS | Backend job | – | POC | Not started | PMS-HLD-Part02-M4-SMS (planned) |
-| SMS0110 | Provide salary status for approved attendance (FR-SMS-046; INT-10) | SMS | API | – | POC | Not started | PMS-HLD-Part02-M4-SMS (planned) |
-| SMS0120 | Supply SMS dashboard tiles, to-do items, inbox items and last reconciliation run (INT-07) | SMS | API | SCR-SH-03, SCR-SH-04 | POC | Not started | PMS-HLD-Part02-M4-SMS (planned) |
+| SMS0010 | View my salary – period, tiles, records, voided toggle, total (FR-SMS-001 to 006, 012 to 014) | SMS | Screen | SCR-SMS-01 | POC | Approved | PMS-HLD-Part02-M4-SMS §3.2.1 |
+| SMS0020 | Accept salary records, one or several (FR-SMS-007, 008, 011) | SMS | Screen | SCR-SMS-01 | POC | Approved | PMS-HLD-Part02-M4-SMS §3.2.2 |
+| SMS0030 | Dispute a salary record with a remark (FR-SMS-009 to 011) | SMS | Screen | SCR-SMS-01 | POC | Approved | PMS-HLD-Part02-M4-SMS §3.2.3 |
+| SMS0040 | View team salary – needs action, all records, team totals (FR-SMS-020, 021, 023, 027 to 029) | SMS | Screen | SCR-SMS-02 | POC | Approved | PMS-HLD-Part02-M4-SMS §3.2.4 |
+| SMS0050 | Approve generated salary records, one or several (FR-SMS-022, 024) | SMS | Screen | SCR-SMS-02, SCR-SH-04 | POC | Approved | PMS-HLD-Part02-M4-SMS §3.2.5 |
+| SMS0060 | Close a dispute with Keep as is (FR-SMS-025) | SMS | Screen | SCR-SMS-02, SCR-SH-04 | POC | Approved | PMS-HLD-Part02-M4-SMS §3.2.6 |
+| SMS0070 | Start a reopen from a disputed salary record – dialog calling AMS0080 (FR-SMS-026) | SMS | Screen | SCR-SMS-02, SCR-SH-04 | POC | Approved | PMS-HLD-Part02-M4-SMS §3.2.7 |
+| SMS0080 | Generate a salary record on attendance approved (FR-SMS-040, 041; INT-01, INT-05) | SMS | Backend process (event) | – | POC | Approved | PMS-HLD-Part02-M4-SMS §3.2.8 |
+| SMS0090 | Void the salary record on attendance reopened (FR-SMS-042; INT-02) | SMS | Backend process (event) | – | POC | Approved | PMS-HLD-Part02-M4-SMS §3.2.9 |
+| SMS0100 | Nightly salary reconciliation (FR-SMS-043 to 045; JOB-CMN-01) | SMS | Backend job | – | POC | Approved | PMS-HLD-Part02-M4-SMS §3.2.10 |
+| SMS0110 | Provide salary status for approved attendance (FR-SMS-046; INT-10) | SMS | API | – | POC | Approved | PMS-HLD-Part02-M4-SMS §3.2.11 |
+| SMS0120 | Supply SMS dashboard tiles, to-do items, inbox items and last reconciliation run (INT-07) | SMS | API | SCR-SH-03, SCR-SH-04 | POC | Approved | PMS-HLD-Part02-M4-SMS §3.2.12 |
 | UM0010 | Create the user account at onboarding (FR-UM-001, 002; INT-08) | SUP (UM) | Backend process | – | POC | Not started | PMS-HLD-Part02-M5-SUP (planned) |
 | UM0020 | Set up the PMS Administrator account at installation (FR-UM-004, 005) | SUP (UM) | Configuration | – | POC | Not started | PMS-HLD-Part02-M5-SUP (planned) |
 | UM0030 | Replace the password with a temporary one, clear the lock and end sessions (FR-UM-006) | SUP (UM) | Backend process | – | POC | Not started | PMS-HLD-Part02-M5-SUP (planned) |
@@ -679,7 +680,7 @@ Every error response uses problem details (RFC 9457) with three PMS fields:
 | EIMS | EIMS-VAL-001 to 015, EIMS-BUS-001 to 007, EIMS-CON-001, EIMS-ACC-001, 002, EIMS-SYS-001 to 003 | PMS-HLD-Part02-M1-EIMS §4.5 |
 | AMS | AMS-VAL-001 to 013, AMS-BUS-001 to 004, AMS-CON-001, AMS-ACC-001, 002, AMS-SYS-001 to 004 | PMS-HLD-Part02-M2-AMS §4.5 |
 | LMS | LMS-VAL-001 to 010, LMS-BUS-001 to 004, LMS-CON-001, LMS-ACC-001, 002, LMS-SYS-001 to 003 | PMS-HLD-Part02-M3-LMS §4.5 |
-| SMS | SMS-… | PMS-HLD-Part02-M4-SMS (planned) |
+| SMS | SMS-VAL-001 to 004, SMS-BUS-001, 002, SMS-CON-001, SMS-ACC-001, 002, SMS-SYS-001, 002 | PMS-HLD-Part02-M4-SMS §4.5 |
 | API gateway | GW-… (session expired, CSRF token missing, rate limit, downstream unavailable) | PMS-HLD-Part02-M5-SUP (planned) |
 | Shell | SH-… (client-side errors, e.g. a card that cannot load) | This anchor §6.5 |
 
@@ -803,8 +804,15 @@ API ids `API-<MOD>-nn` and endpoints are assigned in the module documents (§6.1
 | API-LMS-10 | Leave before a date of joining (INT-09) | LMS | GET /api/lms/v1/internal/employees/{employeeId}/leave-before | Service token (EIMS) | Yes (read) | LMS0080 |
 | API-LMS-11 | LMS dashboard card (INT-07) | LMS | GET /api/lms/v1/dashboard-card | Employee, Manager, Admin | Yes (read) | LMS0090 |
 | API-LMS-12 | LMS approval items (INT-07) | LMS | GET /api/lms/v1/approval-items (paged) | Manager, Admin | Yes (read) | LMS0090 |
-| API-SMS-nn (planned) | Salary status for approved attendance (INT-10): batch of up to 100 attendance ids, status per id (PMS-HLD-Part02-M2-AMS, D-150, D-152) | SMS | GET /api/sms/v1/… – Module document (planned) | User token relayed (AMS) | Yes (read) | SMS0110 |
-| API-SMS-nn (planned) | SMS dashboard card, inbox items and last reconciliation (INT-07) | SMS | GET /api/sms/v1/… – Module document (planned) | Employee, Manager, Admin | Yes (read) | SMS0120 |
+| API-SMS-01 | Get my salary | SMS | GET /api/sms/v1/my-salary (paged) | Employee, Manager (own) | Yes (read) | SMS0010 |
+| API-SMS-02 | Accept salary records (1 to 100, one transaction each) | SMS | POST /api/sms/v1/salary-records/accept | Employee, Manager (own) | No (version check) | SMS0020 |
+| API-SMS-03 | Dispute salary record | SMS | POST /api/sms/v1/salary-records/{id}/dispute | Employee, Manager (own) | No (version check) | SMS0030 |
+| API-SMS-04 | Get team salary (Needs action, All records, team totals) | SMS | GET /api/sms/v1/team-salary (paged) | Manager, Admin | Yes (read) | SMS0040 |
+| API-SMS-05 | Approve salary records (1 to 100, one transaction each) | SMS | POST /api/sms/v1/salary-records/approve | Manager, Admin | No (version check) | SMS0050 |
+| API-SMS-06 | Keep salary record as is | SMS | POST /api/sms/v1/salary-records/{id}/keep-as-is | Manager, Admin | No (version check) | SMS0060 |
+| API-SMS-07 | Salary status for approved attendance (INT-10): 1 to 100 attendance ids, status per id, NONE or NOT_IN_SCOPE from the SMS scope check (D-150, D-152, D-173) | SMS | GET /api/sms/v1/salary-status?attendanceIds= | Manager, Admin – user token relayed by AMS | Yes (read) | SMS0110 |
+| API-SMS-08 | SMS dashboard card with the Admin last reconciliation run (INT-07) | SMS | GET /api/sms/v1/dashboard-card | Employee, Manager, Admin | Yes (read) | SMS0120 |
+| API-SMS-09 | SMS approval items (INT-07) | SMS | GET /api/sms/v1/approval-items (paged) | Manager, Admin | Yes (read) | SMS0120 |
 | – | Identity provider admin API (INT-08) | SUP (UM) | Identity provider admin interface – PMS-HLD-Part02-M5-SUP (planned) | Service account (EIMS) | Keyed by Employee Id | UM0010 to UM0050 |
 
 ### 7.2 Event inventory

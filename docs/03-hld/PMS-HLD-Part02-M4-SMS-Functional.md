@@ -20,13 +20,14 @@ Date: December 2026
 | 1.0 | 0.6 | 04-Dec-2026 | Rajesh Verma | §3.2.8 SMS0080 generate and §3.2.9 SMS0090 void drafted: idempotent competing consumers of the v1 events – schema check with invalid or unknown-version events straight to the dead-letter queue, pre-check of event id and version, rate read through API-EIMS-26 before any lock (SMS0080), one transaction under the applied-version row lock with re-check, copied values and attendance version, void with the reopen remarks and date, version stored without a record; redelivery 5 times then dead-letter and alert (D-178) |
 | 1.0 | 0.7 | 04-Dec-2026 | Rajesh Verma | §3.2.10 SMS0100 nightly reconciliation drafted: JOB-CMN-01 under the 15-minute JOB_LOCK (sms) lease, API-AMS-11 keyset pages of 100 merged with the non-voided records by attendance-id range, missing records created under the applied-version lock with the version read, stale records voided only if created before the run start with an unchanged applied version, mismatch kinds incl. VERSION_DIFFERS, 3 retries then FAILED with an alert, 90-day processed-event clean-up, run and mismatch rows (D-179) |
 | 1.0 | 0.8 | 04-Dec-2026 | Rajesh Verma | §3.2.11 SMS0110 and §3.2.12 SMS0120 drafted: API-SMS-07 salary status of 1 to 100 attendance ids with the relayed user token and the SMS scope check (NONE, NOT_IN_SCOPE), API-SMS-08 role-shaped Salary card (earnings this month, to-review summary, waiting count, Admin last finished run; the Employee card never calls EIMS), API-SMS-09 approval items with disputes first then oldest, attendanceId and attendanceVersion; all 12 functions drafted (D-180) |
+| 1.0 | 0.9 | 04-Dec-2026 | Rajesh Verma | §4 (NFR summary, API inventory API-SMS-01 to 09, consumed events, JOB-CMN-01, error catalogue of 11 codes) and §5 (future scope, open item OI-P02M4-01, items brought forward (a) to (d) and OI-P03-02, requirements handed to PMS-HLD-Part03-M4-SMS) drafted; all sections reviewed (D-181) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176); §3.2.5–§3.2.7 SMS0050–SMS0070 approved (D-177); §3.2.8–§3.2.9 SMS0080–SMS0090 approved (D-178); §3.2.10 SMS0100 approved (D-179); §3.2.11–§3.2.12 SMS0110–SMS0120 approved (D-180) |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176); §3.2.5–§3.2.7 SMS0050–SMS0070 approved (D-177); §3.2.8–§3.2.9 SMS0080–SMS0090 approved (D-178); §3.2.10 SMS0100 approved (D-179); §3.2.11–§3.2.12 SMS0110–SMS0120 approved (D-180) |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176); §3.2.5–§3.2.7 SMS0050–SMS0070 approved (D-177); §3.2.8–§3.2.9 SMS0080–SMS0090 approved (D-178); §3.2.10 SMS0100 approved (D-179); §3.2.11–§3.2.12 SMS0110–SMS0120 approved (D-180); §4–§5 approved, all sections reviewed (D-181) – final approval with the HLD set at the Stage 3 gate |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176); §3.2.5–§3.2.7 SMS0050–SMS0070 approved (D-177); §3.2.8–§3.2.9 SMS0080–SMS0090 approved (D-178); §3.2.10 SMS0100 approved (D-179); §3.2.11–§3.2.12 SMS0110–SMS0120 approved (D-180); §4–§5 approved, all sections reviewed (D-181) – final approval with the HLD set at the Stage 3 gate |
 | Business analyst | | | |
 | Dev lead | | | |
 
@@ -2505,10 +2506,105 @@ Only what is not already in the UX summaries:
 
 1. None.
 
-## 4. Module summaries
+## 4. NFR summary & inventories
 
-Drafted in R9.
+### 4.1 NFR summary
+
+NFR detail is kept out of each function's design description; functions reference an NFR id, and the authoritative value lives in the BRD (anchor §8; PMS-BRD-M4-SMS §13 adds no module NFR) and PMS-HLD-Part01 §14 and §16.3.
+
+| Seq | NFR id | Category | Requirement | Design approach | Applicable function(s) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | NFR-01 | Performance | Page p95 ≤ 2 s, service p95 ≤ 500 ms at 25 users; salary record within 1 minute of approval; reconciliation run under 5 minutes | One read per screen or card (D-174, D-176, D-180); approvees read once per request; INT-10 batched per 100 ids (D-150); consumers on a durable subscription with competing instances, rate read before any lock (D-178); reconciliation in keyset pages of 100 with one sms range read per page (D-179) | SMS0010, SMS0040, SMS0080, SMS0100, SMS0110, SMS0120 |
+| 2 | NFR-02 | Availability | 99 % in business hours; one module down does not stop the others | Salary screens never depend on AMS (values copied at generation, D-173); EIMS down only hides the rate on My salary (D-174), leaves the dispute standing (D-175), refuses team reads and decisions that need the scope, fails only the Manager or Admin Salary card (D-180); undelivered events redelivered, dead-lettered and repaired by the reconciliation (D-178, D-179) | All |
+| 3 | NFR-03 | Security | Role and data scope on every request | Owner from the token for own records (D-174, D-175); approvees from EIMS for every team read and decision (D-176, D-177); INT-10 scope-checked by SMS, NOT_IN_SCOPE (D-173, D-180); neutral 404 for every miss; rate read with the service token only for the token's own Employee Id (D-174); consume right on the SMS subscription only; rate and amounts never logged | All |
+| 4 | NFR-04 | Usability and accessibility | Consistent layout, WCAG 2.1 AA, desktop 1366 px | Shared design system and shell conventions (anchor §6.5); BRD and UX messages; per-item bulk results; notes as separate texts; voided rows marked by text as well as style | SMS0010 to SMS0070, SMS0120 |
+| 5 | NFR-05 | Auditability | Who created, changed and approved every record; void reasons, remarks and explanations kept | Audit entry per changed field and status in the same transaction; event actor or SYSTEM for system changes (D-173); latest remark and explanation on the record, earlier rounds in the audit (D-175); void reason and date on the record (D-178, D-179); run and mismatch log (D-179) | SMS0020, SMS0030, SMS0050, SMS0060, SMS0080 to SMS0100 |
+| 6 | NFR-06 | Data integrity | Exactly one non-voided salary record per approved attendance; amounts to 2 decimals; no lost updates | Version on every command; database rule of at most one non-voided record per attendance (handed to PMS-HLD-Part03-M4-SMS); event id and ordering rule under the per-attendance row lock (D-178); reconciliation with a race guard (D-179); amounts rounded half up once at generation (BR-SMS-05) | SMS0020 to SMS0060, SMS0080 to SMS0100 |
+| 7 | NFR-07 | Scalability | Each module scales on its own | Stateless SMS service; competing consumers on one subscription; one reconciliation run under a lease (D-160, D-179); no in-memory copies (D-147) | All |
+| 8 | NFR-08 | Maintainability | Technology-neutral, contract per module | OpenAPI contract `sms-v1` with API-SMS-01 to 09; event schemas v1 in `contracts/events`; gateway, broker and identity provider named by role | All |
+| 9 | NFR-09 | Logging and observability | One flow reference per action across modules | Named activity-log steps per function; flow reference of the event or the run carried into every SMS log record; alerts for dead-lettered events and failed runs (Part01 §10.7) | All |
+
+### 4.2 API inventory
+
+Roll-up of the per-function API tables (§3.2.n.5.5); the API id is the key. Base path `/api/sms/v1`.
+
+| API id | API name | Purpose | Method & endpoint | Request (key fields) | Roles | Idempotent | Function |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| API-SMS-01 | Get my salary | Tiles and total for a period and one page of own records, with the current rate | GET /my-salary | from, to, showVoided, page, size | Employee, Manager (own) | Yes (read) | SMS0010 |
+| API-SMS-02 | Accept salary records | Accept 1 to 100 own Manager Approved records, one transaction per record | POST /salary-records/accept | items[]: id, version | Employee, Manager (own) | No (version check) | SMS0020 |
+| API-SMS-03 | Dispute salary record | Dispute one own Manager Approved record with a remark | POST /salary-records/{id}/dispute | remark, version | Employee, Manager (own) | No (version check) | SMS0030 |
+| API-SMS-04 | Get team salary | Needs action or All records of the approvees with the Needs action count and team totals | GET /team-salary | view, employeeId, from, to, showVoided, page, size | Manager, Admin | Yes (read) | SMS0040 |
+| API-SMS-05 | Approve salary records | Approve 1 to 100 Generated records of the approvees, one transaction per record | POST /salary-records/approve | items[]: id, version | Manager, Admin | No (version check) | SMS0050 |
+| API-SMS-06 | Keep salary record as is | Close the dispute of one record with an explanation | POST /salary-records/{id}/keep-as-is | explanation, version | Manager, Admin | No (version check) | SMS0060 |
+| API-SMS-07 | Get salary status (INT-10) | Status of up to 100 attendance ids for the caller's approvees | GET /salary-status | attendanceIds | Manager, Admin (user token relayed by AMS) | Yes (read) | SMS0110 |
+| API-SMS-08 | Get SMS dashboard card (INT-07) | Role-shaped Salary card | GET /dashboard-card | – | Employee, Manager, Admin | Yes (read) | SMS0120 |
+| API-SMS-09 | Get salary approval items (INT-07) | Generated and Disputed records of the approvees for the inbox | GET /approval-items | page, size | Manager, Admin | Yes (read) | SMS0120 |
+
+SMS0070 has no SMS API: the SMS frontend calls API-AMS-10 (D-177). Calls SMS makes: API-EIMS-24 and 25 (INT-04, relayed user token); API-EIMS-26 (INT-05, SMS service token – for generation and for the caller's own current rate, D-174); API-AMS-11 (reconciliation, service token, keyset pages of 100). Resilience defaults (timeouts, retries, circuit breaker) per Part01 §8.5.
+
+### 4.3 Event inventory
+
+SMS publishes no events. It consumes:
+
+| Event (INT id), version | Producer | Subscription | Consumer function | Handling |
+| --- | --- | --- | --- | --- |
+| `ams.attendance.approved` (INT-01), v1 | AMS (AMS0060 via outbox, AMS0090) | SMS durable subscription on the attendance events topic; dead-letter queue | SMS0080 | Schema check (invalid to dead-letter at once), event id and ordering rule, rate read, one transaction; 5 redeliveries then dead-letter and alert (D-178) |
+| `ams.attendance.reopened` (INT-02), v1 | AMS (AMS0080 via outbox, AMS0090) | As above | SMS0090 | As above without a remote call; void, version stored without a record (D-178) |
+
+### 4.4 Scheduled job inventory
+
+| Job id | Name | Schedule | Function | Lock | Steps |
+| --- | --- | --- | --- | --- | --- |
+| JOB-CMN-01 | Nightly salary reconciliation | Daily 01:00 IST | SMS0100 | JOB_LOCK (sms) row JOB-CMN-01, 15-minute lease renewed every minute (D-160, D-179) | Read API-AMS-11 in pages of 100; create missing, void stale (race guard), log mismatches; delete processed events older than 90 days; close the run; alert on FAILED |
+
+### 4.5 Error code catalogue
+
+Problem details per anchor §6.3; every VAL and BUS code names the BRD rule it enforces. Within bulk accept and approve (API-SMS-02, 05) the codes appear per item inside a 200 response. Consumer and job outcomes are activity-log outcomes, not error codes (§3.2.8 to §3.2.10).
+
+| Error code | HTTP status | Meaning | Message |
+| --- | --- | --- | --- |
+| SMS-VAL-001 | 400 | Input format, paging, filter or item-list error (anchor §6.1) | Generic validation message |
+| SMS-VAL-002 | 400 | From after To (VR-SMS-03) | "From must be on or before To." |
+| SMS-VAL-003 | 400 | Dispute remark blank or over 500 characters (VR-SMS-01, BR-CMN-03) | "Please describe what is wrong (up to 500 characters)." |
+| SMS-VAL-004 | 400 | Keep as is explanation blank or over 500 characters (VR-SMS-02, BR-CMN-03) | "Please give an explanation (up to 500 characters)." |
+| SMS-BUS-001 | 422 | Status does not allow the action (VR-SMS-04, BR-SMS-06, 07) | "This action is not possible in the record's current status. Refresh to see the latest." |
+| SMS-BUS-002 | 422 | Attendance no longer Approved at approve (VR-SMS-04, FR-SMS-024, D-177) | "The attendance for this day is no longer approved. Refresh to see the latest." (wording OI-P02M4-01) |
+| SMS-CON-001 | 409 | Changed by someone else (FR-CMN-014) | "This item was changed by someone else. Refresh to see the latest." |
+| SMS-ACC-001 | 404 | Record missing or outside the data scope (FR-UM-015, D-99) | "You don't have access to this page." |
+| SMS-ACC-002 | 403 | Route not allowed for the role (BRD §4.2) | "You don't have access to this page." |
+| SMS-SYS-001 | 500 | Unexpected error | Generic message with "Reference: <flow reference>" |
+| SMS-SYS-002 | 503 | EIMS unavailable where the scope is needed | Generic message with Retry and "Reference: <flow reference>" |
 
 ## 5. Appendix
 
-Drafted in R9.
+### 5.1 Future scope (not designed in this phase)
+
+| Area | Requirement ref | Note |
+| --- | --- | --- |
+| Payroll | PMS-BRD-M4-SMS §17.1 | Pay periods, payslips, deductions and payment runs |
+| Rates | D-90, BR-CMN-13 | Rate history and retroactive rate changes |
+| Reconciliation | BRD §11 | Manual run and repair of logged mismatches |
+| Dead-letter | OI-P01a-07 | Inspection and replay procedure (docs/04-standards/api-and-integration) |
+| Caching | OI-P03-03, D-147 | In-memory copies of EIMS data only if load tests miss NFR-01 (new decision) |
+| Notifications | C-05, D-57 | Email notifications (NM, Phase 2); in-app items only in the POC |
+
+### 5.2 Open items
+
+| Id | Question | Owner | Status |
+| --- | --- | --- | --- |
+| OI-P02M4-01 | Message wording missing in the BRD and UX for: "Rate not available" (D-174), "Dispute sent to your manager." when the approver name cannot be read (D-175), SMS-BUS-002 attendance no longer approved (D-177), "Reopen sent – updating" (D-177) and the reconciliation void reason (D-179) | Product owner – set consistency check | Open |
+
+### 5.3 Items brought forward
+
+Not in the template; records how this document settled the items handed over by the prompt of this document (as in the EIMS, AMS and LMS documents).
+
+| Item | Source | Outcome in this document |
+| --- | --- | --- |
+| (a) SMS0110 – INT-10 as one batched salary-status read | PMS-HLD-Part02-M2-AMS §5.3; D-122, D-150, D-152 | Settled (D-173, D-180): [API-SMS-07 : GET /api/sms/v1/salary-status], 1 to 100 attendance ids, relayed user token, status per id with record id and attendance version, NONE, NOT_IN_SCOPE from the SMS scope check; anchor §7.1 INT-10 row updated (rev 0.9) |
+| (b) attendanceId and attendanceVersion in salary-record responses | PMS-HLD-Part02-M2-AMS §5.3; D-152 | Settled (D-173, D-176, D-180): API-SMS-04 rows and API-SMS-09 items carry both, the version from ATTENDANCE_APPLIED_VERSION; the SMS0070 dialog passes them to API-AMS-10 (D-177) |
+| (c) SMS0080 and SMS0090 as idempotent competing consumers of the v1 events with the ordering rule; rate before acknowledging | PMS-HLD-Part02-M2-AMS §5.3; anchor §6.2; D-122, D-153 | Settled (D-173, D-178): schema check with invalid events to the dead-letter queue at once, pre-check, rate read before any lock, one transaction under the applied-version row lock with re-check; 5 redeliveries, dead-letter, alert |
+| (d) SMS0100 – JOB-CMN-01 under the SMS JOB_LOCK reading API-AMS-11, processed-event clean-up, run log | PMS-HLD-Part02-M2-AMS §5.3; D-128, D-154, D-160 | Settled (D-173, D-179): 15-minute lease, pages of 100 (API-AMS-11 maximum), merge by id range, create and void with a race guard, four mismatch kinds, 3 retries then FAILED with an alert, 90-day clean-up |
+| OI-P03-02 – attendance from and to time on salary screens (functional side) | Part03 anchor §9.1 | Settled (D-173): copied into the salary record at generation, from the approved event (D-147) or the API-AMS-11 row; never read from AMS at view time; columns in PMS-HLD-Part03-M4-SMS |
+| OI-P01a-07 – dead-letter replay | Part01a §7 | Reference only; stays with the standard |
+| OI-P02M2-02 – reopen for an inactive owner | PMS-HLD-Part02-M2-AMS §5.2 | Reference only (SMS0070); stays with the product owner |
+| Requirements handed to other documents | This document | PMS-HLD-Part03-M4-SMS-Datamodel: at most one non-voided SALARY_RECORD per attendance as a database rule (D-173); from and to time and the attendance version kept on the record (D-173, D-177); latest dispute remark, Keep as is explanation, void reason and void date as separate values, Accepted and Disputed dates (D-175, D-178); ATTENDANCE_APPLIED_VERSION one row per attendance, never deleted; PROCESSED_EVENT unique event id, deleted after 90 days; JOB_LOCK (sms) row JOB-CMN-01 with the AMS layout and lease rule; RECONCILIATION_RUN status RUNNING, SUCCEEDED, FAILED with counts, failing step and flow reference; RECONCILIATION_MISMATCH kinds MORE_THAN_ONE_NON_VOIDED, HOURS_DIFFER, OWNER_OR_DATE_DIFFER, VERSION_DIFFERS (D-179); indexes for per-employee period reads, approvees' Generated and Disputed reads and attendance-id range reads; audit list as the AMS pattern (D-160). Set consistency check: API-EIMS-26 also serves the caller's own rate on My salary (EIMS0190 purpose, D-174) |

@@ -4,9 +4,9 @@
 | --- | --- |
 | Document | docs/03-hld/PMS-HLD-Part02-M4-SMS-Functional.md |
 | Template | templates/03-hld/hld-part02-module-functional-template.md |
-| Used | – |
-| Outcome | – |
-| Status | Ready for the next session |
+| Used | 4 Dec 2026 |
+| Outcome | PMS-HLD-Part02-M4-SMS-Functional v1.0 rev 0.9, all sections reviewed (D-173 to D-181): 12 functions SMS0010 to SMS0120, API-SMS-01 to 09, 11 error codes, consumers of the approved and reopened events v1, JOB-CMN-01; (a) INT-10 as API-SMS-07 with the SMS scope check, (b) attendanceId and attendanceVersion in approver responses, (c) consumers with schema check, pre-check, rate before any lock and one transaction, (d) reconciliation under a 15-minute lease with keyset pages of 100 and a race guard; OI-P03-02 functional side – times copied at generation; OI-P02M4-01; Part02 anchor rev 0.9; Part03 anchor and AMS document unchanged; no new ADR |
+| Status | Used – final approval at the Stage 3 gate |
 
 ## Prompt
 
