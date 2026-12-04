@@ -14,13 +14,14 @@ Date: December 2026
 | --- | --- | --- | --- | --- |
 | 1.0 | 0.1 | 04-Dec-2026 | Rajesh Verma | First draft of §1–§2 and §3.1, based on the approved BRD set v1.0 (D-107), UX v1.1 (D-105), PMS-HLD-Part01 v1.0 rev 0.9, Part01a v1.0 rev 0.8, the Part02 anchor v1.0 rev 0.8, the Part03 anchor v1.0 rev 0.8 and the AMS, LMS and EIMS module documents as pattern; SMS Part02 design answers of 4 Dec 2026 – INT-10 as one batched, scope-checked salary-status read, event consumers with a pre-check, rate read and one transaction, from and to time copied from the approved event (OI-P03-02, functional side), reconciliation under a lease with keyset paging, review grouping (D-173) |
 | 1.0 | 0.2 | 04-Dec-2026 | Rajesh Verma | §3.2.1 SMS0010 my salary drafted: API-SMS-01 one read with tiles and total over the period and one page of records, Show voided affects the list only, the three notes as separate values, the caller's current rate through API-EIMS-26 with the Employee Id of the token (shown as not available when EIMS is down), Team tab count from the SMS0120 approval-items read (D-174) |
+| 1.0 | 0.3 | 04-Dec-2026 | Rajesh Verma | §3.2.2 SMS0020 accept and §3.2.3 SMS0030 dispute drafted: API-SMS-02 accept 1 to 100 own Manager Approved records with one transaction and a result per record, API-SMS-03 dispute one record with a remark, approver name read from EIMS after the commit and optional, latest remark and explanation kept as separate values with earlier rounds in the audit; codes SMS-VAL-003, SMS-BUS-001, SMS-CON-001, SMS-ACC-001 (D-175) |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174) |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174) |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175) |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175) |
 | Business analyst | | | |
 | Dev lead | | | |
 
@@ -206,8 +207,8 @@ Business statuses and transitions are defined in PMS-BRD-M4-SMS §6.1. Technical
 | Function id | System function | Type (screen / API / backend job) | UX screen | Delivery phase | Design status |
 | --- | --- | --- | --- | --- | --- |
 | SMS0010 | View my salary – period, tiles, records, voided toggle, total (FR-SMS-001 to 006, 012 to 014) | Screen | SCR-SMS-01 | POC | Approved |
-| SMS0020 | Accept salary records, one or several (FR-SMS-007, 008, 011) | Screen | SCR-SMS-01 | POC | Not started |
-| SMS0030 | Dispute a salary record with a remark (FR-SMS-009 to 011) | Screen | SCR-SMS-01 | POC | Not started |
+| SMS0020 | Accept salary records, one or several (FR-SMS-007, 008, 011) | Screen | SCR-SMS-01 | POC | Approved |
+| SMS0030 | Dispute a salary record with a remark (FR-SMS-009 to 011) | Screen | SCR-SMS-01 | POC | Approved |
 | SMS0040 | View team salary – needs action, all records, team totals (FR-SMS-020, 021, 023, 027 to 029) | Screen | SCR-SMS-02 | POC | Not started |
 | SMS0050 | Approve generated salary records, one or several (FR-SMS-022, 024) | Screen | SCR-SMS-02, SCR-SH-04 | POC | Not started |
 | SMS0060 | Close a dispute with Keep as is (FR-SMS-025) | Screen | SCR-SMS-02, SCR-SH-04 | POC | Not started |
@@ -436,6 +437,372 @@ No in-memory copy of other services' data (OI-P03-03, D-147). Index needs for th
 1. Note: the API id of the SMS0120 approval-items read used for the Team tab count is assigned with SMS0120 (review R8).
 2. Note (set consistency check): SMS0010 also reads API-EIMS-26 for the caller's own current rate; PMS-HLD-Part02-M1-EIMS names salary generation as the purpose of EIMS0190 (D-174). No EIMS change is needed.
 
+
+#### 3.2.2 SMS0020 – Accept salary records (Module: SMS, Approved)
+
+##### 3.2.2.1 Purpose, trigger and conditions
+
+The employee accepts one Manager Approved salary record or several selected ones; each accepted record becomes final.
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | Employee or Manager clicks Accept on a row or Accept selected on SCR-SMS-01 |
+| Pre-conditions | Each record is the caller's own, Manager Approved, at the version the list showed (VR-SMS-04) |
+| Post-conditions | Each record that passed: Accepted, Accepted Date set, version + 1, audited; each record that failed: unchanged, with its own error (FR-SMS-008, FR-CMN-014) |
+
+##### 3.2.2.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Employee | Read-write (accept) | Own records only: Employee Id from the token |
+| Manager | Read-write (accept, own records as Employee) | Own records only |
+| Admin | None – route refused (SMS-ACC-002) | – |
+
+##### 3.2.2.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-SMS-007, 008, 011, 012; FR-CMN-014; NOT-SMS-02, 03 |
+| BRD business / validation rules | VR-SMS-04; BR-SMS-07, 12; BR-CMN-07 |
+| BRD NFRs | NFR-01, NFR-03, NFR-05, NFR-06 |
+| UX | UJ-SMS-02; SCR-SMS-01 |
+| Decisions | D-05, D-33, D-90, D-130, D-166, D-173, D-174, D-175 |
+| Related functions – depends on | SMS0010 (rows and versions), UM0060, UM0070, ADM0010, ADM0030, ADM0040 |
+| Related functions – used by | SMS0010 (reloaded after the action), SMS0120 (To review to-do item no longer counts the record) |
+
+##### 3.2.2.4 Navigation & prototype reference
+
+**Navigation:** Menu > Salary > My salary > Accept / Accept selected
+
+**Prototype:** `docs/01-ux/mockups/html/scr-sms-01-my-salary.html` · UX summary `docs/01-ux/ux-summary/scr-sms-01-my-salary.md`
+
+##### 3.2.2.5 Solution approach
+
+###### 3.2.2.5.1 Design description
+
+The [Accept salary records] function lets users work with the following sections / activities:
+
+1. Accept one row or the selected rows
+2. Result per record
+
+**Accept one row or the selected rows**
+
+1. Saved via [API-SMS-02 : POST /api/sms/v1/salary-records/accept (Purpose : accept 1 to 100 of the caller's Manager Approved records, one transaction per record)]. A single-row Accept sends one item; Accept selected sends every checked row, each with the version from the list.
+2. DB entity: [SALARY_RECORD], [AUDIT_ENTRY]
+3. Per record, in its own local transaction: lock the row; check owner (token Employee Id), status MANAGER_APPROVED and version; set status ACCEPTED, Accepted Date = now, changed_by and changed_at, version + 1; write the audit entries (BR-CMN-07). No remote call is needed.
+4. Rules: VR-SMS-04 (accept only on own Manager Approved), BR-SMS-07 (Accepted is final, never automatic), FR-CMN-014 (version).
+
+**Result per record**
+
+1. The response lists one result per item: done with the new version, or failed with its code (FR-SMS-008). The frontend keeps the failed rows selected with their own message and shows "<n> salary record(s) accepted." for the others, or "Salary for <date> accepted." for a single row.
+2. A record voided, kept or changed meanwhile has a new version: it fails with SMS-CON-001 and stays as it is (FR-SMS-011 example).
+
+###### 3.2.2.5.2 Design notes
+
+1. **One transaction per record (D-175).** As the bulk approvals of AMS and LMS (D-151, D-166), each record is locked, checked and saved on its own, so one failing record never blocks the others; the whole request is answered 200 with the per-item results. Up to 100 items per call (anchor §6.1 bulk limit); duplicates in one call are refused as invalid input (SMS-VAL-001).
+2. **No EIMS read.** Accept needs only the caller's own records; no approver or rate is involved.
+3. **Voided meanwhile.** A void by SMS0090 or SMS0100 raises the version, so the accept with the list's version fails with SMS-CON-001; a record whose version still matches but whose status is not Manager Approved fails with SMS-BUS-001.
+4. **Order of results.** Results come back in the order of the items, so the frontend maps them by id.
+
+###### 3.2.2.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  actor U as Employee / Manager
+  participant FE as Shell / SMS package
+  participant GW as API gateway
+  participant S as SMS service
+  participant DB as sms database
+  U->>FE: Accept a row or Accept selected
+  FE->>GW: POST /api/sms/v1/salary-records/accept (items with id and version)
+  GW->>S: Same request (access token, X-Flow-Ref)
+  S->>S: Validate items (1 to 100, no duplicates)
+  loop Each item
+    S->>DB: Lock the record, check owner, status and version
+    alt Own, Manager Approved, same version
+      S->>DB: Accepted, Accepted Date, version + 1, audit (one transaction)
+    else Changed meanwhile or wrong status or not found
+      S->>S: Item failed with its code, nothing changed
+    end
+  end
+  S-->>FE: 200 results per item
+  FE-->>U: Success message, failed rows stay selected with their error
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call through the gateway | Frontend → SMS | API-SMS-02 | Local transaction per item, version check |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | User → frontend | Accept one row or the selected rows | – |
+| 2 | Frontend → gateway → SMS | POST accept with ids and versions | Admin role: 403 SMS-ACC-002 |
+| 3 | SMS | Validate the item list | Invalid: 400 SMS-VAL-001 |
+| 4 | SMS → database, per item | Lock, check owner, status and version | Not own or missing: SMS-ACC-001; changed: SMS-CON-001; not Manager Approved: SMS-BUS-001 |
+| 5 | SMS → database, per item | Accepted, Accepted Date, version + 1, audit in one transaction | Item done |
+| 6 | SMS → frontend → user | 200 with a result per item | Message; failed rows stay selected |
+
+###### 3.2.2.5.4 Frontend
+
+Only what is not already in the UX summary:
+
+1. Accept selected is enabled when at least one checkbox is set; checkboxes exist only on Manager Approved rows (from `status`).
+2. After the response the list is reloaded; failed rows stay selected and show their message under the row.
+3. A double click sends one request: the button is disabled while the call runs (anchor §6.5).
+
+###### 3.2.2.5.5 Backend
+
+| API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
+| --- | --- | --- | --- | --- | --- | --- |
+| API-SMS-02 | Accept salary records | POST /api/sms/v1/salary-records/accept | Accept 1 to 100 of the caller's Manager Approved records, one transaction per record | items[]: id, version | results[]: id, outcome (done, failed), status, acceptedAt, version, error (code, message) | Employee, Manager (own) |
+
+1. Server-side validation: 1 to 100 items, unique ids, versions as integers (SMS-VAL-001).
+2. Per item one local transaction with the row lock; audit in the same transaction; no events.
+3. Not idempotent by itself; a repeated call fails per item with SMS-CON-001 because the version has moved, and changes nothing (anchor §6.1).
+
+###### 3.2.2.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| SALARY_RECORD | R, U | Lock and check the record; set status, Accepted Date, changed_by, changed_at and version |
+| AUDIT_ENTRY | C | `status` MANAGER_APPROVED → ACCEPTED and the Accepted Date (Part03 anchor §2.5) |
+
+###### 3.2.2.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| Anchor §6.1 – item list | API | SMS-VAL-001 | 400 | Generic validation message |
+| VR-SMS-04, BR-SMS-07 – accept only on Manager Approved | API (per item) | SMS-BUS-001 | 422 (item) | "This action is not possible in the record's current status. Refresh to see the latest." |
+| FR-CMN-014 – changed meanwhile | API / DB (per item) | SMS-CON-001 | 409 (item) | "This item was changed by someone else. Refresh to see the latest." |
+| FR-UM-015 – not own or missing | API (per item) | SMS-ACC-001 | 404 (item) | "You don't have access to this page." – neutral, no record data |
+| BRD §4.2 – Admin has no access | Gateway / API | SMS-ACC-002 | 403 | "You don't have access to this page." |
+| – | API | SMS-SYS-001 | 500 | Generic message with "Reference: <flow reference>" |
+
+###### 3.2.2.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-SMS-02: gateway route for Employee and Manager; service checks the role and that every record belongs to the token's Employee Id |
+| Sensitive fields | None returned beyond status and dates; amounts are not in the response |
+| Masking (UI / API response) | Not needed |
+| Encryption (in transit / at rest / field-level) | TLS; encrypted storage (Part03 anchor §6) |
+| Logging rule | Ids, outcomes and codes; never amounts |
+| Threat review – TB-1 browser → gateway | T: forged request – CSRF token (ADR-004). D: repeated submits – button disabled, rate limit (Part01 §9.8) |
+| Threat review – TB-2 gateway → SMS | E: accepting another employee's record – owner checked per item from the token, neutral SMS-ACC-001. T: lost update – version per item. R: accept without trace – audit entry and activity log with the flow reference |
+| Threat review – TB-5 SMS → database | R: audit in the same transaction, insert-only grant (Part03 anchor §2.5) |
+
+###### 3.2.2.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Records accepted | None (C-05); the To review tile and the dashboard to-do (NOT-SMS-02, 03) no longer count them | `process` API-SMS-02; steps `validated`, `item-accepted` or `item-failed` (code) per item; exit with counts and duration | `status` MANAGER_APPROVED → ACCEPTED; Accepted Date |
+
+###### 3.2.2.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| SMS0020-S01 | Accept one | Positive | FR-SMS-007 | Own Manager Approved record | ACCEPTED, acceptedAt set; "Salary for <date> accepted."; no further action offered | API, E2E |
+| SMS0020-S02 | Accept selected | Positive | FR-SMS-008 | 3 own Manager Approved records | All 3 done; "3 salary record(s) accepted." | API, E2E |
+| SMS0020-S03 | One voided meanwhile | Concurrency | FR-SMS-008, 011 | 3 selected, one voided by SMS0090 after the list loaded | 2 done; the voided one failed SMS-CON-001 and stays selected, still VOIDED | API |
+| SMS0020-S04 | Wrong status, same version | Negative | VR-SMS-04 | Item for a Generated record with its current version | Failed SMS-BUS-001 | API |
+| SMS0020-S05 | Another employee's record | Negative | FR-UM-015 | Id of a colleague's record | Failed SMS-ACC-001, no record data; refused entry in the activity log | API |
+| SMS0020-S06 | Accept twice | Edge | Anchor §6.1 | Same request sent again | Every item failed SMS-CON-001; nothing changed | API |
+| SMS0020-S07 | 101 items | Negative | Anchor §6.1 | – | 400 SMS-VAL-001 | API |
+| SMS0020-S08 | Admin calls the API | Negative | BRD §4.2 | Admin session | 403 SMS-ACC-002 | API |
+| SMS0020-S09 | Audit | Positive | BR-CMN-07, NFR-05 | Accept one | One audit entry with old and new status and the Accepted Date | API |
+
+##### 3.2.2.6 Notes, issues & assumptions
+
+1. Note: approval items and the dashboard to-do of SMS0120 read the current statuses, so an accepted record leaves "Things to do" at the next load.
+
+#### 3.2.3 SMS0030 – Dispute a salary record (Module: SMS, Approved)
+
+##### 3.2.3.1 Purpose, trigger and conditions
+
+The employee disputes one Manager Approved salary record with a remark; the record goes to the approver as Disputed.
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | Employee or Manager clicks Dispute on a row of SCR-SMS-01 and confirms the dialog with a remark |
+| Pre-conditions | Record own, Manager Approved, at the version the list showed (VR-SMS-04); remark given (VR-SMS-01). Allowed again after Keep as is, without limit (BR-SMS-08, D-90) |
+| Post-conditions | Record Disputed with the latest dispute remark and Disputed Date, version + 1, audited; an inbox item for the approver (SMS0120, NOT-SMS-04); the attendance shows "Salary disputed" in AMS0050 History (INT-10, SMS0110) |
+
+##### 3.2.3.2 Actor & data scope
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Employee | Read-write (dispute) | Own records only: Employee Id from the token |
+| Manager | Read-write (dispute, own records as Employee) | Own records only |
+| Admin | None – route refused (SMS-ACC-002) | – |
+
+##### 3.2.3.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-SMS-009 to 011; FR-CMN-014; NOT-SMS-04 |
+| BRD business / validation rules | VR-SMS-01, VR-SMS-04; BR-SMS-07, 08, 12; BR-CMN-03, 07 |
+| BRD NFRs | NFR-01, NFR-03, NFR-05 |
+| UX | UJ-SMS-02; SCR-SMS-01; XF-03 step 1 |
+| Decisions | D-05, D-07, D-33, D-90, D-130, D-173, D-175 |
+| Related functions – depends on | SMS0010 (row and version), EIMS0180 (API-EIMS-24, approver name for the message, optional), UM0060, UM0070, ADM0010, ADM0030, ADM0040 |
+| Related functions – used by | SMS0040 (Needs action, disputes first), SMS0060 (Keep as is), SMS0070 (reopen), SMS0110 (status DISPUTED for AMS), SMS0120 (inbox item) |
+
+##### 3.2.3.4 Navigation & prototype reference
+
+**Navigation:** Menu > Salary > My salary > Dispute (dialog)
+
+**Prototype:** `docs/01-ux/mockups/html/scr-sms-01-my-salary.html` · UX summary `docs/01-ux/ux-summary/scr-sms-01-my-salary.md`
+
+##### 3.2.3.5 Solution approach
+
+###### 3.2.3.5.1 Design description
+
+The [Dispute a salary record] function lets users work with the following sections / activities:
+
+1. Dispute dialog
+2. Save and confirmation
+
+**Dispute dialog**
+
+1. The dialog shows date, from and to time, hours × rate = amount from the row already loaded by SMS0010, and the explanation text of FR-SMS-009; no extra read.
+2. "What is wrong?" is required, not blank, up to 500 characters (VR-SMS-01), checked in the dialog and again by the service.
+
+**Save and confirmation**
+
+1. Saved via [API-SMS-03 : POST /api/sms/v1/salary-records/{id}/dispute (Purpose : dispute one of the caller's Manager Approved records with a remark)].
+2. DB entity: [SALARY_RECORD], [AUDIT_ENTRY]
+3. In one local transaction: lock the row; check owner, status MANAGER_APPROVED and version; set status DISPUTED, dispute remark = the new remark (replacing the earlier one), Disputed Date = now, changed_by and changed_at, version + 1; write the audit entries with the remark (BR-SMS-12). The Keep as is explanation of an earlier round is left as it is until the next Keep as is replaces it (D-175).
+4. After the commit the service reads the owner's current approver name through API-EIMS-24 (relayed user token) and returns it as `approverName`: "Dispute sent to <approver>." If EIMS cannot be read, the dispute stands and `approverName` is empty: "Dispute sent to your manager." (D-175).
+
+###### 3.2.3.5.2 Design notes
+
+1. **One record at a time (BR-SMS-07).** There is no bulk dispute; the API takes one id.
+2. **The dispute never waits for EIMS (D-175).** The approver is not stored with a dispute – it is resolved whenever the item is listed or decided (BR-CMN-02, XF-08) – so the save needs no remote call; the name is only for the message.
+3. **Latest values, earlier rounds in the audit (BR-SMS-12, D-90, D-175).** The record holds the latest dispute remark and the latest Keep as is explanation as separate values; every earlier remark and explanation is in the audit trail. Disputed Date is the latest dispute's time.
+4. **Effect on AMS.** Nothing is sent to AMS: AMS reads the status through SMS0110 when its History page loads or before a reopen (D-122), so the "Salary disputed" marker appears at the next read.
+
+###### 3.2.3.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  actor U as Employee / Manager
+  participant FE as Shell / SMS package
+  participant GW as API gateway
+  participant S as SMS service
+  participant DB as sms database
+  participant E as EIMS
+  U->>FE: Dispute, enter the remark, confirm
+  FE->>GW: POST /api/sms/v1/salary-records/{id}/dispute (remark, version)
+  GW->>S: Same request (access token, X-Flow-Ref)
+  S->>S: Validate the remark
+  S->>DB: Lock the record, check owner, status and version
+  alt Own, Manager Approved, same version
+    S->>DB: Disputed, remark, Disputed Date, version + 1, audit (one transaction)
+    S->>E: API-EIMS-24 approver of the owner (user token relayed)
+    E-->>S: Approver name, or no answer
+    S-->>FE: 200 record DISPUTED, approverName or empty
+    FE-->>U: Dispute sent to the approver or to your manager
+  else Changed meanwhile or wrong status or not found
+    S-->>FE: 409 SMS-CON-001, 422 SMS-BUS-001 or 404 SMS-ACC-001
+  end
+```
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call through the gateway | Frontend → SMS | API-SMS-03 | Local transaction, version check |
+| 2 | Sync call, user token relayed | SMS → EIMS | API-EIMS-24 (INT-04) | Read only; optional, after the commit |
+
+**Text version of the diagram**
+
+| Step | From → to | Message | Result |
+| --- | --- | --- | --- |
+| 1 | User → frontend | Dispute, remark, confirm | Dialog checks the remark |
+| 2 | Frontend → gateway → SMS | POST dispute with remark and version | Admin role: 403 SMS-ACC-002 |
+| 3 | SMS | Validate the remark | Blank or too long: 400 SMS-VAL-003 |
+| 4 | SMS → database | Lock, check owner, status and version | Not own or missing: 404 SMS-ACC-001; changed: 409 SMS-CON-001; not Manager Approved: 422 SMS-BUS-001 |
+| 5 | SMS → database | Disputed, remark, Disputed Date, version + 1, audit in one transaction | Saved |
+| 6 | SMS → EIMS | Approver of the owner | Name; failure: empty name, dispute still saved |
+| 7 | SMS → frontend → user | 200 record with approverName | "Dispute sent to <approver>." or "Dispute sent to your manager." |
+
+###### 3.2.3.5.4 Frontend
+
+Only what is not already in the UX summary:
+
+1. The dialog is filled from the loaded row; the remark counter shows the 500-character limit; Confirm is disabled while the remark is blank.
+2. On 409 or 422 the dialog closes with the refresh message and the list reloads; on 400 the message is shown at the remark field.
+3. After success the list reloads; the row shows Disputed with "With your manager" and the remark in Notes.
+
+###### 3.2.3.5.5 Backend
+
+| API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
+| --- | --- | --- | --- | --- | --- | --- |
+| API-SMS-03 | Dispute salary record | POST /api/sms/v1/salary-records/{id}/dispute | Dispute one of the caller's Manager Approved records with a remark | remark, version | 200 id, status DISPUTED, disputeRemark, disputedAt, version, approverName (empty when EIMS did not answer) | Employee, Manager (own) |
+
+1. Server-side validation: remark trimmed, not blank, at most 500 characters (VR-SMS-01, SMS-VAL-003); version as integer (SMS-VAL-001).
+2. One local transaction with the row lock; audit in the same transaction; no events. The EIMS read happens after the commit and never rolls it back.
+3. Not idempotent by itself; a repeat fails with SMS-CON-001 because the version has moved.
+
+###### 3.2.3.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| SALARY_RECORD | R, U | Lock and check; set status, dispute remark, Disputed Date, changed_by, changed_at and version |
+| AUDIT_ENTRY | C | `status` MANAGER_APPROVED → DISPUTED with the remark; dispute remark; Disputed Date (Part03 anchor §2.5) |
+
+###### 3.2.3.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| VR-SMS-01, BR-CMN-03 – remark required, up to 500 characters | UI / API | SMS-VAL-003 | 400 | "Please describe what is wrong (up to 500 characters)." |
+| Anchor §6.1 – version | API | SMS-VAL-001 | 400 | Generic validation message |
+| VR-SMS-04 – dispute only on own Manager Approved | API | SMS-BUS-001 | 422 | "This action is not possible in the record's current status. Refresh to see the latest." |
+| FR-CMN-014 – changed meanwhile | API / DB | SMS-CON-001 | 409 | "This item was changed by someone else. Refresh to see the latest." |
+| FR-UM-015 – not own or missing | API | SMS-ACC-001 | 404 | "You don't have access to this page." – neutral |
+| BRD §4.2 – Admin has no access | Gateway / API | SMS-ACC-002 | 403 | "You don't have access to this page." |
+| – | API | SMS-SYS-001 | 500 | Generic message with "Reference: <flow reference>" |
+
+###### 3.2.3.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-SMS-03: gateway route for Employee and Manager; service checks that the record belongs to the token's Employee Id |
+| Sensitive fields | None in the response beyond the caller's own remark and status |
+| Masking (UI / API response) | Not needed |
+| Encryption (in transit / at rest / field-level) | TLS; encrypted storage (Part03 anchor §6) |
+| Logging rule | Id, outcome and code; never the remark (free text, Part01 §10.8) |
+| Threat review – TB-1 browser → gateway | T: forged request – CSRF token (ADR-004). D: repeated submits – button disabled, rate limit (Part01 §9.8) |
+| Threat review – TB-2 gateway → SMS | E: disputing another employee's record – owner from the token, neutral SMS-ACC-001. T: lost update – version. T: script in the remark – stored as text, encoded on output (Part01 §16.2 A03). R: remark and time audited |
+| Threat review – TB-3 SMS → EIMS | S: SMS impersonated – relayed user token, network policy (Part01 §9.9). I: EIMS applies the caller's own scope to API-EIMS-24 (D-138) |
+| Threat review – TB-5 SMS → database | R: audit in the same transaction, insert-only grant (Part03 anchor §2.5) |
+
+###### 3.2.3.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Record disputed | None (C-05); NOT-SMS-04 is the approver's inbox item, Approvals count and dashboard card (SMS0120) and the first rows of Needs action (SMS0040) | `process` API-SMS-03; steps `validated`, `disputed`, `approver-read` (available or not); exit with result and duration | `status` MANAGER_APPROVED → DISPUTED with the remark; dispute remark; Disputed Date |
+
+###### 3.2.3.5.10 Scenarios
+
+| Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
+| --- | --- | --- | --- | --- | --- | --- |
+| SMS0030-S01 | Dispute | Positive | FR-SMS-009 | Own Manager Approved record | DISPUTED, remark and disputedAt stored; "Dispute sent to <approver>."; inbox item for the approver | API, E2E |
+| SMS0030-S02 | Blank remark | Negative | VR-SMS-01 | Remark of spaces | 400 SMS-VAL-003 at the field | API, E2E |
+| SMS0030-S03 | Remark of 501 characters | Negative | VR-SMS-01 | – | 400 SMS-VAL-003 | API |
+| SMS0030-S04 | Dispute again after Keep as is | Positive | FR-SMS-010, BR-SMS-08, D-90 | Record kept as is with an explanation | DISPUTED again; new remark replaces the old one; explanation still returned; earlier remark in the audit | API |
+| SMS0030-S05 | EIMS unavailable | Failure | D-175 | EIMS down | 200 DISPUTED, approverName empty; "Dispute sent to your manager." | API |
+| SMS0030-S06 | Generated record | Negative | VR-SMS-04 | Generated record, current version | 422 SMS-BUS-001 | API |
+| SMS0030-S07 | Changed meanwhile | Concurrency | FR-CMN-014 | Record voided after the list loaded | 409 SMS-CON-001; record stays VOIDED | API |
+| SMS0030-S08 | Another employee's record | Negative | FR-UM-015 | Colleague's record id | 404 SMS-ACC-001; refused entry in the activity log | API |
+| SMS0030-S09 | Salary disputed in AMS | Positive | FR-SMS-046, XF-03 | Record disputed | AMS0050 History shows "Salary disputed" at its next load (SMS0110 returns DISPUTED) | E2E |
+| SMS0030-S10 | Remark not logged | Positive | Part01 §10.8 | Dispute | Activity log has id and result, no remark text | API |
+
+##### 3.2.3.6 Notes, issues & assumptions
+
+1. Note: the approver who decides the dispute is resolved when the item is listed or decided (SMS0040, SMS0050 to SMS0070), so a manager change between the dispute and the decision moves the item to the new manager (XF-08, D-104).
 
 ## 4. Module summaries
 
