@@ -49,7 +49,7 @@ This standard sets the rules that keep the PMS architecture and design consisten
 | STD-ARCH-10 | APIs and events must be contract-first: the contract is approved and published in `contracts/` before the code that implements it. | AP-GOV-11; D-12; NFR-08 | Review | backend |
 | STD-ARCH-11 | Contract and event payloads must be technology-neutral (JSON, no framework or language types), so a service can move to another runtime. | AP-GOV-11; D-12; AR-09 | Review | backend |
 | STD-ARCH-12 | A service must read employee and approver details from EIMS on every request; it must not keep in-memory copies or a shared cache. A copy or cache needs a new decision after a failed load test. | D-147; AP-CP-06, AP-MS-34 | Review | backend |
-| STD-ARCH-13 | A synchronous call to another service must have a timeout; only reads may be retried; a circuit breaker must protect the call (values in the resilience standard). | AP-MS-34; Part01 §6.4 | Review, Test | backend |
+| STD-ARCH-13 | A synchronous call to another service must have a timeout; only reads may be retried; a circuit breaker must protect the call (values in PMS-STD-03-API-and-Integration §3.3, further rules in PMS-STD-08-Resilience-and-Availability). | AP-MS-34; Part01 §6.4 | Review, Test | backend |
 | STD-ARCH-14 | Module screens must be built into the single shell application at build time; runtime micro-frontends must not be used in the POC. | ADR-001; D-23; AP-WA-04 | Review | frontend |
 | STD-ARCH-15 | No framework-specific behaviour may leak into a contract, an event or the data model (backend is built first in Java and replatformed later). | AR-09; D-12 | Review | backend |
 
@@ -85,7 +85,7 @@ A deviation from a **must** rule needs an architecture decision record (Part01a 
 | PMS-HLD-Part01-Architecture-and-Design | Principles, stack, gates and risks the rules come from |
 | PMS-HLD-Part01a-Principles-Patterns-Decisions | Catalogue rows assessed against these rules; ADR register and record format |
 | PMS-STD-03-API-and-Integration | Version scheme and compatibility rules (STD-ARCH-17) |
-| PMS-STD-08-Resilience-and-Availability | Timeout, retry and circuit-breaker values (STD-ARCH-13) |
+| PMS-STD-08-Resilience-and-Availability | Isolation, degradation and recovery rules that build on STD-ARCH-13 |
 | PMS-STD-12-Documentation-and-Governance | Traceability ids and the definition of done |
 
 ## 7. Open items
