@@ -27,13 +27,14 @@ Date: December 2026
 | 1.0 | 0.13 | 09-Dec-2026 | Rajesh Verma | Open items OI-P02M2-01 to 03 prepared for the business in PMS-HLD-Open-Items-Note §1, §4, §5 (recommendation A, decision by 10 Dec 2026); still open (D-196) |
 | 1.0 | 0.14 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209): dead-letter inspection and replay set in PMS-STD-03 (STD-API-25, 26, D-200) |
 | 1.0 | 0.15 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): AMS0120 extended with API-AMS-16 (INT-11, AMS-VAL-014); reopen refused for an inactive owner (AMS-BUS-005); dashboard counts current and previous month; approved texts; OI-P02M2-01 to 03 closed |
+| 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149); §3.2.5 AMS0050 approved (D-150); §3.2.6–§3.2.7 AMS0060–AMS0070 approved (D-151); §3.2.8 AMS0080 approved (D-152); §3.2.9 AMS0090 approved (D-153); §3.2.10–§3.2.12 AMS0100–AMS0120 approved (D-154); §3.2.13 AMS0130 approved (D-155); §4–§5 approved, all sections reviewed (D-156) – final approval with the HLD set at the Stage 3 gate |
-| Product owner | Rajesh Verma | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149); §3.2.5 AMS0050 approved (D-150); §3.2.6–§3.2.7 AMS0060–AMS0070 approved (D-151); §3.2.8 AMS0080 approved (D-152); §3.2.9 AMS0090 approved (D-153); §3.2.10–§3.2.12 AMS0100–AMS0120 approved (D-154); §3.2.13 AMS0130 approved (D-155); §4–§5 approved, all sections reviewed (D-156) – final approval with the HLD set at the Stage 3 gate |
+| Architect | Rajesh Verma (Enterprise Architect) | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149); §3.2.5 AMS0050 approved (D-150); §3.2.6–§3.2.7 AMS0060–AMS0070 approved (D-151); §3.2.8 AMS0080 approved (D-152); §3.2.9 AMS0090 approved (D-153); §3.2.10–§3.2.12 AMS0100–AMS0120 approved (D-154); §3.2.13 AMS0130 approved (D-155); §4–§5 approved, all sections reviewed (D-156) – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
+| Product owner | Rajesh Verma | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149); §3.2.5 AMS0050 approved (D-150); §3.2.6–§3.2.7 AMS0060–AMS0070 approved (D-151); §3.2.8 AMS0080 approved (D-152); §3.2.9 AMS0090 approved (D-153); §3.2.10–§3.2.12 AMS0100–AMS0120 approved (D-154); §3.2.13 AMS0130 approved (D-155); §4–§5 approved, all sections reviewed (D-156) – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 | Business analyst | | | |
 | Dev lead | | | |
 

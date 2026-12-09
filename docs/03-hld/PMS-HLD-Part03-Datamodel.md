@@ -24,12 +24,13 @@ Date: November 2026
 | 1.0 | 0.10 | 05-Dec-2026 | Rajesh Verma | SUP data model written (D-192 to D-194): §2.3 database users – read-only role `audit_reader` (PMS-HLD-Part03-M5-SUP §4.3); §3.1 M5-SUP v1.0 rev 0.3; §3.2 note – SUP need-basis result, no SUP entity; §7 AUDIT_ENTRY breakdown per database, totals unchanged (OI-P03M4-01 closed); §9.2 row (f) OI-P02-01 closed and identity-provider data row |
 | 1.0 | 0.11 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): §2.1 and §3.1 current revisions; §3.2 AUDIT_ENTRY Approved with all audit-list sections and decision references on every entity; §4 text-version label; §6 and §7 intros; §7 audit about 40,000 a month (D-194); §9.1 OI-P03-01 closed |
 | 1.0 | 0.12 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209) and no foreign keys (D-201): §2.3 references and naming without foreign keys; §3.2 and §3.1 notes; §8 references and OI-P01a-16 closed; Ref values name the written standards |
+| 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 23-Nov-2026 | §1–§3 approved (D-126); §4–§5 approved (D-127); §6–§8 approved (D-128); §9 approved (D-129); all sections reviewed – final approval with the HLD set at the Stage 3 gate |
+| Architect | Rajesh Verma (Enterprise Architect) | 23-Nov-2026 | §1–§3 approved (D-126); §4–§5 approved (D-127); §6–§8 approved (D-128); §9 approved (D-129); all sections reviewed – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 | Data / DB lead | | | |
 | Dev lead | | | |
 | Security lead | | | |
@@ -140,11 +141,11 @@ Index `ix_audit_entry_record (record_type, record_id, changed_at)` serves the hi
 
 | Module | Document | Service / database | Version | Status |
 | --- | --- | --- | --- | --- |
-| EIMS | PMS-HLD-Part03-M1-EIMS-Datamodel | EIMS service / eims | v1.0 rev 0.8 | In review – all sections reviewed (D-140 to D-144); final approval at the Stage 3 gate |
-| AMS | PMS-HLD-Part03-M2-AMS-Datamodel | AMS service / ams | v1.0 rev 0.7 | In review – all sections reviewed (D-157 to D-161); final approval at the Stage 3 gate |
-| LMS | PMS-HLD-Part03-M3-LMS-Datamodel | LMS service / lms | v1.0 rev 0.5 | In review – all sections reviewed (D-170 to D-172); final approval at the Stage 3 gate |
-| SMS | PMS-HLD-Part03-M4-SMS-Datamodel | SMS service / sms | v1.0 rev 0.8 | In review – all sections reviewed (D-182 to D-186); final approval at the Stage 3 gate |
-| SUP (UM, AUTH, ADM) | PMS-HLD-Part03-M5-SUP-Datamodel | Identity provider (need basis); common audit entry §2.5 | v1.0 rev 0.5 | In review – all sections reviewed (D-192 to D-194); final approval at the Stage 3 gate |
+| EIMS | PMS-HLD-Part03-M1-EIMS-Datamodel | EIMS service / eims | v1.0 rev 0.8 | Approved (D-216) – all sections reviewed (D-140 to D-144); approved at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
+| AMS | PMS-HLD-Part03-M2-AMS-Datamodel | AMS service / ams | v1.0 rev 0.7 | Approved (D-216) – all sections reviewed (D-157 to D-161); approved at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
+| LMS | PMS-HLD-Part03-M3-LMS-Datamodel | LMS service / lms | v1.0 rev 0.5 | Approved (D-216) – all sections reviewed (D-170 to D-172); approved at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
+| SMS | PMS-HLD-Part03-M4-SMS-Datamodel | SMS service / sms | v1.0 rev 0.8 | Approved (D-216) – all sections reviewed (D-182 to D-186); approved at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
+| SUP (UM, AUTH, ADM) | PMS-HLD-Part03-M5-SUP-Datamodel | Identity provider (need basis); common audit entry §2.5 | v1.0 rev 0.5 | Approved (D-216) – all sections reviewed (D-192 to D-194); approved at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 
 Each module document is written after its Part02 module document (D-108).
 

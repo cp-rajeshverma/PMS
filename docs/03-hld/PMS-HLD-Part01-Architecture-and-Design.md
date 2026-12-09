@@ -24,13 +24,14 @@ Date: November 2026
 | 1.0 | 0.11 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209): §3.1 row 12 and the standards row written; §4.1 counts 244 / 16 / 7 / 63 (Part01a rev 0.10); §8.5 and §16.1 point to PMS-STD-03 and PMS-STD-05; §12 no foreign keys (D-201) |
 | 1.0 | 0.12 | 09-Dec-2026 | Rajesh Verma | Eleven mind maps with text versions (D-146, D-211): §2.2 PMS at a glance, §3.1 design artifact set, §4 principles and patterns, §5.1 capability map, §5.3 domain and micro-application map, §8.1 integration landscape, §9 security and identity, §10.1 observability, §11 technology stack, §16.3 quality attributes, §20.3 future scope; standards rule count 289 (final consistency pass); §3.1 row 10 points to the contracts plan (D-212) |
 | 1.0 | 0.13 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): INT-11 (EIMS reads the decisions still waiting for inactive direct reports from AMS, LMS and SMS before a manager is deactivated) added to §8.1 and §8.2 row 15; §9 and service-call lists widened |
+| 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 22-Nov-2026 | §1–§4 approved (D-109); §5–§8 approved (D-110); §9–§10 approved (D-111); §11–§15 approved (D-112); §16–§20 approved (D-113); all sections reviewed – final approval with the HLD set at the Stage 3 gate |
-| Product owner | Rajesh Verma | 22-Nov-2026 | §1–§4 approved (D-109); §5–§8 approved (D-110); §9–§10 approved (D-111); §11–§15 approved (D-112); §16–§20 approved (D-113); all sections reviewed – final approval with the HLD set at the Stage 3 gate |
+| Architect | Rajesh Verma (Enterprise Architect) | 22-Nov-2026 | §1–§4 approved (D-109); §5–§8 approved (D-110); §9–§10 approved (D-111); §11–§15 approved (D-112); §16–§20 approved (D-113); all sections reviewed – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
+| Product owner | Rajesh Verma | 22-Nov-2026 | §1–§4 approved (D-109); §5–§8 approved (D-110); §9–§10 approved (D-111); §11–§15 approved (D-112); §16–§20 approved (D-113); all sections reviewed – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 
 ## 2. Introduction
 
@@ -181,12 +182,12 @@ Implementation starts only when every mandatory artifact below is approved. The 
 | 4 | Integration architecture | Part01 §8 | Yes | Architect, module dev leads | Approved (section review) | 22 Nov 2026 |
 | 5 | Authentication & authorization | Part01 §9 | Yes | Security / IT owner, Architect | Approved (section review) | 22 Nov 2026 |
 | 6 | Logging & observability | Part01 §10 | Yes | IT operations, Architect | Approved (section review) | 22 Nov 2026 |
-| 7 | Principles & patterns compliance | Part01a | Yes | Architect | Approved (section review, D-117 to D-121); final approval with the HLD set at the Stage 3 gate | 23 Nov 2026 |
-| 8 | Functional HLDs per module | Part02 anchor, M1-EIMS to M4-SMS, M5-SUP | Yes | BA, HR Manager, Finance Manager, dev leads | In review – all sections reviewed (D-122 to D-125, D-130 to D-139, D-147 to D-156, D-162 to D-169, D-173 to D-181, D-187 to D-191); set consistency check D-195 | |
-| 9 | Data model | Part03 anchor, M1-EIMS to M4-SMS, M5-SUP | Yes | Architect, DBA | In review – all sections reviewed (D-126 to D-129, D-140 to D-144, D-157 to D-161, D-170 to D-172, D-182 to D-186, D-192 to D-194); set consistency check D-195 | |
+| 7 | Principles & patterns compliance | Part01a | Yes | Architect | Approved (section review, D-117 to D-121); approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) | 23 Nov 2026 |
+| 8 | Functional HLDs per module | Part02 anchor, M1-EIMS to M4-SMS, M5-SUP | Yes | BA, HR Manager, Finance Manager, dev leads | Approved (D-216) – all sections reviewed (D-122 to D-125, D-130 to D-139, D-147 to D-156, D-162 to D-169, D-173 to D-181, D-187 to D-191); set consistency check D-195 | |
+| 9 | Data model | Part03 anchor, M1-EIMS to M4-SMS, M5-SUP | Yes | Architect, DBA | Approved (D-216) – all sections reviewed (D-126 to D-129, D-140 to D-144, D-157 to D-161, D-170 to D-172, D-182 to D-186, D-192 to D-194); set consistency check D-195 | |
 | 10 | API and event contracts | `contracts/openapi`, `contracts/events` | Yes | Dev leads | Not started – plan approved (D-212, `docs/05-contracts/PMS-Contracts-Plan.md`); written from the approved Part02 documents after the Stage 3 gate and before implementation (D-16, D-18) | |
 | 11 | Performance test strategy & plan | Part01 §14 | Before PT | QA, IT operations | Approved (section review) | 22 Nov 2026 |
-| 12 | Standards & guardrails | `docs/04-standards/` (PMS-STD-01 to PMS-STD-12, 289 rules, D-61) | Yes | Architect, dev leads | Written and approved one by one (D-198 to D-209); final approval with the HLD set at the Stage 3 gate | |
+| 12 | Standards & guardrails | `docs/04-standards/` (PMS-STD-01 to PMS-STD-12, 289 rules, D-61) | Yes | Architect, dev leads | Written and approved one by one (D-198 to D-209); approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) | |
 
 ### 3.2 Stakeholder alignment log
 
@@ -201,7 +202,7 @@ Implementation starts only when every mandatory artifact below is approved. The 
 | 22 Nov 2026 | Part01 §5–§8 and platform answers | Product owner, Enterprise Architect | POC on a local container platform (or a multi-node local cluster for non-production), production simulated on AWS; environments as namespaces; observability stack; gateway holds tokens; reconciliation in SMS; no cache server; CI/CD, provisioning and secrets | D-110 |
 | 22 Nov 2026 | Part01 §9–§10 | Product owner, Enterprise Architect | Token lifetimes and session limits as deployment settings; relayed user token plus service token; realm, clients and claims; alerts by email to IT operations; role change reaches APIs within the access-token lifetime | D-111 |
 | 22 Nov 2026 | Part01 §11–§15 | Product owner, Enterprise Architect | Latest versions with LTS runtimes; a Gateway API edge with WAF replaces the retired edge product; schema migrations, backup retention and restore tests; seed data; performance test strategy; trunk-based CI/CD with quality gates; role change ends sessions (D-111) | D-112 |
-| 22 Nov 2026 | Part01 §16–§20; document complete | Product owner, Enterprise Architect | Security and NFR realization, volumetrics, ADR-004 to ADR-006, risks and technical debt, open items; final approval at the Stage 3 gate | D-113 |
+| 22 Nov 2026 | Part01 §16–§20; document complete | Product owner, Enterprise Architect | Security and NFR realization, volumetrics, ADR-004 to ADR-006, risks and technical debt, open items; approved at the Stage 3 sign-off on 9 Dec 2026 (D-216) | D-113 |
 
 ## 4. Architecture principles & patterns
 

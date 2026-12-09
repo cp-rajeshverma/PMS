@@ -23,13 +23,14 @@ Date: December 2026
 | 1.0 | 0.9 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): forward references to the written documents and current revisions; §5 note on the aligned AMS text for API-LMS-09 |
 | 1.0 | 0.10 | 09-Dec-2026 | Rajesh Verma | Open item OI-P02M3-01 prepared for the business in PMS-HLD-Open-Items-Note §1 (recommendation A, decision by 10 Dec 2026); still open (D-196) |
 | 1.0 | 0.11 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): LMS0080 extended with API-LMS-13 (INT-11, LMS-VAL-011); approved texts; OI-P02M3-01 closed |
+| 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-162); §3.2.1 LMS0010 approved (D-163); §3.2.2–§3.2.3 LMS0020–LMS0030 approved (D-164); §3.2.4 LMS0040 approved (D-165); §3.2.5–§3.2.6 LMS0050–LMS0060 approved (D-166); §3.2.7–§3.2.8 LMS0070–LMS0080 approved (D-167); §3.2.9 LMS0090 approved (D-168); §4–§5 approved, all sections reviewed (D-169) – final approval with the HLD set at the Stage 3 gate |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-162); §3.2.1 LMS0010 approved (D-163); §3.2.2–§3.2.3 LMS0020–LMS0030 approved (D-164); §3.2.4 LMS0040 approved (D-165); §3.2.5–§3.2.6 LMS0050–LMS0060 approved (D-166); §3.2.7–§3.2.8 LMS0070–LMS0080 approved (D-167); §3.2.9 LMS0090 approved (D-168); §4–§5 approved, all sections reviewed (D-169) – final approval with the HLD set at the Stage 3 gate |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-162); §3.2.1 LMS0010 approved (D-163); §3.2.2–§3.2.3 LMS0020–LMS0030 approved (D-164); §3.2.4 LMS0040 approved (D-165); §3.2.5–§3.2.6 LMS0050–LMS0060 approved (D-166); §3.2.7–§3.2.8 LMS0070–LMS0080 approved (D-167); §3.2.9 LMS0090 approved (D-168); §4–§5 approved, all sections reviewed (D-169) – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-162); §3.2.1 LMS0010 approved (D-163); §3.2.2–§3.2.3 LMS0020–LMS0030 approved (D-164); §3.2.4 LMS0040 approved (D-165); §3.2.5–§3.2.6 LMS0050–LMS0060 approved (D-166); §3.2.7–§3.2.8 LMS0070–LMS0080 approved (D-167); §3.2.9 LMS0090 approved (D-168); §4–§5 approved, all sections reviewed (D-169) – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 | Business analyst | | | |
 | Dev lead | | | |
 

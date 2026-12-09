@@ -21,13 +21,14 @@ Date: December 2026
 | 1.0 | 0.7 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): current revisions in the reference documents; §5 audit note (OI-P03M4-01 closed, D-192); OI-P03-01 reference closed |
 | 1.0 | 0.8 | 09-Dec-2026 | Rajesh Verma | Alignment with no foreign keys (D-201): the mismatch reference to RECONCILIATION_RUN is checked by the service and indexed; FK mark and constraint row removed |
 | 1.0 | 0.9 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): reference row for OI-P02M4-01 shown as closed; the business confirmed OI-P03-02 (copied attendance times) |
+| 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§2 approved (D-182); §3.1 SALARY_RECORD approved (D-183); §3.2–§3.3 ATTENDANCE_APPLIED_VERSION and PROCESSED_EVENT approved (D-184); §3.4–§3.6 RECONCILIATION_RUN, RECONCILIATION_MISMATCH and JOB_LOCK approved (D-185); audit list and §4–§6 approved, all sections reviewed (D-186) – final approval with the HLD set at the Stage 3 gate |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§2 approved (D-182); §3.1 SALARY_RECORD approved (D-183); §3.2–§3.3 ATTENDANCE_APPLIED_VERSION and PROCESSED_EVENT approved (D-184); §3.4–§3.6 RECONCILIATION_RUN, RECONCILIATION_MISMATCH and JOB_LOCK approved (D-185); audit list and §4–§6 approved, all sections reviewed (D-186) – final approval with the HLD set at the Stage 3 gate |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§2 approved (D-182); §3.1 SALARY_RECORD approved (D-183); §3.2–§3.3 ATTENDANCE_APPLIED_VERSION and PROCESSED_EVENT approved (D-184); §3.4–§3.6 RECONCILIATION_RUN, RECONCILIATION_MISMATCH and JOB_LOCK approved (D-185); audit list and §4–§6 approved, all sections reviewed (D-186) – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§2 approved (D-182); §3.1 SALARY_RECORD approved (D-183); §3.2–§3.3 ATTENDANCE_APPLIED_VERSION and PROCESSED_EVENT approved (D-184); §3.4–§3.6 RECONCILIATION_RUN, RECONCILIATION_MISMATCH and JOB_LOCK approved (D-185); audit list and §4–§6 approved, all sections reviewed (D-186) – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 | Data / DB lead | | | |
 | Dev lead | | | |
 

@@ -27,13 +27,14 @@ Date: December 2026
 | 1.0 | 0.13 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209) and D-201: dead-letter references name PMS-STD-03; the mismatch relationship reads "checked by the service" (no foreign keys) |
 | 1.0 | 0.14 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): SMS0110 extended with API-SMS-10 (INT-11, SMS-VAL-005); only Keep as is for an inactive owner; approved texts; OI-P02M4-01 and OI-P02M2-02 closed; OI-P03-02 confirmed |
 | 1.0 | 0.15 | 09-Dec-2026 | Rajesh Verma | Product owner decision of 9 Dec 2026: OI-P02M1-04 closed – the Administrator may decide a record left without an active approver, with a justification, to close the process |
+| 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176); §3.2.5–§3.2.7 SMS0050–SMS0070 approved (D-177); §3.2.8–§3.2.9 SMS0080–SMS0090 approved (D-178); §3.2.10 SMS0100 approved (D-179); §3.2.11–§3.2.12 SMS0110–SMS0120 approved (D-180); §4–§5 approved, all sections reviewed (D-181); audit cells corrected (D-186) – final approval with the HLD set at the Stage 3 gate |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176); §3.2.5–§3.2.7 SMS0050–SMS0070 approved (D-177); §3.2.8–§3.2.9 SMS0080–SMS0090 approved (D-178); §3.2.10 SMS0100 approved (D-179); §3.2.11–§3.2.12 SMS0110–SMS0120 approved (D-180); §4–§5 approved, all sections reviewed (D-181); audit cells corrected (D-186) – final approval with the HLD set at the Stage 3 gate |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176); §3.2.5–§3.2.7 SMS0050–SMS0070 approved (D-177); §3.2.8–§3.2.9 SMS0080–SMS0090 approved (D-178); §3.2.10 SMS0100 approved (D-179); §3.2.11–§3.2.12 SMS0110–SMS0120 approved (D-180); §4–§5 approved, all sections reviewed (D-181); audit cells corrected (D-186) – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176); §3.2.5–§3.2.7 SMS0050–SMS0070 approved (D-177); §3.2.8–§3.2.9 SMS0080–SMS0090 approved (D-178); §3.2.10 SMS0100 approved (D-179); §3.2.11–§3.2.12 SMS0110–SMS0120 approved (D-180); §4–§5 approved, all sections reviewed (D-181); audit cells corrected (D-186) – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 | Business analyst | | | |
 | Dev lead | | | |
 

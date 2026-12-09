@@ -17,13 +17,14 @@ Date: December 2026
 | 1.0 | 0.3 | 05-Dec-2026 | Rajesh Verma | §6 volumetrics and retention (identity-provider accounts, sessions and events, gateway sessions, audit breakdown per database, activity log) and §7 appendix (no open item of its own, items brought forward (a) to (e), the SUP Part02 hand-over and OI-P03M4-01 closed) drafted; all sections drafted (D-194) |
 | 1.0 | 0.4 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): current revisions in the reference documents; §6 audit figure about 40,000 a month; OI-P03-01 reference closed |
 | 1.0 | 0.5 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209): restore reference to PMS-STD-04 (OI-P02M1-01 closed, D-201) |
+| 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 05-Dec-2026 | §1–§3 approved (D-192); §4–§5 approved (D-193); §6–§7 approved, all sections reviewed (D-194) – final approval with the HLD set at the Stage 3 gate |
-| Product owner | Rajesh Verma | 05-Dec-2026 | §1–§3 approved (D-192); §4–§5 approved (D-193); §6–§7 approved, all sections reviewed (D-194) – final approval with the HLD set at the Stage 3 gate |
+| Architect | Rajesh Verma (Enterprise Architect) | 05-Dec-2026 | §1–§3 approved (D-192); §4–§5 approved (D-193); §6–§7 approved, all sections reviewed (D-194) – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
+| Product owner | Rajesh Verma | 05-Dec-2026 | §1–§3 approved (D-192); §4–§5 approved (D-193); §6–§7 approved, all sections reviewed (D-194) – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 | Data / DB lead | | | |
 | Security lead | | | |
 | Dev lead | | | |

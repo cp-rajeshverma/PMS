@@ -22,13 +22,14 @@ Date: December 2026
 | 1.0 | 0.8 | 09-Dec-2026 | Rajesh Verma | Open item OI-P02M5-01 prepared for the business in PMS-HLD-Open-Items-Note §1 (recommendation A, decision by 10 Dec 2026); still open (D-196) |
 | 1.0 | 0.9 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209): OI-P02M1-01 closed (D-201, STD-DB-24); audit history extract procedure is STD-OBS-23 to 25 (D-210) |
 | 1.0 | 0.10 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): approved texts for the no-reference, too-many-requests and too-large messages; OI-P02M5-01 closed |
+| 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§2 approved (D-187); §3 ADM0010–ADM0060 approved (D-188); §4.1 UM0010–UM0070 approved (D-189); §4.2 AUTH0010–AUTH0060 approved (05-Dec-2026, D-190); §4.3–§6 approved, all sections reviewed (D-191); audit cells corrected (D-193) – final approval with the HLD set at the Stage 3 gate |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§2 approved (D-187); §3 ADM0010–ADM0060 approved (D-188); §4.1 UM0010–UM0070 approved (D-189); §4.2 AUTH0010–AUTH0060 approved (05-Dec-2026, D-190); §4.3–§6 approved, all sections reviewed (D-191); audit cells corrected (D-193) – final approval with the HLD set at the Stage 3 gate |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§2 approved (D-187); §3 ADM0010–ADM0060 approved (D-188); §4.1 UM0010–UM0070 approved (D-189); §4.2 AUTH0010–AUTH0060 approved (05-Dec-2026, D-190); §4.3–§6 approved, all sections reviewed (D-191); audit cells corrected (D-193) – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§2 approved (D-187); §3 ADM0010–ADM0060 approved (D-188); §4.1 UM0010–UM0070 approved (D-189); §4.2 AUTH0010–AUTH0060 approved (05-Dec-2026, D-190); §4.3–§6 approved, all sections reviewed (D-191); audit cells corrected (D-193) – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 | Business analyst | | | |
 | Security lead | | | |
 | Dev lead | | | |

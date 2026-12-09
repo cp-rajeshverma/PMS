@@ -4,7 +4,7 @@ Document ID: PMS-HLD-RVS-v1.0
 To: Stage 3 stakeholders (product owner, BA, HR Manager, Finance Manager, IT operations / infrastructure, Security / IT owner, DevOps, QA, DBA, module dev leads)
 From: Rajesh Verma (Enterprise Architect)
 Date: 9 December 2026
-Status: For review before the Stage 3 sign-off on 11 December 2026
+Status: Signed off on 9 December 2026 (D-216); record PMS-HLD-Stage3-Review-Record
 
 ## 1. What you are asked to do
 
@@ -73,11 +73,13 @@ Standards open items (all are tool choices or operating details, decided after t
 
 ## 6. Sign-off
 
+Each role's decision was confirmed by Rajesh Verma on behalf of the role (as in D-106); the record is PMS-HLD-Stage3-Review-Record.
+
 | Role | Name | Decision | Date |
 | --- | --- | --- | --- |
-| Product owner | | | |
-| Enterprise Architect | Rajesh Verma | | |
-| HR Manager | | | |
-| Finance Manager | | | |
-| IT operations / infrastructure | | | |
-| Security / IT owner | | | |
+| Product owner | Rajesh Verma | Approved | 09-Dec-2026 |
+| Enterprise Architect | Rajesh Verma | Approved | 09-Dec-2026 |
+| HR Manager | Sunil Bhatt (sample reviewer, POC) | Approved, confirmed by Rajesh Verma | 09-Dec-2026 |
+| Finance Manager | Meenakshi Pillai (sample reviewer, POC) | Approved, confirmed by Rajesh Verma | 09-Dec-2026 |
+| IT operations / infrastructure | Role confirmed by Rajesh Verma | Approved | 09-Dec-2026 |
+| Security / IT owner | Arvind Kulkarni (sample reviewer, POC) | Approved, confirmed by Rajesh Verma | 09-Dec-2026 |

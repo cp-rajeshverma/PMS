@@ -10,11 +10,12 @@ Date: December 2026
 | Version | Revision | Date | Author | Change remark |
 | --- | --- | --- | --- | --- |
 | 1.0 | 0.1 | 09-Dec-2026 | Rajesh Verma | First draft: 20 rules; connection pool and compression values set (the values Part01a AP-INT-13 and AP-PERF-07 left to this standard) |
+| 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 09-Dec-2026 | Reviewed and approved (D-204); final approval with the HLD set at the Stage 3 gate |
-| Product owner | Rajesh Verma | 09-Dec-2026 | Reviewed and approved (D-204); final approval with the HLD set at the Stage 3 gate |
+| Architect | Rajesh Verma (Enterprise Architect) | 09-Dec-2026 | Reviewed and approved (D-204); approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
+| Product owner | Rajesh Verma | 09-Dec-2026 | Reviewed and approved (D-204); approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 
 ## 2. Purpose and scope
 

@@ -18,13 +18,14 @@ Date: December 2026
 | 1.0 | 0.4 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): current revisions in the reference documents; OI-P03-01 reference closed |
 | 1.0 | 0.5 | 09-Dec-2026 | Rajesh Verma | Alignment with no foreign keys (D-201): wording of the scope note; no foreign-key constraint existed in this module |
 | 1.0 | 0.6 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): reference row for OI-P02M3-01 shown as closed |
+| 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§2 approved (D-170); §3.1 LEAVE_REQUEST approved (D-171); audit list and §4–§6 approved, all sections reviewed (D-172) – final approval with the HLD set at the Stage 3 gate |
-| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§2 approved (D-170); §3.1 LEAVE_REQUEST approved (D-171); audit list and §4–§6 approved, all sections reviewed (D-172) – final approval with the HLD set at the Stage 3 gate |
+| Architect | Rajesh Verma (Enterprise Architect) | 04-Dec-2026 | §1–§2 approved (D-170); §3.1 LEAVE_REQUEST approved (D-171); audit list and §4–§6 approved, all sections reviewed (D-172) – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
+| Product owner | Rajesh Verma | 04-Dec-2026 | §1–§2 approved (D-170); §3.1 LEAVE_REQUEST approved (D-171); audit list and §4–§6 approved, all sections reviewed (D-172) – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 | Data / DB lead | | | |
 | Dev lead | | | |
 

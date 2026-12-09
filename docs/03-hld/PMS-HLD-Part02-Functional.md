@@ -26,13 +26,14 @@ Date: November 2026
 | 1.0 | 0.12 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209): §2.1, §6.1, §6.2, §6.4, §6.5 and §10.1 references name the written standards; OI-P01a-07 and OI-P01a-11 closed (D-200) |
 | 1.0 | 0.13 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): INT-11 and XF-10 (§5.10) added; API-AMS-16, API-LMS-13 and API-SMS-10 (80 APIs); AMS-BUS-005 for reopen with an inactive owner; error ranges EIMS-BUS to 008, AMS-VAL to 014, LMS-VAL to 011, SMS-VAL to 005; approved message texts |
 | 1.0 | 0.14 | 09-Dec-2026 | Rajesh Verma | Product owner decision of 9 Dec 2026: OI-P02M1-04 closed – the Administrator may decide a record left without an active approver, with a justification, to close the process |
+| 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
 
 ### 1.2 Review and approval
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 23-Nov-2026 | §1–§3 approved (D-122); §4–§5 approved (D-123); §6 approved (D-124); §7–§10 approved (D-125); all sections reviewed – final approval with the HLD set at the Stage 3 gate |
-| Product owner | Rajesh Verma | 23-Nov-2026 | §1–§3 approved (D-122); §4–§5 approved (D-123); §6 approved (D-124); §7–§10 approved (D-125); all sections reviewed – final approval with the HLD set at the Stage 3 gate |
+| Architect | Rajesh Verma (Enterprise Architect) | 23-Nov-2026 | §1–§3 approved (D-122); §4–§5 approved (D-123); §6 approved (D-124); §7–§10 approved (D-125); all sections reviewed – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
+| Product owner | Rajesh Verma | 23-Nov-2026 | §1–§3 approved (D-122); §4–§5 approved (D-123); §6 approved (D-124); §7–§10 approved (D-125); all sections reviewed – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 | Business analyst | | | |
 | Dev lead | | | |
 
@@ -64,11 +65,11 @@ Reading rules:
 
 | Module | Document | Owning service | Version | Status |
 | --- | --- | --- | --- | --- |
-| EIMS | PMS-HLD-Part02-M1-EIMS-Functional | EIMS service (/eims) | v1.0 rev 0.14 | In review – all sections reviewed (D-130 to D-139); final approval at the Stage 3 gate |
-| AMS | PMS-HLD-Part02-M2-AMS-Functional | AMS service (/ams) | v1.0 rev 0.14 | In review – all sections reviewed (D-147 to D-156); final approval at the Stage 3 gate |
-| LMS | PMS-HLD-Part02-M3-LMS-Functional | LMS service (/lms) | v1.0 rev 0.10 | In review – all sections reviewed (D-162 to D-169); final approval at the Stage 3 gate |
-| SMS | PMS-HLD-Part02-M4-SMS-Functional | SMS service (/sms), incl. JOB-CMN-01 | v1.0 rev 0.13 | In review – all sections reviewed (D-173 to D-181); final approval at the Stage 3 gate |
-| SUP (UM, AUTH, ADM) | PMS-HLD-Part02-M5-SUP-Functional | Identity provider, API gateway, shell; audit and activity log in every service | v1.0 rev 0.9 | In review – all sections reviewed (D-187 to D-191); final approval at the Stage 3 gate |
+| EIMS | PMS-HLD-Part02-M1-EIMS-Functional | EIMS service (/eims) | v1.0 rev 0.14 | Approved (D-216) – all sections reviewed (D-130 to D-139); approved at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
+| AMS | PMS-HLD-Part02-M2-AMS-Functional | AMS service (/ams) | v1.0 rev 0.14 | Approved (D-216) – all sections reviewed (D-147 to D-156); approved at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
+| LMS | PMS-HLD-Part02-M3-LMS-Functional | LMS service (/lms) | v1.0 rev 0.10 | Approved (D-216) – all sections reviewed (D-162 to D-169); approved at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
+| SMS | PMS-HLD-Part02-M4-SMS-Functional | SMS service (/sms), incl. JOB-CMN-01 | v1.0 rev 0.13 | Approved (D-216) – all sections reviewed (D-173 to D-181); approved at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
+| SUP (UM, AUTH, ADM) | PMS-HLD-Part02-M5-SUP-Functional | Identity provider, API gateway, shell; audit and activity log in every service | v1.0 rev 0.9 | Approved (D-216) – all sections reviewed (D-187 to D-191); approved at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 
 The shell (layout, menu, dashboard, approvals inbox) has no module document of its own: its composition is designed in this anchor (§5 XF-05, §6.5), and each module document designs the tiles, to-do items and inbox items its module supplies (BRD §5.3).
 

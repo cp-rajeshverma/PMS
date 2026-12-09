@@ -11,11 +11,12 @@ Date: December 2026
 | --- | --- | --- | --- | --- |
 | 1.0 | 0.1 | 09-Dec-2026 | Rajesh Verma | First draft: 22 rules from Part01 §10; no routed open item; one rule value left to the first month of Production (OI-STD-OBS-01) |
 | 1.0 | 0.2 | 09-Dec-2026 | Rajesh Verma | HLD alignment (D-210): rules STD-OBS-23 to 25 added – the audit history extract procedure that the Part02 anchor and PMS-HLD-Part02-M5-SUP (ADM0020) refer to this standard for |
+| 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 09-Dec-2026 | Reviewed and approved (D-203); final approval with the HLD set at the Stage 3 gate |
-| Product owner | Rajesh Verma | 09-Dec-2026 | Reviewed and approved (D-203); final approval with the HLD set at the Stage 3 gate |
+| Architect | Rajesh Verma (Enterprise Architect) | 09-Dec-2026 | Reviewed and approved (D-203); approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
+| Product owner | Rajesh Verma | 09-Dec-2026 | Reviewed and approved (D-203); approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 
 ## 2. Purpose and scope
 

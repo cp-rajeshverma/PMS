@@ -11,11 +11,12 @@ Date: December 2026
 | --- | --- | --- | --- | --- |
 | 1.0 | 0.1 | 09-Dec-2026 | Rajesh Verma | First draft: 32 rules including data privacy; OI-P01a-16 (migration reversal) and OI-P02M1-01 (restore with the identity provider) resolved; no foreign keys (D-201, amends AP-DATA-07) |
 | 1.0 | 0.2 | 09-Dec-2026 | Rajesh Verma | HLD alignment (D-210): STD-DB-30 allows a documented exception where no lookup uses the referencing column (AMS outbox subject_id, D-159) |
+| 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
-| Architect | Rajesh Verma (Enterprise Architect) | 09-Dec-2026 | Reviewed and approved (D-201); final approval with the HLD set at the Stage 3 gate |
-| Product owner | Rajesh Verma | 09-Dec-2026 | Reviewed and approved (D-201); final approval with the HLD set at the Stage 3 gate |
+| Architect | Rajesh Verma (Enterprise Architect) | 09-Dec-2026 | Reviewed and approved (D-201); approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
+| Product owner | Rajesh Verma | 09-Dec-2026 | Reviewed and approved (D-201); approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 
 ## 2. Purpose and scope
 
