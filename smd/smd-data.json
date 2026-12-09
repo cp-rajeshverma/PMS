@@ -1,12 +1,12 @@
 {
   "meta": {
     "smd_version": "1.0",
-    "generated_at": "2026-12-09T17:55+05:30",
+    "generated_at": "2026-12-09T18:40+05:30",
     "generated_by": "SMD update run",
     "repo_root": "D:\\POC\\PMS",
-    "repo_commit": "b6f4f9c",
-    "working_tree_note": "Refreshed at b6f4f9c (6 commits since 32949ac: contracts plan, stakeholder review summary, business decisions D-213 and D-214); clean working tree apart from this run.",
-    "previous_snapshot": "snapshots/2026-12-09_1640.json",
+    "repo_commit": "6297661",
+    "working_tree_note": "Refreshed at 6297661 (6 commits since 8668f14: review summary update, Stage 3 sign-off D-216, token-reading rule D-215); clean working tree apart from this run.",
+    "previous_snapshot": "snapshots/2026-12-09_1755.json",
     "repo_rel_prefix": "../../",
     "remote_base_url": "https://github.com/cp-rajeshverma/PMS/blob/main/",
     "audience": "customer-facing (rule PR-03 applied)",
@@ -106,6 +106,12 @@
         "decisions": 220,
         "commits": 270,
         "artifacts_done": 46
+      },
+      {
+        "date": "2026-12-09",
+        "decisions": 222,
+        "commits": 277,
+        "artifacts_done": 72
       }
     ]
   },
@@ -127,7 +133,7 @@
     },
     "target_go_live": "2027-01-29",
     "health": "G",
-    "health_reason": "Stage 3 Solution Design in progress (95%): all 14 HLD documents written, checked as a set and updated with the business answers of 9 Dec 2026 (D-213, D-214); the 12 standards written; the contracts plan and stakeholder review summary prepared. No Critical or High findings open; within the planned dates (to 11 Dec 2026). Remaining: stakeholder review and the gate (11 Dec 2026)."
+    "health_reason": "Stage 3 Solution Design completed and signed off on 9 Dec 2026 (D-216), two days ahead of the planned end (11 Dec 2026): 14 HLD documents and 12 standards approved as baseline v1.0. No Critical or High findings open. Next: Stage 4 Agile Planning, with the API and event contracts written before build (D-212)."
   },
   "people": [
     {
@@ -168,7 +174,7 @@
       "name": "PMS transformation (POC)",
       "status": "In Progress",
       "health": "G",
-      "current_stage": 3,
+      "current_stage": 4,
       "crs": [],
       "stages": [
         {
@@ -602,29 +608,29 @@
           "name": "Solution Design (HLD)",
           "repo_step": "Step 4",
           "driven_by": "Manual",
-          "status": "In Progress",
+          "status": "Completed",
           "owner": "Rajesh Verma",
           "planned_start": "2026-11-23",
           "planned_end": "2026-12-11",
           "actual_start": "2026-11-21",
-          "actual_end": null,
-          "percent": 95,
+          "actual_end": "2026-12-09",
+          "percent": 100,
           "source": "declared",
           "gate": {
             "criteria": [
               {
-                "text": "HLD Part01 / Part01a approved – all sections of both reviewed (D-109 to D-121); final approval at the gate",
-                "met": false,
+                "text": "HLD Part01 / Part01a approved – all sections reviewed (D-109 to D-121); approved at the sign-off (D-216)",
+                "met": true,
                 "evidence": "docs/03-hld/PMS-HLD-Part01a-Principles-Patterns-Decisions.md"
               },
               {
-                "text": "HLD Part02 (functional) set approved",
-                "met": false,
+                "text": "HLD Part02 (functional) set approved (D-216)",
+                "met": true,
                 "evidence": "docs/03-hld/PMS-HLD-Part02-Functional.md"
               },
               {
-                "text": "HLD Part03 (data model) set approved",
-                "met": false,
+                "text": "HLD Part03 (data model) set approved (D-216)",
+                "met": true,
                 "evidence": "docs/03-hld/PMS-HLD-Part03-Datamodel.md"
               },
               {
@@ -633,14 +639,19 @@
                 "evidence": "docs/03-hld/reviews/PMS-HLD-Consistency-Report.md"
               },
               {
-                "text": "Mockups + BRD + HLD baselined → ready for agile delivery",
-                "met": false,
-                "evidence": null
+                "text": "HLD set and 12 standards baselined with the BRD and mockups → ready for agile delivery (D-216)",
+                "met": true,
+                "evidence": "docs/03-hld/reviews/PMS-HLD-Stage3-Review-Record.md"
+              },
+              {
+                "text": "Stakeholder review and sign-off: HLD set (14 documents) and the 12 standards approved (D-216; reviewer decisions confirmed by the product owner on behalf of the roles)",
+                "met": true,
+                "evidence": "docs/03-hld/reviews/PMS-HLD-Stage3-Review-Record.md"
               }
             ],
-            "decision": "Pending",
-            "decided_by": null,
-            "date": null
+            "decision": "Passed",
+            "decided_by": "Rajesh Verma",
+            "date": "2026-12-09"
           },
           "steps": [
             {
@@ -685,10 +696,10 @@
             },
             {
               "id": "S3.5",
-              "name": "HLD approval",
+              "name": "HLD approval – sign-off of the HLD set and the 12 standards (D-216)",
               "agent": null,
-              "status": "Not Started",
-              "date": null,
+              "status": "Completed",
+              "date": "2026-12-09",
               "artifact": null
             }
           ],
@@ -809,8 +820,8 @@
               "id": "M3.0q",
               "name": "HLD open-items note sent to the HR Manager and the product owner – answers due 10 Dec 2026 (D-196)",
               "planned": "2026-12-10",
-              "actual": null,
-              "status": "In Progress"
+              "actual": "2026-12-09",
+              "status": "Completed"
             },
             {
               "id": "M3.0r",
@@ -842,10 +853,10 @@
             },
             {
               "id": "M3.1",
-              "name": "HLD approved – ready for agile delivery",
+              "name": "HLD set and 12 standards signed off – baseline v1.0, ready for agile delivery (D-216)",
               "planned": "2026-12-11",
-              "actual": null,
-              "status": "Not Started"
+              "actual": "2026-12-09",
+              "status": "Completed"
             }
           ]
         },
@@ -2679,9 +2690,9 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part01",
-      "version": "v1.0 rev 0.13",
-      "status": "In Review",
-      "completed": null,
+      "version": "v1.0 (approved baseline)",
+      "status": "Approved",
+      "completed": "2026-12-09",
       "last_updated": "2026-12-09",
       "path": "docs/03-hld/PMS-HLD-Part01-Architecture-and-Design.md",
       "source": "declared",
@@ -2689,7 +2700,7 @@
         "PMS-BRD",
         "PMS-TPL-HLD-PART01-ARCHITECTURE-AND-DESIGN"
       ],
-      "summary": "Overall architecture and design (20 sections): microservices with one database per module, API gateway, OIDC identity provider, AMS → SMS events with outbox and nightly reconciliation; on-premises Kubernetes POC (Docker Desktop) with AWS as the cloud target; system, network, deployment and integration architecture; authentication and authorization; logging and observability; technology stack; performance test and environment strategy; security, NFR realization, volumetrics, risks. All sections approved section by section (D-109 to D-113); open items updated (D-114, D-115); catalogue group R renamed (D-116); §4.1 compliance counts from Part01a and OI-P01-01 closed (D-121); final approval with the HLD set at the Stage 3 gate. Set consistency check: references, coverage and open items aligned (D-195). Aligned with the 12 standards and no foreign keys (D-210). Eleven mind maps with text versions (D-211). Business decisions applied (D-213, D-214): waiting-decisions check before a manager is deactivated, reopen refused for an inactive owner, approved message texts.",
+      "summary": "Overall architecture and design (20 sections): microservices with one database per module, API gateway, OIDC identity provider, AMS → SMS events with outbox and nightly reconciliation; on-premises Kubernetes POC (Docker Desktop) with AWS as the cloud target; system, network, deployment and integration architecture; authentication and authorization; logging and observability; technology stack; performance test and environment strategy; security, NFR realization, volumetrics, risks. All sections approved section by section (D-109 to D-113); open items updated (D-114, D-115); catalogue group R renamed (D-116); §4.1 compliance counts from Part01a and OI-P01-01 closed (D-121). Set consistency check: references, coverage and open items aligned (D-195). Aligned with the 12 standards and no foreign keys (D-210). Eleven mind maps with text versions (D-211). Business decisions applied (D-213, D-214): waiting-decisions check before a manager is deactivated, reopen refused for an inactive owner, approved message texts. Approved as baseline v1.0 at the Stage 3 sign-off on 9 Dec 2026 (D-216).",
       "reviewers": [
         "Rajesh Verma"
       ],
@@ -2706,9 +2717,9 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part01",
-      "version": "v1.0 rev 0.10",
-      "status": "In Review",
-      "completed": null,
+      "version": "v1.0 (approved baseline)",
+      "status": "Approved",
+      "completed": "2026-12-09",
       "last_updated": "2026-12-09",
       "path": "docs/03-hld/PMS-HLD-Part01a-Principles-Patterns-Decisions.md",
       "source": "declared",
@@ -2716,7 +2727,7 @@
         "PMS-HLD-Part01-Architecture-and-Design",
         "PMS-BRD"
       ],
-      "summary": "Catalogue of 330 architecture principles and patterns in 18 groups, each assessed with applicability, realization and reference: 230 Applied, 35 Partial, 3 Deferred, 62 N/A; architecture decision register ADR-001 to ADR-006 and the ADR record format; 17 open items for the standards and the HLD Part02 anchor (OI-P01a-03 and 06 closed by the Part02 anchor, D-122). All sections approved section by section (D-117 to D-121); final approval with the HLD set at the Stage 3 gate. Set consistency check: references, coverage and open items aligned (D-195). Aligned with the 12 standards and no foreign keys (D-210).",
+      "summary": "Catalogue of 330 architecture principles and patterns in 18 groups, each assessed with applicability, realization and reference: 230 Applied, 35 Partial, 3 Deferred, 62 N/A; architecture decision register ADR-001 to ADR-006 and the ADR record format; 17 open items for the standards and the HLD Part02 anchor (OI-P01a-03 and 06 closed by the Part02 anchor, D-122). All sections approved section by section (D-117 to D-121). Set consistency check: references, coverage and open items aligned (D-195). Aligned with the 12 standards and no foreign keys (D-210). Approved as baseline v1.0 at the Stage 3 sign-off on 9 Dec 2026 (D-216).",
       "reviewers": [
         "Rajesh Verma"
       ],
@@ -2733,9 +2744,9 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part02",
-      "version": "v1.0 rev 0.14",
-      "status": "In Review",
-      "completed": null,
+      "version": "v1.0 (approved baseline)",
+      "status": "Approved",
+      "completed": "2026-12-09",
       "last_updated": "2026-12-09",
       "path": "docs/03-hld/PMS-HLD-Part02-Functional.md",
       "source": "declared",
@@ -2745,7 +2756,7 @@
         "PMS-HLD-Part01a-Principles-Patterns-Decisions",
         "PMS-TPL-HLD-PART02-ANCHOR-FUNCTIONAL"
       ],
-      "summary": "Functional design anchor: module overview and dependency map; system function index of 77 functions (one per screen action or system process, shell functions SH); cross-module flows XF-01 to XF-09 with sequence diagrams (onboarding, attendance approval to salary, dispute and reopen, nightly reconciliation, dashboard and approvals inbox, date checks, manager change, account changes); common API, event (ordering by attendance version), error (problem details, neutral refused response), audit and frontend conventions with the shared design system; roll-up inventories; cross-module NFR summary; coverage of all 175 functional requirements; open items OI-P02-01 and 02; rev 0.6 and 0.7 record the EIMS and AMS module documents (function status, API ids, error codes, event schemas, OI-P02-02 settled by a re-check at approval). All sections approved section by section (D-122 to D-125); final approval with the HLD set at the Stage 3 gate. Set consistency check: references, coverage and open items aligned (D-195). Aligned with the 12 standards and no foreign keys (D-210). Business decisions applied (D-213, D-214): waiting-decisions check before a manager is deactivated, reopen refused for an inactive owner, approved message texts.",
+      "summary": "Functional design anchor: module overview and dependency map; system function index of 77 functions (one per screen action or system process, shell functions SH); cross-module flows XF-01 to XF-09 with sequence diagrams (onboarding, attendance approval to salary, dispute and reopen, nightly reconciliation, dashboard and approvals inbox, date checks, manager change, account changes); common API, event (ordering by attendance version), error (problem details, neutral refused response), audit and frontend conventions with the shared design system; roll-up inventories; cross-module NFR summary; coverage of all 175 functional requirements; open items OI-P02-01 and 02; rev 0.6 and 0.7 record the EIMS and AMS module documents (function status, API ids, error codes, event schemas, OI-P02-02 settled by a re-check at approval). All sections approved section by section (D-122 to D-125). Set consistency check: references, coverage and open items aligned (D-195). Aligned with the 12 standards and no foreign keys (D-210). Business decisions applied (D-213, D-214): waiting-decisions check before a manager is deactivated, reopen refused for an inactive owner, approved message texts. Approved as baseline v1.0 at the Stage 3 sign-off on 9 Dec 2026 (D-216).",
       "reviewers": [
         "Rajesh Verma"
       ],
@@ -2762,9 +2773,9 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part02",
-      "version": "v1.0 rev 0.16",
-      "status": "In Review",
-      "completed": null,
+      "version": "v1.0 (approved baseline)",
+      "status": "Approved",
+      "completed": "2026-12-09",
       "last_updated": "2026-12-09",
       "path": "docs/03-hld/PMS-HLD-Part02-M1-EIMS-Functional.md",
       "source": "declared",
@@ -2775,7 +2786,7 @@
         "PMS-HLD-Part02-Functional",
         "PMS-HLD-Part03-Datamodel"
       ],
-      "summary": "First module functional design: 20 system functions EIMS0010 to EIMS0200 (directory, onboarding with Employee Id and temporary password, Admin-owned fields, deactivation, password reset, my profile, profile change request, review and approval, APIs for other modules and the dashboard), 28 APIs and 28 error codes; STRIDE threat review at the trust boundaries each function crosses; identity-provider calls inside the employee transaction with recovery of a half-done onboarding; open items OI-P02M1-01 to 03. All sections reviewed (D-130 to D-139); rev 0.11 aligns the role note with the role copy on the employee record (D-141); final approval at the Stage 3 gate. Set consistency check: references, coverage and open items aligned (D-195). Business open items prepared in the HLD open-items note (D-196). Aligned with the 12 standards and no foreign keys (D-210). Business decisions applied (D-213, D-214): waiting-decisions check before a manager is deactivated, reopen refused for an inactive owner, approved message texts.",
+      "summary": "First module functional design: 20 system functions EIMS0010 to EIMS0200 (directory, onboarding with Employee Id and temporary password, Admin-owned fields, deactivation, password reset, my profile, profile change request, review and approval, APIs for other modules and the dashboard), 28 APIs and 28 error codes; STRIDE threat review at the trust boundaries each function crosses; identity-provider calls inside the employee transaction with recovery of a half-done onboarding; open items OI-P02M1-01 to 03. All sections reviewed (D-130 to D-139); rev 0.11 aligns the role note with the role copy on the employee record (D-141). Set consistency check: references, coverage and open items aligned (D-195). Business open items prepared in the HLD open-items note (D-196). Aligned with the 12 standards and no foreign keys (D-210). Business decisions applied (D-213, D-214): waiting-decisions check before a manager is deactivated, reopen refused for an inactive owner, approved message texts. Approved as baseline v1.0 at the Stage 3 sign-off on 9 Dec 2026 (D-216).",
       "reviewers": [
         "Rajesh Verma"
       ],
@@ -2794,9 +2805,9 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part02",
-      "version": "v1.0 rev 0.15",
-      "status": "In Review",
-      "completed": null,
+      "version": "v1.0 (approved baseline)",
+      "status": "Approved",
+      "completed": "2026-12-09",
       "last_updated": "2026-12-09",
       "path": "docs/03-hld/PMS-HLD-Part02-M2-AMS-Functional.md",
       "source": "declared",
@@ -2808,7 +2819,7 @@
         "PMS-HLD-Part03-Datamodel",
         "PMS-HLD-Part02-M1-EIMS-Functional"
       ],
-      "summary": "Second module functional design: 13 system functions AMS0010 to AMS0130 (my attendance month view, save draft, submit, discard, team pending and history, approve one or several, reject, reopen after a salary dispute, event publishing from the outbox, the reconciliation read, the date checks for leave and date of joining, dashboard card and approval items), 15 APIs and 24 error codes; approval and reopen hand over to salary through the transactional outbox with versioned events; STRIDE threat review per function; simultaneous attendance and leave submissions settled by a re-check at approval (OI-P02-02); no in-memory copies of employee data (OI-P03-03); open items OI-P02M2-01 to 03. All sections reviewed in ten reviews (D-147 to D-156); rev 0.11 aligns the audit columns with the AMS data model (D-160); final approval with the HLD set at the Stage 3 gate. Set consistency check: references, coverage and open items aligned (D-195). Business open items prepared in the HLD open-items note (D-196). Aligned with the 12 standards and no foreign keys (D-210). Business decisions applied (D-213, D-214): waiting-decisions check before a manager is deactivated, reopen refused for an inactive owner, approved message texts.",
+      "summary": "Second module functional design: 13 system functions AMS0010 to AMS0130 (my attendance month view, save draft, submit, discard, team pending and history, approve one or several, reject, reopen after a salary dispute, event publishing from the outbox, the reconciliation read, the date checks for leave and date of joining, dashboard card and approval items), 15 APIs and 24 error codes; approval and reopen hand over to salary through the transactional outbox with versioned events; STRIDE threat review per function; simultaneous attendance and leave submissions settled by a re-check at approval (OI-P02-02); no in-memory copies of employee data (OI-P03-03); open items OI-P02M2-01 to 03. All sections reviewed in ten reviews (D-147 to D-156); rev 0.11 aligns the audit columns with the AMS data model (D-160). Set consistency check: references, coverage and open items aligned (D-195). Business open items prepared in the HLD open-items note (D-196). Aligned with the 12 standards and no foreign keys (D-210). Business decisions applied (D-213, D-214): waiting-decisions check before a manager is deactivated, reopen refused for an inactive owner, approved message texts. Approved as baseline v1.0 at the Stage 3 sign-off on 9 Dec 2026 (D-216).",
       "reviewers": [
         "Rajesh Verma"
       ],
@@ -2827,9 +2838,9 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part02",
-      "version": "v1.0 rev 0.11",
-      "status": "In Review",
-      "completed": null,
+      "version": "v1.0 (approved baseline)",
+      "status": "Approved",
+      "completed": "2026-12-09",
       "last_updated": "2026-12-09",
       "path": "docs/03-hld/PMS-HLD-Part02-M3-LMS-Functional.md",
       "source": "declared",
@@ -2841,7 +2852,7 @@
         "PMS-HLD-Part03-Datamodel",
         "PMS-HLD-Part02-M2-AMS-Functional"
       ],
-      "summary": "Third module functional design: 9 system functions LMS0010 to LMS0090 (my leave with year tiles, submit or resubmit, cancel while waiting, team pending with \"Also away\" and history, approve one or several, reject with remarks, the leave-dates read for attendance, the check before a new date of joining, dashboard card and approval items), 12 APIs and 20 error codes; no events and no scheduled jobs; approval re-checks attendance and the date of joining; long requests checked in windows of at most 366 days; overlapping requests stopped by a database rule; STRIDE threat review per function; open item OI-P02M3-01 (message wording). All sections reviewed in eight reviews (D-162 to D-169); final approval with the HLD set at the Stage 3 gate. Set consistency check: references, coverage and open items aligned (D-195). Business open items prepared in the HLD open-items note (D-196). Business decisions applied (D-213, D-214): waiting-decisions check before a manager is deactivated, reopen refused for an inactive owner, approved message texts.",
+      "summary": "Third module functional design: 9 system functions LMS0010 to LMS0090 (my leave with year tiles, submit or resubmit, cancel while waiting, team pending with \"Also away\" and history, approve one or several, reject with remarks, the leave-dates read for attendance, the check before a new date of joining, dashboard card and approval items), 12 APIs and 20 error codes; no events and no scheduled jobs; approval re-checks attendance and the date of joining; long requests checked in windows of at most 366 days; overlapping requests stopped by a database rule; STRIDE threat review per function; open item OI-P02M3-01 (message wording). All sections reviewed in eight reviews (D-162 to D-169). Set consistency check: references, coverage and open items aligned (D-195). Business open items prepared in the HLD open-items note (D-196). Business decisions applied (D-213, D-214): waiting-decisions check before a manager is deactivated, reopen refused for an inactive owner, approved message texts. Approved as baseline v1.0 at the Stage 3 sign-off on 9 Dec 2026 (D-216).",
       "reviewers": [
         "Rajesh Verma"
       ],
@@ -2884,9 +2895,9 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part02",
-      "version": "v1.0 rev 0.10",
-      "status": "In Review",
-      "completed": null,
+      "version": "v1.0 (approved baseline)",
+      "status": "Approved",
+      "completed": "2026-12-09",
       "last_updated": "2026-12-09",
       "path": "docs/03-hld/PMS-HLD-Part02-M5-SUP-Functional.md",
       "source": "declared",
@@ -2897,7 +2908,7 @@
         "PMS-HLD-Part02-Functional",
         "PMS-HLD-Part02-M1-EIMS-Functional"
       ],
-      "summary": "Supporting functions designed on a need basis: 19 system functions – audit log, history extract, activity log, flow reference, error reference and refused requests (ADM0010 to ADM0060); user accounts through the identity provider's admin interface called by the employee service, the PMS Administrator account, role and data-scope checks and the no-access page (UM0010 to UM0070); sign-in, set and change password, session limits, log out and security events (AUTH0010 to AUTH0060). Identity-provider admin operations API-UM-01 to 07, gateway session endpoints API-AUTH-01 to 06, six gateway error codes, deployment settings; notifications and documents Phase 2; OI-P02-01 closed; open items OI-P02M5-01, 02. All sections reviewed in five reviews (D-187 to D-191); audit cells corrected (D-193); final approval at the Stage 3 gate. Set consistency check: references, coverage and open items aligned (D-195). Business open items prepared in the HLD open-items note (D-196). Aligned with the 12 standards and no foreign keys (D-210). Business decisions applied (D-213, D-214): waiting-decisions check before a manager is deactivated, reopen refused for an inactive owner, approved message texts.",
+      "summary": "Supporting functions designed on a need basis: 19 system functions – audit log, history extract, activity log, flow reference, error reference and refused requests (ADM0010 to ADM0060); user accounts through the identity provider's admin interface called by the employee service, the PMS Administrator account, role and data-scope checks and the no-access page (UM0010 to UM0070); sign-in, set and change password, session limits, log out and security events (AUTH0010 to AUTH0060). Identity-provider admin operations API-UM-01 to 07, gateway session endpoints API-AUTH-01 to 06, six gateway error codes, deployment settings; notifications and documents Phase 2; OI-P02-01 closed; open items OI-P02M5-01, 02. All sections reviewed in five reviews (D-187 to D-191); audit cells corrected (D-193). Set consistency check: references, coverage and open items aligned (D-195). Business open items prepared in the HLD open-items note (D-196). Aligned with the 12 standards and no foreign keys (D-210). Business decisions applied (D-213, D-214): waiting-decisions check before a manager is deactivated, reopen refused for an inactive owner, approved message texts. Approved as baseline v1.0 at the Stage 3 sign-off on 9 Dec 2026 (D-216).",
       "reviewers": [
         "Rajesh Verma"
       ],
@@ -2916,9 +2927,9 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part03",
-      "version": "v1.0 rev 0.12",
-      "status": "In Review",
-      "completed": null,
+      "version": "v1.0 (approved baseline)",
+      "status": "Approved",
+      "completed": "2026-12-09",
       "last_updated": "2026-12-09",
       "path": "docs/03-hld/PMS-HLD-Part03-Datamodel.md",
       "source": "declared",
@@ -2928,7 +2939,7 @@
         "PMS-HLD-Part01a-Principles-Patterns-Decisions",
         "PMS-HLD-Part02-Functional"
       ],
-      "summary": "Data model anchor: database per service and data ownership; modelling conventions (surrogate key plus business key, Employee Id counter, UTC timestamps and IST business dates, amounts with 2 decimals, status codes, soft delete, record version on every business record); common columns and one common audit entry for all services (append only); entity index of 5 business entities and 9 system tables; master ER; cross-service consistency of 12 data objects; classification (sensitive personal, sensitive pay, internal); volumetrics and retention with 90-day clean-up of sent events (new job JOB-AMS-01); schema management, seed data and backups; open items OI-P03-01 to 03; rev 0.5 records the EIMS module data model; rev 0.6 records the AMS functional design (no in-memory copies of employee data, the attendance job-lock rows, OI-P02-02 and OI-P03-03 settled); rev 0.7 records the AMS module data model (entity index, job-lock pattern for SMS). Final approval at the Stage 3 gate. Set consistency check: references, coverage and open items aligned (D-195). Aligned with the 12 standards and no foreign keys (D-210).",
+      "summary": "Data model anchor: database per service and data ownership; modelling conventions (surrogate key plus business key, Employee Id counter, UTC timestamps and IST business dates, amounts with 2 decimals, status codes, soft delete, record version on every business record); common columns and one common audit entry for all services (append only); entity index of 5 business entities and 9 system tables; master ER; cross-service consistency of 12 data objects; classification (sensitive personal, sensitive pay, internal); volumetrics and retention with 90-day clean-up of sent events (new job JOB-AMS-01); schema management, seed data and backups; open items OI-P03-01 to 03; rev 0.5 records the EIMS module data model; rev 0.6 records the AMS functional design (no in-memory copies of employee data, the attendance job-lock rows, OI-P02-02 and OI-P03-03 settled); rev 0.7 records the AMS module data model (entity index, job-lock pattern for SMS). Final approval at the Stage 3 gate. Set consistency check: references, coverage and open items aligned (D-195). Aligned with the 12 standards and no foreign keys (D-210). Approved as baseline v1.0 at the Stage 3 sign-off on 9 Dec 2026 (D-216).",
       "reviewers": [
         "Rajesh Verma"
       ],
@@ -2945,9 +2956,9 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part03",
-      "version": "v1.0 rev 0.9",
-      "status": "In Review",
-      "completed": null,
+      "version": "v1.0 (approved baseline)",
+      "status": "Approved",
+      "completed": "2026-12-09",
       "last_updated": "2026-12-09",
       "path": "docs/03-hld/PMS-HLD-Part03-M1-EIMS-Datamodel.md",
       "source": "declared",
@@ -2956,7 +2967,7 @@
         "PMS-HLD-Part03-Datamodel",
         "PMS-HLD-Part02-M1-EIMS-Functional"
       ],
-      "summary": "First module data model: EMPLOYEE (33 columns incl. the role copy), PROFILE_CHANGE_REQUEST (requested and previous value sets), EMPLOYEE_ID_COUNTER (one row, no gaps) and the list of audited records and fields; database safeguards for unique email ignoring case, one active top-level employee and one open change request per employee; references inside the employee database by Employee Id; ER diagram, volumetrics and synthetic sample data; open item OI-P03M1-01. All sections reviewed (D-140 to D-144); final approval at the Stage 3 gate. Set consistency check: references, coverage and open items aligned (D-195). Business open items prepared in the HLD open-items note (D-196). Aligned with the 12 standards and no foreign keys (D-210). Business decisions applied (D-213, D-214): waiting-decisions check before a manager is deactivated, reopen refused for an inactive owner, approved message texts.",
+      "summary": "First module data model: EMPLOYEE (33 columns incl. the role copy), PROFILE_CHANGE_REQUEST (requested and previous value sets), EMPLOYEE_ID_COUNTER (one row, no gaps) and the list of audited records and fields; database safeguards for unique email ignoring case, one active top-level employee and one open change request per employee; references inside the employee database by Employee Id; ER diagram, volumetrics and synthetic sample data; open item OI-P03M1-01. All sections reviewed (D-140 to D-144). Set consistency check: references, coverage and open items aligned (D-195). Business open items prepared in the HLD open-items note (D-196). Aligned with the 12 standards and no foreign keys (D-210). Business decisions applied (D-213, D-214): waiting-decisions check before a manager is deactivated, reopen refused for an inactive owner, approved message texts. Approved as baseline v1.0 at the Stage 3 sign-off on 9 Dec 2026 (D-216).",
       "reviewers": [
         "Rajesh Verma"
       ],
@@ -2975,9 +2986,9 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part03",
-      "version": "v1.0 rev 0.8",
-      "status": "In Review",
-      "completed": null,
+      "version": "v1.0 (approved baseline)",
+      "status": "Approved",
+      "completed": "2026-12-09",
       "last_updated": "2026-12-09",
       "path": "docs/03-hld/PMS-HLD-Part03-M2-AMS-Datamodel.md",
       "source": "declared",
@@ -2988,7 +2999,7 @@
         "PMS-HLD-Part02-M2-AMS-Functional",
         "PMS-HLD-Part03-M1-EIMS-Datamodel"
       ],
-      "summary": "Second module data model: ATTENDANCE (18 columns, hours computed by the database, reopened flag, one active entry per employee and date, time and status checks), the event outbox (write order, link to the attendance, index on unsent events) and the job-lock table (two leases on the database clock, the pattern for the salary service), and the list of audited fields; ER diagram, volumetrics and synthetic sample data; no new open item. All sections reviewed in five reviews (D-157 to D-161); final approval with the HLD set at the Stage 3 gate. Set consistency check: references, coverage and open items aligned (D-195). Aligned with the 12 standards and no foreign keys (D-210). Business decisions applied (D-213, D-214): waiting-decisions check before a manager is deactivated, reopen refused for an inactive owner, approved message texts.",
+      "summary": "Second module data model: ATTENDANCE (18 columns, hours computed by the database, reopened flag, one active entry per employee and date, time and status checks), the event outbox (write order, link to the attendance, index on unsent events) and the job-lock table (two leases on the database clock, the pattern for the salary service), and the list of audited fields; ER diagram, volumetrics and synthetic sample data; no new open item. All sections reviewed in five reviews (D-157 to D-161). Set consistency check: references, coverage and open items aligned (D-195). Aligned with the 12 standards and no foreign keys (D-210). Business decisions applied (D-213, D-214): waiting-decisions check before a manager is deactivated, reopen refused for an inactive owner, approved message texts. Approved as baseline v1.0 at the Stage 3 sign-off on 9 Dec 2026 (D-216).",
       "reviewers": [
         "Rajesh Verma"
       ],
@@ -3007,9 +3018,9 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part03",
-      "version": "v1.0 rev 0.6",
-      "status": "In Review",
-      "completed": null,
+      "version": "v1.0 (approved baseline)",
+      "status": "Approved",
+      "completed": "2026-12-09",
       "last_updated": "2026-12-09",
       "path": "docs/03-hld/PMS-HLD-Part03-M3-LMS-Datamodel.md",
       "source": "declared",
@@ -3020,7 +3031,7 @@
         "PMS-HLD-Part02-M3-LMS-Functional",
         "PMS-HLD-Part03-M2-AMS-Datamodel"
       ],
-      "summary": "Third module data model: LEAVE_REQUEST (18 columns, leave days computed by the database, request date and last submission time, a database rule that no two waiting or approved requests of one employee overlap, type, status, date-order and decision-field checks, no further index) and the list of audited fields; ER diagram, volumetrics and synthetic sample data; no new open item. All sections reviewed in three reviews (D-170 to D-172); final approval with the HLD set at the Stage 3 gate. Set consistency check: references, coverage and open items aligned (D-195). Aligned with the 12 standards and no foreign keys (D-210). Business decisions applied (D-213, D-214): waiting-decisions check before a manager is deactivated, reopen refused for an inactive owner, approved message texts.",
+      "summary": "Third module data model: LEAVE_REQUEST (18 columns, leave days computed by the database, request date and last submission time, a database rule that no two waiting or approved requests of one employee overlap, type, status, date-order and decision-field checks, no further index) and the list of audited fields; ER diagram, volumetrics and synthetic sample data; no new open item. All sections reviewed in three reviews (D-170 to D-172). Set consistency check: references, coverage and open items aligned (D-195). Aligned with the 12 standards and no foreign keys (D-210). Business decisions applied (D-213, D-214): waiting-decisions check before a manager is deactivated, reopen refused for an inactive owner, approved message texts. Approved as baseline v1.0 at the Stage 3 sign-off on 9 Dec 2026 (D-216).",
       "reviewers": [
         "Rajesh Verma"
       ],
@@ -3039,9 +3050,9 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part02",
-      "version": "v1.0 rev 0.15",
-      "status": "In Review",
-      "completed": null,
+      "version": "v1.0 (approved baseline)",
+      "status": "Approved",
+      "completed": "2026-12-09",
       "last_updated": "2026-12-09",
       "path": "docs/03-hld/PMS-HLD-Part02-M4-SMS-Functional.md",
       "source": "declared",
@@ -3053,7 +3064,7 @@
         "PMS-HLD-Part03-Datamodel",
         "PMS-HLD-Part02-M2-AMS-Functional"
       ],
-      "summary": "Fourth module functional design: 12 system functions SMS0010 to SMS0120 (my salary with period tiles and total, accept one or several, dispute with a remark, team salary with needs-action, all records and team totals, approve one or several, keep as is, the reopen dialog that calls the attendance service, salary generation and voiding from the attendance events, the nightly reconciliation, the salary-status read for the attendance service, dashboard card and approval items), 9 APIs and 11 error codes; consumers of the approved and reopened attendance events with duplicate and ordering checks; the reconciliation under a job lease with a guard against voiding records created during the run; attendance times copied into the salary record (OI-P03-02, functional side); open item OI-P02M4-01. All sections reviewed in nine reviews (D-173 to D-181); audit cells corrected while modelling the data (rev 0.10, D-186); final approval at the Stage 3 gate. Set consistency check: references, coverage and open items aligned (D-195). Business open items prepared in the HLD open-items note (D-196). Aligned with the 12 standards and no foreign keys (D-210). Business decisions applied (D-213, D-214): waiting-decisions check before a manager is deactivated, reopen refused for an inactive owner, approved message texts.",
+      "summary": "Fourth module functional design: 12 system functions SMS0010 to SMS0120 (my salary with period tiles and total, accept one or several, dispute with a remark, team salary with needs-action, all records and team totals, approve one or several, keep as is, the reopen dialog that calls the attendance service, salary generation and voiding from the attendance events, the nightly reconciliation, the salary-status read for the attendance service, dashboard card and approval items), 9 APIs and 11 error codes; consumers of the approved and reopened attendance events with duplicate and ordering checks; the reconciliation under a job lease with a guard against voiding records created during the run; attendance times copied into the salary record (OI-P03-02, functional side); open item OI-P02M4-01. All sections reviewed in nine reviews (D-173 to D-181); audit cells corrected while modelling the data (rev 0.10, D-186). Set consistency check: references, coverage and open items aligned (D-195). Business open items prepared in the HLD open-items note (D-196). Aligned with the 12 standards and no foreign keys (D-210). Business decisions applied (D-213, D-214): waiting-decisions check before a manager is deactivated, reopen refused for an inactive owner, approved message texts. Approved as baseline v1.0 at the Stage 3 sign-off on 9 Dec 2026 (D-216).",
       "reviewers": [
         "Rajesh Verma"
       ],
@@ -3072,9 +3083,9 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part03",
-      "version": "v1.0 rev 0.9",
-      "status": "In Review",
-      "completed": null,
+      "version": "v1.0 (approved baseline)",
+      "status": "Approved",
+      "completed": "2026-12-09",
       "last_updated": "2026-12-09",
       "path": "docs/03-hld/PMS-HLD-Part03-M4-SMS-Datamodel.md",
       "source": "declared",
@@ -3085,7 +3096,7 @@
         "PMS-HLD-Part02-M4-SMS-Functional",
         "PMS-HLD-Part03-M2-AMS-Datamodel"
       ],
-      "summary": "Fourth module data model: SALARY_RECORD (25 columns, hours and amount computed by the database, attendance times, rate and attendance version copied at generation, separate dispute remark, explanation and void fields, a database rule of one non-voided record per attendance), the applied-version and processed-event tables of the event consumers, the reconciliation run and mismatch logs and the job-lock table, and the list of audited fields; ER diagram, volumetrics and synthetic sample data; OI-P03-02 settled; open item OI-P03M4-01. All sections reviewed in five reviews (D-182 to D-186); final approval at the Stage 3 gate. Set consistency check: references, coverage and open items aligned (D-195). Aligned with the 12 standards and no foreign keys (D-210). Business decisions applied (D-213, D-214): waiting-decisions check before a manager is deactivated, reopen refused for an inactive owner, approved message texts.",
+      "summary": "Fourth module data model: SALARY_RECORD (25 columns, hours and amount computed by the database, attendance times, rate and attendance version copied at generation, separate dispute remark, explanation and void fields, a database rule of one non-voided record per attendance), the applied-version and processed-event tables of the event consumers, the reconciliation run and mismatch logs and the job-lock table, and the list of audited fields; ER diagram, volumetrics and synthetic sample data; OI-P03-02 settled; open item OI-P03M4-01. All sections reviewed in five reviews (D-182 to D-186). Set consistency check: references, coverage and open items aligned (D-195). Aligned with the 12 standards and no foreign keys (D-210). Business decisions applied (D-213, D-214): waiting-decisions check before a manager is deactivated, reopen refused for an inactive owner, approved message texts. Approved as baseline v1.0 at the Stage 3 sign-off on 9 Dec 2026 (D-216).",
       "reviewers": [
         "Rajesh Verma"
       ],
@@ -3128,9 +3139,9 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part03",
-      "version": "v1.0 rev 0.5",
-      "status": "In Review",
-      "completed": null,
+      "version": "v1.0 (approved baseline)",
+      "status": "Approved",
+      "completed": "2026-12-09",
       "last_updated": "2026-12-09",
       "path": "docs/03-hld/PMS-HLD-Part03-M5-SUP-Datamodel.md",
       "source": "declared",
@@ -3141,7 +3152,7 @@
         "PMS-HLD-Part02-M5-SUP-Functional",
         "PMS-HLD-Part03-M1-EIMS-Datamodel"
       ],
-      "summary": "Need-basis data model of the supporting functions: no new table – user accounts, roles, passwords, lock state, sessions and security events kept by the identity provider (described with link by Employee Id, classification, backup and installation seed); gateway sessions in memory; the common audit entry by reference with the user-account entries and a read-only audit role for the history extract; the activity log as a log record in the logging platform; integration tables by reference; ER view and volumetrics with the audit estimate per database (OI-P03M4-01 closed). All sections reviewed in three reviews (D-192 to D-194); final approval at the Stage 3 gate. Set consistency check: references, coverage and open items aligned (D-195). Aligned with the 12 standards and no foreign keys (D-210).",
+      "summary": "Need-basis data model of the supporting functions: no new table – user accounts, roles, passwords, lock state, sessions and security events kept by the identity provider (described with link by Employee Id, classification, backup and installation seed); gateway sessions in memory; the common audit entry by reference with the user-account entries and a read-only audit role for the history extract; the activity log as a log record in the logging platform; integration tables by reference; ER view and volumetrics with the audit estimate per database (OI-P03M4-01 closed). All sections reviewed in three reviews (D-192 to D-194). Set consistency check: references, coverage and open items aligned (D-195). Aligned with the 12 standards and no foreign keys (D-210). Approved as baseline v1.0 at the Stage 3 sign-off on 9 Dec 2026 (D-216).",
       "reviewers": [
         "Rajesh Verma"
       ],
@@ -3160,9 +3171,9 @@
       "type": "Standard",
       "stage": 3,
       "step": "Standards",
-      "version": "v1.0 rev 0.1",
-      "status": "In Review",
-      "completed": null,
+      "version": "v1.0 (approved baseline)",
+      "status": "Approved",
+      "completed": "2026-12-09",
       "last_updated": "2026-12-09",
       "path": "docs/04-standards/PMS-STD-01-Architecture-and-Design.md",
       "source": "declared",
@@ -3170,7 +3181,7 @@
         "PMS-HLD-Part01-Architecture-and-Design",
         "PMS-HLD-Part01a-Principles-Patterns-Decisions"
       ],
-      "summary": "Architecture and design standard: modular service design, boundaries, ADR triggers and review (20 rules, STD-ARCH). Approved on 9 Dec 2026; final approval with the HLD set at the Stage 3 gate.",
+      "summary": "Architecture and design standard: modular service design, boundaries, ADR triggers and review (20 rules, STD-ARCH). Approved on 9 Dec 2026. Approved as baseline v1.0 at the Stage 3 sign-off on 9 Dec 2026 (D-216).",
       "reviewers": [
         "Rajesh Verma"
       ],
@@ -3189,9 +3200,9 @@
       "type": "Standard",
       "stage": 3,
       "step": "Standards",
-      "version": "v1.0 rev 0.1",
-      "status": "In Review",
-      "completed": null,
+      "version": "v1.0 (approved baseline)",
+      "status": "Approved",
+      "completed": "2026-12-09",
       "last_updated": "2026-12-09",
       "path": "docs/04-standards/PMS-STD-02-Coding-and-Code-Review.md",
       "source": "declared",
@@ -3199,7 +3210,7 @@
         "PMS-HLD-Part01-Architecture-and-Design",
         "PMS-HLD-Part01a-Principles-Patterns-Decisions"
       ],
-      "summary": "Coding and code review standard: domain core, service template, pull request review and static checks (22 rules, STD-COD). Approved on 9 Dec 2026; final approval with the HLD set at the Stage 3 gate.",
+      "summary": "Coding and code review standard: domain core, service template, pull request review and static checks (22 rules, STD-COD). Approved on 9 Dec 2026. Approved as baseline v1.0 at the Stage 3 sign-off on 9 Dec 2026 (D-216).",
       "reviewers": [
         "Rajesh Verma"
       ],
@@ -3218,9 +3229,9 @@
       "type": "Standard",
       "stage": 3,
       "step": "Standards",
-      "version": "v1.0 rev 0.1",
-      "status": "In Review",
-      "completed": null,
+      "version": "v1.0 (approved baseline)",
+      "status": "Approved",
+      "completed": "2026-12-09",
       "last_updated": "2026-12-09",
       "path": "docs/04-standards/PMS-STD-03-API-and-Integration.md",
       "source": "declared",
@@ -3228,7 +3239,7 @@
         "PMS-HLD-Part01-Architecture-and-Design",
         "PMS-HLD-Part01a-Principles-Patterns-Decisions"
       ],
-      "summary": "API and integration standard: contract-first APIs, versioning, call defaults, events and dead-letter handling (26 rules, STD-API). Approved on 9 Dec 2026; final approval with the HLD set at the Stage 3 gate.",
+      "summary": "API and integration standard: contract-first APIs, versioning, call defaults, events and dead-letter handling (26 rules, STD-API). Approved on 9 Dec 2026. Approved as baseline v1.0 at the Stage 3 sign-off on 9 Dec 2026 (D-216).",
       "reviewers": [
         "Rajesh Verma"
       ],
@@ -3247,9 +3258,9 @@
       "type": "Standard",
       "stage": 3,
       "step": "Standards",
-      "version": "v1.0 rev 0.2",
-      "status": "In Review",
-      "completed": null,
+      "version": "v1.0 (approved baseline)",
+      "status": "Approved",
+      "completed": "2026-12-09",
       "last_updated": "2026-12-09",
       "path": "docs/04-standards/PMS-STD-04-Database-and-Data.md",
       "source": "declared",
@@ -3257,7 +3268,7 @@
         "PMS-HLD-Part01-Architecture-and-Design",
         "PMS-HLD-Part01a-Principles-Patterns-Decisions"
       ],
-      "summary": "Database and data standard: one database per service, no foreign keys, migrations, backup and restore (32 rules, STD-DB). Approved on 9 Dec 2026; final approval with the HLD set at the Stage 3 gate.",
+      "summary": "Database and data standard: one database per service, no foreign keys, migrations, backup and restore (32 rules, STD-DB). Approved on 9 Dec 2026. Approved as baseline v1.0 at the Stage 3 sign-off on 9 Dec 2026 (D-216).",
       "reviewers": [
         "Rajesh Verma"
       ],
@@ -3276,9 +3287,9 @@
       "type": "Standard",
       "stage": 3,
       "step": "Standards",
-      "version": "v1.0 rev 0.1",
-      "status": "In Review",
-      "completed": null,
+      "version": "v1.0 (approved baseline)",
+      "status": "Approved",
+      "completed": "2026-12-09",
       "last_updated": "2026-12-09",
       "path": "docs/04-standards/PMS-STD-05-Security.md",
       "source": "declared",
@@ -3286,7 +3297,7 @@
         "PMS-HLD-Part01-Architecture-and-Design",
         "PMS-HLD-Part01a-Principles-Patterns-Decisions"
       ],
-      "summary": "Security standard: identity, key rotation, rate limits, fix times, secrets and scanning (30 rules, STD-SEC). Approved on 9 Dec 2026; final approval with the HLD set at the Stage 3 gate.",
+      "summary": "Security standard: identity, key rotation, rate limits, fix times, secrets and scanning (30 rules, STD-SEC). Approved on 9 Dec 2026. Approved as baseline v1.0 at the Stage 3 sign-off on 9 Dec 2026 (D-216).",
       "reviewers": [
         "Rajesh Verma"
       ],
@@ -3305,9 +3316,9 @@
       "type": "Standard",
       "stage": 3,
       "step": "Standards",
-      "version": "v1.0 rev 0.2",
-      "status": "In Review",
-      "completed": null,
+      "version": "v1.0 (approved baseline)",
+      "status": "Approved",
+      "completed": "2026-12-09",
       "last_updated": "2026-12-09",
       "path": "docs/04-standards/PMS-STD-06-Logging-and-Observability.md",
       "source": "declared",
@@ -3315,7 +3326,7 @@
         "PMS-HLD-Part01-Architecture-and-Design",
         "PMS-HLD-Part01a-Principles-Patterns-Decisions"
       ],
-      "summary": "Logging and observability standard: log record, masking, correlation, metrics, alerts and audit history extract (25 rules, STD-OBS). Approved on 9 Dec 2026; final approval with the HLD set at the Stage 3 gate.",
+      "summary": "Logging and observability standard: log record, masking, correlation, metrics, alerts and audit history extract (25 rules, STD-OBS). Approved on 9 Dec 2026. Approved as baseline v1.0 at the Stage 3 sign-off on 9 Dec 2026 (D-216).",
       "reviewers": [
         "Rajesh Verma"
       ],
@@ -3334,9 +3345,9 @@
       "type": "Standard",
       "stage": 3,
       "step": "Standards",
-      "version": "v1.0 rev 0.1",
-      "status": "In Review",
-      "completed": null,
+      "version": "v1.0 (approved baseline)",
+      "status": "Approved",
+      "completed": "2026-12-09",
       "last_updated": "2026-12-09",
       "path": "docs/04-standards/PMS-STD-07-Performance-and-Scalability.md",
       "source": "declared",
@@ -3344,7 +3355,7 @@
         "PMS-HLD-Part01-Architecture-and-Design",
         "PMS-HLD-Part01a-Principles-Patterns-Decisions"
       ],
-      "summary": "Performance and scalability standard: response budgets, connection pools, compression and load tests (20 rules, STD-PERF). Approved on 9 Dec 2026; final approval with the HLD set at the Stage 3 gate.",
+      "summary": "Performance and scalability standard: response budgets, connection pools, compression and load tests (20 rules, STD-PERF). Approved on 9 Dec 2026. Approved as baseline v1.0 at the Stage 3 sign-off on 9 Dec 2026 (D-216).",
       "reviewers": [
         "Rajesh Verma"
       ],
@@ -3363,9 +3374,9 @@
       "type": "Standard",
       "stage": 3,
       "step": "Standards",
-      "version": "v1.0 rev 0.1",
-      "status": "In Review",
-      "completed": null,
+      "version": "v1.0 (approved baseline)",
+      "status": "Approved",
+      "completed": "2026-12-09",
       "last_updated": "2026-12-09",
       "path": "docs/04-standards/PMS-STD-08-Resilience-and-Availability.md",
       "source": "declared",
@@ -3373,7 +3384,7 @@
         "PMS-HLD-Part01-Architecture-and-Design",
         "PMS-HLD-Part01a-Principles-Patterns-Decisions"
       ],
-      "summary": "Resilience and availability standard: bulkheads, backoff with jitter, graceful stop, failure tests (20 rules, STD-RES). Approved on 9 Dec 2026; final approval with the HLD set at the Stage 3 gate.",
+      "summary": "Resilience and availability standard: bulkheads, backoff with jitter, graceful stop, failure tests (20 rules, STD-RES). Approved on 9 Dec 2026. Approved as baseline v1.0 at the Stage 3 sign-off on 9 Dec 2026 (D-216).",
       "reviewers": [
         "Rajesh Verma"
       ],
@@ -3392,9 +3403,9 @@
       "type": "Standard",
       "stage": 3,
       "step": "Standards",
-      "version": "v1.0 rev 0.1",
-      "status": "In Review",
-      "completed": null,
+      "version": "v1.0 (approved baseline)",
+      "status": "Approved",
+      "completed": "2026-12-09",
       "last_updated": "2026-12-09",
       "path": "docs/04-standards/PMS-STD-09-Testing-and-Quality.md",
       "source": "declared",
@@ -3402,7 +3413,7 @@
         "PMS-HLD-Part01-Architecture-and-Design",
         "PMS-HLD-Part01a-Principles-Patterns-Decisions"
       ],
-      "summary": "Testing and quality standard: test levels, contract tests, dynamic scan, failure tests and exit criteria (24 rules, STD-TEST). Approved on 9 Dec 2026; final approval with the HLD set at the Stage 3 gate.",
+      "summary": "Testing and quality standard: test levels, contract tests, dynamic scan, failure tests and exit criteria (24 rules, STD-TEST). Approved on 9 Dec 2026. Approved as baseline v1.0 at the Stage 3 sign-off on 9 Dec 2026 (D-216).",
       "reviewers": [
         "Rajesh Verma"
       ],
@@ -3421,9 +3432,9 @@
       "type": "Standard",
       "stage": 3,
       "step": "Standards",
-      "version": "v1.0 rev 0.1",
-      "status": "In Review",
-      "completed": null,
+      "version": "v1.0 (approved baseline)",
+      "status": "Approved",
+      "completed": "2026-12-09",
       "last_updated": "2026-12-09",
       "path": "docs/04-standards/PMS-STD-10-DevOps-CICD-and-Deployment.md",
       "source": "declared",
@@ -3431,7 +3442,7 @@
         "PMS-HLD-Part01-Architecture-and-Design",
         "PMS-HLD-Part01a-Principles-Patterns-Decisions"
       ],
-      "summary": "DevOps, CI/CD and deployment standard: pipeline checks, image bill of materials, rolling update and rollback (24 rules, STD-DEVOPS). Approved on 9 Dec 2026; final approval with the HLD set at the Stage 3 gate.",
+      "summary": "DevOps, CI/CD and deployment standard: pipeline checks, image bill of materials, rolling update and rollback (24 rules, STD-DEVOPS). Approved on 9 Dec 2026. Approved as baseline v1.0 at the Stage 3 sign-off on 9 Dec 2026 (D-216).",
       "reviewers": [
         "Rajesh Verma"
       ],
@@ -3450,9 +3461,9 @@
       "type": "Standard",
       "stage": 3,
       "step": "Standards",
-      "version": "v1.0 rev 0.1",
-      "status": "In Review",
-      "completed": null,
+      "version": "v1.0 (approved baseline)",
+      "status": "Approved",
+      "completed": "2026-12-09",
       "last_updated": "2026-12-09",
       "path": "docs/04-standards/PMS-STD-11-Frontend-and-UX.md",
       "source": "declared",
@@ -3460,7 +3471,7 @@
         "PMS-HLD-Part01-Architecture-and-Design",
         "PMS-HLD-Part01a-Principles-Patterns-Decisions"
       ],
-      "summary": "Frontend and UX standard: design system, accessibility gate, initial script budget and module packages (24 rules, STD-FE). Approved on 9 Dec 2026; final approval with the HLD set at the Stage 3 gate.",
+      "summary": "Frontend and UX standard: design system, accessibility gate, initial script budget and module packages (24 rules, STD-FE). Approved on 9 Dec 2026. Approved as baseline v1.0 at the Stage 3 sign-off on 9 Dec 2026 (D-216).",
       "reviewers": [
         "Rajesh Verma"
       ],
@@ -3479,9 +3490,9 @@
       "type": "Standard",
       "stage": 3,
       "step": "Standards",
-      "version": "v1.0 rev 0.1",
-      "status": "In Review",
-      "completed": null,
+      "version": "v1.0 (approved baseline)",
+      "status": "Approved",
+      "completed": "2026-12-09",
       "last_updated": "2026-12-09",
       "path": "docs/04-standards/PMS-STD-12-Documentation-and-Governance.md",
       "source": "declared",
@@ -3489,7 +3500,7 @@
         "PMS-HLD-Part01-Architecture-and-Design",
         "PMS-HLD-Part01a-Principles-Patterns-Decisions"
       ],
-      "summary": "Documentation and governance standard: definition of done, ids in pull requests, commits and tests (22 rules, STD-DOC). Approved on 9 Dec 2026; final approval with the HLD set at the Stage 3 gate.",
+      "summary": "Documentation and governance standard: definition of done, ids in pull requests, commits and tests (22 rules, STD-DOC). Approved on 9 Dec 2026. Approved as baseline v1.0 at the Stage 3 sign-off on 9 Dec 2026 (D-216).",
       "reviewers": [
         "Rajesh Verma"
       ],
@@ -3931,9 +3942,48 @@
         "Rajesh Verma"
       ],
       "date": "2026-12-09",
-      "verdict": "Rework",
+      "verdict": "Approved",
       "path": "docs/03-hld/reviews/PMS-HLD-Open-Items-Note.md",
-      "title": "HLD open-items note for the HR Manager and the product owner (D-196): nine business items and one confirmation, decision by 10 Dec 2026"
+      "title": "HLD open-items note for the HR Manager and the product owner (D-196): seven business items decided 9 Dec 2026 (D-213, D-214)"
+    },
+    {
+      "id": "RV-28",
+      "type": "stage-exit",
+      "artifacts": [
+        "PMS-HLD-Part01-Architecture-and-Design",
+        "PMS-HLD-Part01a-Principles-Patterns-Decisions",
+        "PMS-HLD-Part02-Functional",
+        "PMS-HLD-Part02-M1-EIMS-Functional",
+        "PMS-HLD-Part02-M2-AMS-Functional",
+        "PMS-HLD-Part02-M3-LMS-Functional",
+        "PMS-HLD-Part02-M5-SUP-Functional",
+        "PMS-HLD-Part03-Datamodel",
+        "PMS-HLD-Part03-M1-EIMS-Datamodel",
+        "PMS-HLD-Part03-M2-AMS-Datamodel",
+        "PMS-HLD-Part03-M3-LMS-Datamodel",
+        "PMS-HLD-Part02-M4-SMS-Functional",
+        "PMS-HLD-Part03-M4-SMS-Datamodel",
+        "PMS-HLD-Part03-M5-SUP-Datamodel",
+        "PMS-STD-01",
+        "PMS-STD-02",
+        "PMS-STD-03",
+        "PMS-STD-04",
+        "PMS-STD-05",
+        "PMS-STD-06",
+        "PMS-STD-07",
+        "PMS-STD-08",
+        "PMS-STD-09",
+        "PMS-STD-10",
+        "PMS-STD-11",
+        "PMS-STD-12"
+      ],
+      "reviewers": [
+        "Rajesh Verma"
+      ],
+      "date": "2026-12-09",
+      "verdict": "Approved",
+      "path": "docs/03-hld/reviews/PMS-HLD-Stage3-Review-Record.md",
+      "title": "Stage 3 stakeholder review and sign-off of the HLD set and the 12 standards (D-216)"
     }
   ],
   "findings": [
@@ -4718,6 +4768,28 @@
     }
   ],
   "decisions": [
+    {
+      "id": "D-216",
+      "title": "Stage 3 (Solution Design, HLD) signed off",
+      "date": "2026-12-09",
+      "author": "Rajesh Verma",
+      "area": "Gate",
+      "stage": 3,
+      "summary": "the product owner and Enterprise Architect reviewed all Stage 3 artifacts and approved the 14 HLD documents (Part01, Part01a, Part02 anchor and M1 to M5, Part03 anchor and M1 to M5) and the 12 standards (PMS-STD-01 to 12, 289 rules) as the approved baseline v1.0 on 9 Dec 2026, after the consistency check (D-195), the standards (D-198 to D-210), the business decisions (D-213, D-214) and the stakeholder review (record …",
+      "path": "docs/decisions/decision-log.md",
+      "status": "Approved"
+    },
+    {
+      "id": "D-215",
+      "title": "Token reading taken by the session itself (amends PR-04, D-89, D-96)",
+      "date": "2026-12-09",
+      "author": "Rajesh Verma",
+      "area": "Process",
+      "stage": 3,
+      "summary": "the session takes every token reading itself with the usage explanation (explain-usage) at each outcome checkpoint and at each SMD refresh, appends the row to `memory/usage/token-log.csv` and the reading to `memory/usage/session-readings.csv`, and does not ask the product owner for it; a row is `not-recorded` only when the reading is truly impossible. Figures are still never invented. Token data stays internal …",
+      "path": "docs/decisions/decision-log.md",
+      "status": "Approved"
+    },
     {
       "id": "D-214",
       "title": "OI-P02M1-04 closed; refusal texts confirmed",
@@ -7145,6 +7217,54 @@
       "actor": "Rajesh Verma",
       "kind": "human",
       "type": "session",
+      "summary": "Working session: stakeholder pack updated, Stage 3 reviewed and signed off (HLD set and 12 standards approved as baseline v1.0).",
+      "ref": "#/stage/3"
+    },
+    {
+      "date": "2026-12-09",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "status-change",
+      "summary": "Stage 3 Solution Design 95% → 100%: gate passed.",
+      "ref": "#/stage/3"
+    },
+    {
+      "date": "2026-12-09",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "decision",
+      "summary": "D-216: Stage 3 signed off.",
+      "ref": "D-216"
+    },
+    {
+      "date": "2026-12-09",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "decision",
+      "summary": "D-215: token readings taken by the session at each outcome and refresh.",
+      "ref": "D-215"
+    },
+    {
+      "date": "2026-12-09",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "commit",
+      "summary": "D-216: Stage 3 signed off - HLD set and 12 standards approved as baseline v1.0",
+      "ref": "6297661"
+    },
+    {
+      "date": "2026-12-09",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "commit",
+      "summary": "Stage 3 review summary updated for D-213 and D-214; EIMS BRD role wording aligned",
+      "ref": "4d9f912"
+    },
+    {
+      "date": "2026-12-09",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "session",
       "summary": "Working session: contracts plan (D-212), stakeholder review summary, business answers on the seven HLD open items applied to the HLD set and the BRD (D-213), OI-P02M1-04 closed (D-214).",
       "ref": "#/stage/3"
     },
@@ -8986,28 +9106,22 @@
   ],
   "next_actions": [
     {
-      "item": "Stakeholder review of the HLD set and the 12 standards, then the Stage 3 gate and sign-off",
+      "item": "Start Stage 4 Agile Planning; plan the stages and dates (currently TBD)",
       "owner": "Product owner",
-      "when": "11 Dec 2026",
-      "ref": "#/stage/3"
+      "when": "Next",
+      "ref": "#/stage/4"
+    },
+    {
+      "item": "Decide the 11 open items of the standards (nine at build start, DB-01 before go-live, OBS-01 at the end of the first month in Production)",
+      "owner": "Dev lead, QA, IT operations, Enterprise Architect",
+      "when": "Build start and later",
+      "ref": "docs/03-hld/reviews/PMS-HLD-Stage3-Review-Summary.md"
     },
     {
       "item": "Write the API and event contracts after the gate and before build (one OpenAPI file per module, 80 operations)",
       "owner": "Enterprise Architect",
       "when": "After the gate",
       "ref": "D-212"
-    },
-    {
-      "item": "Close the 11 open items of the standards (OI-STD-ARCH-01, COD-01, API-01, DB-01, SEC-01, OBS-01, PERF-01, TEST-01, DEVOPS-01, FE-01, DOC-01) at the gate or at build start",
-      "owner": "Enterprise Architect",
-      "when": "Stage 3 gate or build start",
-      "ref": "#/stage/3"
-    },
-    {
-      "item": "Reconvene on the Stage 3 plan: business answers, stakeholder review of the HLD set and the 12 standards, and the gate (planned end 11 Dec 2026)",
-      "owner": "Product owner",
-      "when": "After the business answers (10 Dec 2026)",
-      "ref": "D-108"
     },
     {
       "item": "Confirm the identity-provider sign-in messages and session ending at build start (OI-P02M5-02)",
@@ -9862,7 +9976,7 @@
       "folder": "docs/02-brd",
       "kind": "artifact",
       "ext": ".md",
-      "size": 47307,
+      "size": 47679,
       "created": "2026-11-18",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -9918,9 +10032,9 @@
       "folder": "docs/02-brd",
       "kind": "artifact",
       "ext": ".md",
-      "size": 48638,
+      "size": 48811,
       "created": "2026-11-20",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -9960,7 +10074,7 @@
       "folder": "docs/decisions",
       "kind": "artifact",
       "ext": ".md",
-      "size": 199213,
+      "size": 200670,
       "created": "2026-11-15",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10156,7 +10270,7 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 136488,
+      "size": 136746,
       "created": "2026-11-22",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10240,7 +10354,7 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 86911,
+      "size": 87095,
       "created": "2026-11-23",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10254,7 +10368,7 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 118153,
+      "size": 118472,
       "created": "2026-11-23",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10268,7 +10382,7 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 46192,
+      "size": 46147,
       "created": "2026-11-23",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10282,7 +10396,7 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 37427,
+      "size": 37611,
       "created": "2026-11-24",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10296,7 +10410,7 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 33396,
+      "size": 33580,
       "created": "2026-12-03",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10310,7 +10424,7 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 251276,
+      "size": 251460,
       "created": "2026-11-23",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10324,7 +10438,7 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 220300,
+      "size": 220484,
       "created": "2026-12-03",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10338,7 +10452,7 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 155334,
+      "size": 155518,
       "created": "2026-12-04",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10352,7 +10466,7 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 24539,
+      "size": 24723,
       "created": "2026-12-04",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10366,7 +10480,7 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 213264,
+      "size": 213448,
       "created": "2026-12-04",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10380,7 +10494,7 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 46675,
+      "size": 46859,
       "created": "2026-12-04",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10394,7 +10508,7 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 185175,
+      "size": 185359,
       "created": "2026-12-04",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10408,7 +10522,7 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 24522,
+      "size": 24476,
       "created": "2026-12-05",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10446,7 +10560,7 @@
       "folder": "docs/04-standards",
       "kind": "artifact",
       "ext": ".md",
-      "size": 8640,
+      "size": 8824,
       "created": "2026-12-09",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10458,7 +10572,7 @@
       "folder": "docs/04-standards",
       "kind": "artifact",
       "ext": ".md",
-      "size": 9694,
+      "size": 9878,
       "created": "2026-12-09",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10470,7 +10584,7 @@
       "folder": "docs/04-standards",
       "kind": "artifact",
       "ext": ".md",
-      "size": 10632,
+      "size": 10816,
       "created": "2026-12-09",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10482,7 +10596,7 @@
       "folder": "docs/04-standards",
       "kind": "artifact",
       "ext": ".md",
-      "size": 13367,
+      "size": 13551,
       "created": "2026-12-09",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10494,7 +10608,7 @@
       "folder": "docs/04-standards",
       "kind": "artifact",
       "ext": ".md",
-      "size": 11189,
+      "size": 11373,
       "created": "2026-12-09",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10506,7 +10620,7 @@
       "folder": "docs/04-standards",
       "kind": "artifact",
       "ext": ".md",
-      "size": 10455,
+      "size": 10536,
       "created": "2026-12-09",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10518,7 +10632,7 @@
       "folder": "docs/04-standards",
       "kind": "artifact",
       "ext": ".md",
-      "size": 7957,
+      "size": 8141,
       "created": "2026-12-09",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10530,7 +10644,7 @@
       "folder": "docs/04-standards",
       "kind": "artifact",
       "ext": ".md",
-      "size": 8116,
+      "size": 8300,
       "created": "2026-12-09",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10542,7 +10656,7 @@
       "folder": "docs/04-standards",
       "kind": "artifact",
       "ext": ".md",
-      "size": 9688,
+      "size": 9872,
       "created": "2026-12-09",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10554,7 +10668,7 @@
       "folder": "docs/04-standards",
       "kind": "artifact",
       "ext": ".md",
-      "size": 9049,
+      "size": 9233,
       "created": "2026-12-09",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10566,7 +10680,7 @@
       "folder": "docs/04-standards",
       "kind": "artifact",
       "ext": ".md",
-      "size": 9456,
+      "size": 9640,
       "created": "2026-12-09",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10578,7 +10692,7 @@
       "folder": "docs/04-standards",
       "kind": "artifact",
       "ext": ".md",
-      "size": 8870,
+      "size": 9054,
       "created": "2026-12-09",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10602,7 +10716,7 @@
       "folder": "docs/03-hld/reviews",
       "kind": "artifact",
       "ext": ".md",
-      "size": 4837,
+      "size": 7270,
       "created": "2026-12-09",
       "last_updated": "2026-12-09",
       "last_author": "cp-rajeshverma",
@@ -10620,124 +10734,248 @@
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": []
+    },
+    {
+      "path": "docs/03-hld/reviews/PMS-HLD-Stage3-Review-Record.md",
+      "folder": "docs/03-hld/reviews",
+      "kind": "artifact",
+      "ext": ".md",
+      "size": 3952,
+      "created": "2026-12-09",
+      "last_updated": "2026-12-09",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
     }
   ],
   "changes_since_last": [
     {
       "entity": "artifact",
       "id": "PMS-HLD-Part01-Architecture-and-Design",
-      "change": "Version bump (business decisions on the HLD open items, D-213, D-214)",
-      "from": "In Review · v1.0 rev 0.12",
-      "to": "In Review · v1.0 rev 0.13"
+      "change": "Approved at the Stage 3 sign-off (D-216)",
+      "from": "In Review · v1.0 rev 0.13",
+      "to": "Approved · v1.0 (approved baseline)"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-HLD-Part01a-Principles-Patterns-Decisions",
+      "change": "Approved at the Stage 3 sign-off (D-216)",
+      "from": "In Review · v1.0 rev 0.10",
+      "to": "Approved · v1.0 (approved baseline)"
     },
     {
       "entity": "artifact",
       "id": "PMS-HLD-Part02-Functional",
-      "change": "Version bump (business decisions on the HLD open items, D-213, D-214)",
-      "from": "In Review · v1.0 rev 0.12",
-      "to": "In Review · v1.0 rev 0.14"
+      "change": "Approved at the Stage 3 sign-off (D-216)",
+      "from": "In Review · v1.0 rev 0.14",
+      "to": "Approved · v1.0 (approved baseline)"
     },
     {
       "entity": "artifact",
       "id": "PMS-HLD-Part02-M1-EIMS-Functional",
-      "change": "Version bump (business decisions on the HLD open items, D-213, D-214)",
-      "from": "In Review · v1.0 rev 0.14",
-      "to": "In Review · v1.0 rev 0.16"
+      "change": "Approved at the Stage 3 sign-off (D-216)",
+      "from": "In Review · v1.0 rev 0.16",
+      "to": "Approved · v1.0 (approved baseline)"
     },
     {
       "entity": "artifact",
       "id": "PMS-HLD-Part02-M2-AMS-Functional",
-      "change": "Version bump (business decisions on the HLD open items, D-213, D-214)",
-      "from": "In Review · v1.0 rev 0.14",
-      "to": "In Review · v1.0 rev 0.15"
+      "change": "Approved at the Stage 3 sign-off (D-216)",
+      "from": "In Review · v1.0 rev 0.15",
+      "to": "Approved · v1.0 (approved baseline)"
     },
     {
       "entity": "artifact",
       "id": "PMS-HLD-Part02-M3-LMS-Functional",
-      "change": "Version bump (business decisions on the HLD open items, D-213, D-214)",
-      "from": "In Review · v1.0 rev 0.10",
-      "to": "In Review · v1.0 rev 0.11"
+      "change": "Approved at the Stage 3 sign-off (D-216)",
+      "from": "In Review · v1.0 rev 0.11",
+      "to": "Approved · v1.0 (approved baseline)"
     },
     {
       "entity": "artifact",
       "id": "PMS-HLD-Part02-M5-SUP-Functional",
-      "change": "Version bump (business decisions on the HLD open items, D-213, D-214)",
-      "from": "In Review · v1.0 rev 0.9",
-      "to": "In Review · v1.0 rev 0.10"
+      "change": "Approved at the Stage 3 sign-off (D-216)",
+      "from": "In Review · v1.0 rev 0.10",
+      "to": "Approved · v1.0 (approved baseline)"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-HLD-Part03-Datamodel",
+      "change": "Approved at the Stage 3 sign-off (D-216)",
+      "from": "In Review · v1.0 rev 0.12",
+      "to": "Approved · v1.0 (approved baseline)"
     },
     {
       "entity": "artifact",
       "id": "PMS-HLD-Part03-M1-EIMS-Datamodel",
-      "change": "Version bump (business decisions on the HLD open items, D-213, D-214)",
-      "from": "In Review · v1.0 rev 0.8",
-      "to": "In Review · v1.0 rev 0.9"
+      "change": "Approved at the Stage 3 sign-off (D-216)",
+      "from": "In Review · v1.0 rev 0.9",
+      "to": "Approved · v1.0 (approved baseline)"
     },
     {
       "entity": "artifact",
       "id": "PMS-HLD-Part03-M2-AMS-Datamodel",
-      "change": "Version bump (business decisions on the HLD open items, D-213, D-214)",
-      "from": "In Review · v1.0 rev 0.7",
-      "to": "In Review · v1.0 rev 0.8"
+      "change": "Approved at the Stage 3 sign-off (D-216)",
+      "from": "In Review · v1.0 rev 0.8",
+      "to": "Approved · v1.0 (approved baseline)"
     },
     {
       "entity": "artifact",
       "id": "PMS-HLD-Part03-M3-LMS-Datamodel",
-      "change": "Version bump (business decisions on the HLD open items, D-213, D-214)",
-      "from": "In Review · v1.0 rev 0.5",
-      "to": "In Review · v1.0 rev 0.6"
+      "change": "Approved at the Stage 3 sign-off (D-216)",
+      "from": "In Review · v1.0 rev 0.6",
+      "to": "Approved · v1.0 (approved baseline)"
     },
     {
       "entity": "artifact",
       "id": "PMS-HLD-Part02-M4-SMS-Functional",
-      "change": "Version bump (business decisions on the HLD open items, D-213, D-214)",
-      "from": "In Review · v1.0 rev 0.13",
-      "to": "In Review · v1.0 rev 0.15"
+      "change": "Approved at the Stage 3 sign-off (D-216)",
+      "from": "In Review · v1.0 rev 0.15",
+      "to": "Approved · v1.0 (approved baseline)"
     },
     {
       "entity": "artifact",
       "id": "PMS-HLD-Part03-M4-SMS-Datamodel",
-      "change": "Version bump (business decisions on the HLD open items, D-213, D-214)",
-      "from": "In Review · v1.0 rev 0.8",
-      "to": "In Review · v1.0 rev 0.9"
+      "change": "Approved at the Stage 3 sign-off (D-216)",
+      "from": "In Review · v1.0 rev 0.9",
+      "to": "Approved · v1.0 (approved baseline)"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-HLD-Part03-M5-SUP-Datamodel",
+      "change": "Approved at the Stage 3 sign-off (D-216)",
+      "from": "In Review · v1.0 rev 0.5",
+      "to": "Approved · v1.0 (approved baseline)"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-STD-01",
+      "change": "Approved at the Stage 3 sign-off (D-216)",
+      "from": "In Review · v1.0 rev 0.1",
+      "to": "Approved · v1.0 (approved baseline)"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-STD-02",
+      "change": "Approved at the Stage 3 sign-off (D-216)",
+      "from": "In Review · v1.0 rev 0.1",
+      "to": "Approved · v1.0 (approved baseline)"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-STD-03",
+      "change": "Approved at the Stage 3 sign-off (D-216)",
+      "from": "In Review · v1.0 rev 0.1",
+      "to": "Approved · v1.0 (approved baseline)"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-STD-04",
+      "change": "Approved at the Stage 3 sign-off (D-216)",
+      "from": "In Review · v1.0 rev 0.2",
+      "to": "Approved · v1.0 (approved baseline)"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-STD-05",
+      "change": "Approved at the Stage 3 sign-off (D-216)",
+      "from": "In Review · v1.0 rev 0.1",
+      "to": "Approved · v1.0 (approved baseline)"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-STD-06",
+      "change": "Approved at the Stage 3 sign-off (D-216)",
+      "from": "In Review · v1.0 rev 0.2",
+      "to": "Approved · v1.0 (approved baseline)"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-STD-07",
+      "change": "Approved at the Stage 3 sign-off (D-216)",
+      "from": "In Review · v1.0 rev 0.1",
+      "to": "Approved · v1.0 (approved baseline)"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-STD-08",
+      "change": "Approved at the Stage 3 sign-off (D-216)",
+      "from": "In Review · v1.0 rev 0.1",
+      "to": "Approved · v1.0 (approved baseline)"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-STD-09",
+      "change": "Approved at the Stage 3 sign-off (D-216)",
+      "from": "In Review · v1.0 rev 0.1",
+      "to": "Approved · v1.0 (approved baseline)"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-STD-10",
+      "change": "Approved at the Stage 3 sign-off (D-216)",
+      "from": "In Review · v1.0 rev 0.1",
+      "to": "Approved · v1.0 (approved baseline)"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-STD-11",
+      "change": "Approved at the Stage 3 sign-off (D-216)",
+      "from": "In Review · v1.0 rev 0.1",
+      "to": "Approved · v1.0 (approved baseline)"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-STD-12",
+      "change": "Approved at the Stage 3 sign-off (D-216)",
+      "from": "In Review · v1.0 rev 0.1",
+      "to": "Approved · v1.0 (approved baseline)"
+    },
+    {
+      "entity": "stage",
+      "id": "S3",
+      "change": "Stage 3 Solution Design signed off; gate Passed (D-216)",
+      "from": "In Progress · 95%",
+      "to": "Completed · 100%"
+    },
+    {
+      "entity": "step",
+      "id": "S3.5",
+      "change": "HLD approval completed",
+      "from": "Not Started",
+      "to": "Completed"
+    },
+    {
+      "entity": "gate",
+      "id": "S3",
+      "change": "Stage 3 gate decided",
+      "from": "Pending",
+      "to": "Passed"
+    },
+    {
+      "entity": "pipeline",
+      "id": "PMS-TX-01",
+      "change": "Current stage moves to Stage 4 Agile Planning (not started)",
+      "from": "Stage 3",
+      "to": "Stage 4"
     },
     {
       "entity": "decision",
-      "id": "D-212 to D-214",
-      "change": "Three decisions added (contracts plan; business decisions on the HLD open items; OI-P02M1-04 closed)",
+      "id": "D-215, D-216",
+      "change": "Two decisions added (usage reading by the session; Stage 3 sign-off)",
       "from": null,
       "to": "Approved"
     },
     {
-      "entity": "finding",
-      "id": "OI-P02M1-02, OI-P02M1-03, OI-P03M1-01, OI-P02M2-01, OI-P02M2-02, OI-P02M2-03, OI-P02M3-01, OI-P02M4-01, OI-P02M5-01",
-      "change": "Closed by the business decisions of 9 Dec 2026 (D-213)",
-      "from": "Open",
-      "to": "Resolved"
-    },
-    {
-      "entity": "finding",
-      "id": "OI-P02M1-04",
-      "change": "Raised and closed on 9 Dec 2026 (D-213, D-214)",
+      "entity": "review",
+      "id": "RV-28",
+      "change": "Stage 3 sign-off review recorded",
       "from": null,
-      "to": "Resolved"
-    },
-    {
-      "entity": "step",
-      "id": "S3.3a",
-      "change": "Business answers received and applied",
-      "from": "In Progress",
-      "to": "Completed"
+      "to": "Approved"
     },
     {
       "entity": "repo_files",
-      "id": "docs/03-hld/reviews/PMS-HLD-Stage3-Review-Summary.md",
-      "change": "Indexed",
-      "from": null,
-      "to": "Indexed"
-    },
-    {
-      "entity": "repo_files",
-      "id": "docs/05-contracts/PMS-Contracts-Plan.md",
+      "id": "docs/03-hld/reviews/PMS-HLD-Stage3-Review-Record.md",
       "change": "Indexed",
       "from": null,
       "to": "Indexed"
@@ -10759,13 +10997,12 @@
       "HLD Part01, Part01a, the Part02 and Part03 anchors, the Part02 and Part03 module documents of EIMS, AMS, LMS, SMS and SUP carry no smd: front-matter; status and version come from their document control tables and the decision log.",
       "Internal working-file, prompt-template and screenshots folders are now excluded in the configuration (2026-11-22); HLD open items now feed the findings list; the neutral pattern is limited to usage-logging wording.",
       "Stage 7 step S7.2 still names the former cloud target in its title (\"Docker Compose / Azure\"); Azure is no longer a target (D-109) – renaming proposed.",
-      "The EIMS BRD (§9.1) says the role is held only with the user account; the EIMS functional design (rev 0.11) and data model keep a copy of it on the employee record with the identity provider as authority (D-131, D-141) – not covered by the HLD set consistency check (D-195); the BRD wording is still to be aligned.",
       "Decision D-145 and one commit name the delivery framework; shown with neutral wording in this customer-facing view.",
       "The planned module placeholders 'HLD Part02 module functional' and 'HLD Part03 module data models' are marked Superseded: all four module documents are written (SUP has its own documents, written 4–5 Dec 2026).",
       "The BRD review documents (docs/02-brd/reviews/) are not in the repository file index although the mapping covers them; the HLD review documents are indexed from this refresh.",
-      "The 12 standards carry document ids of the form PMS-STD-nn-Area-vx.y and revisions in their own approval rows; they are shown with status In Review until the Stage 3 gate approves them together with the HLD set (D-108).",
       "The folder docs/05-contracts (API and event contracts plan, D-212) is not covered by the path mapping; proposed mapping line: { glob: \"docs/05-contracts/**\", stage: 3, type: Plan } (the contracts themselves, in contracts/, are already mapped to Stage 5).",
-      "The approved BRD baseline was widened for the business decisions of 9 Dec 2026 (BR-CMN-14, BR-CMN-15, FR-EIMS-018, VR-EIMS-02, INT-11); the BRD artifacts keep the label \"v1.0 (approved baseline)\" with new revision rows in the documents; the approved message texts are held in the HLD only."
+      "The approved BRD baseline was widened for the business decisions of 9 Dec 2026 (BR-CMN-14, BR-CMN-15, FR-EIMS-018, VR-EIMS-02, INT-11); the BRD artifacts keep the label \"v1.0 (approved baseline)\" with new revision rows in the documents; the approved message texts are held in the HLD only.",
+      "The Stage 3 sign-off decisions of the reviewer roles were confirmed by the product owner on behalf of the roles (sample reviewer names for the POC, as in D-106); real names replace them if the customer shares them."
     ]
   }
 }

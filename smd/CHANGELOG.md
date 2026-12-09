@@ -1,5 +1,14 @@
 # SMD changelog
 
+## 2026-12-09 18:40 IST – refresh (Stage 3 signed off)
+
+- Refreshed from the latest commit (6 commits since `8668f14`: review summary update, Stage 3 sign-off, usage-reading rule); clean working tree.
+- **Stage 3 Solution Design Completed, 95% → 100%; gate Passed (D-216)**: the 14 HLD documents and the 12 standards approved as baseline v1.0 after the stakeholder review (record docs/03-hld/reviews/PMS-HLD-Stage3-Review-Record.md; reviewer decisions confirmed by the product owner on behalf of the roles, as in D-106). Two days ahead of the planned end (11 Dec 2026). Step S3.5 and milestone M3.1 completed; current stage moves to Stage 4 Agile Planning (not started).
+- Health **Green**: no Critical or High findings open.
+- Findings: none opened or closed; the 11 open items of the standards are decided after the sign-off (owner and due point in the review summary).
+- Data: 74 artifacts (72 approved after 26 moved from In Review to Approved), 222 decisions / ADRs (+2), 28 reviews (+1, RV-28), updated trend and next actions.
+- Warnings: the EIMS BRD role wording and the standards-status notes are settled and removed; new note that the reviewer decisions are confirmed on behalf of the roles (sample names for the POC).
+
 ## 2026-12-09 17:55 IST – refresh (business decisions on the HLD open items applied)
 
 - Refreshed from commit `b6f4f9c` (6 commits since `32949ac`: contracts plan, stakeholder review summary, D-213 and D-214); clean working tree.
