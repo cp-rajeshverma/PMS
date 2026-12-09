@@ -1,5 +1,15 @@
 # SMD changelog
 
+## 2026-12-09 14:25 IST – refresh (HLD set consistency check and open-items note)
+
+- Refreshed from commit `8fc8a3c` (8 commits since `089cdfa`: `6f0038e` to `8fc8a3c`, including the previous dashboard refresh and its usage log); clean working tree.
+- **Stage 3 Solution Design In Progress, 75% → 85%**: HLD set consistency check across the 14 documents (D-195) – 29 findings, 28 editorial and 1 content (three caching rows Deferred), all fixed; every HLD document revised (Part01 rev 0.10 … Part03-M5 rev 0.4); open-items note to the HR Manager and the product owner (D-196) – nine business items and one confirmation, answers due 10 Dec 2026; six documents revised again for their open-item rows.
+- Gate: criterion "BRD ↔ HLD coverage complete" met (evidence: HLD consistency report). New milestones M3.0p (done) and M3.0q (answers due 10 Dec); new step S3.3a.
+- Health **Green** (unchanged): no Critical or High findings open; Stage 3 within its planned dates (to 11 Dec 2026); business answers, 12 standards, mind maps, stakeholder review and the gate remain.
+- Findings: OI-P03-01 closed; nine business open items now owned by the HR Manager and the product owner, due 10 Dec 2026. New reviews RV-26 (consistency check), RV-27 (open-items note).
+- Data: 62 artifacts (46 approved, 14 in review, 2 superseded placeholders), 202 decisions / ADRs (+2), 56 open items / findings (25 open), 27 reviews (+2), 8 risks, 102 linked repository files (+2).
+- Warnings: five warnings settled by the consistency check removed; the EIMS BRD role wording (D-131, D-141) was not covered by the check and is still to be aligned; HLD cross-references cite the D-195 revisions; the BRD review documents are not in the file index; Stage 7 step S7.2 still names the former cloud target.
+
 ## 2026-12-05 00:45 IST – refresh (HLD Part02 SUP functional design and Part03 SUP data model all sections approved; all 14 HLD documents written)
 
 - Refreshed from commit `089cdfa` (16 commits since `a35b68b`: `3e13ce4` to `089cdfa`, including the previous dashboard refresh and its usage log); clean working tree.
