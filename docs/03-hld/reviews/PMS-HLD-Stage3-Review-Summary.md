@@ -10,16 +10,16 @@ Status: For review before the Stage 3 sign-off on 11 December 2026
 
 Review the parts of the design that concern you (section 3), raise questions or objections by 10 December 2026, and confirm at the sign-off on 11 December 2026 that the design set and the 12 standards can be baselined. After sign-off, agile delivery starts from these documents; changes then go through the change process.
 
-The two business owners are also asked to answer the open-items note (PMS-HLD-Open-Items-Note, seven decision items) by 10 December 2026.
+The two business owners answered the seven decision items of the open-items note (PMS-HLD-Open-Items-Note) on 9 December 2026, all as recommended; the design and the requirements are updated (section 5). Please check that the updated texts match what was decided.
 
 ## 2. What the design set contains
 
 | Part | Document | Revision | Covers |
 | --- | --- | --- | --- |
-| Part01 | PMS-HLD-Part01-Architecture-and-Design | 0.12 | Functional, system, deployment, integration, security, logging architecture; technology stack; performance test plan; environments; volumetrics; eleven mind maps |
+| Part01 | PMS-HLD-Part01-Architecture-and-Design | 0.13 | Functional, system, deployment, integration, security, logging architecture; technology stack; performance test plan; environments; volumetrics; eleven mind maps |
 | Part01a | PMS-HLD-Part01a-Principles-Patterns-Decisions | 0.10 | 330 principles and patterns assessed: 244 Applied, 16 Partial, 7 Deferred, 63 not applicable; architecture decision register |
-| Part02 | Anchor, EIMS, AMS, LMS, SMS, SUP | 0.12, 0.14, 0.14, 0.10, 0.13, 0.9 | 77 system functions, 77 APIs, 2 events, 1 nightly reconciliation, error catalogue, requirement coverage |
-| Part03 | Anchor, EIMS, AMS, LMS, SMS, SUP | 0.12, 0.8, 0.7, 0.5, 0.8, 0.5 | 5 business entities and the system tables, one database per service, no foreign keys, audit entries, volumetrics and retention |
+| Part02 | Anchor, EIMS, AMS, LMS, SMS, SUP | 0.14, 0.16, 0.15, 0.11, 0.15, 0.10 | 77 system functions, 80 APIs, 2 events, 1 nightly reconciliation, error catalogue, requirement coverage |
+| Part03 | Anchor, EIMS, AMS, LMS, SMS, SUP | 0.12, 0.9, 0.8, 0.6, 0.9, 0.5 | 5 business entities and the system tables, one database per service, no foreign keys, audit entries, volumetrics and retention |
 | Standards | PMS-STD-01 to PMS-STD-12 | – | 289 rules in 12 areas (architecture, coding, API, database, security, logging, performance, resilience, testing, DevOps, frontend, documentation) |
 
 Every requirement of the approved BRD set, every user journey (30) and every screen (17) is covered in the design (consistency check D-195, final check 9 December 2026).
@@ -51,9 +51,25 @@ Every requirement of the approved BRD set, every user journey (30) and every scr
 | --- | --- |
 | Design documents | All 14 written, reviewed section by section and checked as a set |
 | Standards | All 12 written and approved one by one on 9 December 2026 |
-| Business items | Seven decision items with recommendations, answers due 10 December 2026 |
-| Standards open items | 11 items, each due at build start, at the end of the tests or before the gate; none blocks the sign-off |
+| Business items | Seven decision items decided on 9 December 2026 (D-213, D-214): message texts approved; inactive records read only; a manager is not deactivated while decisions of former team members still wait (the Administrator can decide a record that arrives late, with a justification); reopen of attendance refused for an inactive employee, only Keep as is; dashboard counts the current and previous month; email up to 254 characters; salary times copied from attendance. Closed: all seven plus one follow-up item |
+| Standards open items | 11 items, none blocks the sign-off; owner and due point in the table below |
 | Contracts | API and event contracts are written after the sign-off and before build (plan D-212) |
+
+Standards open items (all are tool choices or operating details, decided after the sign-off):
+
+| Item | What is open | Owner | Due |
+| --- | --- | --- | --- |
+| OI-STD-ARCH-01 | Tools for the service boundary check and the schema comparison | Dev lead | Build start |
+| OI-STD-COD-01 | Formatter, static-analysis, architecture-test and dependency-scan tools | Dev lead | Build start |
+| OI-STD-API-01 | Tool that checks OpenAPI and event schemas for breaking changes | Dev lead | Build start |
+| OI-STD-SEC-01 | Scanners for dependencies, code, images and secrets | Dev lead | Build start |
+| OI-STD-PERF-01 | Load-test tool and scripts layout | QA | Build start |
+| OI-STD-TEST-01 | Test frameworks, end-to-end tool and dynamic scanner | Dev lead, QA | Build start |
+| OI-STD-DEVOPS-01 | CI/CD service, registry, chart format and bill-of-materials tool | Dev lead | Build start |
+| OI-STD-FE-01 | Frontend lead who owns the design system; accessibility check tool | Enterprise Architect | Build start |
+| OI-STD-DOC-01 | Automatic check of pull-request titles and test names; traceability extract tool | Dev lead | Build start |
+| OI-STD-DB-01 | Written restore runbook, tested in the first restore test | IT operations | Before go-live |
+| OI-STD-OBS-01 | Sign-in security alert threshold, set from the first month of Production | IT operations | End of the first month in Production |
 
 ## 6. Sign-off
 

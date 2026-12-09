@@ -18,6 +18,7 @@ Date: November 2026
 | 1.0 | 0.4 | 21-Nov-2026 | Rajesh Verma | UX set v1.1 approved (D-105): OI-07, OI-11 shown as closed in §16 |
 | 1.0 | 0.5 | 21-Nov-2026 | Rajesh Verma | Stakeholder review held (D-106): reviewers recorded in §1.2, verdict approved with no comments |
 | 1.0 | 0.6 | 09-Dec-2026 | Rajesh Verma | Business decisions of 9 Dec 2026 (D-213, PMS-HLD-Open-Items-Note): FR-EIMS-018, BR-CMN-14 and VR-EIMS-02 (email up to 254 characters); INT-11 added |
+| 1.0 | 0.7 | 09-Dec-2026 | Rajesh Verma | Aligned with the HLD (D-131, D-141): role wording in BR-EIMS-09 and §9.1 |
 | 1.0 | 1.0 | 21-Nov-2026 | Rajesh Verma | Approved baseline v1.0 (D-107); later changes only through change requests |
 
 ### 1.2 Review and approval
@@ -321,7 +322,7 @@ All requirements are priority Must and phase POC unless stated otherwise. Approv
 | BR-EIMS-06 | A Manager's role cannot change to Employee while they have active direct reports. | Business | SCR-EIMS-02 | D-71 |
 | BR-EIMS-07 | An inactive employee cannot be reactivated in the POC. | Business | SCR-EIMS-02 | D-71 |
 | BR-EIMS-08 | The Admin is a system role, not an employee: no profile, not listed in the directory, not selectable as a manager. | Business | SCR-EIMS-01, SCR-EIMS-02 | D-24 |
-| BR-EIMS-09 | The role (Employee or Manager) is held with the user account, set by the Admin, and is not part of profile approval. | Business | SCR-EIMS-02 | D-29 |
+| BR-EIMS-09 | The role (Employee or Manager) is held with the user account, which is the authority; it is set by the Admin, is not part of profile approval, and EIMS keeps a read-only copy on the employee record for lists and approver lookup (D-131, D-141). | Business | SCR-EIMS-02 | D-29 |
 | BR-EIMS-10 | Managers do not see their reports' hourly wage rates; the employee sees their own rate read only; the Admin sees all rates. | Business | SCR-EIMS-01, SCR-EIMS-03 | UX SCR-EIMS-01, SCR-EIMS-03 |
 
 Cross-module rules that also apply: BR-CMN-01 to BR-CMN-09, BR-CMN-11 to BR-CMN-14, BR-CMN-18, BR-CMN-19 (anchor §6).
@@ -361,7 +362,7 @@ Cross-module rules that also apply: BR-CMN-01 to BR-CMN-09, BR-CMN-11 to BR-CMN-
 | Is Active | Active / Inactive (§6.2) | Yes / No | Y | – | System at creation; Admin on deactivation | N |
 | Created By, Created Date, Updated By, Updated Date | Audit fields | User id; date and time, IST | Y | – | System (BR-CMN-07) | N |
 
-The role (Employee / Manager) is held with the user account, not on the employee record (BR-EIMS-09).
+The role (Employee / Manager) is held with the user account, which is the authority; the employee record carries a copy that is set and changed only together with the account, never edited on its own (BR-EIMS-09, D-131, D-141).
 
 ### 9.2 Profile change request
 
