@@ -20,7 +20,7 @@ Working rules:
   Rajesh Verma (Enterprise Architect).
 - Work on my files on my computer (device shell), not by copying them to the cloud.
 - Write only inside smd/ (never smd/prompt/); do not edit project documents.
-- Exception to "write only inside smd/": after the commit, take a usage reading and append the
+- Exception to "write only inside smd/": after the commit, take the usage reading yourself (explain-usage skill; do not ask me for it, D-215) and append the
   refresh row (stage X, outcome "SMD refresh") to memory/usage/token-log.csv and the reading to
   memory/usage/session-readings.csv (PR-04), in a second commit.
 - Never delete any file without first listing exactly which files and asking my consent.

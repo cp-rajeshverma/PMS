@@ -12,7 +12,7 @@ A session can produce several outcomes, so log at **outcome checkpoints**:
 4. If a session ends mid-outcome, log the partial delta with the same `outcome` value; the dashboard sums rows.
 
 How to read the cumulative usage:
-- Cowork / Claude app: ask "show me where this session's tokens went" (usage explanation); use the `tokens` totals and `requests`.
+- Cowork / Claude app: the session takes the reading itself with the usage explanation (explain-usage skill) at every outcome checkpoint and at each SMD refresh, without asking the product owner (D-215); use the `tokens` totals and `requests`.
 - Claude Code: `/cost` (or the telemetry export, if configured).
 - API: Admin usage report for the workspace / key.
 If no reading is possible, log the row with empty token columns and `source=estimated` plus a note, or `not-recorded`. Never invent figures.
