@@ -51,7 +51,7 @@ Reading rules:
 | --- | --- | --- |
 | 1 | PMS-BRD-M1-EIMS v1.0 (§6 status lifecycles, §8 rules VR-EIMS-01 to 10 and BR-EIMS-01 to 10, §9.1 Employee, §9.2 Profile change request, §13 volumetrics); PMS-BRD anchor v1.0 (BR-CMN rules, §8.1 volumetrics); PMS-BRD-M5-SUP v1.0 (FR-ADM-101 to 105 audit) | Status lifecycles, data requirements, rules, volumetrics (approved baseline, D-107) |
 | 2 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.12 | Ownership (§2.2), conventions (§2.3), common columns (§2.4), common audit entry (§2.5), entity index (§3.2), cross-service data (§5), classification (§6), volumetrics (§7), schema management (§8) |
-| 3 | PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.15 | Functions EIMS0010 to EIMS0200 that use these entities; high-level ER (§3.1.3), status handling (§3.1.4), API inventory (§4.2), error catalogue (§4.5) |
+| 3 | PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.16 | Functions EIMS0010 to EIMS0200 that use these entities; high-level ER (§3.1.3), status handling (§3.1.4), API inventory (§4.2), error catalogue (§4.5) |
 | 4 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.13 | Data architecture (§12), backups (§12), volumetrics (§17) |
 | 5 | Decision log and ADRs | D-01 to D-144; ADR-001 to ADR-006 (ADR-003 identity provider holds passwords) |
 | 6 | API contract `contracts/openapi/eims-v1.yaml` (planned) | EIMS API schemas; EIMS publishes no events |

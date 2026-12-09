@@ -59,7 +59,7 @@ Reading rules:
 | --- | --- | --- |
 | 1 | PMS-BRD-M4-SMS v1.0 (§6.1 salary record lifecycle, §8 rules VR-SMS-01 to 04 and BR-SMS-01 to 13, §9.1 Salary record, §13 volumetrics); PMS-BRD anchor v1.0 (BR-CMN rules, §8.1 volumetrics); PMS-BRD-M5-SUP v1.0 (FR-ADM-101 to 105 audit) | Status lifecycle, data requirements, rules, volumetrics (approved baseline, D-107) |
 | 2 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.12 | Ownership (§2.2), conventions (§2.3), common columns (§2.4), common audit entry (§2.5), entity index (§3.2), cross-service data (§5), classification (§6), volumetrics and clean-up (§7), schema management (§8), OI-P03-02 (§9.1) |
-| 3 | PMS-HLD-Part02-M4-SMS-Functional v1.0 rev 0.14 | Functions SMS0010 to SMS0120 that use these entities; high-level ER (§3.1.3), status handling (§3.1.4), API inventory (§4.2), events consumed (§4.3), JOB-CMN-01 (§4.4), error catalogue (§4.5), requirements handed to this document (§5.3) |
+| 3 | PMS-HLD-Part02-M4-SMS-Functional v1.0 rev 0.15 | Functions SMS0010 to SMS0120 that use these entities; high-level ER (§3.1.3), status handling (§3.1.4), API inventory (§4.2), events consumed (§4.3), JOB-CMN-01 (§4.4), error catalogue (§4.5), requirements handed to this document (§5.3) |
 | 4 | PMS-HLD-Part03-M2-AMS-Datamodel v1.0 rev 0.8 (JOB_LOCK layout and lease rule §3.3, D-160); PMS-HLD-Part03-M3-LMS-Datamodel v1.0 rev 0.6; PMS-HLD-Part03-M1-EIMS-Datamodel v1.0 rev 0.9 | Pattern of this document |
 | 5 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.13 | Data architecture and backups (§12), volumetrics (§17), load tests (§14) |
 | 6 | Decision log and ADRs | D-01 to D-182; ADR-001 to ADR-006 (ADR-006 outbox, idempotent consumer and reconciliation) |

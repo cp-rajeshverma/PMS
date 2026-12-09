@@ -26,6 +26,7 @@ Date: December 2026
 | 1.0 | 0.12 | 09-Dec-2026 | Rajesh Verma | Open item OI-P02M4-01 prepared for the business in PMS-HLD-Open-Items-Note §1 (recommendation A, decision by 10 Dec 2026); still open (D-196) |
 | 1.0 | 0.13 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209) and D-201: dead-letter references name PMS-STD-03; the mismatch relationship reads "checked by the service" (no foreign keys) |
 | 1.0 | 0.14 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): SMS0110 extended with API-SMS-10 (INT-11, SMS-VAL-005); only Keep as is for an inactive owner; approved texts; OI-P02M4-01 and OI-P02M2-02 closed; OI-P03-02 confirmed |
+| 1.0 | 0.15 | 09-Dec-2026 | Rajesh Verma | Product owner decision of 9 Dec 2026: OI-P02M1-04 closed – the Administrator may decide a record left without an active approver, with a justification, to close the process |
 
 ### 1.2 Review and approval
 
@@ -84,10 +85,10 @@ Reading rules:
 | --- | --- | --- |
 | 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.13 | Overall architecture and design: integration catalogue §8.2 (rows 1 to 5, 8, 11), outbox, job lock and broker §8.3, resilience defaults §8.5, authorization §9.7 to §9.9, log record §10.3, flow reference §10.5, alerts §10.7, masking §10.8, load tests (§14), NFR realization §16.3 |
 | 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.10 | Principles and patterns catalogue; ADR register |
-| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.13 | Function index §4, cross-module flows XF-02 to XF-05 and XF-08 (§5), API, event, error, audit and frontend conventions (§6), roll-up inventories (§7) |
+| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.14 | Function index §4, cross-module flows XF-02 to XF-05 and XF-08 (§5), API, event, error, audit and frontend conventions (§6), roll-up inventories (§7) |
 | 4 | PMS-HLD-Part02-M2-AMS-Functional v1.0 rev 0.15 | Pattern of this document; AMS0050 and AMS0080 call SMS0110 (INT-10); AMS0080 [API-AMS-10] called from the SMS0070 dialog; AMS0090 event schemas v1 (§4.3); AMS0100 [API-AMS-11] read by SMS0100 |
 | 5 | PMS-HLD-Part02-M3-LMS-Functional v1.0 rev 0.11 | Latest depth; one read per screen, bulk decisions with a result per item, dashboard card and approval items pattern (D-163 to D-168) |
-| 6 | PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.15 | EIMS APIs that SMS calls: API-EIMS-22 to 25 (INT-03, INT-04) and API-EIMS-26 (INT-05, hourly wage rate, service token) |
+| 6 | PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.16 | EIMS APIs that SMS calls: API-EIMS-22 to 25 (INT-03, INT-04) and API-EIMS-26 (INT-05, hourly wage rate, service token) |
 | 7 | PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.10 | UM0060 role and data-scope checks, UM0070 no-access page, ADM0010 to ADM0060 audit, activity log and flow reference |
 | 8 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.12, PMS-HLD-Part03-M2-AMS-Datamodel v1.0 rev 0.8 (JOB_LOCK layout and lease rule, D-160) and PMS-HLD-Part03-M4-SMS-Datamodel | Data model: sms ownership, conventions, common columns, common audit entry, cross-service rows; SMS entity definitions |
 | 9 | API contract `contracts/openapi/sms-v1.yaml` (planned); event schemas `contracts/events/ams.attendance.approved-v1.json` and `ams.attendance.reopened-v1.json` (D-153) | OpenAPI 3 contract of the SMS APIs; the event schemas SMS consumes |
@@ -2234,7 +2235,7 @@ The [Provide salary status for approved attendance] function covers these activi
 3. **Why the user token, not a service token.** The answer depends on who asks; relaying the user token lets SMS and EIMS apply the same scope (Part01 §9.9).
 4. **GET with ids in the query.** 100 ids of 36 characters fit within the gateway's URL limit (about 3.8 KB); a POST is not needed for a read (anchor §6.1).
 
-5. **Waiting salary records (D-213).** EIMS0050 refuses to deactivate a manager while an inactive report has a GENERATED or DISPUTED record, because afterwards nobody could decide it (OI-P02M1-03 closed). A record can still be generated after the check for attendance approved earlier (event delay or reconciliation, XF-02, XF-04); that window is recorded as OI-P02M1-04 (PMS-HLD-Part02-M1-EIMS §5.2).
+5. **Waiting salary records (D-213).** EIMS0050 refuses to deactivate a manager while an inactive report has a GENERATED or DISPUTED record, because afterwards nobody could decide it (OI-P02M1-03 closed). A record can still be generated after the check for attendance approved earlier (event delay or reconciliation, XF-02, XF-04); that exception is closed by the Administrator, who may decide the record with a justification in the remarks (OI-P02M1-04 closed, PMS-HLD-Part02-M1-EIMS §5.2).
 
 ###### 3.2.11.5.3 Sequence & orchestration
 

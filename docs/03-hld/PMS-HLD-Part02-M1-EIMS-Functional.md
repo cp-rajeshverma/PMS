@@ -27,6 +27,7 @@ Date: November 2026
 | 1.0 | 0.13 | 09-Dec-2026 | Rajesh Verma | Open items OI-P02M1-02 and OI-P02M1-03 prepared for the business in PMS-HLD-Open-Items-Note §2, §3 (recommendation A, decision by 10 Dec 2026); still open (D-196) |
 | 1.0 | 0.14 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209): references name the written standards; OI-P02M1-01 closed (D-201, STD-DB-24) |
 | 1.0 | 0.15 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): EIMS0050 refuses deactivation while decisions of inactive reports wait (EIMS-BUS-008, EIMS-SYS-003; INT-11); inactive employees read only; OI-P02M1-02 and 03 closed, OI-P02M1-04 opened |
+| 1.0 | 0.16 | 09-Dec-2026 | Rajesh Verma | Product owner decision of 9 Dec 2026: OI-P02M1-04 closed – the Administrator may decide a record left without an active approver, with a justification, to close the process |
 
 ### 1.2 Review and approval
 
@@ -79,7 +80,7 @@ TB-1 and TB-4 are widened for the supporting functions in PMS-HLD-Part02-M5-SUP 
 | --- | --- | --- |
 | 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.13 | Overall architecture and design: integration catalogue §8.2, resilience defaults §8.5, authorization §9.7 to §9.9, log record §10.3, flow reference §10.5, masking §10.8, load tests §14, OWASP mapping §16.2, NFR realization §16.3 |
 | 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.10 | Principles and patterns catalogue (AP-SEC-16 threat modelling); ADR register |
-| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.13 | Function index §4, cross-module flows XF-01, XF-07 to XF-09 (§5), API, error, audit and frontend conventions (§6), roll-up inventories (§7) |
+| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.14 | Function index §4, cross-module flows XF-01, XF-07 to XF-09 (§5), API, error, audit and frontend conventions (§6), roll-up inventories (§7) |
 | 4 | PMS-HLD-Part02-M2-AMS-Functional v1.0 rev 0.15, M3-LMS-Functional rev 0.9, M4-SMS-Functional rev 0.11 | Callers of the EIMS APIs; providers of INT-09 (AMS0120, LMS0080) |
 | 5 | PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.10 | UM0010 to UM0060, AUTH, ADM0010 to ADM0060 called by EIMS functions |
 | 6 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.12 and PMS-HLD-Part03-M1-EIMS-Datamodel | Data model: eims ownership, conventions, common columns, common audit entry; EIMS entity definitions |
@@ -1091,7 +1092,7 @@ The [Deactivate an employee] function lets the Admin work with one activity:
 3. **Nothing changes in other modules (BR-CMN-06, XF-09).** AMS, LMS and SMS see the inactive flag through EIMS0170 and EIMS0180 when they next read it; waiting items stay with their approver and can still be decided.
 4. **Waiting decisions of inactive reports (D-213, OI-P02M1-03 closed).** BR-CMN-14 counts active reports only. Before the transaction EIMS reads the inactive direct reports of the employee (no lock); when there are any, it asks AMS, LMS and SMS in parallel for their Submitted entries and requests and their GENERATED or DISPUTED salary records (API-AMS-16, API-LMS-13, API-SMS-10, EIMS service token, INT-11; batches of at most 50 ids) and counts their Submitted profiles and change requests in eims. Any waiting item refuses the deactivation with EIMS-BUS-008, which lists the items by module and employee (up to 50 per module); a call that fails refuses it with EIMS-SYS-003. The manager decides the items first, as for active reports.
 5. **Top-level employee.** Deactivating the top-level employee is allowed when no active employee reports to them; afterwards no active top-level employee exists until the Admin chooses "None – top-level" for another employee (VR-EIMS-05).
-6. **Check-then-act (D-213).** The INT-11 answers are read before the transaction and used for this request only. An inactive employee cannot create items, so the set can only shrink, except for a salary record generated after the check for attendance approved earlier (XF-02, XF-04); open item OI-P02M1-04 (§5.2).
+6. **Check-then-act (D-213).** The INT-11 answers are read before the transaction and used for this request only. An inactive employee cannot create items, so the set can only shrink, except for a salary record generated after the check for attendance approved earlier (XF-02, XF-04); exception case OI-P02M1-04 (§5.2): the Administrator decides such a record with a justification in the remarks.
 
 ###### 3.2.5.5.3 Sequence & orchestration
 
@@ -1243,7 +1244,7 @@ Only what is not already in the UX summary:
 
 ##### 3.2.5.6 Notes, issues & assumptions
 
-1. Decided (D-213; OI-P02M1-03 closed): a manager is not deactivated while an inactive report has items waiting for the manager's decision (EIMS-BUS-008); residual window in OI-P02M1-04 (§5.2).
+1. Decided (D-213; OI-P02M1-03 closed): a manager is not deactivated while an inactive report has items waiting for the manager's decision (EIMS-BUS-008); residual window closed by OI-P02M1-04 (§5.2): the Administrator decides it with a justification.
 2. Note: the disabling and session ending are designed in PMS-HLD-Part02-M5-SUP (UM0040, AUTH0040).
 
 #### 3.2.6 EIMS0060 – Reset an employee's password (Module: EIMS, Approved)
@@ -3642,7 +3643,7 @@ Problem details per anchor §6.3; every VAL and BUS code names the BRD rule it e
 | OI-P02M1-01 | After an eims database restore, user accounts may exist for Employee Ids issued after the backup point; the counter would issue those Ids again and UM0010 would take over those accounts (EIMS0020 design note 2). Restore procedure: compare identity-provider accounts with restored employees and disable or re-onboard the accounts above the restored counter before onboarding resumes | Enterprise Architect – docs/04-standards/PMS-STD-04-Database-and-Data.md (STD-DB-24), with PMS-HLD-Part02-M5-SUP | Closed (D-201); written restore runbook OI-STD-DB-01 before go-live |
 | OI-P02M1-02 | Inactive employees are read only in the admin form (D-133); the BRD (PMS-BRD-M1-EIMS §6.2, FR-EIMS-012) was silent | HR Manager / product owner – PMS-HLD-Open-Items-Note §2, option A, decided 9 Dec 2026 | Closed (D-213): read only; the BRD (§6.2, FR-EIMS-012) states it |
 | OI-P02M1-03 | A manager whose only reports are inactive can be deactivated (BR-CMN-14 counts active reports) while an inactive report still has items waiting for that manager's decision (BR-CMN-06); those items then have no active approver. Decide in the BRD: block the deactivation while the manager is the approver of waiting items, or let the Admin decide them | HR Manager / product owner – PMS-HLD-Open-Items-Note §3, option A, decided 9 Dec 2026 (BRD anchor BR-CMN-06, BR-CMN-14) | Closed (D-213): deactivation refused while waiting decisions exist (EIMS-BUS-008, INT-11); the BRD (BR-CMN-14, FR-EIMS-018, INT-11) states it |
-| OI-P02M1-04 | A salary record can be generated after the deactivation check of a manager for attendance approved earlier (event delay or reconciliation) and then has no active approver (EIMS0050 note 6, SMS0110 note 5): decide at build start whether the Administrator may decide such records or the deactivation waits for a clean reconciliation | Enterprise Architect – build start | Open (Low) |
+| OI-P02M1-04 | A salary record can be generated after the deactivation check of a manager for attendance approved earlier (event delay or reconciliation) and then has no active approver (EIMS0050 note 6, SMS0110 note 5): decided by the product owner on 9 Dec 2026: the Administrator may decide such a record, with a justification in the remarks, to close the process; the deactivation does not wait for a reconciliation | Product owner | Closed (9 Dec 2026) |
 
 ### 5.3 Items brought forward
 

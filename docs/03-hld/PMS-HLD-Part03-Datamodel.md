@@ -59,7 +59,7 @@ Reading rules:
 | --- | --- | --- |
 | 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.13 (§8.3 outbox and job lock, §10.8 privacy and retention, §11 technology stack, §12 data architecture, §13 data migration and seed data, §17 volumetrics) | Overall architecture and design |
 | 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.10 | Principles and patterns catalogue (group DATA); ADR register |
-| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.13 ; PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.15, M2-AMS rev 0.12, M3-LMS rev 0.9, M4-SMS rev 0.11 | Functional design: function index, cross-module flows XF-01 to XF-09, API, event and audit conventions (§6) |
+| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.14 ; PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.16, M2-AMS rev 0.12, M3-LMS rev 0.9, M4-SMS rev 0.11 | Functional design: function index, cross-module flows XF-01 to XF-09, API, event and audit conventions (§6) |
 | 4 | PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.10 | Supporting modules (UM, AUTH, ADM) |
 | 5 | PMS-HLD-Part03-M1-EIMS-Datamodel v1.0 rev 0.9; PMS-HLD-Part03-M2-AMS-Datamodel v1.0 rev 0.8; PMS-HLD-Part03-M3-LMS-Datamodel v1.0 rev 0.6; PMS-HLD-Part03-M4-SMS-Datamodel v1.0 rev 0.9 | Module data models (entity definitions) |
 | 6 | PMS-HLD-Part03-M5-SUP-Datamodel v1.0 rev 0.5 | Supporting-module data model (need basis) |
