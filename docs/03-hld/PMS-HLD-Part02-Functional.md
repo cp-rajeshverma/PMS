@@ -22,6 +22,7 @@ Date: November 2026
 | 1.0 | 0.8 | 04-Dec-2026 | Rajesh Verma | From PMS-HLD-Part02-M3-LMS v1.0 rev 0.8 (D-162 to D-169): §2.2 LMS document status; §4 design status and sections of LMS0010 to LMS0090 (LMS0050 references INT-03, INT-04, INT-06; LMS0070 renamed "Provide leave dates in a range for AMS"); §5.7 LMS re-check of the date of joining at approval; §6.3 LMS error-code row; §7.1 LMS API ids and endpoints API-LMS-01 to 12 replacing the three planned rows; §10.1 OI-P02-02 LMS side designed |
 | 1.0 | 0.9 | 04-Dec-2026 | Rajesh Verma | From PMS-HLD-Part02-M4-SMS v1.0 rev 0.9 (D-173 to D-181): §2.2 SMS document status; §4 design status and sections of SMS0010 to SMS0120; §6.3 SMS error-code row; §7.1 SMS API ids and endpoints API-SMS-01 to 09, INT-10 as API-SMS-07 (SMS0070 has no SMS API, it calls API-AMS-10); §7.2 and §7.3 unchanged (consumers and JOB-CMN-01 as listed) |
 | 1.0 | 0.10 | 05-Dec-2026 | Rajesh Verma | From PMS-HLD-Part02-M5-SUP v1.0 rev 0.5 (D-187 to D-191): §2.2 SUP document status; §4 design status and sections of UM0010 to UM0070, AUTH0010 to AUTH0060, ADM0010 to ADM0060; §6.3 API gateway error-code row (GW-ACC-001 to 003, GW-VAL-001, GW-SYS-001, 002) and note that SUP has no UM-, AUTH- or ADM- codes; §7.1 INT-08 as API-UM-01 to 07 and the gateway session endpoints API-AUTH-01 to 06; §10.1 OI-P02-01 closed |
+| 1.0 | 0.11 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): §2 intro, §2.1 and §2.2 current revisions; §4 SH0010 to SH0040 Approved; §5 XF-01 and XF-09 failure handling settled (OI-P02-01 closed, D-191) and the step tables with API ids and module sections; text-version labels under the flow diagrams; §7 and §7.1 intros complete (77 APIs); API-EIMS-26 name (D-174); §9 coverage – module sections filled, every row Designed; §10.2 OI-P01a-08 and INT-10 rows |
 
 ### 1.2 Review and approval
 
@@ -34,7 +35,7 @@ Date: November 2026
 
 ## 2. Introduction
 
-This document is the anchor of the PMS functional design: it indexes the module design documents, designs the flows that cross modules, and sets the design conventions every module follows. Per-function designs are only in the module documents (PMS-HLD-Part02-M1-EIMS to M4-SMS and M5-SUP); this anchor never repeats them (D-48). Roll-ups that depend on a module document not yet written show "Module document (planned)" and are completed as each module document is written.
+This document is the anchor of the PMS functional design: it indexes the module design documents, designs the flows that cross modules, and sets the design conventions every module follows. Per-function designs are only in the module documents (PMS-HLD-Part02-M1-EIMS to M4-SMS and M5-SUP); this anchor never repeats them (D-48). All roll-ups are complete: every module document is written and all its sections are reviewed (set consistency check, D-195).
 
 Reading rules:
 
@@ -50,9 +51,9 @@ Reading rules:
 | --- | --- | --- |
 | 1 | PMS-BRD (anchor), PMS-BRD-M1-EIMS, M2-AMS, M3-LMS, M4-SMS, PMS-BRD-M5-SUP – v1.0, approved baseline (D-107) | Requirements: roles and data scope (anchor §4), end-to-end process, 30 journeys and shared screens (§5), cross-module rules BR-CMN (§6), integrations INT-01 to INT-10 and JOB-CMN-01 (§7), NFR-01 to NFR-09 (§8); module functional requirements, statuses and NFRs |
 | 2 | UX Journey Index v1.1 and 17 UX Summaries v1.1 (D-105); shared mockup assets `docs/01-ux/mockups/html/assets/` | Experience design, navigation map, screen states, approved visual style (D-27) |
-| 3 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.9 | Functional, integration, security and observability architecture (§5, §8, §9, §10), NFR realization (§16.3) |
-| 4 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.5 | Principles and patterns catalogue; ADR register ADR-001 to ADR-006; open items OI-P01a-01 to 17 |
-| 5 | PMS-HLD-Part03-Datamodel (anchor) and module data-model documents (planned) | Data model; columns defined only in the module data-model documents |
+| 3 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.10 | Functional, integration, security and observability architecture (§5, §8, §9, §10), NFR realization (§16.3) |
+| 4 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.9 | Principles and patterns catalogue; ADR register ADR-001 to ADR-006; open items OI-P01a-01 to 17 |
+| 5 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.11; PMS-HLD-Part03-M1-EIMS v1.0 rev 0.6, M2-AMS rev 0.5, M3-LMS rev 0.3, M4-SMS rev 0.6, M5-SUP rev 0.3 | Data model; columns defined only in the module data-model documents |
 | 6 | API and event contracts (`contracts/openapi`, `contracts/events`) | OpenAPI 3 contracts and versioned event schemas, written before implementation (D-16, D-18) |
 | 7 | Decision log `docs/decisions/decision-log.md` | Approved project decisions D-01 onwards |
 
@@ -60,11 +61,11 @@ Reading rules:
 
 | Module | Document | Owning service | Version | Status |
 | --- | --- | --- | --- | --- |
-| EIMS | PMS-HLD-Part02-M1-EIMS-Functional | EIMS service (/eims) | v1.0 rev 0.10 | In review – all sections reviewed (D-130 to D-139); final approval at the Stage 3 gate |
-| AMS | PMS-HLD-Part02-M2-AMS-Functional | AMS service (/ams) | v1.0 rev 0.10 | In review – all sections reviewed (D-147 to D-156); final approval at the Stage 3 gate |
-| LMS | PMS-HLD-Part02-M3-LMS-Functional | LMS service (/lms) | v1.0 rev 0.8 | In review – all sections reviewed (D-162 to D-169); final approval at the Stage 3 gate |
-| SMS | PMS-HLD-Part02-M4-SMS-Functional | SMS service (/sms), incl. JOB-CMN-01 | v1.0 rev 0.9 (rev 0.10 audit-cell correction, D-186) | In review – all sections reviewed (D-173 to D-181); final approval at the Stage 3 gate |
-| SUP (UM, AUTH, ADM) | PMS-HLD-Part02-M5-SUP-Functional | Identity provider, API gateway, shell; audit and activity log in every service | v1.0 rev 0.5 | In review – all sections reviewed (D-187 to D-191); final approval at the Stage 3 gate |
+| EIMS | PMS-HLD-Part02-M1-EIMS-Functional | EIMS service (/eims) | v1.0 rev 0.12 | In review – all sections reviewed (D-130 to D-139); final approval at the Stage 3 gate |
+| AMS | PMS-HLD-Part02-M2-AMS-Functional | AMS service (/ams) | v1.0 rev 0.12 | In review – all sections reviewed (D-147 to D-156); final approval at the Stage 3 gate |
+| LMS | PMS-HLD-Part02-M3-LMS-Functional | LMS service (/lms) | v1.0 rev 0.9 | In review – all sections reviewed (D-162 to D-169); final approval at the Stage 3 gate |
+| SMS | PMS-HLD-Part02-M4-SMS-Functional | SMS service (/sms), incl. JOB-CMN-01 | v1.0 rev 0.11 | In review – all sections reviewed (D-173 to D-181); final approval at the Stage 3 gate |
+| SUP (UM, AUTH, ADM) | PMS-HLD-Part02-M5-SUP-Functional | Identity provider, API gateway, shell; audit and activity log in every service | v1.0 rev 0.7 | In review – all sections reviewed (D-187 to D-191); final approval at the Stage 3 gate |
 
 The shell (layout, menu, dashboard, approvals inbox) has no module document of its own: its composition is designed in this anchor (§5 XF-05, §6.5), and each module document designs the tiles, to-do items and inbox items its module supplies (BRD §5.3).
 
@@ -129,10 +130,10 @@ One function is one user action on a screen or one system process (D-122); ids `
 
 | Function id | System function | Module | Type (screen / API / backend job / configuration) | UX screen | Delivery phase | Design status | Document section |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| SH0010 | Show shell layout, role-based menu and user menu (FR-CMN-015, FR-UM-012, FR-AUTH-024) | Shell | Screen | SCR-SH-00 | POC | Draft | This anchor §6.5 |
-| SH0020 | Show the dashboard per role, one card per module (FR-CMN-001 to 008) | Shell | Screen | SCR-SH-03 | POC | Draft | This anchor §5.5 (XF-05), §6.5 |
-| SH0030 | Show the approvals inbox across modules, tabs and counts (FR-CMN-010, 013) | Shell | Screen | SCR-SH-04 | POC | Draft | This anchor §5.5 (XF-05), §6.5 |
-| SH0040 | Decide inbox items – approve one or several, reject one, keep as is or reopen – through the owning module functions (FR-CMN-011, 012, 014) | Shell | Screen | SCR-SH-04 | POC | Draft | This anchor §5.5 (XF-05), §6.1 |
+| SH0010 | Show shell layout, role-based menu and user menu (FR-CMN-015, FR-UM-012, FR-AUTH-024) | Shell | Screen | SCR-SH-00 | POC | Approved | This anchor §6.5 |
+| SH0020 | Show the dashboard per role, one card per module (FR-CMN-001 to 008) | Shell | Screen | SCR-SH-03 | POC | Approved | This anchor §5.5 (XF-05), §6.5 |
+| SH0030 | Show the approvals inbox across modules, tabs and counts (FR-CMN-010, 013) | Shell | Screen | SCR-SH-04 | POC | Approved | This anchor §5.5 (XF-05), §6.5 |
+| SH0040 | Decide inbox items – approve one or several, reject one, keep as is or reopen – through the owning module functions (FR-CMN-011, 012, 014) | Shell | Screen | SCR-SH-04 | POC | Approved | This anchor §5.5 (XF-05), §6.1 |
 | EIMS0010 | View the employee directory – search, filter, show inactive; Admin all, manager direct reports (FR-EIMS-001 to 004, 006) | EIMS | Screen | SCR-EIMS-01 | POC | Approved | PMS-HLD-Part02-M1-EIMS §3.2.1 |
 | EIMS0020 | Onboard an employee – create the employee and the user account (FR-EIMS-010, 011, 014; INT-08) | EIMS | Screen | SCR-EIMS-02 | POC | Approved | PMS-HLD-Part02-M1-EIMS §3.2.2 |
 | EIMS0030 | Generate Employee Id and temporary password (FR-EIMS-040, 041; UJ-SYS-04) | EIMS | Backend process | – | POC | Approved | PMS-HLD-Part02-M1-EIMS §3.2.3 |
@@ -257,17 +258,19 @@ sequenceDiagram
   IDP-->>U: Set password, then dashboard with "complete your profile" banner
 ```
 
+**Text version of the diagram:** the step table below.
+
 | Step | Module | Function id | Interaction (sync API / event / job) | API / event | Consistency (local tx / outbox / saga / compensation) |
 | --- | --- | --- | --- | --- | --- |
-| 1 | EIMS | EIMS0020 | Sync API through the gateway | Create employee – Module document (planned) | Validation only (FR-EIMS-011, 014) |
+| 1 | EIMS | EIMS0020 | Sync API through the gateway | Create employee – API-EIMS-02 (PMS-HLD-Part02-M1-EIMS §3.2.2) | Validation only (FR-EIMS-011, 014) |
 | 2 | EIMS | EIMS0030 | Internal | – | Employee Id sequence, never reused (FR-EIMS-040) |
 | 3 | SUP (UM) | UM0010 | Sync API to the identity provider (INT-08), service account | Identity provider admin API | Keyed by Employee Id (Part01 §8.5) |
 | 4 | EIMS | EIMS0020 | Internal | – | Local transaction: employee Draft and audit entries (ADM0010) |
 | 5 | – | – | Manual hand-over by company email (D-104) | – | – |
 | 6 | SUP (AUTH) | AUTH0010, AUTH0020 | Sign-in through the gateway (Part01 §8.2 row 13) | OIDC | Identity provider |
-| 7 | Shell, EIMS | SH0020, EIMS0200 | Sync API (INT-07) | Dashboard card – Module document (planned) | Read only |
+| 7 | Shell, EIMS | SH0020, EIMS0200 | Sync API (INT-07) | Dashboard card – API-EIMS-27 (PMS-HLD-Part02-M1-EIMS §3.2.20) | Read only |
 
-**Failure handling & compensation:** If the account cannot be created, the onboarding is refused with "Reference: <flow reference>" and no employee is saved. The exact order of steps 3 and 4, retry of a half-done onboarding by the same Employee Id and any gap in the Employee Id sequence are designed in PMS-HLD-Part02-M5-SUP, as Part01 §8.2 row 9 requires (OI-P02-01).
+**Failure handling & compensation:** If the account cannot be created, the onboarding is refused with "Reference: <flow reference>" and no employee is saved. Settled (OI-P02-01 closed, D-191): UM0010 runs inside the EIMS local transaction and the commit follows its success, so a failure rolls back and no Employee Id gap is left (PMS-HLD-Part02-M1-EIMS, D-132); a half-done onboarding is repaired by the next onboarding, which creates or takes over the account keyed by Employee Id (PMS-HLD-Part02-M5-SUP UM0010, D-187, D-189).
 
 **Reconciliation:** None automatic in the POC. A mismatch between employees and accounts is found by IT operations from the activity log (refused or failed onboarding with its flow reference).
 
@@ -304,14 +307,16 @@ sequenceDiagram
   S-->>B: Acknowledge
 ```
 
+**Text version of the diagram:** the step table below.
+
 | Step | Module | Function id | Interaction (sync API / event / job) | API / event | Consistency (local tx / outbox / saga / compensation) |
 | --- | --- | --- | --- | --- | --- |
-| 1 | AMS | AMS0060 | Sync API through the gateway | Approve attendance – Module document (planned) | Version check per item (§6.1) |
-| 2 | EIMS | EIMS0180 | Sync API (INT-04), user token relayed | Resolve approver – Module document (planned) | Read only |
+| 1 | AMS | AMS0060 | Sync API through the gateway | Approve attendance – API-AMS-08 (PMS-HLD-Part02-M2-AMS §3.2.6) | Version check per item (§6.1) |
+| 2 | EIMS | EIMS0180 | Sync API (INT-04), user token relayed | Resolve approver – API-EIMS-24 (PMS-HLD-Part02-M1-EIMS §3.2.18) | Read only |
 | 3 | AMS | AMS0060 | Internal | – | Local transaction per item: status, version, audit, outbox row |
 | 4 | AMS | AMS0090 | Event publish | attendance-approved (INT-01, §7.2) | Transactional outbox |
 | 5 | SMS | SMS0080 | Event consume | attendance-approved | Idempotent consumer: event id and attendance version (§6.2) |
-| 6 | EIMS | EIMS0190 | Sync API (INT-05), service token | Hourly wage rate – Module document (planned) | Read only; event not acknowledged until read |
+| 6 | EIMS | EIMS0190 | Sync API (INT-05), service token | Hourly wage rate – API-EIMS-26 (PMS-HLD-Part02-M1-EIMS §3.2.19) | Read only; event not acknowledged until read |
 | 7 | SMS | SMS0080 | Internal | – | Local transaction: salary record, processed-event record, audit |
 
 **Failure handling & compensation:** In a bulk approval, failed items stay selected with their own error, the others are approved (FR-CMN-014). If the broker is down, outbox rows stay unsent and the relay retries until confirmed. If SMS or EIMS (rate) is unavailable, the event is not acknowledged and is redelivered with backoff; after 5 attempts it goes to the dead-letter queue and IT operations are alerted (§6.2). A duplicate or older event is ignored. No compensation of the approval is needed: the hand-over is eventually consistent.
@@ -360,12 +365,14 @@ sequenceDiagram
   end
 ```
 
+**Text version of the diagram:** the step table below.
+
 | Step | Module | Function id | Interaction (sync API / event / job) | API / event | Consistency (local tx / outbox / saga / compensation) |
 | --- | --- | --- | --- | --- | --- |
-| 1 | SMS | SMS0030 | Sync API through the gateway | Dispute – Module document (planned) | Local transaction, version check |
-| 2 | AMS, SMS | AMS0050, SMS0110 | Sync API (INT-10), user token relayed | Salary status – Module document (planned) | Read only; status unknown shown with Retry, Reopen not offered |
-| 3a | SMS | SMS0060 | Sync API through the gateway | Keep as is – Module document (planned) | Local transaction, version check |
-| 3b | AMS | AMS0080 (from SMS0070 or AMS0050) | Sync API through the gateway | Reopen – Module document (planned) | Version check on the attendance |
+| 1 | SMS | SMS0030 | Sync API through the gateway | Dispute – API-SMS-03 (PMS-HLD-Part02-M4-SMS §3.2.3) | Local transaction, version check |
+| 2 | AMS, SMS | AMS0050, SMS0110 | Sync API (INT-10), user token relayed | Salary status – API-SMS-07 (PMS-HLD-Part02-M4-SMS §3.2.11) | Read only; status unknown shown with Retry, Reopen not offered |
+| 3a | SMS | SMS0060 | Sync API through the gateway | Keep as is – API-SMS-06 (PMS-HLD-Part02-M4-SMS §3.2.6) | Local transaction, version check |
+| 3b | AMS | AMS0080 (from SMS0070 or AMS0050) | Sync API through the gateway | Reopen – API-AMS-10 (PMS-HLD-Part02-M2-AMS §3.2.8) | Version check on the attendance |
 | 4 | SMS | SMS0110 | Sync API (INT-10), user token relayed | Salary status | Reopen refused unless the record is Disputed (server-side, D-122) |
 | 5 | AMS | AMS0080 | Internal | – | Local transaction: status, version, audit, outbox row |
 | 6 | AMS | AMS0090 | Event publish | attendance-reopened (INT-02, §7.2) | Transactional outbox |
@@ -404,10 +411,12 @@ sequenceDiagram
   J->>DB: Log mismatches and run result, release lock
 ```
 
+**Text version of the diagram:** the step table below.
+
 | Step | Module | Function id | Interaction (sync API / event / job) | API / event | Consistency (local tx / outbox / saga / compensation) |
 | --- | --- | --- | --- | --- | --- |
 | 1 | SMS | SMS0100 | Job, database lock (Part01 §8.3) | – | One run at a time |
-| 2 | AMS | AMS0100 | Sync paged API, service token | Approved attendance for reconciliation – Module document (planned) | Read only |
+| 2 | AMS | AMS0100 | Sync paged API, service token | Approved attendance for reconciliation – API-AMS-11 (PMS-HLD-Part02-M2-AMS §3.2.10) | Read only |
 | 3 | EIMS | EIMS0190 | Sync API (INT-05), service token | Hourly wage rate | Read only |
 | 4 | SMS | SMS0100 | Internal | – | Local transaction per created or voided record; attendance version stored as for events (§6.2) |
 | 5 | SMS | SMS0100, SMS0120 | Internal; Admin dashboard card (INT-07) | Dashboard card | Run record (start, end, result, counts) |
@@ -457,13 +466,15 @@ sequenceDiagram
   GW-->>SH: Result per item
 ```
 
+**Text version of the diagram:** the step table below.
+
 | Step | Module | Function id | Interaction (sync API / event / job) | API / event | Consistency (local tx / outbox / saga / compensation) |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Shell | SH0010, SH0020, SH0030 | Client composition, one call per card (Part01 §8.4) | – | – |
-| 2 | EIMS | EIMS0200 | Sync API (INT-07), user session | EIMS card – Module document (planned) | Read only, role and scope applied in the query |
-| 3 | AMS | AMS0130 | Sync API (INT-07); calls EIMS0170, EIMS0180 and LMS0070 | AMS card – Module document (planned) | Read only |
-| 4 | LMS | LMS0090 | Sync API (INT-07); calls EIMS0170, EIMS0180 | LMS card – Module document (planned) | Read only |
-| 5 | SMS | SMS0120 | Sync API (INT-07); calls EIMS0170, EIMS0180 | SMS card – Module document (planned) | Read only; Voided excluded from totals (BR-CMN-16) |
+| 2 | EIMS | EIMS0200 | Sync API (INT-07), user session | EIMS card – API-EIMS-27, API-EIMS-28 (PMS-HLD-Part02-M1-EIMS §3.2.20) | Read only, role and scope applied in the query |
+| 3 | AMS | AMS0130 | Sync API (INT-07); calls EIMS0170, EIMS0180 and LMS0070 | AMS card – API-AMS-14, API-AMS-15 (PMS-HLD-Part02-M2-AMS §3.2.13) | Read only |
+| 4 | LMS | LMS0090 | Sync API (INT-07); calls EIMS0170, EIMS0180 | LMS card – API-LMS-11, API-LMS-12 (PMS-HLD-Part02-M3-LMS §3.2.9) | Read only |
+| 5 | SMS | SMS0120 | Sync API (INT-07); calls EIMS0170, EIMS0180 | SMS card – API-SMS-08, API-SMS-09 (PMS-HLD-Part02-M4-SMS §3.2.12) | Read only; Voided excluded from totals (BR-CMN-16) |
 | 6 | Shell → module | SH0040 → EIMS0150 / 0160, AMS0060 / 0070, LMS0050 / 0060, SMS0050 / 0060, SMS0070 → AMS0080 | Sync API through the gateway, one request per module | Module approve / reject / keep / reopen APIs | Per item: local transaction and version check in the owning module |
 
 **Failure handling & compensation:** A module that is unavailable fails only its own card with Retry and the flow reference (FR-CMN-008); the menu count leaves that module out until it answers. In a bulk decision each item succeeds or fails on its own; failed items stay selected with their own error (FR-CMN-014). No cross-module transaction is needed.
@@ -495,12 +506,14 @@ sequenceDiagram
   L-->>U: Submitted, or "You already have attendance on <date>"
 ```
 
+**Text version of the diagram:** the step table below.
+
 | Step | Module | Function id | Interaction (sync API / event / job) | API / event | Consistency (local tx / outbox / saga / compensation) |
 | --- | --- | --- | --- | --- | --- |
-| 1 | AMS | AMS0020, AMS0030 | Sync API through the gateway | Save / submit attendance – Module document (planned) | Local transaction after the check |
-| 2 | LMS | LMS0070 | Sync API (INT-06), service token (Part01 §9.9) | Leave on date – Module document (planned) | Read only |
-| 3 | LMS | LMS0020 | Sync API through the gateway | Submit leave – Module document (planned) | Local transaction after the check |
-| 4 | AMS | AMS0110 | Sync API (INT-06), service token | Attendance on dates – Module document (planned) | Read only |
+| 1 | AMS | AMS0020, AMS0030 | Sync API through the gateway | Save / submit attendance – API-AMS-03 to API-AMS-05 (PMS-HLD-Part02-M2-AMS §3.2.2, §3.2.3) | Local transaction after the check |
+| 2 | LMS | LMS0070 | Sync API (INT-06), service token (Part01 §9.9) | Leave on date – API-LMS-09 (PMS-HLD-Part02-M3-LMS §3.2.7) | Read only |
+| 3 | LMS | LMS0020 | Sync API through the gateway | Submit leave – API-LMS-03, API-LMS-04 (PMS-HLD-Part02-M3-LMS §3.2.2) | Local transaction after the check |
+| 4 | AMS | AMS0110 | Sync API (INT-06), service token | Attendance on dates – API-AMS-12 (PMS-HLD-Part02-M2-AMS §3.2.11) | Read only |
 
 **Failure handling & compensation:** If the check cannot be made, the save or submit is refused with a retry message and the flow reference; the check is never skipped (Part01 §8.2 row 7). Two submissions for the same employee and date reaching AMS and LMS at the same moment can each pass the other's check; the conflict is refused when either record is approved, because the approval re-checks the other module (AMS0060 through LMS0070, LMS0050 through AMS0110) – OI-P02-02 settled (PMS-HLD-Part02-M2-AMS, D-147).
 
@@ -533,11 +546,13 @@ sequenceDiagram
   E-->>AD: Saved, or refused with the reason
 ```
 
+**Text version of the diagram:** the step table below.
+
 | Step | Module | Function id | Interaction (sync API / event / job) | API / event | Consistency (local tx / outbox / saga / compensation) |
 | --- | --- | --- | --- | --- | --- |
-| 1 | EIMS | EIMS0040 | Sync API through the gateway | Update Admin-owned fields – Module document (planned) | Version check |
-| 2 | AMS | AMS0120 | Sync API (INT-09), service token | Records before date – Module document (planned) | Read only |
-| 3 | LMS | LMS0080 | Sync API (INT-09), service token | Records before date – Module document (planned) | Read only |
+| 1 | EIMS | EIMS0040 | Sync API through the gateway | Update Admin-owned fields – API-EIMS-04 (PMS-HLD-Part02-M1-EIMS §3.2.4) | Version check |
+| 2 | AMS | AMS0120 | Sync API (INT-09), service token | Records before date – API-AMS-13 (PMS-HLD-Part02-M2-AMS §3.2.12) | Read only |
+| 3 | LMS | LMS0080 | Sync API (INT-09), service token | Records before date – API-LMS-10 (PMS-HLD-Part02-M3-LMS §3.2.8) | Read only |
 | 4 | EIMS | EIMS0040 | Internal | – | Local transaction and audit |
 
 **Failure handling & compensation:** If either check cannot be made, the change is refused with the flow reference (Part01 §8.2 row 10). A backdated record saved in AMS or LMS during the change is the same check-then-act case as XF-06: AMS0060 re-checks the date of joining at approval (D-147); LMS0050 re-checks the from date of each leave request against the current date of joining at approval (PMS-HLD-Part02-M3-LMS, D-162, D-166).
@@ -569,6 +584,8 @@ sequenceDiagram
   E-->>X: Current reporting line
   X-->>NM: Waiting items of the employee now listed
 ```
+
+**Text version of the diagram:** the step table below.
 
 | Step | Module | Function id | Interaction (sync API / event / job) | API / event | Consistency (local tx / outbox / saga / compensation) |
 | --- | --- | --- | --- | --- | --- |
@@ -610,6 +627,8 @@ sequenceDiagram
   GW-->>U: Sign-in page
 ```
 
+**Text version of the diagram:** the step table below.
+
 | Step | Module | Function id | Interaction (sync API / event / job) | API / event | Consistency (local tx / outbox / saga / compensation) |
 | --- | --- | --- | --- | --- | --- |
 | 1 | EIMS | EIMS0050, EIMS0060, EIMS0040 | Sync API through the gateway | Deactivate / reset password / update Admin-owned fields | Rule checks on EIMS data |
@@ -618,7 +637,7 @@ sequenceDiagram
 | 4 | EIMS | EIMS0050, EIMS0060, EIMS0040 | Internal | – | Local transaction and audit (password never recorded) |
 | 5 | Shell | SH0010 | Next request | – | Sign-in page; a role change shows the new menu after sign-in |
 
-**Failure handling & compensation:** If the identity provider cannot be reached, the Admin action is refused with the flow reference and nothing changes. The order of the identity-provider call and the EIMS commit, and recovery when the second fails, are designed in PMS-HLD-Part02-M5-SUP (OI-P02-01). Deactivation does not touch AMS, LMS or SMS: waiting items stay with the approver and other open items stay as they are (BR-CMN-06). A user's own password change ends only their other sessions and stays within AUTH (AUTH0030, D-100).
+**Failure handling & compensation:** If the identity provider cannot be reached, the Admin action is refused with the flow reference and nothing changes. Settled (OI-P02-01 closed, D-191): every UM call runs inside the EIMS local transaction and the commit follows its success; a failure rolls back and the Admin repeats the action; disable, reset and role change end all of the user's sessions with back-channel logout, the refresh failure as backstop (PMS-HLD-Part02-M1-EIMS D-133, D-134; PMS-HLD-Part02-M5-SUP D-189); a database restore is OI-P02M1-01. Deactivation does not touch AMS, LMS or SMS: waiting items stay with the approver and other open items stay as they are (BR-CMN-06). A user's own password change ends only their other sessions and stays within AUTH (AUTH0030, D-100).
 
 **Reconciliation:** None automatic in the POC; identity-provider security events (AUTH0060) and the activity log show every account change with its flow reference.
 
@@ -653,7 +672,7 @@ Conventions every module document applies. Values that a standard will detail re
 | Payload | Approved: attendance id, Employee Id, work date, from and to time, hours, approver and approval time (FR-AMS-030). Reopened: attendance id, Employee Id, work date, reopen remarks, reopened by and reopen time (FR-AMS-031, FR-SMS-042). Schemas in `contracts/events/` (e.g. `ams.attendance.approved-v1.json`), designed in PMS-HLD-Part02-M2-AMS §3.2.9 and §4.3 (v1, D-153); the approved event carries the from and to time (D-147) |
 | Versioning and compatibility | Within one `eventVersion` only optional fields are added; a breaking change publishes a new version alongside the old until the consumer has moved; scheme in docs/04-standards/api-and-integration (planned), OI-P01a-11 |
 | Delivery and ordering guarantees | At least once. The outbox row is written in the same transaction as the status change; the relay publishes unsent rows in the order they were written and marks them sent after the broker confirms (ADR-006). Arrival order is not guaranteed (redelivery, dead-letter, two SMS instances). **Ordering rule (D-122, closes OI-P01a-06):** for each attendance, SMS applies an event only if its `subject.version` is higher than the last version it applied for that attendance; otherwise it acknowledges the event, changes nothing and logs it as stale |
-| Idempotent consumers | In one local transaction SMS checks the event id (already processed → acknowledge, no change), checks the ordering rule, applies the change (approved: create the Generated record unless a non-voided record already exists for the attendance, FR-SMS-041; reopened: void the non-voided record if there is one) and stores the event id and the applied version. Without a salary record to void, the reopened version is still stored, so a late approved event with a lower version is ignored. The nightly reconciliation stores the version it read in the same way (XF-04). Storage in PMS-HLD-Part03 (planned) |
+| Idempotent consumers | In one local transaction SMS checks the event id (already processed → acknowledge, no change), checks the ordering rule, applies the change (approved: create the Generated record unless a non-voided record already exists for the attendance, FR-SMS-041; reopened: void the non-voided record if there is one) and stores the event id and the applied version. Without a salary record to void, the reopened version is still stored, so a late approved event with a lower version is ignored. The nightly reconciliation stores the version it read in the same way (XF-04). Storage in PMS-HLD-Part03 anchor §7 and PMS-HLD-Part03-M4-SMS §3.3 |
 | Competing consumers | The SMS instances share the one subscription queue; each event goes to one instance (AP-CP-11). Two events for the same attendance handled at the same time by two instances are serialised by the per-attendance version record (one instance waits or fails and is redelivered), so the ordering rule holds |
 | Dead-letter and replay | Redelivery up to 5 times with backoff (1 s doubling); processing time limit 30 s; then the dead-letter queue, an alert to IT operations, and the nightly reconciliation repairs the business outcome (Part01 §8.5). A replayed event passes the same id and version checks, so a replay never undoes a newer change. The inspection and replay procedure stays with docs/04-standards/api-and-integration (planned), OI-P01a-07 (D-122) |
 
@@ -696,7 +715,7 @@ Rules:
 | Topic | Convention |
 | --- | --- |
 | Audit log – what | Every create, update and status change of a business record (employee incl. Admin-owned fields, profile change request, attendance, leave, salary record) and every user-account change made through EIMS: one entry per changed field with old and new value; creation with its initial values; a status change with old and new status and the remarks entered (FR-ADM-101, 102, BR-CMN-19) |
-| Audit log – where and how | In the owning module's own database, written in the same local transaction as the change (Part01 §5.1, D-110 (12)); append only, never changed or deleted, kept as long as the record (FR-ADM-103); sensitive values kept in full and protected like the record; passwords never recorded (FR-ADM-104). Entry fields: record type, record id, field, old value, new value, process (API id or job / event id, e.g. API-AMS-nn, JOB-CMN-01, INT-01), user (Employee Id, Admin user name or System; for event-driven changes the envelope actor), UTC time, flow reference. Table structure in PMS-HLD-Part03 (planned) |
+| Audit log – where and how | In the owning module's own database, written in the same local transaction as the change (Part01 §5.1, D-110 (12)); append only, never changed or deleted, kept as long as the record (FR-ADM-103); sensitive values kept in full and protected like the record; passwords never recorded (FR-ADM-104). Entry fields: record type, record id, field, old value, new value, process (API id or job / event id, e.g. API-AMS-nn, JOB-CMN-01, INT-01), user (Employee Id, Admin user name or System; for event-driven changes the envelope actor), UTC time, flow reference. Table structure in PMS-HLD-Part03 anchor §2.5 |
 | Account changes | Account create, role change, password reset and disable are audited by EIMS as account changes (no password values) and recorded by the identity provider as security events (FR-AUTH-030, AUTH0060) |
 | Audit history extract | No viewer in the POC; IT operations extract a record's history at the request of the HR or Finance Manager (FR-ADM-105, ADM0020); procedure in docs/04-standards/logging-and-observability (planned) |
 | Activity log | Standard log record of Part01 §10.3 for every API operation, job and event: entry, each completed step, exit with result and duration (FR-ADM-111, 112); `process` = API id, job id or event type; refused requests with event type `refused` and the reason (FR-ADM-117); stale or duplicate events with event type `event-consumed` and result `ignored`. Masking of personal and confidential values (FR-ADM-115) and retention 90 days in Production (FR-ADM-116) as Part01 §10.8 |
@@ -742,11 +761,11 @@ Rules:
 
 ## 7. Roll-up inventories
 
-Roll-ups of the module documents, keyed by id. Rows that depend on a module document not yet written show "Module document (planned)" and are completed as each module document is written (D-48).
+Roll-ups of the module documents, keyed by id; complete for all five module documents (set consistency check, D-195).
 
 ### 7.1 API inventory
 
-API ids `API-<MOD>-nn` and endpoints are assigned in the module documents (§6.1). The cross-module APIs are known now and are listed below; every other API (screen actions of §4) is added from its module document.
+API ids `API-<MOD>-nn` and endpoints are assigned in the module documents (§6.1); this inventory rolls up all 77 APIs – EIMS 28, AMS 15, LMS 12, SMS 9, UM 7 (identity-provider admin interface, INT-08) and AUTH 6 (gateway session endpoints).
 
 | API id | API name | Module | Method & endpoint | Roles | Idempotent | Function |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -775,7 +794,7 @@ API ids `API-<MOD>-nn` and endpoints are assigned in the module documents (§6.1
 | API-EIMS-23 | Employee details list (INT-03) | EIMS | GET /api/eims/v1/employee-details?employeeIds=… (up to 100) | User token relayed (scope applied) or service token | Yes (read) | EIMS0170 |
 | API-EIMS-24 | Approver of an employee (INT-04) | EIMS | GET /api/eims/v1/employees/{employeeId}/approver | User token relayed or service token | Yes (read) | EIMS0180 |
 | API-EIMS-25 | My approvees (INT-04) | EIMS | GET /api/eims/v1/my-approvees | User token relayed | Yes (read) | EIMS0180 |
-| API-EIMS-26 | Current hourly wage rate (INT-05) | EIMS | GET /api/eims/v1/internal/employees/{employeeId}/hourly-wage-rate | Service token (SMS) | Yes (read) | EIMS0190 |
+| API-EIMS-26 | Current hourly wage rate (INT-05) – salary generation and the caller's own rate on My salary (D-174) | EIMS | GET /api/eims/v1/internal/employees/{employeeId}/hourly-wage-rate | Service token (SMS) | Yes (read) | EIMS0190 |
 | API-EIMS-27 | EIMS dashboard card (INT-07) | EIMS | GET /api/eims/v1/dashboard-card | Employee, Manager, Admin | Yes (read) | EIMS0200 |
 | API-EIMS-28 | EIMS approval items (INT-07) | EIMS | GET /api/eims/v1/approval-items (paged) | Manager, Admin | Yes (read) | EIMS0200 |
 | API-AMS-01 | Get my attendance month | AMS | GET /api/ams/v1/my-attendance | Employee, Manager | Yes (read) | AMS0010 |
@@ -870,216 +889,216 @@ Realization of the system-wide NFRs at Part01 level is in Part01 §16.3; this ta
 
 ## 9. Requirement coverage
 
-Every functional requirement of the approved BRD set (175 FR ids) is assigned to at least one function in §4; user stories are covered through their requirements. Cross-module rules, integrations, the job and the system-wide NFRs are covered by flows and conventions. Status "Indexed" means assigned to a function whose module document is not yet written; it becomes "Designed" when the module document section is approved.
+Every functional requirement of the approved BRD set (175 FR ids) is assigned to at least one function in §4; user stories are covered through their requirements. Cross-module rules, integrations, the job and the system-wide NFRs are covered by flows and conventions. Status "Designed" means the requirement is designed in the sections named, all reviewed and approved (D-122 to D-194); every row reached "Designed" at the set consistency check (D-195), which filled the module sections from §4.
 
 | BRD requirement | Function id(s) / flow | Module document section | Status |
 | --- | --- | --- | --- |
-| FR-CMN-001 | SH0020 | This anchor §5.5, §6.5 | Draft (this anchor) |
-| FR-CMN-002 | SH0020, EIMS0200, AMS0130, LMS0090, SMS0120 | This anchor §5.5, §6.5; module documents (planned) | Draft (this anchor); module parts Indexed |
-| FR-CMN-003 | SH0020, EIMS0200, AMS0130, LMS0090, SMS0120 | This anchor §5.5, §6.5; module documents (planned) | Draft (this anchor); module parts Indexed |
-| FR-CMN-004 | SH0020, AMS0130 | This anchor §5.5, §6.5; module documents (planned) | Draft (this anchor); module parts Indexed |
-| FR-CMN-005 | SH0020, EIMS0200 | This anchor §5.5, §6.5; module documents (planned) | Draft (this anchor); module parts Indexed |
-| FR-CMN-006 | SH0020, EIMS0200, AMS0130, LMS0090, SMS0120 | This anchor §5.5, §6.5; module documents (planned) | Draft (this anchor); module parts Indexed |
-| FR-CMN-007 | SH0020, EIMS0200, SMS0120 | This anchor §5.5, §6.5; module documents (planned) | Draft (this anchor); module parts Indexed |
-| FR-CMN-008 | SH0020 | This anchor §5.5, §6.5 | Draft (this anchor) |
-| FR-CMN-010 | SH0030, EIMS0200, AMS0130, LMS0090, SMS0120 | This anchor §5.5, §6.5; module documents (planned) | Draft (this anchor); module parts Indexed |
-| FR-CMN-011 | SH0040 | This anchor §5.5, §6.5 | Draft (this anchor) |
-| FR-CMN-012 | SH0040 | This anchor §5.5, §6.5 | Draft (this anchor) |
-| FR-CMN-013 | SH0030 | This anchor §5.5, §6.5 | Draft (this anchor) |
-| FR-CMN-014 | SH0040 | This anchor §5.5, §6.5 | Draft (this anchor) |
-| FR-CMN-015 | SH0010 | This anchor §5.5, §6.5 | Draft (this anchor) |
-| FR-CMN-016 | AUTH0040 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-EIMS-001 | EIMS0010 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-002 | EIMS0010 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-003 | EIMS0010 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-004 | EIMS0010 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-005 | EIMS0060 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-006 | EIMS0010 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-010 | EIMS0020 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-011 | EIMS0020 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-012 | EIMS0040 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-013 | EIMS0040 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-014 | EIMS0020, EIMS0040 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-015 | EIMS0040 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-016 | EIMS0040 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-017 | EIMS0040 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-018 | EIMS0050 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-020 | EIMS0070 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-021 | EIMS0080 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-022 | EIMS0090 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-023 | EIMS0100 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-024 | EIMS0090 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-025 | EIMS0110 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-026 | EIMS0110, EIMS0120 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-027 | EIMS0120, EIMS0130 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-028 | EIMS0150 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-030 | EIMS0140 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-031 | EIMS0140 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-032 | EIMS0140 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-033 | EIMS0150, EIMS0160 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-034 | EIMS0140 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-035 | EIMS0140 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-040 | EIMS0030 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-EIMS-041 | EIMS0030 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| FR-AMS-001 | AMS0010 | PMS-HLD-Part02-M2-AMS (planned) | Indexed |
-| FR-AMS-002 | AMS0010 | PMS-HLD-Part02-M2-AMS (planned) | Indexed |
-| FR-AMS-003 | AMS0010 | PMS-HLD-Part02-M2-AMS (planned) | Indexed |
-| FR-AMS-004 | AMS0010 | PMS-HLD-Part02-M2-AMS (planned) | Indexed |
-| FR-AMS-005 | AMS0010 | PMS-HLD-Part02-M2-AMS (planned) | Indexed |
-| FR-AMS-006 | AMS0010 | PMS-HLD-Part02-M2-AMS (planned) | Indexed |
-| FR-AMS-007 | AMS0010 | PMS-HLD-Part02-M2-AMS (planned) | Indexed |
-| FR-AMS-008 | AMS0010 | PMS-HLD-Part02-M2-AMS (planned) | Indexed |
-| FR-AMS-010 | AMS0020 | PMS-HLD-Part02-M2-AMS (planned) | Indexed |
-| FR-AMS-011 | AMS0020 | PMS-HLD-Part02-M2-AMS (planned) | Indexed |
-| FR-AMS-012 | AMS0030 | PMS-HLD-Part02-M2-AMS (planned) | Indexed |
-| FR-AMS-013 | AMS0030 | PMS-HLD-Part02-M2-AMS (planned) | Indexed |
-| FR-AMS-014 | AMS0020, AMS0030 | PMS-HLD-Part02-M2-AMS (planned) | Indexed |
-| FR-AMS-015 | AMS0020 | PMS-HLD-Part02-M2-AMS (planned) | Indexed |
-| FR-AMS-016 | AMS0030 | PMS-HLD-Part02-M2-AMS (planned) | Indexed |
-| FR-AMS-017 | AMS0040 | PMS-HLD-Part02-M2-AMS (planned) | Indexed |
-| FR-AMS-020 | AMS0050 | PMS-HLD-Part02-M2-AMS (planned) | Indexed |
-| FR-AMS-021 | AMS0050 | PMS-HLD-Part02-M2-AMS (planned) | Indexed |
-| FR-AMS-022 | AMS0060 | PMS-HLD-Part02-M2-AMS (planned) | Indexed |
-| FR-AMS-023 | AMS0070 | PMS-HLD-Part02-M2-AMS (planned) | Indexed |
-| FR-AMS-024 | AMS0050 | PMS-HLD-Part02-M2-AMS (planned) | Indexed |
-| FR-AMS-025 | AMS0080 | PMS-HLD-Part02-M2-AMS (planned) | Indexed |
-| FR-AMS-026 | AMS0050 | PMS-HLD-Part02-M2-AMS (planned) | Indexed |
-| FR-AMS-027 | AMS0050 | PMS-HLD-Part02-M2-AMS (planned) | Indexed |
-| FR-AMS-030 | AMS0060 | PMS-HLD-Part02-M2-AMS (planned) | Indexed |
-| FR-AMS-031 | AMS0080 | PMS-HLD-Part02-M2-AMS (planned) | Indexed |
-| FR-AMS-032 | AMS0100 | PMS-HLD-Part02-M2-AMS (planned) | Indexed |
-| FR-LMS-001 | LMS0010 | PMS-HLD-Part02-M3-LMS (planned) | Indexed |
-| FR-LMS-002 | LMS0010 | PMS-HLD-Part02-M3-LMS (planned) | Indexed |
-| FR-LMS-003 | LMS0010 | PMS-HLD-Part02-M3-LMS (planned) | Indexed |
-| FR-LMS-004 | LMS0030 | PMS-HLD-Part02-M3-LMS (planned) | Indexed |
-| FR-LMS-005 | LMS0030 | PMS-HLD-Part02-M3-LMS (planned) | Indexed |
-| FR-LMS-006 | LMS0010 | PMS-HLD-Part02-M3-LMS (planned) | Indexed |
-| FR-LMS-007 | LMS0010 | PMS-HLD-Part02-M3-LMS (planned) | Indexed |
-| FR-LMS-008 | LMS0010 | PMS-HLD-Part02-M3-LMS (planned) | Indexed |
-| FR-LMS-009 | LMS0010 | PMS-HLD-Part02-M3-LMS (planned) | Indexed |
-| FR-LMS-010 | LMS0020 | PMS-HLD-Part02-M3-LMS (planned) | Indexed |
-| FR-LMS-011 | LMS0020 | PMS-HLD-Part02-M3-LMS (planned) | Indexed |
-| FR-LMS-012 | LMS0020 | PMS-HLD-Part02-M3-LMS (planned) | Indexed |
-| FR-LMS-013 | LMS0020 | PMS-HLD-Part02-M3-LMS (planned) | Indexed |
-| FR-LMS-014 | LMS0020 | PMS-HLD-Part02-M3-LMS (planned) | Indexed |
-| FR-LMS-015 | LMS0020 | PMS-HLD-Part02-M3-LMS (planned) | Indexed |
-| FR-LMS-016 | LMS0020 | PMS-HLD-Part02-M3-LMS (planned) | Indexed |
-| FR-LMS-020 | LMS0040 | PMS-HLD-Part02-M3-LMS (planned) | Indexed |
-| FR-LMS-021 | LMS0040 | PMS-HLD-Part02-M3-LMS (planned) | Indexed |
-| FR-LMS-022 | LMS0040 | PMS-HLD-Part02-M3-LMS (planned) | Indexed |
-| FR-LMS-023 | LMS0050 | PMS-HLD-Part02-M3-LMS (planned) | Indexed |
-| FR-LMS-024 | LMS0060 | PMS-HLD-Part02-M3-LMS (planned) | Indexed |
-| FR-LMS-025 | LMS0050 | PMS-HLD-Part02-M3-LMS (planned) | Indexed |
-| FR-LMS-026 | LMS0040 | PMS-HLD-Part02-M3-LMS (planned) | Indexed |
-| FR-LMS-027 | LMS0040 | PMS-HLD-Part02-M3-LMS (planned) | Indexed |
-| FR-LMS-028 | LMS0040 | PMS-HLD-Part02-M3-LMS (planned) | Indexed |
-| FR-SMS-001 | SMS0010 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-002 | SMS0010 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-003 | SMS0010 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-004 | SMS0010 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-005 | SMS0010 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-006 | SMS0010 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-007 | SMS0020 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-008 | SMS0020 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-009 | SMS0030 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-010 | SMS0030 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-011 | SMS0020, SMS0030 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-012 | SMS0010 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-013 | SMS0010 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-014 | SMS0010 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-020 | SMS0040 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-021 | SMS0040 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-022 | SMS0050 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-023 | SMS0040 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-024 | SMS0050 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-025 | SMS0060 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-026 | SMS0070 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-027 | SMS0040 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-028 | SMS0040 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-029 | SMS0040 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-040 | SMS0080 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-041 | SMS0080 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-042 | SMS0090 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-043 | SMS0100 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-044 | SMS0100 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-045 | SMS0100 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-SMS-046 | SMS0110 | PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| FR-UM-001 | UM0010 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-UM-002 | UM0010 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-UM-003 | UM0040 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-UM-004 | UM0020 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-UM-005 | UM0020 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-UM-006 | UM0030 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-UM-007 | UM0040 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-UM-010 | UM0050 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-UM-011 | UM0050 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-UM-012 | SH0010 | This anchor §5.5, §6.5 | Draft (this anchor) |
-| FR-UM-013 | UM0060 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-UM-014 | UM0060 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-UM-015 | UM0070 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-AUTH-001 | AUTH0010 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-AUTH-002 | AUTH0010 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-AUTH-003 | AUTH0010 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-AUTH-004 | AUTH0010 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-AUTH-005 | AUTH0010 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-AUTH-006 | AUTH0010, AUTH0020 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-AUTH-007 | AUTH0010 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-AUTH-008 | AUTH0010 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-AUTH-010 | AUTH0020 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-AUTH-011 | AUTH0030 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-AUTH-012 | AUTH0020, AUTH0030 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-AUTH-013 | AUTH0020 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-AUTH-014 | AUTH0010 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-AUTH-015 | AUTH0020, AUTH0030 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-AUTH-020 | AUTH0040 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-AUTH-021 | AUTH0040 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-AUTH-022 | AUTH0030 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-AUTH-023 | AUTH0050 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-AUTH-024 | SH0010 | This anchor §5.5, §6.5 | Draft (this anchor) |
-| FR-AUTH-030 | AUTH0060 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-ADM-101 | ADM0010 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-ADM-102 | ADM0010 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-ADM-103 | ADM0010 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-ADM-104 | ADM0010 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-ADM-105 | ADM0020 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-ADM-111 | ADM0030 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-ADM-112 | ADM0030 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-ADM-113 | ADM0040 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-ADM-114 | ADM0050 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-ADM-115 | ADM0030 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-ADM-116 | ADM0030 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| FR-ADM-117 | ADM0060 | PMS-HLD-Part02-M5-SUP (planned) | Indexed |
-| BR-CMN-01 | EIMS0180; XF-08 | PMS-HLD-Part02-M1-EIMS (planned); this anchor §5.8 | Indexed |
-| BR-CMN-02 | All decision functions; XF-08 | Module documents (planned); PMS-HLD-Part03 (planned) | Indexed |
-| BR-CMN-03 | EIMS0160, AMS0070, AMS0080, LMS0060, SMS0060 | Module documents (planned); this anchor §6.5 (remarks dialog) | Indexed |
-| BR-CMN-04 | EIMS0090, EIMS0120, AMS0030, LMS0020 | Module documents (planned) | Indexed |
-| BR-CMN-05 | EIMS0110 to EIMS0150, AMS0080 | Module documents (planned) | Indexed |
-| BR-CMN-06 | EIMS0050, UM0040; XF-09 | This anchor §5.9, §6.1 (no DELETE); module documents (planned) | Covered in this anchor |
-| BR-CMN-07 | ADM0010 | This anchor §6.4; PMS-HLD-Part03 (planned) | Indexed |
-| BR-CMN-08 | EIMS0180, UM0060; XF-02 | This anchor §5.2; module documents (planned) | Indexed |
-| BR-CMN-09 | AMS0030, LMS0020, EIMS0170 | Module documents (planned) | Indexed |
-| BR-CMN-10 | AMS0020, AMS0030, AMS0110, LMS0020, LMS0070; XF-06 | This anchor §5.6; PMS-HLD-Part02-M2-AMS (OI-P02-02 settled, D-147) | Covered |
-| BR-CMN-11 | EIMS0110 to EIMS0150, EIMS0170 | PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| BR-CMN-12 | SH0040, EIMS0150, AMS0060, LMS0050, SMS0050 | This anchor §6.1 (bulk actions); module documents (planned) | Covered in this anchor |
-| BR-CMN-13 | EIMS0040, EIMS0190, SMS0080; XF-02 | This anchor §5.2; module documents (planned) | Covered in this anchor |
-| BR-CMN-14 | EIMS0040, EIMS0050; XF-09 | This anchor §5.9; PMS-HLD-Part02-M1-EIMS (planned) | Indexed |
-| BR-CMN-15 | AMS0080, SMS0070, SMS0090; XF-03 | This anchor §5.3 | Covered in this anchor |
-| BR-CMN-16 | SMS0010, SMS0040, SMS0120; XF-05 | This anchor §5.5; PMS-HLD-Part02-M4-SMS (planned) | Indexed |
-| BR-CMN-17 | SMS0080; XF-02 | This anchor §5.2 | Covered in this anchor |
-| BR-CMN-18 | All | This anchor §6.1, §6.5 | Covered in this anchor |
-| BR-CMN-19 | ADM0010 | This anchor §6.4 | Covered in this anchor |
-| INT-01 | AMS0060, AMS0090, SMS0080; XF-02 | This anchor §5.2, §6.2, §7.2 | Covered in this anchor |
-| INT-02 | AMS0080, AMS0090, SMS0090; XF-03 | This anchor §5.3, §6.2, §7.2 | Covered in this anchor |
-| INT-03 | EIMS0170; XF-05, XF-08 | This anchor §7.1; PMS-HLD-Part02-M1-EIMS (planned) | Covered in this anchor |
-| INT-04 | EIMS0180; XF-02, XF-05, XF-08 | This anchor §5.8, §7.1 | Covered in this anchor |
-| INT-05 | EIMS0190; XF-02, XF-04 | This anchor §7.1 | Covered in this anchor |
-| INT-06 | AMS0110, LMS0070; XF-06 | This anchor §5.6; PMS-HLD-Part02-M2-AMS (OI-P02-02 settled, D-147) | Covered |
-| INT-07 | SH0020, SH0030, EIMS0200, AMS0130, LMS0090, SMS0120; XF-05 | This anchor §5.5 | Covered in this anchor |
-| INT-08 | UM0010 to UM0050; XF-01, XF-09 | This anchor §5.1, §5.9; PMS-HLD-Part02-M5-SUP (planned, OI-P02-01) | Covered in this anchor, open item |
-| INT-09 | AMS0120, LMS0080; XF-07 | This anchor §5.7 | Covered in this anchor |
-| INT-10 | AMS0050, AMS0080, SMS0110; XF-03 | This anchor §3.2, §5.3 (caller: AMS service, D-122) | Covered in this anchor |
-| JOB-CMN-01 | SMS0100, AMS0100; XF-04 | This anchor §5.4, §7.3 | Covered in this anchor |
-| NFR-01 to NFR-09 | §8 | This anchor §8 | Covered in this anchor |
+| FR-CMN-001 | SH0020 | This anchor §5.5, §6.5 | Designed |
+| FR-CMN-002 | SH0020, EIMS0200, AMS0130, LMS0090, SMS0120 | This anchor §5.5, §6.5; PMS-HLD-Part02-M1-EIMS §3.2.20; PMS-HLD-Part02-M2-AMS §3.2.13; PMS-HLD-Part02-M3-LMS §3.2.9; PMS-HLD-Part02-M4-SMS §3.2.12 | Designed |
+| FR-CMN-003 | SH0020, EIMS0200, AMS0130, LMS0090, SMS0120 | This anchor §5.5, §6.5; PMS-HLD-Part02-M1-EIMS §3.2.20; PMS-HLD-Part02-M2-AMS §3.2.13; PMS-HLD-Part02-M3-LMS §3.2.9; PMS-HLD-Part02-M4-SMS §3.2.12 | Designed |
+| FR-CMN-004 | SH0020, AMS0130 | This anchor §5.5, §6.5; PMS-HLD-Part02-M2-AMS §3.2.13 | Designed |
+| FR-CMN-005 | SH0020, EIMS0200 | This anchor §5.5, §6.5; PMS-HLD-Part02-M1-EIMS §3.2.20 | Designed |
+| FR-CMN-006 | SH0020, EIMS0200, AMS0130, LMS0090, SMS0120 | This anchor §5.5, §6.5; PMS-HLD-Part02-M1-EIMS §3.2.20; PMS-HLD-Part02-M2-AMS §3.2.13; PMS-HLD-Part02-M3-LMS §3.2.9; PMS-HLD-Part02-M4-SMS §3.2.12 | Designed |
+| FR-CMN-007 | SH0020, EIMS0200, SMS0120 | This anchor §5.5, §6.5; PMS-HLD-Part02-M1-EIMS §3.2.20; PMS-HLD-Part02-M4-SMS §3.2.12 | Designed |
+| FR-CMN-008 | SH0020 | This anchor §5.5, §6.5 | Designed |
+| FR-CMN-010 | SH0030, EIMS0200, AMS0130, LMS0090, SMS0120 | This anchor §5.5, §6.5; PMS-HLD-Part02-M1-EIMS §3.2.20; PMS-HLD-Part02-M2-AMS §3.2.13; PMS-HLD-Part02-M3-LMS §3.2.9; PMS-HLD-Part02-M4-SMS §3.2.12 | Designed |
+| FR-CMN-011 | SH0040 | This anchor §5.5, §6.5 | Designed |
+| FR-CMN-012 | SH0040 | This anchor §5.5, §6.5 | Designed |
+| FR-CMN-013 | SH0030 | This anchor §5.5, §6.5 | Designed |
+| FR-CMN-014 | SH0040 | This anchor §5.5, §6.5 | Designed |
+| FR-CMN-015 | SH0010 | This anchor §5.5, §6.5 | Designed |
+| FR-CMN-016 | AUTH0040 | PMS-HLD-Part02-M5-SUP §4.2.7 | Designed |
+| FR-EIMS-001 | EIMS0010 | PMS-HLD-Part02-M1-EIMS §3.2.1 | Designed |
+| FR-EIMS-002 | EIMS0010 | PMS-HLD-Part02-M1-EIMS §3.2.1 | Designed |
+| FR-EIMS-003 | EIMS0010 | PMS-HLD-Part02-M1-EIMS §3.2.1 | Designed |
+| FR-EIMS-004 | EIMS0010 | PMS-HLD-Part02-M1-EIMS §3.2.1 | Designed |
+| FR-EIMS-005 | EIMS0060 | PMS-HLD-Part02-M1-EIMS §3.2.6 | Designed |
+| FR-EIMS-006 | EIMS0010 | PMS-HLD-Part02-M1-EIMS §3.2.1 | Designed |
+| FR-EIMS-010 | EIMS0020 | PMS-HLD-Part02-M1-EIMS §3.2.2 | Designed |
+| FR-EIMS-011 | EIMS0020 | PMS-HLD-Part02-M1-EIMS §3.2.2 | Designed |
+| FR-EIMS-012 | EIMS0040 | PMS-HLD-Part02-M1-EIMS §3.2.4 | Designed |
+| FR-EIMS-013 | EIMS0040 | PMS-HLD-Part02-M1-EIMS §3.2.4 | Designed |
+| FR-EIMS-014 | EIMS0020, EIMS0040 | PMS-HLD-Part02-M1-EIMS §3.2.2, §3.2.4 | Designed |
+| FR-EIMS-015 | EIMS0040 | PMS-HLD-Part02-M1-EIMS §3.2.4 | Designed |
+| FR-EIMS-016 | EIMS0040 | PMS-HLD-Part02-M1-EIMS §3.2.4 | Designed |
+| FR-EIMS-017 | EIMS0040 | PMS-HLD-Part02-M1-EIMS §3.2.4 | Designed |
+| FR-EIMS-018 | EIMS0050 | PMS-HLD-Part02-M1-EIMS §3.2.5 | Designed |
+| FR-EIMS-020 | EIMS0070 | PMS-HLD-Part02-M1-EIMS §3.2.7 | Designed |
+| FR-EIMS-021 | EIMS0080 | PMS-HLD-Part02-M1-EIMS §3.2.8 | Designed |
+| FR-EIMS-022 | EIMS0090 | PMS-HLD-Part02-M1-EIMS §3.2.9 | Designed |
+| FR-EIMS-023 | EIMS0100 | PMS-HLD-Part02-M1-EIMS §3.2.10 | Designed |
+| FR-EIMS-024 | EIMS0090 | PMS-HLD-Part02-M1-EIMS §3.2.9 | Designed |
+| FR-EIMS-025 | EIMS0110 | PMS-HLD-Part02-M1-EIMS §3.2.11 | Designed |
+| FR-EIMS-026 | EIMS0110, EIMS0120 | PMS-HLD-Part02-M1-EIMS §3.2.11, §3.2.12 | Designed |
+| FR-EIMS-027 | EIMS0120, EIMS0130 | PMS-HLD-Part02-M1-EIMS §3.2.12, §3.2.13 | Designed |
+| FR-EIMS-028 | EIMS0150 | PMS-HLD-Part02-M1-EIMS §3.2.15 | Designed |
+| FR-EIMS-030 | EIMS0140 | PMS-HLD-Part02-M1-EIMS §3.2.14 | Designed |
+| FR-EIMS-031 | EIMS0140 | PMS-HLD-Part02-M1-EIMS §3.2.14 | Designed |
+| FR-EIMS-032 | EIMS0140 | PMS-HLD-Part02-M1-EIMS §3.2.14 | Designed |
+| FR-EIMS-033 | EIMS0150, EIMS0160 | PMS-HLD-Part02-M1-EIMS §3.2.15, §3.2.16 | Designed |
+| FR-EIMS-034 | EIMS0140 | PMS-HLD-Part02-M1-EIMS §3.2.14 | Designed |
+| FR-EIMS-035 | EIMS0140 | PMS-HLD-Part02-M1-EIMS §3.2.14 | Designed |
+| FR-EIMS-040 | EIMS0030 | PMS-HLD-Part02-M1-EIMS §3.2.3 | Designed |
+| FR-EIMS-041 | EIMS0030 | PMS-HLD-Part02-M1-EIMS §3.2.3 | Designed |
+| FR-AMS-001 | AMS0010 | PMS-HLD-Part02-M2-AMS §3.2.1 | Designed |
+| FR-AMS-002 | AMS0010 | PMS-HLD-Part02-M2-AMS §3.2.1 | Designed |
+| FR-AMS-003 | AMS0010 | PMS-HLD-Part02-M2-AMS §3.2.1 | Designed |
+| FR-AMS-004 | AMS0010 | PMS-HLD-Part02-M2-AMS §3.2.1 | Designed |
+| FR-AMS-005 | AMS0010 | PMS-HLD-Part02-M2-AMS §3.2.1 | Designed |
+| FR-AMS-006 | AMS0010 | PMS-HLD-Part02-M2-AMS §3.2.1 | Designed |
+| FR-AMS-007 | AMS0010 | PMS-HLD-Part02-M2-AMS §3.2.1 | Designed |
+| FR-AMS-008 | AMS0010 | PMS-HLD-Part02-M2-AMS §3.2.1 | Designed |
+| FR-AMS-010 | AMS0020 | PMS-HLD-Part02-M2-AMS §3.2.2 | Designed |
+| FR-AMS-011 | AMS0020 | PMS-HLD-Part02-M2-AMS §3.2.2 | Designed |
+| FR-AMS-012 | AMS0030 | PMS-HLD-Part02-M2-AMS §3.2.3 | Designed |
+| FR-AMS-013 | AMS0030 | PMS-HLD-Part02-M2-AMS §3.2.3 | Designed |
+| FR-AMS-014 | AMS0020, AMS0030 | PMS-HLD-Part02-M2-AMS §3.2.2, §3.2.3 | Designed |
+| FR-AMS-015 | AMS0020 | PMS-HLD-Part02-M2-AMS §3.2.2 | Designed |
+| FR-AMS-016 | AMS0030 | PMS-HLD-Part02-M2-AMS §3.2.3 | Designed |
+| FR-AMS-017 | AMS0040 | PMS-HLD-Part02-M2-AMS §3.2.4 | Designed |
+| FR-AMS-020 | AMS0050 | PMS-HLD-Part02-M2-AMS §3.2.5 | Designed |
+| FR-AMS-021 | AMS0050 | PMS-HLD-Part02-M2-AMS §3.2.5 | Designed |
+| FR-AMS-022 | AMS0060 | PMS-HLD-Part02-M2-AMS §3.2.6 | Designed |
+| FR-AMS-023 | AMS0070 | PMS-HLD-Part02-M2-AMS §3.2.7 | Designed |
+| FR-AMS-024 | AMS0050 | PMS-HLD-Part02-M2-AMS §3.2.5 | Designed |
+| FR-AMS-025 | AMS0080 | PMS-HLD-Part02-M2-AMS §3.2.8 | Designed |
+| FR-AMS-026 | AMS0050 | PMS-HLD-Part02-M2-AMS §3.2.5 | Designed |
+| FR-AMS-027 | AMS0050 | PMS-HLD-Part02-M2-AMS §3.2.5 | Designed |
+| FR-AMS-030 | AMS0060 | PMS-HLD-Part02-M2-AMS §3.2.6 | Designed |
+| FR-AMS-031 | AMS0080 | PMS-HLD-Part02-M2-AMS §3.2.8 | Designed |
+| FR-AMS-032 | AMS0100 | PMS-HLD-Part02-M2-AMS §3.2.10 | Designed |
+| FR-LMS-001 | LMS0010 | PMS-HLD-Part02-M3-LMS §3.2.1 | Designed |
+| FR-LMS-002 | LMS0010 | PMS-HLD-Part02-M3-LMS §3.2.1 | Designed |
+| FR-LMS-003 | LMS0010 | PMS-HLD-Part02-M3-LMS §3.2.1 | Designed |
+| FR-LMS-004 | LMS0030 | PMS-HLD-Part02-M3-LMS §3.2.3 | Designed |
+| FR-LMS-005 | LMS0030 | PMS-HLD-Part02-M3-LMS §3.2.3 | Designed |
+| FR-LMS-006 | LMS0010 | PMS-HLD-Part02-M3-LMS §3.2.1 | Designed |
+| FR-LMS-007 | LMS0010 | PMS-HLD-Part02-M3-LMS §3.2.1 | Designed |
+| FR-LMS-008 | LMS0010 | PMS-HLD-Part02-M3-LMS §3.2.1 | Designed |
+| FR-LMS-009 | LMS0010 | PMS-HLD-Part02-M3-LMS §3.2.1 | Designed |
+| FR-LMS-010 | LMS0020 | PMS-HLD-Part02-M3-LMS §3.2.2 | Designed |
+| FR-LMS-011 | LMS0020 | PMS-HLD-Part02-M3-LMS §3.2.2 | Designed |
+| FR-LMS-012 | LMS0020 | PMS-HLD-Part02-M3-LMS §3.2.2 | Designed |
+| FR-LMS-013 | LMS0020 | PMS-HLD-Part02-M3-LMS §3.2.2 | Designed |
+| FR-LMS-014 | LMS0020 | PMS-HLD-Part02-M3-LMS §3.2.2 | Designed |
+| FR-LMS-015 | LMS0020 | PMS-HLD-Part02-M3-LMS §3.2.2 | Designed |
+| FR-LMS-016 | LMS0020 | PMS-HLD-Part02-M3-LMS §3.2.2 | Designed |
+| FR-LMS-020 | LMS0040 | PMS-HLD-Part02-M3-LMS §3.2.4 | Designed |
+| FR-LMS-021 | LMS0040 | PMS-HLD-Part02-M3-LMS §3.2.4 | Designed |
+| FR-LMS-022 | LMS0040 | PMS-HLD-Part02-M3-LMS §3.2.4 | Designed |
+| FR-LMS-023 | LMS0050 | PMS-HLD-Part02-M3-LMS §3.2.5 | Designed |
+| FR-LMS-024 | LMS0060 | PMS-HLD-Part02-M3-LMS §3.2.6 | Designed |
+| FR-LMS-025 | LMS0050 | PMS-HLD-Part02-M3-LMS §3.2.5 | Designed |
+| FR-LMS-026 | LMS0040 | PMS-HLD-Part02-M3-LMS §3.2.4 | Designed |
+| FR-LMS-027 | LMS0040 | PMS-HLD-Part02-M3-LMS §3.2.4 | Designed |
+| FR-LMS-028 | LMS0040 | PMS-HLD-Part02-M3-LMS §3.2.4 | Designed |
+| FR-SMS-001 | SMS0010 | PMS-HLD-Part02-M4-SMS §3.2.1 | Designed |
+| FR-SMS-002 | SMS0010 | PMS-HLD-Part02-M4-SMS §3.2.1 | Designed |
+| FR-SMS-003 | SMS0010 | PMS-HLD-Part02-M4-SMS §3.2.1 | Designed |
+| FR-SMS-004 | SMS0010 | PMS-HLD-Part02-M4-SMS §3.2.1 | Designed |
+| FR-SMS-005 | SMS0010 | PMS-HLD-Part02-M4-SMS §3.2.1 | Designed |
+| FR-SMS-006 | SMS0010 | PMS-HLD-Part02-M4-SMS §3.2.1 | Designed |
+| FR-SMS-007 | SMS0020 | PMS-HLD-Part02-M4-SMS §3.2.2 | Designed |
+| FR-SMS-008 | SMS0020 | PMS-HLD-Part02-M4-SMS §3.2.2 | Designed |
+| FR-SMS-009 | SMS0030 | PMS-HLD-Part02-M4-SMS §3.2.3 | Designed |
+| FR-SMS-010 | SMS0030 | PMS-HLD-Part02-M4-SMS §3.2.3 | Designed |
+| FR-SMS-011 | SMS0020, SMS0030 | PMS-HLD-Part02-M4-SMS §3.2.2, §3.2.3 | Designed |
+| FR-SMS-012 | SMS0010 | PMS-HLD-Part02-M4-SMS §3.2.1 | Designed |
+| FR-SMS-013 | SMS0010 | PMS-HLD-Part02-M4-SMS §3.2.1 | Designed |
+| FR-SMS-014 | SMS0010 | PMS-HLD-Part02-M4-SMS §3.2.1 | Designed |
+| FR-SMS-020 | SMS0040 | PMS-HLD-Part02-M4-SMS §3.2.4 | Designed |
+| FR-SMS-021 | SMS0040 | PMS-HLD-Part02-M4-SMS §3.2.4 | Designed |
+| FR-SMS-022 | SMS0050 | PMS-HLD-Part02-M4-SMS §3.2.5 | Designed |
+| FR-SMS-023 | SMS0040 | PMS-HLD-Part02-M4-SMS §3.2.4 | Designed |
+| FR-SMS-024 | SMS0050 | PMS-HLD-Part02-M4-SMS §3.2.5 | Designed |
+| FR-SMS-025 | SMS0060 | PMS-HLD-Part02-M4-SMS §3.2.6 | Designed |
+| FR-SMS-026 | SMS0070 | PMS-HLD-Part02-M4-SMS §3.2.7 | Designed |
+| FR-SMS-027 | SMS0040 | PMS-HLD-Part02-M4-SMS §3.2.4 | Designed |
+| FR-SMS-028 | SMS0040 | PMS-HLD-Part02-M4-SMS §3.2.4 | Designed |
+| FR-SMS-029 | SMS0040 | PMS-HLD-Part02-M4-SMS §3.2.4 | Designed |
+| FR-SMS-040 | SMS0080 | PMS-HLD-Part02-M4-SMS §3.2.8 | Designed |
+| FR-SMS-041 | SMS0080 | PMS-HLD-Part02-M4-SMS §3.2.8 | Designed |
+| FR-SMS-042 | SMS0090 | PMS-HLD-Part02-M4-SMS §3.2.9 | Designed |
+| FR-SMS-043 | SMS0100 | PMS-HLD-Part02-M4-SMS §3.2.10 | Designed |
+| FR-SMS-044 | SMS0100 | PMS-HLD-Part02-M4-SMS §3.2.10 | Designed |
+| FR-SMS-045 | SMS0100 | PMS-HLD-Part02-M4-SMS §3.2.10 | Designed |
+| FR-SMS-046 | SMS0110 | PMS-HLD-Part02-M4-SMS §3.2.11 | Designed |
+| FR-UM-001 | UM0010 | PMS-HLD-Part02-M5-SUP §4.1.1 | Designed |
+| FR-UM-002 | UM0010 | PMS-HLD-Part02-M5-SUP §4.1.1 | Designed |
+| FR-UM-003 | UM0040 | PMS-HLD-Part02-M5-SUP §4.1.4 | Designed |
+| FR-UM-004 | UM0020 | PMS-HLD-Part02-M5-SUP §4.1.2 | Designed |
+| FR-UM-005 | UM0020 | PMS-HLD-Part02-M5-SUP §4.1.2 | Designed |
+| FR-UM-006 | UM0030 | PMS-HLD-Part02-M5-SUP §4.1.3 | Designed |
+| FR-UM-007 | UM0040 | PMS-HLD-Part02-M5-SUP §4.1.4 | Designed |
+| FR-UM-010 | UM0050 | PMS-HLD-Part02-M5-SUP §4.1.5 | Designed |
+| FR-UM-011 | UM0050 | PMS-HLD-Part02-M5-SUP §4.1.5 | Designed |
+| FR-UM-012 | SH0010 | This anchor §5.5, §6.5 | Designed |
+| FR-UM-013 | UM0060 | PMS-HLD-Part02-M5-SUP §4.1.6 | Designed |
+| FR-UM-014 | UM0060 | PMS-HLD-Part02-M5-SUP §4.1.6 | Designed |
+| FR-UM-015 | UM0070 | PMS-HLD-Part02-M5-SUP §4.1.7 | Designed |
+| FR-AUTH-001 | AUTH0010 | PMS-HLD-Part02-M5-SUP §4.2.4 | Designed |
+| FR-AUTH-002 | AUTH0010 | PMS-HLD-Part02-M5-SUP §4.2.4 | Designed |
+| FR-AUTH-003 | AUTH0010 | PMS-HLD-Part02-M5-SUP §4.2.4 | Designed |
+| FR-AUTH-004 | AUTH0010 | PMS-HLD-Part02-M5-SUP §4.2.4 | Designed |
+| FR-AUTH-005 | AUTH0010 | PMS-HLD-Part02-M5-SUP §4.2.4 | Designed |
+| FR-AUTH-006 | AUTH0010, AUTH0020 | PMS-HLD-Part02-M5-SUP §4.2.4, §4.2.5 | Designed |
+| FR-AUTH-007 | AUTH0010 | PMS-HLD-Part02-M5-SUP §4.2.4 | Designed |
+| FR-AUTH-008 | AUTH0010 | PMS-HLD-Part02-M5-SUP §4.2.4 | Designed |
+| FR-AUTH-010 | AUTH0020 | PMS-HLD-Part02-M5-SUP §4.2.5 | Designed |
+| FR-AUTH-011 | AUTH0030 | PMS-HLD-Part02-M5-SUP §4.2.6 | Designed |
+| FR-AUTH-012 | AUTH0020, AUTH0030 | PMS-HLD-Part02-M5-SUP §4.2.5, §4.2.6 | Designed |
+| FR-AUTH-013 | AUTH0020 | PMS-HLD-Part02-M5-SUP §4.2.5 | Designed |
+| FR-AUTH-014 | AUTH0010 | PMS-HLD-Part02-M5-SUP §4.2.4 | Designed |
+| FR-AUTH-015 | AUTH0020, AUTH0030 | PMS-HLD-Part02-M5-SUP §4.2.5, §4.2.6 | Designed |
+| FR-AUTH-020 | AUTH0040 | PMS-HLD-Part02-M5-SUP §4.2.7 | Designed |
+| FR-AUTH-021 | AUTH0040 | PMS-HLD-Part02-M5-SUP §4.2.7 | Designed |
+| FR-AUTH-022 | AUTH0030 | PMS-HLD-Part02-M5-SUP §4.2.6 | Designed |
+| FR-AUTH-023 | AUTH0050 | PMS-HLD-Part02-M5-SUP §4.2.8 | Designed |
+| FR-AUTH-024 | SH0010 | This anchor §5.5, §6.5 | Designed |
+| FR-AUTH-030 | AUTH0060 | PMS-HLD-Part02-M5-SUP §4.2.9 | Designed |
+| FR-ADM-101 | ADM0010 | PMS-HLD-Part02-M5-SUP §3.1.1 | Designed |
+| FR-ADM-102 | ADM0010 | PMS-HLD-Part02-M5-SUP §3.1.1 | Designed |
+| FR-ADM-103 | ADM0010 | PMS-HLD-Part02-M5-SUP §3.1.1 | Designed |
+| FR-ADM-104 | ADM0010 | PMS-HLD-Part02-M5-SUP §3.1.1 | Designed |
+| FR-ADM-105 | ADM0020 | PMS-HLD-Part02-M5-SUP §3.1.2 | Designed |
+| FR-ADM-111 | ADM0030 | PMS-HLD-Part02-M5-SUP §3.1.3 | Designed |
+| FR-ADM-112 | ADM0030 | PMS-HLD-Part02-M5-SUP §3.1.3 | Designed |
+| FR-ADM-113 | ADM0040 | PMS-HLD-Part02-M5-SUP §3.1.4 | Designed |
+| FR-ADM-114 | ADM0050 | PMS-HLD-Part02-M5-SUP §3.1.5 | Designed |
+| FR-ADM-115 | ADM0030 | PMS-HLD-Part02-M5-SUP §3.1.3 | Designed |
+| FR-ADM-116 | ADM0030 | PMS-HLD-Part02-M5-SUP §3.1.3 | Designed |
+| FR-ADM-117 | ADM0060 | PMS-HLD-Part02-M5-SUP §3.1.6 | Designed |
+| BR-CMN-01 | EIMS0180; XF-08 | this anchor §5.8; PMS-HLD-Part02-M1-EIMS §3.2.18 | Designed |
+| BR-CMN-02 | All decision functions; XF-08 | PMS-HLD-Part03 anchor §2.4, §2.5 | Designed |
+| BR-CMN-03 | EIMS0160, AMS0070, AMS0080, LMS0060, SMS0060 | This anchor §6.5 (remarks dialog); PMS-HLD-Part02-M1-EIMS §3.2.16; PMS-HLD-Part02-M2-AMS §3.2.7, §3.2.8; PMS-HLD-Part02-M3-LMS §3.2.6; PMS-HLD-Part02-M4-SMS §3.2.6 | Designed |
+| BR-CMN-04 | EIMS0090, EIMS0120, AMS0030, LMS0020 | PMS-HLD-Part02-M1-EIMS §3.2.9, §3.2.12; PMS-HLD-Part02-M2-AMS §3.2.3; PMS-HLD-Part02-M3-LMS §3.2.2 | Designed |
+| BR-CMN-05 | EIMS0110 to EIMS0150, AMS0080 | PMS-HLD-Part02-M1-EIMS §3.2.11, §3.2.12, §3.2.13, §3.2.14, §3.2.15; PMS-HLD-Part02-M2-AMS §3.2.8 | Designed |
+| BR-CMN-06 | EIMS0050, UM0040; XF-09 | This anchor §5.9, §6.1 (no DELETE); PMS-HLD-Part02-M1-EIMS §3.2.5; PMS-HLD-Part02-M5-SUP §4.1.4 | Designed |
+| BR-CMN-07 | ADM0010 | This anchor §6.4; PMS-HLD-Part03 anchor §2.4, §2.5; PMS-HLD-Part02-M5-SUP §3.1.1 | Designed |
+| BR-CMN-08 | EIMS0180, UM0060; XF-02 | This anchor §5.2; PMS-HLD-Part02-M1-EIMS §3.2.18; PMS-HLD-Part02-M5-SUP §4.1.6 | Designed |
+| BR-CMN-09 | AMS0030, LMS0020, EIMS0170 | PMS-HLD-Part02-M2-AMS §3.2.3; PMS-HLD-Part02-M3-LMS §3.2.2; PMS-HLD-Part02-M1-EIMS §3.2.17 | Designed |
+| BR-CMN-10 | AMS0020, AMS0030, AMS0110, LMS0020, LMS0070; XF-06 | This anchor §5.6; PMS-HLD-Part02-M2-AMS §3.2.2, §3.2.3, §3.2.11 (OI-P02-02 settled, D-147); PMS-HLD-Part02-M3-LMS §3.2.2, §3.2.7 | Designed |
+| BR-CMN-11 | EIMS0110 to EIMS0150, EIMS0170 | PMS-HLD-Part02-M1-EIMS §3.2.11, §3.2.12, §3.2.13, §3.2.14, §3.2.15, §3.2.17 | Designed |
+| BR-CMN-12 | SH0040, EIMS0150, AMS0060, LMS0050, SMS0050 | This anchor §6.1 (bulk actions); PMS-HLD-Part02-M1-EIMS §3.2.15; PMS-HLD-Part02-M2-AMS §3.2.6; PMS-HLD-Part02-M3-LMS §3.2.5; PMS-HLD-Part02-M4-SMS §3.2.5 | Designed |
+| BR-CMN-13 | EIMS0040, EIMS0190, SMS0080; XF-02 | This anchor §5.2; PMS-HLD-Part02-M1-EIMS §3.2.4, §3.2.19; PMS-HLD-Part02-M4-SMS §3.2.8 | Designed |
+| BR-CMN-14 | EIMS0040, EIMS0050; XF-09 | This anchor §5.9; PMS-HLD-Part02-M1-EIMS §3.2.4, §3.2.5 | Designed |
+| BR-CMN-15 | AMS0080, SMS0070, SMS0090; XF-03 | This anchor §5.3; PMS-HLD-Part02-M2-AMS §3.2.8; PMS-HLD-Part02-M4-SMS §3.2.7, §3.2.9 | Designed |
+| BR-CMN-16 | SMS0010, SMS0040, SMS0120; XF-05 | This anchor §5.5; PMS-HLD-Part02-M4-SMS §3.2.1, §3.2.4, §3.2.12 | Designed |
+| BR-CMN-17 | SMS0080; XF-02 | This anchor §5.2; PMS-HLD-Part02-M4-SMS §3.2.8 | Designed |
+| BR-CMN-18 | All | This anchor §6.1, §6.5 | Designed |
+| BR-CMN-19 | ADM0010 | This anchor §6.4; PMS-HLD-Part02-M5-SUP §3.1.1 | Designed |
+| INT-01 | AMS0060, AMS0090, SMS0080; XF-02 | This anchor §5.2, §6.2, §7.2; PMS-HLD-Part02-M2-AMS §3.2.6, §3.2.9; PMS-HLD-Part02-M4-SMS §3.2.8 | Designed |
+| INT-02 | AMS0080, AMS0090, SMS0090; XF-03 | This anchor §5.3, §6.2, §7.2; PMS-HLD-Part02-M2-AMS §3.2.8, §3.2.9; PMS-HLD-Part02-M4-SMS §3.2.9 | Designed |
+| INT-03 | EIMS0170; XF-05, XF-08 | This anchor §7.1; PMS-HLD-Part02-M1-EIMS §3.2.17 | Designed |
+| INT-04 | EIMS0180; XF-02, XF-05, XF-08 | This anchor §5.8, §7.1; PMS-HLD-Part02-M1-EIMS §3.2.18 | Designed |
+| INT-05 | EIMS0190; XF-02, XF-04 | This anchor §7.1; PMS-HLD-Part02-M1-EIMS §3.2.19 | Designed |
+| INT-06 | AMS0110, LMS0070; XF-06 | This anchor §5.6; PMS-HLD-Part02-M2-AMS §3.2.11 (OI-P02-02 settled, D-147); PMS-HLD-Part02-M3-LMS §3.2.7 | Designed |
+| INT-07 | SH0020, SH0030, EIMS0200, AMS0130, LMS0090, SMS0120; XF-05 | This anchor §5.5; PMS-HLD-Part02-M1-EIMS §3.2.20; PMS-HLD-Part02-M2-AMS §3.2.13; PMS-HLD-Part02-M3-LMS §3.2.9; PMS-HLD-Part02-M4-SMS §3.2.12 | Designed |
+| INT-08 | UM0010 to UM0050; XF-01, XF-09 | This anchor §5.1, §5.9; PMS-HLD-Part02-M5-SUP §4.1.1, §4.1.2, §4.1.3, §4.1.4, §4.1.5 | Designed; OI-P02-01 closed (D-191) |
+| INT-09 | AMS0120, LMS0080; XF-07 | This anchor §5.7; PMS-HLD-Part02-M2-AMS §3.2.12; PMS-HLD-Part02-M3-LMS §3.2.8 | Designed |
+| INT-10 | AMS0050, AMS0080, SMS0110; XF-03 | This anchor §3.2, §5.3 (caller: AMS service, D-122); PMS-HLD-Part02-M2-AMS §3.2.5, §3.2.8; PMS-HLD-Part02-M4-SMS §3.2.11 | Designed |
+| JOB-CMN-01 | SMS0100, AMS0100; XF-04 | This anchor §5.4, §7.3; PMS-HLD-Part02-M4-SMS §3.2.10; PMS-HLD-Part02-M2-AMS §3.2.10 | Designed |
+| NFR-01 to NFR-09 | §8 | This anchor §8 | Designed |
 
 ## 10. Appendix
 
@@ -1100,8 +1119,8 @@ Not in the template; records how this anchor settled the items handed over.
 | OI-P01a-03 Shared design system | Part01a §7 | Closed (D-122, D-124): style tokens and common components in §6.5; detail rules in docs/04-standards/frontend-and-ux (planned) |
 | OI-P01a-07 Dead-letter replay | Part01a §7 | Stays with docs/04-standards/api-and-integration (D-122); §6.2 sets only the design rule |
 | OI-P01a-11 Version scheme | Part01a §7 | Stays with docs/04-standards/api-and-integration; §6.1 fixes only the version form in the path (D-122) |
-| OI-P01a-08 Threat-modelling method | Part01a §7 | Unchanged; due before the module Part02 documents |
-| INT-10 caller | Part01 §8.2 row 11 | AMS service (D-122) – §3.2, XF-03; Part01 row 11 to be aligned at the set consistency check |
+| OI-P01a-08 Threat-modelling method | Part01a §7 | Closed (D-130): STRIDE at the trust boundaries TB-1 to TB-5, defined in PMS-HLD-Part02-M1-EIMS §2 and widened for SUP in PMS-HLD-Part02-M5-SUP §2 (D-191) |
+| INT-10 caller | Part01 §8.2 row 11 | AMS service (D-122) – §3.2, XF-03; Part01 §8.2 row 11 aligned at the set consistency check (D-195) |
 | Standard error body and common error catalogue | Part01 §8.2 row 12, §10.3 | §6.3 (D-124) |
 | Event envelope and schema | ADR-006 follow-up | §6.2 envelope and payload (D-124); schemas in contracts/events with PMS-HLD-Part02-M2-AMS |
 | Competing consumers on the SMS subscription | Part01a AP-CP-11 | §6.2 (D-124) |

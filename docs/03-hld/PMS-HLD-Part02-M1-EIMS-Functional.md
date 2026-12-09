@@ -23,6 +23,7 @@ Date: November 2026
 | 1.0 | 0.9 | 23-Nov-2026 | Rajesh Verma | §3.2.17 to §3.2.20 EIMS0170 to EIMS0200 drafted: API-EIMS-22 to 28 for other modules and the shell (INT-03, 04, 05, 07), scope by token type, approvees list, dashboard card and approval items; all 20 functions drafted (D-138) |
 | 1.0 | 0.10 | 23-Nov-2026 | Rajesh Verma | §4 (NFR summary, API inventory API-EIMS-01 to 28, no events or jobs, error catalogue) and §5 (future scope, open items OI-P02M1-01 to 03, items brought forward (a) to (d)) drafted; all sections drafted (D-139) |
 | 1.0 | 0.11 | 24-Nov-2026 | Rajesh Verma | Correction found while modelling the data: §3.1.3 role note aligned with the role copy on EMPLOYEE (D-131) (D-141) |
+| 1.0 | 0.12 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): forward references to the written documents and current revisions; §2 note on the TB-1 and TB-4 extension for SUP (D-191); EIMS0040 INT-09 API ids API-AMS-13, API-LMS-10; EIMS0170 design note 4 no in-memory copies (D-147); EIMS0190 and API-EIMS-26 purpose include the caller's own rate on My salary (D-174); §5.3 (d) OI-P02-02 settled (D-147) |
 
 ### 1.2 Review and approval
 
@@ -40,9 +41,9 @@ This document describes the high-level solution approach for each system functio
 Reading rules:
 
 - Conventions of the Part02 anchor §2 apply: function ids `EIMS0010` to `EIMS0200` in steps of 10 (anchor §4); API references `[API-EIMS-nn : METHOD /api/eims/v1/<resource> (Purpose : …)]`, rolled up in §4.2; business statuses stay in PMS-BRD-M1-EIMS §6; the design is technology-neutral and names the identity provider, gateway and broker by role.
-- Requirements, rules and screen behaviour are referenced by their BRD and UX ids (FR-EIMS, VR-EIMS, BR-EIMS, BR-CMN, SCR-EIMS, UJ-EIMS) and not restated. Column definitions belong to PMS-HLD-Part03-M1-EIMS-Datamodel (planned); this document names entities and the rules of the Part03 anchor, not columns.
+- Requirements, rules and screen behaviour are referenced by their BRD and UX ids (FR-EIMS, VR-EIMS, BR-EIMS, BR-CMN, SCR-EIMS, UJ-EIMS) and not restated. Column definitions belong to PMS-HLD-Part03-M1-EIMS-Datamodel; this document names entities and the rules of the Part03 anchor, not columns.
 - Cross-module flows XF-01, XF-07, XF-08 and XF-09 stay in the Part02 anchor §5; the function chapters here design only the EIMS steps of each flow.
-- The identity-provider side of an account change (UM0010 to UM0050) is designed in PMS-HLD-Part02-M5-SUP (planned); here it is a call to that function. The order of the identity-provider call and the EIMS commit, retry of a half-done onboarding and recovery (OI-P02-01) are settled in this document, with EIMS0020 and EIMS0040 to EIMS0060, because EIMS owns the transaction and the Employee Id counter (Part03 anchor §2.3); PMS-HLD-Part02-M5-SUP references them.
+- The identity-provider side of an account change (UM0010 to UM0050) is designed in PMS-HLD-Part02-M5-SUP; here it is a call to that function. The order of the identity-provider call and the EIMS commit, retry of a half-done onboarding and recovery (OI-P02-01) are settled in this document, with EIMS0020 and EIMS0040 to EIMS0060, because EIMS owns the transaction and the Employee Id counter (Part03 anchor §2.3); PMS-HLD-Part02-M5-SUP references them.
 - Design status per function: Not started until its chapter is drafted, then Draft, In review, Approved or Deferred (D-123).
 - Notifications: none in the POC (C-05, NM is Phase 2). Each function's §3.2.n.5.9 shows "None (C-05)" with its audit and activity-log entries; in-app items (BRD §10) are dashboard and inbox items supplied by EIMS0200.
 - Every diagram keeps a text-version table.
@@ -56,6 +57,8 @@ Reading rules:
 | TB-3 | Other service or shell → EIMS, and EIMS → AMS / LMS | S (caller not the service it claims), E (internal API reached from the browser), I (more data than the caller needs) | Service token or relayed user token, network policies per service pair (Part01 §9.9, D-111); `/internal/` APIs never routed by the gateway (anchor §6.1); responses limited to the fields of the integration (INT-03 to 05, 07, 09) |
 | TB-4 | EIMS → identity provider (INT-08) | S (misuse of the admin API), T / R (account change without a record), I (temporary password exposed) | Separate service client with client credentials limited to user management – create, update role, reset credential, disable, end sessions (Part01 §9.2, ADR-003); account changes audited by EIMS and recorded as security events (anchor §6.4, AUTH0060); password never stored or logged (FR-ADM-104, NFR-EIMS-02) |
 | TB-5 | EIMS service → eims database | T (change outside the application), R (change without audit), I (data at rest) | Database per service with its own credentials (Part03 anchor §2.2); audit entry in the same transaction, insert-and-select-only grant (Part03 anchor §2.5); encrypted storage and backups (Part03 anchor §6) |
+
+TB-1 and TB-4 are widened for the supporting functions in PMS-HLD-Part02-M5-SUP §2 (D-191): TB-1 also covers the identity-provider pages, TB-4 also the gateway's OIDC traffic to the identity provider.
 
 ### 2.1 Reference documents
 
@@ -71,12 +74,12 @@ Reading rules:
 
 | # | Document | Purpose |
 | --- | --- | --- |
-| 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.9 | Overall architecture and design: integration catalogue §8.2, resilience defaults §8.5, authorization §9.7 to §9.9, log record §10.3, flow reference §10.5, masking §10.8, load tests §14, OWASP mapping §16.2, NFR realization §16.3 |
-| 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.7 | Principles and patterns catalogue (AP-SEC-16 threat modelling); ADR register |
-| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.5 | Function index §4, cross-module flows XF-01, XF-07 to XF-09 (§5), API, error, audit and frontend conventions (§6), roll-up inventories (§7) |
-| 4 | PMS-HLD-Part02-M2-AMS, M3-LMS, M4-SMS-Functional (planned) | Callers of the EIMS APIs; providers of INT-09 (AMS0120, LMS0080) |
-| 5 | PMS-HLD-Part02-M5-SUP-Functional (planned) | UM0010 to UM0060, AUTH, ADM0010 to ADM0060 called by EIMS functions |
-| 6 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.4 and PMS-HLD-Part03-M1-EIMS-Datamodel (planned) | Data model: eims ownership, conventions, common columns, common audit entry; EIMS entity definitions |
+| 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.10 | Overall architecture and design: integration catalogue §8.2, resilience defaults §8.5, authorization §9.7 to §9.9, log record §10.3, flow reference §10.5, masking §10.8, load tests §14, OWASP mapping §16.2, NFR realization §16.3 |
+| 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.9 | Principles and patterns catalogue (AP-SEC-16 threat modelling); ADR register |
+| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.11 | Function index §4, cross-module flows XF-01, XF-07 to XF-09 (§5), API, error, audit and frontend conventions (§6), roll-up inventories (§7) |
+| 4 | PMS-HLD-Part02-M2-AMS-Functional v1.0 rev 0.12, M3-LMS-Functional rev 0.9, M4-SMS-Functional rev 0.11 | Callers of the EIMS APIs; providers of INT-09 (AMS0120, LMS0080) |
+| 5 | PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.7 | UM0010 to UM0060, AUTH, ADM0010 to ADM0060 called by EIMS functions |
+| 6 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.11 and PMS-HLD-Part03-M1-EIMS-Datamodel | Data model: eims ownership, conventions, common columns, common audit entry; EIMS entity definitions |
 | 7 | API contract `contracts/openapi/eims-v1.yaml` (planned) | OpenAPI 3 contract of the EIMS APIs |
 
 ## 3. Module: Employee Information Management System
@@ -147,7 +150,7 @@ flowchart TD
 
 #### 3.1.3 High-level ER diagram
 
-Entity level only; full definitions in PMS-HLD-Part03-M1-EIMS-Datamodel (planned).
+Entity level only; full definitions in PMS-HLD-Part03-M1-EIMS-Datamodel.
 
 ```mermaid
 flowchart LR
@@ -297,8 +300,8 @@ The [View the employee directory] function lets users work with the following se
 ###### 3.2.1.5.2 Design notes
 
 1. **One endpoint for both roles (D-131).** Admin and Manager use the same API; the service applies the data scope in the query – Admin: all employees; Manager: `Manager Id = token Employee Id` – so out-of-scope rows are never read (Part01 §9.7). For a manager the response leaves the manager and hourly wage rate fields out (not empty values), so the rate never leaves the service (BR-EIMS-10).
-2. **Role mirror (D-131).** The role chip needs each employee's role. The identity provider holds the role and stays the authority for sign-in and the token role claim (BR-EIMS-09, ADR-003); EIMS keeps a copy of the role on EMPLOYEE, written only by EIMS0020 (with UM0010) and EIMS0040 (with UM0050) in the order settled in those chapters (OI-P02-01). The copy is not part of profile approval. The directory, the manager list (VR-EIMS-05, FR-EIMS-014) and the role-change rule (BR-EIMS-06) read the copy and need no identity-provider call. Column in PMS-HLD-Part03-M1-EIMS-Datamodel (planned).
-3. **Search and sort.** "Contains" matching over about 100 to 200 rows (BRD §13, Part01 §14.5) needs no special index in the POC; the index plan is in PMS-HLD-Part03-M1-EIMS-Datamodel (planned). Sort by `name` orders by first name, then last name; Employee Id is always the final sort key, so pages are stable.
+2. **Role mirror (D-131).** The role chip needs each employee's role. The identity provider holds the role and stays the authority for sign-in and the token role claim (BR-EIMS-09, ADR-003); EIMS keeps a copy of the role on EMPLOYEE, written only by EIMS0020 (with UM0010) and EIMS0040 (with UM0050) in the order settled in those chapters (OI-P02-01). The copy is not part of profile approval. The directory, the manager list (VR-EIMS-05, FR-EIMS-014) and the role-change rule (BR-EIMS-06) read the copy and need no identity-provider call. Column in PMS-HLD-Part03-M1-EIMS-Datamodel.
+3. **Search and sort.** "Contains" matching over about 100 to 200 rows (BRD §13, Part01 §14.5) needs no special index in the POC; the index plan is in PMS-HLD-Part03-M1-EIMS-Datamodel. Sort by `name` orders by first name, then last name; Employee Id is always the final sort key, so pages are stable.
 4. **No caching.** Every call reads the database; nothing is kept in memory between requests (§3.1.1). The list carries no record version: the list is read only, and each action loads its record with its version.
 5. **Admin account.** The PMS Administrator is an identity-provider account without an EMPLOYEE record (BR-EIMS-08, FR-UM-004), so no filter is needed to keep it out.
 
@@ -911,7 +914,7 @@ sequenceDiagram
 | Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
 | --- | --- | --- | --- | --- |
 | 1 | Sync call | Frontend → EIMS (gateway) | API-EIMS-04 | Version check in the local transaction |
-| 2 | Sync call (parallel, read only) | EIMS → AMS, EIMS → LMS (service token) | AMS0120, LMS0080 (INT-09) – API ids in PMS-HLD-Part02-M2-AMS and M3-LMS (planned) | Before the transaction; check-then-act, OI-P02-02 |
+| 2 | Sync call (parallel, read only) | EIMS → AMS, EIMS → LMS (service token) | AMS0120, LMS0080 (INT-09) – API-AMS-13, API-LMS-10 | Before the transaction; check-then-act, OI-P02-02 |
 | 3 | Sync call (role change only) | EIMS → identity provider (`eims-admin` client) | UM0050 (INT-08) | Inside the local transaction, commit after success (D-133) |
 | 4 | Internal | EIMS → eims database | – | Commit or rollback |
 
@@ -1020,7 +1023,7 @@ No in-memory copy of other services' data: the INT-09 answers are used for this 
 
 ##### 3.2.4.6 Notes, issues & assumptions
 
-1. Note: the INT-09 APIs of AMS0120 and LMS0080 return the dates and types of records before a given date for one Employee Id; their ids and contracts are designed in PMS-HLD-Part02-M2-AMS and M3-LMS (planned).
+1. Note: the INT-09 APIs of AMS0120 and LMS0080 return the dates and types of records before a given date for one Employee Id; their ids are API-AMS-13 (PMS-HLD-Part02-M2-AMS §3.2.12) and API-LMS-10 (PMS-HLD-Part02-M3-LMS §3.2.8).
 2. Note: OI-P02-02 (check-then-act of the joining-date check) is referenced, not decided (design note 7).
 3. Q: inactive employees read only (D-133) is a design choice where the BRD is silent; open item OI-P02M1-02 to confirm it in the BRD at the set consistency check.
 
@@ -2946,7 +2949,7 @@ The [Provide employee details to other modules] function offers two reads:
 1. **Normal resources (D-138).** Users reach these data through other services, so the APIs are normal resources under `/api/eims/v1` (anchor §6.1), called with the relayed user token or a service token; they are not offered on any screen.
 2. **Scope by token (D-138).** With a user token the caller's data scope applies (Part01 §9.7): own record; a manager's direct reports (active and inactive, so waiting items of an inactive report stay visible, BR-CMN-06); the Admin all employees (D-58). With a service token any employee, INT-03 fields only.
 3. **Approved values only.** EMPLOYEE always holds the approved profile (or the first profile not yet approved); requested values of an open change request are never returned (BR-CMN-11, D-130). The profile status lets AMS and LMS enforce BR-CMN-09.
-4. **Fresh reads, short copies in the caller.** EIMS reads the database on every call. Callers may keep short-lived in-memory copies; their lifetime is OI-P03-03, owned by PMS-HLD-Part02-M2-AMS (Part03 anchor §5). EIMS itself keeps no copy.
+4. **Fresh reads, no copies.** EIMS reads the database on every call and keeps no copy; callers keep no in-memory copies either and call EIMS on every request, one batched call per request (OI-P03-03 settled, D-147).
 5. **Resilience.** Callers use the Part01 §8.5 defaults (timeout 2 s, two retries for reads, circuit breaker); if EIMS is unavailable, the caller's view or action fails with the flow reference (XF-08) rather than using an old reporting line.
 
 ###### 3.2.17.5.3 Sequence & orchestration
@@ -3079,7 +3082,7 @@ EIMS tells other modules who decides an employee's records now: the employee's m
 | UX | – (used by SCR-SH-04 and the team views) |
 | Decisions | D-58, D-104, D-123, D-138 |
 | Related functions – depends on | UM0060, ADM0030, ADM0040 |
-| Related functions – used by | AMS0030, AMS0050 to AMS0080, LMS0020, LMS0040 to LMS0060, SMS0040 to SMS0070, AMS0130, LMS0090, SMS0120 (planned); XF-02, XF-05, XF-08; within EIMS the same rule serves EIMS0070, EIMS0090, EIMS0120, EIMS0140 to EIMS0160, EIMS0200 |
+| Related functions – used by | AMS0030, AMS0050 to AMS0080, LMS0020, LMS0040 to LMS0060, SMS0040 to SMS0070, AMS0130, LMS0090, SMS0120; XF-02, XF-05, XF-08; within EIMS the same rule serves EIMS0070, EIMS0090, EIMS0120, EIMS0140 to EIMS0160, EIMS0200 |
 
 ##### 3.2.18.4 Navigation & prototype reference
 
@@ -3177,18 +3180,18 @@ Read only; safe to retry.
 
 ##### 3.2.18.6 Notes, issues & assumptions
 
-1. Note: the deciding modules re-check the approver at decision time against API-EIMS-25 or API-EIMS-24 (XF-08 step 4); their designs are in the module documents (planned).
+1. Note: the deciding modules re-check the approver at decision time against API-EIMS-25 or API-EIMS-24 (XF-08 step 4); their designs are in the module documents.
 
 #### 3.2.19 EIMS0190 – Provide the current hourly wage rate (Module: EIMS, Approved)
 
 ##### 3.2.19.1 Purpose, trigger and conditions
 
-EIMS gives SMS the employee's current hourly wage rate when a salary record is generated; SMS copies it into the record (INT-05, BR-CMN-13).
+EIMS gives SMS the employee's current hourly wage rate when a salary record is generated; SMS copies it into the record (INT-05, BR-CMN-13). SMS also reads it for the caller's own current rate on My salary (SMS0010, D-174), with the Employee Id taken from the caller's token.
 
 | Item | Detail |
 | --- | --- |
 | Delivery phase | POC |
-| Trigger | SMS0080 processing an attendance-approved event; SMS0100 nightly reconciliation creating a missing record (XF-02, XF-04) |
+| Trigger | SMS0080 processing an attendance-approved event; SMS0100 nightly reconciliation creating a missing record (XF-02, XF-04); SMS0010 showing the caller's own current rate (D-174) |
 | Pre-conditions | SMS service token |
 | Post-conditions | None – read only |
 
@@ -3209,7 +3212,7 @@ EIMS gives SMS the employee's current hourly wage rate when a salary record is g
 | UX | – |
 | Decisions | D-05, D-71, D-124, D-138 |
 | Related functions – depends on | ADM0030, ADM0040 |
-| Related functions – used by | SMS0080, SMS0100 (planned); XF-02, XF-04 |
+| Related functions – used by | SMS0080, SMS0100, SMS0010 (own rate, D-174); XF-02, XF-04 |
 
 ##### 3.2.19.4 Navigation & prototype reference
 
@@ -3228,7 +3231,7 @@ The [Provide the current hourly wage rate] function offers one read:
 **Current rate of one employee**
 
 1. Returns the Employee Id and the current hourly wage rate (decimal string, 2 decimals, INR).
-2. [API-EIMS-26 : GET /api/eims/v1/internal/employees/{employeeId}/hourly-wage-rate (Purpose : current hourly wage rate for salary generation)]
+2. [API-EIMS-26 : GET /api/eims/v1/internal/employees/{employeeId}/hourly-wage-rate (Purpose : current hourly wage rate for salary generation and the caller's own rate on My salary)]
 3. DB entity: [EMPLOYEE]
 4. Returned for inactive employees too: attendance approved before a deactivation still gets its salary record.
 
@@ -3534,7 +3537,7 @@ Roll-up of the per-function API tables (§3.2.n.5.5); the API id is the key. Bas
 | API-EIMS-23 | Employee details list (INT-03) | Up to 100 employees | GET /employee-details | employeeIds | As API-EIMS-22 | Yes (read) | EIMS0170 |
 | API-EIMS-24 | Approver of an employee (INT-04) | Current approver | GET /employees/{employeeId}/approver | – | As API-EIMS-22 | Yes (read) | EIMS0180 |
 | API-EIMS-25 | My approvees (INT-04) | Employees the caller decides | GET /my-approvees | – | User token relayed | Yes (read) | EIMS0180 |
-| API-EIMS-26 | Current hourly wage rate (INT-05) | Rate for salary generation | GET /internal/employees/{employeeId}/hourly-wage-rate | – | Service token (SMS) | Yes (read) | EIMS0190 |
+| API-EIMS-26 | Current hourly wage rate (INT-05) | Rate for salary generation (SMS0080, SMS0100) and the caller's own rate on My salary (SMS0010, D-174) | GET /internal/employees/{employeeId}/hourly-wage-rate | – | Service token (SMS) | Yes (read) | EIMS0190 |
 | API-EIMS-27 | EIMS dashboard card (INT-07) | Role-shaped EIMS card | GET /dashboard-card | – | Employee, Manager, Admin | Yes (read) | EIMS0200 |
 | API-EIMS-28 | EIMS approval items (INT-07) | Waiting items, paged | GET /approval-items | page, size | Manager, Admin | Yes (read) | EIMS0200 |
 
@@ -3618,4 +3621,4 @@ Not in the template; records how this document settled the items handed over by 
 | (a) OI-P01a-08 Threat-modelling method | Part01a §7 | Closed (D-130): STRIDE at the trust boundaries TB-1 to TB-5 each function crosses, one threat-review row per boundary (§2); Part01a rev 0.8; method text in docs/04-standards/security (planned) |
 | (b) OI-P03-03 Lifetime of in-memory copies | Part03 anchor §9.1 | Not affected: no EIMS function keeps a copy of other services' data, INT-09 answers are never cached, and EIMS0170 to EIMS0200 read fresh (§3.1.1, D-130, D-138); stays with PMS-HLD-Part02-M2-AMS |
 | (c) OI-P02-01 Identity-provider order and recovery | Part02 anchor §10.1 | Settled for EIMS (D-132 to D-134): every UM call runs inside the EIMS local transaction and the commit follows its success; failures roll back; a failed commit is repaired by the next onboarding (account take-over keyed by Employee Id) or by repeating the Admin action; PMS-HLD-Part02-M5-SUP designs the UM side and references this document; restore case OI-P02M1-01 |
-| (d) OI-P02-02 Check-then-act of the date-of-joining check | Part02 anchor §10.1 | Referenced, not decided (EIMS0040 design note 7); stays open before PMS-HLD-Part02-M2-AMS |
+| (d) OI-P02-02 Check-then-act of the date-of-joining check | Part02 anchor §10.1 | Referenced in EIMS0040 design note 7, not decided here; settled in PMS-HLD-Part02-M2-AMS (D-147): the approval re-checks the date of joining and the other module (AMS0060, LMS0050) |

@@ -23,6 +23,7 @@ Date: December 2026
 | 1.0 | 0.9 | 03-Dec-2026 | Rajesh Verma | §3.2.13 AMS0130 drafted: API-AMS-14 dashboard card and API-AMS-15 approval items, missing-day window of the current and previous month, reopened flag set by AMS0080 and cleared on resubmit (AMS0010, AMS0020, AMS0030, AMS0070 and AMS0080 aligned); OI-P02M2-03 (D-155); all 13 functions drafted |
 | 1.0 | 0.10 | 03-Dec-2026 | Rajesh Verma | §4 (NFR summary, API inventory API-AMS-01 to 15, events, JOB-AMS-01, error catalogue of 24 codes) and §5 (future scope, open items OI-P02M2-01 to 03, items brought forward (a) to (d) and requirements handed to other documents) drafted; all sections drafted (D-156) |
 | 1.0 | 0.11 | 03-Dec-2026 | Rajesh Verma | Correction found while modelling the data: audit columns of §3.1.4 and AMS0030, AMS0060, AMS0070, AMS0080 aligned with the AMS audit list of PMS-HLD-Part03-M2-AMS §3.3.2 – approver and decision time recorded by the entry's changed_by and changed_at, not as separate entries (D-160) |
+| 1.0 | 0.12 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): forward references to the written documents and current revisions; INT-06 and INT-10 calls name API-LMS-09 and API-SMS-07 (D-167) |
 
 ### 1.2 Review and approval
 
@@ -40,8 +41,8 @@ This document describes the high-level solution approach for each system functio
 Reading rules:
 
 - Conventions of the Part02 anchor §2 apply: function ids `AMS0010` to `AMS0130` in steps of 10 (anchor §4); API references `[API-AMS-nn : METHOD /api/ams/v1/<resource> (Purpose : …)]`, rolled up in §4.2; business statuses stay in PMS-BRD-M2-AMS §6.1; the design is technology-neutral and names the broker, gateway and identity provider by role.
-- Requirements, rules and screen behaviour are referenced by their BRD and UX ids (FR-AMS, VR-AMS, BR-AMS, BR-CMN, FR-CMN, SCR-AMS, SCR-SH, UJ-AMS) and not restated. Column definitions belong to PMS-HLD-Part03-M2-AMS-Datamodel (planned); this document names the entities ATTENDANCE, OUTBOX_EVENT, JOB_LOCK and AUDIT_ENTRY and the rules of the Part03 anchor, not columns.
-- Cross-module flows XF-02 to XF-08 stay in the Part02 anchor §5; the function chapters here design only the AMS steps of each flow. The SMS side of the hand-over (SMS0080, SMS0090, SMS0100, SMS0110) is designed in PMS-HLD-Part02-M4-SMS (planned); LMS0070 and LMS0080 in PMS-HLD-Part02-M3-LMS (planned).
+- Requirements, rules and screen behaviour are referenced by their BRD and UX ids (FR-AMS, VR-AMS, BR-AMS, BR-CMN, FR-CMN, SCR-AMS, SCR-SH, UJ-AMS) and not restated. Column definitions belong to PMS-HLD-Part03-M2-AMS-Datamodel; this document names the entities ATTENDANCE, OUTBOX_EVENT, JOB_LOCK and AUDIT_ENTRY and the rules of the Part03 anchor, not columns.
+- Cross-module flows XF-02 to XF-08 stay in the Part02 anchor §5; the function chapters here design only the AMS steps of each flow. The SMS side of the hand-over (SMS0080, SMS0090, SMS0100, SMS0110) is designed in PMS-HLD-Part02-M4-SMS; LMS0070 and LMS0080 in PMS-HLD-Part02-M3-LMS.
 - Design status per function: Not started until its chapter is drafted, then Draft, In review, Approved or Deferred (D-123).
 - Notifications: none in the POC (C-05, NM is Phase 2). Each function's §3.2.n.5.9 shows "None (C-05)" with its audit and activity-log entries; the in-app items of BRD §10 (NOT-AMS-01 to 06) are calendar flags, dashboard to-do items and inbox items supplied by AMS0010 and AMS0130.
 - Every diagram keeps a text-version table.
@@ -76,13 +77,13 @@ Reading rules:
 
 | # | Document | Purpose |
 | --- | --- | --- |
-| 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.9 | Overall architecture and design: integration catalogue §8.2 (rows 1 to 5, 7, 8, 10, 11), outbox and job lock §8.3, resilience defaults §8.5, authorization §9.7 to §9.9, log record §10.3, flow reference §10.5, masking §10.8, load tests PT-02, PT-03, PT-06 (§14), NFR realization §16.3 |
-| 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.8 | Principles and patterns (AP-EIP-61, AP-DATA-11 outbox; AP-CP-11, AP-EIP-51 competing consumers in SMS); ADR register |
-| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.6 | Function index §4, cross-module flows XF-02 to XF-08 (§5), API, event, error, audit and frontend conventions (§6), roll-up inventories (§7) |
-| 4 | PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.11 | Pattern of this document; EIMS APIs that AMS calls: API-EIMS-22 to 25 (INT-03, INT-04); EIMS0040 calls AMS0120 (INT-09) |
-| 5 | PMS-HLD-Part02-M3-LMS, M4-SMS-Functional (planned) | LMS0070 and LMS0050 (INT-06 and the re-check at leave approval); SMS0070 (reopen dialog), SMS0080, SMS0090 (event consumers), SMS0100 (JOB-CMN-01), SMS0110 (INT-10) |
-| 6 | PMS-HLD-Part02-M5-SUP-Functional (planned) | UM0060 role and data-scope checks, UM0070 no-access page, ADM0010 to ADM0060 audit, activity log and flow reference |
-| 7 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.5 and PMS-HLD-Part03-M2-AMS-Datamodel (planned) | Data model: ams ownership, conventions, common columns, common audit entry, cross-service rows, JOB-AMS-01 clean-up rule; AMS entity definitions |
+| 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.10 | Overall architecture and design: integration catalogue §8.2 (rows 1 to 5, 7, 8, 10, 11), outbox and job lock §8.3, resilience defaults §8.5, authorization §9.7 to §9.9, log record §10.3, flow reference §10.5, masking §10.8, load tests PT-02, PT-03, PT-06 (§14), NFR realization §16.3 |
+| 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.9 | Principles and patterns (AP-EIP-61, AP-DATA-11 outbox; AP-CP-11, AP-EIP-51 competing consumers in SMS); ADR register |
+| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.11 | Function index §4, cross-module flows XF-02 to XF-08 (§5), API, event, error, audit and frontend conventions (§6), roll-up inventories (§7) |
+| 4 | PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.12 | Pattern of this document; EIMS APIs that AMS calls: API-EIMS-22 to 25 (INT-03, INT-04); EIMS0040 calls AMS0120 (INT-09) |
+| 5 | PMS-HLD-Part02-M3-LMS-Functional v1.0 rev 0.9, M4-SMS-Functional rev 0.11 | LMS0070 and LMS0050 (INT-06 and the re-check at leave approval); SMS0070 (reopen dialog), SMS0080, SMS0090 (event consumers), SMS0100 (JOB-CMN-01), SMS0110 (INT-10) |
+| 6 | PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.7 | UM0060 role and data-scope checks, UM0070 no-access page, ADM0010 to ADM0060 audit, activity log and flow reference |
+| 7 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.11 and PMS-HLD-Part03-M2-AMS-Datamodel | Data model: ams ownership, conventions, common columns, common audit entry, cross-service rows, JOB-AMS-01 clean-up rule; AMS entity definitions |
 | 8 | API and event contracts `contracts/openapi/ams-v1.yaml`, `contracts/events/ams.attendance.approved-v1.json`, `contracts/events/ams.attendance.reopened-v1.json` (planned) | OpenAPI 3 contract of the AMS APIs; event schemas |
 
 ## 3. Module: Attendance Management System
@@ -156,7 +157,7 @@ flowchart TD
 
 #### 3.1.3 High-level ER diagram
 
-Entity level only; full definitions in PMS-HLD-Part03-M2-AMS-Datamodel (planned).
+Entity level only; full definitions in PMS-HLD-Part03-M2-AMS-Datamodel.
 
 ```mermaid
 flowchart LR
@@ -284,7 +285,7 @@ The [View my attendance] function lets users work with the following sections / 
 **Month calendar and list**
 
 1. Calendar and list show the same response; the Calendar / List toggle is client-side (FR-AMS-004, D-24). Each active entry shows date, from, to, hours (BR-AMS-01), status and the approver's remarks; discarded entries are never returned (D-77).
-2. Leave days come from LMS through the INT-06 leave-dates read (LMS0070; API id and endpoint in PMS-HLD-Part02-M3-LMS), called by AMS with its service token for the caller's Employee Id and the month (at most 31 days); each leave day carries date, leave type and status (Submitted or Approved), shown as the Leave badge, e.g. "Casual (pending)" (FR-AMS-001, D-148).
+2. Leave days come from LMS through the INT-06 leave-dates read (LMS0070; [API-LMS-09 : GET /api/lms/v1/internal/employees/{employeeId}/leave-dates] in PMS-HLD-Part02-M3-LMS §3.2.7), called by AMS with its service token for the caller's Employee Id and the month (at most 31 days); each leave day carries date, leave type and status (Submitted or Approved), shown as the Leave badge, e.g. "Casual (pending)" (FR-AMS-001, D-148).
 3. Missing weekdays (FR-CMN-004, FR-AMS-003, D-104, D-148): Monday to Friday dates from the later of the date of joining and the month start, to the earlier of yesterday and the month end, that have no active entry in any status and no submitted or approved leave; today and weekends are never missing (BR-AMS-06); no holiday calendar in the POC.
 4. "Leave on this day – discard" (FR-AMS-007, NOT-AMS-06): set on an active Draft or Rejected entry whose date has submitted or approved leave.
 5. If the leave read fails, the response carries `leaveAvailable` = false: entries and the entry tiles are returned, while leave days, missing dates, the missing tile and the leave flags are left out, and the page shows "Leave days unavailable" (FR-AMS-008, D-148) – so a leave day is never shown as Missing.
@@ -442,7 +443,7 @@ No in-memory copy of other services' data (OI-P03-03, D-147).
 
 ##### 3.2.1.6 Notes, issues & assumptions
 
-1. Note: the INT-06 leave-dates read (range of at most 31 days, date, type and status) is designed by LMS in PMS-HLD-Part02-M3-LMS as LMS0070; the Part02 anchor §7.1 row is updated at the close-out of this document (D-148).
+1. Note: the INT-06 leave-dates read (range of at most 31 days, date, type and status) is designed by LMS in PMS-HLD-Part02-M3-LMS as LMS0070 with [API-LMS-09 : GET /api/lms/v1/internal/employees/{employeeId}/leave-dates] (D-167); it is in the Part02 anchor §7.1.
 2. Note: hours are shown as calculated by BR-AMS-01; whether they are stored on ATTENDANCE is decided in PMS-HLD-Part03-M2-AMS-Datamodel.
 3. Assumption: no public-holiday calendar in the POC, so a holiday on a weekday shows as Missing (reminder only, FR-CMN-004).
 
@@ -1101,7 +1102,7 @@ The [View team attendance] function lets users work with the following sections 
 **History sub-tab with the "Salary disputed" marker**
 
 1. Decided entries – Approved and Rejected – with the decision (approver id, decision time), remarks and status; Rejected rows show "With employee"; Approved rows whose salary record is Disputed show "Salary disputed" and Reopen (FR-AMS-024, D-122).
-2. Data fetched via [API-AMS-07 : GET /api/ams/v1/team-attendance (Purpose : as above)] with `view` = HISTORY; salary status via INT-10 (SMS0110; API id and endpoint in PMS-HLD-Part02-M4-SMS) for the Approved rows of the page.
+2. Data fetched via [API-AMS-07 : GET /api/ams/v1/team-attendance (Purpose : as above)] with `view` = HISTORY; salary status via INT-10 (SMS0110; [API-SMS-07 : GET /api/sms/v1/salary-status] in PMS-HLD-Part02-M4-SMS §3.2.11) for the Approved rows of the page.
 3. DB entity: [ATTENDANCE]
 4. Date range `from` ≤ `to`, default the first day of the current month to today (IST); includes reports who became inactive, marked "Inactive" (FR-AMS-020, D-77). Discarded entries are never listed (D-77).
 
@@ -2718,7 +2719,7 @@ Roll-up of the per-function API tables (§3.2.n.5.5); the API id is the key. Bas
 | API-AMS-14 | AMS dashboard card (INT-07) | The AMS card of the caller's dashboard | GET /dashboard-card | – | Employee, Manager, Admin | Yes (read) | AMS0130 |
 | API-AMS-15 | AMS approval items (INT-07) | AMS items waiting for the caller's decision | GET /approval-items | page, size | Manager, Admin | Yes (read) | AMS0130 |
 
-Calls AMS makes: API-EIMS-22, 23, 24, 25 (INT-03, INT-04, relayed user token); LMS0070 leave-dates read (INT-06, service token; API id in PMS-HLD-Part02-M3-LMS); SMS0110 salary status (INT-10, relayed user token; API id in PMS-HLD-Part02-M4-SMS); the attendance events topic (AMS0090). Resilience defaults (timeouts, retries, circuit breaker, idempotency): Part01 §8.5.
+Calls AMS makes: API-EIMS-22, 23, 24, 25 (INT-03, INT-04, relayed user token); LMS0070 leave-dates read (INT-06, service token; API-LMS-09); SMS0110 salary status (INT-10, relayed user token; API-SMS-07); the attendance events topic (AMS0090). Resilience defaults (timeouts, retries, circuit breaker, idempotency): Part01 §8.5.
 
 ### 4.3 Event inventory
 

@@ -22,6 +22,7 @@ Date: November 2026
 | 1.0 | 0.8 | 04-Dec-2026 | Rajesh Verma | LMS module data model written: §2.1 references, §2.3 constraint prefix `ex_` for exclusion constraints, §3.1 M3-LMS v1.0 rev 0.3, §3.2 LEAVE_REQUEST Approved, §5 LMS0050 date-of-joining re-check, §8 `btree_gist` extension in the lms migrations, §9.2 LMS row (D-170 to D-172) |
 | 1.0 | 0.9 | 04-Dec-2026 | Rajesh Verma | SMS module data model written: §2.1 references, §3.1 M4-SMS v1.0 rev 0.5, §3.2 SALARY_RECORD, ATTENDANCE_APPLIED_VERSION, PROCESSED_EVENT, RECONCILIATION_RUN, RECONCILIATION_MISMATCH and JOB_LOCK (sms) Approved, §9.1 OI-P03-02 settled, §9.2 SMS row; §7 audit roll-up to be refreshed (OI-P03M4-01) (D-182 to D-186) |
 | 1.0 | 0.10 | 05-Dec-2026 | Rajesh Verma | SUP data model written (D-192 to D-194): §2.3 database users – read-only role `audit_reader` (PMS-HLD-Part03-M5-SUP §4.3); §3.1 M5-SUP v1.0 rev 0.3; §3.2 note – SUP need-basis result, no SUP entity; §7 AUDIT_ENTRY breakdown per database, totals unchanged (OI-P03M4-01 closed); §9.2 row (f) OI-P02-01 closed and identity-provider data row |
+| 1.0 | 0.11 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): §2.1 and §3.1 current revisions; §3.2 AUDIT_ENTRY Approved with all audit-list sections and decision references on every entity; §4 text-version label; §6 and §7 intros; §7 audit about 40,000 a month (D-194); §9.1 OI-P03-01 closed |
 
 ### 1.2 Review and approval
 
@@ -34,7 +35,7 @@ Date: November 2026
 
 ## 2. Introduction: Data model
 
-This document is the anchor of the PMS data model: modelling conventions, data ownership per service, the entity index with links to the module data model documents, the master ER view, cross-service consistency, and roll-up summaries of classification, volumetrics and schema management. Entity definitions (columns, keys, indexes) are only in the module data model documents (PMS-HLD-Part03-M1-EIMS to M4-SMS and M5-SUP); this anchor never repeats them (D-43). The common columns (§2.4) and the common audit entry (§2.5) are the only column lists here, because every service uses them unchanged. Rows that depend on a module document not yet written show "Module document (planned)" and are completed as each module document is written.
+This document is the anchor of the PMS data model: modelling conventions, data ownership per service, the entity index with links to the module data model documents, the master ER view, cross-service consistency, and roll-up summaries of classification, volumetrics and schema management. Entity definitions (columns, keys, indexes) are only in the module data model documents (PMS-HLD-Part03-M1-EIMS to M4-SMS and M5-SUP); this anchor never repeats them (D-43). The common columns (§2.4) and the common audit entry (§2.5) are the only column lists here, because every service uses them unchanged. All rows are filled from the five module data model documents (set consistency check, D-195).
 
 Reading rules:
 
@@ -55,12 +56,12 @@ Reading rules:
 
 | # | Document | Purpose |
 | --- | --- | --- |
-| 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.9 (§8.3 outbox and job lock, §10.8 privacy and retention, §11 technology stack, §12 data architecture, §13 data migration and seed data, §17 volumetrics) | Overall architecture and design |
-| 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.6 | Principles and patterns catalogue (group DATA); ADR register |
-| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.4 and PMS-HLD-Part02-M1-EIMS to M4-SMS-Functional (planned) | Functional design: function index, cross-module flows XF-01 to XF-09, API, event and audit conventions (§6) |
-| 4 | PMS-HLD-Part02-M5-SUP-Functional (planned) | Supporting modules (UM, AUTH, ADM) |
-| 5 | PMS-HLD-Part03-M1-EIMS-Datamodel v1.0 rev 0.5; PMS-HLD-Part03-M2-AMS-Datamodel v1.0 rev 0.5; PMS-HLD-Part03-M3-LMS-Datamodel v1.0 rev 0.3; PMS-HLD-Part03-M4-SMS-Datamodel v1.0 rev 0.5 | Module data models (entity definitions) |
-| 6 | PMS-HLD-Part03-M5-SUP-Datamodel (planned) | Supporting-module data model (need basis) |
+| 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.10 (§8.3 outbox and job lock, §10.8 privacy and retention, §11 technology stack, §12 data architecture, §13 data migration and seed data, §17 volumetrics) | Overall architecture and design |
+| 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.9 | Principles and patterns catalogue (group DATA); ADR register |
+| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.11 ; PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.12, M2-AMS rev 0.12, M3-LMS rev 0.9, M4-SMS rev 0.11 | Functional design: function index, cross-module flows XF-01 to XF-09, API, event and audit conventions (§6) |
+| 4 | PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.7 | Supporting modules (UM, AUTH, ADM) |
+| 5 | PMS-HLD-Part03-M1-EIMS-Datamodel v1.0 rev 0.6; PMS-HLD-Part03-M2-AMS-Datamodel v1.0 rev 0.6; PMS-HLD-Part03-M3-LMS-Datamodel v1.0 rev 0.4; PMS-HLD-Part03-M4-SMS-Datamodel v1.0 rev 0.7 | Module data models (entity definitions) |
+| 6 | PMS-HLD-Part03-M5-SUP-Datamodel v1.0 rev 0.4 | Supporting-module data model (need basis) |
 | 7 | Contracts (`contracts/openapi`, `contracts/events`) | API and event schemas |
 
 ### 2.2 Data ownership (database per service)
@@ -138,11 +139,11 @@ Index `ix_audit_entry_record (record_type, record_id, changed_at)` serves the hi
 
 | Module | Document | Service / database | Version | Status |
 | --- | --- | --- | --- | --- |
-| EIMS | PMS-HLD-Part03-M1-EIMS-Datamodel | EIMS service / eims | v1.0 rev 0.5 | In review – all sections reviewed (D-140 to D-144); final approval at the Stage 3 gate |
-| AMS | PMS-HLD-Part03-M2-AMS-Datamodel | AMS service / ams | v1.0 rev 0.5 | In review – all sections reviewed (D-157 to D-161); final approval at the Stage 3 gate |
-| LMS | PMS-HLD-Part03-M3-LMS-Datamodel | LMS service / lms | v1.0 rev 0.3 | In review – all sections reviewed (D-170 to D-172); final approval at the Stage 3 gate |
-| SMS | PMS-HLD-Part03-M4-SMS-Datamodel | SMS service / sms | v1.0 rev 0.5 | In review – all sections reviewed (D-182 to D-186); final approval at the Stage 3 gate |
-| SUP (UM, AUTH, ADM) | PMS-HLD-Part03-M5-SUP-Datamodel | Identity provider (need basis); common audit entry §2.5 | v1.0 rev 0.3 | In review – all sections reviewed (D-192 to D-194); final approval at the Stage 3 gate |
+| EIMS | PMS-HLD-Part03-M1-EIMS-Datamodel | EIMS service / eims | v1.0 rev 0.6 | In review – all sections reviewed (D-140 to D-144); final approval at the Stage 3 gate |
+| AMS | PMS-HLD-Part03-M2-AMS-Datamodel | AMS service / ams | v1.0 rev 0.6 | In review – all sections reviewed (D-157 to D-161); final approval at the Stage 3 gate |
+| LMS | PMS-HLD-Part03-M3-LMS-Datamodel | LMS service / lms | v1.0 rev 0.4 | In review – all sections reviewed (D-170 to D-172); final approval at the Stage 3 gate |
+| SMS | PMS-HLD-Part03-M4-SMS-Datamodel | SMS service / sms | v1.0 rev 0.7 | In review – all sections reviewed (D-182 to D-186); final approval at the Stage 3 gate |
+| SUP (UM, AUTH, ADM) | PMS-HLD-Part03-M5-SUP-Datamodel | Identity provider (need basis); common audit entry §2.5 | v1.0 rev 0.4 | In review – all sections reviewed (D-192 to D-194); final approval at the Stage 3 gate |
 
 Each module document is written after its Part02 module document (D-108).
 
@@ -156,23 +157,23 @@ Status "Not started" with document section "Module document (planned)" until the
 | --- | --- | --- | --- | --- | --- |
 | 1 | EMPLOYEE | PMS-HLD-Part03-M1-EIMS §3.1 | EIMS | Master | Approved (D-141) |
 | 2 | PROFILE_CHANGE_REQUEST | PMS-HLD-Part03-M1-EIMS §3.2 | EIMS | Transaction | Approved (D-142) |
-| 3 | ATTENDANCE | PMS-HLD-Part03-M2-AMS §3.1 | AMS | Transaction | Approved |
-| 4 | LEAVE_REQUEST | PMS-HLD-Part03-M3-LMS §3.1 | LMS | Transaction | Approved |
-| 5 | SALARY_RECORD | PMS-HLD-Part03-M4-SMS §3.1 | SMS | Transaction | Approved |
+| 3 | ATTENDANCE | PMS-HLD-Part03-M2-AMS §3.1 | AMS | Transaction | Approved (D-158) |
+| 4 | LEAVE_REQUEST | PMS-HLD-Part03-M3-LMS §3.1 | LMS | Transaction | Approved (D-171) |
+| 5 | SALARY_RECORD | PMS-HLD-Part03-M4-SMS §3.1 | SMS | Transaction | Approved (D-183) |
 
 **System tables** (no common columns of §2.4; type "control" added to the template types for state the system keeps to run a rule)
 
 | # | Entity | Module document (section) | Service | Type | Status |
 | --- | --- | --- | --- | --- | --- |
-| 6 | AUDIT_ENTRY | This anchor §2.5 (structure); each module document lists what it audits (EIMS: PMS-HLD-Part03-M1-EIMS §3.3.2) | EIMS, AMS, LMS, SMS (one table in each database) | History | Draft (§2.5) |
+| 6 | AUDIT_ENTRY | This anchor §2.5 (structure); each module document lists what it audits: PMS-HLD-Part03-M1-EIMS §3.3.2, M2-AMS §3.3.2, M3-LMS §3.2, M4-SMS §3.7, M5-SUP §4.3 | EIMS, AMS, LMS, SMS (one table in each database) | History | Approved (D-126; audit lists D-143, D-160, D-172, D-186, D-193) |
 | 7 | EMPLOYEE_ID_COUNTER | PMS-HLD-Part03-M1-EIMS §3.3.1 | EIMS | Control – one row, last Employee Id number issued (§2.3) | Approved (D-143) |
-| 8 | OUTBOX_EVENT | PMS-HLD-Part03-M2-AMS §3.2 | AMS | Log – events written with the status change, published by AMS0090; sent rows kept 90 days (§7) | Approved |
-| 9 | JOB_LOCK (ams) | PMS-HLD-Part03-M2-AMS §3.3 | AMS | Control – two rows: the outbox-relay lease (one active publisher, AMS0090) and the JOB-AMS-01 lock (one clean-up run at a time) (D-153) | Approved |
-| 10 | ATTENDANCE_APPLIED_VERSION | PMS-HLD-Part03-M4-SMS §3.2 | SMS | Control – one row per attendance id with the last applied version; its row lock serialises two SMS instances on one attendance (Part02 §6.2) | Approved |
-| 11 | PROCESSED_EVENT | PMS-HLD-Part03-M4-SMS §3.3 | SMS | Log – one row per consumed event id (unique), kept 90 days (§7) | Approved |
-| 12 | RECONCILIATION_RUN | PMS-HLD-Part03-M4-SMS §3.4 | SMS | Log – one row per nightly run: start, end, result, counts, flow reference; last run on the Admin dashboard (SMS0120) | Approved |
-| 13 | RECONCILIATION_MISMATCH | PMS-HLD-Part03-M4-SMS §3.5 | SMS | Log – one row per mismatch found by a run (FR-SMS-044), linked to the run | Approved |
-| 14 | JOB_LOCK (sms) | PMS-HLD-Part03-M4-SMS §3.6 | SMS | Control – one run at a time of JOB-CMN-01 (Part01 §8.3); same layout and lease rule as JOB_LOCK (ams) (PMS-HLD-Part03-M2-AMS §3.3, D-160) | Approved |
+| 8 | OUTBOX_EVENT | PMS-HLD-Part03-M2-AMS §3.2 | AMS | Log – events written with the status change, published by AMS0090; sent rows kept 90 days (§7) | Approved (D-159) |
+| 9 | JOB_LOCK (ams) | PMS-HLD-Part03-M2-AMS §3.3 | AMS | Control – two rows: the outbox-relay lease (one active publisher, AMS0090) and the JOB-AMS-01 lock (one clean-up run at a time) (D-153) | Approved (D-160) |
+| 10 | ATTENDANCE_APPLIED_VERSION | PMS-HLD-Part03-M4-SMS §3.2 | SMS | Control – one row per attendance id with the last applied version; its row lock serialises two SMS instances on one attendance (Part02 §6.2) | Approved (D-184) |
+| 11 | PROCESSED_EVENT | PMS-HLD-Part03-M4-SMS §3.3 | SMS | Log – one row per consumed event id (unique), kept 90 days (§7) | Approved (D-184) |
+| 12 | RECONCILIATION_RUN | PMS-HLD-Part03-M4-SMS §3.4 | SMS | Log – one row per nightly run: start, end, result, counts, flow reference; last run on the Admin dashboard (SMS0120) | Approved (D-185) |
+| 13 | RECONCILIATION_MISMATCH | PMS-HLD-Part03-M4-SMS §3.5 | SMS | Log – one row per mismatch found by a run (FR-SMS-044), linked to the run | Approved (D-185) |
+| 14 | JOB_LOCK (sms) | PMS-HLD-Part03-M4-SMS §3.6 | SMS | Control – one run at a time of JOB-CMN-01 (Part01 §8.3); same layout and lease rule as JOB_LOCK (ams) (PMS-HLD-Part03-M2-AMS §3.3, D-160) | Approved (D-185) |
 
 User accounts, credentials, roles, sessions and security events are held by the identity provider and are not PMS entities (§2.2); gateway sessions are kept in gateway memory. PMS-HLD-Part03-M5-SUP records the need-basis result: no SUP entity is modelled; AUDIT_ENTRY by reference to §2.5, the activity log in the log store, integration tables in the AMS and SMS documents (D-192, D-193).
 
@@ -204,6 +205,8 @@ flowchart LR
   SAL -. "belongs to (n : 1)" .-> EMP
   SAL -. "is paid for (0..n : 1, at most one non-voided)" .-> ATT
 ```
+
+**Text version of the diagram:** the relationship table below.
 
 | Entity | Related entity | Relationship (verb) | Cardinality | Same / cross-service |
 | --- | --- | --- | --- | --- |
@@ -252,7 +255,7 @@ Service-wise ER diagrams with full entity definitions are in each module data mo
 
 ## 6. Data classification & privacy summary
 
-Roll-up of the classification tables in the module documents; until they are written, the classification comes from the module BRDs §9 (D-71, D-75, D-80, D-87, D-93). Classes: **Sensitive – personal** (D-71 personal attributes), **Sensitive – pay** (hourly wage rate, wage amounts), **Internal** (all other business and system data; shown only within the role's data scope). Rules for every class: shown and returned only within the role's data scope (BRD anchor §4.3, D-58, D-63; UM0060), refused with the neutral response otherwise (Part02 §6.3); never written to the activity log – services log by an allow-list of ids, statuses and counts (Part01 §10.8, FR-ADM-115); test data synthetic in every environment (R-04). No field-level encryption in the POC: data at rest is protected by encrypted database storage – the operating-system-encrypted workstation drive locally, the managed database and volume encryption on AWS – and encrypted backup drives (Part01 §16, OI-P01-06 closed).
+Roll-up of the classification tables in the module documents, based on the module BRDs §9 (D-71, D-75, D-80, D-87, D-93). Classes: **Sensitive – personal** (D-71 personal attributes), **Sensitive – pay** (hourly wage rate, wage amounts), **Internal** (all other business and system data; shown only within the role's data scope). Rules for every class: shown and returned only within the role's data scope (BRD anchor §4.3, D-58, D-63; UM0060), refused with the neutral response otherwise (Part02 §6.3); never written to the activity log – services log by an allow-list of ids, statuses and counts (Part01 §10.8, FR-ADM-115); test data synthetic in every environment (R-04). No field-level encryption in the POC: data at rest is protected by encrypted database storage – the operating-system-encrypted workstation drive locally, the managed database and volume encryption on AWS – and encrypted backup drives (Part01 §16, OI-P01-06 closed).
 
 | Entity.column | Classification | Masking (UI / API / logs) | Encryption (at rest / field-level) | Access rule (role, data scope) | Retention |
 | --- | --- | --- | --- | --- | --- |
@@ -270,7 +273,7 @@ Roll-up of the classification tables in the module documents; until they are wri
 
 ## 7. Volumetrics, retention & archival
 
-Roll-up of the module documents; until they are written, figures from BRD anchor §8.1 and Part01 §17 (about 100 employees, 0 % growth, 20 % headroom planned, load-tested to 2×, NFR-07). Initial volume: none – greenfield (Part01 §13); about 100 employees are onboarded one by one at go-live (D-104).
+Roll-up of the module documents, based on BRD anchor §8.1 and Part01 §17 (about 100 employees, 0 % growth, 20 % headroom planned, load-tested to 2×, NFR-07). Initial volume: none – greenfield (Part01 §13); about 100 employees are onboarded one by one at go-live (D-104).
 
 | Entity | Initial volume | Growth (per month) | 3-year volume | Retention | Archival / purge approach |
 | --- | --- | --- | --- | --- | --- |
@@ -279,7 +282,7 @@ Roll-up of the module documents; until they are written, figures from BRD anchor
 | ATTENDANCE | 0 | About 2,200 | About 79,200 | Never deleted | None |
 | LEAVE_REQUEST | 0 | About 100 | About 3,600 | Never deleted | None |
 | SALARY_RECORD | 0 | About 2,200 plus regenerated after reopens | About 79,200 plus voided | Never deleted; voided, never changed (AP-DATA-16) | None |
-| AUDIT_ENTRY (four databases) | 0 | About 41,000 (module estimates: eims a few hundred, ams about 15,000, lms about 700, sms about 24,000 – PMS-HLD-Part03-M5-SUP §6; OI-P03M4-01 closed, D-192) | About 1.5 million (about 0.45 GB) | As long as the record (FR-ADM-103) | None; no archival needed – all databases stay below 3 GB in year 5 (Part01 §17) |
+| AUDIT_ENTRY (four databases) | 0 | About 40,000 – about 490,000 a year, Part01 §17 (module estimates: eims a few hundred, ams about 15,000, lms about 700, sms about 24,000 – PMS-HLD-Part03-M5-SUP §6; OI-P03M4-01 closed, D-192) | About 1.5 million (about 0.45 GB) | As long as the record (FR-ADM-103) | None; no archival needed – all databases stay below 3 GB in year 5 (Part01 §17) |
 | OUTBOX_EVENT | 0 | About 2,200 plus reopens | About 6,600 at any time (90 days) | Sent rows deleted 90 days after they were sent; unsent rows never deleted | Daily clean-up job JOB-AMS-01 (below) |
 | PROCESSED_EVENT | 0 | About 2,200 plus reopens | About 6,600 at any time (90 days) | 90 days after processing | Clean-up step of JOB-CMN-01 (below) |
 | ATTENDANCE_APPLIED_VERSION | 0 | About 2,200 (one per approved attendance) | About 79,200 | Kept – needed for the ordering rule as long as the attendance can be reopened | None |
@@ -312,7 +315,7 @@ Roll-up of the module documents; until they are written, figures from BRD anchor
 
 | Id | Question | Owner | Status |
 | --- | --- | --- | --- |
-| OI-P03-01 | PMS-HLD-Part01 §12 (SMS row: "reconciliation run log, processed-event record, job lock") and §17 (outbox "cleanup of sent events decided in Part03") predate this anchor: align them with §2.2, §3.2 and §7 (version record, mismatch rows, AMS job lock, Employee Id counter, JOB-AMS-01) | Enterprise Architect – set consistency check (D-108) | Open |
+| OI-P03-01 | PMS-HLD-Part01 §12 (SMS row: "reconciliation run log, processed-event record, job lock") and §17 (outbox "cleanup of sent events decided in Part03") predate this anchor: align them with §2.2, §3.2 and §7 (version record, mismatch rows, AMS job lock, Employee Id counter, JOB-AMS-01) | Enterprise Architect – set consistency check (D-108) | Closed (D-195): PMS-HLD-Part01 §6.1, §12 and §17 aligned at the set consistency check – entities per service, no in-memory copies (D-147), outbox and processed-event clean-up (D-128), audit total about 40,000 a month (D-194) |
 | OI-P03-02 | How SMS holds the attendance from and to time shown on salary screens (FR-SMS-001 to 006, BRD M4-SMS §9.1): copied from the approved event into SALARY_RECORD, or read from AMS when shown | Enterprise Architect – PMS-HLD-Part03-M4-SMS | Settled (D-173, D-182): copied into SALARY_RECORD (from_time, to_time) when the record is generated – from the approved event or the API-AMS-11 row; never read from AMS at view time |
 | OI-P03-03 | Lifetime of the short-lived in-memory copies of employee and approver details in AMS, LMS and SMS (§5) | Enterprise Architect – PMS-HLD-Part02-M2-AMS (first module that uses them), then the other module documents | Settled (D-147): no in-memory copies; AMS reads EIMS on every request, one batched call per request (API-EIMS-22 to 25); the rule for LMS and SMS; a copy only after a load-test miss, as a new decision |
 | OI-P02-02 (data side, not decided here) | Check-then-act across databases (XF-06, XF-07). Data-side options noted for the decision: a database cannot hold a unique key across ams and lms, so prevention needs one owner of the "employee + date taken" fact (e.g. a claim record in one service that the other calls), while detection can be a nightly cross-check of attendance and leave per employee and date logged like JOB-CMN-01 mismatches | Enterprise Architect – before PMS-HLD-Part02-M2-AMS | Settled in PMS-HLD-Part02-M2-AMS (D-147): prevention by a re-check at approval in both modules (AMS0060, LMS0050); no claim record, no cross-check job, no new entity |

@@ -22,6 +22,7 @@ Date: December 2026
 | 1.0 | 0.8 | 04-Dec-2026 | Rajesh Verma | §3.2.11 SMS0110 and §3.2.12 SMS0120 drafted: API-SMS-07 salary status of 1 to 100 attendance ids with the relayed user token and the SMS scope check (NONE, NOT_IN_SCOPE), API-SMS-08 role-shaped Salary card (earnings this month, to-review summary, waiting count, Admin last finished run; the Employee card never calls EIMS), API-SMS-09 approval items with disputes first then oldest, attendanceId and attendanceVersion; all 12 functions drafted (D-180) |
 | 1.0 | 0.9 | 04-Dec-2026 | Rajesh Verma | §4 (NFR summary, API inventory API-SMS-01 to 09, consumed events, JOB-CMN-01, error catalogue of 11 codes) and §5 (future scope, open item OI-P02M4-01, items brought forward (a) to (d) and OI-P03-02, requirements handed to PMS-HLD-Part03-M4-SMS) drafted; all sections reviewed (D-181) |
 | 1.0 | 0.10 | 04-Dec-2026 | Rajesh Verma | Correction found while modelling the data: audit columns of SMS0020, SMS0030, SMS0050, SMS0060 and SMS0090 aligned with the SMS audit list – approver, decision, accepted, disputed and void times recorded by the audit entry's changed_by and changed_at, not as separate fields (PMS-HLD-Part03-M4-SMS §3.7, D-186, as D-160) |
+| 1.0 | 0.11 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): forward references to the written documents and current revisions; SMS0010 notes – API-EIMS-26 purpose aligned in PMS-HLD-Part02-M1-EIMS (D-174) |
 
 ### 1.2 Review and approval
 
@@ -39,7 +40,7 @@ This document describes the high-level solution approach for each system functio
 Reading rules:
 
 - Conventions of the Part02 anchor §2 apply: function ids `SMS0010` to `SMS0120` in steps of 10 (anchor §4); API references `[API-SMS-nn : METHOD /api/sms/v1/<resource> (Purpose : …)]`, rolled up in §4.2; business statuses stay in PMS-BRD-M4-SMS §6.1; the design is technology-neutral and names the gateway, broker and identity provider by role.
-- Requirements, rules and screen behaviour are referenced by their BRD and UX ids (FR-SMS, VR-SMS, BR-SMS, BR-CMN, FR-CMN, SCR-SMS, SCR-SH, UJ-SMS, UJ-SYS) and not restated. Column definitions belong to PMS-HLD-Part03-M4-SMS-Datamodel (planned); this document names the entities SALARY_RECORD, ATTENDANCE_APPLIED_VERSION, PROCESSED_EVENT, RECONCILIATION_RUN, RECONCILIATION_MISMATCH, JOB_LOCK (sms) and AUDIT_ENTRY and the rules of the Part03 anchor, not columns.
+- Requirements, rules and screen behaviour are referenced by their BRD and UX ids (FR-SMS, VR-SMS, BR-SMS, BR-CMN, FR-CMN, SCR-SMS, SCR-SH, UJ-SMS, UJ-SYS) and not restated. Column definitions belong to PMS-HLD-Part03-M4-SMS-Datamodel; this document names the entities SALARY_RECORD, ATTENDANCE_APPLIED_VERSION, PROCESSED_EVENT, RECONCILIATION_RUN, RECONCILIATION_MISMATCH, JOB_LOCK (sms) and AUDIT_ENTRY and the rules of the Part03 anchor, not columns.
 - Cross-module flows XF-02 to XF-05 and XF-08 stay in the Part02 anchor §5; the function chapters here design only the SMS steps of each flow. The AMS side (AMS0050 and AMS0080 as callers of SMS0110, AMS0080 reopen called from the SMS0070 dialog, AMS0090 outbox relay and event schemas v1, AMS0100 reconciliation read API-AMS-11) is designed in PMS-HLD-Part02-M2-AMS; the EIMS APIs SMS calls (API-EIMS-22 to 26) in PMS-HLD-Part02-M1-EIMS.
 - Design status per function: Not started until its chapter is drafted, then Draft, In review, Approved or Deferred (D-123).
 - Notifications: none by email in the POC (C-05, NM is Phase 2). Each function's §3.2.n.5.9 shows "None (C-05)" with its audit and activity-log entries; the in-app items of BRD §10 (NOT-SMS-01 to 07) are list statuses, tiles, dashboard to-do items, inbox items and the Admin last-run tile supplied by SMS0010, SMS0040 and SMS0120.
@@ -78,14 +79,14 @@ Reading rules:
 
 | # | Document | Purpose |
 | --- | --- | --- |
-| 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.9 | Overall architecture and design: integration catalogue §8.2 (rows 1 to 5, 8, 11), outbox, job lock and broker §8.3, resilience defaults §8.5, authorization §9.7 to §9.9, log record §10.3, flow reference §10.5, alerts §10.7, masking §10.8, load tests (§14), NFR realization §16.3 |
-| 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.8 | Principles and patterns catalogue; ADR register |
-| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.8 | Function index §4, cross-module flows XF-02 to XF-05 and XF-08 (§5), API, event, error, audit and frontend conventions (§6), roll-up inventories (§7) |
-| 4 | PMS-HLD-Part02-M2-AMS-Functional v1.0 rev 0.11 | Pattern of this document; AMS0050 and AMS0080 call SMS0110 (INT-10); AMS0080 [API-AMS-10] called from the SMS0070 dialog; AMS0090 event schemas v1 (§4.3); AMS0100 [API-AMS-11] read by SMS0100 |
-| 5 | PMS-HLD-Part02-M3-LMS-Functional v1.0 rev 0.8 | Latest depth; one read per screen, bulk decisions with a result per item, dashboard card and approval items pattern (D-163 to D-168) |
-| 6 | PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.11 | EIMS APIs that SMS calls: API-EIMS-22 to 25 (INT-03, INT-04) and API-EIMS-26 (INT-05, hourly wage rate, service token) |
-| 7 | PMS-HLD-Part02-M5-SUP-Functional (planned) | UM0060 role and data-scope checks, UM0070 no-access page, ADM0010 to ADM0060 audit, activity log and flow reference |
-| 8 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.8, PMS-HLD-Part03-M2-AMS-Datamodel v1.0 rev 0.5 (JOB_LOCK layout and lease rule, D-160) and PMS-HLD-Part03-M4-SMS-Datamodel (planned) | Data model: sms ownership, conventions, common columns, common audit entry, cross-service rows; SMS entity definitions |
+| 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.10 | Overall architecture and design: integration catalogue §8.2 (rows 1 to 5, 8, 11), outbox, job lock and broker §8.3, resilience defaults §8.5, authorization §9.7 to §9.9, log record §10.3, flow reference §10.5, alerts §10.7, masking §10.8, load tests (§14), NFR realization §16.3 |
+| 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.9 | Principles and patterns catalogue; ADR register |
+| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.11 | Function index §4, cross-module flows XF-02 to XF-05 and XF-08 (§5), API, event, error, audit and frontend conventions (§6), roll-up inventories (§7) |
+| 4 | PMS-HLD-Part02-M2-AMS-Functional v1.0 rev 0.12 | Pattern of this document; AMS0050 and AMS0080 call SMS0110 (INT-10); AMS0080 [API-AMS-10] called from the SMS0070 dialog; AMS0090 event schemas v1 (§4.3); AMS0100 [API-AMS-11] read by SMS0100 |
+| 5 | PMS-HLD-Part02-M3-LMS-Functional v1.0 rev 0.9 | Latest depth; one read per screen, bulk decisions with a result per item, dashboard card and approval items pattern (D-163 to D-168) |
+| 6 | PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.12 | EIMS APIs that SMS calls: API-EIMS-22 to 25 (INT-03, INT-04) and API-EIMS-26 (INT-05, hourly wage rate, service token) |
+| 7 | PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.7 | UM0060 role and data-scope checks, UM0070 no-access page, ADM0010 to ADM0060 audit, activity log and flow reference |
+| 8 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.11, PMS-HLD-Part03-M2-AMS-Datamodel v1.0 rev 0.6 (JOB_LOCK layout and lease rule, D-160) and PMS-HLD-Part03-M4-SMS-Datamodel | Data model: sms ownership, conventions, common columns, common audit entry, cross-service rows; SMS entity definitions |
 | 9 | API contract `contracts/openapi/sms-v1.yaml` (planned); event schemas `contracts/events/ams.attendance.approved-v1.json` and `ams.attendance.reopened-v1.json` (D-153) | OpenAPI 3 contract of the SMS APIs; the event schemas SMS consumes |
 
 ## 3. Module: Salary Management System
@@ -157,7 +158,7 @@ flowchart TD
 
 #### 3.1.3 High-level ER diagram
 
-Entity level only; full definitions in PMS-HLD-Part03-M4-SMS-Datamodel (planned).
+Entity level only; full definitions in PMS-HLD-Part03-M4-SMS-Datamodel.
 
 ```mermaid
 flowchart LR
@@ -308,7 +309,7 @@ The [View my salary] function lets users work with the following sections / acti
 ###### 3.2.1.5.2 Design notes
 
 1. **One read, paged (D-174).** One API returns the tiles, the total, the rate and one page of the list; a period, toggle or page change calls it again. Tiles and the total are computed over the whole period on every call (about 22 records a month per employee, BRD §13), which keeps tiles, total and list consistent.
-2. **Rate read per request (D-147, D-174).** The rate is read from EIMS in parallel with the sms reads on every call; nothing is kept between requests. The service token is used because EIMS returns the rate only to the Admin through relayed reads; the Employee Id is never taken from the request, so a caller can only ever see their own rate. That API-EIMS-26 also serves this display is recorded for the set consistency check (EIMS0190 names salary generation as its purpose).
+2. **Rate read per request (D-147, D-174).** The rate is read from EIMS in parallel with the sms reads on every call; nothing is kept between requests. The service token is used because EIMS returns the rate only to the Admin through relayed reads; the Employee Id is never taken from the request, so a caller can only ever see their own rate. PMS-HLD-Part02-M1-EIMS names this use in the purpose of EIMS0190 and API-EIMS-26 (aligned at the set consistency check, D-195).
 3. **Degraded rate, not a failed page (D-174).** Unlike AMS0010 and LMS0010, whose EIMS values gate actions, the rate here is display only; an EIMS failure leaves it out and the page still loads.
 4. **Amounts.** Amounts and totals are returned as decimal strings with 2 places (BR-SMS-05, anchor §6.1 number format); the frontend formats them as ₹ and never recomputes them.
 
@@ -442,7 +443,7 @@ No in-memory copy of other services' data (OI-P03-03, D-147). Index needs for th
 ##### 3.2.1.6 Notes, issues & assumptions
 
 1. Note: the API id of the SMS0120 approval-items read used for the Team tab count is assigned with SMS0120 (review R8).
-2. Note (set consistency check): SMS0010 also reads API-EIMS-26 for the caller's own current rate; PMS-HLD-Part02-M1-EIMS names salary generation as the purpose of EIMS0190 (D-174). No EIMS change is needed.
+2. Note: SMS0010 also reads API-EIMS-26 for the caller's own current rate (D-174); PMS-HLD-Part02-M1-EIMS names this use in the purpose of EIMS0190 (aligned at the set consistency check, D-195).
 
 
 #### 3.2.2 SMS0020 – Accept salary records (Module: SMS, Approved)
@@ -2608,4 +2609,4 @@ Not in the template; records how this document settled the items handed over by 
 | OI-P03-02 – attendance from and to time on salary screens (functional side) | Part03 anchor §9.1 | Settled (D-173): copied into the salary record at generation, from the approved event (D-147) or the API-AMS-11 row; never read from AMS at view time; columns in PMS-HLD-Part03-M4-SMS |
 | OI-P01a-07 – dead-letter replay | Part01a §7 | Reference only; stays with the standard |
 | OI-P02M2-02 – reopen for an inactive owner | PMS-HLD-Part02-M2-AMS §5.2 | Reference only (SMS0070); stays with the product owner |
-| Requirements handed to other documents | This document | PMS-HLD-Part03-M4-SMS-Datamodel: at most one non-voided SALARY_RECORD per attendance as a database rule (D-173); from and to time and the attendance version kept on the record (D-173, D-177); latest dispute remark, Keep as is explanation, void reason and void date as separate values, Accepted and Disputed dates (D-175, D-178); ATTENDANCE_APPLIED_VERSION one row per attendance, never deleted; PROCESSED_EVENT unique event id, deleted after 90 days; JOB_LOCK (sms) row JOB-CMN-01 with the AMS layout and lease rule; RECONCILIATION_RUN status RUNNING, SUCCEEDED, FAILED with counts, failing step and flow reference; RECONCILIATION_MISMATCH kinds MORE_THAN_ONE_NON_VOIDED, HOURS_DIFFER, OWNER_OR_DATE_DIFFER, VERSION_DIFFERS (D-179); indexes for per-employee period reads, approvees' Generated and Disputed reads and attendance-id range reads; audit list as the AMS pattern (D-160). Set consistency check: API-EIMS-26 also serves the caller's own rate on My salary (EIMS0190 purpose, D-174) |
+| Requirements handed to other documents | This document | PMS-HLD-Part03-M4-SMS-Datamodel: at most one non-voided SALARY_RECORD per attendance as a database rule (D-173); from and to time and the attendance version kept on the record (D-173, D-177); latest dispute remark, Keep as is explanation, void reason and void date as separate values, Accepted and Disputed dates (D-175, D-178); ATTENDANCE_APPLIED_VERSION one row per attendance, never deleted; PROCESSED_EVENT unique event id, deleted after 90 days; JOB_LOCK (sms) row JOB-CMN-01 with the AMS layout and lease rule; RECONCILIATION_RUN status RUNNING, SUCCEEDED, FAILED with counts, failing step and flow reference; RECONCILIATION_MISMATCH kinds MORE_THAN_ONE_NON_VOIDED, HOURS_DIFFER, OWNER_OR_DATE_DIFFER, VERSION_DIFFERS (D-179); indexes for per-employee period reads, approvees' Generated and Disputed reads and attendance-id range reads; audit list as the AMS pattern (D-160). API-EIMS-26 also serves the caller's own rate on My salary (D-174) – EIMS0190 purpose aligned at the set consistency check (D-195) |

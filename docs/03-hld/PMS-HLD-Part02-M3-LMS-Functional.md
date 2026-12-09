@@ -20,6 +20,7 @@ Date: December 2026
 | 1.0 | 0.6 | 04-Dec-2026 | Rajesh Verma | §3.2.7 LMS0070 and §3.2.8 LMS0080 drafted: internal APIs API-LMS-09 (INT-06 leave dates, one item per date, up to 31 days) and API-LMS-10 (INT-09 leave other than Cancelled before a date, count and up to 50 requests) (D-167) |
 | 1.0 | 0.7 | 04-Dec-2026 | Rajesh Verma | §3.2.9 LMS0090 drafted: API-LMS-11 dashboard card (Leave this month, to-do items per rejected request and one pending summary, waiting count) and API-LMS-12 approval items, oldest submission first, counts from totalItems; all 9 functions drafted (D-168) |
 | 1.0 | 0.8 | 04-Dec-2026 | Rajesh Verma | §4 (NFR summary, API inventory API-LMS-01 to 12, no events or jobs, error catalogue of 20 codes) and §5 (future scope, open item OI-P02M3-01, items brought forward (a) to (d) and requirements handed to PMS-HLD-Part03-M3-LMS) drafted; all sections reviewed (D-169) |
+| 1.0 | 0.9 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): forward references to the written documents and current revisions; §5 note on the aligned AMS text for API-LMS-09 |
 
 ### 1.2 Review and approval
 
@@ -37,7 +38,7 @@ This document describes the high-level solution approach for each system functio
 Reading rules:
 
 - Conventions of the Part02 anchor §2 apply: function ids `LMS0010` to `LMS0090` in steps of 10 (anchor §4); API references `[API-LMS-nn : METHOD /api/lms/v1/<resource> (Purpose : …)]`, rolled up in §4.2; business statuses stay in PMS-BRD-M3-LMS §6.1; the design is technology-neutral and names the gateway and identity provider by role.
-- Requirements, rules and screen behaviour are referenced by their BRD and UX ids (FR-LMS, VR-LMS, BR-LMS, BR-CMN, FR-CMN, SCR-LMS, SCR-SH, UJ-LMS) and not restated. Column definitions belong to PMS-HLD-Part03-M3-LMS-Datamodel (planned); this document names the entities LEAVE_REQUEST and AUDIT_ENTRY and the rules of the Part03 anchor, not columns.
+- Requirements, rules and screen behaviour are referenced by their BRD and UX ids (FR-LMS, VR-LMS, BR-LMS, BR-CMN, FR-CMN, SCR-LMS, SCR-SH, UJ-LMS) and not restated. Column definitions belong to PMS-HLD-Part03-M3-LMS-Datamodel; this document names the entities LEAVE_REQUEST and AUDIT_ENTRY and the rules of the Part03 anchor, not columns.
 - Cross-module flows XF-05 to XF-08 stay in the Part02 anchor §5; the function chapters here design only the LMS steps of each flow. The AMS side of the date check (AMS0110, API-AMS-12) and AMS0010 to AMS0060 and AMS0130 as callers of LMS0070 are designed in PMS-HLD-Part02-M2-AMS; the EIMS side of XF-07 (EIMS0040) and the EIMS APIs LMS calls (API-EIMS-22 to 25) in PMS-HLD-Part02-M1-EIMS.
 - Design status per function: Not started until its chapter is drafted, then Draft, In review, Approved or Deferred (D-123).
 - Notifications: none in the POC (C-05, NM is Phase 2). Each function's §3.2.n.5.9 shows "None (C-05)" with its audit and activity-log entries; the in-app items of BRD §10 (NOT-LMS-01 to 05) are list statuses, form banners, dashboard to-do items and inbox items supplied by LMS0010, LMS0020, LMS0040 and LMS0090.
@@ -74,13 +75,13 @@ Reading rules:
 
 | # | Document | Purpose |
 | --- | --- | --- |
-| 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.9 | Overall architecture and design: integration catalogue §8.2 (rows 4, 5, 7, 8, 10), resilience defaults §8.5, authorization §9.7 to §9.9, log record §10.3, flow reference §10.5, masking §10.8, load tests (§14), NFR realization §16.3 |
-| 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.8 | Principles and patterns catalogue; ADR register |
-| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.7 | Function index §4, cross-module flows XF-05 to XF-08 (§5), API, error, audit and frontend conventions (§6), roll-up inventories (§7) |
-| 4 | PMS-HLD-Part02-M2-AMS-Functional v1.0 rev 0.11 | Pattern of this document; AMS0110 (API-AMS-12, INT-06) called by LMS0020 and LMS0050; AMS0010 to AMS0060 and AMS0130 call LMS0070 |
-| 5 | PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.11 | EIMS APIs that LMS calls: API-EIMS-22 to 25 (INT-03, INT-04); EIMS0040 calls LMS0080 (INT-09) |
-| 6 | PMS-HLD-Part02-M5-SUP-Functional (planned) | UM0060 role and data-scope checks, UM0070 no-access page, ADM0010 to ADM0060 audit, activity log and flow reference |
-| 7 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.7 and PMS-HLD-Part03-M3-LMS-Datamodel (planned) | Data model: lms ownership, conventions, common columns, common audit entry, cross-service rows; LMS entity definitions |
+| 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.10 | Overall architecture and design: integration catalogue §8.2 (rows 4, 5, 7, 8, 10), resilience defaults §8.5, authorization §9.7 to §9.9, log record §10.3, flow reference §10.5, masking §10.8, load tests (§14), NFR realization §16.3 |
+| 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.9 | Principles and patterns catalogue; ADR register |
+| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.11 | Function index §4, cross-module flows XF-05 to XF-08 (§5), API, error, audit and frontend conventions (§6), roll-up inventories (§7) |
+| 4 | PMS-HLD-Part02-M2-AMS-Functional v1.0 rev 0.12 | Pattern of this document; AMS0110 (API-AMS-12, INT-06) called by LMS0020 and LMS0050; AMS0010 to AMS0060 and AMS0130 call LMS0070 |
+| 5 | PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.12 | EIMS APIs that LMS calls: API-EIMS-22 to 25 (INT-03, INT-04); EIMS0040 calls LMS0080 (INT-09) |
+| 6 | PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.7 | UM0060 role and data-scope checks, UM0070 no-access page, ADM0010 to ADM0060 audit, activity log and flow reference |
+| 7 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.11 and PMS-HLD-Part03-M3-LMS-Datamodel | Data model: lms ownership, conventions, common columns, common audit entry, cross-service rows; LMS entity definitions |
 | 8 | API contract `contracts/openapi/lms-v1.yaml` (planned) | OpenAPI 3 contract of the LMS APIs |
 
 ## 3. Module: Leave Management System
@@ -140,7 +141,7 @@ flowchart TD
 
 #### 3.1.3 High-level ER diagram
 
-Entity level only; full definitions in PMS-HLD-Part03-M3-LMS-Datamodel (planned).
+Entity level only; full definitions in PMS-HLD-Part03-M3-LMS-Datamodel.
 
 ```mermaid
 flowchart LR
@@ -1982,5 +1983,5 @@ Not in the template; records how this document settled the items handed over by 
 | (d) LMS0080 – INT-09 for EIMS0040, Rejected requests | Prompt; D-71, D-154 | Settled (D-162, D-167): every status except Cancelled counts (Rejected included); [API-LMS-10 : GET /api/lms/v1/internal/employees/{employeeId}/leave-before], count and up to 50 requests, shaped like API-AMS-13 |
 | XF-07 LMS side – backdated leave during a date-of-joining change | Part02 anchor §5.7 | Settled (D-162, D-166): LMS0050 re-checks the from date against the current date of joining at approval (LMS-BUS-003) |
 | Events and scheduled jobs | Prompt; BRD §11 | Confirmed none (D-162) |
-| Requirements handed to other documents | This document | PMS-HLD-Part03-M3-LMS-Datamodel: database backstop – no two active Submitted or Approved requests of one employee with overlapping date ranges (D-164); Request Date (IST date of the first submission) and Submitted Date on every submission (BR-LMS-07); decision fields cleared on resubmit and allowed only on Approved and Rejected requests; is_active always true in the POC (D-85); audit list as §3.1.4 with approver and decision time as changed_by and changed_at (D-160 pattern); indexes for the per-employee and date-range reads (LMS0010, LMS0040, LMS0070, LMS0080, LMS0090). PMS-HLD-Part02-M2-AMS: none – its references to LMS0070 stay valid; the API id API-LMS-09 is recorded in the Part02 anchor §7.1 (set consistency check aligns the AMS text) |
+| Requirements handed to other documents | This document | PMS-HLD-Part03-M3-LMS-Datamodel: database backstop – no two active Submitted or Approved requests of one employee with overlapping date ranges (D-164); Request Date (IST date of the first submission) and Submitted Date on every submission (BR-LMS-07); decision fields cleared on resubmit and allowed only on Approved and Rejected requests; is_active always true in the POC (D-85); audit list as §3.1.4 with approver and decision time as changed_by and changed_at (D-160 pattern); indexes for the per-employee and date-range reads (LMS0010, LMS0040, LMS0070, LMS0080, LMS0090). PMS-HLD-Part02-M2-AMS: none – its references to LMS0070 stay valid; the API id API-LMS-09 is recorded in the Part02 anchor §7.1 (the AMS text was aligned at the set consistency check, D-195) |
 

@@ -17,6 +17,7 @@ Date: December 2026
 | 1.0 | 0.3 | 03-Dec-2026 | Rajesh Verma | §3.2 OUTBOX_EVENT drafted: event id as key, identity sequence for the write order, foreign key to ATTENDANCE, envelope as jsonb, sent time, partial index on unsent rows, no attempt columns (D-159) |
 | 1.0 | 0.4 | 03-Dec-2026 | Rajesh Verma | §3.3 JOB_LOCK (two lease rows, conditional-update lease on the database clock, pattern for SMS) and the AMS audit list drafted; PMS-HLD-Part02-M2-AMS audit columns aligned with the list (rev 0.11) (D-160) |
 | 1.0 | 0.5 | 03-Dec-2026 | Rajesh Verma | §4 ER diagram, §5 volumetrics, §6 sample data (entry to re-approval after a reopen), open items (none) and items brought forward drafted; all sections drafted (D-161) |
+| 1.0 | 0.6 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): current revisions in the reference documents; OI-P03-01 reference closed |
 
 ### 1.2 Review and approval
 
@@ -46,10 +47,10 @@ Reading rules:
 | # | Document | Purpose |
 | --- | --- | --- |
 | 1 | PMS-BRD-M2-AMS v1.0 (§6.1 attendance lifecycle, §8 rules VR-AMS-01 to 07 and BR-AMS-01 to 06, §9.1 Attendance, §13 volumetrics); PMS-BRD anchor v1.0 (BR-CMN rules, §8.1 volumetrics); PMS-BRD-M5-SUP v1.0 (FR-ADM-101 to 105 audit) | Status lifecycle, data requirements, rules, volumetrics (approved baseline, D-107) |
-| 2 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.6 | Ownership (§2.2), conventions (§2.3), common columns (§2.4), common audit entry (§2.5), entity index (§3.2), cross-service data (§5), classification (§6), volumetrics and the JOB-AMS-01 clean-up rule (§7), schema management and control rows (§8) |
-| 3 | PMS-HLD-Part02-M2-AMS-Functional v1.0 rev 0.10 | Functions AMS0010 to AMS0130 that use these entities; high-level ER (§3.1.3), status handling (§3.1.4), outbox relay, event schemas and JOB-AMS-01 (§3.2.9), API inventory (§4.2), error catalogue (§4.5), requirements handed to this document (§5.3) |
-| 4 | PMS-HLD-Part03-M1-EIMS-Datamodel v1.0 rev 0.5 | Pattern of this document |
-| 5 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.9 | Data architecture and backups (§12), outbox and job lock (§8.3), volumetrics (§17) |
+| 2 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.11 | Ownership (§2.2), conventions (§2.3), common columns (§2.4), common audit entry (§2.5), entity index (§3.2), cross-service data (§5), classification (§6), volumetrics and the JOB-AMS-01 clean-up rule (§7), schema management and control rows (§8) |
+| 3 | PMS-HLD-Part02-M2-AMS-Functional v1.0 rev 0.12 | Functions AMS0010 to AMS0130 that use these entities; high-level ER (§3.1.3), status handling (§3.1.4), outbox relay, event schemas and JOB-AMS-01 (§3.2.9), API inventory (§4.2), error catalogue (§4.5), requirements handed to this document (§5.3) |
+| 4 | PMS-HLD-Part03-M1-EIMS-Datamodel v1.0 rev 0.6 | Pattern of this document |
+| 5 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.10 | Data architecture and backups (§12), outbox and job lock (§8.3), volumetrics (§17) |
 | 6 | Decision log and ADRs | D-01 to D-157; ADR-001 to ADR-006 (ADR-006 outbox, idempotent consumer and nightly reconciliation) |
 | 7 | API and event contracts `contracts/openapi/ams-v1.yaml`, `contracts/events/ams.attendance.approved-v1.json`, `contracts/events/ams.attendance.reopened-v1.json` (planned) | AMS API schemas and event schemas v1 (D-153) |
 
@@ -356,5 +357,5 @@ Not in the template; records how this document settled the items handed over by 
 | (f) Index plan | Part02-M2-AMS reads, PT-06 | Primary and partial unique keys only on ATTENDANCE, one partial index on OUTBOX_EVENT; more only after a load-test miss (D-158, D-159) |
 | (g) Audit list | Anchor §2.5 | ATTENDANCE creation, times, status with remarks and is_active; decision fields recorded by changed_by and changed_at as EIMS (D-160); PMS-HLD-Part02-M2-AMS rev 0.11 aligned |
 | OI-P03-02 attendance times in salary records | Part03 anchor §9.1 | Not an AMS item; the approved event carries the from and to time (D-147); stays with PMS-HLD-Part03-M4-SMS |
-| OI-P03-01 Part01 §12 and §17 alignment | Part03 anchor §9.1 | Reference only – set consistency check |
+| OI-P03-01 Part01 §12 and §17 alignment | Part03 anchor §9.1 | Closed (D-195) at the set consistency check – Part01 §12 and §17 aligned |
 | OI-P02M2-01 to 03 | PMS-HLD-Part02-M2-AMS §5.2 | Reference only – product owner at the set consistency check; no data-model impact |

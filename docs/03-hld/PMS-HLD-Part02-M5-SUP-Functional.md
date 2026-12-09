@@ -18,6 +18,7 @@ Date: December 2026
 | 1.0 | 0.4 | 04-Dec-2026 | Rajesh Verma | §4.2 drafted: responsibility matrix, user categories, identity-provider parameters, gateway session endpoints API-AUTH-01 to 06; AUTH0010 sign-in with the BR-AUTH-02 message order; AUTH0020 set password as a required step; AUTH0030 change password on one identity-provider page with the current password through the PMS identity-provider extension; AUTH0040 idle and absolute limits ending the gateway and identity-provider session, back-channel logout relayed between gateway instances; AUTH0050 log out; AUTH0060 events in the identity-provider store and the log store, 90 days (D-190) |
 | 1.0 | 0.5 | 05-Dec-2026 | Rajesh Verma | §4.3 NM and §4.4 DM Phase 2 stubs; §5 NFR summary, API inventory (API-UM-01 to 07, API-AUTH-01 to 06), no events or jobs, deployment settings, error catalogue with six GW codes and no SUP codes; §6 future scope, open items OI-P02M5-01 and 02, requirements handed to PMS-HLD-Part03-M5-SUP, items brought forward (a) to (f) and OI-P02-01; all sections drafted (D-191) |
 | 1.0 | 0.6 | 05-Dec-2026 | Rajesh Verma | Correction found while modelling the data: USER_ACCOUNT `created` audit entry holds the role only (no enabled value), as the EIMS audit list (PMS-HLD-Part03-M1-EIMS, D-144) – UM0010 database and audit cells (D-193) |
+| 1.0 | 0.7 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): forward references to the written data-model document and current revisions |
 
 ### 1.2 Review and approval
 
@@ -42,7 +43,7 @@ Reading rules:
 - Requirements, rules and screen behaviour are referenced by their BRD and UX ids (FR-UM, FR-AUTH, FR-ADM, VR-AUTH, BR-AUTH, BR-UM, BR-ADM, BR-CMN, FR-CMN, NFR-SUP, SCR-SH, UJ-SH) and not restated. The design is technology-neutral: identity provider, API gateway, edge, broker and logging platform are named by role (Part01 §2); product-specific configuration stays in the design notes (SUP template guidance).
 - Cross-module flows XF-01 (onboarding and account creation) and XF-09 (account changes ending sessions) stay in the Part02 anchor §5; the chapters here design only the SUP steps. The EIMS side – the transaction that holds every UM call, the order of the identity-provider call and the commit, and recovery (D-132 to D-134) – is designed in PMS-HLD-Part02-M1-EIMS and is referenced, not repeated.
 - The shell functions SH0010 to SH0040 stay designed in the anchor (§5.5, §6.5, D-123). SUP designs only what they call: UM0070 (no-access page), ADM0050 ("Reference:" in system errors) and AUTH0050 (log out from the user menu).
-- The data side – identity-provider data, the common audit entry, any gateway session store – belongs to PMS-HLD-Part03-M5-SUP-Datamodel (planned); requirements handed to it are listed in §6.3.
+- The data side – identity-provider data, the common audit entry, any gateway session store – belongs to PMS-HLD-Part03-M5-SUP-Datamodel; requirements handed to it are listed in §6.3.
 - Need-basis results only, each with its heading and phase: ADM master data and Admin configuration (§3.2, Phase 2, D-57, D-97), notification management (§4.3, Phase 2, C-05), document management (§4.4, Phase 2).
 - Design status per function: Not started until its chapter is drafted, then Draft, In review, Approved or Deferred (D-123).
 - Every diagram keeps a text-version table.
@@ -77,12 +78,12 @@ Reading rules:
 
 | # | Document | Purpose |
 | --- | --- | --- |
-| 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.9 | Integration catalogue §8.2 (rows 9, 12, 13, 14), resilience defaults §8.5, authentication and authorization §9.1 to §9.10, logging and observability §10.1 to §10.8, security guidelines and OWASP mapping §16 |
-| 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.8 | Principles and patterns catalogue; ADR register; open items OI-P01a-05 (service template), OI-P01a-07, OI-P01a-11 (reference only) |
-| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.9 | Function index §4, XF-01 and XF-09 (§5.1, §5.9), API, error, audit, activity-log and frontend conventions (§6), INT-08 row (§7.1), open item OI-P02-01 (§10.1) |
-| 4 | PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.11 | Caller of UM0010 to UM0050 inside the EIMS transaction (EIMS0020, EIMS0040 to EIMS0060; D-132 to D-134); temporary password (EIMS0030); USER_ACCOUNT audit entries; OI-P02M1-01 |
-| 5 | PMS-HLD-Part02-M2-AMS v1.0 rev 0.11, M3-LMS v1.0 rev 0.8, M4-SMS v1.0 rev 0.10 | Latest depth; how every function references UM0060, UM0070 and ADM0010 to ADM0060 (step names, threat-review rows) |
-| 6 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.9 and PMS-HLD-Part03-M5-SUP-Datamodel (planned) | Identity-provider data not modelled by PMS (§2.2), user references (§2.3), common AUDIT_ENTRY (§2.5), classification (§6), retention (§7) |
+| 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.10 | Integration catalogue §8.2 (rows 9, 12, 13, 14), resilience defaults §8.5, authentication and authorization §9.1 to §9.10, logging and observability §10.1 to §10.8, security guidelines and OWASP mapping §16 |
+| 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.9 | Principles and patterns catalogue; ADR register; open items OI-P01a-05 (service template), OI-P01a-07, OI-P01a-11 (reference only) |
+| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.11 | Function index §4, XF-01 and XF-09 (§5.1, §5.9), API, error, audit, activity-log and frontend conventions (§6), INT-08 row (§7.1), open item OI-P02-01 (§10.1) |
+| 4 | PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.12 | Caller of UM0010 to UM0050 inside the EIMS transaction (EIMS0020, EIMS0040 to EIMS0060; D-132 to D-134); temporary password (EIMS0030); USER_ACCOUNT audit entries; OI-P02M1-01 |
+| 5 | PMS-HLD-Part02-M2-AMS v1.0 rev 0.12, M3-LMS v1.0 rev 0.8, M4-SMS v1.0 rev 0.10 | Latest depth; how every function references UM0060, UM0070 and ADM0010 to ADM0060 (step names, threat-review rows) |
+| 6 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.11 and PMS-HLD-Part03-M5-SUP-Datamodel | Identity-provider data not modelled by PMS (§2.2), user references (§2.3), common AUDIT_ENTRY (§2.5), classification (§6), retention (§7) |
 | 7 | Identity-provider realm configuration kept as code (Part01 §9.2) and API contracts `contracts/openapi/` (planned) | Configuration as code of the realm, clients, policies and login theme; module contracts |
 
 ### 2.2 Supporting module overview

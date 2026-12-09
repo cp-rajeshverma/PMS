@@ -15,6 +15,7 @@ Date: December 2026
 | 1.0 | 0.1 | 05-Dec-2026 | Rajesh Verma | First draft of §1–§3, based on the approved BRD set v1.0 (D-107), PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.5 (D-187 to D-191), the Part03 anchor v1.0 rev 0.9, PMS-HLD-Part01 v1.0 rev 0.9 and the EIMS, AMS, LMS and SMS data-model documents as pattern; SUP data-model answers of 5 Dec 2026 – no new PMS entity, read-only audit role defined here and referenced in the anchor §2.3, OI-P03M4-01 closed here, review grouping (D-192) |
 | 1.0 | 0.2 | 05-Dec-2026 | Rajesh Verma | §4 drafted per group – identity-provider store described as a provided capability (items, link by Employee Id, backup, seed) and gateway sessions in memory; Notification, Reference & master data and Document Phase 2; Audit & activity log – AUDIT_ENTRY by reference, USER_ACCOUNT record type, read-only role `audit_reader`, activity-log record mapped to the BRD entry; Integration & messaging by reference to the AMS and SMS tables; §5 ER view with stubs (D-193) |
 | 1.0 | 0.3 | 05-Dec-2026 | Rajesh Verma | §6 volumetrics and retention (identity-provider accounts, sessions and events, gateway sessions, audit breakdown per database, activity log) and §7 appendix (no open item of its own, items brought forward (a) to (e), the SUP Part02 hand-over and OI-P03M4-01 closed) drafted; all sections drafted (D-194) |
+| 1.0 | 0.4 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): current revisions in the reference documents; §6 audit figure about 40,000 a month; OI-P03-01 reference closed |
 
 ### 1.2 Review and approval
 
@@ -44,7 +45,7 @@ Reading rules:
 - **Need-basis result (prompt items (a), (b)).** No new PMS entity. User accounts, roles, hashed credentials, lock state, identity-provider sessions and security events are provided by the identity provider's store; the link to PMS is the Employee Id as user name, and EIMS keeps a copy of the role on EMPLOYEE (D-131, D-141). Audit is the anchor's AUDIT_ENTRY; the activity log is in the log store; the outbox, processed-event, applied-version and job-lock tables are already defined in the AMS and SMS documents; notification, reference and master data and documents are Phase 2 or not needed.
 - **Gateway sessions (prompt item (c)).** Kept in the gateway's memory per instance with session affinity at the edge (ADR-004, D-110 (6), D-190); no PMS store and no columns. A shared store is Future.
 - **Read-only audit role (ADM0020, D-188).** Defined in §4.3; the anchor §2.3 "Database users" row refers to it (anchor revision at the close-out).
-- **Audit roll-up (OI-P03M4-01).** The module estimates add up to about 40,000 entries a month (eims a few hundred, ams about 15,000, lms about 700, sms about 24,000), in line with the anchor §7 figure of about 41,000 a month and Part01 §17 (about 490,000 a year); the open item compared the four-database total with the sms share alone. Closed here with the breakdown in §6 and in the anchor §7.
+- **Audit roll-up (OI-P03M4-01).** The module estimates add up to about 40,000 entries a month (eims a few hundred, ams about 15,000, lms about 700, sms about 24,000), in line with the anchor §7 and Part01 §17 (about 490,000 a year); the open item compared the four-database total with the sms share alone. Closed here with the breakdown in §6 and in the anchor §7.
 - **Review grouping.** R1 §1–§3; R2 §4–§5; R3 §6–§7.
 
 ### 2.1 Reference documents
@@ -52,10 +53,10 @@ Reading rules:
 | # | Document | Purpose |
 | --- | --- | --- |
 | 1 | PMS-BRD (anchor §4, §8.1) and PMS-BRD-M5-SUP v1.0 (§3 need basis, §8 audit and activity log FR-ADM-101 to 117, §11 data – user account, audit log entry, activity log entry, §12 NFRs) | Roles, supporting requirements, data requirements (approved baseline, D-107) |
-| 2 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.9 | Ownership (§2.2), conventions and database users (§2.3), common audit entry (§2.5), entity index (§3.2), classification (§6), volumetrics (§7), schema management and seed (§8), open items (§9.1) |
-| 3 | PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.5 | Supporting functions ADM0010 to ADM0060, UM0010 to UM0070, AUTH0010 to AUTH0060; requirements handed to this document (§6.3) |
-| 4 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.9 (§9 authentication and authorization, §10 logging, §12 data architecture, §13 seed data, §17 volumetrics) | Identity, audit and logging architecture; backups and sizing |
-| 5 | PMS-HLD-Part03-M1-EIMS v1.0 rev 0.5, M2-AMS v1.0 rev 0.5, M3-LMS v1.0 rev 0.3, M4-SMS v1.0 rev 0.5 | Pattern; EMPLOYEE role copy and USER_ACCOUNT audit entries (EIMS); OUTBOX_EVENT and JOB_LOCK (AMS); PROCESSED_EVENT, ATTENDANCE_APPLIED_VERSION, JOB_LOCK (SMS); audit estimates |
+| 2 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.11 | Ownership (§2.2), conventions and database users (§2.3), common audit entry (§2.5), entity index (§3.2), classification (§6), volumetrics (§7), schema management and seed (§8), open items (§9.1) |
+| 3 | PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.7 | Supporting functions ADM0010 to ADM0060, UM0010 to UM0070, AUTH0010 to AUTH0060; requirements handed to this document (§6.3) |
+| 4 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.10 (§9 authentication and authorization, §10 logging, §12 data architecture, §13 seed data, §17 volumetrics) | Identity, audit and logging architecture; backups and sizing |
+| 5 | PMS-HLD-Part03-M1-EIMS v1.0 rev 0.6, M2-AMS v1.0 rev 0.5, M3-LMS v1.0 rev 0.3, M4-SMS v1.0 rev 0.5 | Pattern; EMPLOYEE role copy and USER_ACCOUNT audit entries (EIMS); OUTBOX_EVENT and JOB_LOCK (AMS); PROCESSED_EVENT, ATTENDANCE_APPLIED_VERSION, JOB_LOCK (SMS); audit estimates |
 | 6 | Decision log and ADRs | D-01 to D-192; ADR-003 (identity provider holds passwords), ADR-004 (gateway holds the user tokens), ADR-006 (outbox, idempotent consumer, reconciliation) |
 
 ## 3. Need-basis assessment
@@ -198,7 +199,7 @@ Figures from Part01 §17, the Part03 anchor §7 and the module data-model docume
 | AUDIT_ENTRY – ams | 0 | About 15,000 | About 0.55 million | As above | None |
 | AUDIT_ENTRY – lms | 0 | About 700 | About 25,000 | As above | None |
 | AUDIT_ENTRY – sms | 0 | About 24,000 | About 0.87 million | As above | None |
-| AUDIT_ENTRY – all four databases | 0 | About 40,000 (anchor §7: about 41,000) | About 1.5 million (about 0.45 GB at 0.3 KB) | As above | None; all databases stay below 3 GB in year 5 (Part01 §17) |
+| AUDIT_ENTRY – all four databases | 0 | About 40,000 (about 490,000 a year, anchor §7 and Part01 §17) | About 1.5 million (about 0.45 GB at 0.3 KB) | As above | None; all databases stay below 3 GB in year 5 (Part01 §17) |
 | Activity log and security records (log store) | 0 | About 20,000 records a day at year-1 usage, about 0.5 KB each | About 1 GB at any time (90 days) | 90 days Production; 14 days Dev and QA (FR-ADM-116) | Log-store retention |
 
 The audit breakdown closes OI-P03M4-01 (D-192): the module estimates add up to the anchor and Part01 §17 totals, so neither total changes; the anchor §7 row gains the breakdown.
@@ -209,7 +210,7 @@ The audit breakdown closes OI-P03M4-01 (D-192): the module estimates add up to t
 
 | Id | Question | Owner | Status |
 | --- | --- | --- | --- |
-| – | No open item of this document. Open items that touch SUP data stay where they are: OI-P02M1-01 (restore with the identity provider – docs/04-standards/database-and-data), OI-P03-01 (Part01 §12 and §17 alignment – set consistency check), OI-P02M5-02 (identity-provider extension and back-channel logout – build start) | – | – |
+| – | No open item of this document. Open items that touch SUP data stay where they are: OI-P02M1-01 (restore with the identity provider – docs/04-standards/database-and-data), OI-P03-01 (Part01 §12 and §17 alignment – closed at the set consistency check, D-195), OI-P02M5-02 (identity-provider extension and back-channel logout – build start) | – | – |
 
 ### 7.2 Items brought forward
 
@@ -224,5 +225,5 @@ Not in the template; records how the prompt points and the items handed over wer
 | (e) ER view and volumetrics; audit roll-up | SUP Part03 prompt | §5 ER view; §6 with the audit breakdown; OI-P03M4-01 closed (D-192) |
 | PMS-HLD-Part02-M5-SUP §6.3 items 1 to 6 | SUP Part02 | 1 identity-provider store – §4.1; 2 USER_ACCOUNT entries – §4.3; 3 read-only role – §4.3; 4 gateway sessions – §4.1; 5 log store and volumes – §4.3, §6; 6 `flow_ref` – unchanged, as defined in the anchor §2.5 and the AMS and SMS documents |
 | OI-P03M4-01 audit roll-up | PMS-HLD-Part03-M4-SMS | Closed (D-192) – §6; anchor §7 row and the SMS document's open-item row updated at the close-out |
-| OI-P03-01 | Part03 anchor §9.1 | Reference only – set consistency check |
+| OI-P03-01 | Part03 anchor §9.1 | Closed (D-195) at the set consistency check – Part01 §12 and §17 aligned |
 | OI-P02M1-01 | PMS-HLD-Part02-M1-EIMS | Reference only – §4.1 backup and restore |

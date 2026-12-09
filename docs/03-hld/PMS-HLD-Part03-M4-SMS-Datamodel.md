@@ -18,6 +18,7 @@ Date: December 2026
 | 1.0 | 0.4 | 04-Dec-2026 | Rajesh Verma | §3.4 RECONCILIATION_RUN (run log with status RUNNING, SUCCEEDED, FAILED, four counts, failing step, flow reference and holder; a run left RUNNING closed by the next run), §3.5 RECONCILIATION_MISMATCH (one row per salary record involved, four kinds, non-sensitive detail, FK to the run) and §3.6 JOB_LOCK (row JOB-CMN-01, AMS layout and lease rule, 15-minute lease, seed row) drafted (D-185) |
 | 1.0 | 0.5 | 04-Dec-2026 | Rajesh Verma | §3.7 audit list, §4 ER diagram, §5 volumetrics, §6 sample data (generate, duplicate, approve, dispute, reopen and void, regenerate at a new rate, nightly run), open item OI-P03M4-01 and items brought forward drafted; §3.3 processed-event volume aligned with the anchor (about 6,600 rows); all sections reviewed (D-186) |
 | 1.0 | 0.6 | 05-Dec-2026 | Rajesh Verma | §6.2 OI-P03M4-01 closed – roll-up confirmed in PMS-HLD-Part03-M5-SUP §6 (D-192, D-194) |
+| 1.0 | 0.7 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): current revisions in the reference documents; §5 audit note (OI-P03M4-01 closed, D-192); OI-P03-01 reference closed |
 
 ### 1.2 Review and approval
 
@@ -55,10 +56,10 @@ Reading rules:
 | # | Document | Purpose |
 | --- | --- | --- |
 | 1 | PMS-BRD-M4-SMS v1.0 (§6.1 salary record lifecycle, §8 rules VR-SMS-01 to 04 and BR-SMS-01 to 13, §9.1 Salary record, §13 volumetrics); PMS-BRD anchor v1.0 (BR-CMN rules, §8.1 volumetrics); PMS-BRD-M5-SUP v1.0 (FR-ADM-101 to 105 audit) | Status lifecycle, data requirements, rules, volumetrics (approved baseline, D-107) |
-| 2 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.8 | Ownership (§2.2), conventions (§2.3), common columns (§2.4), common audit entry (§2.5), entity index (§3.2), cross-service data (§5), classification (§6), volumetrics and clean-up (§7), schema management (§8), OI-P03-02 (§9.1) |
-| 3 | PMS-HLD-Part02-M4-SMS-Functional v1.0 rev 0.9 | Functions SMS0010 to SMS0120 that use these entities; high-level ER (§3.1.3), status handling (§3.1.4), API inventory (§4.2), events consumed (§4.3), JOB-CMN-01 (§4.4), error catalogue (§4.5), requirements handed to this document (§5.3) |
-| 4 | PMS-HLD-Part03-M2-AMS-Datamodel v1.0 rev 0.5 (JOB_LOCK layout and lease rule §3.3, D-160); PMS-HLD-Part03-M3-LMS-Datamodel v1.0 rev 0.3; PMS-HLD-Part03-M1-EIMS-Datamodel v1.0 rev 0.5 | Pattern of this document |
-| 5 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.9 | Data architecture and backups (§12), volumetrics (§17), load tests (§14) |
+| 2 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.11 | Ownership (§2.2), conventions (§2.3), common columns (§2.4), common audit entry (§2.5), entity index (§3.2), cross-service data (§5), classification (§6), volumetrics and clean-up (§7), schema management (§8), OI-P03-02 (§9.1) |
+| 3 | PMS-HLD-Part02-M4-SMS-Functional v1.0 rev 0.11 | Functions SMS0010 to SMS0120 that use these entities; high-level ER (§3.1.3), status handling (§3.1.4), API inventory (§4.2), events consumed (§4.3), JOB-CMN-01 (§4.4), error catalogue (§4.5), requirements handed to this document (§5.3) |
+| 4 | PMS-HLD-Part03-M2-AMS-Datamodel v1.0 rev 0.6 (JOB_LOCK layout and lease rule §3.3, D-160); PMS-HLD-Part03-M3-LMS-Datamodel v1.0 rev 0.4; PMS-HLD-Part03-M1-EIMS-Datamodel v1.0 rev 0.6 | Pattern of this document |
+| 5 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.10 | Data architecture and backups (§12), volumetrics (§17), load tests (§14) |
 | 6 | Decision log and ADRs | D-01 to D-182; ADR-001 to ADR-006 (ADR-006 outbox, idempotent consumer and reconciliation) |
 | 7 | API contract `contracts/openapi/sms-v1.yaml` (planned); event schemas `contracts/events/ams.attendance.approved-v1.json`, `ams.attendance.reopened-v1.json` | SMS API schemas; the event fields copied into SALARY_RECORD |
 
@@ -407,7 +408,7 @@ Figures from PMS-BRD-M4-SMS §13 and the anchor §7 (about 100 employees, one sa
 | JOB_LOCK | 1 row | 0 | 1 row | Kept | None |
 | AUDIT_ENTRY (sms part) | 0 | About 24,000 (estimate: about 11 entries per record – creation with 8 initial values, approve, accept; more for disputes and voids) | About 870,000 | As long as the record (FR-ADM-103) | None |
 
-The sms database stays under 400 MB in year 3, most of it the audit trail; no archival is needed (Part01 §17). The sms audit estimate is above the share the anchor §7 roll-up assumed (about 41,000 entries a month for the four databases); the anchor row is refreshed at the set consistency check (OI-P03M4-01).
+The sms database stays under 400 MB in year 3, most of it the audit trail; no archival is needed (Part01 §17). The sms share (about 24,000 a month) is part of the anchor §7 total of about 40,000 entries a month for the four databases (OI-P03M4-01 closed, D-192; breakdown in PMS-HLD-Part03-M5-SUP §6).
 
 ## 6. Appendix
 
@@ -460,5 +461,5 @@ Not in the template; records how this document settled the items handed over by 
 | (h) Audit list | Anchor §2.5, D-160 | SALARY_RECORD creation and status changes with remark, explanation or void reason; envelope actor or SYSTEM; decision times through changed_by and changed_at (D-186); PMS-HLD-Part02-M4-SMS audit cells aligned (rev 0.10) |
 | (i) Classification | Anchor §6 | Rate and amount Sensitive – pay, never logged (D-183) |
 | OI-P03-02 attendance times in salary records (data side) | Part03 anchor §9.1 | Settled (D-182): from_time and to_time copied at generation; anchor §9.1 closed |
-| OI-P03-01 Part01 §12 and §17 alignment | Part03 anchor §9.1 | Reference only – set consistency check |
+| OI-P03-01 Part01 §12 and §17 alignment | Part03 anchor §9.1 | Closed (D-195) at the set consistency check – Part01 §12 and §17 aligned |
 | OI-P02M4-01 | PMS-HLD-Part02-M4-SMS §5.2 | Reference only – product owner; the void reason text is a value of remarks, no data-model impact |

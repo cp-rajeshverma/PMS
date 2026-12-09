@@ -15,6 +15,7 @@ Date: December 2026
 | 1.0 | 0.1 | 04-Dec-2026 | Rajesh Verma | First draft of §1–§2, based on PMS-BRD-M3-LMS v1.0 (D-107), PMS-HLD-Part03-Datamodel v1.0 rev 0.7, PMS-HLD-Part02-M3-LMS-Functional v1.0 rev 0.8 and the AMS and EIMS data models as pattern; LMS data-model design answers of 4 Dec 2026 – leave days as a generated column, overlap backstop as an exclusion constraint, no further index, three reviews (D-170) |
 | 1.0 | 0.2 | 04-Dec-2026 | Rajesh Verma | §3.1 LEAVE_REQUEST drafted: 18 columns with generated days, request date and submission time, exclusion constraint against overlapping Submitted or Approved requests, type, status, date-order, decision-field, remarks and is_active checks, no further index, classification (D-171) |
 | 1.0 | 0.3 | 04-Dec-2026 | Rajesh Verma | §3.2 audit list, §4 ER diagram, §5 volumetrics, §6 sample data (submit, overlap refused, reject, fix and approve, cancel), open items (none) and items brought forward drafted; all sections reviewed (D-172) |
+| 1.0 | 0.4 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): current revisions in the reference documents; OI-P03-01 reference closed |
 
 ### 1.2 Review and approval
 
@@ -50,10 +51,10 @@ Reading rules:
 | # | Document | Purpose |
 | --- | --- | --- |
 | 1 | PMS-BRD-M3-LMS v1.0 (§6.1 leave request lifecycle, §8 rules VR-LMS-01 to 07 and BR-LMS-01 to 09, §9.1 Leave, §13 volumetrics); PMS-BRD anchor v1.0 (BR-CMN rules, §8.1 volumetrics); PMS-BRD-M5-SUP v1.0 (FR-ADM-101 to 105 audit) | Status lifecycle, data requirements, rules, volumetrics (approved baseline, D-107) |
-| 2 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.7 | Ownership (§2.2), conventions (§2.3), common columns (§2.4), common audit entry (§2.5), entity index (§3.2), cross-service data (§5), classification (§6), volumetrics (§7), schema management (§8) |
-| 3 | PMS-HLD-Part02-M3-LMS-Functional v1.0 rev 0.8 | Functions LMS0010 to LMS0090 that use these entities; high-level ER (§3.1.3), status handling (§3.1.4), API inventory (§4.2), error catalogue (§4.5), requirements handed to this document (§5.3) |
-| 4 | PMS-HLD-Part03-M2-AMS-Datamodel v1.0 rev 0.5; PMS-HLD-Part03-M1-EIMS-Datamodel v1.0 rev 0.5 | Pattern of this document |
-| 5 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.9 | Data architecture and backups (§12), volumetrics (§17), load tests (§14) |
+| 2 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.11 | Ownership (§2.2), conventions (§2.3), common columns (§2.4), common audit entry (§2.5), entity index (§3.2), cross-service data (§5), classification (§6), volumetrics (§7), schema management (§8) |
+| 3 | PMS-HLD-Part02-M3-LMS-Functional v1.0 rev 0.9 | Functions LMS0010 to LMS0090 that use these entities; high-level ER (§3.1.3), status handling (§3.1.4), API inventory (§4.2), error catalogue (§4.5), requirements handed to this document (§5.3) |
+| 4 | PMS-HLD-Part03-M2-AMS-Datamodel v1.0 rev 0.6; PMS-HLD-Part03-M1-EIMS-Datamodel v1.0 rev 0.6 | Pattern of this document |
+| 5 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.10 | Data architecture and backups (§12), volumetrics (§17), load tests (§14) |
 | 6 | Decision log and ADRs | D-01 to D-170; ADR-001 to ADR-006 |
 | 7 | API contract `contracts/openapi/lms-v1.yaml` (planned) | LMS API schemas |
 
@@ -237,7 +238,7 @@ Not in the template; records how this document settled the items handed over by 
 | (d) Index plan | Part02-M3-LMS reads, Part01 §14 | Primary key and the exclusion constraint's GiST index only; more only after a load-test miss (D-170, D-171) |
 | (e) Audit list | Anchor §2.5 | LEAVE_REQUEST creation, type and dates, status with remarks; submission and decision recorded by changed_by and changed_at as AMS (D-172) |
 | No outbox, job lock or other system table | Anchor §2.2; PMS-HLD-Part02-M3-LMS §4.3, §4.4 | Confirmed (D-162, D-170) |
-| OI-P03-01 Part01 §12 and §17 alignment | Part03 anchor §9.1 | Reference only – set consistency check |
+| OI-P03-01 Part01 §12 and §17 alignment | Part03 anchor §9.1 | Closed (D-195) at the set consistency check – Part01 §12 and §17 aligned |
 | OI-P03-02 attendance times in salary records | Part03 anchor §9.1 | Not an LMS item; stays with PMS-HLD-Part03-M4-SMS |
 | OI-P02M3-01 | PMS-HLD-Part02-M3-LMS §5.2 | Reference only – product owner at the set consistency check; no data-model impact |
 

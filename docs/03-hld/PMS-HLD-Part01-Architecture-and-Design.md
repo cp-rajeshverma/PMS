@@ -20,6 +20,7 @@ Date: November 2026
 | 1.0 | 0.7 | 22-Nov-2026 | Rajesh Verma | PostgreSQL 18 in every environment (§11, AR-05); OI-P01-04 closed (D-115) |
 | 1.0 | 0.8 | 22-Nov-2026 | Rajesh Verma | §4.1 catalogue group R renamed "Delivery governance & knowledge management (DG)" (D-116) |
 | 1.0 | 0.9 | 23-Nov-2026 | Rajesh Verma | §4.1 counts from the Part01a assessment; §4.2 Cloud first reference corrected (D-109, ADR-002); §18 linked to the Part01a ADR register; OI-P01-01 closed (D-117 to D-121) |
+| 1.0 | 0.10 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): §3.1 checklist rows 7 to 10 status; §4.1 counts 230 / 32 / 6 / 62 after AP-CP-06, AP-DATA-09, AP-PERF-03 Deferred; §6.1 row 7 and §12 no in-memory copies (D-147) and entities per service from the Part03 anchor; §8.2 rows 6, 9 and 11 (INT-05 own rate D-174, INT-08 settled order and recovery, INT-10 caller AMS); §17 outbox, processed-event, applied-version and reconciliation rows, audit about 40,000 a month (D-194) – OI-P03-01 closed; §20.2 glossary rows HSTS, MFA, OWASP, problem details, STRIDE, WCAG; diagram text-version labels in §6 |
 
 ### 1.2 Review and approval
 
@@ -93,10 +94,10 @@ Implementation starts only when every mandatory artifact below is approved. The 
 | 4 | Integration architecture | Part01 §8 | Yes | Architect, module dev leads | Approved (section review) | 22 Nov 2026 |
 | 5 | Authentication & authorization | Part01 §9 | Yes | Security / IT owner, Architect | Approved (section review) | 22 Nov 2026 |
 | 6 | Logging & observability | Part01 §10 | Yes | IT operations, Architect | Approved (section review) | 22 Nov 2026 |
-| 7 | Principles & patterns compliance | Part01a | Yes | Architect | Not started (after Part01, D-108) | |
-| 8 | Functional HLDs per module | Part02 anchor, M1-EIMS to M4-SMS, M5-SUP | Yes | BA, HR Manager, Finance Manager, dev leads | Not started | |
-| 9 | Data model | Part03 anchor, M1-EIMS to M4-SMS, M5-SUP | Yes | Architect, DBA | Not started | |
-| 10 | API and event contracts | `contracts/openapi`, `contracts/events` | Yes | Dev leads | Not started (from Part02) | |
+| 7 | Principles & patterns compliance | Part01a | Yes | Architect | Approved (section review, D-117 to D-121); final approval with the HLD set at the Stage 3 gate | 23 Nov 2026 |
+| 8 | Functional HLDs per module | Part02 anchor, M1-EIMS to M4-SMS, M5-SUP | Yes | BA, HR Manager, Finance Manager, dev leads | In review – all sections reviewed (D-122 to D-125, D-130 to D-139, D-147 to D-156, D-162 to D-169, D-173 to D-181, D-187 to D-191); set consistency check D-195 | |
+| 9 | Data model | Part03 anchor, M1-EIMS to M4-SMS, M5-SUP | Yes | Architect, DBA | In review – all sections reviewed (D-126 to D-129, D-140 to D-144, D-157 to D-161, D-170 to D-172, D-182 to D-186, D-192 to D-194); set consistency check D-195 | |
+| 10 | API and event contracts | `contracts/openapi`, `contracts/events` | Yes | Dev leads | Not started – written from the approved Part02 documents before implementation (D-16, D-18) | |
 | 11 | Performance test strategy & plan | Part01 §14 | Before PT | QA, IT operations | Approved (section review) | 22 Nov 2026 |
 | 12 | Standards & guardrails | `docs/04-standards/` (12 areas, D-61) | Yes | Architect, dev leads | Not started (after the HLD documents, D-108) | |
 
@@ -121,7 +122,7 @@ The full catalogue (Part01a) assesses every principle and pattern. This chapter 
 
 ### 4.1 Compliance summary by group
 
-Counts from the Part01a assessment of all 330 catalogue items (PMS-HLD-Part01a §3; D-117 to D-120): 230 Applied, 35 Partial, 3 Deferred, 62 N/A; OI-P01-01 closed. Key items are those already fixed by approved decisions.
+Counts from the Part01a assessment of all 330 catalogue items (PMS-HLD-Part01a §3; D-117 to D-120): 230 Applied, 32 Partial, 6 Deferred, 62 N/A (caching rows AP-CP-06, AP-DATA-09, AP-PERF-03 Deferred after D-147, D-195); OI-P01-01 closed. Key items are those already fixed by approved decisions.
 
 | Group (Part01a) | Applied | Partial | Deferred | N/A | Key items |
 | --- | --- | --- | --- | --- | --- |
@@ -132,13 +133,13 @@ Counts from the Part01a assessment of all 330 catalogue items (PMS-HLD-Part01a �
 | E. Twelve-Factor App (TF) | 11 | 1 | 0 | 0 | Containers; configuration by deployment setting (D-97); stateless services |
 | F. Frontend & experience architecture (FE) | 5 | 3 | 0 | 2 | Shell with build-time module packages (ADR-001); WCAG 2.1 AA (NFR-04) |
 | G. Microservice design patterns (MS) | 25 | 3 | 1 | 5 | §4.4 |
-| H. Cloud design patterns (CP) | 24 | 2 | 1 | 17 | §4.4 |
+| H. Cloud design patterns (CP) | 24 | 1 | 2 | 17 | §4.4 |
 | I. Enterprise integration patterns (EIP) | 28 | 1 | 0 | 35 | §4.4 |
 | J. Integration principles (INT) | 11 | 2 | 0 | 0 | Contract-first (AP-INT-02); correlation id (AP-INT-06); reconciliation (AP-INT-12) |
-| K. Data architecture (DATA) | 14 | 2 | 0 | 1 | Database per service, no cross-database keys; soft delete (BR-CMN-06) |
+| K. Data architecture (DATA) | 14 | 1 | 1 | 1 | Database per service, no cross-database keys; soft delete (BR-CMN-06) |
 | L. Security architecture (SEC) | 13 | 6 | 1 | 0 | Identity provider; role and data-scope check on every request (NFR-03, FR-UM-013) |
 | M. Logging & observability (OBS) | 12 | 0 | 0 | 0 | Activity log with flow reference; audit log (NFR-09, BR-CMN-19) |
-| N. Performance & scalability (PERF) | 8 | 1 | 0 | 1 | NFR-01, NFR-07; automated load tests (D-11) |
+| N. Performance & scalability (PERF) | 8 | 0 | 1 | 1 | NFR-01, NFR-07; automated load tests (D-11) |
 | O. Resilience & availability (RES) | 7 | 3 | 0 | 0 | Outbox and nightly reconciliation; per-card dashboard loading (FR-CMN-008) |
 | P. DevOps & continuous delivery (DEV) | 7 | 4 | 0 | 0 | Path-filtered pipelines per service (D-18) |
 | Q. Testing & quality (QA) | 9 | 1 | 0 | 0 | Unit, component and container-based integration tests; end-to-end UI tests; load tests (D-11, D-16) |
@@ -352,6 +353,8 @@ flowchart TB
   CI["CI/CD pipeline"] -. deploys .-> SVC
 ```
 
+**Text version of the diagram:** the component table below.
+
 | Seq | Component | Purpose | Technology | Instances / sizing |
 | --- | --- | --- | --- | --- |
 | 1 | Load balancer / edge | Single HTTPS entry, TLS termination, WAF rule set, routing to web, gateway and identity provider | Ingress controller with WAF (§6.2) | Local: 1; AWS: managed, multi-node |
@@ -360,7 +363,7 @@ flowchart TB
 | 4 | Web server / static hosting | Serves the built shell application | Static web server container | Prod 2, Dev / QA 1 |
 | 5 | Application services | EIMS, AMS, LMS, SMS business logic and APIs; audit log in own database | Containerised services, stateless | Prod 2 each, Dev / QA 1 each; scale out to 10× (NFR-07) |
 | 6 | Message broker / queue | AMS → SMS events (INT-01, INT-02), dead-letter queue | Persistent broker (§6.2) | 1 node with persistent storage |
-| 7 | Cache server | None in the POC; services may keep short-lived in-memory copies of read-mostly data; shared cache Future | – | – |
+| 7 | Cache server | None in the POC (D-110); services keep no in-memory copies of other services' data and read them on every request (D-147); a copy or a shared cache only after a load-test miss, as a new decision | – | – |
 | 8 | Database server | One database per service plus the identity provider's | Relational database | 1 server per environment |
 | 9 | Scheduler / batch | Nightly reconciliation inside SMS; a database lock lets one instance run it (JOB-CMN-01) | In-service scheduler + lock | Runs in one SMS instance |
 | 10 | Log and monitoring stack | Activity log, metrics, traces, dashboards, alerts (NFR-09) | Open telemetry collector + log, metric and trace stores + dashboards | 1 per cluster, environments separated by label |
@@ -381,6 +384,8 @@ flowchart LR
     E2 --> R2[("Amazon RDS for PostgreSQL")]
   end
 ```
+
+**Text version of the diagram:** the component table below.
 
 | Seq | Component | On-premises POC (local machine) | AWS service (target) | Purpose | HA and scalability assurance |
 | --- | --- | --- | --- | --- | --- |
@@ -428,6 +433,8 @@ flowchart LR
   K --> D
   Z2 & Z3 -.-> O
 ```
+
+**Text version of the diagram:** the zone and traffic-flow tables below.
 
 **Network zones / subnets**
 
@@ -591,12 +598,12 @@ The text version is the integration catalogue in §8.2.
 | 3 | SMS | AMS | Approved attendance for a date range (JOB-CMN-01) | Batch (nightly) | Reconciliation for eventual consistency (AP-INT-12), scheduler agent supervisor (AP-CP-37) | REST | JSON, paged | Service token | SMS job calls AMS API | Job retries the run; result and counts logged and shown on the Admin dashboard |
 | 4 | AMS, LMS, SMS, shell | EIMS | Employee details (INT-03) | Sync | Remote procedure invocation (AP-EIP-03) | REST | JSON | User token relayed or service token (§9.9) | Via service-to-service call | Timeout, retry for reads, circuit breaker (§8.5); caller shows an error with the flow reference |
 | 5 | AMS, LMS, SMS, shell | EIMS | Approver resolution (INT-04) | Sync | As 4 | REST | JSON | As 4 | As 4 | As 4 |
-| 6 | SMS | EIMS | Current hourly wage rate (INT-05) | Sync | As 4 | REST | JSON | Service token | Called while generating a salary record | Event processing retried; not acknowledged until the rate is read |
+| 6 | SMS | EIMS | Current hourly wage rate (INT-05) | Sync | As 4 | REST | JSON | Service token | Called while generating a salary record, and for the caller's own current rate on My salary (SMS0010, D-174) | Event processing retried; not acknowledged until the rate is read |
 | 7 | AMS ↔ LMS | LMS ↔ AMS | Date check (INT-06) | Sync | As 4 | REST | JSON | As 4 | Called on save and submit | Save refused with a retry message if the check cannot be made (never skipped) |
 | 8 | Shell | EIMS, AMS, LMS, SMS | Dashboard tiles, to-dos, inbox items (INT-07) | Sync | API composition in the client (AP-MS-15) | REST via gateway | JSON | User session at the gateway | One call per module card | Each card fails on its own with Retry (FR-CMN-008) |
-| 9 | EIMS | Identity provider | User account create, role, reset, disable, end sessions (INT-08) | Sync | Remote procedure invocation (AP-EIP-03) | Identity provider admin REST API | JSON | Service account (client credentials) | EIMS calls the admin API | Failure refuses the Admin action with a reference; consistency between employee record and account designed in Part02-SUP |
+| 9 | EIMS | Identity provider | User account create, role, reset, disable, end sessions (INT-08) | Sync | Remote procedure invocation (AP-EIP-03) | Identity provider admin REST API | JSON | Service account (client credentials) | EIMS calls the admin API | Failure refuses the Admin action with a reference; every identity-provider call runs inside the EIMS local transaction and the commit follows its success; a failed commit is repaired by repeating the action, the account being created or taken over by Employee Id (PMS-HLD-Part02-M1-EIMS, D-132 to D-134; PMS-HLD-Part02-M5-SUP, D-187, D-189) |
 | 10 | EIMS | AMS, LMS | Records before a new joining date (INT-09) | Sync | As 4 | REST | JSON | Service token | EIMS calls both before saving | Change refused if either check cannot be made |
-| 11 | AMS, shell | SMS | Salary status for attendance (INT-10) | Sync | As 4 | REST | JSON | As 4 | Called in history and inbox views; caller fixed in Part02 | Status shown as unknown with Retry; Reopen not offered until known |
+| 11 | AMS | SMS | Salary status for attendance (INT-10) | Sync | As 4 | REST | JSON | As 4 | Called by the AMS service in team history (AMS0050) and before a reopen (AMS0080) – Part02 anchor §3.2 (D-122) | Status shown as unknown with Retry; Reopen not offered until known |
 | 12 | Browser | Gateway → services | All user actions | Sync | API gateway (AP-MS-05), gateway routing (AP-CP-21) | HTTPS / REST | JSON (OpenAPI 3 contracts) | Session cookie → access token at gateway | Gateway routes by context /eims, /ams, /lms, /sms | Standard error body with the flow reference (Part02 anchor) |
 | 13 | Gateway | Identity provider | Sign-in, refresh, logout | Sync | Federated identity (AP-CP-17) | OIDC | – | Confidential client | Redirect and back-channel | Sign-in error page per FR-AUTH-008 |
 | 14 | All components | Log and monitoring | Activity log, metrics, traces | Async | Log aggregation (AP-MS-20), wire tap (AP-EIP-59) | OTLP | Structured JSON logs, metrics, spans | Cluster-internal | Collector | Collector buffers; PMS keeps running |
@@ -974,14 +981,14 @@ Version policy (D-112): the latest generally available release of every framewor
 
 ## 12. Data architecture (summary)
 
-Full design in PMS-HLD-Part03-Datamodel (anchor and module documents). Each service owns its database; no other service reads or writes it, and there are no foreign keys across databases (C-02, D-10). Records are never physically deleted (BR-CMN-06); every business record carries the audit fields (BR-CMN-02, BR-CMN-07) and a version for change detection (FR-CMN-014). Schema changes are versioned migration scripts per service (D-112). No cache server (D-110); services may keep short-lived in-memory copies of read-mostly data from other services. Backups: daily logical backup per database, 7 daily and 4 weekly copies kept on a separate drive locally; RDS automated backups kept 7 days on AWS; restore tested before go-live and monthly (D-112).
+Full design in PMS-HLD-Part03-Datamodel (anchor and module documents). Each service owns its database; no other service reads or writes it, and there are no foreign keys across databases (C-02, D-10). Records are never physically deleted (BR-CMN-06); every business record carries the audit fields (BR-CMN-02, BR-CMN-07) and a version for change detection (FR-CMN-014). Schema changes are versioned migration scripts per service (D-112). No cache server (D-110) and no in-memory copies of other services' data: every request that needs them reads the owning service (D-147). Backups: daily logical backup per database, 7 daily and 4 weekly copies kept on a separate drive locally; RDS automated backups kept 7 days on AWS; restore tested before go-live and monthly (D-112).
 
-| Service | Database / schema | Main entities | Cached data | RPO / RTO |
+| Service | Database / schema | Main entities (PMS-HLD-Part03 anchor §3.2) | Cached data | RPO / RTO |
 | --- | --- | --- | --- | --- |
-| EIMS | eims | Employee; profile change request (D-70); audit entries | None | 24 h / 8 h (NFR-02) |
-| AMS | ams | Attendance; outbox (events INT-01, INT-02); audit entries | Employee and approver details from EIMS, short-lived in memory | 24 h / 8 h |
-| LMS | lms | Leave request; audit entries | As AMS | 24 h / 8 h |
-| SMS | sms | Salary record; reconciliation run log (job log, D-93); processed-event record (idempotency); job lock; audit entries | As AMS | 24 h / 8 h; nightly reconciliation repairs hand-overs after a restore (JOB-CMN-01) |
+| EIMS | eims | Employee; profile change request (D-70); Employee Id counter; audit entries | None | 24 h / 8 h (NFR-02) |
+| AMS | ams | Attendance; outbox (events INT-01, INT-02); job lock (outbox relay, JOB-AMS-01); audit entries | None (D-147) | 24 h / 8 h |
+| LMS | lms | Leave request; audit entries | None (D-147) | 24 h / 8 h |
+| SMS | sms | Salary record; attendance applied version (ordering rule); processed event (idempotency); reconciliation run and mismatch rows (D-93); job lock (JOB-CMN-01); audit entries | None (D-147) | 24 h / 8 h; nightly reconciliation repairs hand-overs after a restore (JOB-CMN-01) |
 | Identity provider | identity | User accounts, credentials (hashed), roles, sessions, security events | Own session cache | 24 h / 8 h |
 
 ## 13. Data migration strategy
@@ -1179,17 +1186,19 @@ Detailed rules go into the security standard (docs/04-standards/, D-61, D-108).
 | Transactions – profile approvals | 0 % | 150 | 150 | 150 | 150 | 150 |
 | Audit entries (estimate) | 0 % | About 490,000 | About 490,000 | About 490,000 | About 490,000 | About 490,000 |
 
-Audit entries are an HLD estimate (BRD M5-SUP volumetrics "sized in the HLD"): about 8 entries per attendance, 10 per salary record, 8 per leave request and 30 per profile approval (creation values and status changes). Activity log: about 20,000 entries a day at year-1 usage, about 0.5 KB each – about 10 MB a day, about 1 GB for the 90-day Production retention.
+Audit entries are an HLD estimate of about 40,000 a month in total; the per-database breakdown (eims a few hundred, ams about 15,000, lms about 700, sms about 24,000 a month) is in PMS-HLD-Part03-Datamodel anchor §7 (D-194). First estimate (BRD M5-SUP volumetrics "sized in the HLD"): about 8 entries per attendance, 10 per salary record, 8 per leave request and 30 per profile approval (creation values and status changes). Activity log: about 20,000 entries a day at year-1 usage, about 0.5 KB each – about 10 MB a day, about 1 GB for the 90-day Production retention.
 
 | Entity | Rows per year | Avg row size | Year-5 size |
 | --- | --- | --- | --- |
 | Employee (EIMS) | About 100 (onboarding) | About 1 KB | < 1 MB |
 | Profile change request (EIMS) | About 50 | About 1 KB | < 1 MB |
 | Attendance (AMS) | About 26,400 | About 0.3 KB | About 40 MB |
-| Outbox event (AMS) | About 26,400 plus reopens | About 0.5 KB | About 65 MB (cleanup of sent events decided in Part03) |
+| Outbox event (AMS) | About 26,400 plus reopens | About 0.5 KB | About 3.5 MB – about 6,600 rows at any time; sent rows deleted after 90 days by JOB-AMS-01 (Part03 anchor §7, D-128) |
 | Leave request (LMS) | About 1,200 | About 0.3 KB | About 2 MB |
 | Salary record (SMS) | About 26,400 plus voided | About 0.4 KB | About 55 MB |
-| Reconciliation run log (SMS) | 365 | About 0.5 KB | < 1 MB |
+| Attendance applied version (SMS) | About 26,400 | About 0.1 KB | About 15 MB |
+| Processed event (SMS) | About 26,400 plus reopens | About 0.1 KB | < 1 MB – about 6,600 rows at any time; deleted after 90 days by a JOB-CMN-01 step (D-128) |
+| Reconciliation run and mismatch rows (SMS) | 365 runs; mismatches near 0 | About 0.5 KB | < 1 MB |
 | Audit entries (all modules) | About 490,000 | About 0.3 KB | About 0.75 GB |
 | Identity provider (accounts, sessions, events) | About 101 accounts; events about 50,000 | About 1 KB | Events kept 90 days: < 100 MB |
 
@@ -1245,16 +1254,22 @@ BRD risks with an architecture response: R-01 and R-03 (outbox, idempotent consu
 | --- | --- |
 | BDUF | Big Design Up Front – the design is approved before implementation starts |
 | CSRF | Cross-site request forgery; prevented with a token and a SameSite cookie |
+| HSTS | HTTP Strict Transport Security – the browser is told to use HTTPS only for the site |
 | Dead-letter queue | Queue holding messages that could not be processed after the allowed retries |
 | Flow reference | Short reference of one user action or job run, carried through all modules and shown in error messages (FR-ADM-113, FR-ADM-114) |
 | Gateway API | The Kubernetes standard for routing external traffic into the cluster, successor of Ingress |
 | JWT | JSON Web Token – the signed access token format |
 | LTS | Long-term support release |
+| MFA | Multi-factor authentication – sign-in with a second factor besides the password (not in the POC) |
 | Namespace | Isolated section of the container platform; one per environment in the POC |
 | OIDC / PKCE | OpenID Connect sign-in protocol / Proof Key for Code Exchange, protecting the authorization code |
 | Outbox | Table in which an event is stored in the same transaction as the business change and published afterwards |
+| OWASP | Open Worldwide Application Security Project; its Top 10 list of web application risks is mapped in §16.2 |
+| Problem details | Standard JSON error body (RFC 9457) used by every PMS API, with the PMS fields `code` and `flowRef` (Part02 anchor §6.3) |
 | RPO / RTO | Recovery point objective (maximum data loss) / recovery time objective (maximum time to restore) |
+| STRIDE | Threat categories used in the threat review of each function: spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege |
 | WAF | Web application firewall |
+| WCAG | Web Content Accessibility Guidelines; PMS targets level 2.1 AA (NFR-04) |
 
 ### 20.3 Future scope
 
