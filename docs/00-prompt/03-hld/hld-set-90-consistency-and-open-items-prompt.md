@@ -4,9 +4,9 @@
 | --- | --- |
 | Document | docs/03-hld/reviews/PMS-HLD-Consistency-Report.md (check result); docs/03-hld/reviews/PMS-HLD-Open-Items-Note.md (note for the HR Manager and the product owner); fixes in the HLD documents |
 | Template | templates/00-prompt/set-90-consistency-and-open-items-prompt-template.md |
-| Used | – |
-| Outcome | – |
-| Status | Ready for the next session |
+| Used | 9 Dec 2026 (one session; commits f41eb02, 6791f04, usage 454d882, 4bb82c2) |
+| Outcome | Part A: consistency report CC-01 to CC-29 – 28 editorial and 1 content finding fixed (Part01a caching rows AP-CP-06, AP-DATA-09, AP-PERF-03 Deferred after D-147; totals 230 / 32 / 6 / 62), no business question raised; OI-P03-01 closed; every HLD document one revision row (D-195). Part B: open-items note for the HR Manager and the product owner – nine business items and one confirmation, recommendation A each, decision by 10 Dec 2026; open-item rows in six HLD documents point to the note; nothing closed (D-196) |
+| Status | Done – business answers to the open-items note pending (by 10 Dec 2026) |
 
 ## Prompt
 
