@@ -10,6 +10,7 @@ Date: December 2026
 | Version | Revision | Date | Author | Change remark |
 | --- | --- | --- | --- | --- |
 | 1.0 | 0.1 | 09-Dec-2026 | Rajesh Verma | First draft: 22 rules from Part01 §10; no routed open item; one rule value left to the first month of Production (OI-STD-OBS-01) |
+| 1.0 | 0.2 | 09-Dec-2026 | Rajesh Verma | HLD alignment (D-210): rules STD-OBS-23 to 25 added – the audit history extract procedure that the Part02 anchor and PMS-HLD-Part02-M5-SUP (ADM0020) refer to this standard for |
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
@@ -69,6 +70,14 @@ This standard sets the rules for the logs, traces, metrics, dashboards and alert
 | STD-OBS-20 | The availability of Production and the AWS simulation (99 % from 08:00 to 20:00 IST, Monday to Saturday) must be reported to the product owner each month. | Part01 §10.7; NFR-02 | Runtime | operations |
 | STD-OBS-21 | A new alert threshold must come from an NFR or a measured baseline and must name its duration window and owner; alerts without an owner must not be created. | AP-OBS-10 | Review | operations |
 | STD-OBS-22 | The sign-in security alert threshold (lockouts and refused requests above normal) must be set from the first month's measurements, then reviewed every quarter. | Part01 §10.7 | Runtime, Review | operations |
+
+### 3.5 Audit history extract (ADM0020)
+
+| Id | Rule | Reason (source) | Check | Applies to |
+| --- | --- | --- | --- | --- |
+| STD-OBS-23 | IT operations must extract a record's audit history only at the request of the HR Manager or the Finance Manager; each request must be opened as a request record with the requester, the reason and the record, and a request from anyone else must be declined. | FR-ADM-105; Part02-M5-SUP ADM0020; D-188 | Review, Runtime | operations |
+| STD-OBS-24 | The extract must be read from the owning module's Production database with the read-only audit role (select on the audit table only) granted to named operations accounts; an employee's history must read both EMPLOYEE and USER_ACCOUNT entries; the entries of other modules must be linked by flow reference, and an account's security events added from the log store, only when the requester asks. | Part03 anchor §2.5; D-188, D-193; AUTH0060 | Review, Runtime | operations |
+| STD-OBS-25 | The result must be a CSV file with the columns time (IST), record type, record id, field, old value, new value, process, changed by and flow reference; it must be sent only to the requester by company email as a password-protected file with the password given separately; the request record must be closed with the file name and the date. | FR-ADM-104, FR-ADM-105; Part02-M5-SUP ADM0020 | Review | operations |
 
 ## 4. Open items closed by this standard
 

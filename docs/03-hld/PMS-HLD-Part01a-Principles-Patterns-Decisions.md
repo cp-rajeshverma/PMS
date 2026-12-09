@@ -18,6 +18,7 @@ Date: November 2026
 | 1.0 | 0.7 | 23-Nov-2026 | Rajesh Verma | §4: Ref of AP-XF-06, AP-SD-15, AP-CP-25, AP-EIP-61, AP-DATA-07, 10, 11, 13 to 16 and AP-PERF-06 point to the PMS-HLD-Part03 anchor or the Part03 module documents; outbox and processed-event clean-up after 90 days (D-128) |
 | 1.0 | 0.8 | 23-Nov-2026 | Rajesh Verma | §7: OI-P01a-08 (threat-modelling method) closed by PMS-HLD-Part02-M1-EIMS §2 – STRIDE at the trust boundaries each function crosses (D-130); §4 AP-SEC-16 note and Ref updated |
 | 1.0 | 0.9 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): AP-CP-06, AP-DATA-09, AP-PERF-03 Partial → Deferred and AP-MS-34 text – no in-memory copies (D-147); §3 totals 230 / 32 / 6 / 62; Ref values name the written Part02 and Part03 documents; §7 OI-P01a-08 points to the SUP boundary extension (D-191) |
+| 1.0 | 0.10 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards PMS-STD-01 to 12 (D-198 to D-209): Ref values name the written standards; §7 OI-P01a-01, 02, 04, 05, 07, 09 to 17 closed; §4 AP-GOV-10, AP-SD-16, AP-MS-30, AP-INT-09, AP-SEC-16 to 18, AP-RES-04, AP-RES-10, AP-DEV-07, 09, 10, AP-QA-10 and AP-FE-04 Partial → Applied, AP-MS-26 Partial → Deferred, AP-DEV-08 Partial → N/A; §3 totals 244 / 16 / 7 / 63; AP-DATA-07 reworded – no foreign keys (D-201) |
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
@@ -44,7 +45,7 @@ This document holds (a) the catalogue of architecture principles and patterns th
 - A row Deferred or N/A because of a decision references the ADR or decision id in Ref.
 - Rows are never deleted; project-specific rows are added at the end of a group.
 - Where Part01 §4 already states an item, this document uses the same reading.
-- Ref values name the HLD documents by part (Part01, Part02 anchor and module documents, Part03 anchor and module documents – all written); "docs/04-standards/<area> (planned)" marks a standard not yet written, where <area> is one of the 12 standards areas of OBJ-06 (D-61): architecture-and-design, frontend-and-ux, api-and-integration, coding-and-code-review, database-and-data, security, logging-and-observability, performance-and-scalability, resilience-and-availability, testing-and-quality, devops-and-cicd, documentation-and-governance.
+- Ref values name the HLD documents by part (Part01, Part02 anchor and module documents, Part03 anchor and module documents – all written); "docs/04-standards/PMS-STD-nn-<area>.md" names one of the 12 standards of OBJ-06 (D-61), written in Stage 3 (D-198 to D-209): 01 architecture and design, 02 coding and code review, 03 API and integration, 04 database and data, 05 security, 06 logging and observability, 07 performance and scalability, 08 resilience and availability, 09 testing and quality, 10 DevOps, CI/CD and deployment, 11 frontend and UX, 12 documentation and governance.
 - The catalogue stays technology-neutral; a product is named only where Part01 §6.2, §7, §9.2 or §11 already names it.
 - Items the design does not settle yet are recorded as open items OI-P01a-nn (§7) for the HLD document or standard that settles them; they are not decided here.
 
@@ -65,25 +66,25 @@ The catalogue sources describe patterns only; they do not set the PMS platform (
 
 | Group | Code | Rows | Applied | Partial | Deferred | N/A |
 | --- | --- | --- | --- | --- | --- | --- |
-| A. Architecture approach & governance | GOV | 11 | 10 | 1 | 0 | 0 |
+| A. Architecture approach & governance | GOV | 11 | 11 | 0 | 0 | 0 |
 | B. X-First principles | XF | 13 | 11 | 1 | 0 | 1 |
 | C. Well-architected qualities | WA | 15 | 13 | 2 | 0 | 0 |
-| D. Software design principles | SD | 19 | 17 | 2 | 0 | 0 |
+| D. Software design principles | SD | 19 | 18 | 1 | 0 | 0 |
 | E. Twelve-Factor App | TF | 12 | 11 | 1 | 0 | 0 |
-| F. Frontend & experience architecture | FE | 10 | 5 | 3 | 0 | 2 |
-| G. Microservice design patterns | MS | 34 | 25 | 3 | 1 | 5 |
+| F. Frontend & experience architecture | FE | 10 | 6 | 2 | 0 | 2 |
+| G. Microservice design patterns | MS | 34 | 26 | 1 | 2 | 5 |
 | H. Cloud design patterns | CP | 44 | 24 | 1 | 2 | 17 |
 | I. Enterprise integration patterns | EIP | 64 | 28 | 1 | 0 | 35 |
-| J. Integration principles | INT | 13 | 11 | 2 | 0 | 0 |
+| J. Integration principles | INT | 13 | 12 | 1 | 0 | 0 |
 | K. Data architecture | DATA | 17 | 14 | 1 | 1 | 1 |
-| L. Security architecture | SEC | 20 | 13 | 6 | 1 | 0 |
+| L. Security architecture | SEC | 20 | 16 | 3 | 1 | 0 |
 | M. Logging & observability | OBS | 12 | 12 | 0 | 0 | 0 |
 | N. Performance & scalability | PERF | 10 | 8 | 0 | 1 | 1 |
-| O. Resilience & availability | RES | 10 | 7 | 3 | 0 | 0 |
-| P. DevOps & continuous delivery | DEV | 11 | 7 | 4 | 0 | 0 |
-| Q. Testing & quality | QA | 10 | 9 | 1 | 0 | 0 |
+| O. Resilience & availability | RES | 10 | 9 | 1 | 0 | 0 |
+| P. DevOps & continuous delivery | DEV | 11 | 10 | 0 | 0 | 1 |
+| Q. Testing & quality | QA | 10 | 10 | 0 | 0 | 0 |
 | R. Delivery governance & knowledge management | DG | 5 | 5 | 0 | 0 | 0 |
-| **Total** | | **330** | **230** | **32** | **6** | **62** |
+| **Total** | | **330** | **244** | **16** | **7** | **63** |
 
 Group R follows D-116: tool-neutral wording, ids AP-DG-01 to AP-DG-05, linked to OBJ-05, KPI-05 and OBJ-06 area 12.
 
@@ -96,13 +97,13 @@ Group R follows D-116: tool-neutral wording, ids AP-DG-01 to AP-DG-05, linked to
 | AP-GOV-01 | Big Design Up Front (BDUF) | Enterprise architecture artifacts (architecture & design, A&A, HLDs, data model, contracts) are approved before implementation starts | Applied | Design-before-build checklist; build starts only after the Stage 3 gate approves the HLD set, contracts and standards | Part01 §2, §3.1; D-108 |
 | AP-GOV-02 | Stakeholder alignment | Functional, system, deployment and integration architectures are reviewed and signed off with the stakeholders concerned | Applied | Section-by-section review with the product owner and the roles concerned; alignment log and per-chapter alignment tables | Part01 §3.2, §5.4, §6.5, §7.5, §8.6, §9.11; D-106 |
 | AP-GOV-03 | Architecture decision records | Every significant decision is recorded with context, options and consequences | Applied | Every approved decision in the decision log; significant ones as ADR files in the §6 format, indexed in §5 | §5, §6; docs/decisions/decision-log.md |
-| AP-GOV-04 | End-to-end traceability | Requirement → design → code → test are linked by ids | Applied | BRD ids (FR, BR, VR, NFR, INT, JOB) referenced in the HLD; function ids carried into contracts, code and tests (KPI-05) | Part01 §2; Part02 anchor and module documents; docs/04-standards/documentation-and-governance (planned) |
-| AP-GOV-05 | Standards & guardrails compliance | Design and code follow published standards; deviations need an ADR | Applied | 12 standards areas written in Stage 3 and signed off with the HLD set; a deviation needs an ADR | D-61, D-108; docs/04-standards/ (planned) |
+| AP-GOV-04 | End-to-end traceability | Requirement → design → code → test are linked by ids | Applied | BRD ids (FR, BR, VR, NFR, INT, JOB) referenced in the HLD; function ids carried into contracts, code and tests (KPI-05) | Part01 §2; Part02 anchor and module documents; docs/04-standards/PMS-STD-12-Documentation-and-Governance.md |
+| AP-GOV-05 | Standards & guardrails compliance | Design and code follow published standards; deviations need an ADR | Applied | 12 standards written in Stage 3 (PMS-STD-01 to 12, 286 rules) and signed off with the HLD set; a deviation needs an ADR (STD-ARCH-03, STD-DOC-19) | D-61, D-108, D-198 to D-209; docs/04-standards/ |
 | AP-GOV-06 | Architecture review gates | Formal review at end of design, before build, before go-live | Applied | Stage gates (Stage 2 BRD gate passed, Stage 3 HLD gate before build); performance results and restore test before the go-live gate | Part01 §3.1, §14.7, §14.8; D-107, D-108 |
 | AP-GOV-07 | Approved technology stack | Only technologies on the approved stack are used; additions via ADR | Applied | Stack and version policy fixed in Part01 §11; a product change is an ADR (e.g. edge product, ADR-005) | Part01 §11; D-112; ADR-005 |
 | AP-GOV-08 | Documentation as code | Architecture and design docs are versioned with the code | Applied | Markdown documents in the single repository are the master copy, with version and revision history | D-18; Part01 §1 |
 | AP-GOV-09 | Reuse → buy → build | Prefer reuse of platform capabilities, then proven products, then custom build | Applied | Accounts, passwords, sessions and security events from the identity provider; broker, gateway and observability from proven open-source products; custom code only for the business modules | Part01 §5.1, §11; ADR-003 |
-| AP-GOV-10 | Evolutionary architecture | Architecture can change incrementally; fitness functions verify key qualities | Partial | Incremental steps planned (runtime micro-frontends, backend replatforming, shared session store); quality checks exist as pipeline gates and NFR tests, but no fitness functions are defined | Part01 §15, §16.3, §20.3; OI-P01a-01 |
+| AP-GOV-10 | Evolutionary architecture | Architecture can change incrementally; fitness functions verify key qualities | Applied | Incremental steps planned (runtime micro-frontends, backend replatforming, shared session store); three automatic checks in the pipeline – service boundary, contract compatibility, response-time budget (D-198) | Part01 §15, §16.3, §20.3; OI-P01a-01; PMS-STD-01 STD-ARCH-16 to 18 |
 | AP-GOV-11 | Replatforming readiness | Contracts, events and data are language-neutral so services can move runtime | Applied | Contract-first REST and event schemas with JSON payloads; technology-neutral HLD; databases accessed only by their own service | Part01 §8.2, §19 AR-09; D-12, NFR-08 |
 
 ### B. X-First principles (XF)
@@ -117,7 +118,7 @@ Group R follows D-116: tool-neutral wording, ids AP-DG-01 to AP-DG-05, linked to
 | AP-XF-06 | Data first | Data ownership, model and quality defined before services | Applied | Data ownership fixed per module; one database per service; entities modelled before code | Part01 §4.2, §12; D-10, C-02; Part03 anchor §2.2 |
 | AP-XF-07 | Observability first | Logs, metrics, traces and health checks designed in, not added later | Applied | Activity log with flow reference, audit log, metrics, traces, health checks and alerts designed in the HLD | Part01 §4.2, §10; NFR-09 |
 | AP-XF-08 | Automation first | Build, test, deploy, provisioning and checks are automated | Applied | Pipeline per service with automated tests and scans; deployment charts; infrastructure code for AWS | Part01 §4.2, §15; D-110, D-112 |
-| AP-XF-09 | Test first | Tests and acceptance criteria written before or with code | Applied | Acceptance criteria for every BRD requirement before design; tests written with the code and enforced by the coverage gate | BRD module §7; Part01 §15; docs/04-standards/testing-and-quality (planned) |
+| AP-XF-09 | Test first | Tests and acceptance criteria written before or with code | Applied | Acceptance criteria for every BRD requirement before design; tests written with the code and enforced by the coverage gate | BRD module §7; Part01 §15; docs/04-standards/PMS-STD-09-Testing-and-Quality.md |
 | AP-XF-10 | Accessibility first | Accessibility standard (e.g. WCAG 2.1 AA) applied from mockups onward | Applied | WCAG 2.1 AA from the mockups; nothing conveyed by colour alone; keyboard operable | Part01 §4.2; NFR-04 |
 | AP-XF-11 | Privacy by design | Personal data minimized, classified and protected by default | Applied | Sensitive attributes classified; shown only within the role's data scope; masked in logs; synthetic test data only | Part01 §4.2, §10.8; NFR-EIMS-01, R-04 |
 | AP-XF-12 | Mobile / responsive first | Layouts designed for the smallest supported screen first | N/A | Desktop browsers only; layouts designed for 1366 px wide screens | A-03, NFR-04; D-117 |
@@ -147,22 +148,22 @@ Group R follows D-116: tool-neutral wording, ids AP-DG-01 to AP-DG-05, linked to
 
 | Id | Principle | Description | Applicability | Realization | Ref |
 | --- | --- | --- | --- | --- | --- |
-| AP-SD-01 | Single responsibility | A class / module has one reason to change | Applied | One business capability per service; class-level rule in the coding standard | Part01 §5.3; docs/04-standards/coding-and-code-review (planned) |
-| AP-SD-02 | Open–closed | Open for extension, closed for modification | Applied | Coding standard rule | docs/04-standards/coding-and-code-review (planned) |
-| AP-SD-03 | Liskov substitution | Subtypes are usable wherever their base type is expected | Applied | Coding standard rule | docs/04-standards/coding-and-code-review (planned) |
-| AP-SD-04 | Interface segregation | Clients depend only on the interfaces they use | Applied | One API per module context; coding standard rule for internal interfaces | Part01 §5.3; docs/04-standards/coding-and-code-review (planned) |
-| AP-SD-05 | Dependency inversion | Depend on abstractions, not concrete implementations | Applied | Server interfaces generated from the contracts; coding standard rule | Part01 §11.1; docs/04-standards/coding-and-code-review (planned) |
+| AP-SD-01 | Single responsibility | A class / module has one reason to change | Applied | One business capability per service; class-level rule in the coding standard | Part01 §5.3; docs/04-standards/PMS-STD-02-Coding-and-Code-Review.md |
+| AP-SD-02 | Open–closed | Open for extension, closed for modification | Applied | Coding standard rule | docs/04-standards/PMS-STD-02-Coding-and-Code-Review.md |
+| AP-SD-03 | Liskov substitution | Subtypes are usable wherever their base type is expected | Applied | Coding standard rule | docs/04-standards/PMS-STD-02-Coding-and-Code-Review.md |
+| AP-SD-04 | Interface segregation | Clients depend only on the interfaces they use | Applied | One API per module context; coding standard rule for internal interfaces | Part01 §5.3; docs/04-standards/PMS-STD-02-Coding-and-Code-Review.md |
+| AP-SD-05 | Dependency inversion | Depend on abstractions, not concrete implementations | Applied | Server interfaces generated from the contracts; coding standard rule | Part01 §11.1; docs/04-standards/PMS-STD-02-Coding-and-Code-Review.md |
 | AP-SD-06 | Separation of concerns | Presentation, business logic and data access kept apart | Applied | Frontend packages, services and databases separated; per-function design splits frontend, backend and database | Part01 §5.3; D-38; Part02 anchor and module documents |
 | AP-SD-07 | High cohesion, loose coupling | Related logic together; minimal dependencies between modules | Applied | Module per business capability; modules coupled only through contracts and events | Part01 §5.3, §8; D-10, D-18 |
 | AP-SD-08 | DRY | Each piece of knowledge has one authoritative representation | Applied | Contracts are the single source for server interfaces and frontend clients; requirements referenced by id, not repeated | Part01 §2, §11.1 |
 | AP-SD-09 | KISS | Prefer the simplest design that works | Applied | Build-time module packages, no cache server, no service mesh, single-node broker for the POC | ADR-001; D-110; Part01 §20.3 |
 | AP-SD-10 | YAGNI | Build only what current requirements need | Applied | Supporting functions on need basis; ADM, NM and DM in Phase 2 | D-42, D-57; PMS-BRD-M5-SUP §3 |
-| AP-SD-11 | Law of Demeter | Objects talk only to their immediate collaborators | Applied | Coding standard rule | docs/04-standards/coding-and-code-review (planned) |
-| AP-SD-12 | Composition over inheritance | Build behaviour by composing objects | Applied | Coding standard rule | docs/04-standards/coding-and-code-review (planned) |
+| AP-SD-11 | Law of Demeter | Objects talk only to their immediate collaborators | Applied | Coding standard rule | docs/04-standards/PMS-STD-02-Coding-and-Code-Review.md |
+| AP-SD-12 | Composition over inheritance | Build behaviour by composing objects | Applied | Coding standard rule | docs/04-standards/PMS-STD-02-Coding-and-Code-Review.md |
 | AP-SD-13 | Fail fast | Detect and report invalid state at the earliest point | Applied | Requests validated against the contract and BRD validation rules at entry; stale updates refused by the version check | Part01 §8.4, §9.8 |
 | AP-SD-14 | Convention over configuration | Sensible defaults; configure only exceptions | Applied | Framework defaults; only environment-specific values are deployment settings | Part01 §11; D-97 |
 | AP-SD-15 | Immutability by default | Prefer immutable objects and append-only records | Applied | Audit log append-only; records never physically deleted; salary records voided, not changed | Part01 §12; BR-CMN-06, FR-ADM-103; Part03 anchor §2.3, §2.5 |
-| AP-SD-16 | Hexagonal / clean architecture | Domain core isolated from frameworks via ports and adapters | Partial | Technology-neutral design and contract-generated interfaces support replatforming; the internal service structure is not yet set | Part01 §19 AR-09; D-12; OI-P01a-02 |
+| AP-SD-16 | Hexagonal / clean architecture | Domain core isolated from frameworks via ports and adapters | Applied | Domain logic in its own package without framework code, adapters around it, checked by an architecture test; contract-generated interfaces support replatforming (D-199) | Part01 §19 AR-09; D-12; OI-P01a-02; PMS-STD-02 STD-COD-01 |
 | AP-SD-17 | Domain-driven design | Bounded contexts, ubiquitous language, aggregates | Applied | Domains and towers per bounded context; BRD terms and statuses as the common language; one business entity per module | Part01 §5.3; C-01, D-10 |
 | AP-SD-18 | Stateless services | No session state held in service instances | Partial | Business services hold no session state; the API gateway holds user sessions in memory with session affinity; shared session store Future | Part01 §6.4, §19 AR-02, §20.3; ADR-004 |
 | AP-SD-19 | Defensive validation | Validate at every trust boundary; server-side validation is authoritative | Applied | Validation in every service against contract and BRD rules; the UI check is never the only one | Part01 §9.7, §9.8 |
@@ -179,7 +180,7 @@ Group R follows D-116: tool-neutral wording, ids AP-DG-01 to AP-DG-05, linked to
 | AP-TF-06 | Processes | Stateless, share-nothing processes | Partial | Business services are stateless; the API gateway keeps user sessions in memory (session affinity); shared session store Future | Part01 §19 AR-02, §20.3; ADR-004 |
 | AP-TF-07 | Port binding | Services export themselves via a port | Applied | Every component serves HTTP on its own container port | Part01 §7.3 |
 | AP-TF-08 | Concurrency | Scale out via the process model | Applied | Replicas per service added by the platform | Part01 §6.2; NFR-07 |
-| AP-TF-09 | Disposability | Fast start-up and graceful shutdown | Applied | Failed instances replaced by the platform; readiness checks before traffic; shutdown settings in the resilience standard | Part01 §6.4; docs/04-standards/resilience-and-availability (planned) |
+| AP-TF-09 | Disposability | Fast start-up and graceful shutdown | Applied | Failed instances replaced by the platform; readiness checks before traffic; shutdown settings in the resilience standard | Part01 §6.4; docs/04-standards/PMS-STD-08-Resilience-and-Availability.md |
 | AP-TF-10 | Dev/prod parity | Environments kept as similar as possible | Applied | Same images, deployment charts and database version in every environment; differences listed per environment | Part01 §7.4; D-115 |
 | AP-TF-11 | Logs | Logs treated as event streams | Applied | Structured JSON logs to standard output, collected centrally | Part01 §10.1, §10.4 |
 | AP-TF-12 | Admin processes | One-off admin tasks run as one-off processes | Applied | Seed, performance-test data and backup jobs run as separate jobs; schema migrations versioned with the service | Part01 §6.2, §13; D-112 |
@@ -191,7 +192,7 @@ Group R follows D-116: tool-neutral wording, ids AP-DG-01 to AP-DG-05, linked to
 | AP-FE-01 | Headless frontend | UI consumes the backend only through APIs | Applied | The shell and module packages call the services only through the gateway APIs | Part01 §6.1, §8.2 |
 | AP-FE-02 | Single-page application | One entry point; client-side routing and rendering | Applied | One shell application with client-side routing, served as static content | Part01 §5.3, §6.1, §11.1 |
 | AP-FE-03 | Micro-frontends | Each module owns its UI; composed in a shell (build-time or runtime) | Partial | Each module owns its screens package, composed into the shell at build time; runtime composition Future | ADR-001; Part01 §5.3, §20.3 |
-| AP-FE-04 | Shared design system | One component library and style tokens for all modules | Partial | One shell layout and the shared mockup assets for all modules; the component library and style tokens are not yet defined | Part01 §5.1; FR-CMN-015; D-82; OI-P01a-03 |
+| AP-FE-04 | Shared design system | One component library and style tokens for all modules | Applied | One design-system part of the shell provides the style tokens and common components used by every module package (D-122); owner and change rules in the frontend standard (D-208) | Part01 §5.1; FR-CMN-015; D-82; OI-P01a-03; PMS-HLD-Part02 anchor §6.5; PMS-STD-11 STD-FE-05 to 07 |
 | AP-FE-05 | Backend for frontend | Aggregation API tailored to a UI where needed | N/A | One client type (desktop browser); the dashboard composes module calls in the client, one call per card | Part01 §8.2 (row 8); A-03, FR-CMN-008 |
 | AP-FE-06 | Responsive layout | Works across supported screen sizes | Partial | Desktop widths from 1366 px on the latest Chrome and Edge; no tablet or phone layouts | NFR-04, A-03; D-117 |
 | AP-FE-07 | Accessibility | Keyboard, screen reader, contrast per standard | Applied | WCAG 2.1 AA, contrast at least 4.5:1, keyboard operable; automated checks in end-to-end tests | Part01 §16.3; NFR-04 |
@@ -228,14 +229,14 @@ Group R follows D-116: tool-neutral wording, ids AP-DG-01 to AP-DG-05, linked to
 | AP-MS-23 | Audit logging | User actions recorded per business entity | Applied | Field-level audit entries in each module database, written in the same transaction as the change | Part01 §4.4, §10.2; BR-CMN-19 |
 | AP-MS-24 | Exception tracking | Exceptions reported centrally with context | Applied | Errors logged with error code, stack trace and flow reference; error-rate alert | Part01 §10.3, §10.7 |
 | AP-MS-25 | Access token | Identity propagated to services via a token (e.g. JWT) | Applied | Signed JWT access token relayed by the gateway; service token for system calls | Part01 §9.5, §9.9; ADR-003, ADR-004 |
-| AP-MS-26 | Consumer-driven contract test | Consumers define contract tests the provider must pass | Partial | Providers and consumers verified against the shared contracts (schema-based); consumer-driven tests not yet decided | Part01 §15; D-117; OI-P01a-04 |
+| AP-MS-26 | Consumer-driven contract test | Consumers define contract tests the provider must pass | Deferred | Providers and consumers verified against the shared contracts (schema-based, AP-QA-03); consumer-driven tests not used in the POC – reconsidered when a second consumer team or event consumer appears (D-206) | Part01 §15; D-117; OI-P01a-04; PMS-STD-09 STD-TEST-05 |
 | AP-MS-27 | Service component test | Service tested in isolation with test doubles | Applied | Component tests per service with test doubles and containerised database, broker and identity provider | Part01 §11.1, §15; D-16 |
 | AP-MS-28 | Service instance per container | Each service instance in its own container | Applied | One container image per component; each replica in its own container | Part01 §4.4, §7.2; ADR-002 |
 | AP-MS-29 | Sidecar | Cross-cutting concerns in a co-deployed process | Deferred | No sidecars; cross-cutting concerns in the service and a central collector; service mesh Future | Part01 §9.9, §20.3; AR-04; D-113 |
-| AP-MS-30 | Microservice chassis / service template | Common framework and starter for all services | Partial | Same framework, security and observability set-up in every service; a service template is copied per service; no shared runtime library | Part01 §11; D-18, D-117; OI-P01a-05 |
+| AP-MS-30 | Microservice chassis / service template | Common framework and starter for all services | Applied | Same framework, security and observability set-up in every service; a full service template is copied per service and kept by the architect; no shared runtime library (D-199) | Part01 §11; D-18, D-117; OI-P01a-05; PMS-STD-02 STD-COD-17, 18 |
 | AP-MS-31 | Strangler application | Incremental replacement of a legacy system | N/A | Greenfield; no legacy system | Part01 §13; D-109 |
 | AP-MS-32 | Anti-corruption layer | Translation layer between different domain models | Applied | Only EIMS translates employee records into identity-provider accounts; no other module uses the identity provider's model | Part01 §8.2 (row 9); INT-08; Part02 anchor and module documents |
-| AP-MS-33 | API versioning | Backward-compatible evolution of service contracts | Applied | Versioned contracts with backward-compatible changes; version scheme in the API standard | Part01 §4.4; docs/04-standards/api-and-integration (planned); OI-P01a-11 |
+| AP-MS-33 | API versioning | Backward-compatible evolution of service contracts | Applied | Versioned contracts with backward-compatible changes; version scheme in the API standard | Part01 §4.4; docs/04-standards/PMS-STD-03-API-and-Integration.md; OI-P01a-11 |
 | AP-MS-34 | Self-contained service | A service can answer synchronous requests without waiting on others | Partial | Employee and approver details read from EIMS synchronously on every request, one batched call per request, with timeout, retry for reads and circuit breaker; no in-memory copies (D-147); a failed read refuses only that action | Part01 §8.2, §8.5, §12; D-110, D-147 |
 
 ### H. Cloud design patterns (CP)
@@ -372,11 +373,11 @@ Source: Enterprise Integration Patterns (Hohpe & Woolf), messaging patterns cata
 | AP-INT-06 | Correlation id propagation | One id carried across HTTP headers and message headers | Applied | Flow reference in the HTTP header and the event envelope | Part01 §4.1, §10.5 |
 | AP-INT-07 | At-least-once delivery with idempotency | Consumers deduplicate by message id | Applied | Redelivery with backoff; SMS deduplicates by event id and attendance id | Part01 §8.5; ADR-006 |
 | AP-INT-08 | Timeouts, retries and backoff | Bounded timeouts; retry only transient errors | Applied | Connect and response timeouts; reads retried with backoff; commands not retried automatically | Part01 §8.5 |
-| AP-INT-09 | Dead-letter handling | Poison messages parked, alerted and replayable | Partial | Parked in the dead-letter queue and alerted; reconciliation repairs the outcome; replay procedure not yet defined | Part01 §8.3, §8.5, §10.7; OI-P01a-07 |
-| AP-INT-10 | Event schema evolution | Backward-compatible changes; version in the envelope | Applied | Version in the envelope; compatibility rules in the API standard | Part01 §8.2; docs/04-standards/api-and-integration (planned); OI-P01a-11 |
+| AP-INT-09 | Dead-letter handling | Poison messages parked, alerted and replayable | Applied | Parked in the dead-letter queue and alerted; inspected within one working day, replayed unchanged after the fix with the same id and version checks, replay logged; reconciliation confirms the outcome (D-200) | Part01 §8.3, §8.5, §10.7; OI-P01a-07; PMS-STD-03 STD-API-25, 26 |
+| AP-INT-10 | Event schema evolution | Backward-compatible changes; version in the envelope | Applied | Version in the envelope; compatibility rules in the API standard | Part01 §8.2; docs/04-standards/PMS-STD-03-API-and-Integration.md; OI-P01a-11 |
 | AP-INT-11 | Canonical event envelope | Standard header fields (id, type, version, time, source, correlation id) | Applied | Common envelope with event id, type, version, flow reference and time | Part01 §8.2; Part02 anchor and module documents |
 | AP-INT-12 | Reconciliation for eventual consistency | Scheduled check repairs missed events | Applied | Nightly reconciliation creates missing and voids stale salary records | Part01 §4.1, §8.2 (row 3); ADR-006 |
-| AP-INT-13 | Connection management | Pooled connections, keep-alive, limits per client | Applied | Pooled database and HTTP connections; limits in the performance standard | Part01 §14.9; docs/04-standards/performance-and-scalability (planned) |
+| AP-INT-13 | Connection management | Pooled connections, keep-alive, limits per client | Applied | Pooled database and HTTP connections; limits in the performance standard | Part01 §14.9; docs/04-standards/PMS-STD-07-Performance-and-Scalability.md |
 
 ### K. Data architecture (DATA)
 
@@ -388,14 +389,14 @@ Source: Enterprise Integration Patterns (Hohpe & Woolf), messaging patterns cata
 | AP-DATA-04 | Soft delete | Records flagged inactive, never physically deleted | Applied | Records never physically deleted | Part01 §12; BR-CMN-06 |
 | AP-DATA-05 | Standard audit columns | created/updated by and at on every table | Applied | Audit fields on every business record | Part01 §12; BR-CMN-02, BR-CMN-07 |
 | AP-DATA-06 | Optimistic locking | Version column prevents lost updates | Applied | Version on every record; stale updates refused | Part01 §8.4, §12; FR-CMN-014 |
-| AP-DATA-07 | Referential integrity policy | Within a service: DB foreign keys; across services: application checks | Applied | Foreign keys inside a database only; cross-service checks by API (e.g. INT-09) | Part01 §8.2, §12; Part03 anchor §2.2, §2.3 |
+| AP-DATA-07 | Referential integrity policy | No database foreign keys; every reference is checked by the application | Applied | No foreign keys in any database, inside a service or across services (D-201): the service checks that the referenced record exists in the same local transaction, referencing columns are indexed, cross-service checks by API (e.g. INT-09) | Part01 §8.2, §12; Part03 anchor §2.2, §2.3; PMS-STD-04 STD-DB-02, 29 to 32 |
 | AP-DATA-08 | Read / write separation | Reporting reads separated from transactional writes where needed | N/A | Small volumes; no reporting workload in the POC | Part01 §17 |
 | AP-DATA-09 | Caching strategy | What is cached, TTL, invalidation | Deferred | Nothing cached in the POC; employee and approver details read on every request (D-147); caching strategy only with a later decision after a load-test miss | Part01 §12, §20.3; D-110, D-147 |
 | AP-DATA-10 | Data classification | Personal and sensitive data identified and tagged | Applied | Sensitive attributes classified in the BRD; masked in logs | Part01 §10.8; D-71, D-93; Part03 anchor §6 |
 | AP-DATA-11 | Retention & archival | Retention period and archival per entity | Applied | Business records and audit kept with the record; logs 90 days in Prod; sent outbox rows and processed event ids kept 90 days; no archival needed at these volumes | Part01 §10.8, §17; FR-ADM-103; Part03 anchor §7; D-128 |
 | AP-DATA-12 | Backup & restore | RPO / RTO defined and tested | Applied | Daily backup, RPO 24 h, RTO 8 h; restore tested before go-live and monthly | Part01 §6.4, §12; NFR-02 |
 | AP-DATA-13 | UTC storage of timestamps | Stored in UTC, displayed in user time zone | Applied | Timestamps stored in UTC and shown in IST; business dates stored as dates | Part01 §10.3; BR-CMN-18, A-01; D-117; Part03 anchor §2.3 |
-| AP-DATA-14 | Naming conventions | Consistent table, column and key naming | Applied | Conventions in the data model anchor and the database standard | Part03 anchor §2.3; docs/04-standards/database-and-data (planned) |
+| AP-DATA-14 | Naming conventions | Consistent table, column and key naming | Applied | Conventions in the data model anchor and the database standard | Part03 anchor §2.3; docs/04-standards/PMS-STD-04-Database-and-Data.md |
 | AP-DATA-15 | Business keys vs surrogate keys | Immutable business id alongside technical primary key | Applied | Business ids (e.g. Employee Id) kept alongside technical keys; key design per entity in Part03 | FR-UM-001; Part03 anchor §2.3 |
 | AP-DATA-16 | Immutable approved records | Approved / financial records changed only by new versions | Partial | Salary records are voided and regenerated, never changed; profile changes go through change requests; approved attendance can be reopened by business rule | D-70, D-78, D-90; Part03 anchor §2.3, §7 |
 | AP-DATA-17 | Pagination for lists | All list queries paginated server-side | Applied | List APIs and the reconciliation query paged server-side | Part01 §8.2 (row 3), §8.4; Part02 anchor and module documents |
@@ -419,9 +420,9 @@ Source: Enterprise Integration Patterns (Hohpe & Woolf), messaging patterns cata
 | AP-SEC-13 | Input validation & output encoding | Prevent injection and XSS | Applied | Contract and BRD rule validation; parameterised queries; output encoding by the UI library; WAF rule set | Part01 §16.2 A03 |
 | AP-SEC-14 | API protection | Rate limiting, CORS, security headers, size limits | Applied | Rate limits, single origin, security headers, 1 MB payload limit | Part01 §9.8 |
 | AP-SEC-15 | OWASP Top 10 coverage | Each category mapped to a control | Applied | Each category mapped to a control | Part01 §16.2 |
-| AP-SEC-16 | Threat modelling | STRIDE (or similar) per component at design time | Partial | Threat review in the security and privacy part of each Part02 function design: STRIDE at the trust boundaries the function crosses (PMS-HLD-Part02-M1-EIMS §2); method text in docs/04-standards/security (planned) | Part01 §16.2 A04; D-38; D-130; OI-P01a-08 (closed) |
-| AP-SEC-17 | Dependency scanning & SBOM | Vulnerable libraries blocked in the pipeline | Partial | Dependency and image scans block high and critical findings; SBOM not yet defined | Part01 §15, §16.1; OI-P01a-09 |
-| AP-SEC-18 | SAST / DAST | Static and dynamic security testing in the pipeline | Partial | Static code scanning as a pipeline gate; security testing in QA; dynamic scanning not yet defined | Part01 §15, §16.1; OI-P01a-10 |
+| AP-SEC-16 | Threat modelling | STRIDE (or similar) per component at design time | Applied | Threat review in the security and privacy part of each Part02 function design: STRIDE at the trust boundaries the function crosses (PMS-HLD-Part02-M1-EIMS §2); kept as a rule in PMS-STD-05 (STD-SEC-28) | Part01 §16.2 A04; D-38; D-130; OI-P01a-08 (closed) |
+| AP-SEC-17 | Dependency scanning & SBOM | Vulnerable libraries blocked in the pipeline | Applied | Dependency and image scans block high and critical findings; a software bill of materials is produced per image and kept with the release record (D-207); fix times 7 and 30 days (D-202) | Part01 §15, §16.1; OI-P01a-09; PMS-STD-10 STD-DEVOPS-07; PMS-STD-05 STD-SEC-25, 26 |
+| AP-SEC-18 | SAST / DAST | Static and dynamic security testing in the pipeline | Applied | Static code scanning as a pipeline gate; security testing in QA; an automated dynamic scan against QA for every release before Production approval (D-206) | Part01 §15, §16.1; OI-P01a-10; PMS-STD-09 STD-TEST-12, 13 |
 | AP-SEC-19 | Audit trail | Security-relevant actions logged, tamper-evident | Applied | Identity-provider security events and refused requests in the security log; audit entries cannot be changed or deleted | Part01 §10.2; FR-AUTH-030, FR-ADM-103 |
 | AP-SEC-20 | Personal data masking | No personal data in logs or non-production data | Applied | Log allow-list with masking in the collector; synthetic data in every non-production environment | Part01 §10.8; R-04, NFR-SUP-04 |
 
@@ -450,9 +451,9 @@ Source: Enterprise Integration Patterns (Hohpe & Woolf), messaging patterns cata
 | AP-PERF-02 | Horizontal scaling | Stateless instances added under load | Applied | Replicas added per service | Part01 §6.2; NFR-07 |
 | AP-PERF-03 | Caching | Reference data and expensive reads cached | Deferred | No cache in the POC; reads batched per request (API-EIMS-23) and indexed instead (D-147); cache only after a load-test miss | Part01 §12, §20.3; D-110, D-147 |
 | AP-PERF-04 | Async processing for heavy work | Long tasks moved off the request path | Applied | Salary generation by event after approval; reconciliation as a nightly job | Part01 §8.2; ADR-006 |
-| AP-PERF-05 | Connection pooling | DB and HTTP connections pooled | Applied | As AP-INT-13 | Part01 §14.9; docs/04-standards/performance-and-scalability (planned) |
+| AP-PERF-05 | Connection pooling | DB and HTTP connections pooled | Applied | As AP-INT-13 | Part01 §14.9; docs/04-standards/PMS-STD-07-Performance-and-Scalability.md |
 | AP-PERF-06 | Efficient queries | Indexes, no N+1, projections | Applied | Indexes per entity; data scope applied in the query; heaviest reads load-tested | Part01 §9.7, §14.2 (PT-06), §16.3; Part03 module documents |
-| AP-PERF-07 | Payload efficiency | Pagination, compression, minimal payloads | Applied | Server-side paging; 1 MB payload limit; details in the performance standard | Part01 §8.4, §9.8; docs/04-standards/performance-and-scalability (planned) |
+| AP-PERF-07 | Payload efficiency | Pagination, compression, minimal payloads | Applied | Server-side paging; 1 MB payload limit; details in the performance standard | Part01 §8.4, §9.8; docs/04-standards/PMS-STD-07-Performance-and-Scalability.md |
 | AP-PERF-08 | Static content via CDN | Frontend assets served from edge | N/A | Internal users at one site; the static web server behind the edge serves the assets | A-01, A-03; Part01 §6.1 |
 | AP-PERF-09 | Capacity planning | Sizing from volumetrics, reviewed yearly | Applied | Sizing from the volumetrics with 20 % headroom, load-tested to 2× | Part01 §17; NFR-07 |
 | AP-PERF-10 | Performance testing | Load, stress, soak, spike before go-live | Applied | Load, stress, soak and spike tests; final verification in the AWS production simulation | Part01 §14 |
@@ -462,15 +463,15 @@ Source: Enterprise Integration Patterns (Hohpe & Woolf), messaging patterns cata
 | Id | Principle | Description | Applicability | Realization | Ref |
 | --- | --- | --- | --- | --- | --- |
 | AP-RES-01 | Timeouts everywhere | Every remote call bounded | Applied | Connect and response timeouts per integration type; consumer processing limit | Part01 §8.5 |
-| AP-RES-02 | Retry with backoff and jitter | Transient errors retried safely | Applied | Reads retried with exponential backoff; broker redelivery with backoff; jitter in the resilience standard | Part01 §8.5; docs/04-standards/resilience-and-availability (planned) |
+| AP-RES-02 | Retry with backoff and jitter | Transient errors retried safely | Applied | Reads retried with exponential backoff; broker redelivery with backoff; jitter in the resilience standard | Part01 §8.5; docs/04-standards/PMS-STD-08-Resilience-and-Availability.md |
 | AP-RES-03 | Circuit breaking | Failing dependencies isolated | Applied | Circuit breaker per downstream service | Part01 §8.5 |
-| AP-RES-04 | Bulkheads | Resource pools per dependency | Partial | Isolation per service, database and credentials; separate resource pools per dependency inside a service not yet defined | Part01 §4.3; OI-P01a-12 |
+| AP-RES-04 | Bulkheads | Resource pools per dependency | Applied | Isolation per service, database and credentials; inside a service its own HTTP pool per downstream, its own database pool and a worker pool for event consumers (D-205) | Part01 §4.3; OI-P01a-12; PMS-STD-08 STD-RES-04 |
 | AP-RES-05 | Graceful degradation | Partial functionality when a dependency is down | Applied | Dashboard cards fail on their own with Retry; approval does not wait for SMS; salary status shown as unknown with Retry | Part01 §8.2; FR-CMN-008 |
 | AP-RES-06 | Redundancy across zones | No single point of failure | Partial | 2 replicas per stateless tier in one zone; single-node database and broker; multi-AZ, database replica and clustered broker Future | Part01 §6.4, §19 AR-03, §20.3; D-109 |
 | AP-RES-07 | RTO / RPO targets | Recovery objectives defined and tested | Applied | RPO 24 h, RTO 8 h; restore tested before go-live and monthly | Part01 §12; NFR-02; D-112 |
 | AP-RES-08 | Idempotent operations | Safe to retry writes | Applied | Event processing idempotent; commands carry the record version and repeated submits are refused by status rules | Part01 §8.5 |
 | AP-RES-09 | Self-healing | Failed instances replaced automatically | Applied | The platform restarts failed instances and routes to healthy ones | Part01 §6.4 |
-| AP-RES-10 | Failure injection | Planned tests of failure scenarios | Partial | Replica failover demonstrated locally; restore tests; spike test recovery; no planned failure-injection test set yet | Part01 §6.4, §14.4; OI-P01a-13 |
+| AP-RES-10 | Failure injection | Planned tests of failure scenarios | Applied | Replica failover demonstrated locally; restore tests; spike test recovery; five planned failure tests in QA before go-live (D-206) | Part01 §6.4, §14.4; OI-P01a-13; PMS-STD-09 STD-TEST-15, 16 |
 
 ### P. DevOps & continuous delivery (DEV)
 
@@ -482,10 +483,10 @@ Source: Enterprise Integration Patterns (Hohpe & Woolf), messaging patterns cata
 | AP-DEV-04 | Build once, deploy many | Same immutable artifact promoted across environments | Applied | Images built once with immutable tags and promoted Dev → QA → Prod | Part01 §15, §16.1, §16.2 A08 |
 | AP-DEV-05 | Containerization | Services packaged as container images | Applied | One container image per component | Part01 §7.2; D-11 |
 | AP-DEV-06 | Automated quality gates | Coverage, static analysis, security scan block merges | Applied | Coverage ≥ 80 %, contract tests, code, dependency, image and secret scans with no high or critical findings | Part01 §15; D-112 |
-| AP-DEV-07 | Deployment strategy | Rolling / blue-green with rollback | Partial | Pipeline deploys per environment with 2 replicas in Prod; rollout and rollback approach not yet defined | Part01 §6.4, §15; OI-P01a-14 |
-| AP-DEV-08 | Feature toggles | Incomplete features hidden in production | Partial | Incomplete work kept out of Prod by release tags and product-owner approval; feature toggles not yet decided | Part01 §15; OI-P01a-15 |
-| AP-DEV-09 | Semantic versioning | Versions for services, APIs and events | Partial | Release tags drive QA and Prod deployment; version scheme not yet defined | Part01 §15; OI-P01a-11 |
-| AP-DEV-10 | Automated database migrations | Migrations run in the pipeline, reversible plan | Partial | Versioned migrations applied automatically on deployment; backup before release and reversal plan not yet defined | Part01 §11.1, §12; OI-P01a-16 |
+| AP-DEV-07 | Deployment strategy | Rolling / blue-green with rollback | Applied | Pipeline deploys per environment with 2 replicas in Prod; rolling update with readiness checks; rollback by redeploying the previous image tag (D-207) | Part01 §6.4, §15; OI-P01a-14; PMS-STD-10 STD-DEVOPS-15 to 17 |
+| AP-DEV-08 | Feature toggles | Incomplete features hidden in production | N/A | Feature toggles are not used in the POC; incomplete work is kept out of main and of release tags, and the product owner approves every Production release (D-207) | Part01 §15; OI-P01a-15; PMS-STD-10 STD-DEVOPS-03 |
+| AP-DEV-09 | Semantic versioning | Versions for services, APIs and events | Applied | Release tags carry the service version MAJOR.MINOR.PATCH and drive QA and Prod deployment; the major equals the contract major (D-200) | Part01 §15; OI-P01a-11; PMS-STD-03 STD-API-12 |
+| AP-DEV-10 | Automated database migrations | Migrations run in the pipeline, reversible plan | Applied | Versioned migrations applied automatically on deployment; backward compatible; backup before every Prod release; roll forward, restore only for damaged data (D-201) | Part01 §11.1, §12; OI-P01a-16; PMS-STD-04 STD-DB-17 to 20 |
 | AP-DEV-11 | No secrets in repository | Secret scanning in pipeline | Applied | Secret scanning as a pipeline gate; secrets only in protected pipeline secrets | Part01 §9.10, §15 |
 
 ### Q. Testing & quality (QA)
@@ -498,10 +499,10 @@ Source: Enterprise Integration Patterns (Hohpe & Woolf), messaging patterns cata
 | AP-QA-04 | Integration tests with real dependencies | Containers for DB and broker in tests | Applied | Containerised database, broker and identity provider in tests | Part01 §11.1; D-16 |
 | AP-QA-05 | End-to-end tests | Critical journeys automated | Applied | End-to-end UI tests in QA, with accessibility checks | Part01 §15, §16.3 |
 | AP-QA-06 | Performance tests | Per PT strategy | Applied | PT-01 to PT-08 per the strategy | Part01 §14 |
-| AP-QA-07 | Security tests | Per security testing plan | Applied | Security testing in QA: direct-link tests per role and screen, sign-in behaviour, log review | Part01 §15, §16.3; NFR-SUP-02; docs/04-standards/testing-and-quality (planned) |
+| AP-QA-07 | Security tests | Per security testing plan | Applied | Security testing in QA: direct-link tests per role and screen, sign-in behaviour, log review | Part01 §15, §16.3; NFR-SUP-02; docs/04-standards/PMS-STD-09-Testing-and-Quality.md |
 | AP-QA-08 | Test data management | Synthetic data; no production personal data | Applied | Synthetic seed and performance-test data; snapshot restore before each run | Part01 §13, §14.5; R-04 |
 | AP-QA-09 | Shift-left quality | Reviews, static checks and tests early | Applied | Design approved before build; pull-request review, scans and tests on every change | Part01 §3.1, §15 |
-| AP-QA-10 | Definition of done | Agreed checklist per story | Partial | Pipeline gates and acceptance criteria per requirement exist; the definition-of-done checklist is not yet written | Part01 §15; OI-P01a-17 |
+| AP-QA-10 | Definition of done | Agreed checklist per story | Applied | Pipeline gates and acceptance criteria per requirement; the eight-point definition of done applies to every change (D-209) | Part01 §15; OI-P01a-17; PMS-STD-12 STD-DOC-17, 18 |
 
 ### R. Delivery governance & knowledge management (DG)
 
@@ -573,20 +574,20 @@ Each ADR file uses this structure:
 
 | Id | Open item | Catalogue ids | Owner | Due |
 | --- | --- | --- | --- | --- |
-| OI-P01a-01 | Fitness functions: which key qualities (e.g. response time, coupling between modules, contract compatibility) are checked automatically, and how | AP-GOV-10 | Enterprise Architect | docs/04-standards/architecture-and-design |
-| OI-P01a-02 | Internal service structure: whether domain logic is isolated from framework code by ports and adapters, to support replatforming (D-12) | AP-SD-16 | Enterprise Architect | docs/04-standards/coding-and-code-review |
-| OI-P01a-03 | Shared design system: component library and style tokens used by the shell and every module package | AP-FE-04 | Enterprise Architect | Closed (D-122): defined in PMS-HLD-Part02 anchor §6.5; detail rules in docs/04-standards/frontend-and-ux (planned) |
-| OI-P01a-04 | Consumer-driven contract tests in addition to schema-based contract verification | AP-MS-26 | Enterprise Architect | docs/04-standards/testing-and-quality |
-| OI-P01a-05 | Service template: content and upkeep of the template copied per service (framework, security, observability, error body, flow reference) without a shared runtime library (D-18) | AP-MS-30 | Enterprise Architect | docs/04-standards/coding-and-code-review |
+| OI-P01a-01 | Fitness functions: which key qualities (e.g. response time, coupling between modules, contract compatibility) are checked automatically, and how | AP-GOV-10 | Enterprise Architect | Closed (D-198): three pipeline checks – service boundary, contract compatibility, response-time budget – docs/04-standards/PMS-STD-01-Architecture-and-Design.md (STD-ARCH-16 to 18) |
+| OI-P01a-02 | Internal service structure: whether domain logic is isolated from framework code by ports and adapters, to support replatforming (D-12) | AP-SD-16 | Enterprise Architect | Closed (D-199): domain core without framework code, adapters around it, architecture test – docs/04-standards/PMS-STD-02-Coding-and-Code-Review.md (STD-COD-01, 04) |
+| OI-P01a-03 | Shared design system: component library and style tokens used by the shell and every module package | AP-FE-04 | Enterprise Architect | Closed (D-122): defined in PMS-HLD-Part02 anchor §6.5; detail rules in docs/04-standards/PMS-STD-11-Frontend-and-UX.md |
+| OI-P01a-04 | Consumer-driven contract tests in addition to schema-based contract verification | AP-MS-26 | Enterprise Architect | Closed (D-206): not in the POC; schema-based checks and architect approval, reconsidered with a second consumer – docs/04-standards/PMS-STD-09-Testing-and-Quality.md (STD-TEST-05) |
+| OI-P01a-05 | Service template: content and upkeep of the template copied per service (framework, security, observability, error body, flow reference) without a shared runtime library (D-18) | AP-MS-30 | Enterprise Architect | Closed (D-199): full service template owned by the architect, changes taken by pull request – docs/04-standards/PMS-STD-02-Coding-and-Code-Review.md (STD-COD-17, 18) |
 | OI-P01a-06 | Ordering of attendance approved and reopened events for the same attendance (late or out-of-order delivery) | AP-CP-38, AP-EIP-32 | Enterprise Architect | Closed (D-122): attendance version in every event, SMS ignores lower or equal versions – PMS-HLD-Part02 anchor §6.2 |
-| OI-P01a-07 | Dead-letter queue: inspection and replay procedure for IT operations | AP-INT-09 | Enterprise Architect | docs/04-standards/api-and-integration |
-| OI-P01a-08 | Threat-modelling method (e.g. STRIDE) for the security and privacy part of each Part02 function | AP-SEC-16 | Enterprise Architect | Closed (D-130): STRIDE at the trust boundaries TB-1 to TB-5 that each function crosses, one threat-review row per boundary – PMS-HLD-Part02-M1-EIMS §2, with TB-1 and TB-4 widened for the supporting functions in PMS-HLD-Part02-M5-SUP §2 (D-191); method text in docs/04-standards/security (planned) |
-| OI-P01a-09 | Software bill of materials: whether and how it is produced per image | AP-SEC-17 | Enterprise Architect | docs/04-standards/devops-and-cicd |
-| OI-P01a-10 | Dynamic application security testing: whether and where it runs (e.g. QA) | AP-SEC-18 | Enterprise Architect | docs/04-standards/testing-and-quality |
-| OI-P01a-11 | Version scheme for services, APIs and events, and compatibility rules | AP-MS-33, AP-INT-10, AP-DEV-09 | Enterprise Architect | docs/04-standards/api-and-integration |
-| OI-P01a-12 | Bulkheads inside a service: separate connection and thread pools per downstream dependency | AP-RES-04 | Enterprise Architect | docs/04-standards/resilience-and-availability |
-| OI-P01a-13 | Planned failure-injection tests (instance, broker, database and dependency failure) and where they run | AP-RES-10 | Enterprise Architect | docs/04-standards/testing-and-quality |
-| OI-P01a-14 | Deployment rollout and rollback approach (e.g. rolling update with rollback to the previous release) | AP-DEV-07 | Enterprise Architect | docs/04-standards/devops-and-cicd |
-| OI-P01a-15 | Whether feature toggles are used, and how | AP-DEV-08 | Enterprise Architect | docs/04-standards/devops-and-cicd |
-| OI-P01a-16 | Database migration reversal plan (backward-compatible changes, backup before release, roll-forward or restore) | AP-DEV-10 | Enterprise Architect | docs/04-standards/database-and-data |
-| OI-P01a-17 | Definition-of-done checklist per story | AP-QA-10 | Enterprise Architect | docs/04-standards/documentation-and-governance |
+| OI-P01a-07 | Dead-letter queue: inspection and replay procedure for IT operations | AP-INT-09 | Enterprise Architect | Closed (D-200): inspect within one working day, replay unchanged after the fix, replay logged – docs/04-standards/PMS-STD-03-API-and-Integration.md (STD-API-25, 26) |
+| OI-P01a-08 | Threat-modelling method (e.g. STRIDE) for the security and privacy part of each Part02 function | AP-SEC-16 | Enterprise Architect | Closed (D-130): STRIDE at the trust boundaries TB-1 to TB-5 that each function crosses, one threat-review row per boundary – PMS-HLD-Part02-M1-EIMS §2, with TB-1 and TB-4 widened for the supporting functions in PMS-HLD-Part02-M5-SUP §2 (D-191); method text in docs/04-standards/PMS-STD-05-Security.md |
+| OI-P01a-09 | Software bill of materials: whether and how it is produced per image | AP-SEC-17 | Enterprise Architect | Closed (D-207): one software bill of materials per image in the pipeline – docs/04-standards/PMS-STD-10-DevOps-CICD-and-Deployment.md (STD-DEVOPS-07) |
+| OI-P01a-10 | Dynamic application security testing: whether and where it runs (e.g. QA) | AP-SEC-18 | Enterprise Architect | Closed (D-206): automated dynamic scan against QA for every release – docs/04-standards/PMS-STD-09-Testing-and-Quality.md (STD-TEST-13) |
+| OI-P01a-11 | Version scheme for services, APIs and events, and compatibility rules | AP-MS-33, AP-INT-10, AP-DEV-09 | Enterprise Architect | Closed (D-200): major version in path and envelope, compatible changes inside a major, service build MAJOR.MINOR.PATCH – docs/04-standards/PMS-STD-03-API-and-Integration.md (STD-API-08 to 12) |
+| OI-P01a-12 | Bulkheads inside a service: separate connection and thread pools per downstream dependency | AP-RES-04 | Enterprise Architect | Closed (D-205): own pool per dependency and a worker pool for event consumers – docs/04-standards/PMS-STD-08-Resilience-and-Availability.md (STD-RES-04) |
+| OI-P01a-13 | Planned failure-injection tests (instance, broker, database and dependency failure) and where they run | AP-RES-10 | Enterprise Architect | Closed (D-206): five failure tests in QA before go-live – docs/04-standards/PMS-STD-09-Testing-and-Quality.md (STD-TEST-15, 16) |
+| OI-P01a-14 | Deployment rollout and rollback approach (e.g. rolling update with rollback to the previous release) | AP-DEV-07 | Enterprise Architect | Closed (D-207): rolling update with readiness checks, rollback by the previous tag – docs/04-standards/PMS-STD-10-DevOps-CICD-and-Deployment.md (STD-DEVOPS-15 to 17) |
+| OI-P01a-15 | Whether feature toggles are used, and how | AP-DEV-08 | Enterprise Architect | Closed (D-207): no feature toggles – docs/04-standards/PMS-STD-10-DevOps-CICD-and-Deployment.md (STD-DEVOPS-03) |
+| OI-P01a-16 | Database migration reversal plan (backward-compatible changes, backup before release, roll-forward or restore) | AP-DEV-10 | Enterprise Architect | Closed (D-201): backward-compatible migrations, backup before release, roll forward, restore as last resort – docs/04-standards/PMS-STD-04-Database-and-Data.md (STD-DB-19, 20) |
+| OI-P01a-17 | Definition-of-done checklist per story | AP-QA-10 | Enterprise Architect | Closed (D-209): eight-point definition of done – docs/04-standards/PMS-STD-12-Documentation-and-Governance.md (STD-DOC-17, 18) |

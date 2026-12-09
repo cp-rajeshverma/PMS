@@ -10,6 +10,7 @@ Date: December 2026
 | Version | Revision | Date | Author | Change remark |
 | --- | --- | --- | --- | --- |
 | 1.0 | 0.1 | 09-Dec-2026 | Rajesh Verma | First draft: 32 rules including data privacy; OI-P01a-16 (migration reversal) and OI-P02M1-01 (restore with the identity provider) resolved; no foreign keys (D-201, amends AP-DATA-07) |
+| 1.0 | 0.2 | 09-Dec-2026 | Rajesh Verma | HLD alignment (D-210): STD-DB-30 allows a documented exception where no lookup uses the referencing column (AMS outbox subject_id, D-159) |
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
@@ -91,7 +92,7 @@ This standard sets the rules for the PMS service databases: ownership, naming an
 | Id | Rule | Reason (source) | Check | Applies to |
 | --- | --- | --- | --- | --- |
 | STD-DB-29 | Before a write that holds a reference, the service must check in the same local transaction that the referenced record exists (and is active where the rule needs it); a failed check must return the error of the function design (VAL or BUS family) and write nothing. | D-201; AP-DATA-07 | Test | backend |
-| STD-DB-30 | Every column that holds a reference must have an index (`ix_<table>_<columns>`), so lookups and the checks of STD-DB-29 stay fast without a foreign key. | D-201; AP-DATA-14 | Review, Pipeline | data |
+| STD-DB-30 | Every column that holds a reference must have an index (`ix_<table>_<columns>`), so lookups and the checks of STD-DB-29 stay fast without a foreign key, unless the module data-model document states why no lookup uses the column (for example the AMS outbox `subject_id`, D-159). | D-201; AP-DATA-14 | Review, Pipeline | data |
 | STD-DB-31 | Primary, unique, not-null, check and exclusion constraints must still protect every rule the database can hold (for example one active attendance per employee and date, leave overlap, status values); dropping foreign keys does not remove them. | D-201; AP-DATA-06; Part03 anchor §2.3 | Review | data |
 | STD-DB-32 | Each reference between records must have a test that a record cannot be saved with a reference to a missing record and that records stay reachable (records are never physically deleted, STD-DB-12). | D-201; AP-DATA-04 | Test | backend |
 
@@ -119,5 +120,5 @@ A deviation from a **must** rule needs an architecture decision record (Part01a 
 
 | Id | Open item | Related rule | Owner | Resolution / due |
 | --- | --- | --- | --- | --- |
-| OI-STD-DB-02 | Align the HLD with D-201 (no foreign keys): Part01 §12, Part01a AP-DATA-07, Part03 anchor §2.3, §2.2 and §4 (ER diagrams and notes), the five Part03 module documents and the Part02 module notes that mention foreign keys; entity sets stay as designed | STD-DB-02, 29 to 32 | Enterprise Architect | With the HLD revision before the Stage 3 gate |
+| OI-STD-DB-02 | Align the HLD with D-201 (no foreign keys) | STD-DB-02, 29 to 32 | Enterprise Architect | Closed (D-210) |
 | OI-STD-DB-01 | Written restore runbook (steps, record form) for STD-DB-24 and 25, tested in the first restore test | STD-DB-23 to 25 | IT operations | Before go-live |

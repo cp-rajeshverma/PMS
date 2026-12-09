@@ -21,6 +21,7 @@ Date: November 2026
 | 1.0 | 0.8 | 22-Nov-2026 | Rajesh Verma | §4.1 catalogue group R renamed "Delivery governance & knowledge management (DG)" (D-116) |
 | 1.0 | 0.9 | 23-Nov-2026 | Rajesh Verma | §4.1 counts from the Part01a assessment; §4.2 Cloud first reference corrected (D-109, ADR-002); §18 linked to the Part01a ADR register; OI-P01-01 closed (D-117 to D-121) |
 | 1.0 | 0.10 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): §3.1 checklist rows 7 to 10 status; §4.1 counts 230 / 32 / 6 / 62 after AP-CP-06, AP-DATA-09, AP-PERF-03 Deferred; §6.1 row 7 and §12 no in-memory copies (D-147) and entities per service from the Part03 anchor; §8.2 rows 6, 9 and 11 (INT-05 own rate D-174, INT-08 settled order and recovery, INT-10 caller AMS); §17 outbox, processed-event, applied-version and reconciliation rows, audit about 40,000 a month (D-194) – OI-P03-01 closed; §20.2 glossary rows HSTS, MFA, OWASP, problem details, STRIDE, WCAG; diagram text-version labels in §6 |
+| 1.0 | 0.11 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209): §3.1 row 12 and the standards row written; §4.1 counts 244 / 16 / 7 / 63 (Part01a rev 0.10); §8.5 and §16.1 point to PMS-STD-03 and PMS-STD-05; §12 no foreign keys (D-201) |
 
 ### 1.2 Review and approval
 
@@ -58,7 +59,7 @@ The design is technology-neutral wherever the replatforming goal requires it (D-
 | 5 | PMS-HLD-Part02-M5-SUP-Functional | Solution approach for the supporting functions (UM, AUTH, audit and activity log) |
 | 6 | PMS-HLD-Part03-Datamodel (anchor) | Data conventions, ownership, entity index, master ER, cross-service consistency |
 | 7 | PMS-HLD-Part03-M1-EIMS-Datamodel to PMS-HLD-Part03-M4-SMS-Datamodel, PMS-HLD-Part03-M5-SUP-Datamodel | Entity definitions per module |
-| 8 | Standards and guardrails (`docs/04-standards/`) | The 12 OBJ-06 areas (D-61): architecture and design; frontend and UX; API and integration; coding and code review; database and data management; security; logging and observability; performance and scalability; resilience and availability; testing and quality; DevOps, CI/CD and deployment; documentation, traceability and delivery governance. Written after the HLD documents (D-108) |
+| 8 | Standards and guardrails (`docs/04-standards/`) | The 12 OBJ-06 areas (D-61): architecture and design; frontend and UX; API and integration; coding and code review; database and data management; security; logging and observability; performance and scalability; resilience and availability; testing and quality; DevOps, CI/CD and deployment; documentation, traceability and delivery governance. Written after the HLD documents (D-108) as PMS-STD-01 to PMS-STD-12 in `docs/04-standards/` (D-198 to D-209) |
 
 ### 2.2 Application overview
 
@@ -99,7 +100,7 @@ Implementation starts only when every mandatory artifact below is approved. The 
 | 9 | Data model | Part03 anchor, M1-EIMS to M4-SMS, M5-SUP | Yes | Architect, DBA | In review – all sections reviewed (D-126 to D-129, D-140 to D-144, D-157 to D-161, D-170 to D-172, D-182 to D-186, D-192 to D-194); set consistency check D-195 | |
 | 10 | API and event contracts | `contracts/openapi`, `contracts/events` | Yes | Dev leads | Not started – written from the approved Part02 documents before implementation (D-16, D-18) | |
 | 11 | Performance test strategy & plan | Part01 §14 | Before PT | QA, IT operations | Approved (section review) | 22 Nov 2026 |
-| 12 | Standards & guardrails | `docs/04-standards/` (12 areas, D-61) | Yes | Architect, dev leads | Not started (after the HLD documents, D-108) | |
+| 12 | Standards & guardrails | `docs/04-standards/` (PMS-STD-01 to PMS-STD-12, 286 rules, D-61) | Yes | Architect, dev leads | Written and approved one by one (D-198 to D-209); final approval with the HLD set at the Stage 3 gate | |
 
 ### 3.2 Stakeholder alignment log
 
@@ -122,27 +123,27 @@ The full catalogue (Part01a) assesses every principle and pattern. This chapter 
 
 ### 4.1 Compliance summary by group
 
-Counts from the Part01a assessment of all 330 catalogue items (PMS-HLD-Part01a §3; D-117 to D-120): 230 Applied, 32 Partial, 6 Deferred, 62 N/A (caching rows AP-CP-06, AP-DATA-09, AP-PERF-03 Deferred after D-147, D-195); OI-P01-01 closed. Key items are those already fixed by approved decisions.
+Counts from the Part01a assessment of all 330 catalogue items (PMS-HLD-Part01a §3; D-117 to D-120): 244 Applied, 16 Partial, 7 Deferred, 63 N/A (after the 12 standards, D-198 to D-209: 14 rows Partial → Applied, AP-MS-26 → Deferred, AP-DEV-08 → N/A; caching rows AP-CP-06, AP-DATA-09, AP-PERF-03 Deferred after D-147, D-195); OI-P01-01 closed. Key items are those already fixed by approved decisions.
 
 | Group (Part01a) | Applied | Partial | Deferred | N/A | Key items |
 | --- | --- | --- | --- | --- | --- |
-| A. Architecture approach & governance (GOV) | 10 | 1 | 0 | 0 | BDUF gate per stage (§3.1, D-108); decision log and ADRs; BRD → HLD → code → test traceability (KPI-05) |
+| A. Architecture approach & governance (GOV) | 11 | 0 | 0 | 0 | BDUF gate per stage (§3.1, D-108); decision log and ADRs; BRD → HLD → code → test traceability (KPI-05) |
 | B. X-First principles (XF) | 11 | 1 | 0 | 1 | §4.2 |
 | C. Well-architected qualities (WA) | 13 | 2 | 0 | 0 | §4.3 |
-| D. Software design principles (SD) | 17 | 2 | 0 | 0 | Technology-neutral design (D-12) |
+| D. Software design principles (SD) | 18 | 1 | 0 | 0 | Technology-neutral design (D-12) |
 | E. Twelve-Factor App (TF) | 11 | 1 | 0 | 0 | Containers; configuration by deployment setting (D-97); stateless services |
-| F. Frontend & experience architecture (FE) | 5 | 3 | 0 | 2 | Shell with build-time module packages (ADR-001); WCAG 2.1 AA (NFR-04) |
-| G. Microservice design patterns (MS) | 25 | 3 | 1 | 5 | §4.4 |
+| F. Frontend & experience architecture (FE) | 6 | 2 | 0 | 2 | Shell with build-time module packages (ADR-001); WCAG 2.1 AA (NFR-04) |
+| G. Microservice design patterns (MS) | 26 | 1 | 2 | 5 | §4.4 |
 | H. Cloud design patterns (CP) | 24 | 1 | 2 | 17 | §4.4 |
 | I. Enterprise integration patterns (EIP) | 28 | 1 | 0 | 35 | §4.4 |
-| J. Integration principles (INT) | 11 | 2 | 0 | 0 | Contract-first (AP-INT-02); correlation id (AP-INT-06); reconciliation (AP-INT-12) |
+| J. Integration principles (INT) | 12 | 1 | 0 | 0 | Contract-first (AP-INT-02); correlation id (AP-INT-06); reconciliation (AP-INT-12) |
 | K. Data architecture (DATA) | 14 | 1 | 1 | 1 | Database per service, no cross-database keys; soft delete (BR-CMN-06) |
-| L. Security architecture (SEC) | 13 | 6 | 1 | 0 | Identity provider; role and data-scope check on every request (NFR-03, FR-UM-013) |
+| L. Security architecture (SEC) | 16 | 3 | 1 | 0 | Identity provider; role and data-scope check on every request (NFR-03, FR-UM-013) |
 | M. Logging & observability (OBS) | 12 | 0 | 0 | 0 | Activity log with flow reference; audit log (NFR-09, BR-CMN-19) |
 | N. Performance & scalability (PERF) | 8 | 0 | 1 | 1 | NFR-01, NFR-07; automated load tests (D-11) |
-| O. Resilience & availability (RES) | 7 | 3 | 0 | 0 | Outbox and nightly reconciliation; per-card dashboard loading (FR-CMN-008) |
-| P. DevOps & continuous delivery (DEV) | 7 | 4 | 0 | 0 | Path-filtered pipelines per service (D-18) |
-| Q. Testing & quality (QA) | 9 | 1 | 0 | 0 | Unit, component and container-based integration tests; end-to-end UI tests; load tests (D-11, D-16) |
+| O. Resilience & availability (RES) | 9 | 1 | 0 | 0 | Outbox and nightly reconciliation; per-card dashboard loading (FR-CMN-008) |
+| P. DevOps & continuous delivery (DEV) | 10 | 0 | 0 | 1 | Path-filtered pipelines per service (D-18) |
+| Q. Testing & quality (QA) | 10 | 0 | 0 | 0 | Unit, component and container-based integration tests; end-to-end UI tests; load tests (D-11, D-16) |
 | R. Delivery governance & knowledge management (DG) | 5 | 0 | 0 | 0 | Every artifact reviewed and approved by an accountable person; traceable inputs and decisions (OBJ-05, KPI-05); approved documents only as delivery inputs (D-116) |
 
 ### 4.2 X-First principles
@@ -654,7 +655,7 @@ flowchart LR
 
 ### 8.5 Integration resilience defaults
 
-Proposed defaults; final values go into the API and integration standard (docs/04-standards/).
+Proposed defaults; final values are set in PMS-STD-03-API-and-Integration §3.3 (D-200).
 
 | Integration type | Timeout | Retry policy | Circuit breaker | Idempotency | Dead-letter handling |
 | --- | --- | --- | --- | --- | --- |
@@ -981,7 +982,7 @@ Version policy (D-112): the latest generally available release of every framewor
 
 ## 12. Data architecture (summary)
 
-Full design in PMS-HLD-Part03-Datamodel (anchor and module documents). Each service owns its database; no other service reads or writes it, and there are no foreign keys across databases (C-02, D-10). Records are never physically deleted (BR-CMN-06); every business record carries the audit fields (BR-CMN-02, BR-CMN-07) and a version for change detection (FR-CMN-014). Schema changes are versioned migration scripts per service (D-112). No cache server (D-110) and no in-memory copies of other services' data: every request that needs them reads the owning service (D-147). Backups: daily logical backup per database, 7 daily and 4 weekly copies kept on a separate drive locally; RDS automated backups kept 7 days on AWS; restore tested before go-live and monthly (D-112).
+Full design in PMS-HLD-Part03-Datamodel (anchor and module documents). Each service owns its database; no other service reads or writes it, and there are no foreign keys at all, across databases or inside one: every reference is checked by the application and indexed (C-02, D-10, D-201). Records are never physically deleted (BR-CMN-06); every business record carries the audit fields (BR-CMN-02, BR-CMN-07) and a version for change detection (FR-CMN-014). Schema changes are versioned migration scripts per service (D-112). No cache server (D-110) and no in-memory copies of other services' data: every request that needs them reads the owning service (D-147). Backups: daily logical backup per database, 7 daily and 4 weekly copies kept on a separate drive locally; RDS automated backups kept 7 days on AWS; restore tested before go-live and monthly (D-112).
 
 | Service | Database / schema | Main entities (PMS-HLD-Part03 anchor §3.2) | Cached data | RPO / RTO |
 | --- | --- | --- | --- | --- |
@@ -1128,7 +1129,7 @@ flowchart LR
 
 ### 16.1 Security guidelines
 
-Detailed rules go into the security standard (docs/04-standards/, D-61, D-108).
+Detailed rules are in PMS-STD-05-Security (docs/04-standards/, D-61, D-108, D-202).
 
 | Seq | Security type | Description | Realization |
 | --- | --- | --- | --- |

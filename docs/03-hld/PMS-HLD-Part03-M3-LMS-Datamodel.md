@@ -16,6 +16,7 @@ Date: December 2026
 | 1.0 | 0.2 | 04-Dec-2026 | Rajesh Verma | §3.1 LEAVE_REQUEST drafted: 18 columns with generated days, request date and submission time, exclusion constraint against overlapping Submitted or Approved requests, type, status, date-order, decision-field, remarks and is_active checks, no further index, classification (D-171) |
 | 1.0 | 0.3 | 04-Dec-2026 | Rajesh Verma | §3.2 audit list, §4 ER diagram, §5 volumetrics, §6 sample data (submit, overlap refused, reject, fix and approve, cancel), open items (none) and items brought forward drafted; all sections reviewed (D-172) |
 | 1.0 | 0.4 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): current revisions in the reference documents; OI-P03-01 reference closed |
+| 1.0 | 0.5 | 09-Dec-2026 | Rajesh Verma | Alignment with no foreign keys (D-201): wording of the scope note; no foreign-key constraint existed in this module |
 
 ### 1.2 Review and approval
 
@@ -34,7 +35,7 @@ Reading rules:
 
 - Business statuses and transitions stay in PMS-BRD-M3-LMS §6.1; this document defines only how they are stored. The functions that read and write each entity are in PMS-HLD-Part02-M3-LMS-Functional (§3.2.n.5.6 of each function) and are referenced by function id.
 - Column types are those of the chosen database, PostgreSQL 18 (anchor §2, D-115); constraint and index names follow anchor §2.3. Common columns are listed in the entity table as "common columns (anchor §2.4)" and only described where this module adds a rule.
-- Columns are defined only here (D-43); no foreign key leaves the `lms` database. Employees are referenced by Employee Id and resolved through EIMS (INT-03, INT-04); attendance stays in AMS and is checked through INT-06 (anchor §2.2, §5). LMS keeps no copy of other services' data, in a table or in memory (OI-P03-03, D-147).
+- Columns are defined only here (D-43); no foreign key is used (D-201) and none leaves the `lms` database. Employees are referenced by Employee Id and resolved through EIMS (INT-03, INT-04); attendance stays in AMS and is checked through INT-06 (anchor §2.2, §5). LMS keeps no copy of other services' data, in a table or in memory (OI-P03-03, D-147).
 - LMS has no outbox and no job lock: it publishes and consumes no events and runs no job (PMS-HLD-Part02-M3-LMS §4.3, §4.4, D-162). AUDIT_ENTRY is defined once in the anchor §2.5; §3.2 lists only which LMS records and fields are audited.
 - Rules the database backs up are named in §3.1; the service checks them first and returns the field messages of PMS-HLD-Part02-M3-LMS §4.5. Rules that need today's date, another service or the caller are left to the service.
 - Sample data in §6.1 is synthetic; it contains no real personal data (R-04).

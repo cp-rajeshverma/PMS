@@ -25,6 +25,7 @@ Date: November 2026
 | 1.0 | 0.11 | 24-Nov-2026 | Rajesh Verma | Correction found while modelling the data: §3.1.3 role note aligned with the role copy on EMPLOYEE (D-131) (D-141) |
 | 1.0 | 0.12 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): forward references to the written documents and current revisions; §2 note on the TB-1 and TB-4 extension for SUP (D-191); EIMS0040 INT-09 API ids API-AMS-13, API-LMS-10; EIMS0170 design note 4 no in-memory copies (D-147); EIMS0190 and API-EIMS-26 purpose include the caller's own rate on My salary (D-174); §5.3 (d) OI-P02-02 settled (D-147) |
 | 1.0 | 0.13 | 09-Dec-2026 | Rajesh Verma | Open items OI-P02M1-02 and OI-P02M1-03 prepared for the business in PMS-HLD-Open-Items-Note §2, §3 (recommendation A, decision by 10 Dec 2026); still open (D-196) |
+| 1.0 | 0.14 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209): references name the written standards; OI-P02M1-01 closed (D-201, STD-DB-24) |
 
 ### 1.2 Review and approval
 
@@ -49,7 +50,7 @@ Reading rules:
 - Notifications: none in the POC (C-05, NM is Phase 2). Each function's §3.2.n.5.9 shows "None (C-05)" with its audit and activity-log entries; in-app items (BRD §10) are dashboard and inbox items supplied by EIMS0200.
 - Every diagram keeps a text-version table.
 
-**Threat review in §3.2.n.5.8 (closes OI-P01a-08).** Every function's "Security & data privacy" part applies STRIDE – Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege – only at the trust boundaries the function crosses. The template's five rows (authorization, sensitive fields, masking, encryption, logging) are kept; one "Threat review" row is added per boundary crossed, naming only the STRIDE threats that apply there and the control that answers each, by reference to PMS-HLD-Part01 §9 and §16.2 or the Part02 anchor §6. A threat without an existing control is recorded as an open item of the document, not designed ad hoc. The detailed method text goes to docs/04-standards/security (planned).
+**Threat review in §3.2.n.5.8 (closes OI-P01a-08).** Every function's "Security & data privacy" part applies STRIDE – Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege – only at the trust boundaries the function crosses. The template's five rows (authorization, sensitive fields, masking, encryption, logging) are kept; one "Threat review" row is added per boundary crossed, naming only the STRIDE threats that apply there and the control that answers each, by reference to PMS-HLD-Part01 §9 and §16.2 or the Part02 anchor §6. A threat without an existing control is recorded as an open item of the document, not designed ad hoc. The method is kept as a rule in docs/04-standards/PMS-STD-05-Security.md (STD-SEC-28).
 
 | Boundary | From → to | Typical threats | Existing controls (reference) |
 | --- | --- | --- | --- |
@@ -3609,7 +3610,7 @@ Problem details per anchor §6.3; every VAL and BUS code names the BRD rule it e
 
 | Id | Question | Owner | Status |
 | --- | --- | --- | --- |
-| OI-P02M1-01 | After an eims database restore, user accounts may exist for Employee Ids issued after the backup point; the counter would issue those Ids again and UM0010 would take over those accounts (EIMS0020 design note 2). Restore procedure: compare identity-provider accounts with restored employees and disable or re-onboard the accounts above the restored counter before onboarding resumes | Enterprise Architect – docs/04-standards/database-and-data (planned), with PMS-HLD-Part02-M5-SUP | Open |
+| OI-P02M1-01 | After an eims database restore, user accounts may exist for Employee Ids issued after the backup point; the counter would issue those Ids again and UM0010 would take over those accounts (EIMS0020 design note 2). Restore procedure: compare identity-provider accounts with restored employees and disable or re-onboard the accounts above the restored counter before onboarding resumes | Enterprise Architect – docs/04-standards/PMS-STD-04-Database-and-Data.md (STD-DB-24), with PMS-HLD-Part02-M5-SUP | Closed (D-201); written restore runbook OI-STD-DB-01 before go-live |
 | OI-P02M1-02 | Inactive employees are read only in the admin form (D-133); the BRD (PMS-BRD-M1-EIMS §6.2, FR-EIMS-012) is silent – confirm in the BRD | HR Manager / product owner – PMS-HLD-Open-Items-Note §2, recommendation A; decision by 10 Dec 2026 | Open |
 | OI-P02M1-03 | A manager whose only reports are inactive can be deactivated (BR-CMN-14 counts active reports) while an inactive report still has items waiting for that manager's decision (BR-CMN-06); those items then have no active approver. Decide in the BRD: block the deactivation while the manager is the approver of waiting items, or let the Admin decide them | HR Manager / product owner – PMS-HLD-Open-Items-Note §3, recommendation A; decision by 10 Dec 2026 (BRD anchor BR-CMN-06, BR-CMN-14) | Open |
 
@@ -3619,7 +3620,7 @@ Not in the template; records how this document settled the items handed over by 
 
 | Item | Source | Outcome in this document |
 | --- | --- | --- |
-| (a) OI-P01a-08 Threat-modelling method | Part01a §7 | Closed (D-130): STRIDE at the trust boundaries TB-1 to TB-5 each function crosses, one threat-review row per boundary (§2); Part01a rev 0.8; method text in docs/04-standards/security (planned) |
+| (a) OI-P01a-08 Threat-modelling method | Part01a §7 | Closed (D-130): STRIDE at the trust boundaries TB-1 to TB-5 each function crosses, one threat-review row per boundary (§2); Part01a rev 0.8; method kept as rule STD-SEC-28 in docs/04-standards/PMS-STD-05-Security.md |
 | (b) OI-P03-03 Lifetime of in-memory copies | Part03 anchor §9.1 | Not affected: no EIMS function keeps a copy of other services' data, INT-09 answers are never cached, and EIMS0170 to EIMS0200 read fresh (§3.1.1, D-130, D-138); stays with PMS-HLD-Part02-M2-AMS |
 | (c) OI-P02-01 Identity-provider order and recovery | Part02 anchor §10.1 | Settled for EIMS (D-132 to D-134): every UM call runs inside the EIMS local transaction and the commit follows its success; failures roll back; a failed commit is repaired by the next onboarding (account take-over keyed by Employee Id) or by repeating the Admin action; PMS-HLD-Part02-M5-SUP designs the UM side and references this document; restore case OI-P02M1-01 |
 | (d) OI-P02-02 Check-then-act of the date-of-joining check | Part02 anchor §10.1 | Referenced in EIMS0040 design note 7, not decided here; settled in PMS-HLD-Part02-M2-AMS (D-147): the approval re-checks the date of joining and the other module (AMS0060, LMS0050) |

@@ -24,6 +24,7 @@ Date: December 2026
 | 1.0 | 0.10 | 04-Dec-2026 | Rajesh Verma | Correction found while modelling the data: audit columns of SMS0020, SMS0030, SMS0050, SMS0060 and SMS0090 aligned with the SMS audit list – approver, decision, accepted, disputed and void times recorded by the audit entry's changed_by and changed_at, not as separate fields (PMS-HLD-Part03-M4-SMS §3.7, D-186, as D-160) |
 | 1.0 | 0.11 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): forward references to the written documents and current revisions; SMS0010 notes – API-EIMS-26 purpose aligned in PMS-HLD-Part02-M1-EIMS (D-174) |
 | 1.0 | 0.12 | 09-Dec-2026 | Rajesh Verma | Open item OI-P02M4-01 prepared for the business in PMS-HLD-Open-Items-Note §1 (recommendation A, decision by 10 Dec 2026); still open (D-196) |
+| 1.0 | 0.13 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209) and D-201: dead-letter references name PMS-STD-03; the mismatch relationship reads "checked by the service" (no foreign keys) |
 
 ### 1.2 Review and approval
 
@@ -188,7 +189,7 @@ flowchart LR
 | SALARY_RECORD | Employee (EIMS) | decided by, approver id stored only with the decision | 0..n : 0..1 | Approver resolved from EIMS whenever an item is listed or decided (BR-CMN-02, XF-08) |
 | ATTENDANCE_APPLIED_VERSION | Attendance (AMS) | last applied version of, by attendance id | 1 : 1 | One row per attendance whose event or reconciliation was applied; its row lock serialises two SMS instances on one attendance (anchor §6.2) |
 | PROCESSED_EVENT | Event of the attendance topic | consumed event id | 1 : 1 | Unique event id; deleted after 90 days by the last step of JOB-CMN-01 (Part03 anchor §7) |
-| RECONCILIATION_MISMATCH | RECONCILIATION_RUN | found by | 0..n : 1 | Foreign key inside sms; attendance and salary record held by id |
+| RECONCILIATION_MISMATCH | RECONCILIATION_RUN | found by | 0..n : 1 | Reference inside sms checked by the service (no foreign key, D-201); attendance and salary record held by id |
 | JOB_LOCK (sms) | – | – | One row per job | JOB-CMN-01 lease, same layout and lease rule as JOB_LOCK (ams) (D-160) |
 | AUDIT_ENTRY | SALARY_RECORD | records each change | 0..n : 1 | Record type SALARY_RECORD; no foreign key; written in the same transaction (Part03 anchor §2.5) |
 
@@ -1771,7 +1772,7 @@ Consumer outcomes are not API errors; they are written to the activity log with 
 
 ##### 3.2.8.6 Notes, issues & assumptions
 
-1. Reference: OI-P01a-07 (dead-letter inspection and replay) stays with docs/04-standards/api-and-integration.
+1. Reference: OI-P01a-07 (dead-letter inspection and replay) is closed by D-200 – docs/04-standards/PMS-STD-03-API-and-Integration.md (STD-API-25, 26).
 
 #### 3.2.9 SMS0090 – Void the salary record on attendance reopened (Module: SMS, Approved)
 
@@ -2587,7 +2588,7 @@ Problem details per anchor §6.3; every VAL and BUS code names the BRD rule it e
 | Payroll | PMS-BRD-M4-SMS §17.1 | Pay periods, payslips, deductions and payment runs |
 | Rates | D-90, BR-CMN-13 | Rate history and retroactive rate changes |
 | Reconciliation | BRD §11 | Manual run and repair of logged mismatches |
-| Dead-letter | OI-P01a-07 | Inspection and replay procedure (docs/04-standards/api-and-integration) |
+| Dead-letter | OI-P01a-07 | Inspection and replay procedure (docs/04-standards/PMS-STD-03-API-and-Integration.md; STD-API-25, 26, closed D-200) |
 | Caching | OI-P03-03, D-147 | In-memory copies of EIMS data only if load tests miss NFR-01 (new decision) |
 | Notifications | C-05, D-57 | Email notifications (NM, Phase 2); in-app items only in the POC |
 

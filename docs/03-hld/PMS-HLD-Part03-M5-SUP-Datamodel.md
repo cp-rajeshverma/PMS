@@ -16,6 +16,7 @@ Date: December 2026
 | 1.0 | 0.2 | 05-Dec-2026 | Rajesh Verma | §4 drafted per group – identity-provider store described as a provided capability (items, link by Employee Id, backup, seed) and gateway sessions in memory; Notification, Reference & master data and Document Phase 2; Audit & activity log – AUDIT_ENTRY by reference, USER_ACCOUNT record type, read-only role `audit_reader`, activity-log record mapped to the BRD entry; Integration & messaging by reference to the AMS and SMS tables; §5 ER view with stubs (D-193) |
 | 1.0 | 0.3 | 05-Dec-2026 | Rajesh Verma | §6 volumetrics and retention (identity-provider accounts, sessions and events, gateway sessions, audit breakdown per database, activity log) and §7 appendix (no open item of its own, items brought forward (a) to (e), the SUP Part02 hand-over and OI-P03M4-01 closed) drafted; all sections drafted (D-194) |
 | 1.0 | 0.4 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): current revisions in the reference documents; §6 audit figure about 40,000 a month; OI-P03-01 reference closed |
+| 1.0 | 0.5 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209): restore reference to PMS-STD-04 (OI-P02M1-01 closed, D-201) |
 
 ### 1.2 Review and approval
 
@@ -90,7 +91,7 @@ Reading rules:
 
 **Link to EIMS.** The Employee Id is the only key shared between the identity provider and PMS; there is no foreign key across the two stores (Part03 anchor §2.3). EIMS writes the account change and its USER_ACCOUNT audit entries in one local transaction around the INT-08 call (D-132 to D-134).
 
-**Backup and restore.** The identity provider's database is in the environment's database server and is backed up with the others: daily logical backup, RPO 24 h, RTO 8 h (Part01 §12, D-112). A restore of eims or of the identity-provider database may leave accounts and employees out of step (accounts above the restored Employee Id counter): the compare-and-repair procedure is OI-P02M1-01 (docs/04-standards/database-and-data, planned), reference only.
+**Backup and restore.** The identity provider's database is in the environment's database server and is backed up with the others: daily logical backup, RPO 24 h, RTO 8 h (Part01 §12, D-112). A restore of eims or of the identity-provider database may leave accounts and employees out of step (accounts above the restored Employee Id counter): the compare-and-repair procedure, OI-P02M1-01, is closed by D-201 (docs/04-standards/PMS-STD-04-Database-and-Data.md, STD-DB-24).
 
 **Installation seed.** The realm configuration creates the realm roles EMPLOYEE, MANAGER and ADMIN, the clients and the `pmsadmin` account with a temporary initial password from the secret store (UM0020, Part03 anchor §8). In Dev and QA the seed job creates about 20 synthetic accounts through the identity-provider admin interface together with the employees (Part01 §13); in Production employees and accounts are created only by onboarding (D-104).
 
@@ -210,7 +211,7 @@ The audit breakdown closes OI-P03M4-01 (D-192): the module estimates add up to t
 
 | Id | Question | Owner | Status |
 | --- | --- | --- | --- |
-| – | No open item of this document. Open items that touch SUP data stay where they are: OI-P02M1-01 (restore with the identity provider – docs/04-standards/database-and-data), OI-P03-01 (Part01 §12 and §17 alignment – closed at the set consistency check, D-195), OI-P02M5-02 (identity-provider extension and back-channel logout – build start) | – | – |
+| – | No open item of this document. Open items that touch SUP data stay where they are: OI-P02M1-01 (restore with the identity provider – closed, D-201; docs/04-standards/PMS-STD-04-Database-and-Data.md, STD-DB-24), OI-P03-01 (Part01 §12 and §17 alignment – closed at the set consistency check, D-195), OI-P02M5-02 (identity-provider extension and back-channel logout – build start) | – | – |
 
 ### 7.2 Items brought forward
 

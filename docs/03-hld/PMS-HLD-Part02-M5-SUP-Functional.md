@@ -20,6 +20,7 @@ Date: December 2026
 | 1.0 | 0.6 | 05-Dec-2026 | Rajesh Verma | Correction found while modelling the data: USER_ACCOUNT `created` audit entry holds the role only (no enabled value), as the EIMS audit list (PMS-HLD-Part03-M1-EIMS, D-144) – UM0010 database and audit cells (D-193) |
 | 1.0 | 0.7 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): forward references to the written data-model document and current revisions |
 | 1.0 | 0.8 | 09-Dec-2026 | Rajesh Verma | Open item OI-P02M5-01 prepared for the business in PMS-HLD-Open-Items-Note §1 (recommendation A, decision by 10 Dec 2026); still open (D-196) |
+| 1.0 | 0.9 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209): OI-P02M1-01 closed (D-201, STD-DB-24); audit history extract procedure is STD-OBS-23 to 25 (D-210) |
 
 ### 1.2 Review and approval
 
@@ -52,7 +53,7 @@ Reading rules:
 **Settled in this document (D-187).**
 
 - **UM realisation (prompt item (a)).** There is no SUP service. UM0010 to UM0050 are operations of the identity provider's admin interface (INT-08), called directly by the EIMS service with its user-management service client inside the EIMS local transaction (Part01 §8.2 row 9, §9.2; D-132 to D-134). This document designs the PMS side of INT-08: the operations, their order, the take-over rule and the error mapping. The operations get API ids API-UM-nn in §4.1 and are recorded in the anchor §7.1 INT-08 row at close-out. Idempotency is by Employee Id (Part01 §8.5): create is "create or take over", and setting the role, enabling or disabling, and ending sessions give the same result when repeated. A repeated reset replaces the unseen temporary password (D-134).
-- **Ending sessions and OI-P02-01, identity-provider side (prompt item (b)).** UM0030 (reset), UM0040 (disable) and UM0050 (role change) each finish by ending all of the user's sessions at the identity provider. The identity provider sends a back-channel logout for each session to the gateway. The gateway instance that receives it drops the session and relays the logout to its peer instances (Part01 §9.3, §9.5). A session missed by the relay fails at its next token refresh, so it lasts at most one access-token lifetime (5 minutes, D-111). Take-over rule of UM0010: when the identity provider answers a create with "user exists", UM0010 finds the account by user name and sets the chosen role, a new temporary password and the enabled state, clears any lock and ends any sessions, so the account is as if newly created (D-132). With D-132 to D-134 on the EIMS side, this closes OI-P02-01. The restore case stays open item OI-P02M1-01 (docs/04-standards/database-and-data, planned).
+- **Ending sessions and OI-P02-01, identity-provider side (prompt item (b)).** UM0030 (reset), UM0040 (disable) and UM0050 (role change) each finish by ending all of the user's sessions at the identity provider. The identity provider sends a back-channel logout for each session to the gateway. The gateway instance that receives it drops the session and relays the logout to its peer instances (Part01 §9.3, §9.5). A session missed by the relay fails at its next token refresh, so it lasts at most one access-token lifetime (5 minutes, D-111). Take-over rule of UM0010: when the identity provider answers a create with "user exists", UM0010 finds the account by user name and sets the chosen role, a new temporary password and the enabled state, clears any lock and ends any sessions, so the account is as if newly created (D-132). With D-132 to D-134 on the EIMS side, this closes OI-P02-01. The restore case, OI-P02M1-01, is closed by D-201 (docs/04-standards/PMS-STD-04-Database-and-Data.md, STD-DB-24).
 - **Identity-provider pages and the gateway session (prompt item (c)).** The identity provider's own pages, styled to SCR-SH-01 and SCR-SH-02, handle sign-in, set password and change password. Change password is an update-password page started by the application, with the current-password field (UX SCR-SH-02 "Update password" page of the identity provider). The identity provider also applies the FR-AUTH messages, lockout (BR-AUTH-01), the password policy (VR-AUTH-01) and ends the user's other sessions after a password change (D-100). The API gateway holds the session: HttpOnly session cookie, CSRF token, 30 minutes idle and 10 hours absolute (D-26, D-111), several sessions per user, and log out started by the application (ADR-004, Part01 §9.6). PMS code never receives, checks or stores a password (ADR-003, NFR-SUP-01).
 - **Review grouping.** R1 §1–§2; R2 §3 ADM0010 to ADM0060 with the Phase 2 master-data stub; R3 §4.1 UM0010 to UM0070; R4 §4.2 AUTH0010 to AUTH0060; R5 §4.3 NM and §4.4 DM stubs, §5 inventories and the appendix.
 
@@ -363,7 +364,7 @@ The [Extract a record's audit history on request] function covers these activiti
 **Deliver and record**
 
 1. The result is written as a CSV file with the columns time (IST), record type, record id, field, old value, new value, process, changed by and flow reference; it may hold sensitive values, so it is sent only to the requester by company email as a password-protected file, the password given separately (FR-ADM-104).
-2. The request record is closed with the file name and the date. The procedure text is part of docs/04-standards/logging-and-observability (planned).
+2. The request record is closed with the file name and the date. The procedure is a mandatory rule of docs/04-standards/PMS-STD-06-Logging-and-Observability.md (STD-OBS-23 to 25).
 
 ###### 3.1.2.5.2 Design notes
 
@@ -1243,7 +1244,7 @@ Calls API-UM-01 to API-UM-07 (table in §4.1.0) from the EIMS service; no PMS AP
 ##### 4.1.1.6 Notes, issues & assumptions
 
 1. Assumption: the identity provider answers a create for an existing user name with a conflict that UM0010 can tell apart from other errors (EIMS0020 note 3).
-2. Reference: OI-P02M1-01 (restore with the identity provider) – docs/04-standards/database-and-data.
+2. Reference: OI-P02M1-01 (restore with the identity provider), closed by D-201 – docs/04-standards/PMS-STD-04-Database-and-Data.md (STD-DB-24).
 
 #### 4.1.2 UM0020 – Set up the PMS Administrator account at installation (Module: UM, Approved)
 
@@ -3024,6 +3025,6 @@ Not in the template; records how the prompt points and open items were settled.
 | (e) GW and SUP error codes; configuration parameters | SUP Part02 prompt | §5.6 six GW codes, no SUP codes; §5.5 deployment settings (D-191) |
 | (f) Threat review and masking | SUP Part02 prompt | TB-1, TB-4 owned, TB-2, TB-5 shared (D-187); no new boundary for log shipping (D-188); masking by allow-list (ADM0030) |
 | OI-P02-01 | Part02 anchor §10.1 | Closed: EIMS side D-132 to D-134; identity-provider side D-187, D-189 |
-| OI-P02M1-01 restore with the identity provider | PMS-HLD-Part02-M1-EIMS | Reference only – docs/04-standards/database-and-data; UM0010 take-over noted |
+| OI-P02M1-01 restore with the identity provider | PMS-HLD-Part02-M1-EIMS | Closed (D-201) – docs/04-standards/PMS-STD-04-Database-and-Data.md (STD-DB-24); UM0010 take-over noted |
 | OI-P01a-05 service template | Part01a §7 | Reference: audit writer, logging component and flow-reference handling are part of it (ADM0010, ADM0030, ADM0040) |
 | OI-P01a-07, OI-P01a-11 | Part01a §7 | Reference only – no SUP impact |

@@ -19,6 +19,7 @@ Date: November 2026
 | 1.0 | 0.5 | 24-Nov-2026 | Rajesh Verma | §4 ER diagram, §5 volumetrics, §6 sample data, open item OI-P03M1-01 and items brought forward drafted; all sections drafted (D-144) |
 | 1.0 | 0.6 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): current revisions in the reference documents |
 | 1.0 | 0.7 | 09-Dec-2026 | Rajesh Verma | Open item OI-P03M1-01 prepared for the business in PMS-HLD-Open-Items-Note §6 (recommendation A – 254 characters, decision by 10 Dec 2026); still open (D-196) |
+| 1.0 | 0.8 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209) and no foreign keys (D-201): the manager and change-request owner references are checked by the service and indexed, the two foreign-key constraints and the FK marks in the column tables and ER diagram removed; Ref values name the written standards |
 
 ### 1.2 Review and approval
 
@@ -37,7 +38,7 @@ Reading rules:
 
 - Business statuses and transitions stay in PMS-BRD-M1-EIMS §6; this document defines only how they are stored. The functions that read and write each entity are in PMS-HLD-Part02-M1-EIMS-Functional (§3.2.n.5.6 of each function) and are referenced by function id.
 - Column types are those of the chosen database, PostgreSQL 18 (anchor §2, D-115); constraint and index names follow anchor §2.3. Common columns are listed in each entity table as "common columns (anchor §2.4)" and only described where this module adds a rule.
-- Columns are defined only here (D-43); no foreign key leaves the `eims` database. A reference inside `eims` may be a foreign key (anchor §2.3).
+- Columns are defined only here (D-43); no foreign key is used (D-201): a reference inside `eims` is checked by the service in the same local transaction and indexed (anchor §2.3).
 - AUDIT_ENTRY is defined once in the anchor §2.5; §3.3 lists only which EIMS records and fields are audited.
 - User accounts, roles, passwords and sessions live in the identity provider and are not EIMS entities (anchor §2.2, ADR-003). EMPLOYEE holds a copy of the role only (D-131).
 - Sample data in §6.1 is synthetic; it contains no real personal data (R-04).
@@ -93,7 +94,7 @@ Not EIMS entities: user account, role assignment, credentials and sessions (iden
 | zip_code | varchar(10) | Y | | | VR-EIMS-08 (format checked by the service on submit); sensitive – personal |
 | email | varchar(254) | Y | UK (lower) | | VR-EIMS-02; stored as entered, unique ignoring case across active and inactive employees (D-132, D-140); set by the Admin at creation, then by the employee; sensitive – personal |
 | mobile_number | varchar(10) | Y | | | VR-EIMS-03 (10 digits, checked on submit; not unique); sensitive – personal |
-| manager_id | varchar(7) | Y | FK, IDX | | Employee Id of the manager; empty only for the top-level employee (BR-CMN-01, VR-EIMS-05); Admin-owned; kept when the employee is deactivated |
+| manager_id | varchar(7) | Y | IDX | | Employee Id of the manager; empty only for the top-level employee (BR-CMN-01, VR-EIMS-05); Admin-owned; kept when the employee is deactivated |
 | role | varchar(20) | N | | | Copy of the identity-provider role: `EMPLOYEE`, `MANAGER` (D-131); written only by EIMS0020 (with UM0010) and EIMS0040 (with UM0050); not part of profile approval (BR-EIMS-09) |
 | hourly_wage_rate | numeric(12,2) | N | | | INR, greater than 0, 2 decimals (VR-EIMS-06); Admin-owned; sensitive – pay; read by SMS through INT-05 (EIMS0190) |
 | status | varchar(20) | N | | `DRAFT` | Profile status (common column): `DRAFT`, `SUBMITTED`, `APPROVED`, `REJECTED` (BRD §6.1) |
@@ -107,10 +108,9 @@ Not EIMS entities: user account, role assignment, credentials and sessions (iden
 | Name | Type | Columns | Purpose |
 | --- | --- | --- | --- |
 | pk_employee | PK | id | Surrogate key |
-| uk_employee_employee_id | UK | employee_id | One row per Employee Id; target of the references inside eims (D-140) |
+| uk_employee_employee_id | UK | employee_id | One row per Employee Id; target of the references inside eims, checked by the service (D-140, D-201) |
 | uk_employee_email | UK (unique index on an expression) | lower(email) | Email unique ignoring case across all employees, active and inactive – backstop of VR-EIMS-02 (D-132); empty emails do not clash |
 | uk_employee_top_level | UK (partial unique index) | (manager_id is null), where manager_id is null and is_active | At most one active top-level employee – backstop of VR-EIMS-05 (D-104, D-133); inactive former top-level employees are not counted |
-| fk_employee_employee | FK | manager_id → employee (employee_id) | Manager is an existing employee; no delete, so never dangling |
 | ck_employee_employee_id | CHECK | employee_id | Matches `EMP` followed by 4 digits |
 | ck_employee_manager_id | CHECK | manager_id, employee_id | manager_id differs from employee_id (no self-reporting); longer loops are checked by the service under the chain locks (EIMS0040) |
 | ck_employee_role | CHECK | role | `EMPLOYEE`, `MANAGER` |
@@ -125,7 +125,7 @@ Rules left to the service, because they need today's date, another field's conte
 
 | Related entity | Cardinality | Via column | Same service / cross-service |
 | --- | --- | --- | --- |
-| EMPLOYEE (manager) | 0..n : 0..1 | manager_id → employee_id | Same (eims), foreign key |
+| EMPLOYEE (manager) | 0..n : 0..1 | manager_id → employee_id | Same (eims), application check (D-201) |
 | PROFILE_CHANGE_REQUEST | 1 : 0..n (at most one open) | profile_change_request.employee_id | Same (eims), foreign key (§3.2) |
 | EMPLOYEE_ID_COUNTER | issues employee_id | – (value, no key) | Same (eims) |
 | AUDIT_ENTRY | 1 : 0..n | record_type `EMPLOYEE` / `USER_ACCOUNT`, record_id = employee_id | Same (eims), no foreign key (anchor §2.5) |
@@ -157,7 +157,7 @@ Rules left to the service, because they need today's date, another field's conte
 | Column | Type | Null | Key | Default | Notes (allowed values, rule ref, source) |
 | --- | --- | --- | --- | --- | --- |
 | id | uuid | N | PK | generated by the service | Surrogate key; the request id in the approver's APIs (API-EIMS-17, 19, 21) |
-| employee_id | varchar(7) | N | FK, IDX | | Owner (BRD §9.2); Employee Id with a foreign key to EMPLOYEE (D-140); set from the token at start, never changed |
+| employee_id | varchar(7) | N | IDX | | Owner (BRD §9.2); Employee Id referencing EMPLOYEE, checked by the service (D-140, D-201); set from the token at start, never changed |
 | first_name, middle_name, last_name | varchar(50) | Y | | | Requested values – same type, length and rules as on EMPLOYEE (§3.1; VR-EIMS-07); pre-filled from the approved profile at start (EIMS0110) |
 | father_name, mother_name, place_of_birth, last_employer, address_line1, address_line2, city, state | varchar(100) | Y | | | Requested values (VR-EIMS-07) |
 | date_of_birth | date | Y | | | Requested value (VR-EIMS-01) |
@@ -177,7 +177,6 @@ Rules left to the service, because they need today's date, another field's conte
 | Name | Type | Columns | Purpose |
 | --- | --- | --- | --- |
 | pk_profile_change_request | PK | id | Surrogate key |
-| fk_profile_change_request_employee | FK | employee_id → employee (employee_id) | Owner is an existing employee (D-140) |
 | uk_profile_change_request_open | UK (partial unique index) | employee_id, where status in (`DRAFT`, `SUBMITTED`, `REJECTED`) | At most one open request per employee – backstop of BR-EIMS-03 behind the lock on the own EMPLOYEE row (D-136) |
 | ck_profile_change_request_status | CHECK | status | `DRAFT`, `SUBMITTED`, `APPROVED`, `REJECTED`, `WITHDRAWN` |
 | ck_profile_change_request_country_of_birth, _country, _prev_country_of_birth, _prev_country | CHECK | the four country columns | Two upper-case letters when filled |
@@ -189,7 +188,7 @@ As on EMPLOYEE, format, date and completeness rules stay in the service (D-141);
 
 | Related entity | Cardinality | Via column | Same service / cross-service |
 | --- | --- | --- | --- |
-| EMPLOYEE (owner) | 0..n : 1 (at most one open) | employee_id → employee.employee_id | Same (eims), foreign key |
+| EMPLOYEE (owner) | 0..n : 1 (at most one open) | employee_id → employee.employee_id | Same (eims), application check (D-201) |
 | EMPLOYEE (approver) | 0..n : 0..1 | approver_id (Employee Id or Admin user name, stored with the decision only) | Same (eims), no foreign key – the Admin is not an employee (anchor §2.3, D-123 (5)) |
 | AUDIT_ENTRY | 1 : 0..n | record_type `PROFILE_CHANGE_REQUEST`, record_id = id | Same (eims), no foreign key (anchor §2.5) |
 
@@ -238,7 +237,7 @@ System table: none of the common columns, no row_version (anchor §2.3, §2.4).
 
 1. **Raise.** In the onboarding transaction: lock the row, add 1, build the Employee Id, insert EMPLOYEE; the commit follows the identity-provider call (D-132). A rollback restores the previous number.
 2. **Ceiling.** EMP9999 is the last Id; one more raise breaks `ck_employee_id_counter_last_number`, the onboarding rolls back with EIMS-SYS-001 and nothing is lost. With about 100 employees and 0 % growth (BRD §13) this is not reached; widening the Id is a later release (D-140).
-3. **Restore.** The counter and EMPLOYEE are in the same database and are restored to the same point, so the counter never falls below the highest restored Employee Id (anchor §8). Identity-provider accounts created after the backup point are OI-P02M1-01 (procedure in docs/04-standards/database-and-data (planned), with PMS-HLD-Part02-M5-SUP); no column is needed for it (D-140).
+3. **Restore.** The counter and EMPLOYEE are in the same database and are restored to the same point, so the counter never falls below the highest restored Employee Id (anchor §8). Identity-provider accounts created after the backup point are OI-P02M1-01 (procedure in docs/04-standards/PMS-STD-04-Database-and-Data.md, STD-DB-24, closed by D-201, with PMS-HLD-Part02-M5-SUP); no column is needed for it (D-140).
 
 #### 3.3.2 Audit list (AUDIT_ENTRY, anchor §2.5)
 
@@ -279,7 +278,7 @@ erDiagram
     uuid id PK
     varchar employee_id UK "EMP + 4 digits"
     varchar email UK "unique ignoring case"
-    varchar manager_id FK "empty for the top-level employee"
+    varchar manager_id "empty for the top-level employee"
     date date_of_joining
     varchar role "EMPLOYEE or MANAGER"
     numeric hourly_wage_rate "sensitive pay"
@@ -290,7 +289,7 @@ erDiagram
   }
   PROFILE_CHANGE_REQUEST {
     uuid id PK
-    varchar employee_id FK "one open request per employee"
+    varchar employee_id "one open request per employee"
     varchar requested_values "17 columns named as on EMPLOYEE"
     varchar prev_values "17 prev_ columns, filled at approval"
     varchar status "DRAFT SUBMITTED APPROVED REJECTED WITHDRAWN"
@@ -321,8 +320,8 @@ erDiagram
 
 | Entity | Related entity | Relationship (verb) | Cardinality | Same / cross-service |
 | --- | --- | --- | --- | --- |
-| EMPLOYEE | EMPLOYEE | reports to (manager_id → employee_id); empty only for the one active top-level employee | 0..n : 0..1 | Same (eims), foreign key `fk_employee_employee` |
-| PROFILE_CHANGE_REQUEST | EMPLOYEE | is raised for (employee_id); at most one open request | 0..n : 1 | Same (eims), foreign key `fk_profile_change_request_employee` |
+| EMPLOYEE | EMPLOYEE | reports to (manager_id → employee_id); empty only for the one active top-level employee | 0..n : 0..1 | Same (eims), application check and index `ix_employee_manager_id` (D-201) |
+| PROFILE_CHANGE_REQUEST | EMPLOYEE | is raised for (employee_id); at most one open request | 0..n : 1 | Same (eims), application check and index `ix_profile_change_request_employee_id_status` (D-201) |
 | EMPLOYEE_ID_COUNTER | EMPLOYEE | issues the employee_id (value only) | 1 : 0..n | Same (eims), no key |
 | AUDIT_ENTRY | EMPLOYEE, PROFILE_CHANGE_REQUEST, user account | records each change (record_type, record_id) | 0..n : 1 | Same (eims), no foreign key (anchor §2.5) |
 | ATTENDANCE, LEAVE_REQUEST, SALARY_RECORD | EMPLOYEE | belong to (employee_id held in ams, lms, sms) | 0..n : 1 | Cross-service, no foreign key; read through INT-03 to INT-05 (anchor §5) |
@@ -385,10 +384,10 @@ Not in the template; records how this document settled the items handed over by 
 | (b) Requested and previous values | D-136, D-137 | Two typed column sets on PROFILE_CHANGE_REQUEST, `prev_` prefix for the previous values – §3.2 (D-140, D-142) |
 | (c) Database backstops | D-132, D-104, D-136 | `uk_employee_email` on lower(email), `uk_employee_top_level` (partial), `uk_profile_change_request_open` (partial) – §3.1, §3.2 (D-140 to D-142) |
 | (d) Submitted time | BRD §9.1, §9.2 | `submitted_at` on both records, set on every submit, kept on withdraw – §3.1, §3.2 (D-140) |
-| (e) Manager self-reference | VR-EIMS-05 | manager_id → employee_id foreign key, `ix_employee_manager_id`; references inside eims by Employee Id (D-140); anchor §2.3 note (anchor rev 0.5) |
+| (e) Manager self-reference | VR-EIMS-05 | manager_id → employee_id checked by the service (no foreign key, D-201), `ix_employee_manager_id`; references inside eims by Employee Id (D-140); anchor §2.3 note (anchor rev 0.5) |
 | (f) Indexes | EIMS0010, EIMS0180, EIMS0200 | Minimal plan: `ix_employee_manager_id`, `ix_profile_change_request_employee_id_status` plus the keys; no search or sort index (D-140) |
 | (g) Counter layout and start row | Anchor §8 | One row, last_number 0 to 9999, created at 0 by the migrations – §3.3.1 (D-143) |
 | (h) Audit list | Anchor §2.5 | §3.3.2 (D-143) |
-| OI-P02M1-01 Restore procedure, data side | Part02-M1 §5.2 | No column needed; counter and employees restored together (§3.3.1 note 3); procedure stays with docs/04-standards/database-and-data and PMS-HLD-Part02-M5-SUP |
+| OI-P02M1-01 Restore procedure, data side | Part02-M1 §5.2 | No column needed; counter and employees restored together (§3.3.1 note 3); procedure in docs/04-standards/PMS-STD-04-Database-and-Data.md (STD-DB-24, closed by D-201) and PMS-HLD-Part02-M5-SUP |
 | OI-P03-03 In-memory copies | Anchor §9.1 | Not an EIMS item; stays with PMS-HLD-Part02-M2-AMS |
 | OI-P02M1-02, OI-P02M1-03 | Part02-M1 §5.2 | Referenced only (no data-model effect); business decision prepared in PMS-HLD-Open-Items-Note §2, §3 |
