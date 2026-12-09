@@ -81,14 +81,14 @@ Reading rules:
 
 | # | Document | Purpose |
 | --- | --- | --- |
-| 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.10 | Overall architecture and design: integration catalogue §8.2 (rows 1 to 5, 8, 11), outbox, job lock and broker §8.3, resilience defaults §8.5, authorization §9.7 to §9.9, log record §10.3, flow reference §10.5, alerts §10.7, masking §10.8, load tests (§14), NFR realization §16.3 |
-| 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.9 | Principles and patterns catalogue; ADR register |
-| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.11 | Function index §4, cross-module flows XF-02 to XF-05 and XF-08 (§5), API, event, error, audit and frontend conventions (§6), roll-up inventories (§7) |
-| 4 | PMS-HLD-Part02-M2-AMS-Functional v1.0 rev 0.12 | Pattern of this document; AMS0050 and AMS0080 call SMS0110 (INT-10); AMS0080 [API-AMS-10] called from the SMS0070 dialog; AMS0090 event schemas v1 (§4.3); AMS0100 [API-AMS-11] read by SMS0100 |
-| 5 | PMS-HLD-Part02-M3-LMS-Functional v1.0 rev 0.9 | Latest depth; one read per screen, bulk decisions with a result per item, dashboard card and approval items pattern (D-163 to D-168) |
-| 6 | PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.12 | EIMS APIs that SMS calls: API-EIMS-22 to 25 (INT-03, INT-04) and API-EIMS-26 (INT-05, hourly wage rate, service token) |
-| 7 | PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.7 | UM0060 role and data-scope checks, UM0070 no-access page, ADM0010 to ADM0060 audit, activity log and flow reference |
-| 8 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.11, PMS-HLD-Part03-M2-AMS-Datamodel v1.0 rev 0.6 (JOB_LOCK layout and lease rule, D-160) and PMS-HLD-Part03-M4-SMS-Datamodel | Data model: sms ownership, conventions, common columns, common audit entry, cross-service rows; SMS entity definitions |
+| 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.12 | Overall architecture and design: integration catalogue §8.2 (rows 1 to 5, 8, 11), outbox, job lock and broker §8.3, resilience defaults §8.5, authorization §9.7 to §9.9, log record §10.3, flow reference §10.5, alerts §10.7, masking §10.8, load tests (§14), NFR realization §16.3 |
+| 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.10 | Principles and patterns catalogue; ADR register |
+| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.12 | Function index §4, cross-module flows XF-02 to XF-05 and XF-08 (§5), API, event, error, audit and frontend conventions (§6), roll-up inventories (§7) |
+| 4 | PMS-HLD-Part02-M2-AMS-Functional v1.0 rev 0.14 | Pattern of this document; AMS0050 and AMS0080 call SMS0110 (INT-10); AMS0080 [API-AMS-10] called from the SMS0070 dialog; AMS0090 event schemas v1 (§4.3); AMS0100 [API-AMS-11] read by SMS0100 |
+| 5 | PMS-HLD-Part02-M3-LMS-Functional v1.0 rev 0.10 | Latest depth; one read per screen, bulk decisions with a result per item, dashboard card and approval items pattern (D-163 to D-168) |
+| 6 | PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.14 | EIMS APIs that SMS calls: API-EIMS-22 to 25 (INT-03, INT-04) and API-EIMS-26 (INT-05, hourly wage rate, service token) |
+| 7 | PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.9 | UM0060 role and data-scope checks, UM0070 no-access page, ADM0010 to ADM0060 audit, activity log and flow reference |
+| 8 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.12, PMS-HLD-Part03-M2-AMS-Datamodel v1.0 rev 0.7 (JOB_LOCK layout and lease rule, D-160) and PMS-HLD-Part03-M4-SMS-Datamodel | Data model: sms ownership, conventions, common columns, common audit entry, cross-service rows; SMS entity definitions |
 | 9 | API contract `contracts/openapi/sms-v1.yaml` (planned); event schemas `contracts/events/ams.attendance.approved-v1.json` and `ams.attendance.reopened-v1.json` (D-153) | OpenAPI 3 contract of the SMS APIs; the event schemas SMS consumes |
 
 ## 3. Module: Salary Management System

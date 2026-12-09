@@ -48,10 +48,10 @@ Reading rules:
 | # | Document | Purpose |
 | --- | --- | --- |
 | 1 | PMS-BRD-M2-AMS v1.0 (§6.1 attendance lifecycle, §8 rules VR-AMS-01 to 07 and BR-AMS-01 to 06, §9.1 Attendance, §13 volumetrics); PMS-BRD anchor v1.0 (BR-CMN rules, §8.1 volumetrics); PMS-BRD-M5-SUP v1.0 (FR-ADM-101 to 105 audit) | Status lifecycle, data requirements, rules, volumetrics (approved baseline, D-107) |
-| 2 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.11 | Ownership (§2.2), conventions (§2.3), common columns (§2.4), common audit entry (§2.5), entity index (§3.2), cross-service data (§5), classification (§6), volumetrics and the JOB-AMS-01 clean-up rule (§7), schema management and control rows (§8) |
-| 3 | PMS-HLD-Part02-M2-AMS-Functional v1.0 rev 0.12 | Functions AMS0010 to AMS0130 that use these entities; high-level ER (§3.1.3), status handling (§3.1.4), outbox relay, event schemas and JOB-AMS-01 (§3.2.9), API inventory (§4.2), error catalogue (§4.5), requirements handed to this document (§5.3) |
-| 4 | PMS-HLD-Part03-M1-EIMS-Datamodel v1.0 rev 0.6 | Pattern of this document |
-| 5 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.10 | Data architecture and backups (§12), outbox and job lock (§8.3), volumetrics (§17) |
+| 2 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.12 | Ownership (§2.2), conventions (§2.3), common columns (§2.4), common audit entry (§2.5), entity index (§3.2), cross-service data (§5), classification (§6), volumetrics and the JOB-AMS-01 clean-up rule (§7), schema management and control rows (§8) |
+| 3 | PMS-HLD-Part02-M2-AMS-Functional v1.0 rev 0.14 | Functions AMS0010 to AMS0130 that use these entities; high-level ER (§3.1.3), status handling (§3.1.4), outbox relay, event schemas and JOB-AMS-01 (§3.2.9), API inventory (§4.2), error catalogue (§4.5), requirements handed to this document (§5.3) |
+| 4 | PMS-HLD-Part03-M1-EIMS-Datamodel v1.0 rev 0.8 | Pattern of this document |
+| 5 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.12 | Data architecture and backups (§12), outbox and job lock (§8.3), volumetrics (§17) |
 | 6 | Decision log and ADRs | D-01 to D-157; ADR-001 to ADR-006 (ADR-006 outbox, idempotent consumer and nightly reconciliation) |
 | 7 | API and event contracts `contracts/openapi/ams-v1.yaml`, `contracts/events/ams.attendance.approved-v1.json`, `contracts/events/ams.attendance.reopened-v1.json` (planned) | AMS API schemas and event schemas v1 (D-153) |
 

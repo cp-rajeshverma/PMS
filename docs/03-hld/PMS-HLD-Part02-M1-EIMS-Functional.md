@@ -76,12 +76,12 @@ TB-1 and TB-4 are widened for the supporting functions in PMS-HLD-Part02-M5-SUP 
 
 | # | Document | Purpose |
 | --- | --- | --- |
-| 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.10 | Overall architecture and design: integration catalogue §8.2, resilience defaults §8.5, authorization §9.7 to §9.9, log record §10.3, flow reference §10.5, masking §10.8, load tests §14, OWASP mapping §16.2, NFR realization §16.3 |
-| 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.9 | Principles and patterns catalogue (AP-SEC-16 threat modelling); ADR register |
-| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.11 | Function index §4, cross-module flows XF-01, XF-07 to XF-09 (§5), API, error, audit and frontend conventions (§6), roll-up inventories (§7) |
-| 4 | PMS-HLD-Part02-M2-AMS-Functional v1.0 rev 0.12, M3-LMS-Functional rev 0.9, M4-SMS-Functional rev 0.11 | Callers of the EIMS APIs; providers of INT-09 (AMS0120, LMS0080) |
-| 5 | PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.7 | UM0010 to UM0060, AUTH, ADM0010 to ADM0060 called by EIMS functions |
-| 6 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.11 and PMS-HLD-Part03-M1-EIMS-Datamodel | Data model: eims ownership, conventions, common columns, common audit entry; EIMS entity definitions |
+| 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.12 | Overall architecture and design: integration catalogue §8.2, resilience defaults §8.5, authorization §9.7 to §9.9, log record §10.3, flow reference §10.5, masking §10.8, load tests §14, OWASP mapping §16.2, NFR realization §16.3 |
+| 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.10 | Principles and patterns catalogue (AP-SEC-16 threat modelling); ADR register |
+| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.12 | Function index §4, cross-module flows XF-01, XF-07 to XF-09 (§5), API, error, audit and frontend conventions (§6), roll-up inventories (§7) |
+| 4 | PMS-HLD-Part02-M2-AMS-Functional v1.0 rev 0.14, M3-LMS-Functional rev 0.9, M4-SMS-Functional rev 0.11 | Callers of the EIMS APIs; providers of INT-09 (AMS0120, LMS0080) |
+| 5 | PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.9 | UM0010 to UM0060, AUTH, ADM0010 to ADM0060 called by EIMS functions |
+| 6 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.12 and PMS-HLD-Part03-M1-EIMS-Datamodel | Data model: eims ownership, conventions, common columns, common audit entry; EIMS entity definitions |
 | 7 | API contract `contracts/openapi/eims-v1.yaml` (planned) | OpenAPI 3 contract of the EIMS APIs |
 
 ## 3. Module: Employee Information Management System

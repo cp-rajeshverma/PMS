@@ -54,9 +54,9 @@ Reading rules:
 | # | Document | Purpose |
 | --- | --- | --- |
 | 1 | PMS-BRD (anchor §4, §8.1) and PMS-BRD-M5-SUP v1.0 (§3 need basis, §8 audit and activity log FR-ADM-101 to 117, §11 data – user account, audit log entry, activity log entry, §12 NFRs) | Roles, supporting requirements, data requirements (approved baseline, D-107) |
-| 2 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.11 | Ownership (§2.2), conventions and database users (§2.3), common audit entry (§2.5), entity index (§3.2), classification (§6), volumetrics (§7), schema management and seed (§8), open items (§9.1) |
-| 3 | PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.7 | Supporting functions ADM0010 to ADM0060, UM0010 to UM0070, AUTH0010 to AUTH0060; requirements handed to this document (§6.3) |
-| 4 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.10 (§9 authentication and authorization, §10 logging, §12 data architecture, §13 seed data, §17 volumetrics) | Identity, audit and logging architecture; backups and sizing |
+| 2 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.12 | Ownership (§2.2), conventions and database users (§2.3), common audit entry (§2.5), entity index (§3.2), classification (§6), volumetrics (§7), schema management and seed (§8), open items (§9.1) |
+| 3 | PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.9 | Supporting functions ADM0010 to ADM0060, UM0010 to UM0070, AUTH0010 to AUTH0060; requirements handed to this document (§6.3) |
+| 4 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.12 (§9 authentication and authorization, §10 logging, §12 data architecture, §13 seed data, §17 volumetrics) | Identity, audit and logging architecture; backups and sizing |
 | 5 | PMS-HLD-Part03-M1-EIMS v1.0 rev 0.6, M2-AMS v1.0 rev 0.5, M3-LMS v1.0 rev 0.3, M4-SMS v1.0 rev 0.5 | Pattern; EMPLOYEE role copy and USER_ACCOUNT audit entries (EIMS); OUTBOX_EVENT and JOB_LOCK (AMS); PROCESSED_EVENT, ATTENDANCE_APPLIED_VERSION, JOB_LOCK (SMS); audit estimates |
 | 6 | Decision log and ADRs | D-01 to D-192; ADR-003 (identity provider holds passwords), ADR-004 (gateway holds the user tokens), ADR-006 (outbox, idempotent consumer, reconciliation) |
 

@@ -47,6 +47,8 @@ This document describes the overall architecture and design of <application>. It
 
 ### 2.2 Application overview
 
+<Optional: a mind map may open a section (for example 2.2, 3.1, 5.1, 5.3, 8.1, 9, 10.1, 11, 16.3, 20.3). Use a Mermaid `mindmap` of at most 3 levels, followed by a **Text version of the diagram** table with the columns Branch, Items, Where in the HLD (D-211).>
+
 #### 2.2.1 Business background
 
 <Business problem, users, main business flow, in 2–3 short paragraphs. Source: BRD anchor §3.>

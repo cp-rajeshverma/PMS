@@ -52,9 +52,9 @@ Reading rules:
 | --- | --- | --- |
 | 1 | PMS-BRD (anchor), PMS-BRD-M1-EIMS, M2-AMS, M3-LMS, M4-SMS, PMS-BRD-M5-SUP – v1.0, approved baseline (D-107) | Requirements: roles and data scope (anchor §4), end-to-end process, 30 journeys and shared screens (§5), cross-module rules BR-CMN (§6), integrations INT-01 to INT-10 and JOB-CMN-01 (§7), NFR-01 to NFR-09 (§8); module functional requirements, statuses and NFRs |
 | 2 | UX Journey Index v1.1 and 17 UX Summaries v1.1 (D-105); shared mockup assets `docs/01-ux/mockups/html/assets/` | Experience design, navigation map, screen states, approved visual style (D-27) |
-| 3 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.10 | Functional, integration, security and observability architecture (§5, §8, §9, §10), NFR realization (§16.3) |
-| 4 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.9 | Principles and patterns catalogue; ADR register ADR-001 to ADR-006; open items OI-P01a-01 to 17 |
-| 5 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.11; PMS-HLD-Part03-M1-EIMS v1.0 rev 0.6, M2-AMS rev 0.5, M3-LMS rev 0.3, M4-SMS rev 0.6, M5-SUP rev 0.3 | Data model; columns defined only in the module data-model documents |
+| 3 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.12 | Functional, integration, security and observability architecture (§5, §8, §9, §10), NFR realization (§16.3) |
+| 4 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.10 | Principles and patterns catalogue; ADR register ADR-001 to ADR-006; open items OI-P01a-01 to 17 |
+| 5 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.12; PMS-HLD-Part03-M1-EIMS v1.0 rev 0.6, M2-AMS rev 0.5, M3-LMS rev 0.3, M4-SMS rev 0.6, M5-SUP rev 0.3 | Data model; columns defined only in the module data-model documents |
 | 6 | API and event contracts (`contracts/openapi`, `contracts/events`) | OpenAPI 3 contracts and versioned event schemas, written before implementation (D-16, D-18) |
 | 7 | Decision log `docs/decisions/decision-log.md` | Approved project decisions D-01 onwards |
 
@@ -62,11 +62,11 @@ Reading rules:
 
 | Module | Document | Owning service | Version | Status |
 | --- | --- | --- | --- | --- |
-| EIMS | PMS-HLD-Part02-M1-EIMS-Functional | EIMS service (/eims) | v1.0 rev 0.12 | In review – all sections reviewed (D-130 to D-139); final approval at the Stage 3 gate |
-| AMS | PMS-HLD-Part02-M2-AMS-Functional | AMS service (/ams) | v1.0 rev 0.12 | In review – all sections reviewed (D-147 to D-156); final approval at the Stage 3 gate |
-| LMS | PMS-HLD-Part02-M3-LMS-Functional | LMS service (/lms) | v1.0 rev 0.9 | In review – all sections reviewed (D-162 to D-169); final approval at the Stage 3 gate |
-| SMS | PMS-HLD-Part02-M4-SMS-Functional | SMS service (/sms), incl. JOB-CMN-01 | v1.0 rev 0.11 | In review – all sections reviewed (D-173 to D-181); final approval at the Stage 3 gate |
-| SUP (UM, AUTH, ADM) | PMS-HLD-Part02-M5-SUP-Functional | Identity provider, API gateway, shell; audit and activity log in every service | v1.0 rev 0.7 | In review – all sections reviewed (D-187 to D-191); final approval at the Stage 3 gate |
+| EIMS | PMS-HLD-Part02-M1-EIMS-Functional | EIMS service (/eims) | v1.0 rev 0.14 | In review – all sections reviewed (D-130 to D-139); final approval at the Stage 3 gate |
+| AMS | PMS-HLD-Part02-M2-AMS-Functional | AMS service (/ams) | v1.0 rev 0.14 | In review – all sections reviewed (D-147 to D-156); final approval at the Stage 3 gate |
+| LMS | PMS-HLD-Part02-M3-LMS-Functional | LMS service (/lms) | v1.0 rev 0.10 | In review – all sections reviewed (D-162 to D-169); final approval at the Stage 3 gate |
+| SMS | PMS-HLD-Part02-M4-SMS-Functional | SMS service (/sms), incl. JOB-CMN-01 | v1.0 rev 0.13 | In review – all sections reviewed (D-173 to D-181); final approval at the Stage 3 gate |
+| SUP (UM, AUTH, ADM) | PMS-HLD-Part02-M5-SUP-Functional | Identity provider, API gateway, shell; audit and activity log in every service | v1.0 rev 0.9 | In review – all sections reviewed (D-187 to D-191); final approval at the Stage 3 gate |
 
 The shell (layout, menu, dashboard, approvals inbox) has no module document of its own: its composition is designed in this anchor (§5 XF-05, §6.5), and each module document designs the tiles, to-do items and inbox items its module supplies (BRD §5.3).
 

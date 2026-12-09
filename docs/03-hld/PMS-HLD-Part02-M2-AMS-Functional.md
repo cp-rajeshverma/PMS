@@ -79,13 +79,13 @@ Reading rules:
 
 | # | Document | Purpose |
 | --- | --- | --- |
-| 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.10 | Overall architecture and design: integration catalogue §8.2 (rows 1 to 5, 7, 8, 10, 11), outbox and job lock §8.3, resilience defaults §8.5, authorization §9.7 to §9.9, log record §10.3, flow reference §10.5, masking §10.8, load tests PT-02, PT-03, PT-06 (§14), NFR realization §16.3 |
-| 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.9 | Principles and patterns (AP-EIP-61, AP-DATA-11 outbox; AP-CP-11, AP-EIP-51 competing consumers in SMS); ADR register |
-| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.11 | Function index §4, cross-module flows XF-02 to XF-08 (§5), API, event, error, audit and frontend conventions (§6), roll-up inventories (§7) |
-| 4 | PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.12 | Pattern of this document; EIMS APIs that AMS calls: API-EIMS-22 to 25 (INT-03, INT-04); EIMS0040 calls AMS0120 (INT-09) |
-| 5 | PMS-HLD-Part02-M3-LMS-Functional v1.0 rev 0.9, M4-SMS-Functional rev 0.11 | LMS0070 and LMS0050 (INT-06 and the re-check at leave approval); SMS0070 (reopen dialog), SMS0080, SMS0090 (event consumers), SMS0100 (JOB-CMN-01), SMS0110 (INT-10) |
-| 6 | PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.7 | UM0060 role and data-scope checks, UM0070 no-access page, ADM0010 to ADM0060 audit, activity log and flow reference |
-| 7 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.11 and PMS-HLD-Part03-M2-AMS-Datamodel | Data model: ams ownership, conventions, common columns, common audit entry, cross-service rows, JOB-AMS-01 clean-up rule; AMS entity definitions |
+| 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.12 | Overall architecture and design: integration catalogue §8.2 (rows 1 to 5, 7, 8, 10, 11), outbox and job lock §8.3, resilience defaults §8.5, authorization §9.7 to §9.9, log record §10.3, flow reference §10.5, masking §10.8, load tests PT-02, PT-03, PT-06 (§14), NFR realization §16.3 |
+| 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.10 | Principles and patterns (AP-EIP-61, AP-DATA-11 outbox; AP-CP-11, AP-EIP-51 competing consumers in SMS); ADR register |
+| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.12 | Function index §4, cross-module flows XF-02 to XF-08 (§5), API, event, error, audit and frontend conventions (§6), roll-up inventories (§7) |
+| 4 | PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.14 | Pattern of this document; EIMS APIs that AMS calls: API-EIMS-22 to 25 (INT-03, INT-04); EIMS0040 calls AMS0120 (INT-09) |
+| 5 | PMS-HLD-Part02-M3-LMS-Functional v1.0 rev 0.10, M4-SMS-Functional rev 0.11 | LMS0070 and LMS0050 (INT-06 and the re-check at leave approval); SMS0070 (reopen dialog), SMS0080, SMS0090 (event consumers), SMS0100 (JOB-CMN-01), SMS0110 (INT-10) |
+| 6 | PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.9 | UM0060 role and data-scope checks, UM0070 no-access page, ADM0010 to ADM0060 audit, activity log and flow reference |
+| 7 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.12 and PMS-HLD-Part03-M2-AMS-Datamodel | Data model: ams ownership, conventions, common columns, common audit entry, cross-service rows, JOB-AMS-01 clean-up rule; AMS entity definitions |
 | 8 | API and event contracts `contracts/openapi/ams-v1.yaml`, `contracts/events/ams.attendance.approved-v1.json`, `contracts/events/ams.attendance.reopened-v1.json` (planned) | OpenAPI 3 contract of the AMS APIs; event schemas |
 
 ## 3. Module: Attendance Management System

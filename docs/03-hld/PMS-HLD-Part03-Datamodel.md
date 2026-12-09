@@ -57,12 +57,12 @@ Reading rules:
 
 | # | Document | Purpose |
 | --- | --- | --- |
-| 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.10 (§8.3 outbox and job lock, §10.8 privacy and retention, §11 technology stack, §12 data architecture, §13 data migration and seed data, §17 volumetrics) | Overall architecture and design |
-| 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.9 | Principles and patterns catalogue (group DATA); ADR register |
-| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.11 ; PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.12, M2-AMS rev 0.12, M3-LMS rev 0.9, M4-SMS rev 0.11 | Functional design: function index, cross-module flows XF-01 to XF-09, API, event and audit conventions (§6) |
-| 4 | PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.7 | Supporting modules (UM, AUTH, ADM) |
-| 5 | PMS-HLD-Part03-M1-EIMS-Datamodel v1.0 rev 0.6; PMS-HLD-Part03-M2-AMS-Datamodel v1.0 rev 0.6; PMS-HLD-Part03-M3-LMS-Datamodel v1.0 rev 0.4; PMS-HLD-Part03-M4-SMS-Datamodel v1.0 rev 0.7 | Module data models (entity definitions) |
-| 6 | PMS-HLD-Part03-M5-SUP-Datamodel v1.0 rev 0.4 | Supporting-module data model (need basis) |
+| 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.12 (§8.3 outbox and job lock, §10.8 privacy and retention, §11 technology stack, §12 data architecture, §13 data migration and seed data, §17 volumetrics) | Overall architecture and design |
+| 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.10 | Principles and patterns catalogue (group DATA); ADR register |
+| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.12 ; PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.14, M2-AMS rev 0.12, M3-LMS rev 0.9, M4-SMS rev 0.11 | Functional design: function index, cross-module flows XF-01 to XF-09, API, event and audit conventions (§6) |
+| 4 | PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.9 | Supporting modules (UM, AUTH, ADM) |
+| 5 | PMS-HLD-Part03-M1-EIMS-Datamodel v1.0 rev 0.8; PMS-HLD-Part03-M2-AMS-Datamodel v1.0 rev 0.7; PMS-HLD-Part03-M3-LMS-Datamodel v1.0 rev 0.5; PMS-HLD-Part03-M4-SMS-Datamodel v1.0 rev 0.8 | Module data models (entity definitions) |
+| 6 | PMS-HLD-Part03-M5-SUP-Datamodel v1.0 rev 0.5 | Supporting-module data model (need basis) |
 | 7 | Contracts (`contracts/openapi`, `contracts/events`) | API and event schemas |
 
 ### 2.2 Data ownership (database per service)
@@ -140,11 +140,11 @@ Index `ix_audit_entry_record (record_type, record_id, changed_at)` serves the hi
 
 | Module | Document | Service / database | Version | Status |
 | --- | --- | --- | --- | --- |
-| EIMS | PMS-HLD-Part03-M1-EIMS-Datamodel | EIMS service / eims | v1.0 rev 0.6 | In review – all sections reviewed (D-140 to D-144); final approval at the Stage 3 gate |
-| AMS | PMS-HLD-Part03-M2-AMS-Datamodel | AMS service / ams | v1.0 rev 0.6 | In review – all sections reviewed (D-157 to D-161); final approval at the Stage 3 gate |
-| LMS | PMS-HLD-Part03-M3-LMS-Datamodel | LMS service / lms | v1.0 rev 0.4 | In review – all sections reviewed (D-170 to D-172); final approval at the Stage 3 gate |
-| SMS | PMS-HLD-Part03-M4-SMS-Datamodel | SMS service / sms | v1.0 rev 0.7 | In review – all sections reviewed (D-182 to D-186); final approval at the Stage 3 gate |
-| SUP (UM, AUTH, ADM) | PMS-HLD-Part03-M5-SUP-Datamodel | Identity provider (need basis); common audit entry §2.5 | v1.0 rev 0.4 | In review – all sections reviewed (D-192 to D-194); final approval at the Stage 3 gate |
+| EIMS | PMS-HLD-Part03-M1-EIMS-Datamodel | EIMS service / eims | v1.0 rev 0.8 | In review – all sections reviewed (D-140 to D-144); final approval at the Stage 3 gate |
+| AMS | PMS-HLD-Part03-M2-AMS-Datamodel | AMS service / ams | v1.0 rev 0.7 | In review – all sections reviewed (D-157 to D-161); final approval at the Stage 3 gate |
+| LMS | PMS-HLD-Part03-M3-LMS-Datamodel | LMS service / lms | v1.0 rev 0.5 | In review – all sections reviewed (D-170 to D-172); final approval at the Stage 3 gate |
+| SMS | PMS-HLD-Part03-M4-SMS-Datamodel | SMS service / sms | v1.0 rev 0.8 | In review – all sections reviewed (D-182 to D-186); final approval at the Stage 3 gate |
+| SUP (UM, AUTH, ADM) | PMS-HLD-Part03-M5-SUP-Datamodel | Identity provider (need basis); common audit entry §2.5 | v1.0 rev 0.5 | In review – all sections reviewed (D-192 to D-194); final approval at the Stage 3 gate |
 
 Each module document is written after its Part02 module document (D-108).
 

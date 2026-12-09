@@ -76,13 +76,13 @@ Reading rules:
 
 | # | Document | Purpose |
 | --- | --- | --- |
-| 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.10 | Overall architecture and design: integration catalogue §8.2 (rows 4, 5, 7, 8, 10), resilience defaults §8.5, authorization §9.7 to §9.9, log record §10.3, flow reference §10.5, masking §10.8, load tests (§14), NFR realization §16.3 |
-| 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.9 | Principles and patterns catalogue; ADR register |
-| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.11 | Function index §4, cross-module flows XF-05 to XF-08 (§5), API, error, audit and frontend conventions (§6), roll-up inventories (§7) |
-| 4 | PMS-HLD-Part02-M2-AMS-Functional v1.0 rev 0.12 | Pattern of this document; AMS0110 (API-AMS-12, INT-06) called by LMS0020 and LMS0050; AMS0010 to AMS0060 and AMS0130 call LMS0070 |
-| 5 | PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.12 | EIMS APIs that LMS calls: API-EIMS-22 to 25 (INT-03, INT-04); EIMS0040 calls LMS0080 (INT-09) |
-| 6 | PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.7 | UM0060 role and data-scope checks, UM0070 no-access page, ADM0010 to ADM0060 audit, activity log and flow reference |
-| 7 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.11 and PMS-HLD-Part03-M3-LMS-Datamodel | Data model: lms ownership, conventions, common columns, common audit entry, cross-service rows; LMS entity definitions |
+| 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.12 | Overall architecture and design: integration catalogue §8.2 (rows 4, 5, 7, 8, 10), resilience defaults §8.5, authorization §9.7 to §9.9, log record §10.3, flow reference §10.5, masking §10.8, load tests (§14), NFR realization §16.3 |
+| 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.10 | Principles and patterns catalogue; ADR register |
+| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.12 | Function index §4, cross-module flows XF-05 to XF-08 (§5), API, error, audit and frontend conventions (§6), roll-up inventories (§7) |
+| 4 | PMS-HLD-Part02-M2-AMS-Functional v1.0 rev 0.14 | Pattern of this document; AMS0110 (API-AMS-12, INT-06) called by LMS0020 and LMS0050; AMS0010 to AMS0060 and AMS0130 call LMS0070 |
+| 5 | PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.14 | EIMS APIs that LMS calls: API-EIMS-22 to 25 (INT-03, INT-04); EIMS0040 calls LMS0080 (INT-09) |
+| 6 | PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.9 | UM0060 role and data-scope checks, UM0070 no-access page, ADM0010 to ADM0060 audit, activity log and flow reference |
+| 7 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.12 and PMS-HLD-Part03-M3-LMS-Datamodel | Data model: lms ownership, conventions, common columns, common audit entry, cross-service rows; LMS entity definitions |
 | 8 | API contract `contracts/openapi/lms-v1.yaml` (planned) | OpenAPI 3 contract of the LMS APIs |
 
 ## 3. Module: Leave Management System

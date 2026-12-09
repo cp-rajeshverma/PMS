@@ -22,6 +22,7 @@ Date: November 2026
 | 1.0 | 0.9 | 23-Nov-2026 | Rajesh Verma | §4.1 counts from the Part01a assessment; §4.2 Cloud first reference corrected (D-109, ADR-002); §18 linked to the Part01a ADR register; OI-P01-01 closed (D-117 to D-121) |
 | 1.0 | 0.10 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): §3.1 checklist rows 7 to 10 status; §4.1 counts 230 / 32 / 6 / 62 after AP-CP-06, AP-DATA-09, AP-PERF-03 Deferred; §6.1 row 7 and §12 no in-memory copies (D-147) and entities per service from the Part03 anchor; §8.2 rows 6, 9 and 11 (INT-05 own rate D-174, INT-08 settled order and recovery, INT-10 caller AMS); §17 outbox, processed-event, applied-version and reconciliation rows, audit about 40,000 a month (D-194) – OI-P03-01 closed; §20.2 glossary rows HSTS, MFA, OWASP, problem details, STRIDE, WCAG; diagram text-version labels in §6 |
 | 1.0 | 0.11 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209): §3.1 row 12 and the standards row written; §4.1 counts 244 / 16 / 7 / 63 (Part01a rev 0.10); §8.5 and §16.1 point to PMS-STD-03 and PMS-STD-05; §12 no foreign keys (D-201) |
+| 1.0 | 0.12 | 09-Dec-2026 | Rajesh Verma | Eleven mind maps with text versions (D-146, D-211): §2.2 PMS at a glance, §3.1 design artifact set, §4 principles and patterns, §5.1 capability map, §5.3 domain and micro-application map, §8.1 integration landscape, §9 security and identity, §10.1 observability, §11 technology stack, §16.3 quality attributes, §20.3 future scope |
 
 ### 1.2 Review and approval
 
@@ -63,6 +64,55 @@ The design is technology-neutral wherever the replatforming goal requires it (D-
 
 ### 2.2 Application overview
 
+**Mind map – PMS at a glance**
+
+```mermaid
+mindmap
+  root((PMS))
+    Purpose
+      Proof of concept for governed delivery
+      Core of hourly payroll
+      One company in India, IST and INR
+    Users
+      About 100 employees
+      About 10 managers
+      One PMS Administrator
+    Business modules
+      EIMS employee information
+      AMS attendance
+      LMS leave
+      SMS salary
+    Supporting capabilities
+      Shell
+      UM and AUTH by the identity provider
+      Audit log and activity log
+    Architecture
+      Microservices, database per service
+      Single-page frontend with one shell
+      API gateway and identity provider
+      Events through a broker with outbox
+    Platform
+      Containers on a container platform
+      On-premises POC, AWS target
+      Development, QA and Production
+    Peripheral systems
+      Identity provider only
+      No email or SMS gateway
+      No single sign-on or biometric devices
+```
+
+**Text version of the diagram**
+
+| Branch | Items | Where in the HLD |
+| --- | --- | --- |
+| Purpose | Proof of concept for governed delivery; Core of hourly payroll; One company in India, IST and INR | §2.2.1 |
+| Users | About 100 employees; About 10 managers; One PMS Administrator | §2.2.1, §9.1 |
+| Business modules | EIMS employee information; AMS attendance; LMS leave; SMS salary | §2.2.2, §5.1 |
+| Supporting capabilities | Shell; UM and AUTH by the identity provider; Audit log and activity log | §2.2.2 |
+| Architecture | Microservices, database per service; Single-page frontend with one shell; API gateway and identity provider; Events through a broker with outbox | §2.2.2, §5, §6 |
+| Platform | Containers on a container platform; On-premises POC, AWS target; Development, QA and Production | §6.2, §15 |
+| Peripheral systems | Identity provider only; No email or SMS gateway; No single sign-on or biometric devices | §2.2.2 |
+
 #### 2.2.1 Business background
 
 PMS is a lightweight payroll application built as a proof of concept (D-06). Its purpose is to prove a governed end-to-end delivery approach, with a formal approval gate at each step, and to produce a reusable set of standards and guardrails (OBJ-05, OBJ-06). The business scope is the core of hourly payroll for a single company in India, in IST and INR (A-01).
@@ -84,6 +134,41 @@ The main flow (BRD §5.1) runs from onboarding an employee, through profile appr
 ## 3. Architecture approach & governance (BDUF)
 
 ### 3.1 Design-before-build artifact checklist
+
+**Mind map – Design artifact set**
+
+```mermaid
+mindmap
+  root((Design-before-build artifacts))
+    Architecture views
+      Functional architecture
+      System architecture
+      Deployment architecture
+      Integration architecture
+      Authentication and authorization
+      Logging and observability
+    Compliance
+      Principles and patterns compliance
+    Module designs
+      Functional HLD per module
+      Data model per module
+    Contracts
+      OpenAPI contracts
+      Event schemas
+    Quality
+      Performance test strategy and plan
+      Standards and guardrails, 12 areas
+```
+
+**Text version of the diagram**
+
+| Branch | Items | Where in the HLD |
+| --- | --- | --- |
+| Architecture views | Functional architecture; System architecture; Deployment architecture; Integration architecture; Authentication and authorization; Logging and observability | §3.1 rows 1 to 6; §5 to §10 |
+| Compliance | Principles and patterns compliance | §3.1 row 7; Part01a |
+| Module designs | Functional HLD per module; Data model per module | §3.1 rows 8 and 9; Part02, Part03 |
+| Contracts | OpenAPI contracts; Event schemas | §3.1 row 10; contracts folder |
+| Quality | Performance test strategy and plan; Standards and guardrails, 12 areas | §3.1 rows 11 and 12; §14; PMS-STD-01 to 12 |
 
 Implementation starts only when every mandatory artifact below is approved. The Stage 3 plan and order are in D-108; the gate is the Stage 3 sign-off.
 
@@ -146,6 +231,52 @@ Counts from the Part01a assessment of all 330 catalogue items (PMS-HLD-Part01a �
 | Q. Testing & quality (QA) | 10 | 0 | 0 | 0 | Unit, component and container-based integration tests; end-to-end UI tests; load tests (D-11, D-16) |
 | R. Delivery governance & knowledge management (DG) | 5 | 0 | 0 | 0 | Every artifact reviewed and approved by an accountable person; traceable inputs and decisions (OBJ-05, KPI-05); approved documents only as delivery inputs (D-116) |
 
+**Mind map – Architecture principles and patterns**
+
+```mermaid
+mindmap
+  root((Principles and patterns, 330 items))
+    Principles
+      Approach and governance
+      X-First
+      Well-architected qualities
+      Software design
+      Twelve-Factor App
+    Design patterns
+      Microservice patterns
+      Cloud patterns
+      Enterprise integration patterns
+    Integration and data
+      Integration principles
+      Data architecture
+    Security and operations
+      Security architecture
+      Logging and observability
+      Performance and scalability
+      Resilience and availability
+    Delivery
+      Frontend and experience
+      DevOps and continuous delivery
+      Testing and quality
+      Delivery governance
+    Result
+      244 Applied
+      16 Partial
+      7 Deferred
+      63 not applicable
+```
+
+**Text version of the diagram**
+
+| Branch | Items | Where in the HLD |
+| --- | --- | --- |
+| Principles | Approach and governance; X-First; Well-architected qualities; Software design; Twelve-Factor App | §4.1 to §4.3; Part01a groups A to E |
+| Design patterns | Microservice patterns; Cloud patterns; Enterprise integration patterns | §4.4; Part01a groups G to I |
+| Integration and data | Integration principles; Data architecture | §4.1; Part01a groups J and K |
+| Security and operations | Security architecture; Logging and observability; Performance and scalability; Resilience and availability | §4.1; Part01a groups L to O |
+| Delivery | Frontend and experience; DevOps and continuous delivery; Testing and quality; Delivery governance | §4.1; Part01a groups F, P, Q, R |
+| Result | 244 Applied; 16 Partial; 7 Deferred; 63 not applicable | §4.1; Part01a §3 |
+
 ### 4.2 X-First principles
 
 | Principle | How the design complies | Ref |
@@ -189,6 +320,56 @@ Pattern selection follows from the approved decisions; Part01a records applicabi
 ## 5. Functional architecture
 
 ### 5.1 Functional building blocks
+
+**Mind map – Functional capability map**
+
+```mermaid
+mindmap
+  root((PMS capabilities))
+    Shell
+      Sign-in pages
+      Role-based layout and menu
+      Dashboard per role
+      Approvals inbox
+    EIMS
+      Onboarding
+      Profile and profile change request approval
+      Administrator-owned fields
+      Deactivation
+    AMS
+      Daily attendance entry
+      Submit
+      Approve or reject
+      Reopen after a salary dispute
+    LMS
+      Full-day leave request
+      Cancel
+      Approve or reject
+    SMS
+      Salary record generation and voiding
+      Approval
+      Accept or dispute, Keep as is
+      Nightly reconciliation
+    UM and AUTH
+      User accounts, roles and data scope
+      Sign-in, passwords, lockout and sessions
+      Security events
+    Logs
+      Field-level audit log
+      Activity log with flow reference
+```
+
+**Text version of the diagram**
+
+| Branch | Items | Where in the HLD |
+| --- | --- | --- |
+| Shell | Sign-in pages; Role-based layout and menu; Dashboard per role; Approvals inbox | §5.1 |
+| EIMS | Onboarding; Profile and profile change request approval; Administrator-owned fields; Deactivation | §5.1; PMS-BRD-M1-EIMS |
+| AMS | Daily attendance entry; Submit; Approve or reject; Reopen after a salary dispute | §5.1; PMS-BRD-M2-AMS |
+| LMS | Full-day leave request; Cancel; Approve or reject | §5.1; PMS-BRD-M3-LMS |
+| SMS | Salary record generation and voiding; Approval; Accept or dispute, Keep as is; Nightly reconciliation | §5.1; PMS-BRD-M4-SMS |
+| UM and AUTH | User accounts, roles and data scope; Sign-in, passwords, lockout and sessions; Security events | §5.1; PMS-BRD-M5-SUP |
+| Logs | Field-level audit log; Activity log with flow reference | §5.1; §10 |
 
 ```mermaid
 flowchart LR
@@ -286,6 +467,39 @@ flowchart TD
 | Throughout | Shell | Dashboard and approvals inbox compose items from each module (INT-07) | Next action for each user |
 
 ### 5.3 Domain / sub-domain based micro-application identification
+
+**Mind map – Domain and micro-application map**
+
+```mermaid
+mindmap
+  root((Micro-applications))
+    Employee domain
+      EIMS, API /eims, eims database
+    Time and absence domain
+      AMS, API /ams, ams database
+      LMS, API /lms, lms database
+    Pay domain
+      SMS, API /sms, sms database
+      Nightly reconciliation JOB-CMN-01
+    Platform
+      Shell application, no database
+      API gateway
+      Identity provider, identity database
+    Each tower
+      Frontend package built into the shell
+      One backend service
+      One database
+```
+
+**Text version of the diagram**
+
+| Branch | Items | Where in the HLD |
+| --- | --- | --- |
+| Employee domain | EIMS, API /eims, eims database | §5.3 |
+| Time and absence domain | AMS, API /ams, ams database; LMS, API /lms, lms database | §5.3 |
+| Pay domain | SMS, API /sms, sms database; Nightly reconciliation JOB-CMN-01 | §5.3 |
+| Platform | Shell application, no database; API gateway; Identity provider, identity database | §5.3 |
+| Each tower | Frontend package built into the shell; One backend service; One database | §5.3; ADR-001 |
 
 Each tower is one micro-application: a frontend package built into the shell (ADR-001), one backend service and one database. UM and AUTH have no tower of their own: they are provided by the identity provider, with screens in the shell and EIMS (PMS-BRD-M5-SUP §3.1).
 
@@ -575,6 +789,48 @@ Inside the local cluster, traffic behind the edge is not encrypted; network poli
 
 ### 8.1 Functional integration diagram
 
+**Mind map – Integration landscape**
+
+```mermaid
+mindmap
+  root((Integration))
+    Asynchronous events
+      Attendance approved, INT-01
+      Attendance reopened, INT-02
+    Batch
+      Nightly reconciliation, JOB-CMN-01
+    Synchronous service calls
+      Employee details and approver, INT-03, INT-04
+      Hourly wage rate, INT-05
+      Date check, INT-06
+      Records before joining date, INT-09
+      Salary status for attendance, INT-10
+    Client and gateway
+      Dashboard tiles composed in the client, INT-07
+      All user actions through the gateway
+    Identity provider
+      Account administration, INT-08
+      Sign-in, refresh and logout by OIDC
+    Telemetry
+      Activity log, metrics and traces over OTLP
+    Resilience defaults
+      Timeouts and retried reads
+      Circuit breaker
+      Redelivery and dead-letter queue
+```
+
+**Text version of the diagram**
+
+| Branch | Items | Where in the HLD |
+| --- | --- | --- |
+| Asynchronous events | Attendance approved, INT-01; Attendance reopened, INT-02 | §8.2 rows 1 and 2 |
+| Batch | Nightly reconciliation, JOB-CMN-01 | §8.2 row 3 |
+| Synchronous service calls | Employee details and approver, INT-03, INT-04; Hourly wage rate, INT-05; Date check, INT-06; Records before joining date, INT-09; Salary status for attendance, INT-10 | §8.2 rows 4 to 7, 10, 11 |
+| Client and gateway | Dashboard tiles composed in the client, INT-07; All user actions through the gateway | §8.2 rows 8 and 12 |
+| Identity provider | Account administration, INT-08; Sign-in, refresh and logout by OIDC | §8.2 rows 9 and 13 |
+| Telemetry | Activity log, metrics and traces over OTLP | §8.2 row 14 |
+| Resilience defaults | Timeouts and retried reads; Circuit breaker; Redelivery and dead-letter queue | §8.5; PMS-STD-03 |
+
 ```mermaid
 flowchart LR
   SH["Shell"] -- "INT-07 tiles, to-dos, inbox" --> EIMS & AMS & LMS & SMS
@@ -670,6 +926,45 @@ Proposed defaults; final values are set in PMS-STD-03-API-and-Integration §3.3 
 | Product owner | 22 Nov 2026 | Approved (D-110) |
 
 ## 9. Authentication & authorization
+
+**Mind map – Security and identity**
+
+```mermaid
+mindmap
+  root((Security and identity))
+    Users and roles
+      Employee, Manager, PMS Administrator
+      Service identities
+      IT operations outside PMS
+    Identity provider
+      Keycloak, one realm per environment
+      Lockout 15 minutes after 5 failures
+    Sign-in and session
+      Authentication flows
+      No MFA in the POC
+      Token design
+      Session management
+    Access control
+      Role and data-scope check on every request
+      API-level security
+    Service and secrets
+      Service-to-service client credentials
+      Secrets and key management
+    Assurance
+      Security guidelines
+      OWASP Top 10 control mapping
+```
+
+**Text version of the diagram**
+
+| Branch | Items | Where in the HLD |
+| --- | --- | --- |
+| Users and roles | Employee, Manager, PMS Administrator; Service identities; IT operations outside PMS | §9.1 |
+| Identity provider | Keycloak, one realm per environment; Lockout 15 minutes after 5 failures | §9.2 |
+| Sign-in and session | Authentication flows; No MFA in the POC; Token design; Session management | §9.3 to §9.6 |
+| Access control | Role and data-scope check on every request; API-level security | §9.7, §9.8 |
+| Service and secrets | Service-to-service client credentials; Secrets and key management | §9.9, §9.10 |
+| Assurance | Security guidelines; OWASP Top 10 control mapping | §16.1, §16.2; PMS-STD-05 |
 
 Architecture-level design of identity, access and API security. User-facing functions (sign-in, set and change password, log out, onboarding, role administration) are designed in PMS-HLD-Part02-M5-SUP-Functional. Business policy is in PMS-BRD-M5-SUP §5 and §6. All durations below (token lifetimes, session limits, lockout) are deployment settings per environment, changed by release or deployment, not by the Admin (D-97, D-111).
 
@@ -816,6 +1111,51 @@ Secrets – database credentials, identity-provider client secrets, broker crede
 
 ### 10.1 Logging architecture
 
+**Mind map – Logging and observability**
+
+```mermaid
+mindmap
+  root((Observability))
+    Sources
+      Edge and gateway
+      EIMS, AMS, LMS, SMS
+      Identity provider security events
+    Collection
+      Telemetry collector
+      Masking and enrichment
+      OTLP
+    Stores
+      Log store
+      Metric store
+      Trace store
+    Use
+      Dashboards
+      Alert rules
+      Email to IT operations
+    Audit
+      Audit table in each module database
+      Written in the same transaction
+    Records
+      Log types
+      Standard log record
+      Correlation and tracing
+    Governance
+      KPIs derived from logs
+      Privacy and retention, 90 days
+```
+
+**Text version of the diagram**
+
+| Branch | Items | Where in the HLD |
+| --- | --- | --- |
+| Sources | Edge and gateway; EIMS, AMS, LMS, SMS; Identity provider security events | §10.1 |
+| Collection | Telemetry collector; Masking and enrichment; OTLP | §10.1 |
+| Stores | Log store; Metric store; Trace store | §10.1 |
+| Use | Dashboards; Alert rules; Email to IT operations | §10.7 |
+| Audit | Audit table in each module database; Written in the same transaction | §10.1 |
+| Records | Log types; Standard log record; Correlation and tracing | §10.2 to §10.5 |
+| Governance | KPIs derived from logs; Privacy and retention, 90 days | §10.6, §10.8 |
+
 ```mermaid
 flowchart LR
   subgraph SRC["Sources (per environment)"]
@@ -922,6 +1262,56 @@ flowchart LR
 - **Access:** dashboards and log search for IT operations only; developers see Dev and QA logs. Test data is synthetic in every environment (R-04), so no real personal data exists outside Prod.
 
 ## 11. Technology stack
+
+**Mind map – Technology stack**
+
+```mermaid
+mindmap
+  root((Technology stack))
+    Frontend
+      React and TypeScript
+      Vite
+      React Router
+    Backend
+      Java 25 LTS
+      Spring Boot 4.2
+      Maven, Flyway, ShedLock
+    Integration
+      Spring Cloud Gateway
+      Apache Artemis
+      OpenAPI contracts
+    Platform
+      Keycloak 26.8
+      PostgreSQL 18
+      nginx for static web
+    Containers and cloud
+      Docker, Helm
+      Kubernetes locally, Amazon EKS on AWS
+      Terraform on AWS
+    Delivery and security
+      GitHub Actions
+      CodeQL, Dependabot, Trivy
+    Observability
+      OpenTelemetry Collector
+      Prometheus, Loki, Tempo, Grafana
+    Test
+      JUnit, Mockito, Testcontainers
+      Playwright
+      Grafana k6
+```
+
+**Text version of the diagram**
+
+| Branch | Items | Where in the HLD |
+| --- | --- | --- |
+| Frontend | React and TypeScript; Vite; React Router | §11.1 |
+| Backend | Java 25 LTS; Spring Boot 4.2; Maven, Flyway, ShedLock | §11.1 |
+| Integration | Spring Cloud Gateway; Apache Artemis; OpenAPI contracts | §11.1 |
+| Platform | Keycloak 26.8; PostgreSQL 18; nginx for static web | §11.1 |
+| Containers and cloud | Docker, Helm; Kubernetes locally, Amazon EKS on AWS; Terraform on AWS | §11.2 |
+| Delivery and security | GitHub Actions; CodeQL, Dependabot, Trivy | §11.2 |
+| Observability | OpenTelemetry Collector; Prometheus, Loki, Tempo, Grafana | §11.2 |
+| Test | JUnit, Mockito, Testcontainers; Playwright; Grafana k6 | §11.1 |
 
 Version policy (D-112): the latest generally available release of every framework and tool as of 22 Nov 2026, with long-term-support lines for runtimes (Java, Node.js); exception: the database uses the newest major version offered by the AWS managed database service, so every environment runs the same version (D-115). Versions are pinned at build start (exact patch in the build files and Helm charts) and patched monthly; minor upgrades follow the DevOps standard. The design stays technology-neutral so the backend can move to Node.js or Python FastAPI later (D-12).
 
@@ -1158,6 +1548,44 @@ Detailed rules are in PMS-STD-05-Security (docs/04-standards/, D-61, D-108, D-20
 
 ### 16.3 Non-functional requirements realization
 
+**Mind map – Quality attributes, non-functional requirements**
+
+```mermaid
+mindmap
+  root((Quality attributes))
+    Performance and scale
+      NFR-01 performance
+      NFR-07 scalability
+    Availability
+      NFR-02, two replicas, daily backup, RPO 24 h, RTO 8 h
+    Security and privacy
+      NFR-03 security
+      NFR-EIMS-01 sensitive data
+      NFR-EIMS-02 temporary password
+      NFR-SUP-01 to 05
+    Usability
+      NFR-04 accessibility, WCAG 2.1 AA
+    Auditability and integrity
+      NFR-05 auditability
+      NFR-06 data integrity
+    Maintainability
+      NFR-08 independent services and pipelines
+    Observability
+      NFR-09 activity log, flow reference, masking
+```
+
+**Text version of the diagram**
+
+| Branch | Items | Where in the HLD |
+| --- | --- | --- |
+| Performance and scale | NFR-01 performance; NFR-07 scalability | §16.3 rows 1 and 7; §14 |
+| Availability | NFR-02, two replicas, daily backup, RPO 24 h, RTO 8 h | §16.3 row 2; §6.4 |
+| Security and privacy | NFR-03 security; NFR-EIMS-01 sensitive data; NFR-EIMS-02 temporary password; NFR-SUP-01 to 05 | §16.3 rows 3, 10 to 12; §9 |
+| Usability | NFR-04 accessibility, WCAG 2.1 AA | §16.3 row 4 |
+| Auditability and integrity | NFR-05 auditability; NFR-06 data integrity | §16.3 rows 5 and 6 |
+| Maintainability | NFR-08 independent services and pipelines | §16.3 row 8 |
+| Observability | NFR-09 activity log, flow reference, masking | §16.3 row 9; §10 |
+
 | Seq | NFR id (BRD) | NFR | Realization | Verification |
 | --- | --- | --- | --- | --- |
 | 1 | NFR-01 | Performance | Stateless services, one database per service, asynchronous AMS → SMS hand-over, per-card dashboard loading, indexes per Part03 | Performance tests §14 (local indicative, AWS final) |
@@ -1273,6 +1701,43 @@ BRD risks with an architecture response: R-01 and R-03 (outbox, idempotent consu
 | WCAG | Web Content Accessibility Guidelines; PMS targets level 2.1 AA (NFR-04) |
 
 ### 20.3 Future scope
+
+**Mind map – Future scope and roadmap**
+
+```mermaid
+mindmap
+  root((Future scope))
+    Security
+      Multi-factor sign-in, Administrator first
+      Mutual TLS or service mesh
+    Platform
+      Shared in-memory data store
+    Availability
+      Database replica and multi-AZ on AWS
+      Clustered broker
+    Frontend
+      Runtime micro-frontends
+    Backend
+      Replatforming to other technologies
+    Observability
+      Audit and activity log viewer, Phase 2
+      Cloud-native monitoring on AWS
+    Supporting functions
+      Notifications, Phase 2
+      Document management, Phase 2
+```
+
+**Text version of the diagram**
+
+| Branch | Items | Where in the HLD |
+| --- | --- | --- |
+| Security | Multi-factor sign-in, Administrator first; Mutual TLS or service mesh | §9.4, §9.9; D-109, AR-04 |
+| Platform | Shared in-memory data store | D-110, AR-02 |
+| Availability | Database replica and multi-AZ on AWS; Clustered broker | AR-03 |
+| Frontend | Runtime micro-frontends | ADR-001 |
+| Backend | Replatforming to other technologies | D-12 |
+| Observability | Audit and activity log viewer, Phase 2; Cloud-native monitoring on AWS | D-101, D-110 |
+| Supporting functions | Notifications, Phase 2; Document management, Phase 2 | D-57 |
 
 | Area | Item | Ref |
 | --- | --- | --- |
