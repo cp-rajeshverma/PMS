@@ -24,6 +24,7 @@ Date: December 2026
 | 1.0 | 0.10 | 03-Dec-2026 | Rajesh Verma | §4 (NFR summary, API inventory API-AMS-01 to 15, events, JOB-AMS-01, error catalogue of 24 codes) and §5 (future scope, open items OI-P02M2-01 to 03, items brought forward (a) to (d) and requirements handed to other documents) drafted; all sections drafted (D-156) |
 | 1.0 | 0.11 | 03-Dec-2026 | Rajesh Verma | Correction found while modelling the data: audit columns of §3.1.4 and AMS0030, AMS0060, AMS0070, AMS0080 aligned with the AMS audit list of PMS-HLD-Part03-M2-AMS §3.3.2 – approver and decision time recorded by the entry's changed_by and changed_at, not as separate entries (D-160) |
 | 1.0 | 0.12 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): forward references to the written documents and current revisions; INT-06 and INT-10 calls name API-LMS-09 and API-SMS-07 (D-167) |
+| 1.0 | 0.13 | 09-Dec-2026 | Rajesh Verma | Open items OI-P02M2-01 to 03 prepared for the business in PMS-HLD-Open-Items-Note §1, §4, §5 (recommendation A, decision by 10 Dec 2026); still open (D-196) |
 
 ### 1.2 Review and approval
 
@@ -677,7 +678,7 @@ Only what is not already in the UX summary:
 ##### 3.2.2.6 Notes, issues & assumptions
 
 1. Note: the database rule for one active entry per employee and date and the soft-delete column are defined in PMS-HLD-Part03-M2-AMS-Datamodel.
-2. Open item OI-P02M2-01: the BRD and UX give no message text for VR-AMS-03 "before the date of joining", VR-AMS-06 "15-minute steps" and AMS-BUS-004 "salary record not disputed" (AMS0080); the screen controls normally prevent the second; wording to be confirmed at the set consistency check.
+2. Open item OI-P02M2-01: the BRD and UX give no message text for VR-AMS-03 "before the date of joining", VR-AMS-06 "15-minute steps" and AMS-BUS-004 "salary record not disputed" (AMS0080); the screen controls normally prevent the second; wording to be confirmed by the business (decision note PMS-HLD-Open-Items-Note §1).
 
 #### 3.2.3 AMS0030 – Submit or resubmit attendance (Module: AMS, Approved)
 
@@ -1833,7 +1834,7 @@ One local transaction with the outbox row; not retried automatically.
 ##### 3.2.8.6 Notes, issues & assumptions
 
 1. Note: SMS salary-record responses must carry `attendanceId` and `attendanceVersion` for the SMS0070 dialog (D-152) – a requirement for PMS-HLD-Part02-M4-SMS.
-2. Open item OI-P02M2-02: reopen for an inactive owner leaves the day unpaid – confirm (BR-CMN-06) or allow only Keep as is (product owner, set consistency check).
+2. Open item OI-P02M2-02: reopen for an inactive owner leaves the day unpaid – confirm (BR-CMN-06) or allow only Keep as is (HR Manager and product owner, decision note PMS-HLD-Open-Items-Note §4).
 
 #### 3.2.9 AMS0090 – Publish attendance events from the outbox (Module: AMS, Approved)
 
@@ -2550,7 +2551,7 @@ The [Supply AMS dashboard tiles, to-do items, missing days and inbox items] func
 ###### 3.2.13.5.2 Design notes
 
 1. **Two calls (as D-138).** The dashboard calls only API-AMS-14; the inbox and the menu count call API-AMS-15 (the menu with `size=1`, reading `totalItems`). The card never carries the inbox list.
-2. **Missing-day window (D-155).** FR-CMN-004 counts from the date of joining; the dashboard counts the current and the previous month – at most two INT-06 reads of up to 31 days (D-148), in parallel – so the card stays inside NFR-01 and month-end catch-up stays visible. Older gaps still show as Missing in the calendar (AMS0010). Open item OI-P02M2-03 confirms the window with the product owner at the set consistency check.
+2. **Missing-day window (D-155).** FR-CMN-004 counts from the date of joining; the dashboard counts the current and the previous month – at most two INT-06 reads of up to 31 days (D-148), in parallel – so the card stays inside NFR-01 and month-end catch-up stays visible. Older gaps still show as Missing in the calendar (AMS0010). Open item OI-P02M2-03 confirms the window with the business (decision note PMS-HLD-Open-Items-Note §5).
 3. **Reopened flag (D-155).** A Rejected entry cannot tell a rejection from a reopen by its status, so AMS0080 sets a reopened flag on ATTENDANCE in its transaction and AMS0030 clears it on resubmit; AMS0010, AMS0020 and this card return it to choose the NOT-AMS-03 or NOT-AMS-04 text. Column in PMS-HLD-Part03-M2-AMS.
 4. **Fresh, scoped reads.** Own details (API-EIMS-22: date of joining) and approvees (API-EIMS-25) are read on every call (OI-P03-03, D-147); the waiting items move at once after a manager change (XF-08). If EIMS is unavailable only the AMS card or tab fails with Retry (FR-CMN-008); a failed LMS read only hides the missing item.
 5. **No INT-10.** The card and the inbox items carry no salary status; "Salary disputed" belongs to the SMS card and items (SMS0120) and to AMS0050 History.
@@ -2676,7 +2677,7 @@ No in-memory copy of other services' data (OI-P03-03, D-147).
 
 ##### 3.2.13.6 Notes, issues & assumptions
 
-1. Open item OI-P02M2-03: the dashboard counts missing weekdays of the current and the previous month only, while FR-CMN-004 counts from the date of joining (D-155) – confirm with the product owner at the set consistency check.
+1. Open item OI-P02M2-03: the dashboard counts missing weekdays of the current and the previous month only, while FR-CMN-004 counts from the date of joining (D-155) – confirm with the business (decision note PMS-HLD-Open-Items-Note §5).
 2. Note: the reopened flag (D-155) is a column of ATTENDANCE in PMS-HLD-Part03-M2-AMS; it is not a status (BRD §6.1 unchanged).
 
 ## 4. NFR summary & inventories
@@ -2786,9 +2787,9 @@ Problem details per anchor §6.3; every VAL and BUS code names the BRD rule it e
 
 | Id | Question | Owner | Status |
 | --- | --- | --- | --- |
-| OI-P02M2-01 | Message wording missing in the BRD and UX for VR-AMS-03 "before the date of joining" (AMS-VAL-004), VR-AMS-06 "15-minute steps" (AMS-VAL-008) and the reopen refusal "salary record not disputed" (AMS-BUS-004) | Product owner – set consistency check | Open |
-| OI-P02M2-02 | Reopen for an inactive owner (allowed by BR-CMN-06, D-152) leaves the day unpaid because the owner cannot resubmit: confirm, or allow only Keep as is for inactive owners | Product owner – set consistency check (BRD anchor BR-CMN-06, BR-CMN-15) | Open |
-| OI-P02M2-03 | The dashboard counts missing weekdays of the current and the previous month (D-155), while FR-CMN-004 counts from the date of joining; the calendar still shows older gaps: confirm the dashboard window | Product owner – set consistency check (FR-CMN-004) | Open |
+| OI-P02M2-01 | Message wording missing in the BRD and UX for VR-AMS-03 "before the date of joining" (AMS-VAL-004), VR-AMS-06 "15-minute steps" (AMS-VAL-008) and the reopen refusal "salary record not disputed" (AMS-BUS-004) | HR Manager / product owner – PMS-HLD-Open-Items-Note §1, recommendation A; decision by 10 Dec 2026 | Open |
+| OI-P02M2-02 | Reopen for an inactive owner (allowed by BR-CMN-06, D-152) leaves the day unpaid because the owner cannot resubmit: confirm, or allow only Keep as is for inactive owners | HR Manager / product owner – PMS-HLD-Open-Items-Note §4, recommendation A; decision by 10 Dec 2026 (BRD anchor BR-CMN-06, BR-CMN-15) | Open |
+| OI-P02M2-03 | The dashboard counts missing weekdays of the current and the previous month (D-155), while FR-CMN-004 counts from the date of joining; the calendar still shows older gaps: confirm the dashboard window | HR Manager / product owner – PMS-HLD-Open-Items-Note §5, recommendation A; decision by 10 Dec 2026 (FR-CMN-004) | Open |
 
 ### 5.3 Items brought forward
 

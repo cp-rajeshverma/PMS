@@ -18,6 +18,7 @@ Date: November 2026
 | 1.0 | 0.4 | 24-Nov-2026 | Rajesh Verma | §3.3 EMPLOYEE_ID_COUNTER (one row, 0 to 9999, created at 0 by the migrations) and the EIMS audit list against the anchor AUDIT_ENTRY drafted (D-143) |
 | 1.0 | 0.5 | 24-Nov-2026 | Rajesh Verma | §4 ER diagram, §5 volumetrics, §6 sample data, open item OI-P03M1-01 and items brought forward drafted; all sections drafted (D-144) |
 | 1.0 | 0.6 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): current revisions in the reference documents |
+| 1.0 | 0.7 | 09-Dec-2026 | Rajesh Verma | Open item OI-P03M1-01 prepared for the business in PMS-HLD-Open-Items-Note §6 (recommendation A – 254 characters, decision by 10 Dec 2026); still open (D-196) |
 
 ### 1.2 Review and approval
 
@@ -372,7 +373,7 @@ Kiran's own profile, as the top-level employee's, is reviewed by the Admin (BRD 
 
 | Id | Question | Owner | Status |
 | --- | --- | --- | --- |
-| OI-P03M1-01 | PMS-BRD-M1-EIMS VR-EIMS-02 gives no maximum length for the email; the design uses 254 characters (D-140). Add the length to VR-EIMS-07 or VR-EIMS-02 | Enterprise Architect – set consistency check (D-108) | Open |
+| OI-P03M1-01 | PMS-BRD-M1-EIMS VR-EIMS-02 gives no maximum length for the email; the design uses 254 characters (D-140). Add the length to VR-EIMS-07 or VR-EIMS-02 | HR Manager / product owner – PMS-HLD-Open-Items-Note §6, recommendation A; decision by 10 Dec 2026 | Open |
 
 ### 6.3 Items brought forward
 
@@ -390,4 +391,4 @@ Not in the template; records how this document settled the items handed over by 
 | (h) Audit list | Anchor §2.5 | §3.3.2 (D-143) |
 | OI-P02M1-01 Restore procedure, data side | Part02-M1 §5.2 | No column needed; counter and employees restored together (§3.3.1 note 3); procedure stays with docs/04-standards/database-and-data and PMS-HLD-Part02-M5-SUP |
 | OI-P03-03 In-memory copies | Anchor §9.1 | Not an EIMS item; stays with PMS-HLD-Part02-M2-AMS |
-| OI-P02M1-02, OI-P02M1-03 | Part02-M1 §5.2 | Referenced only (no data-model effect); set consistency check |
+| OI-P02M1-02, OI-P02M1-03 | Part02-M1 §5.2 | Referenced only (no data-model effect); business decision prepared in PMS-HLD-Open-Items-Note §2, §3 |

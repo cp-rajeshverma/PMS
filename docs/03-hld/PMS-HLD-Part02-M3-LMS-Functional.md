@@ -21,6 +21,7 @@ Date: December 2026
 | 1.0 | 0.7 | 04-Dec-2026 | Rajesh Verma | §3.2.9 LMS0090 drafted: API-LMS-11 dashboard card (Leave this month, to-do items per rejected request and one pending summary, waiting count) and API-LMS-12 approval items, oldest submission first, counts from totalItems; all 9 functions drafted (D-168) |
 | 1.0 | 0.8 | 04-Dec-2026 | Rajesh Verma | §4 (NFR summary, API inventory API-LMS-01 to 12, no events or jobs, error catalogue of 20 codes) and §5 (future scope, open item OI-P02M3-01, items brought forward (a) to (d) and requirements handed to PMS-HLD-Part03-M3-LMS) drafted; all sections reviewed (D-169) |
 | 1.0 | 0.9 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): forward references to the written documents and current revisions; §5 note on the aligned AMS text for API-LMS-09 |
+| 1.0 | 0.10 | 09-Dec-2026 | Rajesh Verma | Open item OI-P02M3-01 prepared for the business in PMS-HLD-Open-Items-Note §1 (recommendation A, decision by 10 Dec 2026); still open (D-196) |
 
 ### 1.2 Review and approval
 
@@ -1969,7 +1970,7 @@ Problem details per anchor §6.3; every VAL and BUS code names the BRD rule it e
 
 | Id | Question | Owner | Status |
 | --- | --- | --- | --- |
-| OI-P02M3-01 | Message wording missing in the BRD and UX for VR-LMS-02 "from date before the date of joining" (LMS-VAL-005) and VR-LMS-06 "profile not approved" at submit (LMS-VAL-008) | Product owner – set consistency check | Open |
+| OI-P02M3-01 | Message wording missing in the BRD and UX for VR-LMS-02 "from date before the date of joining" (LMS-VAL-005) and VR-LMS-06 "profile not approved" at submit (LMS-VAL-008) | HR Manager / product owner – PMS-HLD-Open-Items-Note §1, recommendation A; decision by 10 Dec 2026 | Open |
 
 ### 5.3 Items brought forward
 

@@ -24,6 +24,7 @@ Date: November 2026
 | 1.0 | 0.10 | 23-Nov-2026 | Rajesh Verma | §4 (NFR summary, API inventory API-EIMS-01 to 28, no events or jobs, error catalogue) and §5 (future scope, open items OI-P02M1-01 to 03, items brought forward (a) to (d)) drafted; all sections drafted (D-139) |
 | 1.0 | 0.11 | 24-Nov-2026 | Rajesh Verma | Correction found while modelling the data: §3.1.3 role note aligned with the role copy on EMPLOYEE (D-131) (D-141) |
 | 1.0 | 0.12 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): forward references to the written documents and current revisions; §2 note on the TB-1 and TB-4 extension for SUP (D-191); EIMS0040 INT-09 API ids API-AMS-13, API-LMS-10; EIMS0170 design note 4 no in-memory copies (D-147); EIMS0190 and API-EIMS-26 purpose include the caller's own rate on My salary (D-174); §5.3 (d) OI-P02-02 settled (D-147) |
+| 1.0 | 0.13 | 09-Dec-2026 | Rajesh Verma | Open items OI-P02M1-02 and OI-P02M1-03 prepared for the business in PMS-HLD-Open-Items-Note §2, §3 (recommendation A, decision by 10 Dec 2026); still open (D-196) |
 
 ### 1.2 Review and approval
 
@@ -1025,7 +1026,7 @@ No in-memory copy of other services' data: the INT-09 answers are used for this 
 
 1. Note: the INT-09 APIs of AMS0120 and LMS0080 return the dates and types of records before a given date for one Employee Id; their ids are API-AMS-13 (PMS-HLD-Part02-M2-AMS §3.2.12) and API-LMS-10 (PMS-HLD-Part02-M3-LMS §3.2.8).
 2. Note: OI-P02-02 (check-then-act of the joining-date check) is referenced, not decided (design note 7).
-3. Q: inactive employees read only (D-133) is a design choice where the BRD is silent; open item OI-P02M1-02 to confirm it in the BRD at the set consistency check.
+3. Q: inactive employees read only (D-133) is a design choice where the BRD is silent; open item OI-P02M1-02 to confirm it in the BRD (decision note PMS-HLD-Open-Items-Note §2).
 
 #### 3.2.5 EIMS0050 – Deactivate an employee (Module: EIMS, Approved)
 
@@ -3609,8 +3610,8 @@ Problem details per anchor §6.3; every VAL and BUS code names the BRD rule it e
 | Id | Question | Owner | Status |
 | --- | --- | --- | --- |
 | OI-P02M1-01 | After an eims database restore, user accounts may exist for Employee Ids issued after the backup point; the counter would issue those Ids again and UM0010 would take over those accounts (EIMS0020 design note 2). Restore procedure: compare identity-provider accounts with restored employees and disable or re-onboard the accounts above the restored counter before onboarding resumes | Enterprise Architect – docs/04-standards/database-and-data (planned), with PMS-HLD-Part02-M5-SUP | Open |
-| OI-P02M1-02 | Inactive employees are read only in the admin form (D-133); the BRD (PMS-BRD-M1-EIMS §6.2, FR-EIMS-012) is silent – confirm in the BRD at the set consistency check | Enterprise Architect – set consistency check | Open |
-| OI-P02M1-03 | A manager whose only reports are inactive can be deactivated (BR-CMN-14 counts active reports) while an inactive report still has items waiting for that manager's decision (BR-CMN-06); those items then have no active approver. Decide in the BRD: block the deactivation while the manager is the approver of waiting items, or let the Admin decide them | Product owner – set consistency check (BRD anchor BR-CMN-06, BR-CMN-14) | Open |
+| OI-P02M1-02 | Inactive employees are read only in the admin form (D-133); the BRD (PMS-BRD-M1-EIMS §6.2, FR-EIMS-012) is silent – confirm in the BRD | HR Manager / product owner – PMS-HLD-Open-Items-Note §2, recommendation A; decision by 10 Dec 2026 | Open |
+| OI-P02M1-03 | A manager whose only reports are inactive can be deactivated (BR-CMN-14 counts active reports) while an inactive report still has items waiting for that manager's decision (BR-CMN-06); those items then have no active approver. Decide in the BRD: block the deactivation while the manager is the approver of waiting items, or let the Admin decide them | HR Manager / product owner – PMS-HLD-Open-Items-Note §3, recommendation A; decision by 10 Dec 2026 (BRD anchor BR-CMN-06, BR-CMN-14) | Open |
 
 ### 5.3 Items brought forward
 

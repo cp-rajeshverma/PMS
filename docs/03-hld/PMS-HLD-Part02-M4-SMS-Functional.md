@@ -23,6 +23,7 @@ Date: December 2026
 | 1.0 | 0.9 | 04-Dec-2026 | Rajesh Verma | §4 (NFR summary, API inventory API-SMS-01 to 09, consumed events, JOB-CMN-01, error catalogue of 11 codes) and §5 (future scope, open item OI-P02M4-01, items brought forward (a) to (d) and OI-P03-02, requirements handed to PMS-HLD-Part03-M4-SMS) drafted; all sections reviewed (D-181) |
 | 1.0 | 0.10 | 04-Dec-2026 | Rajesh Verma | Correction found while modelling the data: audit columns of SMS0020, SMS0030, SMS0050, SMS0060 and SMS0090 aligned with the SMS audit list – approver, decision, accepted, disputed and void times recorded by the audit entry's changed_by and changed_at, not as separate fields (PMS-HLD-Part03-M4-SMS §3.7, D-186, as D-160) |
 | 1.0 | 0.11 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): forward references to the written documents and current revisions; SMS0010 notes – API-EIMS-26 purpose aligned in PMS-HLD-Part02-M1-EIMS (D-174) |
+| 1.0 | 0.12 | 09-Dec-2026 | Rajesh Verma | Open item OI-P02M4-01 prepared for the business in PMS-HLD-Open-Items-Note §1 (recommendation A, decision by 10 Dec 2026); still open (D-196) |
 
 ### 1.2 Review and approval
 
@@ -2594,7 +2595,7 @@ Problem details per anchor §6.3; every VAL and BUS code names the BRD rule it e
 
 | Id | Question | Owner | Status |
 | --- | --- | --- | --- |
-| OI-P02M4-01 | Message wording missing in the BRD and UX for: "Rate not available" (D-174), "Dispute sent to your manager." when the approver name cannot be read (D-175), SMS-BUS-002 attendance no longer approved (D-177), "Reopen sent – updating" (D-177) and the reconciliation void reason (D-179) | Product owner – set consistency check | Open |
+| OI-P02M4-01 | Message wording missing in the BRD and UX for: "Rate not available" (D-174), "Dispute sent to your manager." when the approver name cannot be read (D-175), SMS-BUS-002 attendance no longer approved (D-177), "Reopen sent – updating" (D-177) and the reconciliation void reason (D-179) | HR Manager / product owner – PMS-HLD-Open-Items-Note §1, recommendation A; decision by 10 Dec 2026 | Open |
 
 ### 5.3 Items brought forward
 

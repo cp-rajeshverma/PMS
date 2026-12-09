@@ -19,6 +19,7 @@ Date: December 2026
 | 1.0 | 0.5 | 05-Dec-2026 | Rajesh Verma | §4.3 NM and §4.4 DM Phase 2 stubs; §5 NFR summary, API inventory (API-UM-01 to 07, API-AUTH-01 to 06), no events or jobs, deployment settings, error catalogue with six GW codes and no SUP codes; §6 future scope, open items OI-P02M5-01 and 02, requirements handed to PMS-HLD-Part03-M5-SUP, items brought forward (a) to (f) and OI-P02-01; all sections drafted (D-191) |
 | 1.0 | 0.6 | 05-Dec-2026 | Rajesh Verma | Correction found while modelling the data: USER_ACCOUNT `created` audit entry holds the role only (no enabled value), as the EIMS audit list (PMS-HLD-Part03-M1-EIMS, D-144) – UM0010 database and audit cells (D-193) |
 | 1.0 | 0.7 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): forward references to the written data-model document and current revisions |
+| 1.0 | 0.8 | 09-Dec-2026 | Rajesh Verma | Open item OI-P02M5-01 prepared for the business in PMS-HLD-Open-Items-Note §1 (recommendation A, decision by 10 Dec 2026); still open (D-196) |
 
 ### 1.2 Review and approval
 
@@ -2996,7 +2997,7 @@ Owned by this document: the gateway codes (anchor §6.3 row "API gateway"). Ther
 
 | Id | Question | Owner | Status |
 | --- | --- | --- | --- |
-| OI-P02M5-01 | Message wording for cases the BRD and UX do not cover: system error when no response arrived and no reference exists (ADM0050); rate limit (GW-ACC-003); request too large (GW-VAL-001) | Product owner – set consistency check | Open; interim: generic system message (without the reference line when none exists) |
+| OI-P02M5-01 | Message wording for cases the BRD and UX do not cover: system error when no response arrived and no reference exists (ADM0050); rate limit (GW-ACC-003); request too large (GW-VAL-001) | HR Manager / product owner – PMS-HLD-Open-Items-Note §1, recommendation A; decision by 10 Dec 2026 | Open; interim: generic system message (without the reference line when none exists) |
 | OI-P02M5-02 | Identity-provider extension (D-190): confirm at build start whether the selected product's standard sign-in step already meets BR-AUTH-02; and that ending sessions through the admin interface sends the back-channel logout (D-189) | Dev lead – build start | Open |
 
 ### 6.3 Requirements handed to PMS-HLD-Part03-M5-SUP-Datamodel
