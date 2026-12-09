@@ -1,6 +1,6 @@
 # PMS – Standard: Database and Data Management
 
-Document ID: PMS-STD-DB-v1.0
+Document ID: PMS-STD-04-DB-v1.0
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
@@ -111,9 +111,9 @@ A deviation from a **must** rule needs an architecture decision record (Part01a 
 | Document | Why it matters here |
 | --- | --- |
 | PMS-HLD-Part03-Datamodel (anchor) and module documents | The data model, classification, volumetrics and schema management these rules enforce |
-| PMS-STD-Security | Access, encryption and secrets |
-| PMS-STD-Resilience-and-Availability | Backup, restore and failure behaviour |
-| PMS-STD-DevOps-CICD-and-Deployment | Release steps that include the backup |
+| PMS-STD-05-Security | Access, encryption and secrets |
+| PMS-STD-08-Resilience-and-Availability | Backup, restore and failure behaviour |
+| PMS-STD-10-DevOps-CICD-and-Deployment | Release steps that include the backup |
 
 ## 7. Open items
 

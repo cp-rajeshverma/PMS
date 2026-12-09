@@ -1,6 +1,6 @@
 # <Project> – Standard: <Area name>
 
-Document ID: <PRJ>-STD-<AREA>-v<x.y>
+Document ID: <PRJ>-STD-<nn>-<AREA>-v<x.y>  (nn = standard number 01 to 12; file <PRJ>-STD-<nn>-<Area-name>.md)
 Project: <project name and phase>
 Author: <name and role>
 Date: <Month YYYY>

@@ -1,6 +1,6 @@
 # PMS – Standard: Architecture and Design
 
-Document ID: PMS-STD-ARCH-v1.0
+Document ID: PMS-STD-01-ARCH-v1.0
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
@@ -84,9 +84,9 @@ A deviation from a **must** rule needs an architecture decision record (Part01a 
 | --- | --- |
 | PMS-HLD-Part01-Architecture-and-Design | Principles, stack, gates and risks the rules come from |
 | PMS-HLD-Part01a-Principles-Patterns-Decisions | Catalogue rows assessed against these rules; ADR register and record format |
-| PMS-STD-API-and-Integration | Version scheme and compatibility rules (STD-ARCH-17) |
-| PMS-STD-Resilience-and-Availability | Timeout, retry and circuit-breaker values (STD-ARCH-13) |
-| PMS-STD-Documentation-and-Governance | Traceability ids and the definition of done |
+| PMS-STD-03-API-and-Integration | Version scheme and compatibility rules (STD-ARCH-17) |
+| PMS-STD-08-Resilience-and-Availability | Timeout, retry and circuit-breaker values (STD-ARCH-13) |
+| PMS-STD-12-Documentation-and-Governance | Traceability ids and the definition of done |
 
 ## 7. Open items
 

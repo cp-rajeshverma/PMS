@@ -1,6 +1,6 @@
 # PMS – Standard: API and Integration
 
-Document ID: PMS-STD-API-v1.0
+Document ID: PMS-STD-03-API-v1.0
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
@@ -97,9 +97,9 @@ A deviation from a **must** rule needs an architecture decision record (Part01a 
 | Document | Why it matters here |
 | --- | --- |
 | PMS-HLD-Part02-Functional (anchor) §6 | Detail of the API, event and error conventions |
-| PMS-STD-Architecture-and-Design | Contract compatibility check (STD-ARCH-17) |
-| PMS-STD-Resilience-and-Availability | Uses the timeout, retry and breaker values of §3.3 |
-| PMS-STD-Logging-and-Observability | Flow reference, alerts for the dead-letter queue |
+| PMS-STD-01-Architecture-and-Design | Contract compatibility check (STD-ARCH-17) |
+| PMS-STD-08-Resilience-and-Availability | Uses the timeout, retry and breaker values of §3.3 |
+| PMS-STD-06-Logging-and-Observability | Flow reference, alerts for the dead-letter queue |
 
 ## 7. Open items
 

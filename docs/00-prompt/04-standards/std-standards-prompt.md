@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Document | docs/04-standards/PMS-STD-<AREA>.md, one per area (12 documents) |
+| Document | docs/04-standards/PMS-STD-<nn>-<Area>.md, one per area (12 documents) |
 | Template | templates/04-standards/standard-template.md |
 | Used | – |
 | Outcome | – |
@@ -18,7 +18,7 @@ standards (D-61) in docs/04-standards/, one document per area, from the shared t
 lean: about 3 to 5 pages each, the rules the HLD routes to the area plus the open items routed to
 it. Next free decision id: check the log first.
 
-Areas, in this order (file name PMS-STD-<Area>.md, rule id prefix STD-<CODE>-nn):
+Areas, in this order (file name PMS-STD-<nn>-<Area>.md with nn the area number below, rule id prefix STD-<CODE>-nn):
  1 Architecture and design (ARCH): Part01a groups GOV, XF, WA, MS, CP; OI-P01a-01
  2 Coding and code review (COD): groups SD, TF; OI-P01a-02, 05
  3 API and integration (API): groups EIP, INT, AP-MS-33; OI-P01a-07, 11
