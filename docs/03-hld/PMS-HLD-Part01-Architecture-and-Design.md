@@ -22,7 +22,7 @@ Date: November 2026
 | 1.0 | 0.9 | 23-Nov-2026 | Rajesh Verma | §4.1 counts from the Part01a assessment; §4.2 Cloud first reference corrected (D-109, ADR-002); §18 linked to the Part01a ADR register; OI-P01-01 closed (D-117 to D-121) |
 | 1.0 | 0.10 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): §3.1 checklist rows 7 to 10 status; §4.1 counts 230 / 32 / 6 / 62 after AP-CP-06, AP-DATA-09, AP-PERF-03 Deferred; §6.1 row 7 and §12 no in-memory copies (D-147) and entities per service from the Part03 anchor; §8.2 rows 6, 9 and 11 (INT-05 own rate D-174, INT-08 settled order and recovery, INT-10 caller AMS); §17 outbox, processed-event, applied-version and reconciliation rows, audit about 40,000 a month (D-194) – OI-P03-01 closed; §20.2 glossary rows HSTS, MFA, OWASP, problem details, STRIDE, WCAG; diagram text-version labels in §6 |
 | 1.0 | 0.11 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209): §3.1 row 12 and the standards row written; §4.1 counts 244 / 16 / 7 / 63 (Part01a rev 0.10); §8.5 and §16.1 point to PMS-STD-03 and PMS-STD-05; §12 no foreign keys (D-201) |
-| 1.0 | 0.12 | 09-Dec-2026 | Rajesh Verma | Eleven mind maps with text versions (D-146, D-211): §2.2 PMS at a glance, §3.1 design artifact set, §4 principles and patterns, §5.1 capability map, §5.3 domain and micro-application map, §8.1 integration landscape, §9 security and identity, §10.1 observability, §11 technology stack, §16.3 quality attributes, §20.3 future scope |
+| 1.0 | 0.12 | 09-Dec-2026 | Rajesh Verma | Eleven mind maps with text versions (D-146, D-211): §2.2 PMS at a glance, §3.1 design artifact set, §4 principles and patterns, §5.1 capability map, §5.3 domain and micro-application map, §8.1 integration landscape, §9 security and identity, §10.1 observability, §11 technology stack, §16.3 quality attributes, §20.3 future scope; standards rule count 289 (final consistency pass) |
 
 ### 1.2 Review and approval
 
@@ -185,7 +185,7 @@ Implementation starts only when every mandatory artifact below is approved. The 
 | 9 | Data model | Part03 anchor, M1-EIMS to M4-SMS, M5-SUP | Yes | Architect, DBA | In review – all sections reviewed (D-126 to D-129, D-140 to D-144, D-157 to D-161, D-170 to D-172, D-182 to D-186, D-192 to D-194); set consistency check D-195 | |
 | 10 | API and event contracts | `contracts/openapi`, `contracts/events` | Yes | Dev leads | Not started – written from the approved Part02 documents before implementation (D-16, D-18) | |
 | 11 | Performance test strategy & plan | Part01 §14 | Before PT | QA, IT operations | Approved (section review) | 22 Nov 2026 |
-| 12 | Standards & guardrails | `docs/04-standards/` (PMS-STD-01 to PMS-STD-12, 286 rules, D-61) | Yes | Architect, dev leads | Written and approved one by one (D-198 to D-209); final approval with the HLD set at the Stage 3 gate | |
+| 12 | Standards & guardrails | `docs/04-standards/` (PMS-STD-01 to PMS-STD-12, 289 rules, D-61) | Yes | Architect, dev leads | Written and approved one by one (D-198 to D-209); final approval with the HLD set at the Stage 3 gate | |
 
 ### 3.2 Stakeholder alignment log
 
