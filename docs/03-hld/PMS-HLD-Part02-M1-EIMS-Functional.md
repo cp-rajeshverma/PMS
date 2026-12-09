@@ -26,6 +26,7 @@ Date: November 2026
 | 1.0 | 0.12 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): forward references to the written documents and current revisions; §2 note on the TB-1 and TB-4 extension for SUP (D-191); EIMS0040 INT-09 API ids API-AMS-13, API-LMS-10; EIMS0170 design note 4 no in-memory copies (D-147); EIMS0190 and API-EIMS-26 purpose include the caller's own rate on My salary (D-174); §5.3 (d) OI-P02-02 settled (D-147) |
 | 1.0 | 0.13 | 09-Dec-2026 | Rajesh Verma | Open items OI-P02M1-02 and OI-P02M1-03 prepared for the business in PMS-HLD-Open-Items-Note §2, §3 (recommendation A, decision by 10 Dec 2026); still open (D-196) |
 | 1.0 | 0.14 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209): references name the written standards; OI-P02M1-01 closed (D-201, STD-DB-24) |
+| 1.0 | 0.15 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): EIMS0050 refuses deactivation while decisions of inactive reports wait (EIMS-BUS-008, EIMS-SYS-003; INT-11); inactive employees read only; OI-P02M1-02 and 03 closed, OI-P02M1-04 opened |
 
 ### 1.2 Review and approval
 
@@ -76,11 +77,11 @@ TB-1 and TB-4 are widened for the supporting functions in PMS-HLD-Part02-M5-SUP 
 
 | # | Document | Purpose |
 | --- | --- | --- |
-| 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.12 | Overall architecture and design: integration catalogue §8.2, resilience defaults §8.5, authorization §9.7 to §9.9, log record §10.3, flow reference §10.5, masking §10.8, load tests §14, OWASP mapping §16.2, NFR realization §16.3 |
+| 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.13 | Overall architecture and design: integration catalogue §8.2, resilience defaults §8.5, authorization §9.7 to §9.9, log record §10.3, flow reference §10.5, masking §10.8, load tests §14, OWASP mapping §16.2, NFR realization §16.3 |
 | 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.10 | Principles and patterns catalogue (AP-SEC-16 threat modelling); ADR register |
-| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.12 | Function index §4, cross-module flows XF-01, XF-07 to XF-09 (§5), API, error, audit and frontend conventions (§6), roll-up inventories (§7) |
-| 4 | PMS-HLD-Part02-M2-AMS-Functional v1.0 rev 0.14, M3-LMS-Functional rev 0.9, M4-SMS-Functional rev 0.11 | Callers of the EIMS APIs; providers of INT-09 (AMS0120, LMS0080) |
-| 5 | PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.9 | UM0010 to UM0060, AUTH, ADM0010 to ADM0060 called by EIMS functions |
+| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.13 | Function index §4, cross-module flows XF-01, XF-07 to XF-09 (§5), API, error, audit and frontend conventions (§6), roll-up inventories (§7) |
+| 4 | PMS-HLD-Part02-M2-AMS-Functional v1.0 rev 0.15, M3-LMS-Functional rev 0.9, M4-SMS-Functional rev 0.11 | Callers of the EIMS APIs; providers of INT-09 (AMS0120, LMS0080) |
+| 5 | PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.10 | UM0010 to UM0060, AUTH, ADM0010 to ADM0060 called by EIMS functions |
 | 6 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.12 and PMS-HLD-Part03-M1-EIMS-Datamodel | Data model: eims ownership, conventions, common columns, common audit entry; EIMS entity definitions |
 | 7 | API contract `contracts/openapi/eims-v1.yaml` (planned) | OpenAPI 3 contract of the EIMS APIs |
 
@@ -98,9 +99,9 @@ EIMS holds the employee master data of PMS and is the source of the reporting li
 | Who uses it | Admin (onboarding, maintenance, directory, top-level employee's approvals); Manager (own profile, direct reports in the directory and their approvals); Employee (own profile and change requests); system SYS-EIMS (Employee Id and temporary password, UJ-SYS-04) – BRD §4 |
 | What it owns | Data in the eims database: EMPLOYEE and PROFILE_CHANGE_REQUEST, system tables EMPLOYEE_ID_COUNTER and AUDIT_ENTRY (Part03 anchor §2.2). APIs under `/api/eims/v1`: the screen APIs of SCR-EIMS-01 to 04 and the APIs other modules and the shell use – INT-03, INT-04, INT-05, INT-07 (§4.2). EIMS publishes and consumes no events |
 | What it does not own | The user account, role and password – held in the identity provider and changed only through UM0010 to UM0050 (INT-08, BR-EIMS-09, ADR-003); attendance and leave – read only through the INT-09 checks of AMS0120 and LMS0080 |
-| Depends on | Identity provider through UM (INT-08); AMS and LMS for the date-of-joining check (INT-09, XF-07); API gateway and shell (session, routing, layout); ADM0010 to ADM0060 for audit, activity log and flow reference |
+| Depends on | Identity provider through UM (INT-08); AMS and LMS for the date-of-joining check (INT-09, XF-07); AMS, LMS and SMS for the check of waiting decisions before a manager is deactivated (INT-11, D-213); API gateway and shell (session, routing, layout); ADM0010 to ADM0060 for audit, activity log and flow reference |
 | Used by | Shell (INT-07: EIMS card and inbox items, SH0020 to SH0040); AMS, LMS, SMS and the shell (INT-03 employee details, INT-04 approver); SMS (INT-05 hourly wage rate) |
-| In-memory copies of other services' data | None. EIMS reads AMS and LMS only for the INT-09 check, at the moment of the change and never cached; OI-P03-03 stays with PMS-HLD-Part02-M2-AMS |
+| In-memory copies of other services' data | None. EIMS reads AMS and LMS for the INT-09 check and AMS, LMS and SMS for the INT-11 check, at the moment of the change and never cached; OI-P03-03 stays with PMS-HLD-Part02-M2-AMS |
 | Last approved profile | The EMPLOYEE record is always the last approved profile (or the not-yet-approved first profile); a profile change request holds the requested values separately, so other modules keep reading the approved values while a request is open (BR-CMN-11, FR-EIMS-028, D-70 – replaces the D-29 snapshot). The previous values are kept on the request when it is approved (BRD §9.2) |
 
 #### 3.1.2 Module process flow
@@ -1027,7 +1028,7 @@ No in-memory copy of other services' data: the INT-09 answers are used for this 
 
 1. Note: the INT-09 APIs of AMS0120 and LMS0080 return the dates and types of records before a given date for one Employee Id; their ids are API-AMS-13 (PMS-HLD-Part02-M2-AMS §3.2.12) and API-LMS-10 (PMS-HLD-Part02-M3-LMS §3.2.8).
 2. Note: OI-P02-02 (check-then-act of the joining-date check) is referenced, not decided (design note 7).
-3. Q: inactive employees read only (D-133) is a design choice where the BRD is silent; open item OI-P02M1-02 to confirm it in the BRD (decision note PMS-HLD-Open-Items-Note §2).
+3. Decided (D-213; OI-P02M1-02 closed): inactive employees are read only; the BRD states it.
 
 #### 3.2.5 EIMS0050 – Deactivate an employee (Module: EIMS, Approved)
 
@@ -1039,7 +1040,7 @@ The Admin deactivates an employee: the employee becomes Inactive, the account is
 | --- | --- |
 | Delivery phase | POC |
 | Trigger | Admin confirms "Deactivate employee" in the Account section of SCR-EIMS-02 (edit mode) |
-| Pre-conditions | Signed in as Admin; employee active; no active employee has this employee as manager (BR-CMN-14); the command carries the loaded version |
+| Pre-conditions | Signed in as Admin; employee active; no active employee has this employee as manager (BR-CMN-14); no Submitted item of an inactive report waits for this employee's decision (INT-11, D-213); the command carries the loaded version |
 | Post-conditions | EMPLOYEE Inactive (`is_active` false), version + 1; account disabled and all the user's sessions ended (UM0040, FR-UM-007); items waiting for a decision stay with their approver, other open items stay as they are (BR-CMN-06, D-104); audit entries written. No reactivation in the POC (BR-EIMS-07) |
 
 ##### 3.2.5.2 Actor & data scope
@@ -1054,12 +1055,12 @@ The Admin deactivates an employee: the employee becomes Inactive, the account is
 
 | Source | References |
 | --- | --- |
-| BRD functional requirements | FR-EIMS-018; FR-UM-003, 005, 007; FR-AUTH-004, 022; INT-08 |
+| BRD functional requirements | FR-EIMS-018; FR-UM-003, 005, 007; FR-AUTH-004, 022; INT-08, INT-11 |
 | BRD business / validation rules | BR-CMN-06, BR-CMN-14; BR-EIMS-07 |
 | BRD NFRs | NFR-03, NFR-05 |
 | UX | UJ-EIMS-07; SCR-EIMS-02 (Account section, confirmation dialog) |
-| Decisions | D-29, D-97, D-104, D-111, D-132, D-133, D-134 |
-| Related functions – depends on | UM0040 (disable, end sessions), AUTH0040 (back-channel logout), UM0060, ADM0010, ADM0030, ADM0040 |
+| Decisions | D-29, D-97, D-104, D-111, D-132, D-133, D-134, D-213 |
+| Related functions – depends on | UM0040 (disable, end sessions), AUTH0040 (back-channel logout), AMS0120, LMS0080, SMS0110 (INT-11 waiting decisions), UM0060, ADM0010, ADM0030, ADM0040 |
 | Related functions – used by | XF-09 (anchor §5.9); EIMS0010 (Inactive badge, "Show inactive"); EIMS0170 and EIMS0180 (active flag for other modules) |
 
 ##### 3.2.5.4 Navigation & prototype reference
@@ -1080,16 +1081,17 @@ The [Deactivate an employee] function lets the Admin work with one activity:
 
 1. The confirmation dialog names the employee; on confirm the employee becomes Inactive and "<name> deactivated." is shown (FR-EIMS-018, UX summary §5).
 2. Saved via [API-EIMS-05 : POST /api/eims/v1/employees/{employeeId}/deactivate (Purpose : deactivate an employee, disable the account and end all sessions)].
-3. DB entities: [EMPLOYEE], [AUDIT_ENTRY]; identity provider through UM0040.
-4. Rules: BR-CMN-14 (no active direct reports; the error lists them); employee active (D-133).
+3. DB entities: [EMPLOYEE], [PROFILE_CHANGE_REQUEST], [AUDIT_ENTRY]; AMS, LMS and SMS through INT-11 (API-AMS-16, API-LMS-13, API-SMS-10); identity provider through UM0040.
+4. Rules: BR-CMN-14 (no active direct reports; the error lists them, EIMS-BUS-004; no decision waiting for this employee on an inactive report, EIMS-BUS-008, D-213); employee active (D-133).
 
 ###### 3.2.5.5.2 Design notes
 
 1. **Order of the identity-provider call and the commit (D-134, completes OI-P02-01 for EIMS).** Same pattern as D-132 and D-133: one EIMS transaction locks the employee row, compares the version, checks BR-CMN-14, sets `is_active` false, writes the audit entries, calls UM0040 (disable the account, end all sessions), and commits only after UM0040 succeeds. An identity-provider failure rolls back and nothing changes (EIMS-SYS-002). If the commit fails after UM0040, the account is disabled while the employee still shows Active; the Admin's next Deactivate calls UM0040 again (harmless for a disabled account) and commits. The failed commit is in the activity log.
 2. **Active direct reports (BR-CMN-14).** Counted in eims under the row lock of the employee; a manager change that would add a report to this employee waits on the same row lock (EIMS0040 locks the new manager's chain), so the check cannot be passed by a concurrent save.
 3. **Nothing changes in other modules (BR-CMN-06, XF-09).** AMS, LMS and SMS see the inactive flag through EIMS0170 and EIMS0180 when they next read it; waiting items stay with their approver and can still be decided.
-4. **Waiting items of an inactive report (OI-P02M1-03).** BR-CMN-14 counts active reports only. A manager whose only reports are inactive can therefore be deactivated while such a report still has items waiting for this manager's decision; those items would then have no active approver. Designed as the BRD stands; decision recorded as OI-P02M1-03.
+4. **Waiting decisions of inactive reports (D-213, OI-P02M1-03 closed).** BR-CMN-14 counts active reports only. Before the transaction EIMS reads the inactive direct reports of the employee (no lock); when there are any, it asks AMS, LMS and SMS in parallel for their Submitted entries and requests and their GENERATED or DISPUTED salary records (API-AMS-16, API-LMS-13, API-SMS-10, EIMS service token, INT-11; batches of at most 50 ids) and counts their Submitted profiles and change requests in eims. Any waiting item refuses the deactivation with EIMS-BUS-008, which lists the items by module and employee (up to 50 per module); a call that fails refuses it with EIMS-SYS-003. The manager decides the items first, as for active reports.
 5. **Top-level employee.** Deactivating the top-level employee is allowed when no active employee reports to them; afterwards no active top-level employee exists until the Admin chooses "None – top-level" for another employee (VR-EIMS-05).
+6. **Check-then-act (D-213).** The INT-11 answers are read before the transaction and used for this request only. An inactive employee cannot create items, so the set can only shrink, except for a salary record generated after the check for attendance approved earlier (XF-02, XF-04); open item OI-P02M1-04 (§5.2).
 
 ###### 3.2.5.5.3 Sequence & orchestration
 
@@ -1102,9 +1104,24 @@ sequenceDiagram
   participant DB as eims database
   participant IDP as Identity provider (UM0040)
   participant GWS as API gateway (all instances)
+  participant A as AMS service
+  participant L as LMS service
+  participant S as SMS service
   AD->>FE: Confirm Deactivate
   FE->>GW: POST deactivate (version, CSRF token)
   GW->>E: POST deactivate (access token, X-Flow-Ref)
+  E->>DB: Read the inactive direct reports (no lock)
+  opt Inactive reports exist (INT-11)
+    par
+      E->>A: GET internal/waiting-decisions (service token)
+    and
+      E->>L: GET internal/waiting-decisions (service token)
+    and
+      E->>S: GET internal/waiting-decisions (service token)
+    end
+    E->>DB: Count Submitted profiles and change requests of these employees
+    Note over E: A failed call: 503 EIMS-SYS-003. Any waiting item: 422 EIMS-BUS-008 with the items. Otherwise continue
+  end
   E->>DB: Begin, lock employee row, compare version
   E->>DB: Count active direct reports
   alt Inactive, version changed or active reports
@@ -1130,6 +1147,7 @@ sequenceDiagram
 | Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
 | --- | --- | --- | --- | --- |
 | 1 | Sync call | Frontend → EIMS (gateway) | API-EIMS-05 | Version check in the local transaction |
+| 1a | Sync call (parallel, read only) | EIMS → AMS, LMS, SMS (service token) | API-AMS-16, API-LMS-13, API-SMS-10 (INT-11) | Before the transaction; EIMS refuses when a call fails (EIMS-SYS-003) or items wait (EIMS-BUS-008) |
 | 2 | Sync call | EIMS → identity provider (`eims-admin` client) | UM0040 (INT-08) | Inside the local transaction, commit after success (D-134) |
 | 3 | Back-channel logout | Identity provider → gateway instances | AUTH0040 (Part01 §9.6) | Every gateway instance drops the user's sessions |
 
@@ -1138,6 +1156,7 @@ sequenceDiagram
 | Step | From → to | Message | Result |
 | --- | --- | --- | --- |
 | 1 | Admin → frontend → gateway → EIMS | Confirm: POST deactivate with the version | – |
+| 1a | EIMS → database, AMS, LMS, SMS | Inactive direct reports; their waiting decisions (INT-11) and Submitted profiles and change requests | Items waiting: 422 EIMS-BUS-008 listing them; call failed: 503 EIMS-SYS-003 |
 | 2 | EIMS → database | Begin, lock row, compare version, count active reports | Refused: 422 EIMS-BUS-003 or 004, or 409 EIMS-CON-001 |
 | 3 | EIMS → database | Set inactive, audit entries | Not yet committed |
 | 4 | EIMS → identity provider | Disable account, end all sessions | Back-channel logout to every gateway instance |
@@ -1148,7 +1167,7 @@ sequenceDiagram
 
 Only what is not already in the UX summary:
 
-1. The dialog's confirm button is disabled while the request runs; EIMS-BUS-004 is shown in the dialog with the listed reports and a hint to reassign them first (FR-EIMS-018).
+1. The dialog's confirm button is disabled while the request runs; EIMS-BUS-004 is shown in the dialog with the listed reports and a hint to reassign them first (FR-EIMS-018); EIMS-BUS-008 is shown with the waiting items by module, employee and date and a hint that the manager must decide them first (D-213).
 2. After success the form reloads read only with the Inactive badge (D-133).
 
 ###### 3.2.5.5.5 Backend
@@ -1157,7 +1176,7 @@ Only what is not already in the UX summary:
 | --- | --- | --- | --- | --- | --- | --- |
 | API-EIMS-05 | Deactivate employee | POST /api/eims/v1/employees/{employeeId}/deactivate | Deactivate the employee, disable the account and end all sessions | version | 200: employeeId, isActive false, status, version | Admin |
 
-1. Transaction boundary: row lock to commit, with UM0040 inside it.
+1. Transaction boundary: row lock to commit, with UM0040 inside it; the INT-11 reads happen before it.
 2. Idempotency: none; a repeated call after success is refused as inactive (EIMS-BUS-003); after a failed commit it repeats UM0040 harmlessly (design note 1).
 3. No events.
 
@@ -1165,7 +1184,8 @@ Only what is not already in the UX summary:
 
 | Entity | Operation (C / R / U / soft-D) | Purpose in this function |
 | --- | --- | --- |
-| EMPLOYEE | R, soft-D (`is_active` false) | Row lock, version check, active direct reports, deactivation |
+| EMPLOYEE | R, soft-D (`is_active` false) | Row lock, version check, active direct reports, inactive direct reports and their Submitted profiles, deactivation |
+| PROFILE_CHANGE_REQUEST | R | Submitted change requests of the inactive direct reports (D-213) |
 | AUDIT_ENTRY | C | EMPLOYEE `is_active` true → false; USER_ACCOUNT `enabled` true → false |
 
 ###### 3.2.5.5.7 Validation & error handling
@@ -1173,6 +1193,8 @@ Only what is not already in the UX summary:
 | Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
 | --- | --- | --- | --- | --- |
 | BR-CMN-14 | API | EIMS-BUS-004 | 422 | Deactivation refused, listing the active direct reports (FR-EIMS-018) |
+| BR-CMN-14, D-213 – decision waiting on an inactive report | API | EIMS-BUS-008 | 422 | Deactivation refused, listing the waiting items by module (message in §4.5) |
+| INT-11 – check not possible | API | EIMS-SYS-003 | 503 | "Employee could not be deactivated. Please try again." with the reference |
 | BR-EIMS-07, D-133 – already inactive | API | EIMS-BUS-003 | 422 | Inactive employee cannot be changed |
 | FR-CMN-014 | API | EIMS-CON-001 | 409 | Refresh message |
 | Neutral refused response | API | EIMS-ACC-001 | 404 | "You don't have access to this page." |
@@ -1190,6 +1212,7 @@ Only what is not already in the UX summary:
 | Logging rule | Employee Id, steps and result only |
 | Threat review – TB-1 browser → gateway | T: forged deactivation – CSRF token and SameSite cookie (ADR-004) |
 | Threat review – TB-2 gateway → EIMS | E: non-Admin – route and role check (EIMS-ACC-002). R: who deactivated – audit with the Admin user name and flow reference |
+| Threat review – TB-3 EIMS → AMS, LMS, SMS | S: EIMS calling as another caller – EIMS service token, network policy per service pair (Part01 §9.9). I: more than needed – INT-11 returns only employee ids, dates and statuses of waiting items. D: calls in parallel with the resilience defaults of Part01 §8.5; a failed call refuses the deactivation |
 | Threat review – TB-4 EIMS → identity provider | S / E: a deactivated user keeping access – account disabled and every session ended at once, back-channel logout to every gateway instance (D-97, D-111); remaining exposure at most the access-token lifetime (Part01 AR-02). R: identity-provider admin event (AUTH0060) |
 | Threat review – TB-5 EIMS → database | T / R: audit in the same transaction, insert-and-select-only grant |
 
@@ -1197,7 +1220,7 @@ Only what is not already in the UX summary:
 
 | Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
 | --- | --- | --- | --- |
-| Employee deactivated | None (C-05) | `process` API-EIMS-05; steps `validated`, `version-checked`, `rules-checked`, `employee-deactivated`, `account-disabled`, `committed` | EMPLOYEE `is_active`; USER_ACCOUNT `enabled`; changed_by Admin user name |
+| Employee deactivated | None (C-05) | `process` API-EIMS-05; steps `validated`, `waiting-checked`, `version-checked`, `rules-checked`, `employee-deactivated`, `account-disabled`, `committed` | EMPLOYEE `is_active`; USER_ACCOUNT `enabled`; changed_by Admin user name |
 | Refused or failed | None | Steps up to the refusal; `rolled-back` after a failed identity-provider call or commit | None |
 
 ###### 3.2.5.5.10 Scenarios
@@ -1212,10 +1235,15 @@ Only what is not already in the UX summary:
 | EIMS0050-S06 | Already inactive | Negative | BR-EIMS-07 | Inactive employee | 422 EIMS-BUS-003 | API |
 | EIMS0050-S07 | Stale version | Concurrency | FR-CMN-014 | Rate changed in another session | 409 EIMS-CON-001 | API |
 | EIMS0050-S08 | Non-Admin call | Negative | BRD §4.2 | Manager session | 403 EIMS-ACC-002 | API |
+| EIMS0050-S09 | Manager with an inactive report whose leave is waiting | Negative | BR-CMN-14, D-213 | Only report inactive, Submitted leave for the manager | 422 EIMS-BUS-008 listing the leave by employee and date; nothing changed | API, E2E |
+| EIMS0050-S10 | Waiting items in several modules | Negative | D-213 | Inactive report with a Submitted entry, a GENERATED salary record and a Submitted profile | 422 EIMS-BUS-008 with one group per module | API |
+| EIMS0050-S11 | Items decided, then deactivate | Positive | D-213 | The manager decided all waiting items | 200; Inactive | API, E2E |
+| EIMS0050-S12 | SMS not answering | Failure | D-213 | SMS down, inactive reports exist | 503 EIMS-SYS-003; employee still Active | API |
+| EIMS0050-S13 | No inactive reports | Positive | D-213 | Manager without inactive reports and without active reports | No INT-11 call; 200; Inactive | API |
 
 ##### 3.2.5.6 Notes, issues & assumptions
 
-1. Q: waiting items of an inactive report whose manager is then deactivated have no active approver – OI-P02M1-03 (§5.2).
+1. Decided (D-213; OI-P02M1-03 closed): a manager is not deactivated while an inactive report has items waiting for the manager's decision (EIMS-BUS-008); residual window in OI-P02M1-04 (§5.2).
 2. Note: the disabling and session ending are designed in PMS-HLD-Part02-M5-SUP (UM0040, AUTH0040).
 
 #### 3.2.6 EIMS0060 – Reset an employee's password (Module: EIMS, Approved)
@@ -3118,7 +3146,7 @@ The [Resolve the approver of a record] function offers two reads:
 ###### 3.2.18.5.2 Design notes
 
 1. **One rule, one place (D-138).** Every module asks EIMS; none stores an approver on a waiting item (D-123 (5)). A module lists its inbox for the caller's approvees (API-EIMS-25) and, at decision time, checks that the record's owner is still among them – so a manager change moves waiting items at once (XF-08).
-2. **Inactive manager.** An inactive employee keeps the Manager Id; `approverActive` lets a caller show that the approver is inactive. Such items are the subject of OI-P02M1-03; EIMS0180 does not re-route them.
+2. **Inactive manager.** An inactive employee keeps the Manager Id; `approverActive` lets a caller show that the approver is inactive. Such items block the manager's deactivation (EIMS0050, D-213, OI-P02M1-03 closed); EIMS0180 does not re-route them.
 3. **Fresh reads.** As EIMS0170: read on every call, no copy kept in EIMS.
 
 ###### 3.2.18.5.3 Sequence & orchestration
@@ -3543,7 +3571,7 @@ Roll-up of the per-function API tables (§3.2.n.5.5); the API id is the key. Bas
 | API-EIMS-27 | EIMS dashboard card (INT-07) | Role-shaped EIMS card | GET /dashboard-card | – | Employee, Manager, Admin | Yes (read) | EIMS0200 |
 | API-EIMS-28 | EIMS approval items (INT-07) | Waiting items, paged | GET /approval-items | page, size | Manager, Admin | Yes (read) | EIMS0200 |
 
-Calls EIMS makes: UM0010, UM0030, UM0040, UM0050 through the identity-provider admin API (INT-08, PMS-HLD-Part02-M5-SUP); AMS0120 and LMS0080 (INT-09, PMS-HLD-Part02-M2-AMS and M3-LMS). Resilience defaults (timeouts, retries, circuit breaker, idempotency): Part01 §8.5.
+Calls EIMS makes: UM0010, UM0030, UM0040, UM0050 through the identity-provider admin API (INT-08, PMS-HLD-Part02-M5-SUP); AMS0120 and LMS0080 (INT-09, PMS-HLD-Part02-M2-AMS and M3-LMS); AMS0120, LMS0080 and SMS0110 (INT-11, API-AMS-16, API-LMS-13, API-SMS-10, PMS-HLD-Part02-M2-AMS, M3-LMS and M4-SMS). Resilience defaults (timeouts, retries, circuit breaker, idempotency): Part01 §8.5.
 
 ### 4.3 Event inventory
 
@@ -3585,12 +3613,13 @@ Problem details per anchor §6.3; every VAL and BUS code names the BRD rule it e
 | EIMS-BUS-005 | 422 | Status no longer allows the action (BR-EIMS-02, 03) | Action not possible in the current status; refresh |
 | EIMS-BUS-006 | 422 | Change request without a changed value (D-72) | "No changes to submit." |
 | EIMS-BUS-007 | 422 | An open change request already exists (BR-EIMS-03) | Open-request message with a link to it |
+| EIMS-BUS-008 | 422 | Manager has decisions waiting for inactive team members, cannot be deactivated (BR-CMN-14, D-213) | "<Name> can't be deactivated yet. Decisions of former team members are still waiting: attendance <n>, leave <n>, salary <n>, profile <n>. Decide them first." with the items listed |
 | EIMS-CON-001 | 409 | Changed by someone else – version mismatch (FR-CMN-014) | Refresh message |
 | EIMS-ACC-001 | 404 | Record not found or outside the data scope – neutral (FR-UM-015, D-99) | "You don't have access to this page." |
 | EIMS-ACC-002 | 403 | Route not allowed for the role or token type (FR-UM-015) | "You don't have access to this page." |
 | EIMS-SYS-001 | 500 | Unexpected error | Generic message with "Reference: <flow reference>" |
 | EIMS-SYS-002 | 503 | Identity provider refused or unavailable – account action not done (INT-08) | "… could not be saved / deactivated / reset. Please try again." with the reference |
-| EIMS-SYS-003 | 503 | Date-of-joining check in AMS or LMS not possible (INT-09) | "Changes could not be saved. Please try again." with the reference |
+| EIMS-SYS-003 | 503 | Check in AMS, LMS or SMS not possible – date of joining (INT-09) or waiting decisions (INT-11) | "Changes could not be saved. Please try again." or "Employee could not be deactivated. Please try again." with the reference |
 
 ## 5. Appendix
 
@@ -3611,8 +3640,9 @@ Problem details per anchor §6.3; every VAL and BUS code names the BRD rule it e
 | Id | Question | Owner | Status |
 | --- | --- | --- | --- |
 | OI-P02M1-01 | After an eims database restore, user accounts may exist for Employee Ids issued after the backup point; the counter would issue those Ids again and UM0010 would take over those accounts (EIMS0020 design note 2). Restore procedure: compare identity-provider accounts with restored employees and disable or re-onboard the accounts above the restored counter before onboarding resumes | Enterprise Architect – docs/04-standards/PMS-STD-04-Database-and-Data.md (STD-DB-24), with PMS-HLD-Part02-M5-SUP | Closed (D-201); written restore runbook OI-STD-DB-01 before go-live |
-| OI-P02M1-02 | Inactive employees are read only in the admin form (D-133); the BRD (PMS-BRD-M1-EIMS §6.2, FR-EIMS-012) is silent – confirm in the BRD | HR Manager / product owner – PMS-HLD-Open-Items-Note §2, recommendation A; decision by 10 Dec 2026 | Open |
-| OI-P02M1-03 | A manager whose only reports are inactive can be deactivated (BR-CMN-14 counts active reports) while an inactive report still has items waiting for that manager's decision (BR-CMN-06); those items then have no active approver. Decide in the BRD: block the deactivation while the manager is the approver of waiting items, or let the Admin decide them | HR Manager / product owner – PMS-HLD-Open-Items-Note §3, recommendation A; decision by 10 Dec 2026 (BRD anchor BR-CMN-06, BR-CMN-14) | Open |
+| OI-P02M1-02 | Inactive employees are read only in the admin form (D-133); the BRD (PMS-BRD-M1-EIMS §6.2, FR-EIMS-012) was silent | HR Manager / product owner – PMS-HLD-Open-Items-Note §2, option A, decided 9 Dec 2026 | Closed (D-213): read only; the BRD (§6.2, FR-EIMS-012) states it |
+| OI-P02M1-03 | A manager whose only reports are inactive can be deactivated (BR-CMN-14 counts active reports) while an inactive report still has items waiting for that manager's decision (BR-CMN-06); those items then have no active approver. Decide in the BRD: block the deactivation while the manager is the approver of waiting items, or let the Admin decide them | HR Manager / product owner – PMS-HLD-Open-Items-Note §3, option A, decided 9 Dec 2026 (BRD anchor BR-CMN-06, BR-CMN-14) | Closed (D-213): deactivation refused while waiting decisions exist (EIMS-BUS-008, INT-11); the BRD (BR-CMN-14, FR-EIMS-018, INT-11) states it |
+| OI-P02M1-04 | A salary record can be generated after the deactivation check of a manager for attendance approved earlier (event delay or reconciliation) and then has no active approver (EIMS0050 note 6, SMS0110 note 5): decide at build start whether the Administrator may decide such records or the deactivation waits for a clean reconciliation | Enterprise Architect – build start | Open (Low) |
 
 ### 5.3 Items brought forward
 

@@ -17,6 +17,7 @@ Date: November 2026
 | 1.0 | 0.3 | 20-Nov-2026 | Rajesh Verma | Business open items decided (D-104): FR-AMS-003 today never missing; OI-02, OI-03, OI-04 closed in §14 and §16 |
 | 1.0 | 0.4 | 21-Nov-2026 | Rajesh Verma | UX set v1.1 approved (D-105): §4.2 note, FR-AMS-007, FR-AMS-017 references; OI-01, OI-08 closed in §16 |
 | 1.0 | 0.5 | 21-Nov-2026 | Rajesh Verma | Stakeholder review held (D-106): reviewers recorded in §1.2, verdict approved with no comments |
+| 1.0 | 0.6 | 09-Dec-2026 | Rajesh Verma | Business decisions of 9 Dec 2026 (D-213, PMS-HLD-Open-Items-Note): reopen only for an active owner (BR-CMN-15) |
 | 1.0 | 1.0 | 21-Nov-2026 | Rajesh Verma | Approved baseline v1.0 (D-107); later changes only through change requests |
 
 ### 1.2 Review and approval
@@ -150,7 +151,7 @@ A discarded entry keeps its last status and is marked inactive (Is Active = fals
 | Submitted | Approved | Approve (one or several) | Manager of the employee; Admin for the top-level employee | Not own record (BR-CMN-08); hands over to SMS (INT-01) |
 | Submitted | Rejected | Reject | As above | Remarks required (BR-CMN-03) |
 | Rejected | Submitted | Resubmit | Employee | As for submit (BR-CMN-04) |
-| Approved | Rejected | Reopen | As above | Only when the linked salary record is Disputed; remarks required; salary record voided (BR-CMN-15, INT-02) |
+| Approved | Rejected | Reopen | As above | Only when the linked salary record is Disputed and the owner is active; remarks required; salary record voided (BR-CMN-15, INT-02) |
 | Draft, Rejected | (inactive) | Discard | Employee | Confirmation required (D-77) |
 
 ## 7. Functional requirements

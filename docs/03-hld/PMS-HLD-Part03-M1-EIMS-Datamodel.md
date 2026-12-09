@@ -20,6 +20,7 @@ Date: November 2026
 | 1.0 | 0.6 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): current revisions in the reference documents |
 | 1.0 | 0.7 | 09-Dec-2026 | Rajesh Verma | Open item OI-P03M1-01 prepared for the business in PMS-HLD-Open-Items-Note §6 (recommendation A – 254 characters, decision by 10 Dec 2026); still open (D-196) |
 | 1.0 | 0.8 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209) and no foreign keys (D-201): the manager and change-request owner references are checked by the service and indexed, the two foreign-key constraints and the FK marks in the column tables and ER diagram removed; Ref values name the written standards |
+| 1.0 | 0.9 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): OI-P03M1-01 closed (email up to 254 characters); OI-P02M1-02 and 03 shown as closed |
 
 ### 1.2 Review and approval
 
@@ -50,8 +51,8 @@ Reading rules:
 | --- | --- | --- |
 | 1 | PMS-BRD-M1-EIMS v1.0 (§6 status lifecycles, §8 rules VR-EIMS-01 to 10 and BR-EIMS-01 to 10, §9.1 Employee, §9.2 Profile change request, §13 volumetrics); PMS-BRD anchor v1.0 (BR-CMN rules, §8.1 volumetrics); PMS-BRD-M5-SUP v1.0 (FR-ADM-101 to 105 audit) | Status lifecycles, data requirements, rules, volumetrics (approved baseline, D-107) |
 | 2 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.12 | Ownership (§2.2), conventions (§2.3), common columns (§2.4), common audit entry (§2.5), entity index (§3.2), cross-service data (§5), classification (§6), volumetrics (§7), schema management (§8) |
-| 3 | PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.14 | Functions EIMS0010 to EIMS0200 that use these entities; high-level ER (§3.1.3), status handling (§3.1.4), API inventory (§4.2), error catalogue (§4.5) |
-| 4 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.12 | Data architecture (§12), backups (§12), volumetrics (§17) |
+| 3 | PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.15 | Functions EIMS0010 to EIMS0200 that use these entities; high-level ER (§3.1.3), status handling (§3.1.4), API inventory (§4.2), error catalogue (§4.5) |
+| 4 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.13 | Data architecture (§12), backups (§12), volumetrics (§17) |
 | 5 | Decision log and ADRs | D-01 to D-144; ADR-001 to ADR-006 (ADR-003 identity provider holds passwords) |
 | 6 | API contract `contracts/openapi/eims-v1.yaml` (planned) | EIMS API schemas; EIMS publishes no events |
 
@@ -372,7 +373,7 @@ Kiran's own profile, as the top-level employee's, is reviewed by the Admin (BRD 
 
 | Id | Question | Owner | Status |
 | --- | --- | --- | --- |
-| OI-P03M1-01 | PMS-BRD-M1-EIMS VR-EIMS-02 gives no maximum length for the email; the design uses 254 characters (D-140). Add the length to VR-EIMS-07 or VR-EIMS-02 | HR Manager / product owner – PMS-HLD-Open-Items-Note §6, recommendation A; decision by 10 Dec 2026 | Open |
+| OI-P03M1-01 | PMS-BRD-M1-EIMS VR-EIMS-02 gives no maximum length for the email; the design uses 254 characters (D-140). Length added to VR-EIMS-02 in the BRD | HR Manager / product owner – PMS-HLD-Open-Items-Note §6, option A, decided 9 Dec 2026 | Closed (D-213): 254 characters; the BRD (VR-EIMS-02) states the length |
 
 ### 6.3 Items brought forward
 
@@ -390,4 +391,4 @@ Not in the template; records how this document settled the items handed over by 
 | (h) Audit list | Anchor §2.5 | §3.3.2 (D-143) |
 | OI-P02M1-01 Restore procedure, data side | Part02-M1 §5.2 | No column needed; counter and employees restored together (§3.3.1 note 3); procedure in docs/04-standards/PMS-STD-04-Database-and-Data.md (STD-DB-24, closed by D-201) and PMS-HLD-Part02-M5-SUP |
 | OI-P03-03 In-memory copies | Anchor §9.1 | Not an EIMS item; stays with PMS-HLD-Part02-M2-AMS |
-| OI-P02M1-02, OI-P02M1-03 | Part02-M1 §5.2 | Referenced only (no data-model effect); business decision prepared in PMS-HLD-Open-Items-Note §2, §3 |
+| OI-P02M1-02, OI-P02M1-03 | Part02-M1 §5.2 | Closed (D-213); no data-model effect |

@@ -21,14 +21,14 @@ Plan for the design artifact "API and event contracts" (PMS-HLD-Part01 §3.1 row
 | --- | --- | --- | --- |
 | 1 | `openapi/common/pms-common-v1.yaml` | Part02 anchor §6.1, §6.3 | Shared components: response envelope, paging, error object and error codes, security scheme, headers (flow reference), common parameters |
 | 2 | `openapi/eims-v1.yaml` | Part02-M1-EIMS §4.2 | API-EIMS-01 to 28 (including the operations under `/internal`) |
-| 3 | `openapi/ams-v1.yaml` | Part02-M2-AMS §4.2 | API-AMS-01 to 15 |
-| 4 | `openapi/lms-v1.yaml` | Part02-M3-LMS §4.2 | API-LMS-01 to 12 |
-| 5 | `openapi/sms-v1.yaml` | Part02-M4-SMS §4.2 | API-SMS-01 to 09 |
+| 3 | `openapi/ams-v1.yaml` | Part02-M2-AMS §4.2 | API-AMS-01 to 16 |
+| 4 | `openapi/lms-v1.yaml` | Part02-M3-LMS §4.2 | API-LMS-01 to 13 |
+| 5 | `openapi/sms-v1.yaml` | Part02-M4-SMS §4.2 | API-SMS-01 to 10 |
 | 6 | `openapi/sup-v1.yaml` | Part02-M5-SUP §4.2 | API-UM-01 to 07 and API-AUTH-01 to 06 |
 | 7 | `events/ams.attendance.approved.v1.schema.json` | Part02-M2-AMS §3.2.9, §4.3 | Event INT-01 payload and common envelope |
 | 8 | `events/ams.attendance.reopened.v1.schema.json` | Part02-M2-AMS §3.2.9, §4.3 | Event INT-02 payload and common envelope |
 
-77 operations in total (28 + 15 + 12 + 9 + 13). One OpenAPI file per module and major version (STD-API-01, STD-API-08); the common components file is referenced by the five module files.
+80 operations in total (28 + 16 + 13 + 10 + 13). One OpenAPI file per module and major version (STD-API-01, STD-API-08); the common components file is referenced by the five module files.
 
 ## 4. Method
 
@@ -44,7 +44,7 @@ Plan for the design artifact "API and event contracts" (PMS-HLD-Part01 §3.1 row
 | --- | --- | --- |
 | Lint | OpenAPI linter with the project rule set | 0 errors |
 | Schema validation | JSON schema validation of both events and of every example against its schema | 0 failures |
-| Match with the HLD | Script matching each operation to its API id, path, method and function in Part02 (as for the API inventory) | 77 of 77, no extra operation |
+| Match with the HLD | Script matching each operation to its API id, path, method and function in Part02 (as for the API inventory) | 80 of 80, no extra operation |
 | Error codes | Every error code returned by an operation exists in the Part02 error catalogue | 0 unknown |
 | Compatibility | Contract compatibility check against the previous version (STD-API-09) | Not applicable for v1; runs in the pipeline from the first change |
 

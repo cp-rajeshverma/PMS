@@ -21,6 +21,7 @@ Date: December 2026
 | 1.0 | 0.7 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): forward references to the written data-model document and current revisions |
 | 1.0 | 0.8 | 09-Dec-2026 | Rajesh Verma | Open item OI-P02M5-01 prepared for the business in PMS-HLD-Open-Items-Note §1 (recommendation A, decision by 10 Dec 2026); still open (D-196) |
 | 1.0 | 0.9 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209): OI-P02M1-01 closed (D-201, STD-DB-24); audit history extract procedure is STD-OBS-23 to 25 (D-210) |
+| 1.0 | 0.10 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): approved texts for the no-reference, too-many-requests and too-large messages; OI-P02M5-01 closed |
 
 ### 1.2 Review and approval
 
@@ -80,10 +81,10 @@ Reading rules:
 
 | # | Document | Purpose |
 | --- | --- | --- |
-| 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.12 | Integration catalogue §8.2 (rows 9, 12, 13, 14), resilience defaults §8.5, authentication and authorization §9.1 to §9.10, logging and observability §10.1 to §10.8, security guidelines and OWASP mapping §16 |
+| 1 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.13 | Integration catalogue §8.2 (rows 9, 12, 13, 14), resilience defaults §8.5, authentication and authorization §9.1 to §9.10, logging and observability §10.1 to §10.8, security guidelines and OWASP mapping §16 |
 | 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.10 | Principles and patterns catalogue; ADR register; open items OI-P01a-05 (service template), OI-P01a-07, OI-P01a-11 (reference only) |
-| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.12 | Function index §4, XF-01 and XF-09 (§5.1, §5.9), API, error, audit, activity-log and frontend conventions (§6), INT-08 row (§7.1), open item OI-P02-01 (§10.1) |
-| 4 | PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.14 | Caller of UM0010 to UM0050 inside the EIMS transaction (EIMS0020, EIMS0040 to EIMS0060; D-132 to D-134); temporary password (EIMS0030); USER_ACCOUNT audit entries; OI-P02M1-01 |
+| 3 | PMS-HLD-Part02-Functional (anchor) v1.0 rev 0.13 | Function index §4, XF-01 and XF-09 (§5.1, §5.9), API, error, audit, activity-log and frontend conventions (§6), INT-08 row (§7.1), open item OI-P02-01 (§10.1) |
+| 4 | PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.15 | Caller of UM0010 to UM0050 inside the EIMS transaction (EIMS0020, EIMS0040 to EIMS0060; D-132 to D-134); temporary password (EIMS0030); USER_ACCOUNT audit entries; OI-P02M1-01 |
 | 5 | PMS-HLD-Part02-M2-AMS v1.0 rev 0.12, M3-LMS v1.0 rev 0.8, M4-SMS v1.0 rev 0.10 | Latest depth; how every function references UM0060, UM0070 and ADM0010 to ADM0060 (step names, threat-review rows) |
 | 6 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.12 and PMS-HLD-Part03-M5-SUP-Datamodel | Identity-provider data not modelled by PMS (§2.2), user references (§2.3), common AUDIT_ENTRY (§2.5), classification (§6), retention (§7) |
 | 7 | Identity-provider realm configuration kept as code (Part01 §9.2) and API contracts `contracts/openapi/` (planned) | Configuration as code of the realm, clients, policies and login theme; module contracts |
@@ -813,7 +814,7 @@ The [Show "Reference: <flow reference>" in system error messages] function cover
 
 1. The content area, or the failing dashboard card, shows the generic system message of the screen's UX summary, the Retry button and the line "Reference: <flow reference>"; the rest of the page and the menu stay usable (FR-CMN-008).
 2. Validation (400), business-rule (422), conflict (409) and no-access (403, 404 with ACC) responses show their own messages without the reference line (anchor §6.3, §6.5); the reference is still in their bodies for support.
-3. When no response arrived at all (gateway or network unreachable), there is no reference to show: the panel shows the generic message and Retry without the reference line (open item OI-P02M5-01 on the wording).
+3. When no response arrived at all (gateway or network unreachable), there is no reference to show: the panel shows "Something went wrong. Please try again." and Retry without the reference line (D-213).
 
 ###### 3.1.5.5.2 Design notes
 
@@ -845,7 +846,7 @@ None.
 | Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
 | --- | --- | --- | --- | --- |
 | FR-ADM-114 | UI | `<MOD>-SYS-…`, GW-… (system kind) | 500, 502, 503, 504 | Screen's generic message + "Reference: <flow reference>" |
-| – no response | UI | – | – | Generic message without the reference line (OI-P02M5-01) |
+| – no response | UI | – | – | "Something went wrong. Please try again." without the reference line (D-213) |
 
 ###### 3.1.5.5.8 Security & data privacy
 
@@ -871,11 +872,11 @@ None.
 | ADM0050-S01 | Save fails | Positive | FR-ADM-114 | Save returns 503 with flowRef | Message, Retry and "Reference: 7K2M-QX9D-4TBR"; that reference finds the flow in the log store | End-to-end |
 | ADM0050-S02 | One card fails | Positive | FR-CMN-008 | SMS card returns 500 | Only that card shows the panel with its reference | UI |
 | ADM0050-S03 | Validation error | Negative | Anchor §6.3 | 400 response | Field messages, no reference line | UI |
-| ADM0050-S04 | No response | Edge | OI-P02M5-01 | Gateway unreachable | Generic message and Retry, no reference line | UI |
+| ADM0050-S04 | No response | Edge | D-213 | Gateway unreachable | Generic message and Retry, no reference line | UI |
 
 ##### 3.1.5.6 Notes, issues & assumptions
 
-1. Open item OI-P02M5-01 (§6.2): wording of the system-error message when no reference exists.
+1. Decided (D-213; OI-P02M5-01 closed): the message when no reference exists is "Something went wrong. Please try again."
 
 #### 3.1.6 ADM0060 – Log refused requests (Module: ADM, Approved)
 
@@ -2974,8 +2975,8 @@ Owned by this document: the gateway codes (anchor §6.3 row "API gateway"). Ther
 | --- | --- | --- | --- |
 | GW-ACC-001 | 401 | No session or session ended (idle, absolute, back-channel, log out) | Shell goes to sign-in: "Your session has expired. Please sign in again." (FR-CMN-016) |
 | GW-ACC-002 | 403 | CSRF token missing or invalid on POST or PUT | Generic system message with "Reference: <flow reference>" |
-| GW-ACC-003 | 429 | Rate limit reached | Wording open – OI-P02M5-01 |
-| GW-VAL-001 | 413 | Request body over 1 MB | Wording open – OI-P02M5-01 |
+| GW-ACC-003 | 429 | Rate limit reached | "Too many requests. Please wait a minute and try again." (D-213) |
+| GW-VAL-001 | 413 | Request body over 1 MB | "This is too large to send. Shorten the longer text fields and try again." (D-213) |
 | GW-SYS-001 | 503 | Module service or identity provider unavailable, or circuit open; at sign-in the unavailable page | Generic system message with the reference; sign-in: "PMS is unavailable right now. Please try again shortly." (FR-AUTH-008) |
 | GW-SYS-002 | 504 | Module service did not answer in time | Generic system message with the reference |
 
@@ -2998,7 +2999,7 @@ Owned by this document: the gateway codes (anchor §6.3 row "API gateway"). Ther
 
 | Id | Question | Owner | Status |
 | --- | --- | --- | --- |
-| OI-P02M5-01 | Message wording for cases the BRD and UX do not cover: system error when no response arrived and no reference exists (ADM0050); rate limit (GW-ACC-003); request too large (GW-VAL-001) | HR Manager / product owner – PMS-HLD-Open-Items-Note §1, recommendation A; decision by 10 Dec 2026 | Open; interim: generic system message (without the reference line when none exists) |
+| OI-P02M5-01 | Message wording for cases the BRD and UX do not cover: system error when no response arrived and no reference exists (ADM0050); rate limit (GW-ACC-003); request too large (GW-VAL-001) | HR Manager / product owner – PMS-HLD-Open-Items-Note §1, option A, decided 9 Dec 2026 | Closed (D-213): texts approved as written |
 | OI-P02M5-02 | Identity-provider extension (D-190): confirm at build start whether the selected product's standard sign-in step already meets BR-AUTH-02; and that ending sessions through the admin interface sends the back-channel logout (D-189) | Dev lead – build start | Open |
 
 ### 6.3 Requirements handed to PMS-HLD-Part03-M5-SUP-Datamodel

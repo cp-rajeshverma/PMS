@@ -17,6 +17,7 @@ Date: November 2026
 | 1.0 | 0.3 | 20-Nov-2026 | Rajesh Verma | Business open items decided (D-104): §3.2 and §13 onboarding one by one (bulk import Phase 2); §6.2, FR-EIMS-018 pending items on deactivation; §6.3, FR-EIMS-017 waiting items move to the new manager; FR-EIMS-014, VR-EIMS-05 one top-level employee; NOT-EIMS-06 temporary password by company email; OI-EIMS-01, OI-EIMS-02 closed; §14, §16, §17 |
 | 1.0 | 0.4 | 21-Nov-2026 | Rajesh Verma | UX set v1.1 approved (D-105): OI-07, OI-11 shown as closed in §16 |
 | 1.0 | 0.5 | 21-Nov-2026 | Rajesh Verma | Stakeholder review held (D-106): reviewers recorded in §1.2, verdict approved with no comments |
+| 1.0 | 0.6 | 09-Dec-2026 | Rajesh Verma | Business decisions of 9 Dec 2026 (D-213, PMS-HLD-Open-Items-Note): FR-EIMS-018, BR-CMN-14 and VR-EIMS-02 (email up to 254 characters); INT-11 added |
 | 1.0 | 1.0 | 21-Nov-2026 | Rajesh Verma | Approved baseline v1.0 (D-107); later changes only through change requests |
 
 ### 1.2 Review and approval
@@ -81,6 +82,7 @@ EIMS covers steps 1, 3 and 4 of the end-to-end process (anchor §5.1) and journe
 | Out | SMS | Current hourly wage rate | When a salary record is generated | BR-CMN-13, INT-05 |
 | Out | Shell | Profile status tile, profile to-do items, pending profiles and change requests for the inbox, Admin tiles | When the dashboard or inbox opens | §5.3 FR-CMN, INT-07 |
 | In | AMS, LMS | Whether attendance or leave exists before a proposed new date of joining | When the Admin changes the date of joining | D-71, INT-09 |
+| In | AMS, LMS, SMS | Decisions still waiting for inactive direct reports | When the Admin deactivates a manager who has inactive reports | BR-CMN-14, INT-11 |
 | Out / in | Identity provider (SUP) | User account (Employee Id as user name), role, temporary password, active / inactive | Onboarding, role change, password reset, deactivation | INT-08 |
 
 ## 4. Users and access
@@ -167,7 +169,7 @@ stateDiagram-v2
 | From | To | Action | Actor | Condition / rule |
 | --- | --- | --- | --- | --- |
 | – | Active | Create employee | Admin | – |
-| Active | Inactive | Deactivate | Admin | Confirmation required; blocked while the employee is a manager with active direct reports (BR-CMN-14); items waiting for a decision stay with the approver, other open items stay as they are (BR-CMN-06, D-104) |
+| Active | Inactive | Deactivate | Admin | Confirmation required; blocked while the employee is a manager with active direct reports, or while decisions of inactive direct reports still wait (BR-CMN-14, D-213); items waiting for a decision stay with the approver, other open items stay as they are (BR-CMN-06, D-104) |
 | Inactive | Active | – | – | Not allowed in the POC; reactivation is Future scope (D-71) |
 
 ### 6.3 Profile change request lifecycle
@@ -240,7 +242,7 @@ All requirements are priority Must and phase POC unless stated otherwise. Approv
 | FR-EIMS-015 | A change of date of joining is accepted only if no attendance or leave (other than Cancelled) lies before the new date and the employee is still at least 18 on it; otherwise the blocking records are shown. | Must | POC | D-71, INT-09 | Given attendance on 05-Nov, when the Admin sets the joining date to 10-Nov, then the change is refused and the 05-Nov attendance is named. |
 | FR-EIMS-016 | Changing a Manager's role to Employee is blocked while they have active direct reports; the message lists the reports. | Must | POC | D-71 | Given a manager with 3 active reports, when the Admin selects role Employee, then saving is refused and the 3 reports are listed. |
 | FR-EIMS-017 | After a manager change, new submissions go to the new manager (or the Admin for top-level). Items already waiting move to the new manager and are decided there; the old manager no longer sees them. | Must | POC | BR-CMN-01, D-104 | Given B's manager changes from M1 to M2, when B submits attendance afterwards, then it appears in M2's inbox. Given B's leave was waiting in M1's inbox, then after the change it is in M2's inbox and not in M1's. |
-| FR-EIMS-018 | The Admin deactivates an employee after confirmation: the employee becomes Inactive, can no longer sign in, and all records are kept; the user account is disabled and all open sessions end (FR-UM-007). Items waiting for a decision stay with the approver and can still be decided; other open items stay as they are (BR-CMN-06). Deactivation is blocked for a manager with active direct reports, listing them. | Must | POC | SCR-EIMS-02, UJ-EIMS-07, BR-CMN-06, BR-CMN-14 | Given an employee with no reports, when the Admin confirms Deactivate, then "<name> deactivated." is shown and a sign-in with the correct password shows the inactive-account message. |
+| FR-EIMS-018 | The Admin deactivates an employee after confirmation: the employee becomes Inactive, can no longer sign in, and all records are kept; the user account is disabled and all open sessions end (FR-UM-007). Items waiting for a decision stay with the approver and can still be decided; other open items stay as they are (BR-CMN-06). Deactivation is blocked for a manager with active direct reports, listing them, and while decisions of inactive direct reports still wait for the manager, listing the items (D-213). | Must | POC | SCR-EIMS-02, UJ-EIMS-07, BR-CMN-06, BR-CMN-14 | Given an employee with no reports, when the Admin confirms Deactivate, then "<name> deactivated." is shown and a sign-in with the correct password shows the inactive-account message. |
 
 **User stories**
 
@@ -302,7 +304,7 @@ All requirements are priority Must and phase POC unless stated otherwise. Approv
 | Rule id | Rule | Type (business / validation) | Applies to (screen / function) | Source (decision / UX) |
 | --- | --- | --- | --- | --- |
 | VR-EIMS-01 | The employee is at least 18 years old on the date of joining. | Validation | SCR-EIMS-03 (date of birth); SCR-EIMS-02 (date of joining change) | D-02; baseline EIMS-V1 |
-| VR-EIMS-02 | Email is in a valid format and unique across all employees, active and inactive. | Validation | SCR-EIMS-02, SCR-EIMS-03 | D-02, D-71; baseline EIMS-V2 |
+| VR-EIMS-02 | Email is in a valid format, at most 254 characters, and unique across all employees, active and inactive. | Validation | SCR-EIMS-02, SCR-EIMS-03 | D-02, D-71; baseline EIMS-V2 |
 | VR-EIMS-03 | Mobile number is exactly 10 digits; it does not have to be unique. | Validation | SCR-EIMS-03 | D-02, D-71; baseline EIMS-V3 |
 | VR-EIMS-04 | Date of joining is not later than today. | Validation | SCR-EIMS-02 | D-02, D-71; baseline EIMS-V4 |
 | VR-EIMS-05 | The manager is an active employee with the Manager role, is not the employee, and does not create a reporting loop; or "None – top-level", allowed only if no other active employee is top-level. | Validation | SCR-EIMS-02 | D-02, D-71, D-104; baseline EIMS-V5 |

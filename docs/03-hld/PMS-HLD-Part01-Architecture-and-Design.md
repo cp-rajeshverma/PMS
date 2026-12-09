@@ -23,6 +23,7 @@ Date: November 2026
 | 1.0 | 0.10 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): §3.1 checklist rows 7 to 10 status; §4.1 counts 230 / 32 / 6 / 62 after AP-CP-06, AP-DATA-09, AP-PERF-03 Deferred; §6.1 row 7 and §12 no in-memory copies (D-147) and entities per service from the Part03 anchor; §8.2 rows 6, 9 and 11 (INT-05 own rate D-174, INT-08 settled order and recovery, INT-10 caller AMS); §17 outbox, processed-event, applied-version and reconciliation rows, audit about 40,000 a month (D-194) – OI-P03-01 closed; §20.2 glossary rows HSTS, MFA, OWASP, problem details, STRIDE, WCAG; diagram text-version labels in §6 |
 | 1.0 | 0.11 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209): §3.1 row 12 and the standards row written; §4.1 counts 244 / 16 / 7 / 63 (Part01a rev 0.10); §8.5 and §16.1 point to PMS-STD-03 and PMS-STD-05; §12 no foreign keys (D-201) |
 | 1.0 | 0.12 | 09-Dec-2026 | Rajesh Verma | Eleven mind maps with text versions (D-146, D-211): §2.2 PMS at a glance, §3.1 design artifact set, §4 principles and patterns, §5.1 capability map, §5.3 domain and micro-application map, §8.1 integration landscape, §9 security and identity, §10.1 observability, §11 technology stack, §16.3 quality attributes, §20.3 future scope; standards rule count 289 (final consistency pass); §3.1 row 10 points to the contracts plan (D-212) |
+| 1.0 | 0.13 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): INT-11 (EIMS reads the decisions still waiting for inactive direct reports from AMS, LMS and SMS before a manager is deactivated) added to §8.1 and §8.2 row 15; §9 and service-call lists widened |
 
 ### 1.2 Review and approval
 
@@ -405,7 +406,7 @@ flowchart LR
 | Building block | Type (business module / supporting module / peripheral system) | Key capabilities | Integrates with |
 | --- | --- | --- | --- |
 | Shell | Supporting (common UI) | Sign-in pages, role-based layout and menu, dashboard per role, approvals inbox across modules (BRD §5.3, FR-CMN-001 to 016) | EIMS, AMS, LMS, SMS (INT-07); AUTH |
-| EIMS | Business module | Onboarding, profile and profile change request with approval, Admin-owned fields, deactivation, password reset, directory (PMS-BRD-M1-EIMS) | Shell; AMS, LMS, SMS (INT-03, INT-04, INT-05, INT-09); UM → identity provider (INT-08) |
+| EIMS | Business module | Onboarding, profile and profile change request with approval, Admin-owned fields, deactivation, password reset, directory (PMS-BRD-M1-EIMS) | Shell; AMS, LMS, SMS (INT-03, INT-04, INT-05, INT-09, INT-11); UM → identity provider (INT-08) |
 | AMS | Business module | Daily attendance entry, submit, approve / reject, reopen after a salary dispute (PMS-BRD-M2-AMS) | Shell; EIMS (INT-03, INT-04, INT-09); LMS (INT-06); SMS (INT-01, INT-02, INT-10, JOB-CMN-01) |
 | LMS | Business module | Full-day leave request, cancel, approve / reject (PMS-BRD-M3-LMS) | Shell; EIMS (INT-03, INT-04, INT-09); AMS (INT-06) |
 | SMS | Business module | Salary record generation and voiding, approval, accept / dispute, keep as is, earnings, nightly reconciliation (PMS-BRD-M4-SMS) | Shell; AMS (INT-01, INT-02, INT-10, JOB-CMN-01); EIMS (INT-03, INT-04, INT-05) |
@@ -668,7 +669,7 @@ flowchart LR
 | Edge | Application: static web, gateway, identity provider | HTTP 8080 (inside the cluster) | Frontend, API, sign-in pages | Network policy / security group: from edge only |
 | Application: gateway | Application: services, identity provider | HTTP 8080 | API routing, token exchange and refresh | Network policy: gateway → services, gateway → identity provider |
 | Application: services | Application: identity provider | HTTP 8080 | Token keys; admin API (EIMS only, INT-08) | Network policy |
-| Application: services | Application: services | HTTP 8080 | Synchronous APIs INT-03 to INT-06, INT-09, INT-10, JOB-CMN-01 query | Network policy per allowed pair |
+| Application: services | Application: services | HTTP 8080 | Synchronous APIs INT-03 to INT-06, INT-09 to INT-11, JOB-CMN-01 query | Network policy per allowed pair |
 | Application: services, identity provider | Data: database | Database protocol 5432 | Own database only (separate credentials per database) | Network policy; AWS: security group on RDS |
 | Application: AMS, SMS | Data: broker | Broker protocol 61616 | Events INT-01, INT-02 | Network policy: AMS and SMS only |
 | All zones | Operations | OTLP 4317 / 4318 | Logs, metrics, traces | Network policy: to the collector only |
@@ -804,6 +805,7 @@ mindmap
       Hourly wage rate, INT-05
       Date check, INT-06
       Records before joining date, INT-09
+      Waiting decisions of inactive reports, INT-11
       Salary status for attendance, INT-10
     Client and gateway
       Dashboard tiles composed in the client, INT-07
@@ -825,7 +827,7 @@ mindmap
 | --- | --- | --- |
 | Asynchronous events | Attendance approved, INT-01; Attendance reopened, INT-02 | §8.2 rows 1 and 2 |
 | Batch | Nightly reconciliation, JOB-CMN-01 | §8.2 row 3 |
-| Synchronous service calls | Employee details and approver, INT-03, INT-04; Hourly wage rate, INT-05; Date check, INT-06; Records before joining date, INT-09; Salary status for attendance, INT-10 | §8.2 rows 4 to 7, 10, 11 |
+| Synchronous service calls | Employee details and approver, INT-03, INT-04; Hourly wage rate, INT-05; Date check, INT-06; Records before joining date, INT-09; Salary status for attendance, INT-10; Waiting decisions of inactive reports, INT-11 | §8.2 rows 4 to 7, 10, 11, 15 |
 | Client and gateway | Dashboard tiles composed in the client, INT-07; All user actions through the gateway | §8.2 rows 8 and 12 |
 | Identity provider | Account administration, INT-08; Sign-in, refresh and logout by OIDC | §8.2 rows 9 and 13 |
 | Telemetry | Activity log, metrics and traces over OTLP | §8.2 row 14 |
@@ -837,6 +839,7 @@ flowchart LR
   EIMS -- "INT-03 employee, INT-04 approver" --> AMS & LMS & SMS
   EIMS -- "INT-05 rate" --> SMS
   AMS & LMS -- "INT-09 records before joining date" --> EIMS
+  EIMS -- "INT-11 waiting decisions" --> AMS & LMS & SMS
   AMS <-- "INT-06 date check" --> LMS
   AMS -- "INT-01 approved, INT-02 reopened (events)" --> SMS
   SMS -- "JOB-CMN-01 nightly query" --> AMS
@@ -864,6 +867,7 @@ The text version is the integration catalogue in §8.2.
 | 12 | Browser | Gateway → services | All user actions | Sync | API gateway (AP-MS-05), gateway routing (AP-CP-21) | HTTPS / REST | JSON (OpenAPI 3 contracts) | Session cookie → access token at gateway | Gateway routes by context /eims, /ams, /lms, /sms | Standard error body with the flow reference (Part02 anchor) |
 | 13 | Gateway | Identity provider | Sign-in, refresh, logout | Sync | Federated identity (AP-CP-17) | OIDC | – | Confidential client | Redirect and back-channel | Sign-in error page per FR-AUTH-008 |
 | 14 | All components | Log and monitoring | Activity log, metrics, traces | Async | Log aggregation (AP-MS-20), wire tap (AP-EIP-59) | OTLP | Structured JSON logs, metrics, spans | Cluster-internal | Collector | Collector buffers; PMS keeps running |
+| 15 | EIMS | AMS, LMS, SMS | Waiting decisions of inactive direct reports (INT-11) | Sync | As 4 | REST | JSON | Service token | EIMS calls all three in parallel before deactivating a manager (EIMS0050, XF-10) | Deactivation refused with the flow reference; nothing changes |
 
 ### 8.3 Technical integration diagram
 
@@ -896,7 +900,7 @@ flowchart LR
 | SMS subscription queue | Durable subscription (AP-EIP-54); SMS processes each event once (idempotent) |
 | Dead-letter queue | Events that still fail after the maximum redeliveries; alert to IT operations; reconciliation repairs the outcome |
 | Reconciliation job | Runs in one SMS instance under a database lock; reads approved attendance from AMS; creates, voids, logs mismatches |
-| Synchronous APIs | INT-03 to INT-06, INT-09, INT-10 between services; INT-08 to the identity provider |
+| Synchronous APIs | INT-03 to INT-06, INT-09 to INT-11 between services; INT-08 to the identity provider |
 
 ### 8.4 Protocol and pattern selection guide
 
@@ -985,7 +989,7 @@ Architecture-level design of identity, access and API security. User-facing func
 | SYS-EIMS | EIMS service client | System | Employee records it creates; user accounts through the admin API (user management only) |
 | SYS-SMS | SMS service client | System | All salary records; approved attendance through the AMS API |
 | SYS-REC | Reconciliation job (runs as the SMS service client) | System | All approved attendance and salary records |
-| SYS-AMS, SYS-LMS | AMS and LMS service clients | System | Read-only checks between services (INT-06, INT-09) |
+| SYS-AMS, SYS-LMS | AMS and LMS service clients | System | Read-only checks between services (INT-06, INT-09, INT-11) |
 
 ### 9.2 Identity provider / authorization server
 
@@ -1093,7 +1097,7 @@ A refused request returns the same neutral response whether or not the record ex
 ### 9.9 Service-to-service authentication
 
 - **On behalf of a user** (for example AMS asking EIMS for the approver, INT-04; the shell calling a module): the user's access token is relayed, so the called service applies its own role and data-scope checks.
-- **As the system** (event processing in SMS, the nightly job, EIMS → identity provider admin API, INT-09 and INT-06 checks without a user context): the calling service uses its own client-credentials token, holding only the roles its calls need.
+- **As the system** (event processing in SMS, the nightly job, EIMS → identity provider admin API, INT-09, INT-11 and INT-06 checks without a user context): the calling service uses its own client-credentials token, holding only the roles its calls need.
 - **Identity and flow propagation:** every HTTP call carries the flow reference and trace context headers (§10.5); every event carries the flow reference and the acting user (Employee Id, Admin or System) in its envelope, so audit entries record who triggered a system change (FR-ADM-102).
 - Network policies allow only the service pairs in §6.3; mutual TLS is not used in the POC.
 

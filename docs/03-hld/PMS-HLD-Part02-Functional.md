@@ -24,6 +24,7 @@ Date: November 2026
 | 1.0 | 0.10 | 05-Dec-2026 | Rajesh Verma | From PMS-HLD-Part02-M5-SUP v1.0 rev 0.5 (D-187 to D-191): §2.2 SUP document status; §4 design status and sections of UM0010 to UM0070, AUTH0010 to AUTH0060, ADM0010 to ADM0060; §6.3 API gateway error-code row (GW-ACC-001 to 003, GW-VAL-001, GW-SYS-001, 002) and note that SUP has no UM-, AUTH- or ADM- codes; §7.1 INT-08 as API-UM-01 to 07 and the gateway session endpoints API-AUTH-01 to 06; §10.1 OI-P02-01 closed |
 | 1.0 | 0.11 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): §2 intro, §2.1 and §2.2 current revisions; §4 SH0010 to SH0040 Approved; §5 XF-01 and XF-09 failure handling settled (OI-P02-01 closed, D-191) and the step tables with API ids and module sections; text-version labels under the flow diagrams; §7 and §7.1 intros complete (77 APIs); API-EIMS-26 name (D-174); §9 coverage – module sections filled, every row Designed; §10.2 OI-P01a-08 and INT-10 rows |
 | 1.0 | 0.12 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209): §2.1, §6.1, §6.2, §6.4, §6.5 and §10.1 references name the written standards; OI-P01a-07 and OI-P01a-11 closed (D-200) |
+| 1.0 | 0.13 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): INT-11 and XF-10 (§5.10) added; API-AMS-16, API-LMS-13 and API-SMS-10 (80 APIs); AMS-BUS-005 for reopen with an inactive owner; error ranges EIMS-BUS to 008, AMS-VAL to 014, LMS-VAL to 011, SMS-VAL to 005; approved message texts |
 
 ### 1.2 Review and approval
 
@@ -52,7 +53,7 @@ Reading rules:
 | --- | --- | --- |
 | 1 | PMS-BRD (anchor), PMS-BRD-M1-EIMS, M2-AMS, M3-LMS, M4-SMS, PMS-BRD-M5-SUP – v1.0, approved baseline (D-107) | Requirements: roles and data scope (anchor §4), end-to-end process, 30 journeys and shared screens (§5), cross-module rules BR-CMN (§6), integrations INT-01 to INT-10 and JOB-CMN-01 (§7), NFR-01 to NFR-09 (§8); module functional requirements, statuses and NFRs |
 | 2 | UX Journey Index v1.1 and 17 UX Summaries v1.1 (D-105); shared mockup assets `docs/01-ux/mockups/html/assets/` | Experience design, navigation map, screen states, approved visual style (D-27) |
-| 3 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.12 | Functional, integration, security and observability architecture (§5, §8, §9, §10), NFR realization (§16.3) |
+| 3 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.13 | Functional, integration, security and observability architecture (§5, §8, §9, §10), NFR realization (§16.3) |
 | 4 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.10 | Principles and patterns catalogue; ADR register ADR-001 to ADR-006; open items OI-P01a-01 to 17 |
 | 5 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.12; PMS-HLD-Part03-M1-EIMS v1.0 rev 0.6, M2-AMS rev 0.5, M3-LMS rev 0.3, M4-SMS rev 0.6, M5-SUP rev 0.3 | Data model; columns defined only in the module data-model documents |
 | 6 | API and event contracts (`contracts/openapi`, `contracts/events`) | OpenAPI 3 contracts and versioned event schemas, written before implementation (D-16, D-18) |
@@ -98,7 +99,8 @@ flowchart LR
   SH -- "API: INT-07" --> EIMS & AMS & LMS & SMS
   AMS & LMS & SMS -- "API: INT-03, INT-04" --> EIMS
   SMS -- "API: INT-05" --> EIMS
-  EIMS -- "API: INT-09" --> AMS & LMS
+  EIMS -- "API: INT-09, INT-11" --> AMS & LMS
+  EIMS -- "API: INT-11" --> SMS
   AMS <-- "API: INT-06" --> LMS
   AMS -- "Event: INT-01, INT-02" --> SMS
   SMS -- "Job: JOB-CMN-01" --> AMS
@@ -116,6 +118,7 @@ flowchart LR
 | AMS, LMS, SMS, shell | EIMS | API (INT-04) | Approver resolution: owner's manager, or the Admin for the top-level employee; no self-approval | XF-02, XF-05, XF-08 |
 | SMS | EIMS | API (INT-05) | Current hourly wage rate, copied into the salary record at generation | XF-02, XF-04 |
 | EIMS | AMS, LMS | API (INT-09) | Records before a new date of joining | XF-07 |
+| EIMS | AMS, LMS, SMS | API (INT-11) | Decisions still waiting for inactive direct reports, checked before a manager is deactivated (D-213) | XF-10 |
 | AMS | LMS | API (INT-06) | Leave on the attendance date (save and submit) | XF-06 |
 | LMS | AMS | API (INT-06) | Attendance on the leave dates (submit) | XF-06 |
 | AMS | SMS | Event (INT-01) | Attendance approved → salary record generated | XF-02 |
@@ -166,7 +169,7 @@ One function is one user action on a screen or one system process (D-122); ids `
 | AMS0090 | Publish attendance events from the outbox (INT-01, INT-02) | AMS | Backend process | – | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.9 |
 | AMS0100 | Provide approved attendance for the nightly reconciliation (FR-AMS-032; JOB-CMN-01) | AMS | API | – | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.10 |
 | AMS0110 | Check attendance on leave dates for LMS (INT-06) | AMS | API | – | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.11 |
-| AMS0120 | Check attendance before a new date of joining (INT-09) | AMS | API | – | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.12 |
+| AMS0120 | Check attendance before a new date of joining (INT-09); list waiting entries of inactive reports (INT-11) | AMS | API | – | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.12 |
 | AMS0130 | Supply AMS dashboard tiles, to-do items, missing days and inbox items (INT-07) | AMS | API | SCR-SH-03, SCR-SH-04 | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.13 |
 | LMS0010 | View my leave – tiles, list, filters, team tab entry (FR-LMS-001 to 003, 006 to 009) | LMS | Screen | SCR-LMS-01 | POC | Approved | PMS-HLD-Part02-M3-LMS §3.2.1 |
 | LMS0020 | Submit or resubmit a leave request (FR-LMS-010 to 016; INT-04, INT-06) | LMS | Screen | SCR-LMS-02 | POC | Approved | PMS-HLD-Part02-M3-LMS §3.2.2 |
@@ -175,7 +178,7 @@ One function is one user action on a screen or one system process (D-122); ids `
 | LMS0050 | Approve leave, one or several (FR-LMS-023, 025; INT-03, INT-04, INT-06) | LMS | Screen | SCR-LMS-03, SCR-SH-04 | POC | Approved | PMS-HLD-Part02-M3-LMS §3.2.5 |
 | LMS0060 | Reject leave with remarks (FR-LMS-024) | LMS | Screen | SCR-LMS-03, SCR-SH-04 | POC | Approved | PMS-HLD-Part02-M3-LMS §3.2.6 |
 | LMS0070 | Provide leave dates in a range for AMS (INT-06) | LMS | API | – | POC | Approved | PMS-HLD-Part02-M3-LMS §3.2.7 |
-| LMS0080 | Check leave before a new date of joining (INT-09) | LMS | API | – | POC | Approved | PMS-HLD-Part02-M3-LMS §3.2.8 |
+| LMS0080 | Check leave before a new date of joining (INT-09); list waiting requests of inactive reports (INT-11) | LMS | API | – | POC | Approved | PMS-HLD-Part02-M3-LMS §3.2.8 |
 | LMS0090 | Supply LMS dashboard tiles, to-do items and inbox items (INT-07) | LMS | API | SCR-SH-03, SCR-SH-04 | POC | Approved | PMS-HLD-Part02-M3-LMS §3.2.9 |
 | SMS0010 | View my salary – period, tiles, records, voided toggle, total (FR-SMS-001 to 006, 012 to 014) | SMS | Screen | SCR-SMS-01 | POC | Approved | PMS-HLD-Part02-M4-SMS §3.2.1 |
 | SMS0020 | Accept salary records, one or several (FR-SMS-007, 008, 011) | SMS | Screen | SCR-SMS-01 | POC | Approved | PMS-HLD-Part02-M4-SMS §3.2.2 |
@@ -187,7 +190,7 @@ One function is one user action on a screen or one system process (D-122); ids `
 | SMS0080 | Generate a salary record on attendance approved (FR-SMS-040, 041; INT-01, INT-05) | SMS | Backend process (event) | – | POC | Approved | PMS-HLD-Part02-M4-SMS §3.2.8 |
 | SMS0090 | Void the salary record on attendance reopened (FR-SMS-042; INT-02) | SMS | Backend process (event) | – | POC | Approved | PMS-HLD-Part02-M4-SMS §3.2.9 |
 | SMS0100 | Nightly salary reconciliation (FR-SMS-043 to 045; JOB-CMN-01) | SMS | Backend job | – | POC | Approved | PMS-HLD-Part02-M4-SMS §3.2.10 |
-| SMS0110 | Provide salary status for approved attendance (FR-SMS-046; INT-10) | SMS | API | – | POC | Approved | PMS-HLD-Part02-M4-SMS §3.2.11 |
+| SMS0110 | Provide salary status for approved attendance (FR-SMS-046; INT-10); list waiting salary records of inactive reports (INT-11) | SMS | API | – | POC | Approved | PMS-HLD-Part02-M4-SMS §3.2.11 |
 | SMS0120 | Supply SMS dashboard tiles, to-do items, inbox items and last reconciliation run (INT-07) | SMS | API | SCR-SH-03, SCR-SH-04 | POC | Approved | PMS-HLD-Part02-M4-SMS §3.2.12 |
 | UM0010 | Create the user account at onboarding (FR-UM-001, 002; INT-08) | SUP (UM) | Backend process | – | POC | Approved | PMS-HLD-Part02-M5-SUP §4.1.1 |
 | UM0020 | Set up the PMS Administrator account at installation (FR-UM-004, 005) | SUP (UM) | Configuration | – | POC | Approved | PMS-HLD-Part02-M5-SUP §4.1.2 |
@@ -226,6 +229,7 @@ One subsection per business flow that spans two or more modules (D-122). The ste
 | XF-07 | Date-of-joining change check | INT-09 | EIMS, AMS, LMS |
 | XF-08 | Manager change moving waiting items | INT-04 | EIMS, AMS, LMS, SMS, shell |
 | XF-09 | Account changes ending sessions – deactivation, password reset, role change | INT-08 | EIMS, SUP (UM, AUTH), gateway |
+| XF-10 | Waiting decisions check before a manager is deactivated | INT-11 | EIMS, AMS, LMS, SMS |
 
 ### 5.1 XF-01 – Onboarding and account creation
 
@@ -642,6 +646,51 @@ sequenceDiagram
 
 **Reconciliation:** None automatic in the POC; identity-provider security events (AUTH0060) and the activity log show every account change with its flow reference.
 
+### 5.10 XF-10 – Waiting decisions check before a manager is deactivated
+
+| Item | Detail |
+| --- | --- |
+| Business purpose | A manager is not deactivated while decisions of former team members still wait for them (BR-CMN-14, D-213) |
+| Trigger | Admin deactivates an employee who has inactive direct reports (SCR-EIMS-02) |
+| Modules involved | EIMS, AMS, LMS, SMS |
+| Requirement refs | FR-EIMS-018; BR-CMN-06, 14; INT-11; D-213 |
+| Pre-conditions / post-conditions | Pre: Admin signed in; the employee has no active direct reports. Post: the employee is deactivated only if no Submitted attendance, Submitted leave, generated or disputed salary record or pending profile change of an inactive report waits for them |
+
+```mermaid
+sequenceDiagram
+  actor AD as Admin
+  participant E as EIMS
+  participant A as AMS
+  participant L as LMS
+  participant S as SMS
+  AD->>E: Deactivate manager
+  par
+    E->>A: Waiting entries of inactive reports? (INT-11)
+  and
+    E->>L: Waiting requests of inactive reports? (INT-11)
+  and
+    E->>S: Waiting salary records of inactive reports? (INT-11)
+  end
+  A-->>E: Count and items
+  L-->>E: Count and items
+  S-->>E: Count and items
+  E-->>AD: Deactivated, or refused with the waiting items (EIMS-BUS-008)
+```
+
+**Text version of the diagram:** the step table below.
+
+| Step | Module | Function id | Interaction (sync API / event / job) | API / event | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | EIMS | EIMS0050 | Internal | Read inactive direct reports and count Submitted profile changes (PROFILE_CHANGE_REQUEST); no lock (PMS-HLD-Part02-M1-EIMS §3.2.5) | Read only, before the transaction |
+| 2 | AMS | AMS0120 | Sync API (INT-11), service token | Waiting entries – API-AMS-16 (PMS-HLD-Part02-M2-AMS §3.2.12) | Read only |
+| 3 | LMS | LMS0080 | Sync API (INT-11), service token | Waiting requests – API-LMS-13 (PMS-HLD-Part02-M3-LMS §3.2.8) | Read only |
+| 4 | SMS | SMS0110 | Sync API (INT-11), service token | Waiting salary records – API-SMS-10 (PMS-HLD-Part02-M4-SMS §3.2.11) | Read only |
+| 5 | EIMS | EIMS0050 | Internal | Deactivation transaction and UM call as in XF-09 | Local transaction and audit |
+
+**Failure handling & compensation:** Calls run in parallel, in batches of 50 employee ids. Waiting items give 422 EIMS-BUS-008 listing the items by module; a failed call gives 503 EIMS-SYS-003 with the flow reference (Part01 §8.2 row 15) and nothing changes. A decision item created after the check (for example a salary record generated by the nightly job) has no active approver: residual window OI-P02M1-04, open, Low, due at build start.
+
+**Reconciliation:** None; the Admin repeats the deactivation after the items are decided.
+
 ## 6. Common design conventions
 
 Conventions every module document applies. Values that a standard will detail refer to the planned standard; the conventions themselves are fixed here (D-124).
@@ -698,10 +747,10 @@ Every error response uses problem details (RFC 9457) with three PMS fields:
 
 | Module | Error code range / prefix | Owner |
 | --- | --- | --- |
-| EIMS | EIMS-VAL-001 to 015, EIMS-BUS-001 to 007, EIMS-CON-001, EIMS-ACC-001, 002, EIMS-SYS-001 to 003 | PMS-HLD-Part02-M1-EIMS §4.5 |
-| AMS | AMS-VAL-001 to 013, AMS-BUS-001 to 004, AMS-CON-001, AMS-ACC-001, 002, AMS-SYS-001 to 004 | PMS-HLD-Part02-M2-AMS §4.5 |
-| LMS | LMS-VAL-001 to 010, LMS-BUS-001 to 004, LMS-CON-001, LMS-ACC-001, 002, LMS-SYS-001 to 003 | PMS-HLD-Part02-M3-LMS §4.5 |
-| SMS | SMS-VAL-001 to 004, SMS-BUS-001, 002, SMS-CON-001, SMS-ACC-001, 002, SMS-SYS-001, 002 | PMS-HLD-Part02-M4-SMS §4.5 |
+| EIMS | EIMS-VAL-001 to 015, EIMS-BUS-001 to 008, EIMS-CON-001, EIMS-ACC-001, 002, EIMS-SYS-001 to 003 | PMS-HLD-Part02-M1-EIMS §4.5 |
+| AMS | AMS-VAL-001 to 014, AMS-BUS-001 to 005, AMS-CON-001, AMS-ACC-001, 002, AMS-SYS-001 to 004 | PMS-HLD-Part02-M2-AMS §4.5 |
+| LMS | LMS-VAL-001 to 011, LMS-BUS-001 to 004, LMS-CON-001, LMS-ACC-001, 002, LMS-SYS-001 to 003 | PMS-HLD-Part02-M3-LMS §4.5 |
+| SMS | SMS-VAL-001 to 005, SMS-BUS-001, 002, SMS-CON-001, SMS-ACC-001, 002, SMS-SYS-001, 002 | PMS-HLD-Part02-M4-SMS §4.5 |
 | API gateway | GW-ACC-001 (401 no or ended session), GW-ACC-002 (403 CSRF token), GW-ACC-003 (429 rate limit), GW-VAL-001 (413 payload over 1 MB), GW-SYS-001 (503 service or identity provider unavailable), GW-SYS-002 (504 timeout); SUP has no UM-, AUTH- or ADM- codes – UM failures surface as EIMS-SYS-002, AUTH messages are identity-provider page texts (D-191) | PMS-HLD-Part02-M5-SUP §5.6 |
 | Shell | SH-… (client-side errors, e.g. a card that cannot load) | This anchor §6.5 |
 
@@ -766,7 +815,7 @@ Roll-ups of the module documents, keyed by id; complete for all five module docu
 
 ### 7.1 API inventory
 
-API ids `API-<MOD>-nn` and endpoints are assigned in the module documents (§6.1); this inventory rolls up all 77 APIs – EIMS 28, AMS 15, LMS 12, SMS 9, UM 7 (identity-provider admin interface, INT-08) and AUTH 6 (gateway session endpoints).
+API ids `API-<MOD>-nn` and endpoints are assigned in the module documents (§6.1); this inventory rolls up all 80 APIs – EIMS 28, AMS 16, LMS 13, SMS 10, UM 7 (identity-provider admin interface, INT-08) and AUTH 6 (gateway session endpoints).
 
 | API id | API name | Module | Method & endpoint | Roles | Idempotent | Function |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -813,6 +862,7 @@ API ids `API-<MOD>-nn` and endpoints are assigned in the module documents (§6.1
 | API-AMS-13 | Attendance before a date of joining (INT-09) | AMS | GET /api/ams/v1/internal/employees/{employeeId}/attendance-before | Service token (EIMS) | Yes (read) | AMS0120 |
 | API-AMS-14 | AMS dashboard card (INT-07) | AMS | GET /api/ams/v1/dashboard-card | Employee, Manager, Admin | Yes (read) | AMS0130 |
 | API-AMS-15 | AMS approval items (INT-07) | AMS | GET /api/ams/v1/approval-items (paged) | Manager, Admin | Yes (read) | AMS0130 |
+| API-AMS-16 | Entries waiting for a decision (INT-11) | AMS | GET /api/ams/v1/internal/waiting-decisions | Service token (EIMS) | Yes (read) | AMS0120 |
 | API-LMS-01 | Get my leave | LMS | GET /api/lms/v1/my-leave | Employee, Manager | Yes (read) | LMS0010 |
 | API-LMS-02 | Get my leave request | LMS | GET /api/lms/v1/leave-requests/{id} | Employee, Manager | Yes (read) | LMS0020 |
 | API-LMS-03 | Submit leave request | LMS | POST /api/lms/v1/leave-requests | Employee, Manager | No (overlap rule) | LMS0020 |
@@ -825,6 +875,7 @@ API ids `API-<MOD>-nn` and endpoints are assigned in the module documents (§6.1
 | API-LMS-10 | Leave before a date of joining (INT-09) | LMS | GET /api/lms/v1/internal/employees/{employeeId}/leave-before | Service token (EIMS) | Yes (read) | LMS0080 |
 | API-LMS-11 | LMS dashboard card (INT-07) | LMS | GET /api/lms/v1/dashboard-card | Employee, Manager, Admin | Yes (read) | LMS0090 |
 | API-LMS-12 | LMS approval items (INT-07) | LMS | GET /api/lms/v1/approval-items (paged) | Manager, Admin | Yes (read) | LMS0090 |
+| API-LMS-13 | Leave waiting for a decision (INT-11) | LMS | GET /api/lms/v1/internal/waiting-decisions | Service token (EIMS) | Yes (read) | LMS0080 |
 | API-SMS-01 | Get my salary | SMS | GET /api/sms/v1/my-salary (paged) | Employee, Manager (own) | Yes (read) | SMS0010 |
 | API-SMS-02 | Accept salary records (1 to 100, one transaction each) | SMS | POST /api/sms/v1/salary-records/accept | Employee, Manager (own) | No (version check) | SMS0020 |
 | API-SMS-03 | Dispute salary record | SMS | POST /api/sms/v1/salary-records/{id}/dispute | Employee, Manager (own) | No (version check) | SMS0030 |
@@ -834,6 +885,7 @@ API ids `API-<MOD>-nn` and endpoints are assigned in the module documents (§6.1
 | API-SMS-07 | Salary status for approved attendance (INT-10): 1 to 100 attendance ids, status per id, NONE or NOT_IN_SCOPE from the SMS scope check (D-150, D-152, D-173) | SMS | GET /api/sms/v1/salary-status?attendanceIds= | Manager, Admin – user token relayed by AMS | Yes (read) | SMS0110 |
 | API-SMS-08 | SMS dashboard card with the Admin last reconciliation run (INT-07) | SMS | GET /api/sms/v1/dashboard-card | Employee, Manager, Admin | Yes (read) | SMS0120 |
 | API-SMS-09 | SMS approval items (INT-07) | SMS | GET /api/sms/v1/approval-items (paged) | Manager, Admin | Yes (read) | SMS0120 |
+| API-SMS-10 | Salary records waiting for a decision (INT-11) | SMS | GET /api/sms/v1/internal/waiting-decisions | Service token (EIMS) | Yes (read) | SMS0110 |
 | API-UM-01 | Find account by user name (INT-08) | SUP (UM) | GET /idp-admin/users?username={employeeId}&exact=true | EIMS user-management client | Yes (read) | UM0010, UM0030 to UM0050 |
 | API-UM-02 | Create account (INT-08) | SUP (UM) | POST /idp-admin/users | EIMS user-management client | Keyed by Employee Id (take-over) | UM0010 |
 | API-UM-03 | Set role (INT-08) | SUP (UM) | PUT /idp-admin/users/{accountId}/role | EIMS user-management client | Yes | UM0010, UM0050 |
@@ -1098,6 +1150,7 @@ Every functional requirement of the approved BRD set (175 FR ids) is assigned to
 | INT-08 | UM0010 to UM0050; XF-01, XF-09 | This anchor §5.1, §5.9; PMS-HLD-Part02-M5-SUP §4.1.1, §4.1.2, §4.1.3, §4.1.4, §4.1.5 | Designed; OI-P02-01 closed (D-191) |
 | INT-09 | AMS0120, LMS0080; XF-07 | This anchor §5.7; PMS-HLD-Part02-M2-AMS §3.2.12; PMS-HLD-Part02-M3-LMS §3.2.8 | Designed |
 | INT-10 | AMS0050, AMS0080, SMS0110; XF-03 | This anchor §3.2, §5.3 (caller: AMS service, D-122); PMS-HLD-Part02-M2-AMS §3.2.5, §3.2.8; PMS-HLD-Part02-M4-SMS §3.2.11 | Designed |
+| INT-11 | EIMS0050, AMS0120, LMS0080, SMS0110; XF-10 | This anchor §5.10; PMS-HLD-Part02-M1-EIMS §3.2.5; PMS-HLD-Part02-M2-AMS §3.2.12; PMS-HLD-Part02-M3-LMS §3.2.8; PMS-HLD-Part02-M4-SMS §3.2.11 | Designed (D-213) |
 | JOB-CMN-01 | SMS0100, AMS0100; XF-04 | This anchor §5.4, §7.3; PMS-HLD-Part02-M4-SMS §3.2.10; PMS-HLD-Part02-M2-AMS §3.2.10 | Designed |
 | NFR-01 to NFR-09 | §8 | This anchor §8 | Designed |
 

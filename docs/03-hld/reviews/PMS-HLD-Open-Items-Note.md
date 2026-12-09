@@ -4,7 +4,7 @@ Document ID: PMS-HLD-OIN-v1.0
 To: HR Manager (business owner, all modules); product owner
 From: Rajesh Verma (Enterprise Architect)
 Date: 9 December 2026
-Status: **For decision by 10 December 2026**, before the Stage 3 sign-off on 11 December 2026
+Status: **Decided 9 December 2026 – option A for all seven items (D-213)**; sign-off on 11 December 2026
 
 ## Purpose
 

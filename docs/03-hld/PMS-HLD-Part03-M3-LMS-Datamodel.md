@@ -17,6 +17,7 @@ Date: December 2026
 | 1.0 | 0.3 | 04-Dec-2026 | Rajesh Verma | §3.2 audit list, §4 ER diagram, §5 volumetrics, §6 sample data (submit, overlap refused, reject, fix and approve, cancel), open items (none) and items brought forward drafted; all sections reviewed (D-172) |
 | 1.0 | 0.4 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): current revisions in the reference documents; OI-P03-01 reference closed |
 | 1.0 | 0.5 | 09-Dec-2026 | Rajesh Verma | Alignment with no foreign keys (D-201): wording of the scope note; no foreign-key constraint existed in this module |
+| 1.0 | 0.6 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): reference row for OI-P02M3-01 shown as closed |
 
 ### 1.2 Review and approval
 
@@ -53,9 +54,9 @@ Reading rules:
 | --- | --- | --- |
 | 1 | PMS-BRD-M3-LMS v1.0 (§6.1 leave request lifecycle, §8 rules VR-LMS-01 to 07 and BR-LMS-01 to 09, §9.1 Leave, §13 volumetrics); PMS-BRD anchor v1.0 (BR-CMN rules, §8.1 volumetrics); PMS-BRD-M5-SUP v1.0 (FR-ADM-101 to 105 audit) | Status lifecycle, data requirements, rules, volumetrics (approved baseline, D-107) |
 | 2 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.12 | Ownership (§2.2), conventions (§2.3), common columns (§2.4), common audit entry (§2.5), entity index (§3.2), cross-service data (§5), classification (§6), volumetrics (§7), schema management (§8) |
-| 3 | PMS-HLD-Part02-M3-LMS-Functional v1.0 rev 0.10 | Functions LMS0010 to LMS0090 that use these entities; high-level ER (§3.1.3), status handling (§3.1.4), API inventory (§4.2), error catalogue (§4.5), requirements handed to this document (§5.3) |
-| 4 | PMS-HLD-Part03-M2-AMS-Datamodel v1.0 rev 0.7; PMS-HLD-Part03-M1-EIMS-Datamodel v1.0 rev 0.8 | Pattern of this document |
-| 5 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.12 | Data architecture and backups (§12), volumetrics (§17), load tests (§14) |
+| 3 | PMS-HLD-Part02-M3-LMS-Functional v1.0 rev 0.11 | Functions LMS0010 to LMS0090 that use these entities; high-level ER (§3.1.3), status handling (§3.1.4), API inventory (§4.2), error catalogue (§4.5), requirements handed to this document (§5.3) |
+| 4 | PMS-HLD-Part03-M2-AMS-Datamodel v1.0 rev 0.8; PMS-HLD-Part03-M1-EIMS-Datamodel v1.0 rev 0.9 | Pattern of this document |
+| 5 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.13 | Data architecture and backups (§12), volumetrics (§17), load tests (§14) |
 | 6 | Decision log and ADRs | D-01 to D-170; ADR-001 to ADR-006 |
 | 7 | API contract `contracts/openapi/lms-v1.yaml` (planned) | LMS API schemas |
 
@@ -241,5 +242,5 @@ Not in the template; records how this document settled the items handed over by 
 | No outbox, job lock or other system table | Anchor §2.2; PMS-HLD-Part02-M3-LMS §4.3, §4.4 | Confirmed (D-162, D-170) |
 | OI-P03-01 Part01 §12 and §17 alignment | Part03 anchor §9.1 | Closed (D-195) at the set consistency check – Part01 §12 and §17 aligned |
 | OI-P03-02 attendance times in salary records | Part03 anchor §9.1 | Not an LMS item; stays with PMS-HLD-Part03-M4-SMS |
-| OI-P02M3-01 | PMS-HLD-Part02-M3-LMS §5.2 | Reference only – product owner at the set consistency check; no data-model impact |
+| OI-P02M3-01 | PMS-HLD-Part02-M3-LMS §5.2 | Closed (D-213); no data-model impact |
 
