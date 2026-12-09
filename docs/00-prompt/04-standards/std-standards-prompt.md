@@ -4,9 +4,9 @@
 | --- | --- |
 | Document | docs/04-standards/PMS-STD-<nn>-<Area>.md, one per area (12 documents) |
 | Template | templates/04-standards/standard-template.md |
-| Used | – |
-| Outcome | – |
-| Status | Ready for the next session (draft – approve before use, D-108) |
+| Used | 9 Dec 2026 (one session; commits 0c15fb3 to 3b31758) |
+| Outcome | Template and prompt pair approved (D-197); 12 standards PMS-STD-01 to PMS-STD-12 written and approved one by one (D-198 to D-209): 286 rules, all 15 routed open items resolved (OI-P01a-01, 02, 04, 05, 07, 09 to 17, OI-P02M1-01); policy: no foreign keys (D-201, amends AP-DATA-07); HLD alignment pending (OI-STD-DB-02) |
+| Status | Done – reuse only to revise a standard; HLD alignment with the standards pending |
 
 ## Prompt
 
