@@ -1,5 +1,14 @@
 # SMD changelog
 
+## 2026-12-09 16:40 IST – refresh (12 standards, HLD alignment, Part01 mind maps)
+
+- Refreshed from commit `32949ac` (12 commits since `4cd2cef`: `0c15fb3` to `32949ac`); clean working tree.
+- **Stage 3 Solution Design In Progress, 85% → 95%**: the 12 standards (PMS-STD-01 to 12, 286 rules plus three audit-extract rules) written and approved one by one (D-197 to D-209); the HLD set aligned with them and with the no-foreign-keys policy (D-210), Part01a totals 244 Applied / 16 Partial / 7 Deferred / 63 N/A; 11 mind maps added to HLD Part01 (D-211). Step S3.4 completed; milestones M3.0r and M3.0s added.
+- Health **Green** (unchanged): no Critical or High findings open; Stage 3 within its planned dates (to 11 Dec 2026); business answers (10 Dec), stakeholder review and the gate remain.
+- Findings: 15 open items closed (OI-P01a-01, 02, 04, 05, 07, 09 to 17, OI-P02M1-01) by the standards; the standards' own open items are tracked in each standard.
+- Data: 74 artifacts (12 standards added, in review until the gate), 217 decisions / ADRs (+15), 12 HLD documents with new revisions.
+- Warnings: the cross-reference warning is settled (references refreshed across the 14 HLD documents); new note on the status of the standards.
+
 ## 2026-12-09 14:25 IST – refresh (HLD set consistency check and open-items note)
 
 - Refreshed from commit `8fc8a3c` (8 commits since `089cdfa`: `6f0038e` to `8fc8a3c`, including the previous dashboard refresh and its usage log); clean working tree.
