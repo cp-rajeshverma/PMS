@@ -1,5 +1,14 @@
 # SMD changelog
 
+## 2026-12-09 17:55 IST – refresh (business decisions on the HLD open items applied)
+
+- Refreshed from commit `b6f4f9c` (6 commits since `32949ac`: contracts plan, stakeholder review summary, D-213 and D-214); clean working tree.
+- **Stage 3 Solution Design In Progress, 95%** (unchanged): the business answers on the seven HLD open items were applied to the HLD set and the BRD (D-213): a manager is not deactivated while decisions of inactive reports wait (new integration INT-11, flow XF-10, 80 APIs), reopen refused for an inactive owner, approved message texts, email up to 254 characters; step S3.3a completed; milestones M3.0t and M3.0u added.
+- Health **Green** (unchanged): no Critical or High findings open; Stage 3 within its planned dates (to 11 Dec 2026); stakeholder review and the gate remain.
+- Findings: 10 open items closed (OI-P02M1-02, 03, 04; OI-P02M2-01, 02, 03; OI-P02M3-01; OI-P02M4-01; OI-P02M5-01; OI-P03M1-01); OI-P02M1-04 raised and closed the same day (D-214).
+- Data: 74 artifacts, 220 decisions / ADRs (+3), 57 open items / findings, 14 HLD documents with new revisions, contracts plan and review summary indexed.
+- Warnings: docs/05-contracts is not covered by the mapping (proposed line in the data-quality notes); BRD baseline label unchanged although the BRD wording was widened.
+
 ## 2026-12-09 16:40 IST – refresh (12 standards, HLD alignment, Part01 mind maps)
 
 - Refreshed from commit `32949ac` (12 commits since `4cd2cef`: `0c15fb3` to `32949ac`); clean working tree.
