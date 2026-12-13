@@ -18,7 +18,8 @@ Date: December 2026
 | 1.0 | 0.4 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): current revisions in the reference documents; §6 audit figure about 40,000 a month; OI-P03-01 reference closed |
 | 1.0 | 0.5 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209): restore reference to PMS-STD-04 (OI-P02M1-01 closed, D-201) |
 | 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
-| 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Re-baselined with the HLD set for v1.1 (D-218, pending approval): BRD reference updated to the approved baseline v1.1 (D-217); no design change |
+| 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Re-baselined with the HLD set for v1.1 (D-218): BRD reference updated to the approved baseline v1.1 (D-217); no design change |
+| 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-218); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -29,7 +30,7 @@ Date: December 2026
 | Data / DB lead | | | |
 | Security lead | | | |
 | Dev lead | | | |
-| Product owner | Rajesh Verma | – | v1.1 re-approval pending (D-218) |
+| Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.1 re-baseline signed off (D-218) |
 
 ## 2. Introduction
 

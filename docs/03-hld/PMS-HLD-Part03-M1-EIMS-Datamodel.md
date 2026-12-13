@@ -22,7 +22,8 @@ Date: December 2026
 | 1.0 | 0.8 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209) and no foreign keys (D-201): the manager and change-request owner references are checked by the service and indexed, the two foreign-key constraints and the FK marks in the column tables and ER diagram removed; Ref values name the written standards |
 | 1.0 | 0.9 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): OI-P03M1-01 closed (email up to 254 characters); OI-P02M1-02 and 03 shown as closed |
 | 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
-| 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Re-baselined with the HLD set for v1.1 (D-218, pending approval): BRD reference updated to the approved baseline v1.1 (D-217); no design change |
+| 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Re-baselined with the HLD set for v1.1 (D-218): BRD reference updated to the approved baseline v1.1 (D-217); no design change |
+| 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-218); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -32,7 +33,7 @@ Date: December 2026
 | Product owner | Rajesh Verma | 24-Nov-2026 | §1–§2 approved (D-140); §3.1 EMPLOYEE approved (D-141); §3.2 PROFILE_CHANGE_REQUEST approved (D-142); §3.3 EMPLOYEE_ID_COUNTER and audit list approved (D-143); §4–§6 approved, all sections reviewed (D-144) – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 | Data / DB lead | | | |
 | Dev lead | | | |
-| Product owner | Rajesh Verma | – | v1.1 re-approval pending (D-218) |
+| Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.1 re-baseline signed off (D-218) |
 
 ## 2. Introduction
 

@@ -27,7 +27,8 @@ Date: December 2026
 | 1.0 | 0.13 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): INT-11 and XF-10 (§5.10) added; API-AMS-16, API-LMS-13 and API-SMS-10 (80 APIs); AMS-BUS-005 for reopen with an inactive owner; error ranges EIMS-BUS to 008, AMS-VAL to 014, LMS-VAL to 011, SMS-VAL to 005; approved message texts |
 | 1.0 | 0.14 | 09-Dec-2026 | Rajesh Verma | Product owner decision of 9 Dec 2026: OI-P02M1-04 closed – the Administrator may decide a record left without an active approver, with a justification, to close the process |
 | 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
-| 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Change for v1.1 (D-218, pending approval): §9 FR-SMS-028 coverage includes the D-214 exception (EIMS0180, SMS0050, SMS0060); §2.1 BRD reference updated to v1.1 (D-217) |
+| 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Change for v1.1 (D-218): §9 FR-SMS-028 coverage includes the D-214 exception (EIMS0180, SMS0050, SMS0060); §2.1 BRD reference updated to v1.1 (D-217) |
+| 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-218); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -37,7 +38,7 @@ Date: December 2026
 | Product owner | Rajesh Verma | 23-Nov-2026 | §1–§3 approved (D-122); §4–§5 approved (D-123); §6 approved (D-124); §7–§10 approved (D-125); all sections reviewed – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 | Business analyst | | | |
 | Dev lead | | | |
-| Product owner | Rajesh Verma | – | v1.1 re-approval pending (D-218) |
+| Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.1 re-baseline signed off (D-218) |
 
 ## 2. Introduction
 

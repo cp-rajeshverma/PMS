@@ -23,7 +23,8 @@ Date: December 2026
 | 1.0 | 0.9 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209): OI-P02M1-01 closed (D-201, STD-DB-24); audit history extract procedure is STD-OBS-23 to 25 (D-210) |
 | 1.0 | 0.10 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): approved texts for the no-reference, too-many-requests and too-large messages; OI-P02M5-01 closed |
 | 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
-| 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Change for v1.1 (D-218, pending approval): ROLE-ADM and UM0060 Admin data scope include the salary exception of D-214 (BR-SMS-14), scenario UM0060-S06; §2.1 BRD reference updated to v1.1 (D-217) |
+| 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Change for v1.1 (D-218): ROLE-ADM and UM0060 Admin data scope include the salary exception of D-214 (BR-SMS-14), scenario UM0060-S06; §2.1 BRD reference updated to v1.1 (D-217) |
+| 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-218); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -34,7 +35,7 @@ Date: December 2026
 | Business analyst | | | |
 | Security lead | | | |
 | Dev lead | | | |
-| Product owner | Rajesh Verma | – | v1.1 re-approval pending (D-218) |
+| Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.1 re-baseline signed off (D-218) |
 
 ## 2. Introduction: Function design
 
