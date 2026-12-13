@@ -7,7 +7,7 @@
 | Roles | Manager (direct reports); Admin (top-level employee only, read limited to those records, D-58) |
 | User journeys | UJ-AMS-03, UJ-AMS-04, UJ-SMS-03 |
 | Mockup | `docs/01-ux/mockups/html/scr-ams-03-team-review.html` |
-| Version / status | 1.4 / Draft – approval pending (D-220); v1.3 approved (D-219) |
+| Version / status | 1.4 / Approved (D-220; v1.3 D-219) |
 | Last updated | 2026-12-13 |
 
 ## 1. Purpose

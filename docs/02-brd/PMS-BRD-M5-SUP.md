@@ -21,7 +21,7 @@ Date: December 2026
 | 1.1 | 0.1 | 09-Dec-2026 | Rajesh Verma | Aligned with the HLD (D-131, D-141): role wording in FR-UM-010 |
 | 1.1 | 0.2 | 13-Dec-2026 | Rajesh Verma | Change for baseline v1.1 (D-217): FR-UM-013 Admin data scope includes the salary exception of D-214 (BR-SMS-14); §2.2 references updated to the v1.1 set, UX v1.1 (D-105) and decisions D-01 to D-217 |
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-217); later changes only through change requests |
-| 1.1 | 1.1 | 13-Dec-2026 | Rajesh Verma | Draft, approval pending (D-220): journey id UJ-SH-06 in the §6.2 heading and the §13 traceability row (UX v1.3); reference only, no requirement change |
+| 1.1 | 1.1 | 13-Dec-2026 | Rajesh Verma | Reference update only, approved (D-220): journey id UJ-SH-06 in the §6.2 heading and the §13 traceability row (UX v1.3); reference only, no requirement change |
 
 ### 1.2 Review and approval
 

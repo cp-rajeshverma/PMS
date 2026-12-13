@@ -21,7 +21,7 @@ Date: December 2026
 | 1.1 | 0.1 | 09-Dec-2026 | Rajesh Verma | Business decisions of 9 Dec 2026 (D-213, PMS-HLD-Open-Items-Note): reopen only for an active owner (BR-CMN-15) |
 | 1.1 | 0.2 | 13-Dec-2026 | Rajesh Verma | Re-baselined with the BRD set for v1.1 (D-217): §2.2 references updated to the v1.1 set, UX v1.1 (D-105) and decisions D-01 to D-217; no requirement change |
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-217); later changes only through change requests |
-| 1.1 | 1.1 | 13-Dec-2026 | Rajesh Verma | Draft, approval pending (D-220): §5 UJ-AMS-04 screens – the reopen is done in the Reopen attendance dialog of SCR-SMS-02 or SCR-SH-04, also from SCR-AMS-03 History (UX v1.3); reference only, no requirement change |
+| 1.1 | 1.1 | 13-Dec-2026 | Rajesh Verma | Reference update only, approved (D-220): §5 UJ-AMS-04 screens – the reopen is done in the Reopen attendance dialog of SCR-SMS-02 or SCR-SH-04, also from SCR-AMS-03 History (UX v1.3); reference only, no requirement change |
 
 ### 1.2 Review and approval
 

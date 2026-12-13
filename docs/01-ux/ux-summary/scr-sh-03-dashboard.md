@@ -7,7 +7,7 @@
 | Roles | Employee / Manager / Admin (different content per role) |
 | User journeys | UJ-SH-01, UJ-SH-03; entry point to UJ-EIMS-02/04, UJ-AMS-01/02, UJ-LMS-01, UJ-SMS-02 |
 | Mockup | `docs/01-ux/mockups/html/scr-sh-03-dashboard.html` |
-| Version / status | 1.4 / Draft – approval pending (D-220); v1.3 approved (D-219) |
+| Version / status | 1.4 / Approved (D-220; v1.3 D-219) |
 | Last updated | 2026-12-13 |
 
 ## 1. Purpose

@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Version | 1.4 |
-| Status | Draft v1.4 – approval pending (D-220): UJ-AMS-04 screens and the manager's "My Team" menu label corrected; approved v1.3 (D-219): Administrator exception of D-214 shown in the journeys and mockups, journey UJ-SH-06 added, rule references aligned with the BRD baseline v1.1; v1.1 approved (D-105) – BRD open items OI-01, OI-06 to OI-11 applied; v1.0 approved (D-34) |
+| Status | Approved v1.4 (D-220): UJ-AMS-04 screens and the manager's "My Team" menu label corrected; approved v1.3 (D-219): Administrator exception of D-214 shown in the journeys and mockups, journey UJ-SH-06 added, rule references aligned with the BRD baseline v1.1; v1.1 approved (D-105) – BRD open items OI-01, OI-06 to OI-11 applied; v1.0 approved (D-34) |
 | Owner | Rajesh Verma (product owner) |
 | Inputs | BRD v1.0 baseline, decisions D-01 to D-32; v1.1: BRD set (PMS-BRD v1.0 rev 0.15) and decisions D-58 to D-104; v1.3: BRD baseline v1.1 (D-217) and decisions D-214, D-218 |
 | Last updated | 2026-12-13 |
@@ -139,5 +139,5 @@ Shell menu by role (all screens open inside the shell layout, SCR-SH-00):
 | Product owner | Rajesh Verma | 16 Nov 2026 | Approved (D-34) |
 | Product owner | Rajesh Verma | 21 Nov 2026 | Approved v1.1 (D-105) |
 | Product owner | Rajesh Verma | 13 Dec 2026 | Approved v1.3 (D-219) |
-| Product owner | Rajesh Verma | | v1.4 pending (D-220) |
+| Product owner | Rajesh Verma | 13 Dec 2026 | Approved v1.4 (D-220) |
 | Business stakeholder | | | |

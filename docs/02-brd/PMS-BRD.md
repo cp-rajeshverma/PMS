@@ -34,7 +34,7 @@ Date: December 2026
 | 1.1 | 0.2 | 13-Dec-2026 | Rajesh Verma | Change for baseline v1.1 (D-217): Administrator exception for salary records left without an active approver (D-214) in §4.2 ROLE-ADM, §4.3 note and BR-CMN-14; §2.2 and §2.3 references; §11 rule counts (BR-SMS-14, VR-SMS-05) |
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-217); later changes only through change requests |
 | 1.1 | 1.1 | 13-Dec-2026 | Rajesh Verma | Reference update only (D-219): §2.2 UX Journey Index and summaries v1.3; no requirement change |
-| 1.1 | 1.2 | 13-Dec-2026 | Rajesh Verma | Draft, approval pending (D-220): §5.2 journey UJ-SH-06 Change my password and journey count (UX v1.3); reference only, no requirement change |
+| 1.1 | 1.2 | 13-Dec-2026 | Rajesh Verma | Reference update only, approved (D-220): §5.2 journey UJ-SH-06 Change my password and journey count (UX v1.3); §2.2 UX Journey Index v1.4; no requirement change |
 
 ### 1.2 Review and approval
 
@@ -69,7 +69,7 @@ Users of the BRD set:
 
 | # | Document | Version | Use |
 | --- | --- | --- | --- |
-| 1 | UX Journey Index (`docs/01-ux/ux-journey-index.md`) | v1.3, approved (D-219; v1.1 D-105; v1.0 D-34) | Journeys, screens, navigation, status lists |
+| 1 | UX Journey Index (`docs/01-ux/ux-journey-index.md`) | v1.4, approved (D-220; v1.3 D-219; v1.1 D-105; v1.0 D-34) | Journeys, screens, navigation, status lists |
 | 2 | UX Summaries (`docs/01-ux/ux-summary/*.md`, 17 screens) | v1.1, approved (D-105) | Fields, actions, rules per screen |
 | 3 | UX mockups (`docs/01-ux/mockups/html/*.html`, 17 screens) | v1.1, approved (D-105) | Screen behaviour and layout |
 | 4 | PMS – Business Requirements Document (baseline) | v1.0 (D-09) | Input only; content redistributed into this BRD set (D-53) |
