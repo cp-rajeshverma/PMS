@@ -1,6 +1,6 @@
 # PMS – BRD-M2: Attendance Management System (AMS)
 
-Document ID: PMS-BRD-M2-AMS-v1.1
+Document ID: PMS-BRD-M2-AMS-v1.2
 Module: Attendance Management System (AMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
@@ -22,6 +22,8 @@ Date: December 2026
 | 1.1 | 0.2 | 13-Dec-2026 | Rajesh Verma | Re-baselined with the BRD set for v1.1 (D-217): §2.2 references updated to the v1.1 set, UX v1.1 (D-105) and decisions D-01 to D-217; no requirement change |
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-217); later changes only through change requests |
 | 1.1 | 1.1 | 13-Dec-2026 | Rajesh Verma | Reference update only, approved (D-220): §5 UJ-AMS-04 screens – the reopen is done in the Reopen attendance dialog of SCR-SMS-02 or SCR-SH-04, also from SCR-AMS-03 History (UX v1.3); reference only, no requirement change |
+| 1.2 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-222): INT-11 in §3.3 and §11; reopen volume in §13; §2.2 UX reference |
+| 1.2 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-222); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -34,6 +36,7 @@ Reviewer names are sample names for the POC; each review decision was confirmed 
 | Module business owner / SME | Sunil Bhatt (sample reviewer, POC – confirmed by Rajesh Verma) | 21-Nov-2026 | Reviewed – approved, no comments |
 | Module business owner / SME | Meenakshi Pillai (sample reviewer, POC – confirmed by Rajesh Verma) | 21-Nov-2026 | Reviewed – approved, no comments |
 | Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.1 re-baseline signed off (D-217) |
+| Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.2 re-baseline signed off (D-222) |
 
 ## 2. Introduction
 
@@ -48,7 +51,7 @@ Glossary, roles, the end-to-end process, cross-module rules (BR-CMN) and system-
 | # | Document | Version | Use |
 | --- | --- | --- | --- |
 | 1 | PMS-BRD (anchor) | v1.1 | Glossary, roles, end-to-end process, cross-module rules, integrations, system-wide NFRs |
-| 2 | UX Journey Index and UX Summaries SCR-AMS-01 to SCR-AMS-03 | v1.1 (D-105) | Journeys, screens, fields, actions |
+| 2 | UX Journey Index and UX Summaries SCR-AMS-01 to SCR-AMS-03 | v1.5 (D-221) | Journeys, screens, fields, actions |
 | 3 | PMS – Business Requirements Document (baseline) §7 | v1.0 (D-09) | Attendance entity, validations AMS-V1 to V5, user stories AMS-US1 to US4 |
 | 4 | Decision log | D-01 to D-217 | Approved decisions |
 
@@ -85,6 +88,7 @@ AMS covers steps 7, 8 and 12 of the end-to-end process (anchor §5.1) and journe
 | In | SMS | Salary status of approved attendance ("Salary disputed") | History and inbox views | INT-10 |
 | Out | SMS (reconciliation) | All approved attendance | Nightly, 01:00 IST | JOB-CMN-01 |
 | Out | EIMS | Whether attendance exists before a proposed new joining date | Admin changes date of joining | INT-09 |
+| Out | EIMS | Submitted attendance of a manager's inactive direct reports still waiting | Admin deactivates a manager | BR-CMN-14, INT-11 |
 | Out | Shell | Tiles, to-do items, missing days, pending approvals | Dashboard or inbox opened | §5.3, INT-07 |
 
 ## 4. Users and access
@@ -297,6 +301,7 @@ AMS has no scheduled jobs of its own. It takes part in these anchor integrations
 | INT-07 | Dashboard and approvals inbox | API | Dashboard or inbox opened | AMS → Shell | Items in §12 and NOT-AMS-01 to 05 |
 | INT-09 | Records before a new joining date | API | Admin changes date of joining | AMS → EIMS | Active attendance before the new date is reported |
 | INT-10 | Salary status for attendance | API | History and inbox views | SMS → AMS | "Salary disputed" and Reopen offered (FR-AMS-024) |
+| INT-11 | Waiting decisions of inactive direct reports | API | Admin deactivates a manager who has inactive direct reports | EIMS → AMS | Waiting Submitted attendance of the inactive reports is reported; deactivation is refused while any waits |
 
 ## 12. Reporting and dashboard
 
@@ -316,7 +321,7 @@ System-wide NFRs (anchor §8) apply; AMS has no module-specific additions. The h
 | --- | --- | --- | --- |
 | Attendance entries | About 26,400 (100 employees × 22 working days × 12) | 0 % (20 % headroom) | Daily 17:00–19:00 IST (entry); month-end catch-up |
 | Approval decisions | About 26,400 | 0 % | Daily 09:00–10:00 IST; month-end |
-| Reopens after salary dispute | Not estimated (expected rare) | – | – |
+| Reopens after salary dispute | About 250 (about 1 % of approved attendance) – planning assumption | – | – |
 
 ## 14. Assumptions, constraints and dependencies
 

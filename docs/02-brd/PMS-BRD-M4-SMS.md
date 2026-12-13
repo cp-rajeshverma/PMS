@@ -1,6 +1,6 @@
 # PMS – BRD-M4: Salary Management System (SMS)
 
-Document ID: PMS-BRD-M4-SMS-v1.1
+Document ID: PMS-BRD-M4-SMS-v1.2
 Module: Salary Management System (SMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
@@ -21,6 +21,8 @@ Date: December 2026
 | 1.1 | 0.1 | 09-Dec-2026 | Rajesh Verma | Business decisions of 9 Dec 2026 (D-213, PMS-HLD-Open-Items-Note): reopen only for an active owner (BR-CMN-15) |
 | 1.1 | 0.2 | 13-Dec-2026 | Rajesh Verma | Change for baseline v1.1 (D-217): Administrator exception for a salary record left without an active approver (D-214): BR-SMS-14, VR-SMS-05, FR-SMS-028, §4.2, §6.1, §9 intro and Remarks, §15; §2.2 references updated to the v1.1 set, UX v1.1 (D-105) and decisions D-01 to D-217 |
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-217); later changes only through change requests |
+| 1.2 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-222): Administrator exception on SCR-SH-04 (§4.2) and in NOT-SMS-01, NOT-SMS-04; INT-11 in §3.3 and §11; dispute volume in §13; §2.2 UX reference |
+| 1.2 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-222); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -33,6 +35,7 @@ Reviewer names are sample names for the POC; each review decision was confirmed 
 | Module business owner / SME | Sunil Bhatt (sample reviewer, POC – confirmed by Rajesh Verma) | 21-Nov-2026 | Reviewed – approved, no comments |
 | Module business owner / SME | Meenakshi Pillai (sample reviewer, POC – confirmed by Rajesh Verma) | 21-Nov-2026 | Reviewed – approved, no comments |
 | Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.1 re-baseline signed off (D-217) |
+| Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.2 re-baseline signed off (D-222) |
 
 ## 2. Introduction
 
@@ -48,7 +51,7 @@ Glossary (salary terms), roles, the end-to-end process, cross-module rules (BR-C
 | --- | --- | --- | --- |
 | 1 | PMS-BRD (anchor) | v1.1 | Glossary, roles, end-to-end process (steps 9–13), cross-module rules, integrations, system-wide NFRs |
 | 2 | PMS-BRD-M2-AMS | v1.1 | Attendance hand-over to salary (§3.3, §7.4), reopen after a salary dispute (§7.3) |
-| 3 | UX Journey Index and UX Summaries SCR-SMS-01, SCR-SMS-02 (salary items on SCR-SH-03, SCR-SH-04) | v1.1 (D-105) | Journeys, screens, fields, actions |
+| 3 | UX Journey Index and UX Summaries SCR-SMS-01, SCR-SMS-02 (salary items on SCR-SH-03, SCR-SH-04) | v1.5 (D-221) | Journeys, screens, fields, actions |
 | 4 | PMS – Business Requirements Document (baseline) §9 | v1.0 (D-09) | Salary entity, wage formula, rules SMS-R1 to R4, user stories SMS-US1 to US4 |
 | 5 | Decision log | D-01 to D-217 | Approved decisions |
 
@@ -86,6 +89,7 @@ SMS covers steps 9 to 13 of the end-to-end process (anchor §5.1) and journeys U
 | In | EIMS | Current hourly wage rate | When a salary record is generated | INT-05, BR-CMN-13 |
 | In | EIMS | Employee name, Manager Id, active flag; approver of the record (manager, or Admin for the top-level employee) | Approval and team views | INT-03, INT-04, BR-CMN-01, BR-CMN-08 |
 | Out | AMS, Shell | Salary status of approved attendance ("Salary disputed") so the approver can reopen | Attendance history and approvals inbox opened | INT-10 |
+| Out | EIMS | Generated or disputed salary records of a manager's inactive direct reports still waiting | Admin deactivates a manager | BR-CMN-14, INT-11 |
 | Out | Shell | Earnings this month tile, salary records to review, pending salary approvals and disputes, last reconciliation run | Dashboard or inbox opened | §5.3, FR-CMN-002, FR-CMN-007, INT-07 |
 | – | LMS | Nothing: approved leave earns no wage | – | BR-CMN-17 |
 
@@ -109,7 +113,7 @@ R = read, R/W = read and write, A = approve, — = no access.
 | --- | --- | --- | --- | --- | --- |
 | SCR-SMS-01 | My salary | R (own); accept / dispute own | R (own); accept / dispute own | — | Own |
 | SCR-SMS-02 | Team salary review (Needs action / All records, team totals) | — | R, A (direct reports; approve, keep as is, reopen) | R, A (top-level employee; records left without an active approver, BR-SMS-14) | Manager: direct reports; Admin: top-level employee and the BR-SMS-14 exception |
-| SCR-SH-04 | Approvals inbox – salary items | — | A (direct reports) | A (top-level employee) | As SCR-SMS-02 |
+| SCR-SH-04 | Approvals inbox – salary items | — | A (direct reports) | A (top-level employee; records left without an active approver, BR-SMS-14) | As SCR-SMS-02 |
 | SCR-SH-03 | Dashboard – salary tile and to-do items | R (own) | R (own; approval counts) | R (last reconciliation run) | Own; Admin: system tile only |
 
 A manager never sees their own salary records in SCR-SMS-02 or the approvals inbox (BR-CMN-08). The Admin's access to SCR-SMS-02 for the top-level employee and the other SMS UX updates are in the UX set v1.1 (OI-01, OI-10 closed, D-105).
@@ -298,10 +302,10 @@ All notifications are in-app (anchor C-05): dashboard, approvals inbox and scree
 
 | Id | Event / trigger | Recipient(s) | Channel (in-app / email) | Timing | Message summary |
 | --- | --- | --- | --- | --- | --- |
-| NOT-SMS-01 | Salary record generated | Approver (manager; Admin for the top-level employee) | In-app: approvals inbox (Salary tab), Approvals count, dashboard approval card, Needs action on SCR-SMS-02 | Immediately (within 1 minute of attendance approval, NFR-01) | New "Salary" item with employee, date, hours and amount |
+| NOT-SMS-01 | Salary record generated | Approver (manager; Admin for the top-level employee; Admin for a record left without an active approver, BR-SMS-14) | In-app: approvals inbox (Salary tab), Approvals count, dashboard approval card, Needs action on SCR-SMS-02 | Immediately (within 1 minute of attendance approval, NFR-01) | New "Salary" item with employee, date, hours and amount |
 | NOT-SMS-02 | Salary record approved by the approver | Employee | In-app: dashboard "Things to do" (salary records to review); To review tile on My salary | Immediately | "<n> salary record(s) to review" with the amount |
 | NOT-SMS-03 | Record still waiting for acceptance | Employee | In-app: dashboard "Things to do" and To review tile (FR-SMS-012) | Each time the dashboard or My salary opens, until accepted or disputed | Count and amount of records to accept or dispute |
-| NOT-SMS-04 | Salary record disputed | Approver | In-app: approvals inbox item with the employee's remark, Approvals count, dashboard approval card; disputes listed first in Needs action | Immediately | "Disputed" item with employee, date, amount and remark |
+| NOT-SMS-04 | Salary record disputed | Approver (the Admin for a record left without an active approver, BR-SMS-14) | In-app: approvals inbox item with the employee's remark, Approvals count, dashboard approval card; disputes listed first in Needs action | Immediately | "Disputed" item with employee, date, amount and remark |
 | NOT-SMS-05 | Dispute closed with Keep as is | Employee | In-app: record back in To review with the approver's explanation; dashboard "Things to do" | Immediately | "Dispute closed" with the approver's explanation; accept or dispute again |
 | NOT-SMS-06 | Salary record voided (attendance reopened, or by reconciliation) | Employee; approver | In-app: record shown as Voided with the reason when "Show voided" is on; removed from Needs action. The reopened attendance itself is notified by NOT-AMS-04 | Immediately (reconciliation: after the 01:00 IST run) | Status Voided with the void reason |
 | NOT-SMS-07 | Reconciliation run finished | Admin | In-app: last reconciliation run tile on the Admin dashboard (FR-CMN-007, FR-SMS-045) | After each run at 01:00 IST | Run time, result, records created and voided, mismatches logged |
@@ -319,6 +323,7 @@ SMS runs the cross-module job JOB-CMN-01 and takes part in these anchor integrat
 | INT-05 | Hourly wage rate | API | Salary record generation | EIMS → SMS | Current rate copied into the record (BR-SMS-02) |
 | INT-07 | Dashboard and approvals inbox | API | Dashboard or inbox opened | SMS → Shell | Items in §12; NOT-SMS-01 to 07 |
 | INT-10 | Salary status for attendance | API | Attendance history or approvals inbox opened | SMS → AMS, Shell | "Salary disputed" and Reopen offered (FR-SMS-046) |
+| INT-11 | Waiting decisions of inactive direct reports | API | Admin deactivates a manager who has inactive direct reports | EIMS → SMS | Waiting Generated or Disputed records of the inactive reports are reported; deactivation is refused while any waits |
 
 ## 12. Reporting and dashboard
 
@@ -340,7 +345,7 @@ System-wide NFRs (anchor §8) apply; SMS has no module-specific additions. Gener
 | --- | --- | --- | --- |
 | Salary records generated | About 26,400 (one per approved attendance, anchor §8.1), plus regenerated records after reopens | 0 % (20 % headroom) | Anchor daily peaks; month-end approval catch-up |
 | Salary approvals and acceptances | About 26,400 each (often several at once) | 0 % | Month-end |
-| Disputes, Keep as is, voids | Not estimated (expected rare) | – | – |
+| Disputes, Keep as is, voids | About 500 disputes (about 2 % of salary records); about half closed with Keep as is, half voided after a reopen – planning assumption | – | – |
 | Reconciliation runs | 365 (one per night) | 0 % | Daily 01:00 IST |
 
 ## 14. Assumptions, constraints and dependencies

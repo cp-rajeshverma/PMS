@@ -1,6 +1,6 @@
 # PMS – BRD-M1: Employee Information Management System (EIMS)
 
-Document ID: PMS-BRD-M1-EIMS-v1.1
+Document ID: PMS-BRD-M1-EIMS-v1.2
 Module: Employee Information Management System (EIMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
@@ -22,6 +22,8 @@ Date: December 2026
 | 1.1 | 0.2 | 09-Dec-2026 | Rajesh Verma | Aligned with the HLD (D-131, D-141): role wording in BR-EIMS-09 and §9.1 |
 | 1.1 | 0.3 | 13-Dec-2026 | Rajesh Verma | Re-baselined with the BRD set for v1.1 (D-217): §2.2 references updated to the v1.1 set, UX v1.1 (D-105) and decisions D-01 to D-217; no requirement change |
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-217); later changes only through change requests |
+| 1.2 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-222): INT-11 in §11; manager-change hand-over in §3.3; RPT-EIMS-04; NFR-EIMS-02 measure; FR-EIMS-018 confirmation; volumes in §13; §2.2 UX reference |
+| 1.2 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-222); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -34,6 +36,7 @@ Reviewer names are sample names for the POC; each review decision was confirmed 
 | Module business owner / SME | Sunil Bhatt (sample reviewer, POC – confirmed by Rajesh Verma) | 21-Nov-2026 | Reviewed – approved, no comments |
 | Module business owner / SME | Meenakshi Pillai (sample reviewer, POC – confirmed by Rajesh Verma) | 21-Nov-2026 | Reviewed – approved, no comments |
 | Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.1 re-baseline signed off (D-217) |
+| Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.2 re-baseline signed off (D-222) |
 
 ## 2. Introduction
 
@@ -48,7 +51,7 @@ Glossary, roles, the end-to-end process, cross-module rules (BR-CMN) and system-
 | # | Document | Version | Use |
 | --- | --- | --- | --- |
 | 1 | PMS-BRD (anchor) | v1.1 | Glossary, roles, end-to-end process, cross-module rules, integrations, system-wide NFRs |
-| 2 | UX Journey Index and UX Summaries SCR-EIMS-01 to SCR-EIMS-04 | v1.1 (D-105) | Journeys, screens, fields, actions |
+| 2 | UX Journey Index and UX Summaries SCR-EIMS-01 to SCR-EIMS-04 | v1.5 (D-221) | Journeys, screens, fields, actions |
 | 3 | PMS – Business Requirements Document (baseline) §6 | v1.0 (D-09) | Employee entity, validations EIMS-V1 to V6, user stories EIMS-US1 to US6 |
 | 4 | Decision log | D-01 to D-217 | Approved decisions |
 
@@ -83,6 +86,7 @@ EIMS covers steps 1, 3 and 4 of the end-to-end process (anchor §5.1) and journe
 | --- | --- | --- | --- | --- |
 | Out | AMS, LMS | Profile status (approved or not), date of joining, active flag, Manager Id | When attendance or leave is entered, submitted or approved | BR-CMN-09, BR-CMN-11, INT-03 |
 | Out | AMS, LMS, SMS, Shell | Approver of each record: manager, or Admin for the top-level employee | On submit and in approval views | BR-CMN-01, BR-CMN-08, INT-04 |
+| Out | AMS, LMS, SMS, Shell | Items already waiting move to the new manager (or to the Admin for the top-level employee); the old manager no longer sees them | When the Admin changes an employee's manager | BR-CMN-01, FR-EIMS-017, INT-04 |
 | Out | SMS | Current hourly wage rate | When a salary record is generated | BR-CMN-13, INT-05 |
 | Out | Shell | Profile status tile, profile to-do items, pending profiles and change requests for the inbox, Admin tiles | When the dashboard or inbox opens | §5.3 FR-CMN, INT-07 |
 | In | AMS, LMS | Whether attendance or leave exists before a proposed new date of joining | When the Admin changes the date of joining | D-71, INT-09 |
@@ -246,7 +250,7 @@ All requirements are priority Must and phase POC unless stated otherwise. Approv
 | FR-EIMS-015 | A change of date of joining is accepted only if no attendance or leave (other than Cancelled) lies before the new date and the employee is still at least 18 on it; otherwise the blocking records are shown. | Must | POC | D-71, INT-09 | Given attendance on 05-Nov, when the Admin sets the joining date to 10-Nov, then the change is refused and the 05-Nov attendance is named. |
 | FR-EIMS-016 | Changing a Manager's role to Employee is blocked while they have active direct reports; the message lists the reports. | Must | POC | D-71 | Given a manager with 3 active reports, when the Admin selects role Employee, then saving is refused and the 3 reports are listed. |
 | FR-EIMS-017 | After a manager change, new submissions go to the new manager (or the Admin for top-level). Items already waiting move to the new manager and are decided there; the old manager no longer sees them. | Must | POC | BR-CMN-01, D-104 | Given B's manager changes from M1 to M2, when B submits attendance afterwards, then it appears in M2's inbox. Given B's leave was waiting in M1's inbox, then after the change it is in M2's inbox and not in M1's. |
-| FR-EIMS-018 | The Admin deactivates an employee after confirmation: the employee becomes Inactive, can no longer sign in, and all records are kept; the user account is disabled and all open sessions end (FR-UM-007). Items waiting for a decision stay with the approver and can still be decided; other open items stay as they are (BR-CMN-06). Deactivation is blocked for a manager with active direct reports, listing them, and while decisions of inactive direct reports still wait for the manager, listing the items (D-213). | Must | POC | SCR-EIMS-02, UJ-EIMS-07, BR-CMN-06, BR-CMN-14 | Given an employee with no reports, when the Admin confirms Deactivate, then "<name> deactivated." is shown and a sign-in with the correct password shows the inactive-account message. |
+| FR-EIMS-018 | The Admin deactivates an employee after confirmation: the employee becomes Inactive, can no longer sign in, and all records are kept; the user account is disabled and all open sessions end (FR-UM-007). Items waiting for a decision stay with the approver and can still be decided; other open items stay as they are (BR-CMN-06). Deactivation is blocked for a manager with active direct reports, listing them, and while decisions of inactive direct reports still wait for the manager, listing the items (D-213). The confirmation reminds the Admin that the employee can no longer enter attendance after deactivation. | Must | POC | SCR-EIMS-02, UJ-EIMS-07, BR-CMN-06, BR-CMN-14 | Given an employee with no reports, when the Admin confirms Deactivate, then "<name> deactivated." is shown and a sign-in with the correct password shows the inactive-account message. |
 
 **User stories**
 
@@ -406,6 +410,7 @@ EIMS has no scheduled jobs. It takes part in these anchor integrations (anchor �
 | INT-07 | Dashboard and approvals inbox | API | Dashboard or inbox opened | EIMS → Shell | Items in §12 and NOT-EIMS-01 to 05 |
 | INT-08 | Identity provider | External system | Create, role change, password reset, deactivation | EIMS ↔ identity provider | Account with Employee Id as user name, role, temporary password; sign-in disabled and sessions ended when inactive; a reset clears a lock and ends all sessions (FR-UM-006, FR-UM-007) |
 | INT-09 | Records before a new joining date | API | Admin changes date of joining | AMS, LMS → EIMS | Change refused when attendance or leave (other than Cancelled) lies before the new date (BR-EIMS-05) |
+| INT-11 | Waiting decisions of inactive direct reports | API | Admin deactivates a manager who has inactive direct reports | EIMS → AMS, LMS, SMS | Deactivation refused while Submitted attendance, Submitted leave or generated or disputed salary records of the inactive reports wait (BR-CMN-14, FR-EIMS-018) |
 
 ## 12. Reporting and dashboard
 
@@ -416,7 +421,7 @@ Items EIMS supplies to the shared dashboard and inbox (anchor §5.3) and to its 
 | RPT-EIMS-01 | Profile status tile | Employee, Manager | Own profile status; open change request status, if any | – |
 | RPT-EIMS-02 | "Things to do" items | Employee, Manager | Profile or change request rejected – fix; profile not yet submitted | – |
 | RPT-EIMS-03 | Waiting for your approval – Profiles | Manager, Admin | Count of submitted profiles and change requests to decide | – |
-| RPT-EIMS-04 | Admin tiles | Admin | Active employees; profiles not yet approved; items waiting for the Admin (top-level employee) | – |
+| RPT-EIMS-04 | Admin tiles | Admin | Active employees; profiles not yet approved; items waiting for the Admin (top-level employee; salary records left without an active approver, BR-SMS-14) | – |
 | RPT-EIMS-05 | Recently onboarded employees | Admin | Latest created employees with Employee Id, name, date of joining and profile status | – |
 | RPT-EIMS-06 | Employee directory | Admin (all), Manager (direct reports) | As FR-EIMS-001 to 004 | Search (name, Employee Id, email), profile status, show inactive |
 
@@ -427,14 +432,14 @@ System-wide NFRs (anchor §8) apply; module-specific additions:
 | NFR id | Category | Requirement | Measure / target |
 | --- | --- | --- | --- |
 | NFR-EIMS-01 | Security / privacy | Sensitive employee attributes (§9) are shown only within the role's data scope and never appear in logs, error messages or test data in readable form. | 0 sensitive values found in log and test-data review (D-71) |
-| NFR-EIMS-02 | Security | A temporary password is visible only once, to the Admin, at creation or reset; it cannot be displayed again. | Verified in security testing (FR-EIMS-005, FR-EIMS-041) |
+| NFR-EIMS-02 | Security | A temporary password is visible only once, to the Admin, at creation or reset; it cannot be displayed again. | 0 cases in security testing where a temporary password can be displayed or retrieved again after the one-time panel is closed (FR-EIMS-005, FR-EIMS-041) |
 
 | Volume type | Year 1 | Growth % per year | Peak |
 | --- | --- | --- | --- |
 | Employees (records) | About 100 | 0 % (20 % headroom) | All employees onboarded one by one at go-live; bulk import Phase 2 (D-104) |
 | Profile approvals | About 100 | 0 % | Go-live weeks |
 | Profile change requests | About 50 | 0 % | – |
-| Admin changes (role, manager, rate, joining date) and deactivations | Not estimated | – | – |
+| Admin changes (role, manager, rate, joining date) and deactivations | About 100 a year (rate changes, manager changes and leavers) – planning assumption | – | – |
 
 ## 14. Assumptions, constraints and dependencies
 

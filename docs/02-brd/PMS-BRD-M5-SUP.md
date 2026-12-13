@@ -1,6 +1,6 @@
 # PMS – BRD-M5: Supporting Functions (SUP)
 
-Document ID: PMS-BRD-M5-SUP-v1.1
+Document ID: PMS-BRD-M5-SUP-v1.2
 Module: Supporting functions – user management (UM) and authentication and authorization (AUTH); administration and master data (ADM), notifications (NM) and document management (DM) on a need basis
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
@@ -22,6 +22,8 @@ Date: December 2026
 | 1.1 | 0.2 | 13-Dec-2026 | Rajesh Verma | Change for baseline v1.1 (D-217): FR-UM-013 Admin data scope includes the salary exception of D-214 (BR-SMS-14); §2.2 references updated to the v1.1 set, UX v1.1 (D-105) and decisions D-01 to D-217 |
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-217); later changes only through change requests |
 | 1.1 | 1.1 | 13-Dec-2026 | Rajesh Verma | Reference update only, approved (D-220): journey id UJ-SH-06 in the §6.2 heading and the §13 traceability row (UX v1.3); reference only, no requirement change |
+| 1.2 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-222): new §3.4 assumptions, constraints, dependencies; new §5.3 user-account lifecycle; shell screen access table in §5.2; NFR-SUP-03 measure; volumes in §12; §2.2 UX reference |
+| 1.2 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-222); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -35,6 +37,7 @@ Reviewer names are sample names for the POC; each review decision was confirmed 
 | Module business owner / SME | Meenakshi Pillai (sample reviewer, POC – confirmed by Rajesh Verma) | 21-Nov-2026 | Reviewed – approved, no comments |
 | Security / IT owner | Arvind Kulkarni (sample reviewer, POC – confirmed by Rajesh Verma) | 21-Nov-2026 | Reviewed – approved, no comments |
 | Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.1 re-baseline signed off (D-217) |
+| Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.2 re-baseline signed off (D-222) |
 
 ## 2. Introduction
 
@@ -56,7 +59,7 @@ The Admin screens that drive user management – onboarding, role, deactivation 
 | 1 | PMS-BRD (anchor) | v1.1 | Glossary, scope (§3.3), roles and role catalogue (§4.2), role × module access (§4.3), end-to-end step 2 (§5.1), journeys UJ-SH-01, 02, 05 (§5.2), FR-CMN-015, 016 (§5.3), BR-CMN-01, 06, 08, 19, INT-08, NFR-03 to NFR-05, NFR-09, C-05, C-06, DEP-01, R-04 |
 | 2 | PMS-BRD-M1-EIMS | v1.1 | Admin screens that drive user management: FR-EIMS-005, 010, 012, 016, 018, 040, 041; hand-over to the identity provider (§3.3, INT-08) |
 | 3 | PMS-BRD-M2-AMS, PMS-BRD-M3-LMS, PMS-BRD-M4-SMS | v1.1 | Consumers of sign-in, roles and data scope |
-| 4 | UX Journey Index (navigation map, user menu) and UX Summaries SCR-SH-00, SCR-SH-01, SCR-SH-02, SCR-EIMS-01, SCR-EIMS-02, with their mockups | v1.1 (D-105) | Journeys, screens, fields, messages |
+| 4 | UX Journey Index (navigation map, user menu) and UX Summaries SCR-SH-00, SCR-SH-01, SCR-SH-02, SCR-EIMS-01, SCR-EIMS-02, with their mockups | v1.5 (D-221) | Journeys, screens, fields, messages |
 | 5 | PMS – Business Requirements Document (baseline) §4 | v1.0 (D-09) | Roles, permissions matrix, login (Employee Id and password, no single sign-on, no self-registration) |
 | 6 | Decision log | D-01 to D-217 | Approved decisions, in particular D-01, D-07, D-24, D-26, D-28, D-29, D-57, D-58, D-63, D-71, D-97 to D-101 |
 
@@ -113,6 +116,19 @@ Terms already in the anchor glossary (Employee Id, Admin, temporary password, so
 | Out | Shell | Session ended (log out, idle timeout, deactivation, password reset) | When it happens | FR-CMN-016 |
 | In | Shell, EIMS, AMS, LMS, SMS, identity provider | Activities and events of each use case, in sequence and linked to their flow | As each step happens | §8, D-98 |
 
+### 3.4 Assumptions, constraints and dependencies
+
+| Type | Id | Statement |
+| --- | --- | --- |
+| Assumption | A-SUP-01 | The identity provider can enforce the password policy, the 15-minute lock after 5 failed sign-ins, the 30-minute idle timeout and the ending of all of a user's sessions (FR-AUTH-005, 012, 020, 022; D-26, D-97). |
+| Assumption | A-SUP-02 | IT operations reset the PMS Administrator password outside PMS and extract audit and activity log entries on request (FR-UM-005, FR-ADM-105, FR-ADM-116). |
+| Constraint | C-SUP-01 | One PMS Administrator account; no Admin configuration screen in the POC (D-24, D-97, §4). |
+| Constraint | C-SUP-02 | No email or SMS; a temporary password leaves PMS only through the Admin, by company email (anchor C-05, D-104). |
+| Constraint | C-SUP-03 | Requirements are technology-neutral; the identity provider product is chosen in PMS-HLD-Part01-Architecture-and-Design §9. |
+| Dependency | DEP-SUP-01 | An identity provider is available in Development, QA and Production (anchor DEP-01, DEP-04, INT-08). |
+| Dependency | DEP-SUP-02 | The EIMS Admin screens SCR-EIMS-01 and SCR-EIMS-02 provide the user interface for user management (PMS-BRD-M1-EIMS §7.1, §7.2, §7.5). |
+| Dependency | DEP-SUP-03 | Every module writes audit and activity log entries with the flow reference (FR-ADM-101, FR-ADM-111, FR-ADM-113). |
+
 ## 4. Admin functions and master data
 
 Need-basis result: **Phase 2 (D-57) – no POC requirements in this section.** The Admin's employee master data work (onboarding, Admin-owned fields, deactivation, password reset) is in PMS-BRD-M1-EIMS. No business value is changeable by the Admin in the POC: each is fixed by an approved decision and changes only through a release or a deployment setting (OI-05 closed, D-97). An Admin configuration screen is Phase 2.
@@ -163,6 +179,12 @@ User accounts are held in the identity provider (anchor DEP-01, INT-08). The Adm
 | FR-UM-014 | A manager's data scope follows the current Manager Id: after the Admin changes an employee's manager, the new manager sees and approves that employee's new items from then on, and the old manager no longer sees the employee. Items already waiting move to the new manager (D-104). | Must | POC | BR-CMN-01, FR-EIMS-017, D-104 | Given B's manager changes from M1 to M2, when M1 opens My Team, then B is not listed; when M2 opens it, B is listed. |
 | FR-UM-015 | A request outside the user's role or data scope (for example a saved link to another employee's record or to an Admin page) opens a neutral page "You don't have access to this page." with a link to Home. No data of the record is shown, and the message does not reveal whether the record exists. The attempt is written to the activity log (§8). | Must | POC | D-99 | Given an Employee opens a link to SCR-EIMS-02, then "You don't have access to this page." is shown with a link to Home and no employee data. |
 
+| Screen id | Screen | Not signed in | Employee | Manager | Admin |
+| --- | --- | --- | --- | --- | --- |
+| SCR-SH-01 | Sign in | Use | Use when signed out | Use when signed out | Use when signed out |
+| SCR-SH-02 | Set / change password | — | R/W own password: set after a temporary-password sign-in (FR-AUTH-006); change from the user menu (FR-AUTH-011) | As Employee | As Employee |
+| SCR-SH-00 | Shell layout (header, menu, user menu) | — | R: own header; menu by role (FR-UM-012) | As Employee, plus Approvals and Team items | R: "PMS Administrator" header (FR-AUTH-024); Home, Approvals, Employees |
+
 **User stories**
 
 | Id | As a | I want to | So that |
@@ -170,6 +192,44 @@ User accounts are held in the identity provider (anchor DEP-01, INT-08). The Adm
 | US-UM-01 | Employee or Manager | see only the menu items and records my role and data scope allow | I find my work quickly and nobody sees data they should not |
 | US-UM-02 | PMS Administrator | have a user account created and disabled together with the employee, and reset a forgotten or locked password | employees can sign in from day one and leavers cannot |
 | US-UM-03 | HR Manager | have every request checked against the user's role and data scope | personal data is seen only by the employee, their manager and the Admin (R-04) |
+
+### 5.3 User account lifecycle
+
+```mermaid
+stateDiagram-v2
+    state "Enabled – temporary password" as TEMP
+    state "Enabled – own password" as ACTIVE
+    state "Locked" as LOCKED
+    state "Disabled" as DISABLED
+    [*] --> TEMP : Admin onboards employee / PMS installed
+    TEMP --> ACTIVE : User sets password
+    ACTIVE --> TEMP : Admin resets password
+    TEMP --> LOCKED : 5th failed sign-in in a row
+    ACTIVE --> LOCKED : 5th failed sign-in in a row
+    LOCKED --> TEMP : 15 minutes pass (was temporary) / Admin resets password
+    LOCKED --> ACTIVE : 15 minutes pass (was own password)
+    TEMP --> DISABLED : Admin deactivates employee
+    ACTIVE --> DISABLED : Admin deactivates employee
+    LOCKED --> DISABLED : Admin deactivates employee
+```
+
+| Status code | Status | Business meaning | Set by |
+| --- | --- | --- | --- |
+| TEMP | Enabled – temporary password | Can sign in only to set an own password (FR-AUTH-006) | System at onboarding, installation or Admin reset |
+| ACTIVE | Enabled – own password | Normal use | User (set password) |
+| LOCKED | Locked | Sign-in refused for 15 minutes, even with the correct password (FR-AUTH-005) | System after 5 failed sign-ins in a row |
+| DISABLED | Disabled | Cannot sign in; kept, never removed (FR-UM-003) | Admin (deactivate) |
+
+| From | To | Action | Actor | Rule |
+| --- | --- | --- | --- | --- |
+| – | Enabled – temporary password | Onboard employee; install PMS (Admin account) | Admin; installation | FR-UM-001, FR-UM-004 |
+| Enabled – temporary password | Enabled – own password | Set password | User | FR-AUTH-010, VR-AUTH-01 |
+| Enabled – own password | Enabled – temporary password | Reset password | Admin | FR-UM-006; all sessions end |
+| Enabled (either) | Locked | 5th failed sign-in in a row | System | FR-AUTH-005, BR-AUTH-01 |
+| Locked | Previous enabled status | 15 minutes pass | System | FR-AUTH-005 |
+| Locked | Enabled – temporary password | Reset password | Admin | FR-UM-006 |
+| Enabled (either), Locked | Disabled | Deactivate employee | Admin | FR-UM-007; never for the Admin account (FR-UM-005) |
+| Disabled | – | Reactivation | – | Not in the POC (BR-EIMS-07) |
 
 ## 6. Authentication and session
 
@@ -343,7 +403,7 @@ System-wide NFRs are in the anchor §8 and apply in full: NFR-01 (sign-in and pa
 | --- | --- | --- | --- |
 | NFR-SUP-01 | Security | Passwords and temporary passwords are never stored, shown, logged or sent in readable form; a temporary password is visible only once, to the Admin (FR-AUTH-014, NFR-EIMS-02). | 0 readable passwords found in security testing and log review |
 | NFR-SUP-02 | Security | Every role × screen and role × action combination is checked against the role and data scope, including direct links to screens and records outside the scope (FR-UM-013, FR-UM-015). | 0 access-control defects in security testing (anchor NFR-03); every screen tested by direct link for each role |
-| NFR-SUP-03 | Security | Sign-in messages do not reveal whether an Employee Id exists, and the lock applies as in BR-AUTH-01. | Verified in security testing for unknown, active, inactive and locked accounts |
+| NFR-SUP-03 | Security | Sign-in messages do not reveal whether an Employee Id exists, and the lock applies as in BR-AUTH-01. | 0 differences in message or response between unknown, inactive (wrong password) and locked accounts across the security test cases; lock applied after exactly 5 failures (BR-AUTH-01) |
 | NFR-SUP-04 | Privacy | The activity log holds no unmasked personally identifiable or confidential information (FR-ADM-115). | 0 unmasked sensitive values in log review (NFR-09, NFR-EIMS-01) |
 | NFR-SUP-05 | Auditability | Every change of a business record or user account can be found in the audit log with old and new value, process, user and time, and every user action or job run can be followed end to end by its flow reference. | 100 % of changes made in testing found in the audit log; 100 % of tested flows traceable across modules by one reference |
 
@@ -352,8 +412,8 @@ System-wide NFRs are in the anchor §8 and apply in full: NFR-01 (sign-in and pa
 | Volume type | Year 1 | Growth % per year | Notes |
 | --- | --- | --- | --- |
 | User accounts | About 101 (about 100 employees and 1 Admin) | 0 % (20 % headroom) | Anchor §8.1 |
-| Sign-ins per day | Not estimated | – | Peak periods as anchor §8.1 |
-| Audit and activity log entries | Not estimated | – | Sized in the HLD from the record volumes in anchor §8.1 |
+| Sign-ins per day | About 125 (about one per user a day, plus about 25 % repeat sign-ins after the idle timeout) | – | Peak periods as anchor §8.1 |
+| Audit and activity log entries | Audit: about 350,000 entries a year (about 6 to 7 field and status entries per attendance and salary record, plus leave and profiles). Activity: a few entries per service operation; final sizing in the HLD | – | Sized in the HLD from the record volumes in anchor §8.1 |
 
 ## 13. Traceability matrix
 

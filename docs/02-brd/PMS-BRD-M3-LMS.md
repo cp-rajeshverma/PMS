@@ -1,6 +1,6 @@
 # PMS – BRD-M3: Leave Management System (LMS)
 
-Document ID: PMS-BRD-M3-LMS-v1.1
+Document ID: PMS-BRD-M3-LMS-v1.2
 Module: Leave Management System (LMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
@@ -20,6 +20,8 @@ Date: December 2026
 | 1.0 | 1.0 | 21-Nov-2026 | Rajesh Verma | Approved baseline v1.0 (D-107); later changes only through change requests |
 | 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Re-baselined with the BRD set for v1.1 (D-217): §2.2 references updated to the v1.1 set, UX v1.1 (D-105) and decisions D-01 to D-217; no requirement change |
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-217); later changes only through change requests |
+| 1.2 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-222): INT-11 in §3.3 and §11; inactive reports left out of "Also away" (BR-LMS-09, FR-LMS-022); cancellation volume in §13; §2.2 UX reference |
+| 1.2 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-222); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -32,6 +34,7 @@ Reviewer names are sample names for the POC; each review decision was confirmed 
 | Module business owner / SME | Sunil Bhatt (sample reviewer, POC – confirmed by Rajesh Verma) | 21-Nov-2026 | Reviewed – approved, no comments |
 | Module business owner / SME | Meenakshi Pillai (sample reviewer, POC – confirmed by Rajesh Verma) | 21-Nov-2026 | Reviewed – approved, no comments |
 | Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.1 re-baseline signed off (D-217) |
+| Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.2 re-baseline signed off (D-222) |
 
 ## 2. Introduction
 
@@ -46,7 +49,7 @@ Glossary, roles, the end-to-end process, cross-module rules (BR-CMN) and system-
 | # | Document | Version | Use |
 | --- | --- | --- | --- |
 | 1 | PMS-BRD (anchor) | v1.1 | Glossary, roles, end-to-end process, cross-module rules, integrations, system-wide NFRs |
-| 2 | UX Journey Index and UX Summaries SCR-LMS-01 to SCR-LMS-03 | v1.1 (D-105) | Journeys, screens, fields, actions |
+| 2 | UX Journey Index and UX Summaries SCR-LMS-01 to SCR-LMS-03 | v1.5 (D-221) | Journeys, screens, fields, actions |
 | 3 | PMS – Business Requirements Document (baseline) §8 | v1.0 (D-09) | Leave entity, validations LMS-V1 to V6, user stories LMS-US1 to US4 |
 | 4 | Decision log | D-01 to D-217 | Approved decisions |
 
@@ -78,6 +81,7 @@ LMS covers steps 5 and 6 of the end-to-end process (anchor §5.1) and journeys U
 | In | EIMS | Approved profile, date of joining, active flag, Manager Id / approver, names of the approver's direct reports | Request, submit, approval views | BR-CMN-09, BR-CMN-01, INT-03, INT-04 |
 | In / out | AMS | Dates with submitted or approved attendance (for LMS's check); dates with submitted or approved leave (for AMS's check) | Submit; attendance entry and submit | BR-CMN-10, INT-06 |
 | Out | EIMS | Whether leave other than Cancelled exists before a proposed new joining date | Admin changes date of joining | INT-09 |
+| Out | EIMS | Submitted leave of a manager's inactive direct reports still waiting | Admin deactivates a manager | BR-CMN-14, INT-11 |
 | Out | Shell | Leave this month tile, to-do items (rejected requests, pending requests), pending approvals, leave days for the missing-attendance reminder | Dashboard or inbox opened | §5.3, FR-CMN-004, INT-07 |
 | – | SMS | Nothing: approved leave earns no wage | – | BR-CMN-17 |
 
@@ -197,7 +201,7 @@ All requirements are priority Must and phase POC. Approve-several-at-once and ch
 | --- | --- | --- | --- | --- | --- |
 | FR-LMS-020 | The Team tab has Pending (with count) and History, with filters for team member and leave type; History also has a date range (from ≤ to), opens on requests overlapping the current month and includes reports who became inactive, marked Inactive. | Must | POC | SCR-LMS-03, D-84 | Given a report deactivated last week, then their October leave appears in History when October is selected. |
 | FR-LMS-021 | Pending rows show employee, type, dates, days and submitted time. | Must | POC | SCR-LMS-03 | Given a resubmitted request, then the submitted time is the resubmission time. |
-| FR-LMS-022 | Each pending row shows "Also away": the approver's other direct reports with submitted or approved leave overlapping the request's dates, as names and a count in text. It is empty for the top-level employee's requests. | Must | POC | SCR-LMS-03, D-84 | Given two other reports with approved leave on one of the dates, then the row shows both names and "2". |
+| FR-LMS-022 | Each pending row shows "Also away": the approver's other direct reports with submitted or approved leave overlapping the request's dates, as names and a count in text. It is empty for the top-level employee's requests. Reports who are inactive are not listed. | Must | POC | SCR-LMS-03, D-84 | Given two other reports with approved leave on one of the dates, then the row shows both names and "2". |
 | FR-LMS-023 | The approver approves one row or several selected rows; each becomes Approved and locked: "Leave for <name> approved." | Must | POC | SCR-LMS-03, BR-CMN-12 | Given 3 rows selected, when the approver approves, then all 3 are Approved. |
 | FR-LMS-024 | The approver rejects one row at a time with remarks (required, up to 500 characters): "Leave rejected and returned to <name>." | Must | POC | SCR-LMS-03, BR-CMN-03 | Given empty remarks, then "Remarks are required to reject." is shown. |
 | FR-LMS-025 | If the employee cancelled a request meanwhile, its row is removed with "This request was cancelled by the employee."; in a bulk approval, failed items stay selected with their own error (FR-CMN-014). | Must | POC | SCR-LMS-03 | Given a request cancelled after the page opened, when the approver approves it, then the row is removed with the message. |
@@ -230,7 +234,7 @@ All requirements are priority Must and phase POC. Approve-several-at-once and ch
 | BR-LMS-06 | Approved leave cannot be cancelled or changed in the POC. | Business | SCR-LMS-01 | BR-CMN-05, D-84 |
 | BR-LMS-07 | The Request Date is set on the first submission and never changes; the Submitted Date is set on every submission. | Business | SCR-LMS-02, SCR-LMS-03 | D-04 (L1), D-84 |
 | BR-LMS-08 | In monthly and yearly figures, each leave day is counted in the calendar month and year in which it falls. | Business | SCR-LMS-01, SCR-SH-03 | D-84 |
-| BR-LMS-09 | "Also away" lists the approver's other direct reports whose submitted or approved leave overlaps the request's dates; it is empty for the top-level employee's requests. | Business | SCR-LMS-03 | D-84; UX SCR-LMS-03 |
+| BR-LMS-09 | "Also away" lists the approver's other direct reports whose submitted or approved leave overlaps the request's dates; it is empty for the top-level employee's requests. Inactive employees are not listed. | Business | SCR-LMS-03 | D-84; UX SCR-LMS-03 |
 
 Cross-module rules that also apply: BR-CMN-01 to BR-CMN-12, BR-CMN-14, BR-CMN-17 to BR-CMN-19 (anchor §6).
 
@@ -277,6 +281,7 @@ LMS has no scheduled jobs of its own. It takes part in these anchor integrations
 | INT-06 | Attendance and leave date check | API | Leave submit; attendance entry and submit | AMS ↔ LMS | No date with both (VR-LMS-04, BR-CMN-10) |
 | INT-07 | Dashboard and approvals inbox | API | Dashboard or inbox opened | LMS → Shell | Items in §12, leave days for the missing-attendance reminder (FR-CMN-004), NOT-LMS-01 to 05 |
 | INT-09 | Records before a new joining date | API | Admin changes date of joining | LMS → EIMS | Leave other than Cancelled before the new date is reported |
+| INT-11 | Waiting decisions of inactive direct reports | API | Admin deactivates a manager who has inactive direct reports | EIMS → LMS | Waiting Submitted leave of the inactive reports is reported; deactivation is refused while any waits |
 
 ## 12. Reporting and dashboard
 
@@ -296,7 +301,7 @@ System-wide NFRs (anchor §8) apply; LMS has no module-specific additions.
 | --- | --- | --- | --- |
 | Leave requests | About 1,200 (about 1 per employee per month, anchor §8.1) | 0 % (20 % headroom) | Anchor daily peaks; month-end approval catch-up |
 | Approval decisions | About 1,200 | 0 % | As above |
-| Cancellations | Not estimated (expected rare) | – | – |
+| Cancellations | About 60 (about 5 % of leave requests) – planning assumption | – | – |
 
 ## 14. Assumptions, constraints and dependencies
 
