@@ -31,7 +31,8 @@ Date: December 2026
 | 1.0 | 0.17 | 21-Nov-2026 | Rajesh Verma | Stakeholder review held (D-106): reviewers recorded in §1.2, verdict approved with no comments; HR Manager confirmed the business decisions of D-104; R-07 updated; module BRD revisions in §2.3 |
 | 1.0 | 1.0 | 21-Nov-2026 | Rajesh Verma | Approved baseline v1.0 (D-107); later changes only through change requests |
 | 1.1 | 0.1 | 09-Dec-2026 | Rajesh Verma | Business decisions of 9 Dec 2026 (D-213, PMS-HLD-Open-Items-Note): BR-CMN-14 and BR-CMN-15 widened; INT-11 added |
-| 1.1 | 0.2 | 13-Dec-2026 | Rajesh Verma | Change for baseline v1.1 (D-217, pending approval): Administrator exception for salary records left without an active approver (D-214) in §4.2 ROLE-ADM, §4.3 note and BR-CMN-14; §2.2 and §2.3 references; §11 rule counts (BR-SMS-14, VR-SMS-05) |
+| 1.1 | 0.2 | 13-Dec-2026 | Rajesh Verma | Change for baseline v1.1 (D-217): Administrator exception for salary records left without an active approver (D-214) in §4.2 ROLE-ADM, §4.3 note and BR-CMN-14; §2.2 and §2.3 references; §11 rule counts (BR-SMS-14, VR-SMS-05) |
+| 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-217); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -43,7 +44,7 @@ Reviewer names are sample names for the POC; each review decision was confirmed 
 | Business analyst | Ananya Desai (sample reviewer, POC – confirmed by Rajesh Verma) | 21-Nov-2026 | Reviewed – approved, no comments |
 | Business stakeholder | Sunil Bhatt (sample reviewer, POC – confirmed by Rajesh Verma) | 21-Nov-2026 | Reviewed – approved, no comments |
 | Business stakeholder | Meenakshi Pillai (sample reviewer, POC – confirmed by Rajesh Verma) | 21-Nov-2026 | Reviewed – approved, no comments |
-| Product owner | Rajesh Verma | – | v1.1 re-approval pending (D-217) |
+| Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.1 re-baseline signed off (D-217) |
 
 ## 2. Introduction
 
@@ -86,11 +87,11 @@ Users of the BRD set:
 
 | Module | Document | Business owner / SME | Version | Status |
 | --- | --- | --- | --- | --- |
-| EIMS – Employee Information | PMS-BRD-M1-EIMS | HR Manager, Finance Manager | v1.1 (re-baseline pending, D-217) | In review |
-| AMS – Attendance | PMS-BRD-M2-AMS | HR Manager, Finance Manager | v1.1 (re-baseline pending, D-217) | In review |
-| LMS – Leave | PMS-BRD-M3-LMS | HR Manager, Finance Manager | v1.1 (re-baseline pending, D-217) | In review |
-| SMS – Salary | PMS-BRD-M4-SMS | HR Manager, Finance Manager | v1.1 (re-baseline pending, D-217) | In review |
-| SUP – Supporting functions | PMS-BRD-M5-SUP | HR Manager, Finance Manager | v1.1 (re-baseline pending, D-217) | In review |
+| EIMS – Employee Information | PMS-BRD-M1-EIMS | HR Manager, Finance Manager | v1.1 (approved baseline) | Approved (D-217) |
+| AMS – Attendance | PMS-BRD-M2-AMS | HR Manager, Finance Manager | v1.1 (approved baseline) | Approved (D-217) |
+| LMS – Leave | PMS-BRD-M3-LMS | HR Manager, Finance Manager | v1.1 (approved baseline) | Approved (D-217) |
+| SMS – Salary | PMS-BRD-M4-SMS | HR Manager, Finance Manager | v1.1 (approved baseline) | Approved (D-217) |
+| SUP – Supporting functions | PMS-BRD-M5-SUP | HR Manager, Finance Manager | v1.1 (approved baseline) | Approved (D-217) |
 
 ### 2.4 Glossary and abbreviations
 
