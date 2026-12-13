@@ -1,0 +1,44 @@
+smd-rubric:
+  id: GAP-HLD-ARCH
+  version: "1.0"
+  status: draft
+  kind: gap
+  pair: { source: HLD, target: Architecture }
+  stage: 4
+  gate: 4
+  pass_threshold: 85
+  scope:
+    source_ids: ["Microservice / tower list (Part01 §5.3)", "INT-NN", "JOB-<MOD>-NN", "ADR-NNN", "NFR-NN approaches (Part01 §16.3)"]
+    target_ids: ["Architecture sections and components; new ADRs"]
+    declared_trace: "The architecture section cites the HLD id (service, INT, JOB, ADR, NFR)"
+    orphan_rule: "An architecture component or technology is an orphan when no HLD element or ADR introduces it"
+  components: { coverage: 30, orphans: 10, consistency: 45, findings: 15 }   # consistency weighted higher: gate criterion "Architecture consistent with HLD"
+  findings_penalty: { Critical: 10, High: 5, Medium: 2, Low: 0.5 }
+  knockouts:
+    - { rule: "coverage < 95", reason: "HLD elements without a build home" }
+    - { rule: "open_critical_findings > 0", reason: "Critical gap open" }
+  coverage_definition:
+    covered: "The HLD element is realised in the architecture with concrete settings"
+    partial: "Named, but not made concrete"
+    missing: "Not in the architecture"
+  rules:
+    - id: GHA-R01
+      criterion: "Services, frontends and data ownership identical to the HLD (database per service, D-201)"
+      weight: 25
+      anchors: { 0: "Different decomposition", 2: "Same services, ownership drifts", 4: "Identical" }
+    - id: GHA-R02
+      criterion: "Integration styles, events and outbox / reconciliation as in Part01 §8 and ADR-006"
+      weight: 20
+      anchors: { 0: "Changed without ADR", 2: "Partly aligned", 4: "Identical, made concrete" }
+    - id: GHA-R03
+      criterion: "Security design preserved: Part01 §9, ADR-003, ADR-004, ADR-005, UM0060 data scope"
+      weight: 25
+      anchors: { 0: "Weakened", 2: "Partly preserved", 4: "Preserved and made concrete" }
+    - id: GHA-R04
+      criterion: "NFR approaches refined with concrete settings; no target weakened"
+      weight: 15
+      anchors: { 0: "Targets weakened", 2: "Approaches restated, not refined", 4: "All refined with settings" }
+    - id: GHA-R05
+      criterion: "Every deviation from the HLD recorded as a new ADR that supersedes the old one"
+      weight: 15
+      anchors: { 0: "Silent deviations", 2: "Some recorded", 4: "All recorded" }

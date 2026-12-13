@@ -1,0 +1,45 @@
+smd-rubric:
+  id: RUB-ARCH
+  version: "1.0"
+  status: draft
+  kind: set
+  applies_to: [Architecture]
+  unit: "_bmad-output/planning-artifacts/ architecture document (refines the HLD for build)"
+  stage: 4
+  pass_threshold: 75
+  description: Quality of the build architecture that refines HLD Part01–Part03 into concrete, buildable decisions.
+  rules:
+    - id: ARC-R01
+      criterion: "Consistent with HLD Part01, Part01a, Part02 and Part03; every deviation recorded as a new ADR that supersedes the old one"
+      weight: 20
+      critical: true
+      anchors: { 0: "Contradicts the HLD without ADRs", 2: "Mostly consistent, deviations unrecorded", 4: "Consistent; every deviation has an ADR" }
+    - id: ARC-R02
+      criterion: "Concrete technology stack and versions per Part01 §11 and ADR-002 (runtime, database, identity provider, broker, frontend), each choice justified"
+      weight: 15
+      anchors: { 0: "Stack not stated", 2: "Stack named, versions or reasons missing", 4: "Complete, versioned and justified" }
+    - id: ARC-R03
+      criterion: "Source tree, services and frontends match the microservice list (Part01 §5.3), with database per service and the key-reference policy (D-201)"
+      weight: 15
+      anchors: { 0: "No structure", 2: "Structure given, ownership unclear", 4: "Complete and aligned to the HLD" }
+    - id: ARC-R04
+      criterion: "Implementation patterns: API conventions, RFC 9457 errors, events with outbox (ADR-006), idempotency, optimistic locking, pagination per Part02 anchor §6"
+      weight: 15
+      anchors: { 0: "Not specified", 2: "Some patterns", 4: "All patterns with examples" }
+    - id: ARC-R05
+      criterion: "Security implementation: token handling (ADR-003/004), gateway and WAF (ADR-005), data-scope enforcement (UM0060), secrets, log masking, audit"
+      weight: 15
+      critical: true
+      anchors: { 0: "Not addressed", 2: "Authentication only", 4: "Identity, scope, data protection and audit implementable as written" }
+    - id: ARC-R06
+      criterion: "Testing, CI/CD, environments and observability aligned to PMS-STD-09, STD-10 and STD-06"
+      weight: 10
+      anchors: { 0: "Absent", 2: "Partial", 4: "Complete for POC scale" }
+    - id: ARC-R07
+      criterion: "Standards PMS-STD-01..12 referenced; their open items (OI-STD-…) owned with a due point"
+      weight: 5
+      anchors: { 0: "Standards ignored", 2: "Referenced, open items unowned", 4: "Referenced; open items owned" }
+    - id: ARC-R08
+      criterion: Document control and wording per PR-03
+      weight: 5
+      anchors: { 0: "No document control", 2: "Partly", 4: "Fully conforms" }

@@ -1,0 +1,45 @@
+smd-rubric:
+  id: RUB-STORY
+  version: "1.0"
+  status: draft
+  kind: set
+  applies_to: [Epic, Story]
+  unit: "_bmad-output/planning-artifacts/ epics and _bmad-output/implementation-artifacts/<module>/ story files"
+  stage: 4
+  pass_threshold: 75
+  description: Quality of the epics and stories that Build will implement.
+  rules:
+    - id: STY-R01
+      criterion: "Each story has a unique id, epic, module, a user-story statement, and traces to PRD requirement ids and HLD function ids (<MOD>0010 …)"
+      weight: 15
+      critical: true
+      anchors: { 0: "Stories without ids or traces", 2: "Ids present, traces partial", 4: "Every story fully traced" }
+    - id: STY-R02
+      criterion: "Acceptance criteria in Given / When / Then, testable, covering negative, edge and concurrency cases from the HLD scenarios (<MOD>00nn-Snn)"
+      weight: 20
+      critical: true
+      anchors: { 0: "No acceptance criteria", 2: "Happy path only", 4: "Complete, including HLD scenarios" }
+    - id: STY-R03
+      criterion: "Small and independent (INVEST): fits one sprint, dependencies explicit"
+      weight: 15
+      anchors: { 0: "Epic-sized stories", 2: "Some too large or tangled", 4: "All sized and independent" }
+    - id: STY-R04
+      criterion: "Technical context: API ids, entities, error codes, events and contracts referenced, so the story can be built without re-reading the HLD"
+      weight: 15
+      anchors: { 0: "None", 2: "Partly referenced", 4: "Complete dev notes" }
+    - id: STY-R05
+      criterion: "Sequencing: platform and SUP foundations, contracts and cross-module flows ordered sensibly; epic order follows the PRD"
+      weight: 10
+      anchors: { 0: "No order", 2: "Order with gaps", 4: "Clear, dependency-driven order" }
+    - id: STY-R06
+      criterion: "Security and data scope, audit and NFR acceptance stated in each story where they apply"
+      weight: 10
+      anchors: { 0: "Not addressed", 2: "Some stories", 4: "Every relevant story" }
+    - id: STY-R07
+      criterion: "SMD status block (CONVENTIONS §6) and definition of done present in every story"
+      weight: 10
+      anchors: { 0: "Missing", 2: "Some stories", 4: "Every story" }
+    - id: STY-R08
+      criterion: "Wording per PR-03; no real personal data or payroll figures in examples"
+      weight: 5
+      anchors: { 0: "Violations", 2: "Minor slips", 4: "Clean" }

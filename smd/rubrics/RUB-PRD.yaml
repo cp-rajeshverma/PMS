@@ -1,0 +1,45 @@
+smd-rubric:
+  id: RUB-PRD
+  version: "1.0"
+  status: draft
+  kind: set
+  applies_to: [PRD]
+  unit: "_bmad-output/planning-artifacts/ PRD (and its shards)"
+  stage: 4
+  pass_threshold: 75
+  description: Quality of the product requirements document that turns the BRD set into epics for delivery.
+  rules:
+    - id: PRD-R01
+      criterion: "Every PRD requirement has a unique, stable id and cites its BRD source ids (FR / BR / VR / NFR) or a decision"
+      weight: 15
+      critical: true
+      anchors: { 0: "Requirements without ids or sources", 2: "Ids present, sources cited for some", 4: "Every requirement has an id and a cited source" }
+    - id: PRD-R02
+      criterion: "Functional requirements complete and testable per module, SUP included, with acceptance criteria"
+      weight: 20
+      critical: true
+      anchors: { 0: "A module or SUP missing", 2: "All modules present, acceptance criteria thin", 4: "Complete with testable acceptance criteria" }
+    - id: PRD-R03
+      criterion: "NFRs measurable and mapped to BRD NFR ids and the HLD targets (Part01 §14.1, §16.3)"
+      weight: 15
+      anchors: { 0: "NFRs absent", 2: "Listed, few targets", 4: "Every NFR id with a measurable target and its HLD approach" }
+    - id: PRD-R04
+      criterion: "Epic structure: epics per module or capability with clear boundaries, sequencing and dependencies (INT-01..INT-11, JOB-CMN-01, cross-module flows XF-01..)"
+      weight: 15
+      anchors: { 0: "No epics", 2: "Epics listed, dependencies or order unclear", 4: "Epics bounded, ordered and dependencies explicit" }
+    - id: PRD-R05
+      criterion: "Scope discipline: POC vs Phase 2 marked per requirement; out of scope stated; no requirement without a source"
+      weight: 10
+      anchors: { 0: "Scope unclear", 2: "Phase marked for some", 4: "Every requirement phased and sourced" }
+    - id: PRD-R06
+      criterion: "Users, roles, data scope and approval chain consistent with BRD §4 and the HLD data-scope rules (UM0060), including the Admin exception of D-214"
+      weight: 10
+      anchors: { 0: "Not stated", 2: "Roles listed, data scope unclear", 4: "Complete and consistent" }
+    - id: PRD-R07
+      criterion: Open questions owned with a decision reference or due point
+      weight: 5
+      anchors: { 0: "Unowned", 2: "Partly owned", 4: "All closed or owned" }
+    - id: PRD-R08
+      criterion: "Document control and wording per PR-03; shards consistent with the whole"
+      weight: 10
+      anchors: { 0: "No document control", 2: "Partly", 4: "Fully conforms" }

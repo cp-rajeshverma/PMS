@@ -12,8 +12,16 @@ Reviews are run with `smd/prompt/smd-quality-review-prompt.md`. Review records a
 | `RUB-HLD.yaml` | document set | HLD Part01, Part01a, Part02 (anchor + modules + SUP), Part03 (anchor + modules + SUP) | 3 | 75 |
 | `GAP-UX-BRD.yaml` | gap | UX (SCR, UJ) → BRD set | 2 (exit gate) | 85 |
 | `GAP-BRD-HLD.yaml` | gap | BRD set (FR, BR, VR, NFR) → HLD set | 3 (exit gate) | 85 |
+| `RUB-BRIEF.yaml` *(draft)* | document set | Product brief | 4 | 75 |
+| `RUB-PRD.yaml` *(draft)* | document set | PRD and shards | 4 | 75 |
+| `RUB-UXSPEC.yaml` *(draft)* | document set | UX specification | 4 | 75 |
+| `RUB-ARCH.yaml` *(draft)* | document set | Build architecture (refines the HLD) | 4 | 75 |
+| `RUB-STORY.yaml` *(draft)* | document set | Epics and stories | 4 | 75 |
+| `GAP-BRD-PRD.yaml` *(draft)* | gap | BRD set (FR, BR, VR, NFR) → PRD | 4 (exit gate) | 85 |
+| `GAP-HLD-ARCH.yaml` *(draft)* | gap | HLD set (services, INT, JOB, ADR, NFR) → architecture | 4 (exit gate) | 85 |
+| `GAP-PRD-STORIES.yaml` *(draft)* | gap | PRD + HLD functions → stories | 4 (exit gate) | 85 |
 
-**Still to write:** `RUB-STD` (Stage 3 standards, optional). Before Stage 4 (Agile Planning): `RUB-BRIEF`, `RUB-PRD`, `RUB-UXSPEC`, `RUB-ARCH`, `RUB-STORY`, `GAP-BRD-PRD`, `GAP-HLD-ARCH`, `GAP-PRD-STORIES`. Before Stage 6: `RUB-TESTPLAN`, `GAP-STORIES-TESTS`.
+**Still to write:** `RUB-STD` (Stage 3 standards, optional). Before Stage 6: `RUB-TESTPLAN`, `GAP-STORIES-TESTS`. **To settle before the Stage 4 rubrics are approved:** the id patterns of PRD requirements and stories in `smd-config.yaml → id_patterns` (stories are `US-<MOD>-NN` today), so that coverage and orphans can be counted.
 
 ## 1. Scoring scale (the same for every rule)
 
@@ -74,3 +82,4 @@ Default component weights: coverage 40, orphans 15, consistency 30, findings 15 
 | Date | Rubric | Version | Change |
 |---|---|---|---|
 | 2026-12-13 | all six | 1.0 | Initial set, aligned to the PMS document set and ID patterns |
+| 2026-12-13 | RUB-BRIEF, RUB-PRD, RUB-UXSPEC, RUB-ARCH, RUB-STORY, GAP-BRD-PRD, GAP-HLD-ARCH, GAP-PRD-STORIES | 1.0 (draft) | Stage 4 rubrics drafted for review; gate 4 knockouts follow the existing gate criteria (PRD ↔ BRD ≥ 95 %, stories ↔ PRD = 100 %); GAP-HLD-ARCH weights consistency 45 for "Architecture consistent with HLD" |

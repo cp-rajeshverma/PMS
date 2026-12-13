@@ -1,0 +1,44 @@
+smd-rubric:
+  id: GAP-BRD-PRD
+  version: "1.0"
+  status: draft
+  kind: gap
+  pair: { source: BRD, target: PRD }
+  stage: 4
+  gate: 4
+  pass_threshold: 85
+  scope:
+    source_ids: ["FR-<MOD>-NNN", "BR-<MOD>-NN", "VR-<MOD>-NN", "NFR-NN", "NFR-<MOD>-NN"]
+    target_ids: ["PRD requirement ids (pattern to be added to smd-config id_patterns when the PRD is started)"]
+    declared_trace: "The PRD requirement cites the BRD id"
+    orphan_rule: "A PRD requirement is an orphan when it cites no BRD id and no decision (D-…)"
+  components: { coverage: 40, orphans: 15, consistency: 30, findings: 15 }
+  findings_penalty: { Critical: 10, High: 5, Medium: 2, Low: 0.5 }
+  knockouts:
+    - { rule: "coverage < 95", reason: "Gate 4 criterion: PRD ↔ BRD coverage ≥ 95 %" }
+    - { rule: "open_critical_findings > 0", reason: "Critical gap open" }
+  coverage_definition:
+    covered: "A PRD requirement carries the BRD item with the same meaning, phase and acceptance"
+    partial: "Carried, but weakened, narrowed or missing acceptance"
+    missing: "No PRD requirement for the BRD item"
+  rules:
+    - id: GBP-R01
+      criterion: Requirement meaning preserved (no weakened, widened or changed behaviour)
+      weight: 30
+      anchors: { 0: "Frequent changes of meaning", 2: "Some changes on key items", 4: "Meaning preserved throughout" }
+    - id: GBP-R02
+      criterion: "Business and validation rules (BR / VR) carried as acceptance criteria or constraints"
+      weight: 25
+      anchors: { 0: "Rules dropped", 2: "Main rules only", 4: "Every rule carried" }
+    - id: GBP-R03
+      criterion: NFRs carried with the same targets
+      weight: 20
+      anchors: { 0: "NFRs missing", 2: "Carried without targets", 4: "All with the same targets" }
+    - id: GBP-R04
+      criterion: "Roles, data scope and approval chain identical (BRD §4, FR-UM-013, D-214)"
+      weight: 15
+      anchors: { 0: "Conflicting", 2: "Partly", 4: "Identical" }
+    - id: GBP-R05
+      criterion: "Decisions taken after the BRD baseline are reflected and listed as deltas"
+      weight: 10
+      anchors: { 0: "Ignored", 2: "Partly", 4: "All reflected and listed" }

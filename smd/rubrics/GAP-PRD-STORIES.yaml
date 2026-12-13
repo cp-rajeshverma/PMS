@@ -1,0 +1,40 @@
+smd-rubric:
+  id: GAP-PRD-STORIES
+  version: "1.0"
+  status: draft
+  kind: gap
+  pair: { source: PRD, target: Stories }
+  stage: 4
+  gate: 4
+  pass_threshold: 85
+  scope:
+    source_ids: ["PRD requirement ids", "HLD function ids <MOD>0010 … (Approved, POC phase)"]
+    target_ids: ["Story ids (pattern to be added to smd-config id_patterns; user_story is US-<MOD>-NN today)"]
+    declared_trace: "The story cites the PRD requirement id and the HLD function id"
+    orphan_rule: "A story is an orphan when it traces to no PRD requirement and is not marked as an enabler (platform, contracts, CI/CD)"
+  components: { coverage: 40, orphans: 15, consistency: 30, findings: 15 }
+  findings_penalty: { Critical: 10, High: 5, Medium: 2, Low: 0.5 }
+  knockouts:
+    - { rule: "coverage < 100", reason: "Gate 4 criterion: Stories ↔ PRD coverage = 100 %" }
+    - { rule: "open_critical_findings > 0", reason: "Critical gap open" }
+  coverage_definition:
+    covered: "One or more stories realise the requirement and its acceptance in full"
+    partial: "Allocated, acceptance not fully covered"
+    missing: "No story"
+  rules:
+    - id: GPS-R01
+      criterion: Story acceptance criteria realise the PRD acceptance in full
+      weight: 35
+      anchors: { 0: "Acceptance lost", 2: "Main criteria only", 4: "Complete" }
+    - id: GPS-R02
+      criterion: "Every Approved POC HLD function is built by at least one story"
+      weight: 25
+      anchors: { 0: "Many functions unallocated", 2: "Main functions only", 4: "Every function allocated" }
+    - id: GPS-R03
+      criterion: NFR acceptance carried into stories or dedicated NFR stories
+      weight: 20
+      anchors: { 0: "None", 2: "Some", 4: "Every NFR" }
+    - id: GPS-R04
+      criterion: Story dependencies and order consistent with the PRD epics
+      weight: 20
+      anchors: { 0: "Conflicting", 2: "Partly", 4: "Consistent" }

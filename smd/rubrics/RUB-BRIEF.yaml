@@ -1,0 +1,37 @@
+smd-rubric:
+  id: RUB-BRIEF
+  version: "1.0"
+  status: draft                 # to be approved before Stage 4 starts
+  kind: set
+  applies_to: [ProductBrief]
+  unit: "_bmad-output/planning-artifacts/ product brief"
+  stage: 4
+  pass_threshold: 75
+  description: Quality of the product brief that opens Agile Planning, judged against the approved BRD set and UX v1.1.
+  rules:
+    - id: BRF-R01
+      criterion: "Problem, business objectives and success measures agree with the BRD anchor §3 (objectives and measures of success)"
+      weight: 25
+      critical: true
+      anchors: { 0: "Objectives missing or contradict the BRD", 2: "Objectives stated, measures missing or vague", 4: "Every objective has a measure and traces to BRD §3.2" }
+    - id: BRF-R02
+      criterion: "Scope: POC modules (EIMS, AMS, LMS, SMS, SUP), in scope, Phase 2 / future and out of scope match BRD §3.3 and module §3.2 / §17.1"
+      weight: 20
+      critical: true
+      anchors: { 0: "Scope absent or wider / narrower than the BRD without a decision", 2: "In scope stated, out of scope or Phase 2 missing", 4: "All scope elements explicit and identical to the BRD or backed by a decision" }
+    - id: BRF-R03
+      criterion: "Users, roles (Employee, Manager, Admin) and the key journeys agree with BRD §4 and the UX journey index"
+      weight: 15
+      anchors: { 0: "Users not described", 2: "Roles listed, journeys or data scope missing", 4: "Roles, data scope and key journeys stated and traced" }
+    - id: BRF-R04
+      criterion: "Constraints, assumptions, dependencies and risks stated, with decision references (target go-live, hosting, identity provider, standards)"
+      weight: 15
+      anchors: { 0: "None stated", 2: "Listed without decision references", 4: "Complete and referenced (D-ids, ADRs)" }
+    - id: BRF-R05
+      criterion: "Decision-ready and disciplined: concise, no new requirement without a BRD source or decision, open questions owned"
+      weight: 15
+      anchors: { 0: "Introduces unsourced requirements", 2: "Mostly sourced, open questions unowned", 4: "Every statement sourced; open questions owned" }
+    - id: BRF-R06
+      criterion: "Document control (Document ID, revision history, review and approval) and wording per PR-03"
+      weight: 10
+      anchors: { 0: "No document control", 2: "Partly", 4: "Fully conforms" }

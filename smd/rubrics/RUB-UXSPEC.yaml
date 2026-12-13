@@ -1,0 +1,40 @@
+smd-rubric:
+  id: RUB-UXSPEC
+  version: "1.0"
+  status: draft
+  kind: set
+  applies_to: [UXSpecification]
+  unit: "_bmad-output/planning-artifacts/ UX specification"
+  stage: 4
+  pass_threshold: 75
+  description: Quality of the build-ready UX specification derived from the approved UX set v1.1.
+  rules:
+    - id: UXS-R01
+      criterion: "Every screen (SCR-SH-00 … SCR-SMS-02) and journey (UJ-…) is covered; any new or changed screen is justified by a decision"
+      weight: 20
+      critical: true
+      anchors: { 0: "Screens missing", 2: "All screens, several journeys not walked through", 4: "Every screen and journey covered; deltas justified" }
+    - id: UXS-R02
+      criterion: "Shared components and patterns (shell, tables, dialogs, badges, filters, bulk bar) specified once and reused consistently"
+      weight: 15
+      anchors: { 0: "No component view", 2: "Components named, behaviour unspecified", 4: "Complete component catalogue with behaviour" }
+    - id: UXS-R03
+      criterion: "States and messages on every screen: empty, loading, validation, system error with reference, no access, session expired, item changed meanwhile"
+      weight: 15
+      anchors: { 0: "Happy path only", 2: "Some states", 4: "All relevant states with exact messages" }
+    - id: UXS-R04
+      criterion: "Interaction rules: bulk approve, reject with remarks, confirmations, withdraw / discard, concurrency and refusal messages"
+      weight: 10
+      anchors: { 0: "Not specified", 2: "Main interactions only", 4: "Complete and consistent" }
+    - id: UXS-R05
+      criterion: "Accessibility to WCAG 2.1 AA (NFR-04) and the 1366 px desktop layout: labels, focus order, keyboard use, status not by colour alone"
+      weight: 15
+      anchors: { 0: "Not considered", 2: "Partly", 4: "Consistently specified" }
+    - id: UXS-R06
+      criterion: "Consistent with the UX summaries v1.1 and the BRD (fields, labels, data sources, roles); every difference listed with its reason"
+      weight: 15
+      anchors: { 0: "Frequent mismatches", 2: "Some unlisted differences", 4: "Aligned; differences listed" }
+    - id: UXS-R07
+      criterion: Document control and wording per PR-03
+      weight: 10
+      anchors: { 0: "No document control", 2: "Partly", 4: "Fully conforms" }
