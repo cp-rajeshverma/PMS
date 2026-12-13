@@ -40,7 +40,7 @@ Status: Draft v1.4 revision 0.1 – change request D-224, awaiting approval
 | 1.2 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-222); later changes only through change requests |
 | 1.3 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-223): header status; §1.2 business stakeholder confirmation and §4.1; §2.2 UX and decision-log references; BR-CMN-14; BR-CMN-20 with the deactivation and role-change table (§6.1); worked examples for FR-CMN-004 and BR-CMN-10 (§6.2); INT-08, INT-09, INT-11; NFR-02, NFR-10; §8.1 audit and activity log volumes; OI-13; §11 and §12 introductions and §11 status |
 | 1.3 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-223); later changes only through change requests |
-| 1.4 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-224): header status; §1.2 business analyst and business stakeholder re-review pending; §2.2 decision-log reference; §2.3 and §11 module status; §2.4 Voided and Reconciliation and §4.2 SYS-REC (Accepted records never voided); JOB-CMN-01 failure handling and new JOB-SUP-01 row; INT-11 adds FR-SMS-047; §8.1 activity log volume and month-end peak planning assumptions; §11 counts (FR-AMS-035, FR-LMS-030, FR-SMS-047, BR-AUTH-05) |
+| 1.4 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-224): header status; §1.2 business analyst and business stakeholder re-review pending; §2.2 decision-log reference; §2.3 and §11 module status; §2.4 Voided and Reconciliation and §4.2 SYS-REC (Accepted records never voided); JOB-CMN-01 failure handling and new JOB-SUP-01 row; INT-11 adds FR-SMS-047; §8.1 activity log volume and month-end peak planning assumptions; §11 counts (FR-AMS-035, FR-LMS-030, FR-SMS-047, BR-AUTH-05); §12 OI-14 |
 
 ### 1.2 Review and approval
 
@@ -570,6 +570,7 @@ Cross-module open items of the BRD set, with owner, due point and status; closed
 | OI-11 | Update the shell UX for the SUP rules (D-97): SCR-SH-01 shows the inactive-account message only after the correct password; SCR-SH-00 header for the PMS Administrator (no Employee Id); UX summaries SCR-SH-01, SCR-SH-02, SCR-SH-00, SCR-EIMS-01, SCR-EIMS-02 refer to the identity provider instead of the product name; system error messages show "Reference: <flow reference>" (D-101, NFR-09) | Product owner | Before HLD Part02 | Closed (D-105): UX v1.1 |
 | OI-12 | May more than one employee have no manager ("None – top-level")? If yes, the Admin approves all their records and "Also away" stays empty for each of them; if no, onboarding and manager changes must refuse a second top-level employee (BR-CMN-01, FR-EIMS-014, VR-EIMS-05, BR-LMS-09) | HR Manager | Before BRD sign-off (Stage 2 gate) | Closed (D-104): exactly one top-level employee (BR-CMN-01, FR-EIMS-014, VR-EIMS-05) |
 | OI-13 | Statutory retention period for payroll records and their audit entries (NFR-10) | Finance Manager | Before live use (Phase 2) | Open (D-222, D-223) |
+| OI-14 | Sign-off of the BRD set by the named business stakeholders (HR Manager, Finance Manager, business analyst, Security / IT owner) in place of the POC review confirmed by the product owner on behalf of the roles (D-106; review record PMS-BRD-SR §7) | Product owner | Before live use (Phase 2) | Open (D-224) |
 
 Approved decisions are kept in `docs/decisions/decision-log.md`.
 
