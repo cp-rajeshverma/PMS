@@ -1,12 +1,12 @@
 {
   "meta": {
     "smd_version": "1.1",
-    "generated_at": "2026-12-13T20:08+05:30",
+    "generated_at": "2026-12-13T23:35+05:30",
     "generated_by": "SMD update run",
     "repo_root": "D:\\POC\\PMS",
-    "repo_commit": "60967c2",
-    "working_tree_note": "Refreshed at 60967c2 (25 commits since 4692655: three RUB-UX re-reviews QR-007 to QR-009, UX set v1.3 / v1.4 / v1.5 approved (D-219, D-220, D-221), BRD reference revisions, mockup screenshots retaken, review instructions and internal housekeeping); clean working tree apart from this run.",
-    "previous_snapshot": "snapshots/2026-12-13_1609.json",
+    "repo_commit": "5b850fe",
+    "working_tree_note": "Refreshed at 5b850fe (28 commits since 60967c2: four RUB-BRD re-reviews QR-010 to QR-013, BRD set v1.2 and v1.3 approved (D-222, D-223), BRD v1.4 change request re-reviewed (D-224), SUP template §3.4 and internal housekeeping); clean working tree apart from this run.",
+    "previous_snapshot": "snapshots/2026-12-13_2008.json",
     "repo_rel_prefix": "../../",
     "remote_base_url": "https://github.com/cp-rajeshverma/PMS/blob/main/",
     "audience": "customer-facing (rule PR-03 applied)",
@@ -118,6 +118,12 @@
         "decisions": 227,
         "commits": 333,
         "artifacts_done": 72
+      },
+      {
+        "date": "2026-12-13",
+        "decisions": 230,
+        "commits": 361,
+        "artifacts_done": 72
       }
     ],
     "quality": {
@@ -209,7 +215,7 @@
     },
     "target_go_live": "2027-01-29",
     "health": "A",
-    "health_reason": "Stage 3 Solution Design signed off on 9 Dec 2026 (D-216); BRD and HLD re-baselined as v1.1 (D-217, D-218); UX set approved as v1.5 on 13 Dec 2026 (D-219, D-220, D-221). Stage 4 Agile Planning is next and not yet started (dates to be planned). Amber: High finding QF-012 is still open in its review record – the change it asks for is made (BRD v1.1, D-217) and closes with the RUB-BRD re-review. UX Quality Review Score 81.3 Pass, current and confirmed (QR-009); QR-003 to QR-006 are stale and need a re-review. No Critical finding open; nothing overdue."
+    "health_reason": "Stage 3 Solution Design signed off on 9 Dec 2026 (D-216); UX set approved as v1.5 (D-221); BRD set re-baselined as v1.2 (D-222) and v1.3 (D-223) from the quality findings, and v1.4 (change request D-224) re-reviewed by the business roles on 13 Dec 2026 and awaiting baseline approval. Stage 4 Agile Planning is next and not yet started (dates to be planned). Amber: High finding QF-012 is still open in its review record (QR-003) although BRD v1.1 / v1.2 make the change it asks for; it closes when its status is updated. BRD Quality Review Score 77.5 Pass on v1.4 rev 0.2 (QR-013, current, unconfirmed); UX 81.3 Pass (QR-009, confirmed). QR-001 (templates), QR-004 (HLD) and both Gap Scores (QR-005, QR-006) are stale and need a re-review. Open findings: 1 High, 35 Medium, 74 Low; 15 more of QR-012 are in progress with v1.4."
   },
   "people": [
     {
@@ -288,8 +294,8 @@
                 "kind": "manual"
               },
               {
-                "text": "Information – gate already signed off before quality scoring. Quality Review Score of the stage is Pass (or Conditional with recorded conditions), no knockouts, confirmed – QR-001 78.8 Pass, confirmed",
-                "met": true,
+                "text": "Information – gate already signed off before quality scoring. Quality Review Score of the stage is Pass (or Conditional with recorded conditions), no knockouts, confirmed – QR-001 78.8 Pass, confirmed, stale – re-review",
+                "met": false,
                 "evidence": null,
                 "kind": "quality-score"
               }
@@ -379,7 +385,7 @@
               "QR-001"
             ],
             "gap_scores": [],
-            "stale": false,
+            "stale": true,
             "confirmed": true,
             "information_only": true,
             "sets": [
@@ -593,7 +599,7 @@
                 "kind": "manual"
               },
               {
-                "text": "Information – gate already signed off before quality scoring. Quality Review Score of the stage is Pass (or Conditional with recorded conditions), no knockouts, confirmed – QR-003 75.0 Pass, confirmed, stale – re-review",
+                "text": "Information – gate already signed off before quality scoring. Quality Review Score of the stage is Pass (or Conditional with recorded conditions), no knockouts, confirmed – QR-013 77.5 Pass, unconfirmed – confirm to meet",
                 "met": false,
                 "evidence": null,
                 "kind": "quality-score"
@@ -757,24 +763,24 @@
             }
           ],
           "quality": {
-            "score": 75.0,
+            "score": 77.5,
             "band": "Pass",
             "knockouts": [],
             "set_scores": [
-              "QR-003"
+              "QR-013"
             ],
             "gap_scores": [
               "QR-005"
             ],
-            "stale": true,
-            "confirmed": true,
+            "stale": false,
+            "confirmed": false,
             "information_only": true,
             "sets": [
               {
                 "rubric": "RUB-BRD",
                 "weight": 1,
                 "status": "Reviewed",
-                "id": "QR-003"
+                "id": "QR-013"
               }
             ],
             "pairs": [
@@ -1829,13 +1835,13 @@
       "type": "Template",
       "stage": 0,
       "step": "BRD templates",
-      "version": "frozen",
+      "version": "frozen (amended D-222)",
       "status": "Approved",
       "completed": "2026-11-18",
-      "last_updated": "2026-11-18",
+      "last_updated": "2026-12-13",
       "path": "templates/02-brd/brd-sup-template.md",
       "source": "declared",
-      "summary": "Frozen design template (frozen D-42, set final D-52).",
+      "summary": "Frozen design template (frozen D-42, set final D-52). §3.4 assumptions, constraints and dependencies added (D-222).",
       "reviewers": [],
       "depends_on": [],
       "files": [],
@@ -2786,7 +2792,7 @@
       "type": "BRD",
       "stage": 2,
       "step": "BRD anchor",
-      "version": "v1.1 rev 1.2 (approved; reference update D-220)",
+      "version": "v1.4 rev 0.2 (change request D-224, re-reviewed, awaiting baseline approval; approved baseline v1.3, D-223)",
       "status": "Approved",
       "started": "2026-11-18",
       "completed": "2026-11-21",
@@ -2802,13 +2808,13 @@
         "PMS-UX-JOURNEYS",
         "PMS-TPL-BRD-ANCHOR"
       ],
-      "summary": "Business context, roles, end-to-end process, cross-module rules BR-CMN-01..19, integrations, system-wide NFR-01..09, risks R-01..R-08 and open items OI-01..OI-12. All sections drafted (D-69); BRD set consistency check done (D-103); business open items OI-02, OI-03, OI-04, OI-12 closed (D-104); UX update items OI-01, OI-06 to OI-11 remain; UX aligned (D-105); stakeholder review approved (D-106); signed off as approved baseline v1.0 (D-107).",
+      "summary": "Business context, roles, end-to-end process, cross-module rules BR-CMN-01..19, integrations, system-wide NFR-01..09, risks R-01..R-08 and open items OI-01..OI-12. All sections drafted (D-69); BRD set consistency check done (D-103); business open items OI-02, OI-03, OI-04, OI-12 closed (D-104); UX update items OI-01, OI-06 to OI-11 remain; UX aligned (D-105); stakeholder review approved (D-106); signed off as approved baseline v1.0 (D-107). Re-baselined v1.2 (D-222) and v1.3 (D-223) from the quality findings; v1.4 change request (D-224) re-reviewed by the business roles on 13 Dec 2026 (all approved), awaiting baseline approval.",
       "files": [],
       "module": "ALL",
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "quality_score": "QR-003"
+      "quality_score": "QR-013"
     },
     {
       "code": "PMS-BRD-M1-EIMS",
@@ -2817,7 +2823,7 @@
       "stage": 2,
       "step": "Module BRD EIMS",
       "module": "EIMS",
-      "version": "v1.1 (approved baseline)",
+      "version": "v1.4 rev 0.2 (change request D-224, re-reviewed, awaiting baseline approval; approved baseline v1.3, D-223)",
       "status": "Approved",
       "started": "2026-11-18",
       "completed": "2026-11-21",
@@ -2837,12 +2843,12 @@
         "PMS-UX-SCR-EIMS-03",
         "PMS-UX-SCR-EIMS-04"
       ],
-      "summary": "All sections drafted and reviewed section by section (D-76); 32 functional requirements FR-EIMS-xxx with acceptance criteria; consistency check fixes (D-103); business open items closed (D-104); UX aligned (D-105); stakeholder review approved (D-106); signed off as approved baseline v1.0 (D-107).",
+      "summary": "All sections drafted and reviewed section by section (D-76); 32 functional requirements FR-EIMS-xxx with acceptance criteria; consistency check fixes (D-103); business open items closed (D-104); UX aligned (D-105); stakeholder review approved (D-106); signed off as approved baseline v1.0 (D-107). Re-baselined v1.2 (D-222) and v1.3 (D-223) from the quality findings; v1.4 change request (D-224) re-reviewed by the business roles on 13 Dec 2026 (all approved), awaiting baseline approval.",
       "files": [],
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "quality_score": "QR-003"
+      "quality_score": "QR-013"
     },
     {
       "code": "PMS-BRD-M2-AMS",
@@ -2851,7 +2857,7 @@
       "stage": 2,
       "step": "Module BRD AMS",
       "module": "AMS",
-      "version": "v1.1 rev 1.1 (approved; reference update D-220)",
+      "version": "v1.4 rev 0.2 (change request D-224, re-reviewed, awaiting baseline approval; approved baseline v1.3, D-223)",
       "status": "Approved",
       "started": "2026-11-19",
       "completed": "2026-11-21",
@@ -2870,12 +2876,12 @@
         "PMS-UX-SCR-AMS-02",
         "PMS-UX-SCR-AMS-03"
       ],
-      "summary": "All sections drafted and reviewed section by section (D-81); 27 functional requirements FR-AMS-xxx with acceptance criteria; consistency check fixes (D-103); business open items closed (D-104); UX aligned (D-105); stakeholder review approved (D-106); signed off as approved baseline v1.0 (D-107).",
+      "summary": "All sections drafted and reviewed section by section (D-81); 27 functional requirements FR-AMS-xxx with acceptance criteria; consistency check fixes (D-103); business open items closed (D-104); UX aligned (D-105); stakeholder review approved (D-106); signed off as approved baseline v1.0 (D-107). Re-baselined v1.2 (D-222) and v1.3 (D-223) from the quality findings; v1.4 change request (D-224) re-reviewed by the business roles on 13 Dec 2026 (all approved), awaiting baseline approval.",
       "files": [],
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "quality_score": "QR-003"
+      "quality_score": "QR-013"
     },
     {
       "code": "PMS-BRD-M3-LMS",
@@ -2884,7 +2890,7 @@
       "stage": 2,
       "step": "Module BRD LMS",
       "module": "LMS",
-      "version": "v1.1 (approved baseline)",
+      "version": "v1.4 rev 0.2 (change request D-224, re-reviewed, awaiting baseline approval; approved baseline v1.3, D-223)",
       "status": "Approved",
       "completed": "2026-11-21",
       "last_updated": "2026-12-13",
@@ -2897,7 +2903,7 @@
         "PMS-UX-SCR-LMS-02",
         "PMS-UX-SCR-LMS-03"
       ],
-      "summary": "All sections drafted and reviewed section by section (D-85 to D-88); 25 functional requirements FR-LMS-001..028 with acceptance criteria, user stories US-LMS-01..05, rules VR-LMS-01..07 and BR-LMS-01..09; consistency check fixes (D-103); business open items closed (D-104); UX aligned (D-105); stakeholder review approved (D-106); signed off as approved baseline v1.0 (D-107).",
+      "summary": "All sections drafted and reviewed section by section (D-85 to D-88); 25 functional requirements FR-LMS-001..028 with acceptance criteria, user stories US-LMS-01..05, rules VR-LMS-01..07 and BR-LMS-01..09; consistency check fixes (D-103); business open items closed (D-104); UX aligned (D-105); stakeholder review approved (D-106); signed off as approved baseline v1.0 (D-107). Re-baselined v1.2 (D-222) and v1.3 (D-223) from the quality findings; v1.4 change request (D-224) re-reviewed by the business roles on 13 Dec 2026 (all approved), awaiting baseline approval.",
       "reviewers": [
         "Ananya Desai (sample reviewer)",
         "Sunil Bhatt (sample reviewer)",
@@ -2908,7 +2914,7 @@
       "author": "Rajesh Verma",
       "planned": null,
       "started": "2026-11-19",
-      "quality_score": "QR-003"
+      "quality_score": "QR-013"
     },
     {
       "code": "PMS-BRD-M4-SMS",
@@ -2917,7 +2923,7 @@
       "stage": 2,
       "step": "Module BRD SMS",
       "module": "SMS",
-      "version": "v1.1 (approved baseline)",
+      "version": "v1.4 rev 0.2 (change request D-224, re-reviewed, awaiting baseline approval; approved baseline v1.3, D-223)",
       "status": "Approved",
       "completed": "2026-11-21",
       "last_updated": "2026-12-13",
@@ -2929,7 +2935,7 @@
         "PMS-UX-SCR-SMS-01",
         "PMS-UX-SCR-SMS-02"
       ],
-      "summary": "All sections drafted and reviewed section by section (D-90 to D-94); 31 functional requirements FR-SMS-001..046 with acceptance criteria, user stories US-SMS-01..06, rules VR-SMS-01..04 and BR-SMS-01..13; consistency check fixes (D-103); business open items closed (D-104); UX aligned (D-105); stakeholder review approved (D-106); signed off as approved baseline v1.0 (D-107).",
+      "summary": "All sections drafted and reviewed section by section (D-90 to D-94); 31 functional requirements FR-SMS-001..046 with acceptance criteria, user stories US-SMS-01..06, rules VR-SMS-01..04 and BR-SMS-01..13; consistency check fixes (D-103); business open items closed (D-104); UX aligned (D-105); stakeholder review approved (D-106); signed off as approved baseline v1.0 (D-107). Re-baselined v1.2 (D-222) and v1.3 (D-223) from the quality findings; v1.4 change request (D-224) re-reviewed by the business roles on 13 Dec 2026 (all approved), awaiting baseline approval.",
       "reviewers": [
         "Ananya Desai (sample reviewer)",
         "Sunil Bhatt (sample reviewer)",
@@ -2940,7 +2946,7 @@
       "author": "Rajesh Verma",
       "planned": null,
       "started": "2026-11-19",
-      "quality_score": "QR-003"
+      "quality_score": "QR-013"
     },
     {
       "code": "PMS-BRD-M5-SUP",
@@ -2949,7 +2955,7 @@
       "stage": 2,
       "step": "Module BRD SUP",
       "module": "ALL",
-      "version": "v1.1 rev 1.1 (approved; reference update D-220)",
+      "version": "v1.4 rev 0.2 (change request D-224, re-reviewed, awaiting baseline approval; approved baseline v1.3, D-223)",
       "status": "Approved",
       "completed": "2026-11-21",
       "last_updated": "2026-12-13",
@@ -2963,7 +2969,7 @@
         "PMS-UX-SCR-SH-01",
         "PMS-UX-SCR-SH-02"
       ],
-      "summary": "All sections drafted and reviewed section by section (D-97 to D-102). Need-basis result: user management (UM) and authentication (AUTH) in the POC; audit log and activity log (FR-ADM-101..117) as the only POC part of administration; administration, notifications and documents Phase 2. 45 functional requirements (FR-UM 13, FR-AUTH 20, FR-ADM 12) with acceptance criteria, 13 rules, NFR-SUP-01..05; consistency check fixes (D-103); business open items closed (D-104); UX aligned (D-105); stakeholder review approved (D-106); signed off as approved baseline v1.0 (D-107).",
+      "summary": "All sections drafted and reviewed section by section (D-97 to D-102). Need-basis result: user management (UM) and authentication (AUTH) in the POC; audit log and activity log (FR-ADM-101..117) as the only POC part of administration; administration, notifications and documents Phase 2. 45 functional requirements (FR-UM 13, FR-AUTH 20, FR-ADM 12) with acceptance criteria, 13 rules, NFR-SUP-01..05; consistency check fixes (D-103); business open items closed (D-104); UX aligned (D-105); stakeholder review approved (D-106); signed off as approved baseline v1.0 (D-107). Re-baselined v1.2 (D-222) and v1.3 (D-223) from the quality findings; v1.4 change request (D-224) re-reviewed by the business roles on 13 Dec 2026 (all approved), awaiting baseline approval.",
       "reviewers": [
         "Ananya Desai (sample reviewer)",
         "Sunil Bhatt (sample reviewer)",
@@ -2975,7 +2981,7 @@
       "author": "Rajesh Verma",
       "planned": null,
       "started": "2026-11-20",
-      "quality_score": "QR-003"
+      "quality_score": "QR-013"
     },
     {
       "code": "PMS-GOV-ADR002",
@@ -4757,6 +4763,93 @@
       "verdict": "Pass 81.3 (confirmed)",
       "path": null,
       "title": "Quality Review Score RUB-UX v1.0"
+    },
+    {
+      "id": "QR-010",
+      "type": "quality-review",
+      "artifacts": [
+        "PMS-BRD",
+        "PMS-BRD-M1-EIMS",
+        "PMS-BRD-M2-AMS",
+        "PMS-BRD-M3-LMS",
+        "PMS-BRD-M4-SMS",
+        "PMS-BRD-M5-SUP"
+      ],
+      "reviewers": [],
+      "date": "2026-12-13",
+      "verdict": "Pass 80.0 (unconfirmed, stale)",
+      "path": null,
+      "title": "Quality Review Score RUB-BRD v1.0"
+    },
+    {
+      "id": "QR-011",
+      "type": "quality-review",
+      "artifacts": [
+        "PMS-BRD",
+        "PMS-BRD-M1-EIMS",
+        "PMS-BRD-M2-AMS",
+        "PMS-BRD-M3-LMS",
+        "PMS-BRD-M4-SMS",
+        "PMS-BRD-M5-SUP"
+      ],
+      "reviewers": [],
+      "date": "2026-12-13",
+      "verdict": "Pass 80.0 (confirmed, stale)",
+      "path": null,
+      "title": "Quality Review Score RUB-BRD v1.0"
+    },
+    {
+      "id": "QR-012",
+      "type": "quality-review",
+      "artifacts": [
+        "PMS-BRD",
+        "PMS-BRD-M1-EIMS",
+        "PMS-BRD-M2-AMS",
+        "PMS-BRD-M3-LMS",
+        "PMS-BRD-M4-SMS",
+        "PMS-BRD-M5-SUP"
+      ],
+      "reviewers": [],
+      "date": "2026-12-13",
+      "verdict": "Pass 77.5 (unconfirmed, stale)",
+      "path": null,
+      "title": "Quality Review Score RUB-BRD v1.0"
+    },
+    {
+      "id": "QR-013",
+      "type": "quality-review",
+      "artifacts": [
+        "PMS-BRD",
+        "PMS-BRD-M1-EIMS",
+        "PMS-BRD-M2-AMS",
+        "PMS-BRD-M3-LMS",
+        "PMS-BRD-M4-SMS",
+        "PMS-BRD-M5-SUP"
+      ],
+      "reviewers": [],
+      "date": "2026-12-13",
+      "verdict": "Pass 77.5 (unconfirmed)",
+      "path": null,
+      "title": "Quality Review Score RUB-BRD v1.0"
+    },
+    {
+      "id": "RV-29",
+      "type": "peer",
+      "artifacts": [
+        "PMS-BRD",
+        "PMS-BRD-M1-EIMS",
+        "PMS-BRD-M2-AMS",
+        "PMS-BRD-M3-LMS",
+        "PMS-BRD-M4-SMS",
+        "PMS-BRD-M5-SUP"
+      ],
+      "reviewers": [
+        "Rajesh Verma"
+      ],
+      "date": "2026-12-13",
+      "verdict": "Approved",
+      "path": "docs/02-brd/reviews/PMS-BRD-Stakeholder-Review.md",
+      "title": "BRD re-review of the changes in baselines v1.1 to v1.4 by the business roles (D-224(c), PMS-BRD-SR §7); OI-14 for named stakeholder sign-off before live use"
     }
   ],
   "findings": [
@@ -7026,6 +7119,972 @@
       "summary": "Selected tab shown by styling only: SCR-SH-04 tabs use role='tablist' with links lacking role='tab' / aria-selected; team sub-tabs on SCR-AMS-03, SCR-LMS-03, SCR-SMS-02 carry no aria-current or aria-selected",
       "origin": "declared",
       "rule": "UX-R08"
+    },
+    {
+      "id": "QF-110",
+      "review": "QR-010",
+      "source": "PMS-BRD-M4-SMS",
+      "target": "PMS-BRD",
+      "category": "Inconsistent",
+      "severity": "Medium",
+      "status": "Resolved",
+      "owner": "Business analyst",
+      "due": null,
+      "summary": "The Admin exception for a salary record left without an active approver (BR-SMS-14, VR-SMS-05 on SCR-SMS-02 and SCR-SH-04) is not reflected in the approvals inbox: FR-CMN-010 and anchor §4.3 limit the Admin's inbox to the top-level employee, M4-SMS §4.2 omits the exception on SCR-SH-04, and no notification or dashboard item (NOT-SMS-01, NOT-SMS-04, FR-CMN-007) shows the Admin that such a record waits",
+      "origin": "declared",
+      "rule": "BRD-R05"
+    },
+    {
+      "id": "QF-111",
+      "review": "QR-010",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD-M5-SUP",
+      "category": "Inconsistent",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "Enterprise Architect",
+      "due": null,
+      "summary": "Anchor §11 roll-up totals 30 journeys and lists 3 for M5-SUP without UJ-SH-06, and KPI-01 targets 30 journeys, while §5.2 states 31; §5.2 cites UX Journey Index v1.3 (D-219) while §2.2 cites v1.4 (D-220), and C-07 still names UX v1.0 as the baseline",
+      "origin": "declared",
+      "rule": "BRD-R09"
+    },
+    {
+      "id": "QF-112",
+      "review": "QR-010",
+      "source": "PMS-BRD-M1-EIMS",
+      "target": "PMS-BRD-M5-SUP",
+      "category": "NFR-gap",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "Enterprise Architect",
+      "due": null,
+      "summary": "NFR-EIMS-02 and NFR-SUP-03 give 'Verified in security testing' as their measure, without a stated pass criterion (for example 0 findings)",
+      "origin": "declared",
+      "rule": "BRD-R07"
+    },
+    {
+      "id": "QF-113",
+      "review": "QR-011",
+      "source": "PMS-BRD-M4-SMS",
+      "target": "PMS-BRD-M4-SMS",
+      "category": "Inconsistent",
+      "severity": "High",
+      "status": "Resolved",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "BR-SMS-14 and the FR-SMS-028 acceptance criterion state the Admin-exception trigger in opposite time orders (record generated after vs before manager deactivation)",
+      "origin": "declared",
+      "rule": "BRD-R04"
+    },
+    {
+      "id": "QF-114",
+      "review": "QR-011",
+      "source": "PMS-BRD-M5-SUP",
+      "target": "PMS-BRD-M5-SUP",
+      "category": "Inconsistent",
+      "severity": "High",
+      "status": "Resolved",
+      "owner": "Product owner / Security owner",
+      "due": null,
+      "summary": "Locked-account message shown only for existing Employee Ids (FR-AUTH-005, BR-AUTH-01) reveals which ids exist, contradicting BR-AUTH-02 and the NFR-SUP-03 measure",
+      "origin": "declared",
+      "rule": "BRD-R04"
+    },
+    {
+      "id": "QF-115",
+      "review": "QR-011",
+      "source": "PMS-BRD-M4-SMS",
+      "target": "PMS-BRD-M4-SMS",
+      "category": "Inconsistent",
+      "severity": "Medium",
+      "status": "Resolved",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "§4.1 ROLE-ADM line says no access to other employees' salary, contradicting BR-SMS-14, FR-SMS-028 and the §4.2 matrix",
+      "origin": "declared",
+      "rule": "BRD-R05"
+    },
+    {
+      "id": "QF-116",
+      "review": "QR-011",
+      "source": "PMS-BRD-M4-SMS",
+      "target": "PMS-BRD-M4-SMS",
+      "category": "Missing",
+      "severity": "Medium",
+      "status": "Resolved",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "No rule for an inactive owner's Manager Approved or Disputed salary records; the active-owner reopen condition is only in the §6.1 table, not a §8 rule",
+      "origin": "declared",
+      "rule": "BRD-R04"
+    },
+    {
+      "id": "QF-117",
+      "review": "QR-011",
+      "source": "PMS-BRD-M3-LMS",
+      "target": "PMS-BRD-M3-LMS",
+      "category": "Missing",
+      "severity": "Medium",
+      "status": "Resolved",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "No module rule for a deactivated employee's own Submitted leave or leave dated after deactivation (only closed anchor OI-02 referenced)",
+      "origin": "declared",
+      "rule": "BRD-R04"
+    },
+    {
+      "id": "QF-118",
+      "review": "QR-011",
+      "source": "PMS-BRD-M2-AMS",
+      "target": "PMS-BRD-M2-AMS",
+      "category": "Ambiguous",
+      "severity": "Medium",
+      "status": "Resolved",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "FR-AMS-024/025 and their criteria do not state that reopen is refused for an inactive owner (§6.1, BR-CMN-15)",
+      "origin": "declared",
+      "rule": "BRD-R04"
+    },
+    {
+      "id": "QF-119",
+      "review": "QR-011",
+      "source": "PMS-BRD-M4-SMS",
+      "target": "PMS-BRD-M4-SMS",
+      "category": "Ambiguous",
+      "severity": "Medium",
+      "status": "Resolved",
+      "owner": "Business Analyst / Enterprise Architect",
+      "due": null,
+      "summary": "FR-SMS-043 / BR-SMS-11 void any non-voided record, but the §6.1 lifecycle has no Accepted → Voided transition",
+      "origin": "declared",
+      "rule": "BRD-R06"
+    },
+    {
+      "id": "QF-120",
+      "review": "QR-011",
+      "source": "PMS-BRD-M1-EIMS",
+      "target": "PMS-BRD-M1-EIMS",
+      "category": "Missing",
+      "severity": "Medium",
+      "status": "Resolved",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "UJ-EIMS-06 role-change effect (open sessions end, role applies at next sign-in) has no FR, §3.3 hand-over or INT-08 outcome",
+      "origin": "declared",
+      "rule": "BRD-R03"
+    },
+    {
+      "id": "QF-121",
+      "review": "QR-011",
+      "source": "PMS-BRD-M1-EIMS",
+      "target": "PMS-BRD-M1-EIMS",
+      "category": "Missing",
+      "severity": "Medium",
+      "status": "Resolved",
+      "owner": "Business Analyst / Product owner",
+      "due": null,
+      "summary": "Manager-to-Employee demotion (BR-EIMS-06, FR-EIMS-016) does not handle waiting decisions of inactive direct reports, which block deactivation",
+      "origin": "declared",
+      "rule": "BRD-R04"
+    },
+    {
+      "id": "QF-122",
+      "review": "QR-011",
+      "source": "PMS-BRD-M1-EIMS",
+      "target": "PMS-BRD-M4-SMS",
+      "category": "Ambiguous",
+      "severity": "Medium",
+      "status": "Resolved",
+      "owner": "SMS business owner",
+      "due": null,
+      "summary": "FR-EIMS-013 'generated after the change' unclear for salary records regenerated after a reopen (generation date vs work date)",
+      "origin": "declared",
+      "rule": "BRD-R04"
+    },
+    {
+      "id": "QF-123",
+      "review": "QR-011",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD-M2-AMS",
+      "category": "Missing",
+      "severity": "Medium",
+      "status": "Resolved",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "No FR-AMS answers INT-09 (attendance before a new joining date) or INT-11 (waiting attendance of inactive reports)",
+      "origin": "declared",
+      "rule": "BRD-R03"
+    },
+    {
+      "id": "QF-124",
+      "review": "QR-011",
+      "source": "PMS-BRD-M5-SUP",
+      "target": "PMS-BRD-M5-SUP",
+      "category": "Ambiguous",
+      "severity": "Medium",
+      "status": "Resolved",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "Lock rules do not say whether the failed count resets on lock expiry, whether attempts while locked count, or the time window of 'in a row'",
+      "origin": "declared",
+      "rule": "BRD-R04"
+    },
+    {
+      "id": "QF-125",
+      "review": "QR-011",
+      "source": "PMS-BRD-M5-SUP",
+      "target": "PMS-BRD-M5-SUP",
+      "category": "Missing",
+      "severity": "Medium",
+      "status": "Resolved",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "§5.3 account lifecycle lacks the temporary-password reset transition and the out-of-system reset of the Admin account",
+      "origin": "declared",
+      "rule": "BRD-R06"
+    },
+    {
+      "id": "QF-126",
+      "review": "QR-011",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD",
+      "category": "Missing",
+      "severity": "Medium",
+      "status": "Resolved",
+      "owner": "Product owner / Finance Manager",
+      "due": null,
+      "summary": "No retention period in any module §9 beyond 'never deleted'; no retention for identity-provider security events; NFR-10 statutory retention confirmation has no owned open item",
+      "origin": "declared",
+      "rule": "BRD-R06"
+    },
+    {
+      "id": "QF-127",
+      "review": "QR-011",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD",
+      "category": "Missing",
+      "severity": "Medium",
+      "status": "Resolved",
+      "owner": "Product owner",
+      "due": null,
+      "summary": "v1.1 and v1.2 re-baselines approved by the Product owner only; no HR / Finance or SME review recorded although §4.1 says they review and approve the BRD set",
+      "origin": "declared",
+      "rule": "BRD-R10"
+    },
+    {
+      "id": "QF-128",
+      "review": "QR-011",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD",
+      "category": "Inconsistent",
+      "severity": "Medium",
+      "status": "Resolved",
+      "owner": "Enterprise Architect",
+      "due": null,
+      "summary": "Anchor §2.2 cites UX summaries and mockups v1.1 (D-105) while the UX set in force is v1.5 (D-221)",
+      "origin": "declared",
+      "rule": "BRD-R10"
+    },
+    {
+      "id": "QF-129",
+      "review": "QR-011",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD",
+      "category": "Inconsistent",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "Enterprise Architect",
+      "due": null,
+      "summary": "§2.2 decision-log range 'D-01 to D-217' is stale in all six documents (D-220–D-222 cited); headers have no explicit Status field",
+      "origin": "declared",
+      "rule": "BRD-R10"
+    },
+    {
+      "id": "QF-130",
+      "review": "QR-011",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD",
+      "category": "NFR-gap",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "Enterprise Architect",
+      "due": null,
+      "summary": "AMS and LMS define no module NFR ids or mapping to anchor NFRs, EIMS has no performance target, and audit / activity-log volumes are not sized",
+      "origin": "declared",
+      "rule": "BRD-R07"
+    },
+    {
+      "id": "QF-131",
+      "review": "QR-011",
+      "source": "PMS-BRD-M3-LMS",
+      "target": "PMS-BRD-M3-LMS",
+      "category": "Missing",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "INT-09 reports leave before a proposed new joining date but no BR states whether the change is refused or allowed",
+      "origin": "declared",
+      "rule": "BRD-R04"
+    },
+    {
+      "id": "QF-132",
+      "review": "QR-011",
+      "source": "PMS-BRD-M3-LMS",
+      "target": "PMS-BRD-M3-LMS",
+      "category": "Inconsistent",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "FR-LMS-014 overlap message names only submitted leave while VR-LMS-03 also blocks approved leave",
+      "origin": "declared",
+      "rule": "BRD-R04"
+    },
+    {
+      "id": "QF-133",
+      "review": "QR-011",
+      "source": "PMS-BRD-M5-SUP",
+      "target": "PMS-BRD-M5-SUP",
+      "category": "Missing",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "§3.3 omits the Manager Id hand-over from EIMS (FR-EIMS-017 → FR-UM-014); activity-log purge and lock expiry not defined as jobs or system events",
+      "origin": "declared",
+      "rule": "BRD-R08"
+    },
+    {
+      "id": "QF-134",
+      "review": "QR-011",
+      "source": "PMS-BRD-M2-AMS",
+      "target": "PMS-BRD-M2-AMS",
+      "category": "Inconsistent",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "§15 maps all VR/BR rules in bulk to UJ-AMS-01 and system FR-AMS-030/032 to UJ-AMS-03; INT-07 omits NOT-AMS-06",
+      "origin": "declared",
+      "rule": "BRD-R09"
+    },
+    {
+      "id": "QF-135",
+      "review": "QR-011",
+      "source": "PMS-BRD-M5-SUP",
+      "target": "PMS-BRD-M5-SUP",
+      "category": "Missing",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "§13 traceability does not map NFR-SUP-01–05 or the user-story ids",
+      "origin": "declared",
+      "rule": "BRD-R09"
+    },
+    {
+      "id": "QF-136",
+      "review": "QR-011",
+      "source": "PMS-BRD-M2-AMS",
+      "target": "PMS-BRD-M2-AMS",
+      "category": "Missing",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "Reopen dialog used by UJ-AMS-04 on SCR-SMS-02 / SCR-SH-04 is not in the §4.2 access matrix",
+      "origin": "declared",
+      "rule": "BRD-R05"
+    },
+    {
+      "id": "QF-137",
+      "review": "QR-011",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD",
+      "category": "Inconsistent",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "Enterprise Architect",
+      "due": null,
+      "summary": "NFR-02 availability covers Monday to Saturday while A-02 / BR-CMN-10 allow attendance and leave on any date",
+      "origin": "declared",
+      "rule": "BRD-R02"
+    },
+    {
+      "id": "QF-138",
+      "review": "QR-011",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD",
+      "category": "Inconsistent",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "Enterprise Architect",
+      "due": null,
+      "summary": "Anchor §11 coverage status still reads 'Approved (D-107)' and §11/§12 keep draft-phase wording",
+      "origin": "declared",
+      "rule": "BRD-R09"
+    },
+    {
+      "id": "QF-139",
+      "review": "QR-011",
+      "source": "PMS-BRD-M5-SUP",
+      "target": "PMS-BRD-M5-SUP",
+      "category": "Ambiguous",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "Enterprise Architect",
+      "due": null,
+      "summary": "SUP section numbering differs from the module template (rules §10, data §11, NFR §12, trace §13, open items §14) without a stated variant",
+      "origin": "declared",
+      "rule": "BRD-R10"
+    },
+    {
+      "id": "QF-140",
+      "review": "QR-011",
+      "source": "PMS-BRD-M4-SMS",
+      "target": "PMS-BRD-M4-SMS",
+      "category": "Ambiguous",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "NOT-SMS-06 informs the employee of a void only through a status hidden unless 'Show voided' is on",
+      "origin": "declared",
+      "rule": "BRD-R08"
+    },
+    {
+      "id": "QF-141",
+      "review": "QR-011",
+      "source": "PMS-BRD-M1-EIMS",
+      "target": "PMS-BRD-M1-EIMS",
+      "category": "Ambiguous",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "FR-EIMS-001 says all employees but its criterion says active employees; age check on joining-date change when date of birth is not yet entered is unstated",
+      "origin": "declared",
+      "rule": "BRD-R04"
+    },
+    {
+      "id": "QF-142",
+      "review": "QR-012",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD-M4-SMS",
+      "category": "Missing",
+      "severity": "High",
+      "status": "In-progress",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "INT-11 (waiting Generated or Disputed salary records of a manager's inactive reports) has no FR-SMS with acceptance criteria and no §15 trace; anchor §7 INT-11 cites only FR-AMS-034 and FR-LMS-029",
+      "origin": "declared",
+      "rule": "BRD-R03"
+    },
+    {
+      "id": "QF-143",
+      "review": "QR-012",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD-M4-SMS",
+      "category": "Inconsistent",
+      "severity": "Medium",
+      "status": "In-progress",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "SMS §3.3 and §11 INT-11 trigger covers only manager deactivation, not the role change to Employee stated in the anchor, EIMS, AMS, LMS and BR-SMS-14",
+      "origin": "declared",
+      "rule": "BRD-R03"
+    },
+    {
+      "id": "QF-144",
+      "review": "QR-012",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD",
+      "category": "Inconsistent",
+      "severity": "Medium",
+      "status": "In-progress",
+      "owner": "Enterprise Architect",
+      "due": null,
+      "summary": "Anchor §2.3 lists every module BRD as v1.2 / Approved (D-222) while the module documents and anchor §11 are v1.3 / Approved (D-223)",
+      "origin": "declared",
+      "rule": "BRD-R10"
+    },
+    {
+      "id": "QF-145",
+      "review": "QR-012",
+      "source": "PMS-BRD-M1-EIMS",
+      "target": "PMS-BRD-M2-AMS",
+      "category": "Missing",
+      "severity": "Medium",
+      "status": "In-progress",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "Submitted attendance when the Admin changes an employee's manager (moves to the new manager, FR-EIMS-017, D-104) is not stated in AMS §3.3, §7 or §8.1",
+      "origin": "declared",
+      "rule": "BRD-R03"
+    },
+    {
+      "id": "QF-146",
+      "review": "QR-012",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD",
+      "category": "Missing",
+      "severity": "Medium",
+      "status": "Resolved",
+      "owner": "Product owner",
+      "due": null,
+      "summary": "v1.1–v1.3 re-baselines adding new rules and FRs (e.g. BR-LMS-10/11, BR-SMS-14/15, JOB-SUP-01) were approved by the Product owner only, with no reviewer or SME re-review recorded in §1.2",
+      "origin": "declared",
+      "rule": "BRD-R10"
+    },
+    {
+      "id": "QF-147",
+      "review": "QR-012",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD",
+      "category": "Missing",
+      "severity": "Low",
+      "status": "In-progress",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "Module §16 (SUP §14) open-item sections do not list open OI-13 although every module's retention text depends on it",
+      "origin": "declared",
+      "rule": "BRD-R09"
+    },
+    {
+      "id": "QF-148",
+      "review": "QR-012",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD",
+      "category": "Inconsistent",
+      "severity": "Low",
+      "status": "In-progress",
+      "owner": "Enterprise Architect",
+      "due": null,
+      "summary": "Anchor glossary 'Reconciliation', ROLE SYS-REC and 'Voided' omit the Accepted-record exception stated in JOB-CMN-01 (D-223)",
+      "origin": "declared",
+      "rule": "BRD-R04"
+    },
+    {
+      "id": "QF-149",
+      "review": "QR-012",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD",
+      "category": "Missing",
+      "severity": "Low",
+      "status": "In-progress",
+      "owner": "Enterprise Architect",
+      "due": null,
+      "summary": "JOB-CMN-01 has no rule for a failed or missed run; JOB-SUP-01 (SUP §8.3) is not in the anchor §7 job catalogue",
+      "origin": "declared",
+      "rule": "BRD-R08"
+    },
+    {
+      "id": "QF-150",
+      "review": "QR-012",
+      "source": "PMS-BRD-M4-SMS",
+      "target": "PMS-BRD-M4-SMS",
+      "category": "Ambiguous",
+      "severity": "Low",
+      "status": "In-progress",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "No example of how a salary record is left without an active approver (BR-SMS-14) when INT-11 refuses deactivation while records wait; LMS has no equivalent exception and no reason is given",
+      "origin": "declared",
+      "rule": "BRD-R04"
+    },
+    {
+      "id": "QF-151",
+      "review": "QR-012",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD-M4-SMS",
+      "category": "NFR-gap",
+      "severity": "Low",
+      "status": "In-progress",
+      "owner": "Enterprise Architect",
+      "due": null,
+      "summary": "SMS §13 has no applicable-NFR table; NFR-02, 03, 04, 09 and 10 are not tied to SMS behaviour (AMS and LMS have one)",
+      "origin": "declared",
+      "rule": "BRD-R07"
+    },
+    {
+      "id": "QF-152",
+      "review": "QR-012",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD",
+      "category": "NFR-gap",
+      "severity": "Low",
+      "status": "In-progress",
+      "owner": "Enterprise Architect",
+      "due": null,
+      "summary": "Activity-log volume not sized (anchor §8.1, SUP §12); month-end peaks not quantified (AMS, SMS §13); LMS §13 applies the page-load measure to API hand-overs",
+      "origin": "declared",
+      "rule": "BRD-R07"
+    },
+    {
+      "id": "QF-153",
+      "review": "QR-012",
+      "source": "PMS-BRD-M5-SUP",
+      "target": "PMS-BRD-M5-SUP",
+      "category": "Ambiguous",
+      "severity": "Low",
+      "status": "In-progress",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "Wrong-password attempts on a Disabled account and the response for a disabled and locked account are not defined (§5.3, §10.1, BR-AUTH-01); BR-UM-02 'cannot be changed' conflicts with the Admin changing its own password",
+      "origin": "declared",
+      "rule": "BRD-R04"
+    },
+    {
+      "id": "QF-154",
+      "review": "QR-012",
+      "source": "PMS-BRD-M2-AMS",
+      "target": "PMS-BRD-M2-AMS",
+      "category": "Inconsistent",
+      "severity": "Low",
+      "status": "In-progress",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "§3.1 and §5 omit UJ-SYS-01–03 traced in §15; FR-AMS-014 has no message for a date before the date of joining (VR-AMS-03); FR-AMS-024/025 cite only SCR-AMS-03",
+      "origin": "declared",
+      "rule": "BRD-R03"
+    },
+    {
+      "id": "QF-155",
+      "review": "QR-012",
+      "source": "PMS-BRD-M3-LMS",
+      "target": "PMS-BRD-M3-LMS",
+      "category": "Missing",
+      "severity": "Low",
+      "status": "In-progress",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "§4.2 has no row for SCR-SH-03 used by UJ-LMS-03; §9.1 'Approved Date' also records rejection decisions",
+      "origin": "declared",
+      "rule": "BRD-R05"
+    },
+    {
+      "id": "QF-156",
+      "review": "QR-012",
+      "source": "PMS-BRD-M1-EIMS",
+      "target": "PMS-BRD-M1-EIMS",
+      "category": "Missing",
+      "severity": "Low",
+      "status": "In-progress",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "FR-EIMS-022 omits VR-EIMS-10; §9.1 has no Role attribute row (BR-EIMS-09); §15 UJ-EIMS-05 row traces no VR-EIMS rules",
+      "origin": "declared",
+      "rule": "BRD-R09"
+    },
+    {
+      "id": "QF-157",
+      "review": "QR-012",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD",
+      "category": "Ambiguous",
+      "severity": "Low",
+      "status": "In-progress",
+      "owner": "Enterprise Architect",
+      "due": null,
+      "summary": "§2.2 cites the decision log as 'current entries' with no version in all six documents; SUP §2.2 rule and decision lists incomplete and FR-AUTH-024 cites UX v1.1 while §2.2 cites v1.5",
+      "origin": "declared",
+      "rule": "BRD-R10"
+    },
+    {
+      "id": "QF-158",
+      "review": "QR-013",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD",
+      "category": "Missing",
+      "severity": "Medium",
+      "status": "Open",
+      "owner": "Enterprise Architect",
+      "due": null,
+      "summary": "Anchor §5.1 flow names only 'Admin for the top-level employee'; the Admin exception for salary records without an active approver (BR-SMS-14), leave cancellation and profile / change-request withdrawal branches are not shown",
+      "origin": "declared",
+      "rule": "BRD-R03"
+    },
+    {
+      "id": "QF-159",
+      "review": "QR-013",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD",
+      "category": "Ambiguous",
+      "severity": "Medium",
+      "status": "Open",
+      "owner": "Business owner (Finance)",
+      "due": null,
+      "summary": "Earnings defined differently: FR-CMN-002 excludes Voided and Disputed records, BR-CMN-16 and §5.1 step 13 exclude only Voided",
+      "origin": "declared",
+      "rule": "BRD-R04"
+    },
+    {
+      "id": "QF-160",
+      "review": "QR-013",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD",
+      "category": "Inconsistent",
+      "severity": "Medium",
+      "status": "Open",
+      "owner": "Product owner",
+      "due": null,
+      "summary": "DEP-05 (BRD approved by business stakeholders before HLD) and A-05 (managers available) conflict with OI-14, which defers sign-off by the named stakeholders to Phase 2",
+      "origin": "declared",
+      "rule": "BRD-R02"
+    },
+    {
+      "id": "QF-161",
+      "review": "QR-013",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD",
+      "category": "NFR-gap",
+      "severity": "Medium",
+      "status": "Open",
+      "owner": "Enterprise Architect",
+      "due": null,
+      "summary": "Month-end peak (3× average approvals) and 20 % headroom in §8.1 have no matching performance or concurrency target (NFR-01 at 25 users, NFR-07 at 50)",
+      "origin": "declared",
+      "rule": "BRD-R07"
+    },
+    {
+      "id": "QF-162",
+      "review": "QR-013",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD",
+      "category": "Ambiguous",
+      "severity": "Medium",
+      "status": "Open",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "BR-CMN-06 says the Admin deactivates after attendance is submitted; not stated whether the system enforces this or it is a procedure",
+      "origin": "declared",
+      "rule": "BRD-R04"
+    },
+    {
+      "id": "QF-163",
+      "review": "QR-013",
+      "source": "PMS-BRD-M3-LMS",
+      "target": "PMS-BRD-M3-LMS",
+      "category": "Inconsistent",
+      "severity": "Medium",
+      "status": "Open",
+      "owner": "Business owner (HR)",
+      "due": null,
+      "summary": "BR-LMS-11 lets Rejected leave block a joining-date change, while BR-LMS-05 says Rejected leave cannot be cancelled; no way to clear the block (AMS excludes discarded entries)",
+      "origin": "declared",
+      "rule": "BRD-R04"
+    },
+    {
+      "id": "QF-164",
+      "review": "QR-013",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD-M2-AMS",
+      "category": "Missing",
+      "severity": "Medium",
+      "status": "Open",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "AMS and LMS define display when the other module is unavailable (FR-AMS-008, FR-LMS-008) but not submit behaviour when the attendance–leave check (VR-AMS-04, VR-LMS-04, INT-06) cannot run",
+      "origin": "declared",
+      "rule": "BRD-R04"
+    },
+    {
+      "id": "QF-165",
+      "review": "QR-013",
+      "source": "PMS-BRD-M1-EIMS",
+      "target": "PMS-BRD-M2-AMS",
+      "category": "Ambiguous",
+      "severity": "Medium",
+      "status": "Open",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "FR-AMS-035 moves only Submitted attendance on a manager change; who may reopen a disputed record approved by the former manager is not stated",
+      "origin": "declared",
+      "rule": "BRD-R05"
+    },
+    {
+      "id": "QF-166",
+      "review": "QR-013",
+      "source": "PMS-BRD-M4-SMS",
+      "target": "PMS-BRD-M4-SMS",
+      "category": "Missing",
+      "severity": "Medium",
+      "status": "Open",
+      "owner": "Business owner (Finance)",
+      "due": null,
+      "summary": "No rule or edge case for salary record generation when the employee's hourly wage rate is missing or zero",
+      "origin": "declared",
+      "rule": "BRD-R04"
+    },
+    {
+      "id": "QF-167",
+      "review": "QR-013",
+      "source": "PMS-BRD-M4-SMS",
+      "target": "PMS-BRD-M4-SMS",
+      "category": "Ambiguous",
+      "severity": "Medium",
+      "status": "Open",
+      "owner": "Product owner",
+      "due": null,
+      "summary": "BR-SMS-15 leaves a Manager Approved record of an inactive owner permanently non-final while it counts in earnings and team totals; no closure or final state",
+      "origin": "declared",
+      "rule": "BRD-R06"
+    },
+    {
+      "id": "QF-168",
+      "review": "QR-013",
+      "source": "PMS-BRD-M5-SUP",
+      "target": "PMS-BRD-M5-SUP",
+      "category": "Missing",
+      "severity": "Medium",
+      "status": "Open",
+      "owner": "Enterprise Architect",
+      "due": null,
+      "summary": "No requirement for the identity provider being unavailable during Admin deactivation, password reset or role change; employee record and account can get out of step",
+      "origin": "declared",
+      "rule": "BRD-R08"
+    },
+    {
+      "id": "QF-169",
+      "review": "QR-013",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD-M3-LMS",
+      "category": "Inconsistent",
+      "severity": "Medium",
+      "status": "Open",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "AMS and LMS §3.3 / §15 and anchor R-02 cite BR-CMN-13 for the manager-change hand-over, but AMS and LMS §8 exclude BR-CMN-13 and the rule that moves waiting items is INT-04 / FR-EIMS-017",
+      "origin": "declared",
+      "rule": "BRD-R09"
+    },
+    {
+      "id": "QF-170",
+      "review": "QR-013",
+      "source": "PMS-BRD-M4-SMS",
+      "target": "PMS-BRD-M4-SMS",
+      "category": "Inconsistent",
+      "severity": "Low",
+      "status": "Open",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "INT-11 direction: SMS §3.3 shows 'Out' to EIMS while SMS §11 and anchor §7 show EIMS → SMS",
+      "origin": "declared",
+      "rule": "BRD-R08"
+    },
+    {
+      "id": "QF-171",
+      "review": "QR-013",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD-M1-EIMS",
+      "category": "Inconsistent",
+      "severity": "Low",
+      "status": "Open",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "EIMS and AMS §4.2 omit SCR-SH-03 although their journeys use it; 'Approved Date' covering rejections is clarified only in LMS §9.1",
+      "origin": "declared",
+      "rule": "BRD-R05"
+    },
+    {
+      "id": "QF-172",
+      "review": "QR-013",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD",
+      "category": "NFR-gap",
+      "severity": "Low",
+      "status": "Open",
+      "owner": "Enterprise Architect",
+      "due": null,
+      "summary": "LMS and SMS §13 peaks only 'anchor daily peaks'; SMS has no peak for disputes, keep-as-is or voids; AMS, LMS, SMS have no module NFR ids; NFR-04 keyboard / colour has no test criterion; SUP activity-log volume counts sign-ins only",
+      "origin": "declared",
+      "rule": "BRD-R07"
+    },
+    {
+      "id": "QF-173",
+      "review": "QR-013",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD",
+      "category": "Missing",
+      "severity": "Low",
+      "status": "Open",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "AMS, LMS, SMS §15 do not trace NOT / RPT ids (SMS also US-SMS-01–06); LMS §15 UJ-LMS-04 row lists SCR-LMS-01 not in §5; anchor §11 is a count roll-up only",
+      "origin": "declared",
+      "rule": "BRD-R09"
+    },
+    {
+      "id": "QF-174",
+      "review": "QR-013",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD",
+      "category": "Inconsistent",
+      "severity": "Low",
+      "status": "Open",
+      "owner": "Product owner",
+      "due": null,
+      "summary": "All six: v1.4 re-review approved but §1.2 has no Product owner v1.4 sign-off; anchor history has no row for the move to UX v1.5 (D-221); Document ID embeds the version",
+      "origin": "declared",
+      "rule": "BRD-R10"
+    },
+    {
+      "id": "QF-175",
+      "review": "QR-013",
+      "source": "PMS-BRD-M1-EIMS",
+      "target": "PMS-BRD-M1-EIMS",
+      "category": "Ambiguous",
+      "severity": "Low",
+      "status": "Open",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "A deactivated employee's Draft or Rejected change request stays open with no closure rule; FR-LMS-014 gives no message text for a date before joining; FR-LMS-029 and FR-EIMS-018 bundle several checks",
+      "origin": "declared",
+      "rule": "BRD-R06"
+    },
+    {
+      "id": "QF-176",
+      "review": "QR-013",
+      "source": "PMS-BRD-M5-SUP",
+      "target": "PMS-BRD-M5-SUP",
+      "category": "Missing",
+      "severity": "Low",
+      "status": "Open",
+      "owner": "Security / IT owner",
+      "due": null,
+      "summary": "No recovery path for a locked sole PMS Administrator account; identity-provider events kept 90 days vs audit log for life (authoritative source unclear); user-account retention tied to payroll OI-13",
+      "origin": "declared",
+      "rule": "BRD-R04"
+    },
+    {
+      "id": "QF-177",
+      "review": "QR-013",
+      "source": "PMS-BRD-M4-SMS",
+      "target": "PMS-BRD-M4-SMS",
+      "category": "Missing",
+      "severity": "Low",
+      "status": "Open",
+      "owner": "Business Analyst",
+      "due": null,
+      "summary": "No worked rounding-boundary example for 'rounded half up to 2 decimals' (BR-SMS-05); anchor §2.5 does not define the A-, C-, DEP-, R-, OBJ-, KPI-, ROLE- and SYS- prefixes",
+      "origin": "declared",
+      "rule": "BRD-R04"
+    },
+    {
+      "id": "QF-178",
+      "review": "QR-013",
+      "source": "PMS-BRD",
+      "target": "PMS-BRD-M3-LMS",
+      "category": "Inconsistent",
+      "severity": "Low",
+      "status": "Open",
+      "owner": "Enterprise Architect",
+      "due": null,
+      "summary": "Anchor §7 cites FR-LMS-029 for both INT-09 and INT-11 and does not reference new FR-LMS-030; OI-14 names a Security / IT owner absent from anchor §4.1",
+      "origin": "declared",
+      "rule": "BRD-R08"
     }
   ],
   "coverage": [
@@ -9578,6 +10637,36 @@
       "status": "Accepted",
       "path": "docs/decisions/adr/ADR-001-frontend-composition.md",
       "summary": "Each module frontend is built as a library package and imported into the shell app for the POC; runtime micro-frontends (Module Federation) after the POC. Decision log ref D-23."
+    },
+    {
+      "id": "D-222",
+      "title": "BRD set v1.2 approved (change request)",
+      "date": "2026-12-13",
+      "author": "Rajesh Verma",
+      "area": "Business",
+      "stage": 2,
+      "summary": "apply the open findings of the BRD quality reviews QR-003 and QR-010 (QF-014 to QF-026, QF-110 to QF-112). Editorial: Administrator exception of D-214 carried into the approvals inbox, access tables, notifications and dashboard; journey count 31; UX references; FR numbering note; NFR-08 and security NFR measures; volume estimates; INT-11 and manager-change hand-overs; SUP assumptions, constraints and dependencies, user-account lifecycle and shell screen access. Business decisions: (a) QF-023 option 1 – no last-working-day field; deactivate after attendance up to the last working day is submitted; (b) QF-024 option 1 – future leave stays as it stands, inactive employees left out of \"Also away\"; (c) QF-016 option 1 – records kept for the life of the system, statutory period confirmed before live use. Template brd-sup-template gains §3.4. Approved by Rajesh Verma (product owner); (a) to (c) and the volume estimates confirmed by the product owner on behalf of the HR Manager and Finance Manager, as for D-106.",
+      "path": "docs/decisions/decision-log.md"
+    },
+    {
+      "id": "D-223",
+      "title": "BRD set v1.3 approved (change request)",
+      "date": "2026-12-13",
+      "author": "Rajesh Verma",
+      "area": "Business",
+      "stage": 2,
+      "summary": "apply the findings of the BRD quality review QR-011 (QF-113 to QF-141) and strengthen the business and validation rules, functional coverage, users and access, lifecycles and data, and NFR areas (deactivation and role-change table BR-CMN-20; edge-case tables in every module; answers to INT-09 and INT-11 in AMS and LMS; retention in every data section; module NFR mapping; audit and activity-log volumes). Product-owner decisions taken on 13 Dec 2026: (a) the Admin exception BR-SMS-14 depends on the record state (waiting for a decision, owner's manager inactive or no longer a Manager), whatever the order of events; (b) sign-in shows one generic message for an unknown Employee Id, a wrong password and a locked account, with standing help text on the lock (amends the locked message of D-26 and D-97); (c) the failed sign-in count resets on success, on lock expiry and on an Admin reset, attempts while locked are not counted, \"in a row\" has no time window; (d) a role change ends all open sessions and applies at the next sign-in (FR-EIMS-019, FR-AUTH-025; as UX v1.5, D-221); (e) BR-LMS-10 and (f) BR-SMS-15 restate BR-CMN-06 and BR-CMN-15 for leave and salary records of a deactivated employee (no change to D-222(b)); (g) a manager's role cannot change to Employee while active reports exist or decisions of inactive reports wait (BR-EIMS-06, BR-CMN-14, INT-11); (h) a regenerated salary record uses the rate in force when it is generated; (i) an Accepted salary record is final and never voided, a mismatch is only logged; (j) retention \"life of the system\" (D-222(c)) stated in every data section, OI-13 opened for the statutory period (Finance Manager), identity-provider security events kept 90 days; (k) business stakeholders' confirmation recorded per re-baseline (D-106); (l) NFR-02 availability Monday to Sunday; (m) home-dashboard notice of a voided salary record; JOB-SUP-01 activity-log purge daily at 02:00 IST. UX and HLD follow-ups for (b), (g), (m) and JOB-SUP-01 to be approved separately. Approved by Rajesh Verma (product owner) on 13 Dec 2026 as BRD baseline v1.3; decisions (e) to (h) and (j) confirmed by the product owner on behalf of the HR Manager and Finance Manager, as for D-106.",
+      "path": "docs/decisions/decision-log.md"
+    },
+    {
+      "id": "D-224",
+      "title": "BRD set v1.4 change request (re-reviewed, awaiting baseline approval)",
+      "date": "2026-12-13",
+      "author": "Rajesh Verma",
+      "area": "Business",
+      "stage": 2,
+      "summary": "apply the findings of the BRD quality review QR-012 (QF-142 to QF-157): FR-SMS-047 answers INT-11 and the SMS hand-over covers a manager's role change to Employee; FR-AMS-035 and FR-LMS-030 move a changed employee's Submitted attendance and leave to the new manager (as D-104); anchor §2.3 and §11 module versions; reconciliation exception for Accepted records in the glossary and SYS-REC; JOB-CMN-01 failure handling and JOB-SUP-01 in the anchor job catalogue; applicable-NFR table in SMS §13; activity-log volume and month-end peaks quantified as planning assumptions; OI-13 listed in every module's open items; reference and traceability corrections in all six documents. Product-owner decisions proposed, to be confirmed: (a) the Admin exception BR-SMS-14 arises only for a salary record that starts waiting after its owner's manager became inactive or no longer a Manager (a record generated later by the reconciliation, or a dispute raised after the change), since INT-11 refuses the change while records wait; leave needs no such exception; (b) sign-in to a Disabled account gets the generic sign-in message, and the inactive-account message only after the correct password (unchanged, FR-AUTH-004, D-97); attempts on it are not counted and never lock it, and disabling clears any lock and the failed count (BR-AUTH-05); (c) the v1.1 to v1.4 changes are re-reviewed by the business analyst, module business owners and Security / IT (SUP) before the v1.4 baseline is approved, recorded per document in §1.2. (a) and (b) confirmed by Rajesh Verma (product owner) on 13 Dec 2026; (c) re-review of the v1.1 to v1.4 changes held on 13 Dec 2026 by the D-106 route (PMS-BRD-SR §7), approved by every role with no comments, with OI-14 for named stakeholder sign-off before live use; BRD set v1.4 revision 0.2 awaiting baseline approval.",
+      "path": "docs/decisions/decision-log.md"
     }
   ],
   "activity": [
@@ -11524,6 +12613,70 @@
       "type": "commit",
       "summary": "15 mockup screenshots retaken from the v1.5 mockups (D-221).",
       "ref": "60967c2"
+    },
+    {
+      "date": "2026-12-13",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "quality-review",
+      "summary": "Quality Review Score RUB-BRD re-review recorded on BRD v1.1 rev 1.2: 80.0 Pass (QR-010); 3 findings raised (1 Medium, 2 Low), later fixed in v1.3.",
+      "ref": "#/score/QR-010"
+    },
+    {
+      "date": "2026-12-13",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "decision",
+      "summary": "BRD set v1.2 approved (D-222): open findings of QR-003 and QR-010 applied (QF-014 to QF-026, QF-110 to QF-112); business decisions on the last working day, future leave of inactive employees and record retention; SUP template §3.4 added.",
+      "ref": "D-222"
+    },
+    {
+      "date": "2026-12-13",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "quality-review",
+      "summary": "Quality Review Score RUB-BRD re-review recorded on BRD v1.2: 80.0 Pass (QR-011), confirmed by the product owner; 29 findings raised (2 High, 14 Medium, 13 Low).",
+      "ref": "#/score/QR-011"
+    },
+    {
+      "date": "2026-12-13",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "decision",
+      "summary": "BRD set v1.3 approved (D-223): findings of QR-011 applied, with edge-case tables in every module, deactivation and role-change rules, retention and NFR mapping; findings QF-110 to QF-141 resolved.",
+      "ref": "D-223"
+    },
+    {
+      "date": "2026-12-13",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "quality-review",
+      "summary": "Quality Review Score RUB-BRD re-review recorded on BRD v1.3: 77.5 Pass (QR-012); 16 findings raised (1 High, 4 Medium, 11 Low), taken up in the v1.4 change request.",
+      "ref": "#/score/QR-012"
+    },
+    {
+      "date": "2026-12-13",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "decision",
+      "summary": "BRD set v1.4 revision 0.1 drafted (change request D-224) from the QR-012 findings; product-owner decisions (a) Admin exception for salary records and (b) sign-in to a disabled account confirmed.",
+      "ref": "D-224"
+    },
+    {
+      "date": "2026-12-13",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "review",
+      "summary": "Re-review of the BRD changes in baselines v1.1 to v1.4 held with the business analyst, module business owners and Security / IT (PMS-BRD-SR §7): all approved, no comments; OI-14 opened for named stakeholder sign-off before live use; BRD set v1.4 revision 0.2 awaits baseline approval.",
+      "ref": "RV-29"
+    },
+    {
+      "date": "2026-12-13",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "quality-review",
+      "summary": "Quality Review Score RUB-BRD review recorded on BRD v1.4 rev 0.2: 77.5 Pass (QR-013), not yet confirmed; 21 findings raised (12 Medium, 9 Low).",
+      "ref": "#/score/QR-013"
     }
   ],
   "change_requests": [],
@@ -11609,7 +12762,25 @@
       "ref": "#/stage/4"
     },
     {
-      "item": "Re-run the remaining quality reviews against the v1.1 documents in a new session: RUB-BRD, RUB-HLD, GAP-UX-BRD --gate, GAP-BRD-HLD --gate; then confirm them (RUB-UX done: QR-009)",
+      "item": "Approve the BRD set v1.4 baseline (D-224) and record the product-owner sign-off in §1.2 of the six documents (QF-174)",
+      "owner": "Product owner",
+      "when": "Next",
+      "ref": "D-224"
+    },
+    {
+      "item": "Confirm QR-013 (BRD 77.5 Pass) and decide owner, due date and status of findings QF-158 to QF-178",
+      "owner": "Product owner",
+      "when": "Before Stage 4 starts",
+      "ref": "#/score/QR-013"
+    },
+    {
+      "item": "Update finding statuses in the review records: QF-012 to QF-026 of QR-003 (fixed in BRD v1.1 / v1.2, D-217, D-222) and the in-progress QF-142 to QF-157 of QR-012 once v1.4 is approved",
+      "owner": "Enterprise Architect",
+      "when": "Next",
+      "ref": "#/quality"
+    },
+    {
+      "item": "Re-run the remaining quality reviews in new sessions: RUB-HLD, GAP-UX-BRD --gate, GAP-BRD-HLD --gate, and RUB-TEMPLATE (stale after the SUP template change, D-222); then confirm them (RUB-UX: QR-009, RUB-BRD: QR-013 done)",
       "owner": "Enterprise Architect",
       "when": "Before Stage 4 starts",
       "ref": "#/quality"
@@ -11619,12 +12790,6 @@
       "owner": "Product owner",
       "when": "Before Stage 4 starts",
       "ref": "#/score/QR-009"
-    },
-    {
-      "item": "Align BRD FR-UM-011 wording with the role-change behaviour of D-221 (sessions end; new role at next sign-in) and the anchor UX reference (§2.2 v1.4, §5.2 v1.3) with UX v1.5 in the next BRD revision",
-      "owner": "Enterprise Architect",
-      "when": "Next BRD revision",
-      "ref": "D-221"
     },
     {
       "item": "Approve the eight Stage 4 rubrics after fixing the PRD and story id formats in the configuration",
@@ -12497,7 +13662,7 @@
       "folder": "docs/02-brd",
       "kind": "artifact",
       "ext": ".md",
-      "size": 48091,
+      "size": 58040,
       "created": "2026-11-18",
       "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
@@ -12511,7 +13676,7 @@
       "folder": "docs/02-brd",
       "kind": "artifact",
       "ext": ".md",
-      "size": 31445,
+      "size": 44776,
       "created": "2026-11-19",
       "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
@@ -12525,7 +13690,7 @@
       "folder": "docs/02-brd",
       "kind": "artifact",
       "ext": ".md",
-      "size": 30716,
+      "size": 42110,
       "created": "2026-11-19",
       "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
@@ -12543,7 +13708,7 @@
       "links": [
         "PMS-BRD-M4-SMS"
       ],
-      "size": 46543,
+      "size": 59902,
       "created": "2026-11-19",
       "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma"
@@ -12553,7 +13718,7 @@
       "folder": "docs/02-brd",
       "kind": "artifact",
       "ext": ".md",
-      "size": 49338,
+      "size": 68087,
       "created": "2026-11-20",
       "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
@@ -12567,7 +13732,7 @@
       "folder": "docs/02-brd",
       "kind": "artifact",
       "ext": ".md",
-      "size": 61874,
+      "size": 77124,
       "created": "2026-11-18",
       "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
@@ -12595,7 +13760,7 @@
       "folder": "docs/decisions",
       "kind": "artifact",
       "ext": ".md",
-      "size": 202171,
+      "size": 213449,
       "created": "2026-11-15",
       "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
@@ -12665,9 +13830,9 @@
       "folder": "templates/02-brd",
       "kind": "template",
       "ext": ".md",
-      "size": 4652,
+      "size": 4750,
       "created": "2026-11-18",
-      "last_updated": "2026-11-18",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -13267,435 +14432,716 @@
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": []
+    },
+    {
+      "path": "docs/02-brd/reviews/PMS-BRD-Consistency-Report.md",
+      "folder": "docs/02-brd/reviews",
+      "kind": "review",
+      "ext": ".md",
+      "size": 10317,
+      "created": "2026-11-20",
+      "last_updated": "2026-11-20",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": [
+        "PMS-BRD",
+        "PMS-BRD-M1-EIMS",
+        "PMS-BRD-M2-AMS",
+        "PMS-BRD-M3-LMS",
+        "PMS-BRD-M4-SMS",
+        "PMS-BRD-M5-SUP"
+      ]
+    },
+    {
+      "path": "docs/02-brd/reviews/PMS-BRD-Open-Items-Note.md",
+      "folder": "docs/02-brd/reviews",
+      "kind": "review",
+      "ext": ".md",
+      "size": 7665,
+      "created": "2026-11-20",
+      "last_updated": "2026-11-20",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": [
+        "PMS-BRD",
+        "PMS-BRD-M1-EIMS",
+        "PMS-BRD-M2-AMS",
+        "PMS-BRD-M3-LMS",
+        "PMS-BRD-M4-SMS",
+        "PMS-BRD-M5-SUP"
+      ]
+    },
+    {
+      "path": "docs/02-brd/reviews/PMS-BRD-Stakeholder-Review.md",
+      "folder": "docs/02-brd/reviews",
+      "kind": "review",
+      "ext": ".md",
+      "size": 7321,
+      "created": "2026-11-21",
+      "last_updated": "2026-12-13",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": [
+        "PMS-BRD",
+        "PMS-BRD-M1-EIMS",
+        "PMS-BRD-M2-AMS",
+        "PMS-BRD-M3-LMS",
+        "PMS-BRD-M4-SMS",
+        "PMS-BRD-M5-SUP"
+      ]
     }
   ],
   "changes_since_last": [
     {
-      "entity": "quality",
-      "id": "QR-007",
-      "change": "New Quality Review Score RUB-UX (re-review; previous QR-002)",
-      "from": "—",
-      "to": "78.8 Pass, unconfirmed"
-    },
-    {
-      "entity": "quality",
-      "id": "QR-008",
-      "change": "New Quality Review Score RUB-UX (re-review; previous QR-007)",
-      "from": "—",
-      "to": "81.3 Pass, unconfirmed"
-    },
-    {
-      "entity": "quality",
-      "id": "QR-009",
-      "change": "New Quality Review Score RUB-UX (re-review; previous QR-008)",
-      "from": "—",
-      "to": "81.3 Pass, confirmed"
-    },
-    {
-      "entity": "quality",
-      "id": "QR-007",
-      "change": "Stale against UX v1.4 / v1.5 (35 documents moved on); superseded by QR-008",
-      "from": "—",
-      "to": "stale"
-    },
-    {
-      "entity": "quality",
-      "id": "QR-008",
-      "change": "Stale against UX v1.4 / v1.5 (35 documents moved on); superseded by QR-009",
-      "from": "—",
-      "to": "stale"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-084",
-      "change": "Opened (Medium, QR-007) and resolved in a later version",
-      "from": "—",
-      "to": "Resolved"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-085",
-      "change": "Opened (Low, QR-007) and resolved in a later version",
-      "from": "—",
-      "to": "Resolved"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-086",
-      "change": "Opened (Low, QR-007) and resolved in a later version",
-      "from": "—",
-      "to": "Resolved"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-087",
-      "change": "Opened (Low, QR-007) and resolved in a later version",
-      "from": "—",
-      "to": "Resolved"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-088",
-      "change": "Opened (Low, QR-007) and resolved in a later version",
-      "from": "—",
-      "to": "Resolved"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-089",
-      "change": "Opened (Low, QR-007) and resolved in a later version",
-      "from": "—",
-      "to": "Resolved"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-090",
-      "change": "Opened (Low, QR-007) and resolved in a later version",
-      "from": "—",
-      "to": "Resolved"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-091",
-      "change": "Opened (Low, QR-008) and resolved in a later version",
-      "from": "—",
-      "to": "Resolved"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-092",
-      "change": "Opened (Low, QR-008) and resolved in a later version",
-      "from": "—",
-      "to": "Resolved"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-093",
-      "change": "Opened (Low, QR-008) and resolved in a later version",
-      "from": "—",
-      "to": "Resolved"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-094",
-      "change": "Opened (Medium, QR-008) and resolved in a later version",
-      "from": "—",
-      "to": "Resolved"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-095",
-      "change": "Opened (Low, QR-008) and resolved in a later version",
-      "from": "—",
-      "to": "Resolved"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-096",
-      "change": "Opened (Low, QR-008) and resolved in a later version",
-      "from": "—",
-      "to": "Resolved"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-097",
-      "change": "Opened (Low, QR-008) and resolved in a later version",
-      "from": "—",
-      "to": "Resolved"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-098",
-      "change": "Opened (Low, QR-008) and resolved in a later version",
-      "from": "—",
-      "to": "Resolved"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-099",
-      "change": "Opened (Low, QR-008) and resolved in a later version",
-      "from": "—",
-      "to": "Resolved"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-100",
-      "change": "Opened (Low, QR-008) and resolved in a later version",
-      "from": "—",
-      "to": "Resolved"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-101",
-      "change": "Opened (Medium, QR-009)",
-      "from": "—",
-      "to": "Open"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-102",
-      "change": "Opened (Low, QR-009)",
-      "from": "—",
-      "to": "Open"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-103",
-      "change": "Opened (Low, QR-009)",
-      "from": "—",
-      "to": "Open"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-104",
-      "change": "Opened (Low, QR-009)",
-      "from": "—",
-      "to": "Open"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-105",
-      "change": "Opened (Low, QR-009)",
-      "from": "—",
-      "to": "Open"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-106",
-      "change": "Opened (Low, QR-009)",
-      "from": "—",
-      "to": "Open"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-107",
-      "change": "Opened (Low, QR-009)",
-      "from": "—",
-      "to": "Open"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-108",
-      "change": "Opened (Low, QR-009)",
-      "from": "—",
-      "to": "Open"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-109",
-      "change": "Opened (Low, QR-009)",
-      "from": "—",
-      "to": "Open"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-008",
-      "change": "Closed (fixed in UX v1.4 / v1.5)",
-      "from": "Open",
-      "to": "Resolved"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-009",
-      "change": "Closed (fixed in UX v1.4 / v1.5)",
-      "from": "Open",
-      "to": "Resolved"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-010",
-      "change": "Closed (fixed in UX v1.4 / v1.5)",
-      "from": "Open",
-      "to": "Resolved"
-    },
-    {
-      "entity": "finding",
-      "id": "QF-011",
-      "change": "Closed (fixed in UX v1.4 / v1.5)",
-      "from": "Open",
-      "to": "Resolved"
-    },
-    {
-      "entity": "decision",
-      "id": "D-219",
-      "change": "UX set v1.3 approved",
-      "from": "—",
-      "to": "approved"
-    },
-    {
-      "entity": "decision",
-      "id": "D-220",
-      "change": "UX set v1.4 approved",
-      "from": "—",
-      "to": "approved"
-    },
-    {
-      "entity": "decision",
-      "id": "D-221",
-      "change": "UX set v1.5 approved",
-      "from": "—",
-      "to": "approved"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-UX-JOURNEYS",
-      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
-      "from": "v1.1",
-      "to": "v1.5"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-UX-SCR-SH-01",
-      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
-      "from": "v1.1",
-      "to": "v1.5"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-UX-SCR-SH-02",
-      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
-      "from": "v1.1",
-      "to": "v1.5"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-UX-SCR-SH-03",
-      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
-      "from": "v1.1",
-      "to": "v1.5"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-UX-SCR-SH-04",
-      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
-      "from": "v1.2",
-      "to": "v1.5"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-UX-SCR-EIMS-01",
-      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
-      "from": "v1.1",
-      "to": "v1.5"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-UX-SCR-EIMS-02",
-      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
-      "from": "v1.1",
-      "to": "v1.5"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-UX-SCR-EIMS-03",
-      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
-      "from": "v1.1",
-      "to": "v1.5"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-UX-SCR-EIMS-04",
-      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
-      "from": "v1.1",
-      "to": "v1.5"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-UX-SCR-AMS-01",
-      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
-      "from": "v1.1",
-      "to": "v1.5"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-UX-SCR-AMS-02",
-      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
-      "from": "v1.1",
-      "to": "v1.5"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-UX-SCR-AMS-03",
-      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
-      "from": "v1.1",
-      "to": "v1.5"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-UX-SCR-LMS-01",
-      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
-      "from": "v1.1",
-      "to": "v1.5"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-UX-SCR-LMS-02",
-      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
-      "from": "v1.1",
-      "to": "v1.5"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-UX-SCR-LMS-03",
-      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
-      "from": "v1.1",
-      "to": "v1.5"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-UX-SCR-SMS-01",
-      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
-      "from": "v1.1",
-      "to": "v1.5"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-UX-SCR-SMS-02",
-      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
-      "from": "v1.2",
-      "to": "v1.5"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-UX-SCR-SH-00",
-      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
-      "from": "v1.1",
-      "to": "v1.5"
-    },
-    {
       "entity": "artifact",
       "id": "PMS-BRD",
-      "change": "Revision bump – UX references only, no requirement change",
+      "change": "Version bump: v1.2 approved (D-222), v1.3 approved (D-223), v1.4 rev 0.2 awaiting approval (D-224)",
+      "from": "v1.1 rev 1.2 (approved; reference update D-220)",
+      "to": "v1.4 rev 0.2 (change request D-224, re-reviewed, awaiting baseline approval; approved baseline v1.3, D-223)"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-BRD-M1-EIMS",
+      "change": "Version bump: v1.2 approved (D-222), v1.3 approved (D-223), v1.4 rev 0.2 awaiting approval (D-224)",
       "from": "v1.1 (approved baseline)",
-      "to": "v1.1 rev 1.2 (approved; reference update D-220)"
+      "to": "v1.4 rev 0.2 (change request D-224, re-reviewed, awaiting baseline approval; approved baseline v1.3, D-223)"
     },
     {
       "entity": "artifact",
       "id": "PMS-BRD-M2-AMS",
-      "change": "Revision bump – UX references only, no requirement change",
+      "change": "Version bump: v1.2 approved (D-222), v1.3 approved (D-223), v1.4 rev 0.2 awaiting approval (D-224)",
+      "from": "v1.1 rev 1.1 (approved; reference update D-220)",
+      "to": "v1.4 rev 0.2 (change request D-224, re-reviewed, awaiting baseline approval; approved baseline v1.3, D-223)"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-BRD-M3-LMS",
+      "change": "Version bump: v1.2 approved (D-222), v1.3 approved (D-223), v1.4 rev 0.2 awaiting approval (D-224)",
       "from": "v1.1 (approved baseline)",
-      "to": "v1.1 rev 1.1 (approved; reference update D-220)"
+      "to": "v1.4 rev 0.2 (change request D-224, re-reviewed, awaiting baseline approval; approved baseline v1.3, D-223)"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-BRD-M4-SMS",
+      "change": "Version bump: v1.2 approved (D-222), v1.3 approved (D-223), v1.4 rev 0.2 awaiting approval (D-224)",
+      "from": "v1.1 (approved baseline)",
+      "to": "v1.4 rev 0.2 (change request D-224, re-reviewed, awaiting baseline approval; approved baseline v1.3, D-223)"
     },
     {
       "entity": "artifact",
       "id": "PMS-BRD-M5-SUP",
-      "change": "Revision bump – UX references only, no requirement change",
-      "from": "v1.1 (approved baseline)",
-      "to": "v1.1 rev 1.1 (approved; reference update D-220)"
+      "change": "Version bump: v1.2 approved (D-222), v1.3 approved (D-223), v1.4 rev 0.2 awaiting approval (D-224)",
+      "from": "v1.1 rev 1.1 (approved; reference update D-220)",
+      "to": "v1.4 rev 0.2 (change request D-224, re-reviewed, awaiting baseline approval; approved baseline v1.3, D-223)"
     },
     {
-      "entity": "gate",
-      "id": "Stage 1",
-      "change": "Quality criterion met (QR-009 Pass, confirmed, current) – information only, gate decision unchanged",
-      "from": "not met",
-      "to": "met"
+      "entity": "artifact",
+      "id": "PMS-TPL-BRD-SUP",
+      "change": "Template amended: §3.4 assumptions, constraints and dependencies (D-222)",
+      "from": "frozen",
+      "to": "frozen (amended D-222)"
+    },
+    {
+      "entity": "decision",
+      "id": "D-222",
+      "change": "New decision",
+      "from": "—",
+      "to": "BRD set v1.2 approved (change request)"
+    },
+    {
+      "entity": "decision",
+      "id": "D-223",
+      "change": "New decision",
+      "from": "—",
+      "to": "BRD set v1.3 approved (change request)"
+    },
+    {
+      "entity": "decision",
+      "id": "D-224",
+      "change": "New decision",
+      "from": "—",
+      "to": "BRD set v1.4 change request (re-reviewed, awaiting baseline approval)"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-110",
+      "change": "Opened (Medium, QR-010); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-111",
+      "change": "Opened (Low, QR-010); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-112",
+      "change": "Opened (Low, QR-010); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-113",
+      "change": "Opened (High, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-114",
+      "change": "Opened (High, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-115",
+      "change": "Opened (Medium, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-116",
+      "change": "Opened (Medium, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-117",
+      "change": "Opened (Medium, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-118",
+      "change": "Opened (Medium, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-119",
+      "change": "Opened (Medium, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-120",
+      "change": "Opened (Medium, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-121",
+      "change": "Opened (Medium, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-122",
+      "change": "Opened (Medium, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-123",
+      "change": "Opened (Medium, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-124",
+      "change": "Opened (Medium, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-125",
+      "change": "Opened (Medium, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-126",
+      "change": "Opened (Medium, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-127",
+      "change": "Opened (Medium, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-128",
+      "change": "Opened (Medium, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-129",
+      "change": "Opened (Low, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-130",
+      "change": "Opened (Low, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-131",
+      "change": "Opened (Low, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-132",
+      "change": "Opened (Low, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-133",
+      "change": "Opened (Low, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-134",
+      "change": "Opened (Low, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-135",
+      "change": "Opened (Low, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-136",
+      "change": "Opened (Low, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-137",
+      "change": "Opened (Low, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-138",
+      "change": "Opened (Low, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-139",
+      "change": "Opened (Low, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-140",
+      "change": "Opened (Low, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-141",
+      "change": "Opened (Low, QR-011); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-142",
+      "change": "Opened (High, QR-012); now In-progress",
+      "from": "—",
+      "to": "In-progress"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-143",
+      "change": "Opened (Medium, QR-012); now In-progress",
+      "from": "—",
+      "to": "In-progress"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-144",
+      "change": "Opened (Medium, QR-012); now In-progress",
+      "from": "—",
+      "to": "In-progress"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-145",
+      "change": "Opened (Medium, QR-012); now In-progress",
+      "from": "—",
+      "to": "In-progress"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-146",
+      "change": "Opened (Medium, QR-012); now Resolved",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-147",
+      "change": "Opened (Low, QR-012); now In-progress",
+      "from": "—",
+      "to": "In-progress"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-148",
+      "change": "Opened (Low, QR-012); now In-progress",
+      "from": "—",
+      "to": "In-progress"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-149",
+      "change": "Opened (Low, QR-012); now In-progress",
+      "from": "—",
+      "to": "In-progress"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-150",
+      "change": "Opened (Low, QR-012); now In-progress",
+      "from": "—",
+      "to": "In-progress"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-151",
+      "change": "Opened (Low, QR-012); now In-progress",
+      "from": "—",
+      "to": "In-progress"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-152",
+      "change": "Opened (Low, QR-012); now In-progress",
+      "from": "—",
+      "to": "In-progress"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-153",
+      "change": "Opened (Low, QR-012); now In-progress",
+      "from": "—",
+      "to": "In-progress"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-154",
+      "change": "Opened (Low, QR-012); now In-progress",
+      "from": "—",
+      "to": "In-progress"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-155",
+      "change": "Opened (Low, QR-012); now In-progress",
+      "from": "—",
+      "to": "In-progress"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-156",
+      "change": "Opened (Low, QR-012); now In-progress",
+      "from": "—",
+      "to": "In-progress"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-157",
+      "change": "Opened (Low, QR-012); now In-progress",
+      "from": "—",
+      "to": "In-progress"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-158",
+      "change": "Opened (Medium, QR-013)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-159",
+      "change": "Opened (Medium, QR-013)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-160",
+      "change": "Opened (Medium, QR-013)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-161",
+      "change": "Opened (Medium, QR-013)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-162",
+      "change": "Opened (Medium, QR-013)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-163",
+      "change": "Opened (Medium, QR-013)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-164",
+      "change": "Opened (Medium, QR-013)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-165",
+      "change": "Opened (Medium, QR-013)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-166",
+      "change": "Opened (Medium, QR-013)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-167",
+      "change": "Opened (Medium, QR-013)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-168",
+      "change": "Opened (Medium, QR-013)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-169",
+      "change": "Opened (Medium, QR-013)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-170",
+      "change": "Opened (Low, QR-013)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-171",
+      "change": "Opened (Low, QR-013)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-172",
+      "change": "Opened (Low, QR-013)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-173",
+      "change": "Opened (Low, QR-013)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-174",
+      "change": "Opened (Low, QR-013)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-175",
+      "change": "Opened (Low, QR-013)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-176",
+      "change": "Opened (Low, QR-013)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-177",
+      "change": "Opened (Low, QR-013)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-178",
+      "change": "Opened (Low, QR-013)",
+      "from": "—",
+      "to": "Open"
     },
     {
       "entity": "quality",
-      "id": "Stage 1",
-      "change": "Stage Quality Review Score now from QR-009 (current, confirmed); QR-002 history",
-      "from": "85.0 Pass (stale)",
-      "to": "81.3 Pass"
+      "id": "QR-010",
+      "change": "New Quality Review Score RUB-BRD (re-review; previous QR-003)",
+      "from": "—",
+      "to": "80.0 Pass, unconfirmed, stale"
+    },
+    {
+      "entity": "quality",
+      "id": "QR-010",
+      "change": "Stale against BRD set v1.4 rev 0.2; superseded by a later re-review",
+      "from": "—",
+      "to": "stale"
+    },
+    {
+      "entity": "quality",
+      "id": "QR-011",
+      "change": "New Quality Review Score RUB-BRD (re-review; previous QR-010)",
+      "from": "—",
+      "to": "80.0 Pass, confirmed, stale"
+    },
+    {
+      "entity": "quality",
+      "id": "QR-011",
+      "change": "Stale against BRD set v1.4 rev 0.2; superseded by a later re-review",
+      "from": "—",
+      "to": "stale"
+    },
+    {
+      "entity": "quality",
+      "id": "QR-012",
+      "change": "New Quality Review Score RUB-BRD (re-review; previous QR-011)",
+      "from": "—",
+      "to": "77.5 Pass, unconfirmed, stale"
+    },
+    {
+      "entity": "quality",
+      "id": "QR-012",
+      "change": "Stale against BRD set v1.4 rev 0.2; superseded by a later re-review",
+      "from": "—",
+      "to": "stale"
+    },
+    {
+      "entity": "quality",
+      "id": "QR-013",
+      "change": "New Quality Review Score RUB-BRD (re-review; previous QR-012)",
+      "from": "—",
+      "to": "77.5 Pass, unconfirmed"
+    },
+    {
+      "entity": "quality",
+      "id": "QR-001",
+      "change": "Stale: TPL-BRD-SUP changed at f2fa090 (D-222) after the review at 05830ca",
+      "from": "current",
+      "to": "stale"
+    },
+    {
+      "entity": "review",
+      "id": "RV-29",
+      "change": "New review: BRD re-review of the v1.1 to v1.4 changes, all roles approved",
+      "from": "—",
+      "to": "Approved"
+    },
+    {
+      "entity": "quality",
+      "id": "Stage 2",
+      "change": "Stage Quality Review Score now from QR-013 (current, unconfirmed); QR-003, QR-010 to QR-012 history",
+      "from": "75.0 Pass (stale)",
+      "to": "77.5 Pass, unconfirmed"
+    },
+    {
+      "entity": "gate",
+      "id": "Stage 0",
+      "change": "Quality criterion no longer met: QR-001 stale after the brd-sup-template change (D-222) – information only, gate decision unchanged",
+      "from": "met",
+      "to": "not met"
+    },
+    {
+      "entity": "file",
+      "id": "docs/02-brd/reviews/PMS-BRD-Consistency-Report.md",
+      "change": "Added to the repository file index (BRD review documents)",
+      "from": "—",
+      "to": "indexed"
+    },
+    {
+      "entity": "file",
+      "id": "docs/02-brd/reviews/PMS-BRD-Open-Items-Note.md",
+      "change": "Added to the repository file index (BRD review documents)",
+      "from": "—",
+      "to": "indexed"
+    },
+    {
+      "entity": "file",
+      "id": "docs/02-brd/reviews/PMS-BRD-Stakeholder-Review.md",
+      "change": "Added to the repository file index (BRD review documents)",
+      "from": "—",
+      "to": "indexed"
     }
   ],
   "data_quality": {
@@ -13703,7 +15149,7 @@
     "artifacts_inferred": 0,
     "artifacts_git": 2,
     "artifacts_config": 4,
-    "neutralised_items": 41,
+    "neutralised_items": 44,
     "warnings": [
       "No artifact carries an smd: front-matter block yet; status comes from document control tables, the decision log and git.",
       "Screenshot (PNG) to screen mapping is inferred from file names (15 of 17 screens; SCR-EIMS-02 and SCR-SH-02 have no screenshot).",
@@ -13716,7 +15162,6 @@
       "Stage 7 step S7.2 still names the former cloud target in its title (\"Docker Compose / Azure\"); Azure is no longer a target (D-109) – renaming proposed.",
       "Decision D-145 and one commit name the delivery framework; shown with neutral wording in this customer-facing view.",
       "The planned module placeholders 'HLD Part02 module functional' and 'HLD Part03 module data models' are marked Superseded: all four module documents are written (SUP has its own documents, written 4–5 Dec 2026).",
-      "The BRD review documents (docs/02-brd/reviews/) are not in the repository file index although the mapping covers them; the HLD review documents are indexed from this refresh.",
       "The folder docs/05-contracts (API and event contracts plan, D-212) is not covered by the path mapping; proposed mapping line: { glob: \"docs/05-contracts/**\", stage: 3, type: Plan } (the contracts themselves, in contracts/, are already mapped to Stage 5).",
       "The approved BRD baseline was widened for the business decisions of 9 Dec 2026 (BR-CMN-14, BR-CMN-15, FR-EIMS-018, VR-EIMS-02, INT-11); the BRD artifacts keep the label \"v1.0 (approved baseline)\" with new revision rows in the documents; the approved message texts are held in the HLD only.",
       "The Stage 3 sign-off decisions of the reviewer roles were confirmed by the product owner on behalf of the roles (sample reviewer names for the POC, as in D-106); real names replace them if the customer shares them.",
@@ -13727,11 +15172,12 @@
       "Decision D-215 is an internal delivery-tooling decision; it was shown in full in the refresh of 9 Dec 2026 and is now shown with neutral wording.",
       "QR-001 pins the templates to their last commit (templates carry no version of their own); staleness of the template score is checked against git, not a document-control table.",
       "QF-051 says the EIMS functional document closes OI-P02M1-04 without a decision reference; the decision log records it as D-214 – the finding concerns the document text only.",
-      "Findings QF-012, QF-013, QF-034 and QF-077 describe changes now made in BRD / HLD v1.1; they stay open in their review records until the re-review (or a status update in the records).",
       "Eight Stage 4 rubrics are drafts (status: draft); the id patterns of PRD requirements and stories are still to be added to the configuration.",
-      "Quality scores QR-003, QR-004, QR-005, QR-006 are stale against the BRD and HLD v1.1 and the UX v1.5 documents; the scores stay visible, greyed out, until re-reviewed. RUB-UX is current (QR-009); QR-002, QR-007 and QR-008 are its history.",
-      "The BRD anchor still names UX Journey Index v1.4 in §2.2 and v1.3 in §5.2 after the UX v1.5 approval (D-221), and FR-UM-011 reads as if sessions continue after a role change (D-221 (c)); wording alignment is noted for the next BRD revision.",
-      "QR-007 and QR-008 carry no confirmation (confirmed_by not set); they are history of RUB-UX and do not affect any criterion."
+      "QR-007 and QR-008 carry no confirmation (confirmed_by not set); they are history of RUB-UX and do not affect any criterion.",
+      "Quality scores QR-001 (templates, brd-sup-template changed for D-222), QR-004 (HLD) and the Gap Scores QR-005 and QR-006 are stale; the scores stay visible, greyed out, until re-reviewed. RUB-UX is current (QR-009) and RUB-BRD is current (QR-013); QR-003, QR-010, QR-011 and QR-012 are RUB-BRD history (stale).",
+      "Findings QF-012 to QF-026 (QR-003) describe changes made in BRD v1.1 / v1.2 (D-217, D-222), and QF-013, QF-034 and QF-077 changes made in BRD / HLD v1.1; they stay open in their review records until their status is updated. QF-012 (High) keeps health Amber.",
+      "BRD set v1.4 revision 0.2 is a draft awaiting baseline approval (D-224); the BRD artifacts keep status Approved for the approved baseline v1.3 (D-223), and QR-013 reviews the v1.4 draft. The 15 findings of QR-012 marked In-progress close with the v1.4 approval.",
+      "QR-010, QR-012 and QR-013 carry no confirmation (confirmed_by not set); QR-013 is the current BRD score and its Stage 2 quality criterion is not met until it is confirmed (information only)."
     ],
     "scores_recomputed": 0,
     "scores_mismatched": 0
@@ -14898,7 +16344,7 @@
         "QF-007"
       ],
       "confirmed_by": "Rajesh Verma, 2026-12-13",
-      "stale": false,
+      "stale": true,
       "previous": null,
       "history": [],
       "date": "2026-12-13"
@@ -20965,6 +22411,867 @@
           "id": "QR-008",
           "date": "2026-12-13",
           "score": 81.3,
+          "rubric_version": "1.0"
+        }
+      ],
+      "date": "2026-12-13"
+    },
+    {
+      "id": "QR-010",
+      "kind": "set",
+      "rubric": "RUB-BRD",
+      "rubric_version": "1.0",
+      "stage": 2,
+      "gate": null,
+      "pair": null,
+      "documents": [
+        {
+          "code": "PMS-BRD",
+          "version": "1.1",
+          "revision": "1.2",
+          "path": "docs/02-brd/PMS-BRD.md"
+        },
+        {
+          "code": "PMS-BRD-M1-EIMS",
+          "version": "1.1",
+          "revision": "1.0",
+          "path": "docs/02-brd/PMS-BRD-M1-EIMS.md"
+        },
+        {
+          "code": "PMS-BRD-M2-AMS",
+          "version": "1.1",
+          "revision": "1.1",
+          "path": "docs/02-brd/PMS-BRD-M2-AMS.md"
+        },
+        {
+          "code": "PMS-BRD-M3-LMS",
+          "version": "1.1",
+          "revision": "1.0",
+          "path": "docs/02-brd/PMS-BRD-M3-LMS.md"
+        },
+        {
+          "code": "PMS-BRD-M4-SMS",
+          "version": "1.1",
+          "revision": "1.0",
+          "path": "docs/02-brd/PMS-BRD-M4-SMS.md"
+        },
+        {
+          "code": "PMS-BRD-M5-SUP",
+          "version": "1.1",
+          "revision": "1.1",
+          "path": "docs/02-brd/PMS-BRD-M5-SUP.md"
+        }
+      ],
+      "runs": [
+        80.0
+      ],
+      "variance": null,
+      "score": 80.0,
+      "stored_score": 80.0,
+      "band": "Pass",
+      "knockouts": [],
+      "components": null,
+      "by_module": {
+        "EIMS": 95.0,
+        "AMS": 95.0,
+        "LMS": 95.0,
+        "SMS": 86.3,
+        "SUP": 88.8
+      },
+      "rules": [
+        {
+          "id": "BRD-R01",
+          "score": 3,
+          "na": false,
+          "weight": 10,
+          "contribution": 7.5,
+          "lost": 2.5,
+          "evidence": "PMS-BRD §2.5 ID conventions; definition columns of all six documents (422 ids: FR 175, BR-CMN 19, module BR/VR 68, NFR 16, NOT 24 …); anchor §11 counts",
+          "rationale": "No duplicate ids and no reference to an undefined FR/BR/VR/NFR/NOT/RPT/US/INT id. FR ids are numbered in per-section blocks (e.g. FR-SMS-001..014, 020..029, 040..046), and FR-CMN-009 is an unexplained gap (QF-017, open). Anchor 4 is otherwise met; torn between 3 and 4, took 3",
+          "confidence": "High"
+        },
+        {
+          "id": "BRD-R02",
+          "score": 3,
+          "na": false,
+          "weight": 10,
+          "contribution": 7.5,
+          "lost": 2.5,
+          "evidence": "Anchor §3.3 scope and out of scope, §9 A-01..A-05, C-01..C-07, DEP-01..DEP-06; module §3.2 and §14 in M1–M4; PMS-BRD-M5-SUP §3.1–§3.2",
+          "rationale": "In scope, Phase 2 / Future and out of scope with reasons in every module; assumptions, constraints and dependencies explicit in EIMS, AMS, LMS, SMS; SUP has scope but no assumptions / constraints / dependencies section (the SUP template has none; QF-014, open)",
+          "confidence": "High"
+        },
+        {
+          "id": "BRD-R03",
+          "score": 4,
+          "na": false,
+          "weight": 15,
+          "contribution": 15.0,
+          "lost": 0.0,
+          "evidence": "Anchor §5.1 13-step process with hand-over column, §5.2 journey index (31 journeys), §5.3 FR-CMN-001..016, §7 INT-01..INT-11, JOB-CMN-01; module §5 journey → screen → §7 sections; M5-SUP §13 incl. UJ-SH-06",
+          "rationale": "All 31 UX journeys and 17 UX screens appear in the BRD set and every one is mapped to functional requirements (checked against the UX Journey Index); cross-module hand-overs stated in each module §3.3 and anchor §7",
+          "confidence": "High"
+        },
+        {
+          "id": "BRD-R04",
+          "score": 3,
+          "na": false,
+          "weight": 20,
+          "contribution": 15.0,
+          "lost": 5.0,
+          "evidence": "Anchor §6 BR-CMN-04/06/10/14/15; FR-CMN-004 (missing days up to yesterday); M1-EIMS VR-EIMS-01..10, BR-EIMS-05, FR-EIMS-014/015; M2-AMS VR-AMS-01..07, BR-AMS-01..06; M3-LMS VR-LMS-03 (own earlier dates on resubmit), BR-LMS-08 and FR-LMS-001 year-boundary example; M4-SMS BR-SMS-01..14, FR-SMS-040/041",
+          "rationale": "Rules precise and testable with Given/When/Then examples, and all five named edge cases are covered (date boundaries, overlaps, deactivated employees, corrections after rejection, salary generation incl. rounding half up and idempotent generation). The BR-SMS-14 Admin exception is not carried into the shared approvals inbox rule FR-CMN-010, so where the Admin decides such a record is not testable from the rules (QF-110). Torn between 3 and 4, took 3",
+          "confidence": "Medium"
+        },
+        {
+          "id": "BRD-R05",
+          "score": 3,
+          "na": false,
+          "weight": 10,
+          "contribution": 7.5,
+          "lost": 2.5,
+          "evidence": "Anchor §4.2 role catalogue, §4.3 role × module access and notes; module §4.1, §4.2 role × screen matrices; BR-CMN-01, BR-CMN-08, INT-04; M5-SUP FR-UM-012/013; M4-SMS §4.2",
+          "rationale": "Roles, data scopes and the approval chain (manager; Admin for the top-level employee; no self-approval) are complete. M4-SMS §4.2 gives the Admin the BR-SMS-14 exception on SCR-SMS-02 but not on SCR-SH-04, and anchor §4.3 'Shell – approvals inbox' and FR-CMN-010 limit the Admin to the top-level employee, while VR-SMS-05 applies on SCR-SH-04 (QF-110)",
+          "confidence": "High"
+        },
+        {
+          "id": "BRD-R06",
+          "score": 3,
+          "na": false,
+          "weight": 10,
+          "contribution": 7.5,
+          "lost": 2.5,
+          "evidence": "M1-EIMS §6.1–§6.3 and §9.1–§9.2; M2-AMS §6.1, §9.1; M3-LMS §6.1, §9.1; M4-SMS §6.1, §9.1; M5-SUP §11.1–§11.3; BR-CMN-06, FR-ADM-103, FR-ADM-116",
+          "rationale": "Lifecycle diagrams with status and transition tables and entity tables with type, mandatory, validation id, set by and sensitivity for EIMS, AMS, LMS and SMS; retention by rule (never deleted, audit kept with the record, activity log 90 days). SUP has data tables but no user-account lifecycle (QF-015, open)",
+          "confidence": "Medium"
+        },
+        {
+          "id": "BRD-R07",
+          "score": 3,
+          "na": false,
+          "weight": 10,
+          "contribution": 7.5,
+          "lost": 2.5,
+          "evidence": "Anchor §8 NFR-01..09 and §8.1 volumetrics; M1-EIMS §13 NFR-EIMS-01/02; M2–M4 §13; M5-SUP §12 NFR-SUP-01..05 and volumetrics",
+          "rationale": "NFRs are ID'd and mostly measurable (p95 times, 99 % availability, RPO/RTO, lockout, 90-day retention, 0-defect targets). NFR-08 has only decision references as its measure (QF-018, open); NFR-EIMS-02 and NFR-SUP-03 have 'Verified in security testing' as their target (QF-112); several volumes 'Not estimated' (QF-019, open)",
+          "confidence": "High"
+        },
+        {
+          "id": "BRD-R08",
+          "score": 3,
+          "na": false,
+          "weight": 5,
+          "contribution": 3.75,
+          "lost": 1.25,
+          "evidence": "Module §10 NOT-EIMS-01..06, NOT-AMS-01..06, NOT-LMS-01..05, NOT-SMS-01..07; module §11; anchor §7; M5-SUP §7 (NM Phase 2)",
+          "rationale": "Notifications, the nightly job and integrations are stated for every module. No notification or dashboard item tells the Admin that a salary record left without an active approver (BR-SMS-14) is waiting: NOT-SMS-01 and NOT-SMS-04 go to the manager or the Admin for the top-level employee only (QF-110)",
+          "confidence": "High"
+        },
+        {
+          "id": "BRD-R09",
+          "score": 3,
+          "na": false,
+          "weight": 5,
+          "contribution": 3.75,
+          "lost": 1.25,
+          "evidence": "Module §15 matrices; M5-SUP §13; anchor §11 roll-up, §3.2 KPI-01, §5.2; anchor §12 OI-01..12 and module §16 / M5-SUP §14",
+          "rationale": "Module matrices complete and every open item closed with a decision reference. The anchor roll-up was not updated for UJ-SH-06: §11 totals 30 journeys with 3 for M5-SUP and KPI-01 targets 30, while §5.2 states 31 and M5-SUP §13 traces UJ-SH-06 (QF-111)",
+          "confidence": "High"
+        },
+        {
+          "id": "BRD-R10",
+          "score": 4,
+          "na": false,
+          "weight": 5,
+          "contribution": 5.0,
+          "lost": 0.0,
+          "evidence": "§1.1 revision history and §1.2 review and approval in all six documents (v1.1 baseline approved D-217, 13-Dec-2026; reference updates D-219, D-220); Document IDs PMS-BRD-v1.1 … PMS-BRD-M5-SUP-v1.1; section structure against templates/02-brd (anchor, module, SUP); author Rajesh Verma",
+          "rationale": "Every document follows its template, carries Document ID, a complete revision history with decision references, a review and approval table with the v1.1 re-approval, and the PR-03 authorship; authorship rule PR-03 met",
+          "confidence": "High"
+        }
+      ],
+      "findings": [
+        "QF-110",
+        "QF-111",
+        "QF-112"
+      ],
+      "confirmed_by": null,
+      "stale": true,
+      "previous": "QR-003",
+      "history": [
+        {
+          "id": "QR-003",
+          "date": "2026-12-13",
+          "score": 75.0,
+          "rubric_version": "1.0"
+        }
+      ],
+      "date": "2026-12-13"
+    },
+    {
+      "id": "QR-011",
+      "kind": "set",
+      "rubric": "RUB-BRD",
+      "rubric_version": "1.0",
+      "stage": 2,
+      "gate": null,
+      "pair": null,
+      "documents": [
+        {
+          "code": "PMS-BRD",
+          "version": "1.2",
+          "revision": "1.0",
+          "path": "docs/02-brd/PMS-BRD.md"
+        },
+        {
+          "code": "PMS-BRD-M1-EIMS",
+          "version": "1.2",
+          "revision": "1.0",
+          "path": "docs/02-brd/PMS-BRD-M1-EIMS.md"
+        },
+        {
+          "code": "PMS-BRD-M2-AMS",
+          "version": "1.2",
+          "revision": "1.0",
+          "path": "docs/02-brd/PMS-BRD-M2-AMS.md"
+        },
+        {
+          "code": "PMS-BRD-M3-LMS",
+          "version": "1.2",
+          "revision": "1.0",
+          "path": "docs/02-brd/PMS-BRD-M3-LMS.md"
+        },
+        {
+          "code": "PMS-BRD-M4-SMS",
+          "version": "1.2",
+          "revision": "1.0",
+          "path": "docs/02-brd/PMS-BRD-M4-SMS.md"
+        },
+        {
+          "code": "PMS-BRD-M5-SUP",
+          "version": "1.2",
+          "revision": "1.0",
+          "path": "docs/02-brd/PMS-BRD-M5-SUP.md"
+        }
+      ],
+      "runs": [
+        80.0
+      ],
+      "variance": null,
+      "score": 80.0,
+      "stored_score": 80.0,
+      "band": "Pass",
+      "knockouts": [],
+      "components": null,
+      "by_module": {
+        "EIMS": 83.8,
+        "AMS": 81.3,
+        "LMS": 85.0,
+        "SMS": 85.0,
+        "SUP": 80.0
+      },
+      "rules": [
+        {
+          "id": "BRD-R01",
+          "score": 4,
+          "na": false,
+          "weight": 10,
+          "contribution": 10.0,
+          "lost": 0.0,
+          "evidence": "PMS-BRD §2.5 ID conventions; FR-CMN-001–016, BR-CMN-01–19, NFR-01–10, INT-01–11; FR-EIMS-001–041, FR-AMS-001–032, FR-LMS-001–028, FR-SMS-001–046, FR-UM/AUTH/ADM; VR/BR per module",
+          "rationale": "No duplicates in any document; FR gaps follow the block numbering declared in anchor §2.5 and FR-CMN-009 is declared unassigned; §11 roll-up counts match the module documents",
+          "confidence": "High"
+        },
+        {
+          "id": "BRD-R02",
+          "score": 4,
+          "na": false,
+          "weight": 10,
+          "contribution": 10.0,
+          "lost": 0.0,
+          "evidence": "Each module §3.2 (in scope / Phase 2 / out of scope with reasons) and §14 A-, C-, DEP- items; SUP §3.2 and §3.4; anchor §3.3 and §9 A-01–05, C-01–07, DEP-01–06",
+          "rationale": "All five scope elements explicit in every module; EIMS and AMS assumptions are thin (one each) but present",
+          "confidence": "High"
+        },
+        {
+          "id": "BRD-R03",
+          "score": 3,
+          "na": false,
+          "weight": 15,
+          "contribution": 11.25,
+          "lost": 3.75,
+          "evidence": "Anchor §5.1–5.2 (31 journeys, 13 hand-overs); module §5 and §7; every SCR/UJ in docs/01-ux/ux-journey-index.md has FRs",
+          "rationale": "Every screen and journey covered and the end-to-end process complete; gaps: UJ-EIMS-06 role-change effect has no FR, AMS has no FR answering INT-09/INT-11, SUP §3.3 omits the Manager Id hand-over, inactive-owner salary records not specified",
+          "confidence": "Medium"
+        },
+        {
+          "id": "BRD-R04",
+          "score": 3,
+          "na": false,
+          "weight": 20,
+          "contribution": 15.0,
+          "lost": 5.0,
+          "evidence": "Anchor BR-CMN-01–19; EIMS VR/BR-01–10; AMS VR-01–07, BR-01–06; LMS VR-01–07, BR-01–09; SMS VR-01–05, BR-01–14; SUP VR-AUTH, BR-AUTH/UM/ADM",
+          "rationale": "Date-range, overlap, correction-after-rejection and salary-generation edge cases precise with worked examples; deactivated-employee cases incomplete in AMS, LMS and SMS, and two rule contradictions (BR-SMS-14 vs FR-SMS-028; FR-AUTH-005 vs BR-AUTH-02). Not 2: only one of the five named edge-case families is partial",
+          "confidence": "Medium"
+        },
+        {
+          "id": "BRD-R05",
+          "score": 3,
+          "na": false,
+          "weight": 10,
+          "contribution": 7.5,
+          "lost": 2.5,
+          "evidence": "Anchor §4.2–4.3; module §4.1–4.2 matrices; approval chain BR-CMN-01/08, INT-04",
+          "rationale": "Matrices and approval chains complete for EIMS and LMS; SMS §4.1 ROLE-ADM line contradicts BR-SMS-14, AMS reopen dialog on SCR-SMS-02 / SCR-SH-04 missing from the matrix, SUP user-management actions only referenced",
+          "confidence": "High"
+        },
+        {
+          "id": "BRD-R06",
+          "score": 3,
+          "na": false,
+          "weight": 10,
+          "contribution": 7.5,
+          "lost": 2.5,
+          "evidence": "EIMS §6.1–6.3, §9.1–9.2; AMS §6.1, §9.1; LMS §6.1, §9.1; SMS §6.1, §9.1; SUP §5.3, §11.1–11.3",
+          "rationale": "Lifecycles with diagram and transition tables and entities with fields and validations in every module; no retention period stated beyond 'never deleted'; SMS lacks Accepted → Voided path, SUP lacks the temporary-password reset transition",
+          "confidence": "Medium"
+        },
+        {
+          "id": "BRD-R07",
+          "score": 3,
+          "na": false,
+          "weight": 10,
+          "contribution": 7.5,
+          "lost": 2.5,
+          "evidence": "Anchor §8 NFR-01–10 with measures, §8.1 volumetrics; NFR-EIMS-01–02; NFR-SUP-01–05; SMS §13 mapped to NFR-01/05/06; AMS and LMS §13 volumetrics only",
+          "rationale": "Anchor NFRs and volumetrics measurable and ID'd; AMS and LMS have no module NFR ids or mapping, EIMS lacks a performance target, audit and activity-log volumes not sized",
+          "confidence": "Medium"
+        },
+        {
+          "id": "BRD-R08",
+          "score": 3,
+          "na": false,
+          "weight": 5,
+          "contribution": 3.75,
+          "lost": 1.25,
+          "evidence": "Anchor §7 INT-01–11, JOB-CMN-01, C-05; NOT-EIMS-01–06, NOT-AMS-01–06, NOT-LMS-01–05, NOT-SMS-01–07; SUP §7",
+          "rationale": "Complete for AMS, LMS, SMS; EIMS INT-08 role-change outcome not stated; SUP activity-log purge and lock expiry not defined as jobs; INT-07 omits NOT-AMS-06",
+          "confidence": "Medium"
+        },
+        {
+          "id": "BRD-R09",
+          "score": 3,
+          "na": false,
+          "weight": 5,
+          "contribution": 3.75,
+          "lost": 1.25,
+          "evidence": "Anchor §11 roll-up, §12 OI-01–12 closed with decision refs; module §15 / SUP §13; OI-EIMS-01–02, OI-SUP-01 closed",
+          "rationale": "Every open item closed with owner and decision; matrices complete for EIMS, LMS, SMS; AMS maps rules in bulk and system FRs to the wrong journey, SUP does not trace NFR-SUP or US ids; NFR-10 statutory retention confirmation has no open item",
+          "confidence": "Medium"
+        },
+        {
+          "id": "BRD-R10",
+          "score": 3,
+          "na": false,
+          "weight": 5,
+          "contribution": 3.75,
+          "lost": 1.25,
+          "evidence": "§1.1 revision history and §1.2 review and approval in all six documents; author Rajesh Verma; authorship rule PR-03 met (author Rajesh Verma only)",
+          "rationale": "Document control present throughout; header has no explicit Status field, §2.2 decision-log range 'D-01 to D-217' is stale in every document, anchor §2.2 cites UX v1.1 while the UX set is v1.5, SUP section numbering differs from the module template without a stated variant",
+          "confidence": "High"
+        }
+      ],
+      "findings": [
+        "QF-113",
+        "QF-114",
+        "QF-115",
+        "QF-116",
+        "QF-117",
+        "QF-118",
+        "QF-119",
+        "QF-120",
+        "QF-121",
+        "QF-122",
+        "QF-123",
+        "QF-124",
+        "QF-125",
+        "QF-126",
+        "QF-127",
+        "QF-128",
+        "QF-129",
+        "QF-130",
+        "QF-131",
+        "QF-132",
+        "QF-133",
+        "QF-134",
+        "QF-135",
+        "QF-136",
+        "QF-137",
+        "QF-138",
+        "QF-139",
+        "QF-140",
+        "QF-141"
+      ],
+      "confirmed_by": "Rajesh Verma, 2026-12-13",
+      "stale": true,
+      "previous": "QR-010",
+      "history": [
+        {
+          "id": "QR-003",
+          "date": "2026-12-13",
+          "score": 75.0,
+          "rubric_version": "1.0"
+        },
+        {
+          "id": "QR-010",
+          "date": "2026-12-13",
+          "score": 80.0,
+          "rubric_version": "1.0"
+        }
+      ],
+      "date": "2026-12-13"
+    },
+    {
+      "id": "QR-012",
+      "kind": "set",
+      "rubric": "RUB-BRD",
+      "rubric_version": "1.0",
+      "stage": 2,
+      "gate": null,
+      "pair": null,
+      "documents": [
+        {
+          "code": "PMS-BRD",
+          "version": "1.3",
+          "revision": "1.0",
+          "path": "docs/02-brd/PMS-BRD.md"
+        },
+        {
+          "code": "PMS-BRD-M1-EIMS",
+          "version": "1.3",
+          "revision": "1.0",
+          "path": "docs/02-brd/PMS-BRD-M1-EIMS.md"
+        },
+        {
+          "code": "PMS-BRD-M2-AMS",
+          "version": "1.3",
+          "revision": "1.0",
+          "path": "docs/02-brd/PMS-BRD-M2-AMS.md"
+        },
+        {
+          "code": "PMS-BRD-M3-LMS",
+          "version": "1.3",
+          "revision": "1.0",
+          "path": "docs/02-brd/PMS-BRD-M3-LMS.md"
+        },
+        {
+          "code": "PMS-BRD-M4-SMS",
+          "version": "1.3",
+          "revision": "1.0",
+          "path": "docs/02-brd/PMS-BRD-M4-SMS.md"
+        },
+        {
+          "code": "PMS-BRD-M5-SUP",
+          "version": "1.3",
+          "revision": "1.0",
+          "path": "docs/02-brd/PMS-BRD-M5-SUP.md"
+        }
+      ],
+      "runs": [
+        77.5
+      ],
+      "variance": null,
+      "score": 77.5,
+      "stored_score": 77.5,
+      "band": "Pass",
+      "knockouts": [],
+      "components": null,
+      "by_module": {
+        "EIMS": 87.5,
+        "AMS": 83.8,
+        "LMS": 90.0,
+        "SMS": 85.0,
+        "SUP": 87.5
+      },
+      "rules": [
+        {
+          "id": "BRD-R01",
+          "score": 4,
+          "na": false,
+          "weight": 10,
+          "contribution": 10.0,
+          "lost": 0.0,
+          "evidence": "PMS-BRD §2.5 ID conventions; FR-CMN-001–016 (009 unassigned, stated), BR-CMN-01–20, NFR-01–10, INT-01–11, JOB-CMN-01, OI-01–13; FR-EIMS-001–041 (43), FR-AMS-001–034 (35), FR-LMS-001–029 (26), FR-SMS-001–046 (31), FR-UM/AUTH/ADM (46); VR/BR per module",
+          "rationale": "No duplicate definitions in any document; numbering gaps follow the documented block-of-ten rule; §13/§11 counts match the tables",
+          "confidence": "High"
+        },
+        {
+          "id": "BRD-R02",
+          "score": 3,
+          "na": false,
+          "weight": 10,
+          "contribution": 7.5,
+          "lost": 2.5,
+          "evidence": "Anchor §3.3 scope per module and §9 A-01–05, C-01–07, DEP-01–06; module §3.2 (in / Phase 2 / out with reasons), §3.3 hand-overs, §14 A-, C-, DEP- items; SUP §3.1–3.4",
+          "rationale": "All elements explicit in every module; held at 3 because two §3.3 hand-over lists are incomplete (AMS manager change, SMS INT-11 role change)",
+          "confidence": "Medium"
+        },
+        {
+          "id": "BRD-R03",
+          "score": 3,
+          "na": false,
+          "weight": 15,
+          "contribution": 11.25,
+          "lost": 3.75,
+          "evidence": "Anchor §5.1–5.3 (13-step process, 31 journeys, FR-CMN-001–016) and §7 INT-01–11; module §5 and §7; SMS §3.3/§11 INT-11 with no FR-SMS; AMS §5 lists UJ-AMS-01–04 only",
+          "rationale": "Every screen and journey has FRs; cross-module hand-over INT-11 is not realised in SMS and the AMS side of a manager change is implicit only",
+          "confidence": "High"
+        },
+        {
+          "id": "BRD-R04",
+          "score": 3,
+          "na": false,
+          "weight": 20,
+          "contribution": 15.0,
+          "lost": 5.0,
+          "evidence": "Anchor BR-CMN-01–20, §6.1 deactivation / role-change table, §6.2 worked examples (BR-CMN-10, FR-CMN-004); §8.1 edge-case tables: EIMS 9, AMS 11, LMS 11, SMS 12; SUP §10.1",
+          "rationale": "Rules precise and testable with Given/When/Then edge cases across all rubric themes; held at 3: manager change while attendance waits untested in AMS, BR-SMS-14 vs INT-11 not reconciled, disabled-plus-locked account case open in SUP, anchor reconciliation wording inconsistent",
+          "confidence": "Medium"
+        },
+        {
+          "id": "BRD-R05",
+          "score": 3,
+          "na": false,
+          "weight": 10,
+          "contribution": 7.5,
+          "lost": 2.5,
+          "evidence": "Anchor §4.1–4.3 (role catalogue, role × module matrix), BR-CMN-01/08, INT-04; module §4.1–4.2 role × screen matrices; SUP §5.2, FR-UM-013, FR-UM-015",
+          "rationale": "Matrices and approval chains complete except LMS §4.2 has no SCR-SH-03 row; anchor matrix is module-level by design",
+          "confidence": "Medium"
+        },
+        {
+          "id": "BRD-R06",
+          "score": 3,
+          "na": false,
+          "weight": 10,
+          "contribution": 7.5,
+          "lost": 2.5,
+          "evidence": "EIMS §6.1–6.3, §9.1–9.2; AMS §6.1, §9.1; LMS §6.1, §9.1; SMS §6.1, §9.1; SUP §5.3, §11.1–11.3; retention lines cite NFR-10 and open OI-13",
+          "rationale": "Lifecycles with diagrams and transition tables and entities with fields, sensitivity and retention in every module; minor gaps: EIMS §9.1 has no Role attribute, LMS 'Approved Date' also holds rejections, SUP lifecycle silent on failed attempts while Disabled; statutory retention still open (owned)",
+          "confidence": "Medium"
+        },
+        {
+          "id": "BRD-R07",
+          "score": 3,
+          "na": false,
+          "weight": 10,
+          "contribution": 7.5,
+          "lost": 2.5,
+          "evidence": "Anchor NFR-01–10 with measures and §8.1 volumetrics; NFR-EIMS-01–03; AMS and LMS §13 mapping tables; SMS §13 single paragraph; NFR-SUP-01–05; SUP §12",
+          "rationale": "All NFRs ID'd and measurable with volumetrics; activity-log volume left to the HLD, month-end peaks unquantified, SMS has no applicable-NFR table",
+          "confidence": "Medium"
+        },
+        {
+          "id": "BRD-R08",
+          "score": 3,
+          "na": false,
+          "weight": 5,
+          "contribution": 3.75,
+          "lost": 1.25,
+          "evidence": "Anchor C-05, §7 INT-01–11, JOB-CMN-01; module §10 NOT-*, §11 integrations; SUP §7, §8.3 JOB-SUP-01",
+          "rationale": "Complete per module, but JOB-CMN-01 has no failure / missed-run handling, JOB-SUP-01 is missing from the anchor job catalogue and SMS INT-11 trigger is incomplete",
+          "confidence": "Medium"
+        },
+        {
+          "id": "BRD-R09",
+          "score": 3,
+          "na": false,
+          "weight": 5,
+          "contribution": 3.75,
+          "lost": 1.25,
+          "evidence": "Anchor §11 roll-up and §12 OI-01–13 (OI-13 open, owner Finance Manager, D-222/D-223); module §15 matrices; module §16 and SUP §14",
+          "rationale": "Matrices complete for FRs and rules; module open-item sections omit open OI-13 although their retention text depends on it; EIMS §15 UJ-EIMS-05 row traces no VR rules",
+          "confidence": "High"
+        },
+        {
+          "id": "BRD-R10",
+          "score": 3,
+          "na": false,
+          "weight": 5,
+          "contribution": 3.75,
+          "lost": 1.25,
+          "evidence": "Headers 'Approved baseline v1.3 (D-223)', §1.1 revision history, §1.2 review and approval, author Rajesh Verma in all six; anchor §2.3; §2.2 decision-log rows",
+          "rationale": "Template and document control present with correct authorship; anchor §2.3 still shows v1.2 / D-222; re-baselines approved by the Product owner only; §2.2 decision log cited without a version",
+          "confidence": "Medium"
+        }
+      ],
+      "findings": [
+        "QF-142",
+        "QF-143",
+        "QF-144",
+        "QF-145",
+        "QF-146",
+        "QF-147",
+        "QF-148",
+        "QF-149",
+        "QF-150",
+        "QF-151",
+        "QF-152",
+        "QF-153",
+        "QF-154",
+        "QF-155",
+        "QF-156",
+        "QF-157"
+      ],
+      "confirmed_by": null,
+      "stale": true,
+      "previous": "QR-011",
+      "history": [
+        {
+          "id": "QR-003",
+          "date": "2026-12-13",
+          "score": 75.0,
+          "rubric_version": "1.0"
+        },
+        {
+          "id": "QR-010",
+          "date": "2026-12-13",
+          "score": 80.0,
+          "rubric_version": "1.0"
+        },
+        {
+          "id": "QR-011",
+          "date": "2026-12-13",
+          "score": 80.0,
+          "rubric_version": "1.0"
+        }
+      ],
+      "date": "2026-12-13"
+    },
+    {
+      "id": "QR-013",
+      "kind": "set",
+      "rubric": "RUB-BRD",
+      "rubric_version": "1.0",
+      "stage": 2,
+      "gate": null,
+      "pair": null,
+      "documents": [
+        {
+          "code": "PMS-BRD",
+          "version": "1.4",
+          "revision": "0.2",
+          "path": "docs/02-brd/PMS-BRD.md"
+        },
+        {
+          "code": "PMS-BRD-M1-EIMS",
+          "version": "1.4",
+          "revision": "0.2",
+          "path": "docs/02-brd/PMS-BRD-M1-EIMS.md"
+        },
+        {
+          "code": "PMS-BRD-M2-AMS",
+          "version": "1.4",
+          "revision": "0.2",
+          "path": "docs/02-brd/PMS-BRD-M2-AMS.md"
+        },
+        {
+          "code": "PMS-BRD-M3-LMS",
+          "version": "1.4",
+          "revision": "0.2",
+          "path": "docs/02-brd/PMS-BRD-M3-LMS.md"
+        },
+        {
+          "code": "PMS-BRD-M4-SMS",
+          "version": "1.4",
+          "revision": "0.2",
+          "path": "docs/02-brd/PMS-BRD-M4-SMS.md"
+        },
+        {
+          "code": "PMS-BRD-M5-SUP",
+          "version": "1.4",
+          "revision": "0.2",
+          "path": "docs/02-brd/PMS-BRD-M5-SUP.md"
+        }
+      ],
+      "runs": [
+        77.5
+      ],
+      "variance": null,
+      "score": 77.5,
+      "stored_score": 77.5,
+      "band": "Pass",
+      "knockouts": [],
+      "components": null,
+      "by_module": {
+        "EIMS": 95.0,
+        "AMS": 91.3,
+        "LMS": 91.3,
+        "SMS": 89.0,
+        "SUP": 98.8
+      },
+      "rules": [
+        {
+          "id": "BRD-R01",
+          "score": 4,
+          "na": false,
+          "weight": 10,
+          "contribution": 10.0,
+          "lost": 0.0,
+          "evidence": "Anchor §2.5; FR-CMN-001–016 (009 unassigned, stated), BR-CMN-01–20, NFR-01–10, INT-01–11, OI-01–14; FR-EIMS 33, FR-AMS 30 (001–035), FR-LMS 27 (001–030), FR-SMS 32 (001–047), FR-UM/AUTH/ADM 46; BR/VR per module; NFR-EIMS-01–03, NFR-SUP-01–05",
+          "rationale": "No duplicate definitions within or across the six documents; numbering gaps are section blocks or stated as unassigned",
+          "confidence": "High"
+        },
+        {
+          "id": "BRD-R02",
+          "score": 3,
+          "na": false,
+          "weight": 10,
+          "contribution": 7.5,
+          "lost": 2.5,
+          "evidence": "Anchor §3.3 and §9 A-01–05, C-01–07, DEP-01–06; module §3.2 in / Phase 2 / out, §3.3 hand-overs, §14; SUP §3.1–3.4",
+          "rationale": "All elements explicit in every module; held at 3 (torn 3/4) because anchor DEP-05 and A-05 assume business-stakeholder approval before HLD while OI-14 defers real sign-off to Phase 2, and EIMS out-of-scope and assumptions are thin",
+          "confidence": "Medium"
+        },
+        {
+          "id": "BRD-R03",
+          "score": 3,
+          "na": false,
+          "weight": 15,
+          "contribution": 11.25,
+          "lost": 3.75,
+          "evidence": "Anchor §5.1 13-step flow and §7 INT-01–11; module §5, §7, §15: EIMS SCR-EIMS-01–04 / UJ-EIMS-01–09, AMS SCR-AMS-01–03 / UJ-AMS-01–04, LMS SCR-LMS-01–03 / UJ-LMS-01–04, SMS SCR-SMS-01–02 / UJ-SMS-01–04, SUP SCR-SH-00–02; INT-11 now FR-AMS-034, FR-LMS-029, FR-SMS-047",
+          "rationale": "Every screen, journey and module hand-over has FRs; anchor end-to-end flow omits the Admin exception route for salary records without an active approver (BR-SMS-14), leave cancellation and profile withdrawal branches",
+          "confidence": "Medium"
+        },
+        {
+          "id": "BRD-R04",
+          "score": 3,
+          "na": false,
+          "weight": 20,
+          "contribution": 15.0,
+          "lost": 5.0,
+          "evidence": "Anchor BR-CMN-01–20, §6.1 deactivation / role-change table, §6.2 worked examples; §8.1 edge-case tables in EIMS, AMS, LMS, SMS (15 cases); SUP §10.1 (11 cases)",
+          "rationale": "Rules precise and testable with Given/When/Then edge cases for all five named categories; gaps: Rejected leave blocks a joining-date change with no way to clear it (BR-LMS-11 vs BR-LMS-05), missing or zero wage rate at generation, earnings definition differs (FR-CMN-002 vs BR-CMN-16), submit when the attendance–leave check cannot run",
+          "confidence": "Medium"
+        },
+        {
+          "id": "BRD-R05",
+          "score": 3,
+          "na": false,
+          "weight": 10,
+          "contribution": 7.5,
+          "lost": 2.5,
+          "evidence": "Anchor §4.1–4.3 role catalogue and role × module matrix, BR-CMN-01/08/14; module §4.2 role × screen matrices; SUP §5.2",
+          "rationale": "Matrices with data scope and approval chains incl. Admin exception; EIMS and AMS §4.2 omit SCR-SH-03 used by their journeys; FR-AMS-035 leaves reopen authority after a manager change unclear",
+          "confidence": "Medium"
+        },
+        {
+          "id": "BRD-R06",
+          "score": 3,
+          "na": false,
+          "weight": 10,
+          "contribution": 7.5,
+          "lost": 2.5,
+          "evidence": "EIMS §6.1–6.3, §9.1–9.2; AMS §6.1, §9.1; LMS §6.1, §9.1; SMS §6.1, §9.1; SUP §5.3, §11.1–11.3; anchor §6.1 status-by-status table",
+          "rationale": "Lifecycles with diagrams and transition tables and data with fields, validations, sensitivity, retention; held at 3 (torn 3/4): Manager Approved record of an inactive owner has no final state (BR-SMS-15), a deactivated employee's Draft / Rejected change request has no closure, retention period open (OI-13)",
+          "confidence": "Medium"
+        },
+        {
+          "id": "BRD-R07",
+          "score": 3,
+          "na": false,
+          "weight": 10,
+          "contribution": 7.5,
+          "lost": 2.5,
+          "evidence": "Anchor NFR-01–10 and §8.1 volumetrics; NFR-EIMS-01–03; AMS, LMS, SMS §13 mapping tables; NFR-SUP-01–05",
+          "rationale": "All NFRs measurable; month-end 3× peak not turned into a load target (NFR-01 25 users), LMS and SMS peaks given only as 'anchor daily peaks', NFR-04 keyboard / colour has no test criterion beyond WCAG 2.1 AA",
+          "confidence": "Medium"
+        },
+        {
+          "id": "BRD-R08",
+          "score": 3,
+          "na": false,
+          "weight": 5,
+          "contribution": 3.75,
+          "lost": 1.25,
+          "evidence": "Anchor C-05, §7 INT-01–11, JOB-CMN-01, JOB-SUP-01 with failure handling; module §10 NOT-*, §11; SUP §7, §8.3",
+          "rationale": "Complete per module; INT-11 direction differs within SMS (§3.3 vs §11); no behaviour when the identity provider is unavailable during Admin account actions",
+          "confidence": "Medium"
+        },
+        {
+          "id": "BRD-R09",
+          "score": 3,
+          "na": false,
+          "weight": 5,
+          "contribution": 3.75,
+          "lost": 1.25,
+          "evidence": "Anchor §11 roll-up (31 journeys, 17 screens) and §12 OI-01–14 (OI-13, OI-14 open, owned, decision refs); module §15 matrices; SUP §13–14",
+          "rationale": "Every FR and rule traced, every open item owned with a decision; AMS, LMS, SMS §15 omit NOT / RPT (SMS also US) ids, LMS UJ-LMS-04 row lists SCR-LMS-01 not in §5, AMS and LMS cite BR-CMN-13 that their §8 excludes",
+          "confidence": "Medium"
+        },
+        {
+          "id": "BRD-R10",
+          "score": 3,
+          "na": false,
+          "weight": 5,
+          "contribution": 3.75,
+          "lost": 1.25,
+          "evidence": "All six: header 'Draft v1.4 revision 0.2 … awaiting approval', §1.1 history to 1.4/0.2, §1.2 review and approval, author Rajesh Verma; authorship rule PR-03 met",
+          "rationale": "Template and document control conform; v1.4 re-review approved but no Product owner sign-off row for v1.4 in §1.2; anchor history does not record the move to UX v1.5; Document ID embeds the version",
+          "confidence": "Medium"
+        }
+      ],
+      "findings": [
+        "QF-158",
+        "QF-159",
+        "QF-160",
+        "QF-161",
+        "QF-162",
+        "QF-163",
+        "QF-164",
+        "QF-165",
+        "QF-166",
+        "QF-167",
+        "QF-168",
+        "QF-169",
+        "QF-170",
+        "QF-171",
+        "QF-172",
+        "QF-173",
+        "QF-174",
+        "QF-175",
+        "QF-176",
+        "QF-177",
+        "QF-178"
+      ],
+      "confirmed_by": null,
+      "stale": false,
+      "previous": "QR-012",
+      "history": [
+        {
+          "id": "QR-003",
+          "date": "2026-12-13",
+          "score": 75.0,
+          "rubric_version": "1.0"
+        },
+        {
+          "id": "QR-010",
+          "date": "2026-12-13",
+          "score": 80.0,
+          "rubric_version": "1.0"
+        },
+        {
+          "id": "QR-011",
+          "date": "2026-12-13",
+          "score": 80.0,
+          "rubric_version": "1.0"
+        },
+        {
+          "id": "QR-012",
+          "date": "2026-12-13",
+          "score": 77.5,
           "rubric_version": "1.0"
         }
       ],

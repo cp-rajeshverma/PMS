@@ -1,5 +1,14 @@
 # SMD changelog
 
+## 2026-12-13 23:35 IST – refresh (BRD set v1.2 and v1.3 approved, v1.4 re-reviewed; RUB-BRD re-reviewed)
+
+- Refreshed from commit `5b850fe` (28 commits since `60967c2`: four RUB-BRD re-reviews QR-010 to QR-013, BRD set v1.2 and v1.3 approved (D-222, D-223), BRD v1.4 change request (D-224) and its business re-review, SUP template §3.4 and internal housekeeping); clean working tree.
+- Quality: Stage 2 Quality Review Score now **77.5 Pass** from QR-013 (BRD v1.4 rev 0.2, current, not yet confirmed); its Stage 2 quality criterion is not met until confirmed (information only, gate decision unchanged). QR-003, QR-010 (80.0), QR-011 (80.0, confirmed) and QR-012 (77.5) are its history (stale). QR-001 (templates) is now **stale**: brd-sup-template changed for D-222; its Stage 0 criterion is no longer met (information only). 13 scores recomputed, 0 mismatched.
+- Artifacts: the six BRD documents now v1.4 rev 0.2 (draft awaiting baseline approval; approved baseline v1.3); SUP BRD template amended (D-222). Decisions D-222, D-223 and D-224 added; review RV-29 (business re-review of the v1.1 to v1.4 changes, all approved, OI-14).
+- Findings: 69 added (QF-110 to QF-178). Closed: QF-110 to QF-141 and QF-146. In progress with v1.4: QF-142 to QF-157 (15). Open now from QR-013: QF-158 to QF-178 (12 Medium, 9 Low).
+- Health stays **Amber**: High finding QF-012 is still open in its review record (QR-003), although BRD v1.1 / v1.2 make the change it asks for.
+- Data: eight activity entries; BRD review documents added to the file index; next actions updated (approve BRD v1.4, confirm QR-013, update finding statuses, remaining re-reviews incl. RUB-TEMPLATE); three evidence texts reworded to neutral wording.
+
 ## 2026-12-13 20:08 IST – refresh (UX set v1.5 approved; RUB-UX re-reviewed and confirmed)
 
 - Refreshed from commit `60967c2` (32 commits since `4692655`: three RUB-UX re-reviews, UX set v1.3, v1.4 and v1.5 approved, BRD reference revisions, mockup screenshots retaken, review instructions and internal housekeeping); clean working tree.
