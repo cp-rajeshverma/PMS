@@ -1,6 +1,6 @@
 # PMS – HLD Part03-M4: Salary Management System (SMS) Data Model
 
-Document ID: PMS-HLD-Part03-M4-SMS-Datamodel-v1.0
+Document ID: PMS-HLD-Part03-M4-SMS-Datamodel-v1.1
 Module: Salary Management System (SMS) – SMS service, database `sms`
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -22,6 +22,7 @@ Date: December 2026
 | 1.0 | 0.8 | 09-Dec-2026 | Rajesh Verma | Alignment with no foreign keys (D-201): the mismatch reference to RECONCILIATION_RUN is checked by the service and indexed; FK mark and constraint row removed |
 | 1.0 | 0.9 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): reference row for OI-P02M4-01 shown as closed; the business confirmed OI-P03-02 (copied attendance times) |
 | 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
+| 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Change for v1.1 (D-218, pending approval): SALARY_RECORD `remarks` may hold the Admin justification of BR-SMS-14 (D-214); ck_salary_record_void relaxed accordingly; §2.1 BRD reference updated to v1.1 (D-217, VR-SMS-05, BR-SMS-14) |
 
 ### 1.2 Review and approval
 
@@ -31,6 +32,7 @@ Date: December 2026
 | Product owner | Rajesh Verma | 04-Dec-2026 | §1–§2 approved (D-182); §3.1 SALARY_RECORD approved (D-183); §3.2–§3.3 ATTENDANCE_APPLIED_VERSION and PROCESSED_EVENT approved (D-184); §3.4–§3.6 RECONCILIATION_RUN, RECONCILIATION_MISMATCH and JOB_LOCK approved (D-185); audit list and §4–§6 approved, all sections reviewed (D-186) – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 | Data / DB lead | | | |
 | Dev lead | | | |
+| Product owner | Rajesh Verma | – | v1.1 re-approval pending (D-218) |
 
 ## 2. Introduction
 
@@ -58,7 +60,7 @@ Reading rules:
 
 | # | Document | Purpose |
 | --- | --- | --- |
-| 1 | PMS-BRD-M4-SMS v1.0 (§6.1 salary record lifecycle, §8 rules VR-SMS-01 to 04 and BR-SMS-01 to 13, §9.1 Salary record, §13 volumetrics); PMS-BRD anchor v1.0 (BR-CMN rules, §8.1 volumetrics); PMS-BRD-M5-SUP v1.0 (FR-ADM-101 to 105 audit) | Status lifecycle, data requirements, rules, volumetrics (approved baseline, D-107) |
+| 1 | PMS-BRD-M4-SMS v1.1 (§6.1 salary record lifecycle, §8 rules VR-SMS-01 to 05 and BR-SMS-01 to 14, §9.1 Salary record, §13 volumetrics); PMS-BRD anchor v1.1 (BR-CMN rules, §8.1 volumetrics); PMS-BRD-M5-SUP v1.1 (FR-ADM-101 to 105 audit) | Status lifecycle, data requirements, rules, volumetrics (approved baseline, D-217) |
 | 2 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.12 | Ownership (§2.2), conventions (§2.3), common columns (§2.4), common audit entry (§2.5), entity index (§3.2), cross-service data (§5), classification (§6), volumetrics and clean-up (§7), schema management (§8), OI-P03-02 (§9.1) |
 | 3 | PMS-HLD-Part02-M4-SMS-Functional v1.0 rev 0.15 | Functions SMS0010 to SMS0120 that use these entities; high-level ER (§3.1.3), status handling (§3.1.4), API inventory (§4.2), events consumed (§4.3), JOB-CMN-01 (§4.4), error catalogue (§4.5), requirements handed to this document (§5.3) |
 | 4 | PMS-HLD-Part03-M2-AMS-Datamodel v1.0 rev 0.8 (JOB_LOCK layout and lease rule §3.3, D-160); PMS-HLD-Part03-M3-LMS-Datamodel v1.0 rev 0.6; PMS-HLD-Part03-M1-EIMS-Datamodel v1.0 rev 0.9 | Pattern of this document |
@@ -105,7 +107,7 @@ Not SMS entities: employee details, reporting line, approver and approvees (EIMS
 | accepted_at | timestamptz | Y | | | When the employee accepted the record (BRD "Accepted Date", D-90) |
 | voided_at | timestamptz | Y | | | When the record was voided: `data.reopenedAt` of the reopened event, or the reconciliation time (D-182) |
 | approver_id, approved_at | common columns (anchor §2.4) | Y | | | The last approve (SMS0050) or Keep as is (SMS0060): Employee Id or Admin user name and the decision time (BR-CMN-02); never set while Generated (D-123 (5)); kept by accept, dispute and void |
-| remarks | common column (anchor §2.4) | Y | | | Void reason (BRD §9.1 "Remarks"): the reopen remarks of the event, or "Voided by the nightly reconciliation: attendance no longer approved" (D-179); set only with the void |
+| remarks | common column (anchor §2.4) | Y | | | Void reason (BRD §9.1 "Remarks"): the reopen remarks of the event, or "Voided by the nightly reconciliation: attendance no longer approved" (D-179); set with the void; or the Admin's justification for a BR-SMS-14 approval (D-214), replaced by the void reason if the record is later voided (earlier value in the audit) |
 | is_active | boolean | N | | true | Common column; held true – no user action discards a salary record in the POC (BRD §6.1, BR-CMN-06) |
 | created_by, created_at, updated_by, updated_at, row_version | common columns (anchor §2.4) | | | | created_by the envelope actor of the approved event or `SYSTEM` (reconciliation); updated_by the acting user, the envelope actor of the reopened event or `SYSTEM`; row_version 1 on creation, + 1 per change (anchor §2.3) |
 
@@ -125,7 +127,7 @@ Not SMS entities: employee details, reporting line, approver and approvees (EIMS
 | ck_salary_record_accepted | CHECK | status, accepted_at | accepted_at filled when status is `ACCEPTED`; empty when `GENERATED`, `MANAGER_APPROVED` or `DISPUTED` |
 | ck_salary_record_disputed | CHECK | status, dispute_remark, disputed_at | `DISPUTED` rows have dispute_remark and disputed_at; `GENERATED` rows have neither |
 | ck_salary_record_explanation | CHECK | status, resolution_explanation | Empty on `GENERATED` rows |
-| ck_salary_record_void | CHECK | status, remarks, voided_at | remarks and voided_at filled exactly when status is `VOIDED` (BR-SMS-10, D-182) |
+| ck_salary_record_void | CHECK | status, remarks, voided_at | voided_at filled exactly when status is `VOIDED`; remarks filled when `VOIDED`, otherwise only a BR-SMS-14 justification (BR-SMS-10, D-182, D-214) |
 | ck_salary_record_is_active | CHECK | is_active | Always true in the POC |
 
 Index plan: the partial unique key and the per-employee index; no further index in the POC. An index is added only if a load test (Part01 §14) or the reconciliation run misses its target (NFR-01), as AMS and LMS (D-158, D-170).

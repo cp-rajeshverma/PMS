@@ -1,10 +1,10 @@
 # PMS – HLD Part02-M1: Employee Information Management System (EIMS) Functional Design
 
-Document ID: PMS-HLD-Part02-M1-EIMS-Functional-v1.0
+Document ID: PMS-HLD-Part02-M1-EIMS-Functional-v1.1
 Module: Employee Information Management System (EIMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
-Date: November 2026
+Date: December 2026
 
 ## 1. Document control
 
@@ -29,6 +29,7 @@ Date: November 2026
 | 1.0 | 0.15 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): EIMS0050 refuses deactivation while decisions of inactive reports wait (EIMS-BUS-008, EIMS-SYS-003; INT-11); inactive employees read only; OI-P02M1-02 and 03 closed, OI-P02M1-04 opened |
 | 1.0 | 0.16 | 09-Dec-2026 | Rajesh Verma | Product owner decision of 9 Dec 2026: OI-P02M1-04 closed – the Administrator may decide a record left without an active approver, with a justification, to close the process |
 | 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
+| 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Change for v1.1 (D-218, pending approval): EIMS0180 / API-EIMS-25 list, for the Admin, employees whose manager is inactive, marked exception (D-214, BR-SMS-14), scenario EIMS0180-S06; §5.2 OI-P02M1-04 cites D-214; §2.1 BRD reference updated to v1.1 (D-217) |
 
 ### 1.2 Review and approval
 
@@ -38,6 +39,7 @@ Date: November 2026
 | Product owner | Rajesh Verma | 23-Nov-2026 | §1–§3.1 approved (D-130); §3.2.1 EIMS0010 approved (D-131); §3.2.2–§3.2.3 EIMS0020–EIMS0030 approved (D-132); §3.2.4 EIMS0040 approved (D-133); §3.2.5–§3.2.6 EIMS0050–EIMS0060 approved (D-134); §3.2.7–§3.2.10 EIMS0070–EIMS0100 approved (D-135); §3.2.11–§3.2.13 EIMS0110–EIMS0130 approved (D-136); §3.2.14–§3.2.16 EIMS0140–EIMS0160 approved (D-137); §3.2.17–§3.2.20 EIMS0170–EIMS0200 approved (D-138); §4–§5 approved, all sections reviewed (D-139) – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 | Business analyst | | | |
 | Dev lead | | | |
+| Product owner | Rajesh Verma | – | v1.1 re-approval pending (D-218) |
 
 ## 2. Introduction: Function design
 
@@ -71,7 +73,7 @@ TB-1 and TB-4 are widened for the supporting functions in PMS-HLD-Part02-M5-SUP 
 
 | # | Document | Version |
 | --- | --- | --- |
-| 1 | PMS-BRD (anchor) – §4.3 roles and data scope, §5.3 dashboard and inbox, §6 BR-CMN, §7 INT-03 to INT-05, INT-07 to INT-09; PMS-BRD-M1-EIMS; PMS-BRD-M5-SUP (FR-UM-001 to 015, FR-AUTH, FR-ADM-101 to 117) | v1.0, approved baseline (D-107) |
+| 1 | PMS-BRD (anchor) – §4.3 roles and data scope, §5.3 dashboard and inbox, §6 BR-CMN, §7 INT-03 to INT-05, INT-07 to INT-09; PMS-BRD-M1-EIMS; PMS-BRD-M5-SUP (FR-UM-001 to 015, FR-AUTH, FR-ADM-101 to 117) | v1.1, approved baseline (D-217) |
 | 2 | UX Journey Index and UX Summaries SCR-EIMS-01 to 04, SCR-SH-03, SCR-SH-04; mockups `docs/01-ux/mockups/html/scr-eims-0*.html` | v1.1 (D-105) |
 | 3 | Decision log / ADRs | D-01 to D-139; ADR-001 to ADR-006 |
 
@@ -3086,7 +3088,7 @@ No in-memory copy kept by EIMS.
 
 ##### 3.2.18.1 Purpose, trigger and conditions
 
-EIMS tells other modules who decides an employee's records now: the employee's manager, or the Admin for the top-level employee, never the employee (INT-04, BR-CMN-01, 08).
+EIMS tells other modules who decides an employee's records now: the employee's manager, or the Admin for the top-level employee, never the employee (INT-04, BR-CMN-01, 08). As an exception (D-214, BR-SMS-14), the Admin's approvees also include employees whose manager is inactive, so that a salary record left without an active approver can be decided.
 
 | Item | Detail |
 | --- | --- |
@@ -3101,7 +3103,7 @@ EIMS tells other modules who decides an employee's records now: the employee's m
 | --- | --- | --- |
 | Employee (relayed token) | Read | Approver of the own record; no approvees |
 | Manager (relayed token) | Read | Approver of own and direct reports' records; own approvees |
-| Admin (relayed token) | Read | Any employee's approver; own approvees (the top-level employee) |
+| Admin (relayed token) | Read | Any employee's approver; own approvees (the top-level employee, and employees whose manager is inactive – exception, D-214) |
 | Service (service token) | Read | Approver of any employee |
 
 ##### 3.2.18.3 Requirement traceability
@@ -3109,10 +3111,10 @@ EIMS tells other modules who decides an employee's records now: the employee's m
 | Source | References |
 | --- | --- |
 | BRD functional requirements | INT-04; FR-EIMS-017; FR-CMN-010; FR-UM-014 |
-| BRD business / validation rules | BR-CMN-01, 06, 08 |
+| BRD business / validation rules | BR-CMN-01, 06, 08; BR-SMS-14 (exception) |
 | BRD NFRs | NFR-01, NFR-03 |
 | UX | – (used by SCR-SH-04 and the team views) |
-| Decisions | D-58, D-104, D-123, D-138 |
+| Decisions | D-58, D-104, D-123, D-138, D-214 |
 | Related functions – depends on | UM0060, ADM0030, ADM0040 |
 | Related functions – used by | AMS0030, AMS0050 to AMS0080, LMS0020, LMS0040 to LMS0060, SMS0040 to SMS0070, AMS0130, LMS0090, SMS0120; XF-02, XF-05, XF-08; within EIMS the same rule serves EIMS0070, EIMS0090, EIMS0120, EIMS0140 to EIMS0160, EIMS0200 |
 
@@ -3140,7 +3142,7 @@ The [Resolve the approver of a record] function offers two reads:
 
 **Employees whose records the caller decides**
 
-1. Returns the Employee Ids, names and active flags the caller approves now: for a manager all employees whose Manager Id is the caller (active and inactive, BR-CMN-06); for the Admin the top-level employee(s) without a manager, active or inactive; for an Employee an empty list.
+1. Returns the Employee Ids, names and active flags the caller approves now: for a manager all employees whose Manager Id is the caller (active and inactive, BR-CMN-06); for the Admin the top-level employee(s) without a manager, active or inactive, plus – as an exception (D-214, BR-SMS-14) – employees whose manager is inactive, marked `exception: true`; for an Employee an empty list.
 2. [API-EIMS-25 : GET /api/eims/v1/my-approvees (Purpose : the employees whose records the caller decides now)]
 3. DB entity: [EMPLOYEE]
 4. The caller is never in its own list (BR-CMN-08): no employee is their own manager, and the Admin is not an employee.
@@ -3164,7 +3166,7 @@ None.
 | API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
 | --- | --- | --- | --- | --- | --- | --- |
 | API-EIMS-24 | Approver of an employee | GET /api/eims/v1/employees/{employeeId}/approver | The current approver of the employee's records | – | employeeId, approverType (MANAGER, ADMIN), approverEmployeeId, approverName, approverActive | Employee (own), Manager (own, reports), Admin (all) relayed; service token |
-| API-EIMS-25 | My approvees | GET /api/eims/v1/my-approvees | Employees whose records the caller decides now | – | items[]: employeeId, name, isActive | Employee, Manager, Admin (relayed user token only) |
+| API-EIMS-25 | My approvees | GET /api/eims/v1/my-approvees | Employees whose records the caller decides now | – | items[]: employeeId, name, isActive, exception (Admin only, D-214) | Employee, Manager, Admin (relayed user token only) |
 
 Read only; safe to retry.
 
@@ -3209,6 +3211,7 @@ Read only; safe to retry.
 | EIMS0180-S03 | Manager change | Positive | FR-EIMS-017, XF-08 | B moved to M2 | Approver M2; B in M2's approvees, not in M1's | API |
 | EIMS0180-S04 | Approvees include an inactive report | Edge | BR-CMN-06 | Report deactivated | Listed with isActive false | API |
 | EIMS0180-S05 | Admin approvees | Positive | D-58 | – | Only the employee(s) without a manager | API |
+| EIMS0180-S06 | Admin approvees – exception | Positive | BR-SMS-14, D-214 | Manager M1 inactive; inactive report B still has M1 as Manager Id | B listed for the Admin with exception true; not listed for any manager | API |
 
 ##### 3.2.18.6 Notes, issues & assumptions
 
@@ -3644,7 +3647,7 @@ Problem details per anchor §6.3; every VAL and BUS code names the BRD rule it e
 | OI-P02M1-01 | After an eims database restore, user accounts may exist for Employee Ids issued after the backup point; the counter would issue those Ids again and UM0010 would take over those accounts (EIMS0020 design note 2). Restore procedure: compare identity-provider accounts with restored employees and disable or re-onboard the accounts above the restored counter before onboarding resumes | Enterprise Architect – docs/04-standards/PMS-STD-04-Database-and-Data.md (STD-DB-24), with PMS-HLD-Part02-M5-SUP | Closed (D-201); written restore runbook OI-STD-DB-01 before go-live |
 | OI-P02M1-02 | Inactive employees are read only in the admin form (D-133); the BRD (PMS-BRD-M1-EIMS §6.2, FR-EIMS-012) was silent | HR Manager / product owner – PMS-HLD-Open-Items-Note §2, option A, decided 9 Dec 2026 | Closed (D-213): read only; the BRD (§6.2, FR-EIMS-012) states it |
 | OI-P02M1-03 | A manager whose only reports are inactive can be deactivated (BR-CMN-14 counts active reports) while an inactive report still has items waiting for that manager's decision (BR-CMN-06); those items then have no active approver. Decide in the BRD: block the deactivation while the manager is the approver of waiting items, or let the Admin decide them | HR Manager / product owner – PMS-HLD-Open-Items-Note §3, option A, decided 9 Dec 2026 (BRD anchor BR-CMN-06, BR-CMN-14) | Closed (D-213): deactivation refused while waiting decisions exist (EIMS-BUS-008, INT-11); the BRD (BR-CMN-14, FR-EIMS-018, INT-11) states it |
-| OI-P02M1-04 | A salary record can be generated after the deactivation check of a manager for attendance approved earlier (event delay or reconciliation) and then has no active approver (EIMS0050 note 6, SMS0110 note 5): decided by the product owner on 9 Dec 2026: the Administrator may decide such a record, with a justification in the remarks, to close the process; the deactivation does not wait for a reconciliation | Product owner | Closed (9 Dec 2026) |
+| OI-P02M1-04 | A salary record can be generated after the deactivation check of a manager for attendance approved earlier (event delay or reconciliation) and then has no active approver (EIMS0050 note 6, SMS0110 note 5): decided by the product owner on 9 Dec 2026 (D-214): the Administrator may decide such a record, with a justification in the remarks, to close the process; the deactivation does not wait for a reconciliation | Product owner | Closed (9 Dec 2026) |
 
 ### 5.3 Items brought forward
 

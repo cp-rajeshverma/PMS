@@ -1,6 +1,6 @@
 # PMS – HLD Part02-M4: Salary Management System (SMS) Functional Design
 
-Document ID: PMS-HLD-Part02-M4-SMS-Functional-v1.0
+Document ID: PMS-HLD-Part02-M4-SMS-Functional-v1.1
 Module: Salary Management System (SMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -28,6 +28,7 @@ Date: December 2026
 | 1.0 | 0.14 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): SMS0110 extended with API-SMS-10 (INT-11, SMS-VAL-005); only Keep as is for an inactive owner; approved texts; OI-P02M4-01 and OI-P02M2-02 closed; OI-P03-02 confirmed |
 | 1.0 | 0.15 | 09-Dec-2026 | Rajesh Verma | Product owner decision of 9 Dec 2026: OI-P02M1-04 closed – the Administrator may decide a record left without an active approver, with a justification, to close the process |
 | 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
+| 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Change for v1.1 (D-218, pending approval): Administrator exception of D-214 (BR-SMS-14, VR-SMS-05) in SMS0050 and SMS0060 – data scope, API-SMS-05 justification, remarks, SMS-VAL-006, audit, scenarios SMS0050-S10, S11 and SMS0060-S09; §4.2, §4.5; §2.1 BRD reference updated to v1.1 (D-217) |
 
 ### 1.2 Review and approval
 
@@ -37,6 +38,7 @@ Date: December 2026
 | Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-173); §3.2.1 SMS0010 approved (D-174); §3.2.2–§3.2.3 SMS0020–SMS0030 approved (D-175); §3.2.4 SMS0040 approved (D-176); §3.2.5–§3.2.7 SMS0050–SMS0070 approved (D-177); §3.2.8–§3.2.9 SMS0080–SMS0090 approved (D-178); §3.2.10 SMS0100 approved (D-179); §3.2.11–§3.2.12 SMS0110–SMS0120 approved (D-180); §4–§5 approved, all sections reviewed (D-181); audit cells corrected (D-186) – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 | Business analyst | | | |
 | Dev lead | | | |
+| Product owner | Rajesh Verma | – | v1.1 re-approval pending (D-218) |
 
 ## 2. Introduction: Function design
 
@@ -76,7 +78,7 @@ Reading rules:
 
 | # | Document | Version |
 | --- | --- | --- |
-| 1 | PMS-BRD (anchor) – §4.3 roles and data scope, §5.3 dashboard and inbox, §6 BR-CMN (BR-CMN-13 rate, 15 reopen, 16 voided, 17 approved only), §7 INT-01 to INT-05, INT-07, INT-10, JOB-CMN-01; PMS-BRD-M4-SMS; PMS-BRD-M5-SUP (FR-UM-015, FR-ADM-101 to 117) | v1.0, approved baseline (D-107) |
+| 1 | PMS-BRD (anchor) – §4.3 roles and data scope, §5.3 dashboard and inbox, §6 BR-CMN (BR-CMN-13 rate, 15 reopen, 16 voided, 17 approved only), §7 INT-01 to INT-05, INT-07, INT-10, JOB-CMN-01; PMS-BRD-M4-SMS; PMS-BRD-M5-SUP (FR-UM-015, FR-ADM-101 to 117) | v1.1, approved baseline (D-217) |
 | 2 | UX Journey Index and UX Summaries SCR-SMS-01, SCR-SMS-02, SCR-SH-03, SCR-SH-04; mockups `docs/01-ux/mockups/html/scr-sms-0*.html` | v1.1 (D-105) |
 | 3 | Decision log / ADRs | D-01 to D-173; ADR-001 to ADR-006 (ADR-006 outbox, idempotent consumer and nightly reconciliation above all) |
 
@@ -1041,7 +1043,7 @@ The approver approves one Generated salary record or several selected ones; each
 | Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
 | --- | --- | --- |
 | Manager | Approve | Records of the current approvees (API-EIMS-25), active and inactive; never own records (BR-CMN-08) |
-| Admin | Approve | Records of the top-level employee only (D-58, D-63) |
+| Admin | Approve | Records of the top-level employee (D-58, D-63) and, as an exception, records of employees whose manager is inactive – `exception` in API-EIMS-25 – with a justification (BR-SMS-14, VR-SMS-05, D-214) |
 | Employee | None – route refused (SMS-ACC-002) | – |
 
 ##### 3.2.5.3 Requirement traceability
@@ -1049,10 +1051,10 @@ The approver approves one Generated salary record or several selected ones; each
 | Source | References |
 | --- | --- |
 | BRD functional requirements | FR-SMS-022 to 024; FR-CMN-014; NOT-SMS-01, 02 |
-| BRD business / validation rules | VR-SMS-04; BR-SMS-06; BR-CMN-01, 02, 07, 08, 12 |
+| BRD business / validation rules | VR-SMS-04, VR-SMS-05; BR-SMS-06, BR-SMS-14; BR-CMN-01, 02, 07, 08, 12 |
 | BRD NFRs | NFR-01, NFR-03, NFR-05 |
 | UX | UJ-SMS-01; SCR-SMS-02, SCR-SH-04 |
-| Decisions | D-07, D-58, D-63, D-90, D-122, D-147, D-151, D-166, D-173, D-176, D-177 |
+| Decisions | D-07, D-58, D-63, D-90, D-122, D-147, D-151, D-166, D-173, D-176, D-177, D-214 |
 | Related functions – depends on | SMS0040 and SMS0120 (rows and versions), EIMS0180 (API-EIMS-25), UM0060, UM0070, ADM0010, ADM0030, ADM0040 |
 | Related functions – used by | SH0040 (inbox approve), SMS0010 (To review), SMS0120 (items and counts) |
 
@@ -1076,7 +1078,7 @@ The [Approve generated salary records] function lets users work with the followi
 1. Saved via [API-SMS-05 : POST /api/sms/v1/salary-records/approve (Purpose : approve 1 to 100 Generated records of the caller's approvees, one transaction per record)]. Only Generated rows can be selected (FR-SMS-022); there is no reject (FR-SMS-023, BR-SMS-06, D-07).
 2. DB entity: [SALARY_RECORD], [ATTENDANCE_APPLIED_VERSION], [AUDIT_ENTRY]
 3. Once per request: the approvees from API-EIMS-25 (relayed user token); if EIMS cannot be read the whole request is refused with 503 SMS-SYS-002.
-4. Per record, in its own local transaction: lock the row; check the owner is an approvee, status GENERATED and version; check the attendance is still Approved (D-177); set status MANAGER_APPROVED, approver id = the caller (Employee Id, or the Admin), approved date = now, version + 1; write the audit entries.
+4. Per record, in its own local transaction: lock the row; check the owner is an approvee, status GENERATED and version; check the attendance is still Approved (D-177); set status MANAGER_APPROVED, approver id = the caller (Employee Id, or the Admin), approved date = now, version + 1; write the audit entries. For an exception record (owner marked `exception` in API-EIMS-25, BR-SMS-14) the request's justification is required (VR-SMS-05) and stored in `remarks` (D-214).
 
 **Attendance still Approved (VR-SMS-04, D-177)**
 
@@ -1154,7 +1156,7 @@ Only what is not already in the UX summary:
 
 | API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
 | --- | --- | --- | --- | --- | --- | --- |
-| API-SMS-05 | Approve salary records | POST /api/sms/v1/salary-records/approve | Approve 1 to 100 Generated records of the caller's approvees, one transaction per record | items[]: id, version | results[]: id, outcome (done, failed), status, approvedAt, employeeName, version, error (code, message) | Manager, Admin |
+| API-SMS-05 | Approve salary records | POST /api/sms/v1/salary-records/approve | Approve 1 to 100 Generated records of the caller's approvees, one transaction per record | items[]: id, version; justification (required when an item is an exception record, up to 500 characters, VR-SMS-05) | results[]: id, outcome (done, failed), status, approvedAt, employeeName, version, error (code, message) | Manager, Admin |
 
 1. Server-side validation: 1 to 100 items, unique ids, integer versions (SMS-VAL-001).
 2. Per item one local transaction with the row lock; audit in the same transaction; no events.
@@ -1164,7 +1166,7 @@ Only what is not already in the UX summary:
 
 | Entity | Operation (C / R / U / soft-D) | Purpose in this function |
 | --- | --- | --- |
-| SALARY_RECORD | R, U | Lock and check; set status, approver id, approved date, changed_by, changed_at and version |
+| SALARY_RECORD | R, U | Lock and check; set status, approver id, approved date, changed_by, changed_at and version; `remarks` = justification for an exception record (BR-SMS-14) |
 | ATTENDANCE_APPLIED_VERSION | R | Last applied version of the record's attendance (attendance still Approved, D-177) |
 | AUDIT_ENTRY | C | `status` GENERATED → MANAGER_APPROVED |
 
@@ -1179,6 +1181,7 @@ The record's attendance version stored at generation is a requirement for PMS-HL
 | VR-SMS-04, FR-SMS-024 – attendance no longer Approved | API (per item) | SMS-BUS-002 | 422 (item) | "The attendance for this day is no longer approved. Refresh to see the latest." |
 | FR-CMN-014 – changed meanwhile | API / DB (per item) | SMS-CON-001 | 409 (item) | Refresh message |
 | BR-CMN-08, FR-SMS-028 – not an approvee's record or missing | API (per item) | SMS-ACC-001 | 404 (item) | Neutral, no record data |
+| VR-SMS-05 – justification for an exception record (BR-SMS-14) | UI / API | SMS-VAL-006 | 400 | "Please give a justification (up to 500 characters)." |
 | BRD §4.2 – Employee has no access | Gateway / API | SMS-ACC-002 | 403 | "You don't have access to this page." |
 | EIMS unavailable | API | SMS-SYS-002 | 503 | Generic message with Retry and "Reference: <flow reference>" |
 
@@ -1186,7 +1189,7 @@ The record's attendance version stored at generation is a requirement for PMS-HL
 
 | Item | Detail |
 | --- | --- |
-| Authorization check per API | API-SMS-05: route for Manager and Admin; every record's owner checked against the approvees read for this request; own records never included |
+| Authorization check per API | API-SMS-05: route for Manager and Admin; every record's owner checked against the approvees read for this request; own records never included; the Admin's approvees include the exception employees (EIMS0180, D-214) |
 | Sensitive fields | None returned (no rate or amount in the response) |
 | Masking (UI / API response) | Not needed |
 | Encryption (in transit / at rest / field-level) | TLS; encrypted storage |
@@ -1200,7 +1203,7 @@ The record's attendance version stored at generation is a requirement for PMS-HL
 
 | Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
 | --- | --- | --- | --- |
-| Records approved | None (C-05); NOT-SMS-02 is the employee's To review tile and dashboard to-do (SMS0010, SMS0120) | `process` API-SMS-05; steps `validated`, `approvees-read`, `item-approved` or `item-failed` (code) per item; exit with counts | `status` GENERATED → MANAGER_APPROVED |
+| Records approved | None (C-05); NOT-SMS-02 is the employee's To review tile and dashboard to-do (SMS0010, SMS0120) | `process` API-SMS-05; steps `validated`, `approvees-read`, `item-approved` or `item-failed` (code) per item; exit with counts | `status` GENERATED → MANAGER_APPROVED; `remarks` (justification) for an exception record |
 
 ###### 3.2.5.5.10 Scenarios
 
@@ -1215,6 +1218,8 @@ The record's attendance version stored at generation is a requirement for PMS-HL
 | SMS0050-S07 | Disputed record | Negative | VR-SMS-04 | Item for a Disputed record | Failed SMS-BUS-001 | API |
 | SMS0050-S08 | EIMS unavailable | Failure | NFR-02 | EIMS down | 503 SMS-SYS-002; nothing changed | API |
 | SMS0050-S09 | Approve from the inbox | Positive | XF-05 | Salary items selected in SCR-SH-04 | Same results per item | E2E |
+| SMS0050-S10 | Admin, record without an active approver | Positive | BR-SMS-14, VR-SMS-05, D-214 | Generated record of B; B's manager inactive (exception in API-EIMS-25) | Done with the justification in remarks; approver = Admin; audit holds the justification | API |
+| SMS0050-S11 | Exception without justification | Negative | VR-SMS-05 | As S10, justification blank | 400 SMS-VAL-006; nothing changed | API |
 
 ##### 3.2.5.6 Notes, issues & assumptions
 
@@ -1238,7 +1243,7 @@ The approver closes a dispute without changing the attendance: the record goes b
 | Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
 | --- | --- | --- |
 | Manager | Approve (Keep as is) | Records of the current approvees; never own records (BR-CMN-08) |
-| Admin | Approve (Keep as is) | Records of the top-level employee only (D-58, D-63) |
+| Admin | Approve (Keep as is) | Records of the top-level employee (D-58, D-63) and, as an exception, records of employees whose manager is inactive; the explanation is the justification (BR-SMS-14, D-214) |
 | Employee | None – route refused (SMS-ACC-002) | – |
 
 ##### 3.2.6.3 Requirement traceability
@@ -1246,10 +1251,10 @@ The approver closes a dispute without changing the attendance: the record goes b
 | Source | References |
 | --- | --- |
 | BRD functional requirements | FR-SMS-010, 025; FR-CMN-014; NOT-SMS-05 |
-| BRD business / validation rules | VR-SMS-02, VR-SMS-04; BR-SMS-08, 12; BR-CMN-02, 03, 07, 08, 15 |
+| BRD business / validation rules | VR-SMS-02, VR-SMS-04, VR-SMS-05; BR-SMS-08, 12, 14; BR-CMN-02, 03, 07, 08, 15 |
 | BRD NFRs | NFR-01, NFR-03, NFR-05 |
 | UX | UJ-SMS-03; SCR-SMS-02, SCR-SH-04; XF-03 step 3a |
-| Decisions | D-33, D-58, D-63, D-90, D-147, D-175, D-176, D-177 |
+| Decisions | D-33, D-58, D-63, D-90, D-147, D-175, D-176, D-177, D-214 |
 | Related functions – depends on | SMS0040, SMS0120 (row and version), EIMS0180 (API-EIMS-25), UM0060, UM0070, ADM0010, ADM0030, ADM0040 |
 | Related functions – used by | SMS0010 (record back in To review with the explanation), SMS0030 (dispute again) |
 
@@ -1372,7 +1377,7 @@ Only what is not already in the UX summary:
 
 | Item | Detail |
 | --- | --- |
-| Authorization check per API | API-SMS-06: route for Manager and Admin; owner checked against the approvees read for this request |
+| Authorization check per API | API-SMS-06: route for Manager and Admin; owner checked against the approvees read for this request (for the Admin including the exception employees, D-214) |
 | Sensitive fields | None returned beyond status, remark and explanation |
 | Masking (UI / API response) | Not needed |
 | Encryption (in transit / at rest / field-level) | TLS; encrypted storage |
@@ -1400,6 +1405,7 @@ Only what is not already in the UX summary:
 | SMS0060-S06 | Reopen race | Concurrency | XF-03, BR-CMN-15 | Another approver reopened the attendance a moment before | Keep as is succeeds; the reopened event then voids the record | API |
 | SMS0060-S07 | Another team | Negative | BR-CMN-08 | Record of another manager's report | 404 SMS-ACC-001 | API |
 | SMS0060-S08 | EIMS unavailable | Failure | NFR-02 | EIMS down | 503 SMS-SYS-002 | API |
+| SMS0060-S09 | Admin, dispute without an active approver | Positive | BR-SMS-14, D-214 | Disputed record of B; B's manager inactive | MANAGER_APPROVED; the explanation is kept as the justification; approver = Admin | API |
 
 ##### 3.2.6.6 Notes, issues & assumptions
 
@@ -2331,6 +2337,7 @@ Index need (lookup of non-voided records by attendance id) is covered by the rul
 | --- | --- | --- | --- | --- |
 | Anchor §6.1 – ids | API | SMS-VAL-001 | 400 | Generic validation message |
 | Anchor §6.1 – `employeeIds` missing, over 50 or not unique ids | API | SMS-VAL-005 | 400 | Generic validation message |
+| SMS-VAL-006 | 400 | Justification blank or over 500 characters for an exception record (VR-SMS-05, BR-SMS-14, D-214) | "Please give a justification (up to 500 characters)." |
 | BRD §4.2 – Employee | Gateway / API | SMS-ACC-002 | 403 | Neutral |
 | XF-03 – EIMS unavailable | API | SMS-SYS-002 | 503 | AMS shows status unknown with Retry; reopen refused |
 | – | API | SMS-SYS-001 | 500 | As above |
@@ -2586,7 +2593,7 @@ Roll-up of the per-function API tables (§3.2.n.5.5); the API id is the key. Bas
 | API-SMS-02 | Accept salary records | Accept 1 to 100 own Manager Approved records, one transaction per record | POST /salary-records/accept | items[]: id, version | Employee, Manager (own) | No (version check) | SMS0020 |
 | API-SMS-03 | Dispute salary record | Dispute one own Manager Approved record with a remark | POST /salary-records/{id}/dispute | remark, version | Employee, Manager (own) | No (version check) | SMS0030 |
 | API-SMS-04 | Get team salary | Needs action or All records of the approvees with the Needs action count and team totals | GET /team-salary | view, employeeId, from, to, showVoided, page, size | Manager, Admin | Yes (read) | SMS0040 |
-| API-SMS-05 | Approve salary records | Approve 1 to 100 Generated records of the approvees, one transaction per record | POST /salary-records/approve | items[]: id, version | Manager, Admin | No (version check) | SMS0050 |
+| API-SMS-05 | Approve salary records | Approve 1 to 100 Generated records of the approvees, one transaction per record | POST /salary-records/approve | items[]: id, version; justification (exception records, VR-SMS-05) | Manager, Admin | No (version check) | SMS0050 |
 | API-SMS-06 | Keep salary record as is | Close the dispute of one record with an explanation | POST /salary-records/{id}/keep-as-is | explanation, version | Manager, Admin | No (version check) | SMS0060 |
 | API-SMS-07 | Get salary status (INT-10) | Status of up to 100 attendance ids for the caller's approvees | GET /salary-status | attendanceIds | Manager, Admin (user token relayed by AMS) | Yes (read) | SMS0110 |
 | API-SMS-08 | Get SMS dashboard card (INT-07) | Role-shaped Salary card | GET /dashboard-card | – | Employee, Manager, Admin | Yes (read) | SMS0120 |

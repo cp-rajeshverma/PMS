@@ -1,6 +1,6 @@
 # PMS – HLD Part02-M2: Attendance Management System (AMS) Functional Design
 
-Document ID: PMS-HLD-Part02-M2-AMS-Functional-v1.0
+Document ID: PMS-HLD-Part02-M2-AMS-Functional-v1.1
 Module: Attendance Management System (AMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -28,6 +28,7 @@ Date: December 2026
 | 1.0 | 0.14 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209): dead-letter inspection and replay set in PMS-STD-03 (STD-API-25, 26, D-200) |
 | 1.0 | 0.15 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): AMS0120 extended with API-AMS-16 (INT-11, AMS-VAL-014); reopen refused for an inactive owner (AMS-BUS-005); dashboard counts current and previous month; approved texts; OI-P02M2-01 to 03 closed |
 | 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
+| 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Re-baselined with the HLD set for v1.1 (D-218, pending approval): BRD reference updated to the approved baseline v1.1 (D-217); no design change |
 
 ### 1.2 Review and approval
 
@@ -37,6 +38,7 @@ Date: December 2026
 | Product owner | Rajesh Verma | 03-Dec-2026 | §1–§3.1 approved (D-147); §3.2.1 AMS0010 approved (D-148); §3.2.2–§3.2.4 AMS0020–AMS0040 approved (D-149); §3.2.5 AMS0050 approved (D-150); §3.2.6–§3.2.7 AMS0060–AMS0070 approved (D-151); §3.2.8 AMS0080 approved (D-152); §3.2.9 AMS0090 approved (D-153); §3.2.10–§3.2.12 AMS0100–AMS0120 approved (D-154); §3.2.13 AMS0130 approved (D-155); §4–§5 approved, all sections reviewed (D-156) – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 | Business analyst | | | |
 | Dev lead | | | |
+| Product owner | Rajesh Verma | – | v1.1 re-approval pending (D-218) |
 
 ## 2. Introduction: Function design
 
@@ -73,7 +75,7 @@ Reading rules:
 
 | # | Document | Version |
 | --- | --- | --- |
-| 1 | PMS-BRD (anchor) – §4.3 roles and data scope, §5.3 dashboard and inbox, §6 BR-CMN, §7 INT-01 to INT-04, INT-06, INT-07, INT-09, INT-10, JOB-CMN-01; PMS-BRD-M2-AMS; PMS-BRD-M5-SUP (FR-UM-015, FR-ADM-101 to 117) | v1.0, approved baseline (D-107) |
+| 1 | PMS-BRD (anchor) – §4.3 roles and data scope, §5.3 dashboard and inbox, §6 BR-CMN, §7 INT-01 to INT-04, INT-06, INT-07, INT-09, INT-10, JOB-CMN-01; PMS-BRD-M2-AMS; PMS-BRD-M5-SUP (FR-UM-015, FR-ADM-101 to 117) | v1.1, approved baseline (D-217) |
 | 2 | UX Journey Index and UX Summaries SCR-AMS-01 to 03, SCR-SH-03, SCR-SH-04; mockups `docs/01-ux/mockups/html/scr-ams-0*.html` | v1.1 (D-105) |
 | 3 | Decision log / ADRs | D-01 to D-147; ADR-001 to ADR-006 (ADR-001, ADR-004 and ADR-006 above all) |
 

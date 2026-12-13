@@ -1,6 +1,6 @@
 # PMS – HLD Part02-M3: Leave Management System (LMS) Functional Design
 
-Document ID: PMS-HLD-Part02-M3-LMS-Functional-v1.0
+Document ID: PMS-HLD-Part02-M3-LMS-Functional-v1.1
 Module: Leave Management System (LMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -24,6 +24,7 @@ Date: December 2026
 | 1.0 | 0.10 | 09-Dec-2026 | Rajesh Verma | Open item OI-P02M3-01 prepared for the business in PMS-HLD-Open-Items-Note §1 (recommendation A, decision by 10 Dec 2026); still open (D-196) |
 | 1.0 | 0.11 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): LMS0080 extended with API-LMS-13 (INT-11, LMS-VAL-011); approved texts; OI-P02M3-01 closed |
 | 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
+| 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Re-baselined with the HLD set for v1.1 (D-218, pending approval): BRD reference updated to the approved baseline v1.1 (D-217); no design change |
 
 ### 1.2 Review and approval
 
@@ -33,6 +34,7 @@ Date: December 2026
 | Product owner | Rajesh Verma | 04-Dec-2026 | §1–§3.1 approved (D-162); §3.2.1 LMS0010 approved (D-163); §3.2.2–§3.2.3 LMS0020–LMS0030 approved (D-164); §3.2.4 LMS0040 approved (D-165); §3.2.5–§3.2.6 LMS0050–LMS0060 approved (D-166); §3.2.7–§3.2.8 LMS0070–LMS0080 approved (D-167); §3.2.9 LMS0090 approved (D-168); §4–§5 approved, all sections reviewed (D-169) – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 | Business analyst | | | |
 | Dev lead | | | |
+| Product owner | Rajesh Verma | – | v1.1 re-approval pending (D-218) |
 
 ## 2. Introduction: Function design
 
@@ -70,7 +72,7 @@ Reading rules:
 
 | # | Document | Version |
 | --- | --- | --- |
-| 1 | PMS-BRD (anchor) – §4.3 roles and data scope, §5.3 dashboard and inbox, §6 BR-CMN (BR-CMN-10 attendance / leave clash), §7 INT-03, INT-04, INT-06, INT-07, INT-09; PMS-BRD-M3-LMS; PMS-BRD-M5-SUP (FR-UM-015, FR-ADM-101 to 117) | v1.0, approved baseline (D-107) |
+| 1 | PMS-BRD (anchor) – §4.3 roles and data scope, §5.3 dashboard and inbox, §6 BR-CMN (BR-CMN-10 attendance / leave clash), §7 INT-03, INT-04, INT-06, INT-07, INT-09; PMS-BRD-M3-LMS; PMS-BRD-M5-SUP (FR-UM-015, FR-ADM-101 to 117) | v1.1, approved baseline (D-217) |
 | 2 | UX Journey Index and UX Summaries SCR-LMS-01 to 03, SCR-SH-03, SCR-SH-04; mockups `docs/01-ux/mockups/html/scr-lms-0*.html` | v1.1 (D-105) |
 | 3 | Decision log / ADRs | D-01 to D-162; ADR-001 to ADR-006 (ADR-001 and ADR-004 above all) |
 

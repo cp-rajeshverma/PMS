@@ -4,11 +4,11 @@
 | --- | --- |
 | Screen Id | SCR-SH-04 |
 | Module | Shell (aggregates pending items from EIMS, AMS, LMS, SMS) |
-| Roles | Manager (direct reports), Admin (all items of the top-level employee: profile and change requests, attendance, leave, salary, D-58) |
+| Roles | Manager (direct reports), Admin (all items of the top-level employee: profile and change requests, attendance, leave, salary, D-58); as an exception, a salary record left without an active approver, decided with a justification (BR-SMS-14, D-214) |
 | User journeys | UJ-SH-04, UJ-EIMS-03, UJ-AMS-03, UJ-LMS-04, UJ-SMS-01, UJ-SMS-03 |
 | Mockup | `docs/01-ux/mockups/html/scr-sh-04-approvals.html` |
-| Version / status | 1.1 / Approved (D-105; v1.0 D-34) |
-| Last updated | 2026-11-21 |
+| Version / status | 1.2 / In review (D-218 pending; v1.1 D-105) |
+| Last updated | 2026-12-13 |
 
 ## 1. Purpose
 
@@ -57,6 +57,7 @@ Tabs filter by module (All, Profiles, Attendance, Leave, Salary) with counts. A 
 | D-24 / UXQ-01 | Multi-select approve; reject one at a time |
 | D-25 | Reopen voids the salary record |
 | BR-CMN-01, D-58 | Admin approves all records of the top-level employee (there is exactly one, D-104) |
+| BR-SMS-14, D-214 | Exception: the Admin decides a salary record left without an active approver (its manager inactive), with a justification in the remarks; flagged in the list |
 | D-70 | Profile change requests are approved like profiles |
 | D-104 | After a manager change, waiting items move to the new manager's inbox |
 

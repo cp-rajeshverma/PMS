@@ -1,10 +1,10 @@
 # PMS – HLD Part03: Data Model (Anchor)
 
-Document ID: PMS-HLD-Part03-Datamodel-v1.0
+Document ID: PMS-HLD-Part03-Datamodel-v1.1
 Scope: data model anchor – conventions, ownership, index and cross-service view; entity definitions are in the module data model documents
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
-Date: November 2026
+Date: December 2026
 
 ## 1. Document control
 
@@ -25,6 +25,7 @@ Date: November 2026
 | 1.0 | 0.11 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): §2.1 and §3.1 current revisions; §3.2 AUDIT_ENTRY Approved with all audit-list sections and decision references on every entity; §4 text-version label; §6 and §7 intros; §7 audit about 40,000 a month (D-194); §9.1 OI-P03-01 closed |
 | 1.0 | 0.12 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209) and no foreign keys (D-201): §2.3 references and naming without foreign keys; §3.2 and §3.1 notes; §8 references and OI-P01a-16 closed; Ref values name the written standards |
 | 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
+| 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Re-baselined with the HLD set for v1.1 (D-218, pending approval): BRD reference updated to the approved baseline v1.1 (D-217); no design change |
 
 ### 1.2 Review and approval
 
@@ -34,6 +35,7 @@ Date: November 2026
 | Data / DB lead | | | |
 | Dev lead | | | |
 | Security lead | | | |
+| Product owner | Rajesh Verma | – | v1.1 re-approval pending (D-218) |
 
 ## 2. Introduction: Data model
 
@@ -51,7 +53,7 @@ Reading rules:
 
 | # | Document | Version |
 | --- | --- | --- |
-| 1 | PMS-BRD (anchor §6 BR-CMN rules, §7 integrations, §8.1 volumetrics) and module BRDs PMS-BRD-M1-EIMS to M4-SMS (§6 status lifecycles, §9 data requirements, §13 volumetrics), PMS-BRD-M5-SUP (§8 audit and activity log, §11 data) | v1.0, approved baseline (D-107) |
+| 1 | PMS-BRD (anchor §6 BR-CMN rules, §7 integrations, §8.1 volumetrics) and module BRDs PMS-BRD-M1-EIMS to M4-SMS (§6 status lifecycles, §9 data requirements, §13 volumetrics), PMS-BRD-M5-SUP (§8 audit and activity log, §11 data) | v1.1, approved baseline (D-217) |
 | 2 | Decision log `docs/decisions/decision-log.md` and ADRs `docs/decisions/adr/` | D-01 to D-144; ADR-001 to ADR-006 |
 
 **Design documents**

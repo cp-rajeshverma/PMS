@@ -224,4 +224,6 @@ Every approved project decision, newest first. Approver for all entries: Rajesh 
 
 ## Pending decisions
 
-None.
+| Id | Date | Area | Decision |
+| --- | --- | --- | --- |
+| D-218 | 13 Dec 2026 (pending) | Architecture | **HLD v1.1 for the Administrator exception (D-214) and BRD v1.1**: EIMS0180 / API-EIMS-25 list, for the Admin, employees whose manager is inactive, marked exception; SMS0050 and SMS0060 let the Admin decide those salary records with a justification (API-SMS-05 `justification`, SMS-VAL-006; for Keep as is the explanation), kept in `remarks` and the audit; UM0060 and ROLE-ADM data scope; Part03-M4 ck_salary_record_void relaxed; anchor §9 coverage; every HLD document references the BRD baseline v1.1 (D-217) and is re-baselined as v1.1; UX summaries SCR-SMS-02 and SCR-SH-04 noted (v1.2). No new screen, API, job or notification. To be approved by the product owner. |

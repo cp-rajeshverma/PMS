@@ -1,9 +1,9 @@
 # PMS – HLD Part01: Application Architecture & Design
 
-Document ID: PMS-HLD-Part01-Architecture-and-Design-v1.0
+Document ID: PMS-HLD-Part01-Architecture-and-Design-v1.1
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
-Date: November 2026
+Date: December 2026
 
 ## 1. Document control
 
@@ -25,6 +25,7 @@ Date: November 2026
 | 1.0 | 0.12 | 09-Dec-2026 | Rajesh Verma | Eleven mind maps with text versions (D-146, D-211): §2.2 PMS at a glance, §3.1 design artifact set, §4 principles and patterns, §5.1 capability map, §5.3 domain and micro-application map, §8.1 integration landscape, §9 security and identity, §10.1 observability, §11 technology stack, §16.3 quality attributes, §20.3 future scope; standards rule count 289 (final consistency pass); §3.1 row 10 points to the contracts plan (D-212) |
 | 1.0 | 0.13 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): INT-11 (EIMS reads the decisions still waiting for inactive direct reports from AMS, LMS and SMS before a manager is deactivated) added to §8.1 and §8.2 row 15; §9 and service-call lists widened |
 | 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
+| 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Change for v1.1 (D-218, pending approval): §9.1 ROLE-ADM data scope includes the salary exception of D-214 (BR-SMS-14); §2.1 BRD reference updated to the approved baseline v1.1 (D-217) |
 
 ### 1.2 Review and approval
 
@@ -32,6 +33,7 @@ Date: November 2026
 | --- | --- | --- | --- |
 | Architect | Rajesh Verma (Enterprise Architect) | 22-Nov-2026 | §1–§4 approved (D-109); §5–§8 approved (D-110); §9–§10 approved (D-111); §11–§15 approved (D-112); §16–§20 approved (D-113); all sections reviewed – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 | Product owner | Rajesh Verma | 22-Nov-2026 | §1–§4 approved (D-109); §5–§8 approved (D-110); §9–§10 approved (D-111); §11–§15 approved (D-112); §16–§20 approved (D-113); all sections reviewed – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
+| Product owner | Rajesh Verma | – | v1.1 re-approval pending (D-218) |
 
 ## 2. Introduction
 
@@ -47,7 +49,7 @@ The design is technology-neutral wherever the replatforming goal requires it (D-
 
 | # | Document | Version |
 | --- | --- | --- |
-| 1 | PMS-BRD (anchor), PMS-BRD-M1-EIMS, PMS-BRD-M2-AMS, PMS-BRD-M3-LMS, PMS-BRD-M4-SMS, PMS-BRD-M5-SUP | v1.0 – approved baseline (D-107) |
+| 1 | PMS-BRD (anchor), PMS-BRD-M1-EIMS, PMS-BRD-M2-AMS, PMS-BRD-M3-LMS, PMS-BRD-M4-SMS, PMS-BRD-M5-SUP | v1.1 – approved baseline (D-217) |
 | 2 | UX Journey Index and 17 UX Summaries (with HTML mockups) | v1.1 (D-105) |
 | 3 | Decision log / ADRs | D-01 to D-116; ADR-001 to ADR-006 |
 
@@ -986,7 +988,7 @@ Architecture-level design of identity, access and API security. User-facing func
 | --- | --- | --- | --- |
 | ROLE-EMP | Employee (realm role EMPLOYEE) | Business | Own records |
 | ROLE-MGR | Manager (realm role MANAGER) | Business | Own records + direct reports by the current Manager Id (no skip-level, D-63) |
-| ROLE-ADM | PMS Administrator (realm role ADMIN) | Business | All EIMS employee master data; the top-level employee's records for review and decision only (D-58) |
+| ROLE-ADM | PMS Administrator (realm role ADMIN) | Business | All EIMS employee master data; the top-level employee's records for review and decision only (D-58); as an exception, salary records left without an active approver, decided with a justification (BR-SMS-14, D-214) |
 | SYS-EIMS | EIMS service client | System | Employee records it creates; user accounts through the admin API (user management only) |
 | SYS-SMS | SMS service client | System | All salary records; approved attendance through the AMS API |
 | SYS-REC | Reconciliation job (runs as the SMS service client) | System | All approved attendance and salary records |

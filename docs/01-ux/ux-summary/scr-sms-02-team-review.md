@@ -4,11 +4,11 @@
 | --- | --- |
 | Screen Id | SCR-SMS-02 |
 | Module | SMS (reopen action calls AMS) |
-| Roles | Manager (direct reports; never their own records, BR-CMN-08); Admin (top-level employee only, read limited to those records, D-58) |
+| Roles | Manager (direct reports; never their own records, BR-CMN-08); Admin (top-level employee only, read limited to those records, D-58); as an exception, a salary record left without an active approver, decided with a justification (BR-SMS-14, D-214) |
 | User journeys | UJ-SMS-01, UJ-SMS-03, UJ-AMS-04 |
 | Mockup | `docs/01-ux/mockups/html/scr-sms-02-team-review.html` |
-| Version / status | 1.1 / Approved (D-105; v1.0 D-34) |
-| Last updated | 2026-11-21 |
+| Version / status | 1.2 / In review (D-218 pending; v1.1 D-105) |
+| Last updated | 2026-12-13 |
 
 ## 1. Purpose
 
@@ -54,6 +54,7 @@ Under Salary, a "Team" tab with **Needs action** (every Generated and Disputed r
 | BR-CMN-08 | Manager's own salary is approved by their manager and never listed here |
 | D-90 | Separate dispute remark and explanation; dispute again after Keep as is; All records default current month incl. inactive reports; Needs action not filtered by date |
 | D-58, D-63 | Admin decides only the top-level employee's records |
+| BR-SMS-14, D-214 | Exception: the Admin decides a salary record left without an active approver (its manager inactive), with a justification in the remarks; flagged in the list |
 
 ## 7. Screen states
 

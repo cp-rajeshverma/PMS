@@ -1,6 +1,6 @@
 # PMS – HLD Part02-M5: Supporting Modules (SUP) Functional Design
 
-Document ID: PMS-HLD-Part02-M5-SUP-Functional-v1.0
+Document ID: PMS-HLD-Part02-M5-SUP-Functional-v1.1
 Module: Supporting modules – Admin functions and master data (ADM), User and access management (UM), Authentication and session (AUTH), Notification management (NM), Document management (DM)
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -23,6 +23,7 @@ Date: December 2026
 | 1.0 | 0.9 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209): OI-P02M1-01 closed (D-201, STD-DB-24); audit history extract procedure is STD-OBS-23 to 25 (D-210) |
 | 1.0 | 0.10 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): approved texts for the no-reference, too-many-requests and too-large messages; OI-P02M5-01 closed |
 | 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
+| 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Change for v1.1 (D-218, pending approval): ROLE-ADM and UM0060 Admin data scope include the salary exception of D-214 (BR-SMS-14), scenario UM0060-S06; §2.1 BRD reference updated to v1.1 (D-217) |
 
 ### 1.2 Review and approval
 
@@ -33,6 +34,7 @@ Date: December 2026
 | Business analyst | | | |
 | Security lead | | | |
 | Dev lead | | | |
+| Product owner | Rajesh Verma | – | v1.1 re-approval pending (D-218) |
 
 ## 2. Introduction: Function design
 
@@ -74,7 +76,7 @@ Reading rules:
 
 | # | Document | Version |
 | --- | --- | --- |
-| 1 | PMS-BRD (anchor) – §4 roles and data scope, BR-CMN-06, BR-CMN-07, BR-CMN-19, INT-08, NFR-03, NFR-05, NFR-09; PMS-BRD-M5-SUP – §3 need basis, §4 fixed business values, §5 FR-UM-001 to 015, §6 FR-AUTH-001 to 030, §8 FR-ADM-101 to 117, §10 rules, §11 data, §12 NFR-SUP-01 to 05; PMS-BRD-M1-EIMS (FR-EIMS-005, 010, 012, 016, 018, 040, 041) | v1.0, approved baseline (D-107) |
+| 1 | PMS-BRD (anchor) – §4 roles and data scope, BR-CMN-06, BR-CMN-07, BR-CMN-19, INT-08, NFR-03, NFR-05, NFR-09; PMS-BRD-M5-SUP – §3 need basis, §4 fixed business values, §5 FR-UM-001 to 015, §6 FR-AUTH-001 to 030, §8 FR-ADM-101 to 117, §10 rules, §11 data, §12 NFR-SUP-01 to 05; PMS-BRD-M1-EIMS (FR-EIMS-005, 010, 012, 016, 018, 040, 041) | v1.1, approved baseline (D-217) |
 | 2 | UX Journey Index and UX Summaries SCR-SH-00 (layout, user menu, no-access and system-error pages), SCR-SH-01 (sign in), SCR-SH-02 (set and change password); mockups `docs/01-ux/mockups/html/scr-sh-00*.html` to `scr-sh-02*.html` | v1.1 (D-105) |
 | 3 | Decision log / ADRs | D-01 to D-187; ADR-003 (identity provider issues tokens and holds passwords), ADR-004 (gateway holds the user tokens), ADR-005 (edge gateway with WAF) |
 
@@ -1071,7 +1073,7 @@ UM owns the user account, its one role and the role and data-scope checks (PMS-B
 | --- | --- | --- | --- | --- |
 | 1 | ROLE-EMP | Employee (identity-provider role EMPLOYEE) | Business | Own records (PMS-BRD §4.2) |
 | 2 | ROLE-MGR | Manager (MANAGER) | Business | Own records plus direct reports by the current Manager Id (D-63) |
-| 3 | ROLE-ADM | PMS Administrator (ADMIN) | Business | One account (UM0020); all EIMS employee master data; the top-level employee's records for review and decision only (D-58) |
+| 3 | ROLE-ADM | PMS Administrator (ADMIN) | Business | One account (UM0020); all EIMS employee master data; the top-level employee's records for review and decision only (D-58); as an exception, salary records left without an active approver (BR-SMS-14, D-214) |
 | 4 | SYS-EIMS, SYS-AMS, SYS-LMS, SYS-SMS, SYS-REC | Service identities | System | As Part01 §9.1; the EIMS user-management client is limited to the INT-08 operations |
 
 **Role × feature matrix.** Not repeated: the menu per role is FR-UM-012 and the UX Journey Index navigation map; the role × action access per module is in PMS-BRD §4.3 and the module BRDs §4.2, and each API's roles are in the anchor §7.1 "Roles" column, which is also the source of the gateway route policy (UM0060).
@@ -1746,7 +1748,7 @@ Every request – opening a screen, reading data, taking an action – is checke
 | --- | --- | --- |
 | Employee | Per the API roles | Own records (owner = token `preferred_username`) |
 | Manager | Per the API roles | Own records plus direct reports by the current Manager Id (INT-04, no skip-level, D-63) |
-| Admin | Per the API roles | All EIMS employee master data; in AMS, LMS and SMS only the top-level employee's records for review and decision (D-58) |
+| Admin | Per the API roles | All EIMS employee master data; in AMS, LMS and SMS only the top-level employee's records for review and decision (D-58); in SMS also, as an exception, records of employees whose manager is inactive (BR-SMS-14, D-214) |
 | Service identities | Per the internal API | As Part01 §9.1 |
 
 ##### 4.1.6.3 Requirement traceability
@@ -1885,6 +1887,7 @@ None of its own – scope conditions in each module's queries.
 | UM0060-S03 | Admin and attendance | Negative | D-58 | Admin requests a non-top-level employee's attendance | 404 neutral | API |
 | UM0060-S04 | Direct link for every role | Negative | NFR-SUP-02 | Every role × screen by direct link | Only allowed combinations return data | Security test |
 | UM0060-S05 | Gateway bypass attempt | Negative | Part01 §9.7 | Route policy wrongly open | Service still refuses by role | API |
+| UM0060-S06 | Admin and a salary record without an active approver | Positive | BR-SMS-14, D-214 | B's manager inactive | Admin may read and decide B's Generated or Disputed salary records only; B's attendance and leave stay refused (404 neutral) | API |
 
 ##### 4.1.6.6 Notes, issues & assumptions
 

@@ -1,10 +1,10 @@
 # PMS – HLD Part02: Functional Design (Anchor)
 
-Document ID: PMS-HLD-Part02-Functional-v1.0
+Document ID: PMS-HLD-Part02-Functional-v1.1
 Scope: functional design anchor – module index, function index, cross-module flows, common design conventions and roll-up inventories; per-function designs are in the module documents
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
-Date: November 2026
+Date: December 2026
 
 ## 1. Document control
 
@@ -27,6 +27,7 @@ Date: November 2026
 | 1.0 | 0.13 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): INT-11 and XF-10 (§5.10) added; API-AMS-16, API-LMS-13 and API-SMS-10 (80 APIs); AMS-BUS-005 for reopen with an inactive owner; error ranges EIMS-BUS to 008, AMS-VAL to 014, LMS-VAL to 011, SMS-VAL to 005; approved message texts |
 | 1.0 | 0.14 | 09-Dec-2026 | Rajesh Verma | Product owner decision of 9 Dec 2026: OI-P02M1-04 closed – the Administrator may decide a record left without an active approver, with a justification, to close the process |
 | 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
+| 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Change for v1.1 (D-218, pending approval): §9 FR-SMS-028 coverage includes the D-214 exception (EIMS0180, SMS0050, SMS0060); §2.1 BRD reference updated to v1.1 (D-217) |
 
 ### 1.2 Review and approval
 
@@ -36,6 +37,7 @@ Date: November 2026
 | Product owner | Rajesh Verma | 23-Nov-2026 | §1–§3 approved (D-122); §4–§5 approved (D-123); §6 approved (D-124); §7–§10 approved (D-125); all sections reviewed – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 | Business analyst | | | |
 | Dev lead | | | |
+| Product owner | Rajesh Verma | – | v1.1 re-approval pending (D-218) |
 
 ## 2. Introduction
 
@@ -53,7 +55,7 @@ Reading rules:
 
 | # | Document | Purpose |
 | --- | --- | --- |
-| 1 | PMS-BRD (anchor), PMS-BRD-M1-EIMS, M2-AMS, M3-LMS, M4-SMS, PMS-BRD-M5-SUP – v1.0, approved baseline (D-107) | Requirements: roles and data scope (anchor §4), end-to-end process, 30 journeys and shared screens (§5), cross-module rules BR-CMN (§6), integrations INT-01 to INT-10 and JOB-CMN-01 (§7), NFR-01 to NFR-09 (§8); module functional requirements, statuses and NFRs |
+| 1 | PMS-BRD (anchor), PMS-BRD-M1-EIMS, M2-AMS, M3-LMS, M4-SMS, PMS-BRD-M5-SUP – v1.1, approved baseline (D-217) | Requirements: roles and data scope (anchor §4), end-to-end process, 30 journeys and shared screens (§5), cross-module rules BR-CMN (§6), integrations INT-01 to INT-10 and JOB-CMN-01 (§7), NFR-01 to NFR-09 (§8); module functional requirements, statuses and NFRs |
 | 2 | UX Journey Index v1.1 and 17 UX Summaries v1.1 (D-105); shared mockup assets `docs/01-ux/mockups/html/assets/` | Experience design, navigation map, screen states, approved visual style (D-27) |
 | 3 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.13 | Functional, integration, security and observability architecture (§5, §8, §9, §10), NFR realization (§16.3) |
 | 4 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.10 | Principles and patterns catalogue; ADR register ADR-001 to ADR-006; open items OI-P01a-01 to 17 |
@@ -1069,7 +1071,7 @@ Every functional requirement of the approved BRD set (175 FR ids) is assigned to
 | FR-SMS-025 | SMS0060 | PMS-HLD-Part02-M4-SMS §3.2.6 | Designed |
 | FR-SMS-026 | SMS0070 | PMS-HLD-Part02-M4-SMS §3.2.7 | Designed |
 | FR-SMS-027 | SMS0040 | PMS-HLD-Part02-M4-SMS §3.2.4 | Designed |
-| FR-SMS-028 | SMS0040 | PMS-HLD-Part02-M4-SMS §3.2.4 | Designed |
+| FR-SMS-028 | SMS0040; EIMS0180 (Admin exception list, D-214) | PMS-HLD-Part02-M4-SMS §3.2.4 | Designed |
 | FR-SMS-029 | SMS0040 | PMS-HLD-Part02-M4-SMS §3.2.4 | Designed |
 | FR-SMS-040 | SMS0080 | PMS-HLD-Part02-M4-SMS §3.2.8 | Designed |
 | FR-SMS-041 | SMS0080 | PMS-HLD-Part02-M4-SMS §3.2.8 | Designed |

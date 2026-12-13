@@ -1,10 +1,10 @@
 # PMS – HLD Part03-M1: Employee Information Management System (EIMS) Data Model
 
-Document ID: PMS-HLD-Part03-M1-EIMS-Datamodel-v1.0
+Document ID: PMS-HLD-Part03-M1-EIMS-Datamodel-v1.1
 Module: Employee Information Management System (EIMS) – EIMS service, database `eims`
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
-Date: November 2026
+Date: December 2026
 
 ## 1. Document control
 
@@ -22,6 +22,7 @@ Date: November 2026
 | 1.0 | 0.8 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards (D-198 to D-209) and no foreign keys (D-201): the manager and change-request owner references are checked by the service and indexed, the two foreign-key constraints and the FK marks in the column tables and ER diagram removed; Ref values name the written standards |
 | 1.0 | 0.9 | 09-Dec-2026 | Rajesh Verma | Decisions of 9 Dec 2026 (D-213): OI-P03M1-01 closed (email up to 254 characters); OI-P02M1-02 and 03 shown as closed |
 | 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
+| 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Re-baselined with the HLD set for v1.1 (D-218, pending approval): BRD reference updated to the approved baseline v1.1 (D-217); no design change |
 
 ### 1.2 Review and approval
 
@@ -31,6 +32,7 @@ Date: November 2026
 | Product owner | Rajesh Verma | 24-Nov-2026 | §1–§2 approved (D-140); §3.1 EMPLOYEE approved (D-141); §3.2 PROFILE_CHANGE_REQUEST approved (D-142); §3.3 EMPLOYEE_ID_COUNTER and audit list approved (D-143); §4–§6 approved, all sections reviewed (D-144) – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 | Data / DB lead | | | |
 | Dev lead | | | |
+| Product owner | Rajesh Verma | – | v1.1 re-approval pending (D-218) |
 
 ## 2. Introduction
 
@@ -50,7 +52,7 @@ Reading rules:
 
 | # | Document | Purpose |
 | --- | --- | --- |
-| 1 | PMS-BRD-M1-EIMS v1.0 (§6 status lifecycles, §8 rules VR-EIMS-01 to 10 and BR-EIMS-01 to 10, §9.1 Employee, §9.2 Profile change request, §13 volumetrics); PMS-BRD anchor v1.0 (BR-CMN rules, §8.1 volumetrics); PMS-BRD-M5-SUP v1.0 (FR-ADM-101 to 105 audit) | Status lifecycles, data requirements, rules, volumetrics (approved baseline, D-107) |
+| 1 | PMS-BRD-M1-EIMS v1.1 (§6 status lifecycles, §8 rules VR-EIMS-01 to 10 and BR-EIMS-01 to 10, §9.1 Employee, §9.2 Profile change request, §13 volumetrics); PMS-BRD anchor v1.1 (BR-CMN rules, §8.1 volumetrics); PMS-BRD-M5-SUP v1.1 (FR-ADM-101 to 105 audit) | Status lifecycles, data requirements, rules, volumetrics (approved baseline, D-217) |
 | 2 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.12 | Ownership (§2.2), conventions (§2.3), common columns (§2.4), common audit entry (§2.5), entity index (§3.2), cross-service data (§5), classification (§6), volumetrics (§7), schema management (§8) |
 | 3 | PMS-HLD-Part02-M1-EIMS-Functional v1.0 rev 0.16 | Functions EIMS0010 to EIMS0200 that use these entities; high-level ER (§3.1.3), status handling (§3.1.4), API inventory (§4.2), error catalogue (§4.5) |
 | 4 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.13 | Data architecture (§12), backups (§12), volumetrics (§17) |

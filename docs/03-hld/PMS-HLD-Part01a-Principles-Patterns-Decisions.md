@@ -1,9 +1,9 @@
 # PMS – HLD Part01a: Architecture Principles, Patterns & Decisions
 
-Document ID: PMS-HLD-Part01a-Principles-Patterns-Decisions-v1.0
+Document ID: PMS-HLD-Part01a-Principles-Patterns-Decisions-v1.1
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
-Date: November 2026
+Date: December 2026
 
 ## 1. Document control
 
@@ -20,11 +20,13 @@ Date: November 2026
 | 1.0 | 0.9 | 09-Dec-2026 | Rajesh Verma | HLD set consistency check (D-195): AP-CP-06, AP-DATA-09, AP-PERF-03 Partial → Deferred and AP-MS-34 text – no in-memory copies (D-147); §3 totals 230 / 32 / 6 / 62; Ref values name the written Part02 and Part03 documents; §7 OI-P01a-08 points to the SUP boundary extension (D-191) |
 | 1.0 | 0.10 | 09-Dec-2026 | Rajesh Verma | Alignment with the 12 standards PMS-STD-01 to 12 (D-198 to D-209): Ref values name the written standards; §7 OI-P01a-01, 02, 04, 05, 07, 09 to 17 closed; §4 AP-GOV-10, AP-SD-16, AP-MS-30, AP-INT-09, AP-SEC-16 to 18, AP-RES-04, AP-RES-10, AP-DEV-07, 09, 10, AP-QA-10 and AP-FE-04 Partial → Applied, AP-MS-26 Partial → Deferred, AP-DEV-08 Partial → N/A; §3 totals 244 / 16 / 7 / 63; AP-DATA-07 reworded – no foreign keys (D-201); standards rule count 289 (final consistency pass) |
 | 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
+| 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Re-baselined with the HLD set for v1.1 (D-218, pending approval): BRD reference updated to the approved baseline v1.1 (D-217); no design change |
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
 | Architect | Rajesh Verma (Enterprise Architect) | 23-Nov-2026 | §1–§3 approved (D-117); §4 A–F approved (D-118); §4 G–L approved (D-119); §4 M–R approved (D-120); §5–§6 approved (D-121); all sections reviewed – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 | Product owner | Rajesh Verma | 23-Nov-2026 | §1–§3 approved (D-117); §4 A–F approved (D-118); §4 G–L approved (D-119); §4 M–R approved (D-120); §5–§6 approved (D-121); all sections reviewed – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
+| Product owner | Rajesh Verma | – | v1.1 re-approval pending (D-218) |
 
 ## 2. How to use this document
 
