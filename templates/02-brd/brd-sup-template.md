@@ -53,6 +53,11 @@ Date: <Month YYYY>
 | Audit & activity log | | | §8 | |
 | Document management | | | §9 | |
 
+### 3.4 Assumptions, constraints and dependencies
+
+| Type | Id | Statement |
+| --- | --- | --- |
+
 ## 4. Admin functions and master data
 
 <Lookups / valid values, configuration parameters, business calendar, domain masters, bulk load.>
