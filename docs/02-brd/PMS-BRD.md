@@ -5,7 +5,7 @@ Scope: business context, roles, end-to-end process, cross-module rules and syste
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
-Status: Draft v1.4 revision 0.2 – change request D-224, awaiting approval
+Status: Approved baseline v1.4 (D-224)
 
 ## 1. Document control
 
@@ -42,6 +42,7 @@ Status: Draft v1.4 revision 0.2 – change request D-224, awaiting approval
 | 1.3 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-223); later changes only through change requests |
 | 1.4 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-224): header status; §1.2 business analyst and business stakeholder re-review pending; §2.2 decision-log reference; §2.3 and §11 module status; §2.4 Voided and Reconciliation and §4.2 SYS-REC (Accepted records never voided); JOB-CMN-01 failure handling and new JOB-SUP-01 row; INT-11 adds FR-SMS-047; §8.1 activity log volume and month-end peak planning assumptions; §11 counts (FR-AMS-035, FR-LMS-030, FR-SMS-047, BR-AUTH-05); §12 OI-14 |
 | 1.4 | 0.2 | 13-Dec-2026 | Rajesh Verma | Stakeholder re-review of the v1.1 to v1.4 changes held, all approved (D-224, PMS-BRD-SR §7); §1.2 updated |
+| 1.4 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.4 (D-224); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -60,6 +61,7 @@ Reviewer names are sample names for the POC; each review decision was confirmed 
 | Business stakeholders (HR Manager, Finance Manager) | Rajesh Verma, on behalf of the roles (D-106) | 13-Dec-2026 | Business decisions of v1.3 confirmed (D-223) |
 | Business analyst | Ananya Desai (sample reviewer, POC – confirmed by Rajesh Verma) | 13-Dec-2026 | Reviewed – approved, no comments: re-review of the v1.1 to v1.4 changes (PMS-BRD-SR §7, D-106, D-224) |
 | HR Manager / Finance Manager | Sunil Bhatt and Meenakshi Pillai (sample reviewers, POC – confirmed by Rajesh Verma) | 13-Dec-2026 | Reviewed – approved, no comments: re-review of the v1.1 to v1.4 changes (PMS-BRD-SR §7, D-106, D-224) |
+| Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.4 re-baseline signed off (D-224) |
 
 ## 2. Introduction
 
@@ -102,11 +104,11 @@ Users of the BRD set:
 
 | Module | Document | Business owner / SME | Version | Status |
 | --- | --- | --- | --- | --- |
-| EIMS – Employee Information | PMS-BRD-M1-EIMS | HR Manager, Finance Manager | v1.4 (draft revision 0.2) | Change request D-224, awaiting approval |
-| AMS – Attendance | PMS-BRD-M2-AMS | HR Manager, Finance Manager | v1.4 (draft revision 0.2) | Change request D-224, awaiting approval |
-| LMS – Leave | PMS-BRD-M3-LMS | HR Manager, Finance Manager | v1.4 (draft revision 0.2) | Change request D-224, awaiting approval |
-| SMS – Salary | PMS-BRD-M4-SMS | HR Manager, Finance Manager | v1.4 (draft revision 0.2) | Change request D-224, awaiting approval |
-| SUP – Supporting functions | PMS-BRD-M5-SUP | HR Manager, Finance Manager | v1.4 (draft revision 0.2) | Change request D-224, awaiting approval |
+| EIMS – Employee Information | PMS-BRD-M1-EIMS | HR Manager, Finance Manager | v1.4 (approved baseline) | Approved (D-224) |
+| AMS – Attendance | PMS-BRD-M2-AMS | HR Manager, Finance Manager | v1.4 (approved baseline) | Approved (D-224) |
+| LMS – Leave | PMS-BRD-M3-LMS | HR Manager, Finance Manager | v1.4 (approved baseline) | Approved (D-224) |
+| SMS – Salary | PMS-BRD-M4-SMS | HR Manager, Finance Manager | v1.4 (approved baseline) | Approved (D-224) |
+| SUP – Supporting functions | PMS-BRD-M5-SUP | HR Manager, Finance Manager | v1.4 (approved baseline) | Approved (D-224) |
 
 ### 2.4 Glossary and abbreviations
 
@@ -544,12 +546,12 @@ Functional requirement and rule counts are taken from the approved module BRDs a
 
 | Module | Journeys | Screens | Functional requirements | Rules | Coverage status |
 | --- | --- | --- | --- | --- | --- |
-| Shared (this anchor) | 2: UJ-SH-03, UJ-SH-04 | 3: SCR-SH-00, SCR-SH-03, SCR-SH-04 | 15: FR-CMN-001 to FR-CMN-016 | 20: BR-CMN-01 to BR-CMN-20 | v1.4 (draft revision 0.2) – change request D-224, awaiting approval |
-| M1 – EIMS | 10: UJ-EIMS-01 to UJ-EIMS-09, UJ-SYS-04 | 4: SCR-EIMS-01 to SCR-EIMS-04 | 33: FR-EIMS-001 to FR-EIMS-041 | 20: VR-EIMS-01 to 10, BR-EIMS-01 to 10 | v1.4 (draft revision 0.2) – change request D-224, awaiting approval |
-| M2 – AMS | 4: UJ-AMS-01 to UJ-AMS-04 | 3: SCR-AMS-01 to SCR-AMS-03 | 30: FR-AMS-001 to FR-AMS-035 | 13: VR-AMS-01 to 07, BR-AMS-01 to 06 | v1.4 (draft revision 0.2) – change request D-224, awaiting approval |
-| M3 – LMS | 4: UJ-LMS-01 to UJ-LMS-04 | 3: SCR-LMS-01 to SCR-LMS-03 | 27: FR-LMS-001 to FR-LMS-030 | 18: VR-LMS-01 to 07, BR-LMS-01 to 11 | v1.4 (draft revision 0.2) – change request D-224, awaiting approval |
-| M4 – SMS | 7: UJ-SMS-01 to UJ-SMS-04, UJ-SYS-01 to UJ-SYS-03 | 2: SCR-SMS-01, SCR-SMS-02 | 32: FR-SMS-001 to FR-SMS-047 | 20: VR-SMS-01 to 05, BR-SMS-01 to 15 | v1.4 (draft revision 0.2) – change request D-224, awaiting approval |
-| M5 – SUP | 4: UJ-SH-01, UJ-SH-02, UJ-SH-05, UJ-SH-06 | 2: SCR-SH-01, SCR-SH-02 | 46: FR-UM-001 to 015, FR-AUTH-001 to 030, FR-ADM-101 to 117 | 14: VR-AUTH-01 to 03, BR-AUTH-01 to 05, BR-UM-01 to 04, BR-ADM-01, 02 | v1.4 (draft revision 0.2) – change request D-224, awaiting approval |
+| Shared (this anchor) | 2: UJ-SH-03, UJ-SH-04 | 3: SCR-SH-00, SCR-SH-03, SCR-SH-04 | 15: FR-CMN-001 to FR-CMN-016 | 20: BR-CMN-01 to BR-CMN-20 | Approved v1.4 (D-224) |
+| M1 – EIMS | 10: UJ-EIMS-01 to UJ-EIMS-09, UJ-SYS-04 | 4: SCR-EIMS-01 to SCR-EIMS-04 | 33: FR-EIMS-001 to FR-EIMS-041 | 20: VR-EIMS-01 to 10, BR-EIMS-01 to 10 | Approved v1.4 (D-224) |
+| M2 – AMS | 4: UJ-AMS-01 to UJ-AMS-04 | 3: SCR-AMS-01 to SCR-AMS-03 | 30: FR-AMS-001 to FR-AMS-035 | 13: VR-AMS-01 to 07, BR-AMS-01 to 06 | Approved v1.4 (D-224) |
+| M3 – LMS | 4: UJ-LMS-01 to UJ-LMS-04 | 3: SCR-LMS-01 to SCR-LMS-03 | 27: FR-LMS-001 to FR-LMS-030 | 18: VR-LMS-01 to 07, BR-LMS-01 to 11 | Approved v1.4 (D-224) |
+| M4 – SMS | 7: UJ-SMS-01 to UJ-SMS-04, UJ-SYS-01 to UJ-SYS-03 | 2: SCR-SMS-01, SCR-SMS-02 | 32: FR-SMS-001 to FR-SMS-047 | 20: VR-SMS-01 to 05, BR-SMS-01 to 15 | Approved v1.4 (D-224) |
+| M5 – SUP | 4: UJ-SH-01, UJ-SH-02, UJ-SH-05, UJ-SH-06 | 2: SCR-SH-01, SCR-SH-02 | 46: FR-UM-001 to 015, FR-AUTH-001 to 030, FR-ADM-101 to 117 | 14: VR-AUTH-01 to 03, BR-AUTH-01 to 05, BR-UM-01 to 04, BR-ADM-01, 02 | Approved v1.4 (D-224) |
 | **Total** | **31** | **17** | | | |
 
 ## 12. Open items

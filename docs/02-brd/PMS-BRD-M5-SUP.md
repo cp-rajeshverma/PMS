@@ -5,7 +5,7 @@ Module: Supporting functions – user management (UM) and authentication and aut
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
-Status: Draft v1.4 revision 0.2 – change request D-224, awaiting approval
+Status: Approved baseline v1.4 (D-224)
 
 ## 1. Document control
 
@@ -29,6 +29,7 @@ Status: Draft v1.4 revision 0.2 – change request D-224, awaiting approval
 | 1.3 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-223); later changes only through change requests |
 | 1.4 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-224): header status; §1.2 business analyst, business owner and Security / IT re-review pending; new BR-AUTH-05 (sign-in to a Disabled account; disabling clears the lock and the failed count) with §5.3, §10.1, §11.1 and §13; BR-UM-02 scope of the Admin account; FR-AUTH-024 UX reference; §2.2 references and decisions; §12 activity-log volume; §13 rule count; §14 OI-13 |
 | 1.4 | 0.2 | 13-Dec-2026 | Rajesh Verma | Stakeholder re-review of the v1.1 to v1.4 changes held, all approved (D-224, PMS-BRD-SR §7); §1.2 updated |
+| 1.4 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.4 (D-224); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -47,6 +48,7 @@ Reviewer names are sample names for the POC; each review decision was confirmed 
 | Business analyst | Ananya Desai (sample reviewer, POC – confirmed by Rajesh Verma) | 13-Dec-2026 | Reviewed – approved, no comments: re-review of the v1.1 to v1.4 changes (PMS-BRD-SR §7, D-106, D-224) |
 | Module business owner / SME | Sunil Bhatt and Meenakshi Pillai (sample reviewers, POC – confirmed by Rajesh Verma) | 13-Dec-2026 | Reviewed – approved, no comments: re-review of the v1.1 to v1.4 changes (PMS-BRD-SR §7, D-106, D-224) |
 | Security / IT | Arvind Kulkarni (sample reviewer, POC – confirmed by Rajesh Verma) | 13-Dec-2026 | Reviewed – approved, no comments: re-review of the v1.1 to v1.4 changes (PMS-BRD-SR §7, D-106, D-224) |
+| Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.4 re-baseline signed off (D-224) |
 
 ## 2. Introduction
 
