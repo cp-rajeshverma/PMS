@@ -1,5 +1,14 @@
 # SMD changelog
 
+## 2026-12-13 16:09 IST – refresh (BRD and HLD re-baselined as v1.1; scores confirmed)
+
+- Refreshed from commit `4692655` (11 commits since `fecd62f`: score confirmation, Stage 4 rubric drafts, BRD v1.1 (D-217), HLD v1.1 (D-218), UX summaries SCR-SMS-02 and SCR-SH-04 v1.2, and internal housekeeping); clean working tree.
+- Quality: QR-001 to QR-006 confirmed. QR-001 (templates 78.8) is current and now meets its Stage 0 quality criterion (information only). QR-002 to QR-006 are **stale** against the v1.1 / v1.2 documents and await re-review; gate decisions unchanged.
+- Rubrics: eight Stage 4 rubrics added as drafts (RUB-BRIEF, RUB-PRD, RUB-UXSPEC, RUB-ARCH, RUB-STORY, GAP-BRD-PRD, GAP-HLD-ARCH, GAP-PRD-STORIES); Stage 4 and its three pairs now show "Not reviewed (rubric draft)". 14 rubrics loaded, all weights 100.
+- Artifacts: 20 BRD and HLD documents now v1.1 (approved baseline), two UX summaries v1.2. Decisions D-217 and D-218 added.
+- Health stays **Amber**: High finding QF-012 is still open in its review record, although BRD v1.1 makes the change it asks for; it closes with the re-review.
+- Findings: none opened or closed. Data: four activity entries; next actions updated (re-review in a new session; approve the Stage 4 rubrics).
+
 ## 2026-12-13 12:44 IST – refresh (first Quality Review Scores and Gap Scores)
 
 - Refreshed from commit `0f4102e` (14 commits since `ed67956`: the previous refresh, six quality review records QR-001 to QR-006 and their internal housekeeping commits); no project document, decision or session note changed; clean working tree.

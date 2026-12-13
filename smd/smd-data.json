@@ -1,12 +1,12 @@
 {
   "meta": {
     "smd_version": "1.1",
-    "generated_at": "2026-12-13T12:44+05:30",
+    "generated_at": "2026-12-13T16:09+05:30",
     "generated_by": "SMD update run",
     "repo_root": "D:\\POC\\PMS",
-    "repo_commit": "0f4102e",
-    "working_tree_note": "Refreshed at 0f4102e (14 commits since ed67956: the previous dashboard refresh, six quality review records QR-001 to QR-006 and their internal housekeeping commits); no project document changed; clean working tree apart from this run.",
-    "previous_snapshot": "snapshots/2026-12-13_1149.json",
+    "repo_commit": "4692655",
+    "working_tree_note": "Refreshed at 4692655 (12 commits since 0f4102e: score confirmation, Stage 4 rubric drafts, BRD v1.1 (D-217), HLD v1.1 (D-218), UX summaries v1.2 and internal housekeeping); clean working tree apart from this run.",
+    "previous_snapshot": "snapshots/2026-12-13_1244.json",
     "repo_rel_prefix": "../../",
     "remote_base_url": "https://github.com/cp-rajeshverma/PMS/blob/main/",
     "audience": "customer-facing (rule PR-03 applied)",
@@ -115,8 +115,8 @@
       },
       {
         "date": "2026-12-13",
-        "decisions": 222,
-        "commits": 295,
+        "decisions": 224,
+        "commits": 307,
         "artifacts_done": 72
       }
     ],
@@ -209,7 +209,7 @@
     },
     "target_go_live": "2027-01-29",
     "health": "A",
-    "health_reason": "Stage 3 Solution Design signed off on 9 Dec 2026 (D-216); Stage 4 Agile Planning is next and not yet started (dates to be planned). Amber: one High finding is open – QF-012, the BRD set carries changes dated 9 Dec 2026 below its approved 1.0 baseline without a new version or re-approval. First Quality Review Scores and Gap Scores recorded on 13 Dec 2026: templates 78.8, UX 85.0, BRD 75.0, HLD 80.0, UX→BRD 87.6, BRD→HLD 92.0 – all Pass, unconfirmed, information only for the signed-off Stages 0–3. No Critical finding open; nothing overdue."
+    "health_reason": "Stage 3 Solution Design signed off on 9 Dec 2026 (D-216); BRD and HLD re-baselined as v1.1 on 13 Dec 2026 (D-217, D-218). Stage 4 Agile Planning is next and not yet started (dates to be planned). Amber: High finding QF-012 is still open in its review record – the change it asks for is made (BRD v1.1, D-217) and closes with the re-review. Quality scores confirmed on 13 Dec 2026; QR-002, QR-003, QR-004, QR-005, QR-006 are stale against the v1.1 / v1.2 documents and need a re-review. No Critical finding open; nothing overdue."
   },
   "people": [
     {
@@ -288,8 +288,8 @@
                 "kind": "manual"
               },
               {
-                "text": "Information – gate already signed off before quality scoring. Quality Review Score of the stage is Pass (or Conditional with recorded conditions), no knockouts, confirmed – QR-001 78.8 Pass, unconfirmed",
-                "met": false,
+                "text": "Information – gate already signed off before quality scoring. Quality Review Score of the stage is Pass (or Conditional with recorded conditions), no knockouts, confirmed – QR-001 78.8 Pass, confirmed",
+                "met": true,
                 "evidence": null,
                 "kind": "quality-score"
               }
@@ -380,7 +380,7 @@
             ],
             "gap_scores": [],
             "stale": false,
-            "confirmed": false,
+            "confirmed": true,
             "information_only": true,
             "sets": [
               {
@@ -434,7 +434,7 @@
                 "kind": "manual"
               },
               {
-                "text": "Information – gate already signed off before quality scoring. Quality Review Score of the stage is Pass (or Conditional with recorded conditions), no knockouts, confirmed – QR-002 85.0 Pass, unconfirmed",
+                "text": "Information – gate already signed off before quality scoring. Quality Review Score of the stage is Pass (or Conditional with recorded conditions), no knockouts, confirmed – QR-002 85.0 Pass, confirmed, stale – re-review",
                 "met": false,
                 "evidence": null,
                 "kind": "quality-score"
@@ -526,8 +526,8 @@
               "QR-002"
             ],
             "gap_scores": [],
-            "stale": false,
-            "confirmed": false,
+            "stale": true,
+            "confirmed": true,
             "information_only": true,
             "sets": [
               {
@@ -593,13 +593,13 @@
                 "kind": "manual"
               },
               {
-                "text": "Information – gate already signed off before quality scoring. Quality Review Score of the stage is Pass (or Conditional with recorded conditions), no knockouts, confirmed – QR-003 75.0 Pass, unconfirmed",
+                "text": "Information – gate already signed off before quality scoring. Quality Review Score of the stage is Pass (or Conditional with recorded conditions), no knockouts, confirmed – QR-003 75.0 Pass, confirmed, stale – re-review",
                 "met": false,
                 "evidence": null,
                 "kind": "quality-score"
               },
               {
-                "text": "Information – gate already signed off before quality scoring. Gap Score UX→BRD is Pass with no open Critical findings – QR-005 87.6 Pass, unconfirmed",
+                "text": "Information – gate already signed off before quality scoring. Gap Score UX→BRD is Pass with no open Critical findings – QR-005 87.6 Pass, confirmed, stale – re-review",
                 "met": false,
                 "evidence": null,
                 "kind": "gap-score"
@@ -766,8 +766,8 @@
             "gap_scores": [
               "QR-005"
             ],
-            "stale": false,
-            "confirmed": false,
+            "stale": true,
+            "confirmed": true,
             "information_only": true,
             "sets": [
               {
@@ -840,13 +840,13 @@
                 "kind": "manual"
               },
               {
-                "text": "Information – gate already signed off before quality scoring. Quality Review Score of the stage is Pass (or Conditional with recorded conditions), no knockouts, confirmed – QR-004 80.0 Pass, unconfirmed",
+                "text": "Information – gate already signed off before quality scoring. Quality Review Score of the stage is Pass (or Conditional with recorded conditions), no knockouts, confirmed – QR-004 80.0 Pass, confirmed, stale – re-review",
                 "met": false,
                 "evidence": null,
                 "kind": "quality-score"
               },
               {
-                "text": "Information – gate already signed off before quality scoring. Gap Score BRD→HLD is Pass with no open Critical findings – QR-006 92.0 Pass, unconfirmed",
+                "text": "Information – gate already signed off before quality scoring. Gap Score BRD→HLD is Pass with no open Critical findings – QR-006 92.0 Pass, confirmed, stale – re-review",
                 "met": false,
                 "evidence": null,
                 "kind": "gap-score"
@@ -1072,8 +1072,8 @@
             "gap_scores": [
               "QR-006"
             ],
-            "stale": false,
-            "confirmed": false,
+            "stale": true,
+            "confirmed": true,
             "information_only": true,
             "sets": [
               {
@@ -1128,25 +1128,25 @@
                 "kind": "manual"
               },
               {
-                "text": "Quality Review Score of the stage is Pass (or Conditional with recorded conditions), no knockouts, confirmed – No rubric yet",
+                "text": "Quality Review Score of the stage is Pass (or Conditional with recorded conditions), no knockouts, confirmed – Not reviewed (rubric draft)",
                 "met": false,
                 "evidence": null,
                 "kind": "quality-score"
               },
               {
-                "text": "Gap Score HLD→Architecture is Pass with no open Critical findings – No rubric yet",
+                "text": "Gap Score HLD→Architecture is Pass with no open Critical findings – Not reviewed (rubric draft)",
                 "met": false,
                 "evidence": null,
                 "kind": "gap-score"
               },
               {
-                "text": "Gap Score BRD→PRD is Pass with no open Critical findings – No rubric yet",
+                "text": "Gap Score BRD→PRD is Pass with no open Critical findings – Not reviewed (rubric draft)",
                 "met": false,
                 "evidence": null,
                 "kind": "gap-score"
               },
               {
-                "text": "Gap Score PRD→Stories is Pass with no open Critical findings – No rubric yet",
+                "text": "Gap Score PRD→Stories is Pass with no open Critical findings – Not reviewed (rubric draft)",
                 "met": false,
                 "evidence": null,
                 "kind": "gap-score"
@@ -1209,7 +1209,7 @@
           "milestones": [],
           "quality": {
             "score": null,
-            "band": "No rubric yet",
+            "band": "Not reviewed",
             "knockouts": [],
             "set_scores": [],
             "gap_scores": [],
@@ -1220,44 +1220,44 @@
               {
                 "rubric": "RUB-BRIEF",
                 "weight": 1,
-                "status": "No rubric yet"
+                "status": "Not reviewed (rubric draft)"
               },
               {
                 "rubric": "RUB-PRD",
                 "weight": 2,
-                "status": "No rubric yet"
+                "status": "Not reviewed (rubric draft)"
               },
               {
                 "rubric": "RUB-UXSPEC",
                 "weight": 1,
-                "status": "No rubric yet"
+                "status": "Not reviewed (rubric draft)"
               },
               {
                 "rubric": "RUB-ARCH",
                 "weight": 2,
-                "status": "No rubric yet"
+                "status": "Not reviewed (rubric draft)"
               },
               {
                 "rubric": "RUB-STORY",
                 "weight": 1,
-                "status": "No rubric yet"
+                "status": "Not reviewed (rubric draft)"
               }
             ],
             "pairs": [
               {
                 "pair": "HLD→Architecture",
                 "rubric": "GAP-HLD-ARCH",
-                "status": "No rubric yet"
+                "status": "Not reviewed (rubric draft)"
               },
               {
                 "pair": "BRD→PRD",
                 "rubric": "GAP-BRD-PRD",
-                "status": "No rubric yet"
+                "status": "Not reviewed (rubric draft)"
               },
               {
                 "pair": "PRD→Stories",
                 "rubric": "GAP-PRD-STORIES",
-                "status": "No rubric yet"
+                "status": "Not reviewed (rubric draft)"
               }
             ]
           }
@@ -2181,10 +2181,10 @@
       "stage": 1,
       "step": "Shell screens",
       "module": "ALL",
-      "version": "1.1",
+      "version": "1.2",
       "status": "Approved",
       "completed": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "path": "docs/01-ux/ux-summary/scr-sh-04-approvals.md",
       "files": [
         {
@@ -2669,10 +2669,10 @@
       "stage": 1,
       "step": "SMS screens",
       "module": "SMS",
-      "version": "1.1",
+      "version": "1.2",
       "status": "Approved",
       "completed": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "path": "docs/01-ux/ux-summary/scr-sms-02-team-review.md",
       "files": [
         {
@@ -2786,11 +2786,11 @@
       "type": "BRD",
       "stage": 2,
       "step": "BRD anchor",
-      "version": "v1.0 (approved baseline)",
+      "version": "v1.1 (approved baseline)",
       "status": "Approved",
       "started": "2026-11-18",
       "completed": "2026-11-21",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "path": "docs/02-brd/PMS-BRD.md",
       "source": "declared",
       "reviewers": [
@@ -2817,11 +2817,11 @@
       "stage": 2,
       "step": "Module BRD EIMS",
       "module": "EIMS",
-      "version": "v1.0 (approved baseline)",
+      "version": "v1.1 (approved baseline)",
       "status": "Approved",
       "started": "2026-11-18",
       "completed": "2026-11-21",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "path": "docs/02-brd/PMS-BRD-M1-EIMS.md",
       "source": "declared",
       "reviewers": [
@@ -2851,11 +2851,11 @@
       "stage": 2,
       "step": "Module BRD AMS",
       "module": "AMS",
-      "version": "v1.0 (approved baseline)",
+      "version": "v1.1 (approved baseline)",
       "status": "Approved",
       "started": "2026-11-19",
       "completed": "2026-11-21",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "path": "docs/02-brd/PMS-BRD-M2-AMS.md",
       "source": "declared",
       "reviewers": [
@@ -2884,10 +2884,10 @@
       "stage": 2,
       "step": "Module BRD LMS",
       "module": "LMS",
-      "version": "v1.0 (approved baseline)",
+      "version": "v1.1 (approved baseline)",
       "status": "Approved",
       "completed": "2026-11-21",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "path": "docs/02-brd/PMS-BRD-M3-LMS.md",
       "source": "declared",
       "depends_on": [
@@ -2917,10 +2917,10 @@
       "stage": 2,
       "step": "Module BRD SMS",
       "module": "SMS",
-      "version": "v1.0 (approved baseline)",
+      "version": "v1.1 (approved baseline)",
       "status": "Approved",
       "completed": "2026-11-21",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "path": "docs/02-brd/PMS-BRD-M4-SMS.md",
       "source": "declared",
       "depends_on": [
@@ -2949,10 +2949,10 @@
       "stage": 2,
       "step": "Module BRD SUP",
       "module": "ALL",
-      "version": "v1.0 (approved baseline)",
+      "version": "v1.1 (approved baseline)",
       "status": "Approved",
       "completed": "2026-11-21",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "path": "docs/02-brd/PMS-BRD-M5-SUP.md",
       "source": "declared",
       "depends_on": [
@@ -3118,10 +3118,10 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part01",
-      "version": "v1.0 (approved baseline)",
+      "version": "v1.1 (approved baseline)",
       "status": "Approved",
       "completed": "2026-12-09",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "path": "docs/03-hld/PMS-HLD-Part01-Architecture-and-Design.md",
       "source": "declared",
       "depends_on": [
@@ -3146,10 +3146,10 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part01",
-      "version": "v1.0 (approved baseline)",
+      "version": "v1.1 (approved baseline)",
       "status": "Approved",
       "completed": "2026-12-09",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "path": "docs/03-hld/PMS-HLD-Part01a-Principles-Patterns-Decisions.md",
       "source": "declared",
       "depends_on": [
@@ -3174,10 +3174,10 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part02",
-      "version": "v1.0 (approved baseline)",
+      "version": "v1.1 (approved baseline)",
       "status": "Approved",
       "completed": "2026-12-09",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "path": "docs/03-hld/PMS-HLD-Part02-Functional.md",
       "source": "declared",
       "depends_on": [
@@ -3204,10 +3204,10 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part02",
-      "version": "v1.0 (approved baseline)",
+      "version": "v1.1 (approved baseline)",
       "status": "Approved",
       "completed": "2026-12-09",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "path": "docs/03-hld/PMS-HLD-Part02-M1-EIMS-Functional.md",
       "source": "declared",
       "depends_on": [
@@ -3237,10 +3237,10 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part02",
-      "version": "v1.0 (approved baseline)",
+      "version": "v1.1 (approved baseline)",
       "status": "Approved",
       "completed": "2026-12-09",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "path": "docs/03-hld/PMS-HLD-Part02-M2-AMS-Functional.md",
       "source": "declared",
       "depends_on": [
@@ -3271,10 +3271,10 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part02",
-      "version": "v1.0 (approved baseline)",
+      "version": "v1.1 (approved baseline)",
       "status": "Approved",
       "completed": "2026-12-09",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "path": "docs/03-hld/PMS-HLD-Part02-M3-LMS-Functional.md",
       "source": "declared",
       "depends_on": [
@@ -3330,10 +3330,10 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part02",
-      "version": "v1.0 (approved baseline)",
+      "version": "v1.1 (approved baseline)",
       "status": "Approved",
       "completed": "2026-12-09",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "path": "docs/03-hld/PMS-HLD-Part02-M5-SUP-Functional.md",
       "source": "declared",
       "depends_on": [
@@ -3363,10 +3363,10 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part03",
-      "version": "v1.0 (approved baseline)",
+      "version": "v1.1 (approved baseline)",
       "status": "Approved",
       "completed": "2026-12-09",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "path": "docs/03-hld/PMS-HLD-Part03-Datamodel.md",
       "source": "declared",
       "depends_on": [
@@ -3393,10 +3393,10 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part03",
-      "version": "v1.0 (approved baseline)",
+      "version": "v1.1 (approved baseline)",
       "status": "Approved",
       "completed": "2026-12-09",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "path": "docs/03-hld/PMS-HLD-Part03-M1-EIMS-Datamodel.md",
       "source": "declared",
       "depends_on": [
@@ -3424,10 +3424,10 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part03",
-      "version": "v1.0 (approved baseline)",
+      "version": "v1.1 (approved baseline)",
       "status": "Approved",
       "completed": "2026-12-09",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "path": "docs/03-hld/PMS-HLD-Part03-M2-AMS-Datamodel.md",
       "source": "declared",
       "depends_on": [
@@ -3457,10 +3457,10 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part03",
-      "version": "v1.0 (approved baseline)",
+      "version": "v1.1 (approved baseline)",
       "status": "Approved",
       "completed": "2026-12-09",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "path": "docs/03-hld/PMS-HLD-Part03-M3-LMS-Datamodel.md",
       "source": "declared",
       "depends_on": [
@@ -3490,10 +3490,10 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part02",
-      "version": "v1.0 (approved baseline)",
+      "version": "v1.1 (approved baseline)",
       "status": "Approved",
       "completed": "2026-12-09",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "path": "docs/03-hld/PMS-HLD-Part02-M4-SMS-Functional.md",
       "source": "declared",
       "depends_on": [
@@ -3524,10 +3524,10 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part03",
-      "version": "v1.0 (approved baseline)",
+      "version": "v1.1 (approved baseline)",
       "status": "Approved",
       "completed": "2026-12-09",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "path": "docs/03-hld/PMS-HLD-Part03-M4-SMS-Datamodel.md",
       "source": "declared",
       "depends_on": [
@@ -3582,10 +3582,10 @@
       "type": "HLD",
       "stage": 3,
       "step": "HLD Part03",
-      "version": "v1.0 (approved baseline)",
+      "version": "v1.1 (approved baseline)",
       "status": "Approved",
       "completed": "2026-12-09",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "path": "docs/03-hld/PMS-HLD-Part03-M5-SUP-Datamodel.md",
       "source": "declared",
       "depends_on": [
@@ -6585,6 +6585,26 @@
     }
   ],
   "decisions": [
+    {
+      "id": "D-218",
+      "title": "HLD v1.1 for the Administrator exception (D-214) and BRD v1.1",
+      "date": "2026-12-13",
+      "author": "Rajesh Verma",
+      "area": "Architecture",
+      "stage": 3,
+      "summary": "EIMS0180 / API-EIMS-25 list, for the Admin, employees whose manager is inactive, marked exception; SMS0050 and SMS0060 let the Admin decide those salary records with a justification (API-SMS-05 `justification`, SMS-VAL-006; for Keep as is the explanation), kept in `remarks` and the audit; UM0060 and ROLE-ADM data scope; Part03-M4 ck_salary_record_void relaxed; anchor §9 coverage; every HLD document references the …",
+      "path": "docs/decisions/decision-log.md"
+    },
+    {
+      "id": "D-217",
+      "title": "BRD baseline v1.1 (change request)",
+      "date": "2026-12-13",
+      "author": "Rajesh Verma",
+      "area": "Business",
+      "stage": 2,
+      "summary": "re-baseline the BRD set as v1.1 to take in the changes made after the v1.0 baseline (D-107): the business decisions of 9 Dec 2026 (D-213: BR-CMN-14 and BR-CMN-15 widened, INT-11, FR-EIMS-018, VR-EIMS-02), the HLD alignments D-131 and D-141 (role wording in BR-EIMS-09, §9.1, FR-UM-010), and the Administrator exception of D-214 (BR-SMS-14, VR-SMS-05, FR-SMS-028, FR-UM-013, anchor §4.2, §4.3, BR-CMN-14). …",
+      "path": "docs/decisions/decision-log.md"
+    },
     {
       "id": "D-216",
       "title": "Stage 3 (Solution Design, HLD) signed off",
@@ -10876,6 +10896,38 @@
       "type": "status-change",
       "summary": "Application health G → A: High finding QF-012 open (BRD changes after the approved baseline without re-approval).",
       "ref": "#/score/QR-003"
+    },
+    {
+      "date": "2026-12-13",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "quality-review",
+      "summary": "Quality scores QR-001 to QR-006 confirmed by the product owner.",
+      "ref": "#/quality"
+    },
+    {
+      "date": "2026-12-13",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "decision",
+      "summary": "BRD set re-baselined as v1.1 (D-217): changes after the v1.0 baseline taken in through a change request, and the Administrator exception for salary records without an active approver (D-214, BR-SMS-14, VR-SMS-05).",
+      "ref": "D-217"
+    },
+    {
+      "date": "2026-12-13",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "decision",
+      "summary": "HLD set re-baselined as v1.1 (D-218): the D-214 exception designed in EIMS0180, SMS0050, SMS0060, UM0060 and the SMS data model; UX summaries SCR-SMS-02 and SCR-SH-04 v1.2.",
+      "ref": "D-218"
+    },
+    {
+      "date": "2026-12-13",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "status-change",
+      "summary": "Eight Stage 4 rubrics drafted for review (brief, PRD, UX specification, architecture, stories; BRD→PRD, HLD→Architecture, PRD→Stories).",
+      "ref": "#/quality"
     }
   ],
   "change_requests": [],
@@ -10961,25 +11013,13 @@
       "ref": "#/stage/4"
     },
     {
-      "item": "Confirm the six quality scores QR-001 to QR-006 (set confirmed_by) and set owner, due and status on their 83 findings",
-      "owner": "Rajesh Verma (Enterprise Architect)",
+      "item": "Re-run the quality reviews against the v1.1 documents in a new session: RUB-BRD, RUB-HLD, RUB-UX, GAP-UX-BRD --gate, GAP-BRD-HLD --gate; then confirm them",
+      "owner": "Enterprise Architect",
       "when": "Before Stage 4 starts",
       "ref": "#/quality"
     },
     {
-      "item": "Resolve QF-012: raise the BRD documents changed on 9 Dec 2026 to a new version through a change request and re-approval",
-      "owner": "Enterprise Architect",
-      "when": "Before Stage 4 starts",
-      "ref": "#/score/QR-003"
-    },
-    {
-      "item": "Design the Administrator decision on records without an active approver (D-214) in SMS0050/SMS0060, UM0060 and API-SMS-05/06 (QF-034, QF-077)",
-      "owner": "Enterprise Architect",
-      "when": "Before build",
-      "ref": "#/score/QR-004"
-    },
-    {
-      "item": "Write the Stage 4 rubrics (brief, PRD, UX specification, architecture, stories) and the HLD→Architecture, BRD→PRD and PRD→Stories gap rubrics",
+      "item": "Approve the eight Stage 4 rubrics after fixing the PRD and story id formats in the configuration",
       "owner": "Enterprise Architect",
       "when": "Before Stage 4 starts",
       "ref": "#/quality"
@@ -11807,9 +11847,9 @@
       "folder": "docs/01-ux/ux-summary",
       "kind": "artifact",
       "ext": ".md",
-      "size": 4644,
+      "size": 4941,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11835,9 +11875,9 @@
       "folder": "docs/01-ux/ux-summary",
       "kind": "artifact",
       "ext": ".md",
-      "size": 4647,
+      "size": 4944,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "SMS",
       "links": [
@@ -11849,9 +11889,9 @@
       "folder": "docs/02-brd",
       "kind": "artifact",
       "ext": ".md",
-      "size": 47679,
+      "size": 48091,
       "created": "2026-11-18",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "EIMS",
       "links": [
@@ -11863,9 +11903,9 @@
       "folder": "docs/02-brd",
       "kind": "artifact",
       "ext": ".md",
-      "size": 31033,
+      "size": 31445,
       "created": "2026-11-19",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "AMS",
       "links": [
@@ -11877,9 +11917,9 @@
       "folder": "docs/02-brd",
       "kind": "artifact",
       "ext": ".md",
-      "size": 30304,
+      "size": 30716,
       "created": "2026-11-19",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "LMS",
       "links": [
@@ -11895,9 +11935,9 @@
       "links": [
         "PMS-BRD-M4-SMS"
       ],
-      "size": 44586,
+      "size": 46543,
       "created": "2026-11-19",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma"
     },
     {
@@ -11905,9 +11945,9 @@
       "folder": "docs/02-brd",
       "kind": "artifact",
       "ext": ".md",
-      "size": 48811,
+      "size": 49338,
       "created": "2026-11-20",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11919,9 +11959,9 @@
       "folder": "docs/02-brd",
       "kind": "artifact",
       "ext": ".md",
-      "size": 60776,
+      "size": 61874,
       "created": "2026-11-18",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11947,9 +11987,9 @@
       "folder": "docs/decisions",
       "kind": "artifact",
       "ext": ".md",
-      "size": 200670,
+      "size": 202171,
       "created": "2026-11-15",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -12143,9 +12183,9 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 136746,
+      "size": 137292,
       "created": "2026-11-22",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -12227,9 +12267,9 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 87095,
+      "size": 87484,
       "created": "2026-11-23",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -12241,9 +12281,9 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 118472,
+      "size": 118927,
       "created": "2026-11-23",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -12255,9 +12295,9 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 46147,
+      "size": 46536,
       "created": "2026-11-23",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -12269,9 +12309,9 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 37611,
+      "size": 38000,
       "created": "2026-11-24",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "EIMS",
       "links": [
@@ -12283,9 +12323,9 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 33580,
+      "size": 33969,
       "created": "2026-12-03",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "AMS",
       "links": [
@@ -12297,9 +12337,9 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 251460,
+      "size": 252612,
       "created": "2026-11-23",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "EIMS",
       "links": [
@@ -12311,9 +12351,9 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 220484,
+      "size": 220873,
       "created": "2026-12-03",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "AMS",
       "links": [
@@ -12325,9 +12365,9 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 155518,
+      "size": 155907,
       "created": "2026-12-04",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "LMS",
       "links": [
@@ -12339,9 +12379,9 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 24723,
+      "size": 25112,
       "created": "2026-12-04",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "LMS",
       "links": [
@@ -12353,9 +12393,9 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 213448,
+      "size": 215826,
       "created": "2026-12-04",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "SMS",
       "links": [
@@ -12367,9 +12407,9 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 46859,
+      "size": 47548,
       "created": "2026-12-04",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "SMS",
       "links": [
@@ -12381,9 +12421,9 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 185359,
+      "size": 186237,
       "created": "2026-12-04",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -12395,9 +12435,9 @@
       "folder": "docs/03-hld",
       "kind": "artifact",
       "ext": ".md",
-      "size": 24476,
+      "size": 24865,
       "created": "2026-12-05",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -12625,93 +12665,226 @@
     {
       "entity": "quality",
       "id": "QR-001",
-      "change": "Quality Review Score RUB-TEMPLATE recorded (7 findings, unconfirmed)",
-      "from": "Not reviewed",
-      "to": "78.8 Pass"
+      "change": "Score confirmed",
+      "from": "unconfirmed",
+      "to": "confirmed"
     },
     {
       "entity": "quality",
       "id": "QR-002",
-      "change": "Quality Review Score RUB-UX recorded (4 findings, unconfirmed)",
-      "from": "Not reviewed",
-      "to": "85.0 Pass"
+      "change": "Score confirmed; stale against UXS-SCR-SH-04 1.1/None → 1.2/None; UXS-SCR-SMS-02 1.1/None → 1.2/None",
+      "from": "unconfirmed",
+      "to": "confirmed, stale"
     },
     {
       "entity": "quality",
       "id": "QR-003",
-      "change": "Quality Review Score RUB-BRD recorded (15 findings, unconfirmed)",
-      "from": "Not reviewed",
-      "to": "75.0 Pass"
+      "change": "Score confirmed; stale against PMS-BRD 1.0/1.0 → 1.1/1.0; PMS-BRD-M1-EIMS 1.0/1.0 → 1.1/1.0; PMS-BRD-M2-AMS 1.0/1.0 → 1.1/1.0; PMS-BRD-M3-LMS 1.0/1.0 → 1.1/1.0; PMS-BRD-M4-SMS 1.0/1.0 → 1.1/1.0; PMS-BRD-M5-SUP 1.0/1.0 → 1.1/1.0",
+      "from": "unconfirmed",
+      "to": "confirmed, stale"
     },
     {
       "entity": "quality",
       "id": "QR-004",
-      "change": "Quality Review Score RUB-HLD recorded (33 findings, unconfirmed)",
-      "from": "Not reviewed",
-      "to": "80.0 Pass"
+      "change": "Score confirmed; stale against PMS-HLD-Part01-Architecture-and-Design 1.0/1.0 → 1.1/1.0; PMS-HLD-Part01a-Principles-Patterns-Decisions 1.0/1.0 → 1.1/1.0; PMS-HLD-Part02-Functional 1.0/1.0 → 1.1/1.0; PMS-HLD-Part02-M1-EIMS-Functional 1.0/1.0 → 1.1/1.0; PMS-HLD-Part02-M2-AMS-Functional 1.0/1.0 → 1.1/1.0; PMS-HLD-Part02-M3-LMS-Functional 1.0/1.0 → 1.1/1.0; PMS-HLD-Part02-M4-SMS-Functional 1.0/1.0 → 1.1/1.0; PMS-HLD-Part02-M5-SUP-Functional 1.0/1.0 → 1.1/1.0; PMS-HLD-Part03-Datamodel 1.0/1.0 → 1.1/1.0; PMS-HLD-Part03-M1-EIMS-Datamodel 1.0/1.0 → 1.1/1.0; PMS-HLD-Part03-M2-AMS-Datamodel 1.0/1.0 → 1.1/1.0; PMS-HLD-Part03-M3-LMS-Datamodel 1.0/1.0 → 1.1/1.0; PMS-HLD-Part03-M4-SMS-Datamodel 1.0/1.0 → 1.1/1.0; PMS-HLD-Part03-M5-SUP-Datamodel 1.0/1.0 → 1.1/1.0",
+      "from": "unconfirmed",
+      "to": "confirmed, stale"
     },
     {
       "entity": "quality",
       "id": "QR-005",
-      "change": "Gap Score GAP-UX-BRD recorded (15 findings, unconfirmed)",
-      "from": "Not reviewed",
-      "to": "87.6 Pass"
+      "change": "Score confirmed; stale against UXS-SCR-SH-04 1.1/None → 1.2/None; UXS-SCR-SMS-02 1.1/None → 1.2/None; PMS-BRD 1.0/1.0 → 1.1/1.0; PMS-BRD-M1-EIMS 1.0/1.0 → 1.1/1.0; PMS-BRD-M2-AMS 1.0/1.0 → 1.1/1.0; PMS-BRD-M3-LMS 1.0/1.0 → 1.1/1.0; PMS-BRD-M4-SMS 1.0/1.0 → 1.1/1.0; PMS-BRD-M5-SUP 1.0/1.0 → 1.1/1.0",
+      "from": "unconfirmed",
+      "to": "confirmed, stale"
     },
     {
       "entity": "quality",
       "id": "QR-006",
-      "change": "Gap Score GAP-BRD-HLD recorded (9 findings, unconfirmed)",
-      "from": "Not reviewed",
-      "to": "92.0 Pass"
+      "change": "Score confirmed; stale against PMS-BRD 1.0/1.0 → 1.1/1.0; PMS-BRD-M1-EIMS 1.0/1.0 → 1.1/1.0; PMS-BRD-M2-AMS 1.0/1.0 → 1.1/1.0; PMS-BRD-M3-LMS 1.0/1.0 → 1.1/1.0; PMS-BRD-M4-SMS 1.0/1.0 → 1.1/1.0; PMS-BRD-M5-SUP 1.0/1.0 → 1.1/1.0; PMS-HLD-Part01-Architecture-and-Design 1.0/1.0 → 1.1/1.0; PMS-HLD-Part01a-Principles-Patterns-Decisions 1.0/1.0 → 1.1/1.0; PMS-HLD-Part02-Functional 1.0/1.0 → 1.1/1.0; PMS-HLD-Part02-M1-EIMS-Functional 1.0/1.0 → 1.1/1.0; PMS-HLD-Part02-M2-AMS-Functional 1.0/1.0 → 1.1/1.0; PMS-HLD-Part02-M3-LMS-Functional 1.0/1.0 → 1.1/1.0; PMS-HLD-Part02-M4-SMS-Functional 1.0/1.0 → 1.1/1.0; PMS-HLD-Part02-M5-SUP-Functional 1.0/1.0 → 1.1/1.0; PMS-HLD-Part03-Datamodel 1.0/1.0 → 1.1/1.0; PMS-HLD-Part03-M1-EIMS-Datamodel 1.0/1.0 → 1.1/1.0; PMS-HLD-Part03-M2-AMS-Datamodel 1.0/1.0 → 1.1/1.0; PMS-HLD-Part03-M3-LMS-Datamodel 1.0/1.0 → 1.1/1.0; PMS-HLD-Part03-M4-SMS-Datamodel 1.0/1.0 → 1.1/1.0; PMS-HLD-Part03-M5-SUP-Datamodel 1.0/1.0 → 1.1/1.0",
+      "from": "unconfirmed",
+      "to": "confirmed, stale"
     },
     {
-      "entity": "stage",
+      "entity": "artifact",
+      "id": "PMS-UX-SCR-SH-04",
+      "change": "Version bump (re-baseline D-217 / D-218)",
+      "from": "1.1",
+      "to": "1.2"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-UX-SCR-SMS-02",
+      "change": "Version bump (re-baseline D-217 / D-218)",
+      "from": "1.1",
+      "to": "1.2"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-BRD",
+      "change": "Version bump (re-baseline D-217 / D-218)",
+      "from": "v1.0",
+      "to": "v1.1"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-BRD-M1-EIMS",
+      "change": "Version bump (re-baseline D-217 / D-218)",
+      "from": "v1.0",
+      "to": "v1.1"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-BRD-M2-AMS",
+      "change": "Version bump (re-baseline D-217 / D-218)",
+      "from": "v1.0",
+      "to": "v1.1"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-BRD-M3-LMS",
+      "change": "Version bump (re-baseline D-217 / D-218)",
+      "from": "v1.0",
+      "to": "v1.1"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-BRD-M4-SMS",
+      "change": "Version bump (re-baseline D-217 / D-218)",
+      "from": "v1.0",
+      "to": "v1.1"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-BRD-M5-SUP",
+      "change": "Version bump (re-baseline D-217 / D-218)",
+      "from": "v1.0",
+      "to": "v1.1"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-HLD-Part01-Architecture-and-Design",
+      "change": "Version bump (re-baseline D-217 / D-218)",
+      "from": "v1.0",
+      "to": "v1.1"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-HLD-Part01a-Principles-Patterns-Decisions",
+      "change": "Version bump (re-baseline D-217 / D-218)",
+      "from": "v1.0",
+      "to": "v1.1"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-HLD-Part02-Functional",
+      "change": "Version bump (re-baseline D-217 / D-218)",
+      "from": "v1.0",
+      "to": "v1.1"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-HLD-Part02-M1-EIMS-Functional",
+      "change": "Version bump (re-baseline D-217 / D-218)",
+      "from": "v1.0",
+      "to": "v1.1"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-HLD-Part02-M2-AMS-Functional",
+      "change": "Version bump (re-baseline D-217 / D-218)",
+      "from": "v1.0",
+      "to": "v1.1"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-HLD-Part02-M3-LMS-Functional",
+      "change": "Version bump (re-baseline D-217 / D-218)",
+      "from": "v1.0",
+      "to": "v1.1"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-HLD-Part02-M5-SUP-Functional",
+      "change": "Version bump (re-baseline D-217 / D-218)",
+      "from": "v1.0",
+      "to": "v1.1"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-HLD-Part03-Datamodel",
+      "change": "Version bump (re-baseline D-217 / D-218)",
+      "from": "v1.0",
+      "to": "v1.1"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-HLD-Part03-M1-EIMS-Datamodel",
+      "change": "Version bump (re-baseline D-217 / D-218)",
+      "from": "v1.0",
+      "to": "v1.1"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-HLD-Part03-M2-AMS-Datamodel",
+      "change": "Version bump (re-baseline D-217 / D-218)",
+      "from": "v1.0",
+      "to": "v1.1"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-HLD-Part03-M3-LMS-Datamodel",
+      "change": "Version bump (re-baseline D-217 / D-218)",
+      "from": "v1.0",
+      "to": "v1.1"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-HLD-Part02-M4-SMS-Functional",
+      "change": "Version bump (re-baseline D-217 / D-218)",
+      "from": "v1.0",
+      "to": "v1.1"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-HLD-Part03-M4-SMS-Datamodel",
+      "change": "Version bump (re-baseline D-217 / D-218)",
+      "from": "v1.0",
+      "to": "v1.1"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-HLD-Part03-M5-SUP-Datamodel",
+      "change": "Version bump (re-baseline D-217 / D-218)",
+      "from": "v1.0",
+      "to": "v1.1"
+    },
+    {
+      "entity": "decision",
+      "id": "D-218",
+      "change": "HLD v1.1 for the Administrator exception (D-214) and BRD v1.1",
+      "from": "—",
+      "to": "approved"
+    },
+    {
+      "entity": "decision",
+      "id": "D-217",
+      "change": "BRD baseline v1.1 (change request)",
+      "from": "—",
+      "to": "approved"
+    },
+    {
+      "entity": "quality",
+      "id": "Stage 4 rubrics",
+      "change": "Eight rubrics drafted; Stage 4 sets and pairs now show \"Not reviewed (rubric draft)\"",
+      "from": "No rubric yet",
+      "to": "draft"
+    },
+    {
+      "entity": "gate",
       "id": "Stage 0",
-      "change": "Stage quality (information only – gate signed off before quality scoring)",
-      "from": "Not reviewed",
-      "to": "78.8 Pass"
-    },
-    {
-      "entity": "stage",
-      "id": "Stage 1",
-      "change": "Stage quality (information only – gate signed off before quality scoring)",
-      "from": "Not reviewed",
-      "to": "85.0 Pass"
-    },
-    {
-      "entity": "stage",
-      "id": "Stage 2",
-      "change": "Stage quality (information only – gate signed off before quality scoring)",
-      "from": "Not reviewed",
-      "to": "75.0 Pass"
-    },
-    {
-      "entity": "stage",
-      "id": "Stage 3",
-      "change": "Stage quality (information only – gate signed off before quality scoring)",
-      "from": "Not reviewed",
-      "to": "80.0 Pass"
-    },
-    {
-      "entity": "findings",
-      "id": "QF-001..QF-083",
-      "change": "83 findings opened from the quality reviews (High 1, Medium 22, Low 60)",
-      "from": "1 open",
-      "to": "84 open"
-    },
-    {
-      "entity": "coverage",
-      "id": "UX→BRD, BRD→HLD",
-      "change": "Coverage now declared from Gap Scores QR-005 and QR-006; BRD→HLD scope widened to FR, BR, VR and NFR ids",
-      "from": "17/17, 30/30, 175/175 inferred or declared",
-      "to": "15+2 partial / 17, 30/30, 285+4 partial / 289"
-    },
-    {
-      "entity": "app",
-      "id": "health",
-      "change": "High finding QF-012 open",
-      "from": "G",
-      "to": "A"
+      "change": "Quality criterion met (QR-001 Pass, confirmed, current) – information only, gate decision unchanged",
+      "from": "not met",
+      "to": "met"
     }
   ],
   "data_quality": {
@@ -12741,10 +12914,11 @@
       "No rubric yet for the Stage 4 sets (brief, PRD, UX specification, architecture, stories) and the pairs HLD→Architecture, BRD→PRD, PRD→Stories and Stories→Tests; they are needed before Stage 4 Agile Planning and Stage 6 Testing.",
       "The internal folder for review records (configured as memory/quality/) does not exist yet; it is created with the first review.",
       "Decision D-215 is an internal delivery-tooling decision; it was shown in full in the refresh of 9 Dec 2026 and is now shown with neutral wording.",
-      "Quality scores QR-001 to QR-006 are unconfirmed; they show as information for Stages 0–3 (signed off before quality scoring) and do not meet any gate criterion until confirmed.",
       "QR-001 pins the templates to their last commit (templates carry no version of their own); staleness of the template score is checked against git, not a document-control table.",
-      "The BRD set shows version 1.0 / revision 1.0 although rows dated 9 Dec 2026 follow the baseline (QF-012); a BRD change that is not given a new version or revision will not mark QR-003, QR-005 or QR-006 stale.",
-      "QF-051 says the EIMS functional document closes OI-P02M1-04 without a decision reference; the decision log records it as D-214 – the finding concerns the document text only."
+      "QF-051 says the EIMS functional document closes OI-P02M1-04 without a decision reference; the decision log records it as D-214 – the finding concerns the document text only.",
+      "Quality scores QR-002, QR-003, QR-004, QR-005, QR-006 are stale: the BRD and HLD sets are v1.1 (D-217, D-218) and two UX summaries v1.2; the scores stay visible, greyed out, until re-reviewed.",
+      "Findings QF-012, QF-013, QF-034 and QF-077 describe changes now made in BRD / HLD v1.1; they stay open in their review records until the re-review (or a status update in the records).",
+      "Eight Stage 4 rubrics are drafts (status: draft); the id patterns of PRD requirements and stories are still to be added to the configuration."
     ],
     "scores_recomputed": 0,
     "scores_mismatched": 0
@@ -12822,6 +12996,204 @@
       "path": "smd/rubrics/GAP-BRD-HLD.yaml"
     },
     {
+      "id": "GAP-BRD-PRD",
+      "version": "1.0",
+      "kind": "gap",
+      "unit": "PRD requirement ids (pattern to be added to smd-config id_patterns when the PRD is started)",
+      "pair": "BRD→PRD",
+      "stage": 4,
+      "gate": 4,
+      "threshold": 85,
+      "components": {
+        "coverage": 40,
+        "orphans": 15,
+        "consistency": 30,
+        "findings": 15
+      },
+      "findings_penalty": {
+        "Critical": 10,
+        "High": 5,
+        "Medium": 2,
+        "Low": 0.5
+      },
+      "knockouts": [
+        {
+          "rule": "coverage < 95",
+          "reason": "Gate 4 criterion: PRD ↔ BRD coverage ≥ 95 %"
+        },
+        {
+          "rule": "open_critical_findings > 0",
+          "reason": "Critical gap open"
+        }
+      ],
+      "description": null,
+      "rules": [
+        {
+          "id": "GBP-R01",
+          "criterion": "Requirement meaning preserved (no weakened, widened or changed behaviour)",
+          "weight": 30,
+          "critical": false
+        },
+        {
+          "id": "GBP-R02",
+          "criterion": "Business and validation rules (BR / VR) carried as acceptance criteria or constraints",
+          "weight": 25,
+          "critical": false
+        },
+        {
+          "id": "GBP-R03",
+          "criterion": "NFRs carried with the same targets",
+          "weight": 20,
+          "critical": false
+        },
+        {
+          "id": "GBP-R04",
+          "criterion": "Roles, data scope and approval chain identical (BRD §4, FR-UM-013, D-214)",
+          "weight": 15,
+          "critical": false
+        },
+        {
+          "id": "GBP-R05",
+          "criterion": "Decisions taken after the BRD baseline are reflected and listed as deltas",
+          "weight": 10,
+          "critical": false
+        }
+      ],
+      "weights_total": 100,
+      "path": "smd/rubrics/GAP-BRD-PRD.yaml",
+      "status": "draft"
+    },
+    {
+      "id": "GAP-HLD-ARCH",
+      "version": "1.0",
+      "kind": "gap",
+      "unit": "Architecture sections and components; new ADRs",
+      "pair": "HLD→Architecture",
+      "stage": 4,
+      "gate": 4,
+      "threshold": 85,
+      "components": {
+        "coverage": 30,
+        "orphans": 10,
+        "consistency": 45,
+        "findings": 15
+      },
+      "findings_penalty": {
+        "Critical": 10,
+        "High": 5,
+        "Medium": 2,
+        "Low": 0.5
+      },
+      "knockouts": [
+        {
+          "rule": "coverage < 95",
+          "reason": "HLD elements without a build home"
+        },
+        {
+          "rule": "open_critical_findings > 0",
+          "reason": "Critical gap open"
+        }
+      ],
+      "description": null,
+      "rules": [
+        {
+          "id": "GHA-R01",
+          "criterion": "Services, frontends and data ownership identical to the HLD (database per service, D-201)",
+          "weight": 25,
+          "critical": false
+        },
+        {
+          "id": "GHA-R02",
+          "criterion": "Integration styles, events and outbox / reconciliation as in Part01 §8 and ADR-006",
+          "weight": 20,
+          "critical": false
+        },
+        {
+          "id": "GHA-R03",
+          "criterion": "Security design preserved: Part01 §9, ADR-003, ADR-004, ADR-005, UM0060 data scope",
+          "weight": 25,
+          "critical": false
+        },
+        {
+          "id": "GHA-R04",
+          "criterion": "NFR approaches refined with concrete settings; no target weakened",
+          "weight": 15,
+          "critical": false
+        },
+        {
+          "id": "GHA-R05",
+          "criterion": "Every deviation from the HLD recorded as a new ADR that supersedes the old one",
+          "weight": 15,
+          "critical": false
+        }
+      ],
+      "weights_total": 100,
+      "path": "smd/rubrics/GAP-HLD-ARCH.yaml",
+      "status": "draft"
+    },
+    {
+      "id": "GAP-PRD-STORIES",
+      "version": "1.0",
+      "kind": "gap",
+      "unit": "Story ids (pattern to be added to smd-config id_patterns; user_story is US-<MOD>-NN today)",
+      "pair": "PRD→Stories",
+      "stage": 4,
+      "gate": 4,
+      "threshold": 85,
+      "components": {
+        "coverage": 40,
+        "orphans": 15,
+        "consistency": 30,
+        "findings": 15
+      },
+      "findings_penalty": {
+        "Critical": 10,
+        "High": 5,
+        "Medium": 2,
+        "Low": 0.5
+      },
+      "knockouts": [
+        {
+          "rule": "coverage < 100",
+          "reason": "Gate 4 criterion: Stories ↔ PRD coverage = 100 %"
+        },
+        {
+          "rule": "open_critical_findings > 0",
+          "reason": "Critical gap open"
+        }
+      ],
+      "description": null,
+      "rules": [
+        {
+          "id": "GPS-R01",
+          "criterion": "Story acceptance criteria realise the PRD acceptance in full",
+          "weight": 35,
+          "critical": false
+        },
+        {
+          "id": "GPS-R02",
+          "criterion": "Every Approved POC HLD function is built by at least one story",
+          "weight": 25,
+          "critical": false
+        },
+        {
+          "id": "GPS-R03",
+          "criterion": "NFR acceptance carried into stories or dedicated NFR stories",
+          "weight": 20,
+          "critical": false
+        },
+        {
+          "id": "GPS-R04",
+          "criterion": "Story dependencies and order consistent with the PRD epics",
+          "weight": 20,
+          "critical": false
+        }
+      ],
+      "weights_total": 100,
+      "path": "smd/rubrics/GAP-PRD-STORIES.yaml",
+      "status": "draft"
+    },
+    {
       "id": "GAP-UX-BRD",
       "version": "1.0",
       "kind": "gap",
@@ -12881,6 +13253,73 @@
       ],
       "weights_total": 100,
       "path": "smd/rubrics/GAP-UX-BRD.yaml"
+    },
+    {
+      "id": "RUB-ARCH",
+      "version": "1.0",
+      "kind": "set",
+      "unit": "_bmad-output/planning-artifacts/ architecture document (refines the HLD for build)",
+      "pair": null,
+      "stage": 4,
+      "gate": 4,
+      "threshold": 75,
+      "components": null,
+      "findings_penalty": null,
+      "knockouts": [],
+      "description": "Quality of the build architecture that refines HLD Part01–Part03 into concrete, buildable decisions.",
+      "rules": [
+        {
+          "id": "ARC-R01",
+          "criterion": "Consistent with HLD Part01, Part01a, Part02 and Part03; every deviation recorded as a new ADR that supersedes the old one",
+          "weight": 20,
+          "critical": true
+        },
+        {
+          "id": "ARC-R02",
+          "criterion": "Concrete technology stack and versions per Part01 §11 and ADR-002 (runtime, database, identity provider, broker, frontend), each choice justified",
+          "weight": 15,
+          "critical": false
+        },
+        {
+          "id": "ARC-R03",
+          "criterion": "Source tree, services and frontends match the microservice list (Part01 §5.3), with database per service and the key-reference policy (D-201)",
+          "weight": 15,
+          "critical": false
+        },
+        {
+          "id": "ARC-R04",
+          "criterion": "Implementation patterns: API conventions, RFC 9457 errors, events with outbox (ADR-006), idempotency, optimistic locking, pagination per Part02 anchor §6",
+          "weight": 15,
+          "critical": false
+        },
+        {
+          "id": "ARC-R05",
+          "criterion": "Security implementation: token handling (ADR-003/004), gateway and WAF (ADR-005), data-scope enforcement (UM0060), secrets, log masking, audit",
+          "weight": 15,
+          "critical": true
+        },
+        {
+          "id": "ARC-R06",
+          "criterion": "Testing, CI/CD, environments and observability aligned to PMS-STD-09, STD-10 and STD-06",
+          "weight": 10,
+          "critical": false
+        },
+        {
+          "id": "ARC-R07",
+          "criterion": "Standards PMS-STD-01..12 referenced; their open items (OI-STD-…) owned with a due point",
+          "weight": 5,
+          "critical": false
+        },
+        {
+          "id": "ARC-R08",
+          "criterion": "Document control and wording per PR-03",
+          "weight": 5,
+          "critical": false
+        }
+      ],
+      "weights_total": 100,
+      "path": "smd/rubrics/RUB-ARCH.yaml",
+      "status": "draft"
     },
     {
       "id": "RUB-BRD",
@@ -12966,6 +13405,61 @@
       "path": "smd/rubrics/RUB-BRD.yaml"
     },
     {
+      "id": "RUB-BRIEF",
+      "version": "1.0",
+      "kind": "set",
+      "unit": "_bmad-output/planning-artifacts/ product brief",
+      "pair": null,
+      "stage": 4,
+      "gate": 4,
+      "threshold": 75,
+      "components": null,
+      "findings_penalty": null,
+      "knockouts": [],
+      "description": "Quality of the product brief that opens Agile Planning, judged against the approved BRD set and UX v1.1.",
+      "rules": [
+        {
+          "id": "BRF-R01",
+          "criterion": "Problem, business objectives and success measures agree with the BRD anchor §3 (objectives and measures of success)",
+          "weight": 25,
+          "critical": true
+        },
+        {
+          "id": "BRF-R02",
+          "criterion": "Scope: POC modules (EIMS, AMS, LMS, SMS, SUP), in scope, Phase 2 / future and out of scope match BRD §3.3 and module §3.2 / §17.1",
+          "weight": 20,
+          "critical": true
+        },
+        {
+          "id": "BRF-R03",
+          "criterion": "Users, roles (Employee, Manager, Admin) and the key journeys agree with BRD §4 and the UX journey index",
+          "weight": 15,
+          "critical": false
+        },
+        {
+          "id": "BRF-R04",
+          "criterion": "Constraints, assumptions, dependencies and risks stated, with decision references (target go-live, hosting, identity provider, standards)",
+          "weight": 15,
+          "critical": false
+        },
+        {
+          "id": "BRF-R05",
+          "criterion": "Decision-ready and disciplined: concise, no new requirement without a BRD source or decision, open questions owned",
+          "weight": 15,
+          "critical": false
+        },
+        {
+          "id": "BRF-R06",
+          "criterion": "Document control (Document ID, revision history, review and approval) and wording per PR-03",
+          "weight": 10,
+          "critical": false
+        }
+      ],
+      "weights_total": 100,
+      "path": "smd/rubrics/RUB-BRIEF.yaml",
+      "status": "draft"
+    },
+    {
       "id": "RUB-HLD",
       "version": "1.0",
       "kind": "set",
@@ -13047,6 +13541,140 @@
       ],
       "weights_total": 100,
       "path": "smd/rubrics/RUB-HLD.yaml"
+    },
+    {
+      "id": "RUB-PRD",
+      "version": "1.0",
+      "kind": "set",
+      "unit": "_bmad-output/planning-artifacts/ PRD (and its shards)",
+      "pair": null,
+      "stage": 4,
+      "gate": 4,
+      "threshold": 75,
+      "components": null,
+      "findings_penalty": null,
+      "knockouts": [],
+      "description": "Quality of the product requirements document that turns the BRD set into epics for delivery.",
+      "rules": [
+        {
+          "id": "PRD-R01",
+          "criterion": "Every PRD requirement has a unique, stable id and cites its BRD source ids (FR / BR / VR / NFR) or a decision",
+          "weight": 15,
+          "critical": true
+        },
+        {
+          "id": "PRD-R02",
+          "criterion": "Functional requirements complete and testable per module, SUP included, with acceptance criteria",
+          "weight": 20,
+          "critical": true
+        },
+        {
+          "id": "PRD-R03",
+          "criterion": "NFRs measurable and mapped to BRD NFR ids and the HLD targets (Part01 §14.1, §16.3)",
+          "weight": 15,
+          "critical": false
+        },
+        {
+          "id": "PRD-R04",
+          "criterion": "Epic structure: epics per module or capability with clear boundaries, sequencing and dependencies (INT-01..INT-11, JOB-CMN-01, cross-module flows XF-01..)",
+          "weight": 15,
+          "critical": false
+        },
+        {
+          "id": "PRD-R05",
+          "criterion": "Scope discipline: POC vs Phase 2 marked per requirement; out of scope stated; no requirement without a source",
+          "weight": 10,
+          "critical": false
+        },
+        {
+          "id": "PRD-R06",
+          "criterion": "Users, roles, data scope and approval chain consistent with BRD §4 and the HLD data-scope rules (UM0060), including the Admin exception of D-214",
+          "weight": 10,
+          "critical": false
+        },
+        {
+          "id": "PRD-R07",
+          "criterion": "Open questions owned with a decision reference or due point",
+          "weight": 5,
+          "critical": false
+        },
+        {
+          "id": "PRD-R08",
+          "criterion": "Document control and wording per PR-03; shards consistent with the whole",
+          "weight": 10,
+          "critical": false
+        }
+      ],
+      "weights_total": 100,
+      "path": "smd/rubrics/RUB-PRD.yaml",
+      "status": "draft"
+    },
+    {
+      "id": "RUB-STORY",
+      "version": "1.0",
+      "kind": "set",
+      "unit": "_bmad-output/planning-artifacts/ epics and _bmad-output/implementation-artifacts/<module>/ story files",
+      "pair": null,
+      "stage": 4,
+      "gate": 4,
+      "threshold": 75,
+      "components": null,
+      "findings_penalty": null,
+      "knockouts": [],
+      "description": "Quality of the epics and stories that Build will implement.",
+      "rules": [
+        {
+          "id": "STY-R01",
+          "criterion": "Each story has a unique id, epic, module, a user-story statement, and traces to PRD requirement ids and HLD function ids (<MOD>0010 …)",
+          "weight": 15,
+          "critical": true
+        },
+        {
+          "id": "STY-R02",
+          "criterion": "Acceptance criteria in Given / When / Then, testable, covering negative, edge and concurrency cases from the HLD scenarios (<MOD>00nn-Snn)",
+          "weight": 20,
+          "critical": true
+        },
+        {
+          "id": "STY-R03",
+          "criterion": "Small and independent (INVEST): fits one sprint, dependencies explicit",
+          "weight": 15,
+          "critical": false
+        },
+        {
+          "id": "STY-R04",
+          "criterion": "Technical context: API ids, entities, error codes, events and contracts referenced, so the story can be built without re-reading the HLD",
+          "weight": 15,
+          "critical": false
+        },
+        {
+          "id": "STY-R05",
+          "criterion": "Sequencing: platform and SUP foundations, contracts and cross-module flows ordered sensibly; epic order follows the PRD",
+          "weight": 10,
+          "critical": false
+        },
+        {
+          "id": "STY-R06",
+          "criterion": "Security and data scope, audit and NFR acceptance stated in each story where they apply",
+          "weight": 10,
+          "critical": false
+        },
+        {
+          "id": "STY-R07",
+          "criterion": "SMD status block (CONVENTIONS §6) and definition of done present in every story",
+          "weight": 10,
+          "critical": false
+        },
+        {
+          "id": "STY-R08",
+          "criterion": "Wording per PR-03; no real personal data or payroll figures in examples",
+          "weight": 5,
+          "critical": false
+        }
+      ],
+      "weights_total": 100,
+      "path": "smd/rubrics/RUB-STORY.yaml",
+      "status": "draft"
     },
     {
       "id": "RUB-TEMPLATE",
@@ -13189,6 +13817,67 @@
       ],
       "weights_total": 100,
       "path": "smd/rubrics/RUB-UX.yaml"
+    },
+    {
+      "id": "RUB-UXSPEC",
+      "version": "1.0",
+      "kind": "set",
+      "unit": "_bmad-output/planning-artifacts/ UX specification",
+      "pair": null,
+      "stage": 4,
+      "gate": 4,
+      "threshold": 75,
+      "components": null,
+      "findings_penalty": null,
+      "knockouts": [],
+      "description": "Quality of the build-ready UX specification derived from the approved UX set v1.1.",
+      "rules": [
+        {
+          "id": "UXS-R01",
+          "criterion": "Every screen (SCR-SH-00 … SCR-SMS-02) and journey (UJ-…) is covered; any new or changed screen is justified by a decision",
+          "weight": 20,
+          "critical": true
+        },
+        {
+          "id": "UXS-R02",
+          "criterion": "Shared components and patterns (shell, tables, dialogs, badges, filters, bulk bar) specified once and reused consistently",
+          "weight": 15,
+          "critical": false
+        },
+        {
+          "id": "UXS-R03",
+          "criterion": "States and messages on every screen: empty, loading, validation, system error with reference, no access, session expired, item changed meanwhile",
+          "weight": 15,
+          "critical": false
+        },
+        {
+          "id": "UXS-R04",
+          "criterion": "Interaction rules: bulk approve, reject with remarks, confirmations, withdraw / discard, concurrency and refusal messages",
+          "weight": 10,
+          "critical": false
+        },
+        {
+          "id": "UXS-R05",
+          "criterion": "Accessibility to WCAG 2.1 AA (NFR-04) and the 1366 px desktop layout: labels, focus order, keyboard use, status not by colour alone",
+          "weight": 15,
+          "critical": false
+        },
+        {
+          "id": "UXS-R06",
+          "criterion": "Consistent with the UX summaries v1.1 and the BRD (fields, labels, data sources, roles); every difference listed with its reason",
+          "weight": 15,
+          "critical": false
+        },
+        {
+          "id": "UXS-R07",
+          "criterion": "Document control and wording per PR-03",
+          "weight": 10,
+          "critical": false
+        }
+      ],
+      "weights_total": 100,
+      "path": "smd/rubrics/RUB-UXSPEC.yaml",
+      "status": "draft"
     }
   ],
   "quality_scores": [
@@ -13395,7 +14084,7 @@
         "QF-006",
         "QF-007"
       ],
-      "confirmed_by": null,
+      "confirmed_by": "Rajesh Verma, 2026-12-13",
       "stale": false,
       "previous": null,
       "history": [],
@@ -13733,8 +14422,8 @@
         "QF-010",
         "QF-011"
       ],
-      "confirmed_by": null,
-      "stale": false,
+      "confirmed_by": "Rajesh Verma, 2026-12-13",
+      "stale": true,
       "previous": null,
       "history": [],
       "date": "2026-12-13"
@@ -13930,8 +14619,8 @@
         "QF-025",
         "QF-026"
       ],
-      "confirmed_by": null,
-      "stale": false,
+      "confirmed_by": "Rajesh Verma, 2026-12-13",
+      "stale": true,
       "previous": null,
       "history": [],
       "date": "2026-12-13"
@@ -14193,8 +14882,8 @@
         "QF-058",
         "QF-059"
       ],
-      "confirmed_by": null,
-      "stale": false,
+      "confirmed_by": "Rajesh Verma, 2026-12-13",
+      "stale": true,
       "previous": null,
       "history": [],
       "date": "2026-12-13"
@@ -14438,8 +15127,8 @@
         "QF-073",
         "QF-074"
       ],
-      "confirmed_by": null,
-      "stale": false,
+      "confirmed_by": "Rajesh Verma, 2026-12-13",
+      "stale": true,
       "previous": null,
       "history": [],
       "date": "2026-12-13",
@@ -15358,8 +16047,8 @@
         "QF-082",
         "QF-083"
       ],
-      "confirmed_by": null,
-      "stale": false,
+      "confirmed_by": "Rajesh Verma, 2026-12-13",
+      "stale": true,
       "previous": null,
       "history": [],
       "date": "2026-12-13",
