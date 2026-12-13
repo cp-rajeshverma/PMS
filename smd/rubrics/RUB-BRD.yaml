@@ -1,0 +1,52 @@
+smd-rubric:
+  id: RUB-BRD
+  version: "1.0"
+  kind: set
+  applies_to: [BRD]
+  unit: "docs/02-brd/PMS-BRD.md (anchor), PMS-BRD-M1-EIMS, PMS-BRD-M2-AMS, PMS-BRD-M3-LMS, PMS-BRD-M4-SMS, PMS-BRD-M5-SUP"
+  stage: 2
+  pass_threshold: 75
+  description: Quality of the BRD set (anchor + four module documents + SUP).
+  rules:
+    - id: BRD-R01
+      criterion: "Stable, unique IDs: FR-<MOD>-NNN for requirements, BR / VR for business and validation rules, NFR for non-functional requirements"
+      weight: 10
+      critical: true
+      anchors: { 0: "Requirements without IDs", 2: "IDs present, duplicates or gaps in numbering", 4: "Every requirement and rule has a unique ID" }
+    - id: BRD-R02
+      criterion: "Scope stated per module: in scope, out of scope, assumptions, constraints, dependencies (module §3.2 and §14)"
+      weight: 10
+      anchors: { 0: "No scope sections", 2: "In-scope only", 4: "All elements explicit in every module" }
+    - id: BRD-R03
+      criterion: "Functional coverage: every screen and journey has functional requirements (module §5 and §7); anchor end-to-end process and cross-module hand-overs (§3.3) complete"
+      weight: 15
+      critical: true
+      anchors: { 0: "Screens or a module without requirements", 2: "All screens covered, cross-module hand-overs thin", 4: "Every screen, journey and hand-over covered" }
+    - id: BRD-R04
+      criterion: "Business and validation rules (§8) precise and testable, including edge cases (date-range boundaries, overlapping requests, deactivated employees, corrections after rejection, salary record generation)"
+      weight: 20
+      anchors: { 0: "Rules vague or missing", 2: "Main rules precise, edge cases missing", 4: "All rules precise with edge cases and examples" }
+    - id: BRD-R05
+      criterion: "Users and access: users of the module, role × screen access matrix (§4.2), approval chains"
+      weight: 10
+      anchors: { 0: "Not defined", 2: "Roles listed, access unclear", 4: "Complete matrix and approval chains" }
+    - id: BRD-R06
+      criterion: "Status lifecycles (§6) and data requirements (§9: entities, fields, validations, retention)"
+      weight: 10
+      anchors: { 0: "Absent", 2: "Lifecycles or data only", 4: "Both complete for every module" }
+    - id: BRD-R07
+      criterion: "NFRs measurable, with NFR ids and volumetrics (anchor system-wide NFRs, module §13)"
+      weight: 10
+      anchors: { 0: "None", 2: "Listed but not measurable", 4: "All measurable and ID'd" }
+    - id: BRD-R08
+      criterion: "Notifications, scheduled jobs and integrations stated (§10, §11)"
+      weight: 5
+      anchors: { 0: "Silent", 2: "Partly", 4: "Complete for every module" }
+    - id: BRD-R09
+      criterion: "Traceability matrix (§15) complete; open items (§16) closed or owned with a decision reference"
+      weight: 5
+      anchors: { 0: "No matrix, open items unowned", 2: "Partial", 4: "Complete matrix; every open item closed or owned" }
+    - id: BRD-R10
+      criterion: "Template conformance and document control (Document ID, revision history, review and approval, authorship per PR-03)"
+      weight: 5
+      anchors: { 0: "Template not followed", 2: "Partly", 4: "Fully conforms" }

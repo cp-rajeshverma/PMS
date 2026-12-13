@@ -1,0 +1,44 @@
+smd-rubric:
+  id: GAP-BRD-HLD
+  version: "1.0"
+  kind: gap
+  pair: { source: BRD, target: HLD }
+  stage: 3
+  gate: 3                                              # part of the "ready for Agile Planning" check
+  pass_threshold: 85
+  scope:
+    source_ids: ["FR-<MOD>-NNN", "BR-<MOD>-NN", "VR-<MOD>-NN", "NFR-NN"]
+    target_ids: ["<MOD>0010 function ids", "API-<MOD>-nn", "JOB-<MOD>-nn"]
+    declared_trace: "HLD Part02 anchor §9 requirement coverage, and each function's 'Requirement traceability' section"
+    orphan_rule: "A system function or API is an orphan when it traces to no FR / BR / VR / NFR and is not a shell (SH) or platform function the HLD marks as cross-cutting"
+  components: { coverage: 40, orphans: 15, consistency: 30, findings: 15 }
+  findings_penalty: { Critical: 10, High: 5, Medium: 2, Low: 0.5 }
+  knockouts:
+    - { rule: "coverage < 95", reason: "BRD requirements without a design home" }
+    - { rule: "nfr_coverage < 100", reason: "Every NFR needs a design approach before Agile Planning" }
+    - { rule: "open_critical_findings > 0", reason: "Critical gap open" }
+  coverage_definition:
+    covered: "A system function, entity or NFR approach clearly realises the requirement, and it is Designed"
+    partial: "Allocated to a function, but the design does not address all of it"
+    missing: "No design element for the requirement"
+  rules:
+    - id: GBH-R01
+      criterion: Every BRD data requirement (§9) is represented in the Part03 entities with matching fields and validations
+      weight: 25
+      anchors: { 0: "Many missing", 2: "Entities present, fields missing", 4: "All represented" }
+    - id: GBH-R02
+      criterion: "Every BR and VR is enforced in a named function (validation & error handling section) or job"
+      weight: 25
+      anchors: { 0: "Not allocated", 2: "Main rules only", 4: "Every rule allocated" }
+    - id: GBH-R03
+      criterion: Every NFR has a design approach with a measurable target
+      weight: 20
+      anchors: { 0: "None", 2: "Approaches without targets", 4: "All with measurable targets" }
+    - id: GBH-R04
+      criterion: "Status lifecycles in the BRD (§6) match the technical handling in the HLD (status lifecycle per module, §3.1.4)"
+      weight: 15
+      anchors: { 0: "Conflicting", 2: "Partly aligned", 4: "Identical states and transitions" }
+    - id: GBH-R05
+      criterion: "Roles, data scope and integrations in the BRD (§4, §11) match the HLD security design and INT inventory"
+      weight: 15
+      anchors: { 0: "Conflicting or missing", 2: "Partly mapped", 4: "Fully mapped" }

@@ -1,0 +1,52 @@
+smd-rubric:
+  id: RUB-HLD
+  version: "1.0"
+  kind: set
+  applies_to: [HLD]
+  unit: "docs/03-hld/PMS-HLD-Part01*, Part01a, Part02 (anchor, M1-EIMS … M4-SMS, M5-SUP), Part03 (anchor, M1-EIMS … M4-SMS, M5-SUP)"
+  stage: 3
+  pass_threshold: 75
+  description: Quality of the HLD set. The 12 standards in docs/04-standards are not scored here (see RUB-STD, to be written).
+  rules:
+    - id: HLD-R01
+      criterion: "Architecture and design (Part01): building blocks, domains and micro-applications, integration landscape and technology stack are clear, consistent and technology-neutral where the principles require it"
+      weight: 15
+      critical: true
+      anchors: { 0: "No coherent architecture view", 2: "Overview present, gaps or contradictions", 4: "Complete, consistent and traceable to decisions" }
+    - id: HLD-R02
+      criterion: "Function design (Part02): every system function (<MOD>0010 …) is in the function index, Approved, and has the full per-function chapter (purpose, actor & scope, traceability, navigation, solution approach, scenarios)"
+      weight: 15
+      anchors: { 0: "Functions missing or chapters thin", 2: "All functions listed, several chapters incomplete", 4: "Every function complete and Approved" }
+    - id: HLD-R03
+      criterion: "Data model (Part03): entities per module with keys, ownership and relationships; database per service; key-reference policy (no foreign keys, D-201) applied consistently"
+      weight: 15
+      anchors: { 0: "Absent", 2: "Entities only, ownership or keys unclear", 4: "Complete and consistent with the policy" }
+    - id: HLD-R04
+      criterion: "APIs and integration: API ids, common API / event / error conventions (Part02 anchor), INT and JOB inventories"
+      weight: 10
+      anchors: { 0: "Absent", 2: "API list only", 4: "Ids, conventions and inventories complete" }
+    - id: HLD-R05
+      criterion: "Every NFR id has a design approach with a measurable target (Part01 quality attributes, Part02 cross-module NFR summary)"
+      weight: 10
+      anchors: { 0: "NFRs not addressed", 2: "Some NFRs, few targets", 4: "Every NFR mapped with a target" }
+    - id: HLD-R06
+      criterion: "Security and privacy: identity, roles and data scope, sensitive data handling, audit (Part01 §9 and each function's security & data privacy section)"
+      weight: 15
+      critical: true
+      anchors: { 0: "Not addressed", 2: "Authentication only", 4: "Identity, data scope, data protection and audit designed throughout" }
+    - id: HLD-R07
+      criterion: "Decisions: ADR register (Part01a §5) with alternatives and rationale; principles and patterns catalogue applied"
+      weight: 5
+      anchors: { 0: "None", 2: "Decisions without alternatives", 4: "ADRs with alternatives; catalogue applied" }
+    - id: HLD-R08
+      criterion: "Operability: environments, deployment, observability (Part01 §10), backup and recovery"
+      weight: 5
+      anchors: { 0: "Absent", 2: "Partial", 4: "Complete for POC scale" }
+    - id: HLD-R09
+      criterion: Open items closed or owned with a decision reference; risks stated
+      weight: 5
+      anchors: { 0: "Open items unowned", 2: "Partly owned", 4: "All closed or owned" }
+    - id: HLD-R10
+      criterion: "Document control and conformance: Document IDs, revision history, status values, text-version table under every diagram"
+      weight: 5
+      anchors: { 0: "Template not followed", 2: "Partly", 4: "Fully conforms" }

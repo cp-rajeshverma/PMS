@@ -1,0 +1,38 @@
+smd-rubric:
+  id: GAP-UX-BRD
+  version: "1.0"
+  kind: gap
+  pair: { source: UX, target: BRD }
+  stage: 2
+  gate: 2
+  pass_threshold: 85
+  scope:
+    source_ids: ["SCR-<MOD>-NN", "UJ-<MOD>-NN"]       # from smd-config.yaml id_patterns: screen, journey
+    target_ids: ["FR-<MOD>-NNN"]                       # functional_req
+    orphan_rule: "An FR is an orphan when it sits under no screen section (module §7.x 'SCR-…') and is not a job, integration, notification or SUP back-end requirement (§10, §11)"
+  components: { coverage: 40, orphans: 15, consistency: 30, findings: 15 }
+  findings_penalty: { Critical: 10, High: 5, Medium: 2, Low: 0.5 }
+  knockouts:
+    - { rule: "coverage < 95", reason: "Screens or journeys without requirements" }
+    - { rule: "open_critical_findings > 0", reason: "Critical gap open" }
+  coverage_definition:
+    covered: "The screen has a BRD §7 section whose FRs specify its behaviour; the journey appears in BRD §5 with its screens"
+    partial: "Requirements exist but miss fields, rules, actions or states shown in the UX summary"
+    missing: "No requirement for the screen or journey"
+  rules:                                               # consistency rules (K)
+    - id: GUB-R01
+      criterion: "Fields agree: UX summary §4 fields (required, format, data source) match the BRD data requirements (§9)"
+      weight: 30
+      anchors: { 0: "Frequent mismatches", 2: "Some mismatches on key screens", 4: "No mismatches" }
+    - id: GUB-R02
+      criterion: Validations shown in the UX summaries match the BRD business and validation rules (§8), by rule reference
+      weight: 25
+      anchors: { 0: "Contradictions", 2: "Gaps but no contradictions", 4: "Fully aligned" }
+    - id: GUB-R03
+      criterion: "Actions and statuses agree with the BRD status lifecycles (§6), including rejection and correction"
+      weight: 25
+      anchors: { 0: "Different workflows", 2: "Same flow, names or transitions differ", 4: "Identical" }
+    - id: GUB-R04
+      criterion: Roles per screen match the BRD role × screen access matrix (§4.2)
+      weight: 20
+      anchors: { 0: "Conflicting", 2: "Partly specified", 4: "Fully aligned" }

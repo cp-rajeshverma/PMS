@@ -1,0 +1,45 @@
+smd-rubric:
+  id: RUB-UX
+  version: "1.0"
+  kind: set
+  applies_to: [UXJourneyIndex, UXSummary, Mockup]
+  unit: "docs/01-ux/ux-journey-index.md, docs/01-ux/ux-summary/*.md, docs/01-ux/mockups/html/*.html"
+  stage: 1
+  pass_threshold: 75
+  input_mode: text            # UX summaries and HTML mockups are read as text; PNG screenshots may be viewed for a visual check
+  description: Quality and completeness of the UX journeys, screen summaries and mockups (Shell, EIMS, AMS, LMS, SMS).
+  rules:
+    - id: UX-R01
+      criterion: "Core screens exist for the shell and every module (SCR-SH, SCR-EIMS, SCR-AMS, SCR-LMS, SCR-SMS), and the UJ journeys cover each role's tasks"
+      weight: 20
+      critical: true
+      anchors: { 0: "A module or a role's main task has no screen", 2: "All modules present, several role tasks without a journey", 4: "Every role task has a journey and its screens" }
+    - id: UX-R02
+      criterion: "Every screen has an SCR id, a UX summary and a mockup; every journey has a UJ id and lists its screens"
+      weight: 15
+      critical: true
+      anchors: { 0: "IDs or summaries missing for many screens", 2: "A few screens lack a summary or mockup", 4: "Complete for every screen and journey" }
+    - id: UX-R03
+      criterion: "Field tables complete: type / control, required, validation (with rule reference), data source, editable by"
+      weight: 15
+      anchors: { 0: "No field tables", 2: "Fields listed, validation or data source often missing", 4: "Every field fully specified" }
+    - id: UX-R04
+      criterion: Navigation tables (entry, exit, condition) complete and consistent with the journeys; roles per screen stated
+      weight: 15
+      anchors: { 0: "Navigation missing", 2: "Main paths only, roles unclear", 4: "All paths and roles, consistent with the journey index" }
+    - id: UX-R05
+      criterion: "Actions, messages and states covered (empty, error, validation message, confirmation, rejected / corrected, no permission)"
+      weight: 10
+      anchors: { 0: "Happy path only", 2: "Some states", 4: "All relevant states on every key screen" }
+    - id: UX-R06
+      criterion: "Cross-module touchpoints shown (leave and attendance, attendance and leave into salary, deactivated employees, approvals inbox)"
+      weight: 10
+      anchors: { 0: "None", 2: "Implied only", 4: "Explicit on the screens concerned" }
+    - id: UX-R07
+      criterion: UX summaries and HTML mockups agree (fields, labels, buttons); terminology consistent across screens
+      weight: 10
+      anchors: { 0: "Frequent mismatches", 2: "Some mismatches", 4: "Summary and mockup match on every screen" }
+    - id: UX-R08
+      criterion: Accessibility basics (labelled fields, contrast, status not shown by colour alone, keyboard use)
+      weight: 5
+      anchors: { 0: "Not considered", 2: "Partly", 4: "Consistently applied" }

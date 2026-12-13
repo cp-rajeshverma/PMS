@@ -1,0 +1,44 @@
+smd-rubric:
+  id: RUB-TEMPLATE
+  version: "1.0"
+  kind: set
+  applies_to: [Template]
+  unit: "templates/** excluding templates/00-prompt/**"
+  stage: 0
+  pass_threshold: 75
+  description: Quality of the frozen document templates (UX, BRD, HLD, standards) that every later document follows.
+  rules:
+    - id: TPL-R01
+      criterion: "Template set is complete for the planned document set: UX journey index and UX summary; BRD anchor, module and SUP; HLD Part01, Part01a, Part02 and Part03 (anchor, module, SUP); standard"
+      weight: 15
+      critical: true
+      anchors: { 0: "Several planned documents have no template", 2: "One or two planned documents have no template", 4: "Every planned document type has a template" }
+    - id: TPL-R02
+      criterion: Each template lists its mandatory sections, with guidance text and a short example per section
+      weight: 15
+      anchors: { 0: "Headings only", 2: "Guidance on some sections", 4: "Every mandatory section has guidance and an example" }
+    - id: TPL-R03
+      criterion: "Document control in every template: Document ID <PRJ>-<DOC>-v<x.y>, version / revision history, review and approval table"
+      weight: 15
+      critical: true
+      anchors: { 0: "No document control", 2: "Version history only", 4: "Document ID, revision history and review-approval table in every template" }
+    - id: TPL-R04
+      criterion: "ID conventions defined and used consistently (SCR, UJ, FR, BR, VR, NFR, function ids <MOD>0010, API, JOB, INT, OI)"
+      weight: 15
+      anchors: { 0: "No ID guidance", 2: "Some ID types defined, inconsistently", 4: "All ID types defined with examples and used the same way in every template" }
+    - id: TPL-R05
+      criterion: "Traceability built in (BRD traceability matrix, per-function requirement traceability, Part02 anchor requirement coverage)"
+      weight: 15
+      anchors: { 0: "No traceability sections", 2: "Free-text references only", 4: "Structured traceability sections at every layer" }
+    - id: TPL-R06
+      criterion: Prompts for NFRs, security and data privacy, audit and notifications where relevant
+      weight: 10
+      anchors: { 0: "Not prompted", 2: "NFRs only", 4: "NFR, security, privacy and audit prompts wherever they apply" }
+    - id: TPL-R07
+      criterion: "Consistency across templates: anchor + module + SUP pattern, status values (Draft, In review, Approved, Deferred, Moved, Removed), text-version table for every diagram"
+      weight: 10
+      anchors: { 0: "Each template differs", 2: "Mostly consistent", 4: "Fully consistent" }
+    - id: TPL-R08
+      criterion: Technology-neutral and usable (no stack lock-in in design templates, clear placeholders, quick to fill)
+      weight: 5
+      anchors: { 0: "Stack-specific or confusing", 2: "Usable with effort", 4: "Neutral, clear and quick to fill" }

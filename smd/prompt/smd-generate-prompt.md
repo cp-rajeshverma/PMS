@@ -2,6 +2,8 @@
 
 > **How to use:** Run this once in an agent session that has access to the PMS repository (`D:\POC\PMS`). The prompt files live in `D:\POC\PMS\smd\prompt\`. Point the agent to `smd/prompt/smd-generate-prompt.md`, which uses `smd/prompt/smd-conventions.md`. For routine refreshes afterwards, use `smd-update-prompt.md`.
 > The heavier, full-stack option (SDLC-Pipe v2) is kept separately as the phase-2 option.
+>
+> **v1.1 (13 Dec 2026):** adds the **Quality Review Score** per document set and stage, and the **Gap Score** per pair of consecutive stages (rubrics in `smd/rubrics/`, internal records in `memory/quality/`): §3, §5, §6, §6b, §7, §8, §9. A dashboard generated with v1.0 is upgraded with the update prompt's `--quality-upgrade` run, not by regenerating. Customer-facing wording follows PR-03: the dashboard never says who or what produced a review.
 
 ---
 
@@ -21,8 +23,9 @@ For any stakeholder, SMD must answer these questions within 10 seconds:
 1. Where is the project now? (current stage, health, % complete)
 2. What has been done, by whom, and when? (stages, steps, artifacts, authors, completion dates)
 3. What is next, and what is blocking it? (upcoming items, gates, open gaps)
-4. Do the artifacts agree with each other? (reviews, gaps between consecutive stages, coverage)
-5. What changed since the last update?
+4. Do the artifacts agree with each other? (reviews, gaps between consecutive stages, coverage, **gap scores**)
+5. How good is each stage's output? (**Quality Review Score** per document set and stage, against a published rubric)
+6. What changed since the last update?
 
 ## 2. Hard constraints
 
@@ -56,7 +59,10 @@ D:\POC\PMS\smd\
  │    ├── smd-generate-prompt.md
  │    ├── smd-update-prompt.md
  │    ├── smd-conventions.md
+ │    ├── smd-quality-review-prompt.md            # v1.1: scores a document set or a pair (run separately)
+ │    ├── execute-prompt-file-smd-quality-review-prompt.md
  │    └── SDLC-Pipe_Master_Prompt.md   # phase-2 dynamic app prompt; NOT used by SMD, ignore it
+ ├── rubrics\                 # v1.1, ALREADY EXISTS: rule catalogues (RUB-*.yaml, GAP-*.yaml, README.md); SMD reads only
  ├── web\                     # GENERATED static output: the only folder to view or attach
  │    ├── PMS_SMD_Dashboard.html   # template + data, single self-contained file
  │    └── .smd-anchor.png          # 1×1 marker used to detect "inside a checkout" (see §2a)
@@ -75,8 +81,9 @@ D:\POC\PMS\smd\
 1. validates `smd-data.json` against the expected shape (required keys present),
 2. escapes `</script` inside the JSON,
 3. creates `smd/web/` if it is missing and writes `smd/web/PMS_SMD_Dashboard.html` (plus `.smd-anchor.png`),
-4. **checks every `path` in the data resolves to an existing file** relative to the repo root, and lists any broken links as warnings, and
-5. prints the file size.
+4. **checks every `path` in the data resolves to an existing file** relative to the repo root, and lists any broken links as warnings,
+5. **re-checks every quality score** in `quality_scores` against its rule scores and rubric (§6b): the rubric's weights sum to 100, every rubric rule is present (scored or `na`), the recomputed score matches the stored one within 0.1, and the band matches. Mismatches are printed as warnings and the **recomputed** value wins, and
+6. prints the file size.
 
 Nothing except generated viewable output goes into `smd/web/`. If more pages are ever added (e.g. a printable `status-report.html`), they also go in `web/` and must also be self-contained.
 
@@ -87,7 +94,8 @@ If Node is unavailable, the agent may do the injection directly. The output must
 1. **Discover.** Scan `D:\POC\PMS` (skip `node_modules`, `.git` internals, build outputs and binaries). Produce a short inventory: top-level folders, artifact-like documents (BRD, mockups, templates, HLD, BMAD `docs/` such as the brief, PRD, architecture, epics and stories), decision logs, agent memory files, agent session logs, code folders, and test folders. Read `git log` for authors and dates, if the folder is a git repo.
 2. **Propose a mapping. STOP and wait for my approval.** Show me:
    - the draft `smd-config.yaml` mapping (repo path glob → stage / step / artifact type),
-   - the list of artifacts detected, with their inferred status, and
+   - the list of artifacts detected, with their inferred status,
+   - which rubric applies to each document set and stage pair, and which ones have no rubric yet, and
    - anything ambiguous.
 3. **Create the conventions.** Write `smd/CONVENTIONS.md` from `smd/prompt/smd-conventions.md`. Do **not** mass-edit existing artifacts to add front-matter unless I ask. List which key artifacts would benefit from it.
 4. **Build the data.** Create `smd-data.json` following the schema in §7 and the source precedence in §6.
@@ -98,7 +106,7 @@ If Node is unavailable, the agent may do the injection directly. The output must
    - Check that every artifact path in the data exists in the repo.
    - Check that the PMS current state matches §5.
    - Report the results.
-8. **Summarize.** Tell me what was created, the data counts, what was inferred versus declared, and the top 5 gaps in the repo's conventions.
+8. **Summarize.** Tell me what was created, the data counts, what was inferred versus declared, which document sets and pairs have no quality review yet, and the top 5 gaps in the repo's conventions.
 
 ## 5. Lifecycle (initial `smd-config.yaml` content)
 
@@ -122,6 +130,33 @@ Intake & Triage → Impact Analysis & CAB → Delta UX → Delta BRD → Delta H
 
 Define these stages in config now. The CR tab shows "No CRs yet" until CR files exist (see Conventions).
 
+**Quality settings (v1.1)** – add to `smd-config.yaml`:
+
+```yaml
+quality:                         # v1.1 – Quality Review Score and Gap Score
+  rubrics_dir: smd/rubrics
+  records_dir: memory/quality    # internal records (PR-03); read, never linked
+  set_threshold_default: 75
+  gap_threshold_default: 85
+  conditional_band: 15
+  stage_sets:                    # rubric → weight in the stage score
+    0: { RUB-TEMPLATE: 1 }
+    1: { RUB-UX: 1 }
+    2: { RUB-BRD: 1 }
+    3: { RUB-HLD: 1 }
+    4: { RUB-BRIEF: 1, RUB-PRD: 2, RUB-UXSPEC: 1, RUB-ARCH: 2, RUB-STORY: 1 }
+  gap_pairs:                     # ordered; gate = stage whose exit gate uses the pair
+    - { pair: UX→BRD,           rubric: GAP-UX-BRD,      gate: 2 }
+    - { pair: BRD→HLD,          rubric: GAP-BRD-HLD,     gate: 3 }
+    - { pair: HLD→Architecture, rubric: GAP-HLD-ARCH,    gate: 4 }
+    - { pair: BRD→PRD,          rubric: GAP-BRD-PRD,     gate: 4 }
+    - { pair: PRD→Stories,      rubric: GAP-PRD-STORIES, gate: 4 }
+    - { pair: Stories→Tests,    rubric: GAP-STORIES-TESTS, gate: 6 }
+  signed_off_before_v1_1: [0, 1, 2, 3]   # scores shown as information; they do not reopen these gates
+```
+
+A set or pair whose rubric file does not exist yet is shown as "No rubric yet", never as a zero score.
+
 **Expected current PMS state:**
 - Stage 0 **Completed** (templates finalized)
 - Stage 1 **Completed** (mockups designed)
@@ -141,6 +176,7 @@ For each field, use the first source available. Record which one was used in `so
 
 Rules:
 - **Agent memory and session logs:** **summarize only** into `activity` entries (date, agent, one-line summary, file path). Never embed raw log text, prompts, secrets, credentials, personal data or salary figures.
+- **Quality review records** (`memory/quality/QR-*.md`, CONVENTIONS §3a) → `quality_scores` entries, their findings into `findings` (with `review: QR-NNN`) and their coverage tables into `coverage`. **SMD never scores anything itself**; it reads, re-checks and displays. Never copy `reviewer_tool` into the data, and never link the record files (they sit under the excluded `memory/` folder).
 - **Decision logs** → `decisions` entries (id, title, date, author, stage, one-to-three-line summary, path).
 - **Code:** derive story / coding-step progress from story files (BMAD story status sections), branches and commits that reference story IDs, and test folders. Do not embed code contents. **Do index every tracked code and artifact file** in `repo_files` (path, folder, type, size, last commit date and author, linked story / artifact IDs taken from commit messages and front-matter), so the page can link to every file. Exclude binaries, `node_modules`, build outputs, `.git` and anything git-ignored. Exclude secrets files (`.env*`, keys) completely, not even their names.
 - Use relative paths from the repo root (e.g. `docs/brd/PMS_BRD.md`).
@@ -154,13 +190,29 @@ Rules:
 - After it, a card "Token readings – whole session (internal view)" lists each session's cumulative readings (latest = session total so far) with tokens by type, effective tokens and the group split.
 - **Sharing with the customer.** Both cards are internal; they are removed manually (all token code sits between `TK-START` / `TK-END` markers) before the dashboard is shared with the customer. Token figures never go into `smd-data.json`, snapshots or the changelog.
 
+## 6b. Quality scoring (v1.1)
+
+The scale, formulas and bands are defined once in `smd/rubrics/README.md`. SMD applies them as follows:
+
+1. **Load rubrics** from `smd/rubrics/*.yaml` into `quality_rubrics` (id, version, kind, unit, pair, stage, gate, threshold, rules with weights and critical flags, components, knockouts).
+2. **Load records** from `memory/quality/`. For each, **recompute** the score from its rule scores and the rubric version it names:
+   - set: `Σ(score ÷ 4 × weight) ÷ Σ weight(non-N/A) × 100`; rules without evidence are excluded and warned about; a critical rule below 2 is a knockout;
+   - gap: C and O recomputed from the coverage table; K from the consistency rules; P from the findings of that pair that are **open now**; then the weighted total and knockouts.
+   - If the stored score differs by more than 0.1, keep the recomputed value and add a `data_quality.warnings` entry.
+3. **Stale:** if any reviewed document's current version / revision (from its document-control table) is newer than the one pinned in the record, set `stale: true`.
+4. **Current score:** per rubric, the latest record is current; earlier ones form its `history` (trend). Scores under a different rubric version are marked, not trended as like-for-like.
+5. **Stage score:** weighted mean of the current, non-stale set scores of the stage (`quality.stage_sets`); the band is the worst of the score's band and any knockout. Gap scores are shown alongside, never blended in.
+6. **Gate criteria:** add the quality criteria of CONVENTIONS §5 to each gate (kind `quality-score` / `gap-score`). A criterion is met only when the band is Pass (or Conditional with conditions in the stage-exit record) **and** `confirmed_by` is set. For the stages in `quality.signed_off_before_v1_1`, show the criteria as "information – gate already signed off" and never change the gate decision.
+7. **Never invent a score.** No record → "Not reviewed"; no rubric → "No rubric yet".
+8. **Wording (PR-03):** labels are "Quality Review Score", "Gap Score", "unconfirmed", "stale". Never "AI", a tool, model or agent name.
+
 ## 7. Data schema (`smd-data.json`)
 
 Keep this shape stable. It is designed so the future SDLC-Pipe app can import it.
 
 ```json
 {
-  "meta": { "smd_version": "1.0", "generated_at": "ISO-8601", "generated_by": "agent/session id",
+  "meta": { "smd_version": "1.1", "generated_at": "ISO-8601", "generated_by": "agent/session id",
             "repo_root": "D:\\POC\\PMS", "repo_commit": "sha|null", "previous_snapshot": "file|null",
             "repo_rel_prefix": "../../", "remote_base_url": "url|null" },
   "app": { "code": "PMS", "name": "Payroll Management System", "modules": ["EIMS","AMS","LMS","SMS"],
@@ -173,27 +225,45 @@ Keep this shape stable. It is designed so the future SDLC-Pipe app can import it
           "seq": 0, "id": "", "name": "", "driven_by": "Manual|BMAD", "status": "",
           "owner": "", "planned_start": "", "planned_end": "", "actual_start": "", "actual_end": "",
           "percent": 0, "source": "",
-          "gate": { "criteria": [ { "text": "", "met": true, "evidence": "path|null" } ],
+          "gate": { "criteria": [ { "text": "", "met": true, "evidence": "path|QR-NNN|null", "kind": "manual|quality-score|gap-score" } ],
                     "decision": "Pending|Passed|Passed-with-conditions|Failed", "decided_by": "", "date": "" },
           "steps": [ { "id": "", "name": "", "agent": "Analyst|PM|UX|Architect|PO|SM|Dev|QA|null",
                        "status": "", "date": "", "artifact": "code|null" } ],
-          "milestones": [ { "id": "", "name": "", "planned": "", "actual": "", "status": "" } ]
+          "milestones": [ { "id": "", "name": "", "planned": "", "actual": "", "status": "" } ],
+          "quality": { "score": 0, "band": "Pass|Conditional|Fail|Not reviewed", "knockouts": [], "set_scores": ["QR-003"],
+                       "gap_scores": ["QR-005"], "stale": false, "confirmed": false, "information_only": true }
       } ]
   } ],
   "artifacts": [ { "code": "PMS-BRD-001", "name": "", "type": "", "pipeline": "", "stage": 2, "step": "",
                    "module": "ALL|EIMS|AMS|LMS|SMS", "author": "", "reviewers": [], "version": "",
                    "status": "Planned|Draft|In Review|Rework|Approved|Superseded",
                    "planned": "", "completed": "", "last_updated": "", "path": "", "summary": "",
-                   "depends_on": [], "source": "" } ],
+                   "depends_on": [], "source": "", "quality_score": "QR-NNN|null" } ],
   "stories": [ { "id": "", "epic": "", "module": "", "title": "", "status": "",
                  "steps": { "drafted": "", "approved": "", "branch": "", "implemented": "", "unit_tests": "",
                             "dod": "", "code_review": "", "qa_review": "", "merged_ci": "", "done": "" } } ],
-  "reviews":  [ { "id": "", "type": "peer|stage-exit|gap", "artifacts": [], "reviewers": [], "date": "", "verdict": "", "path": "" } ],
+  "reviews":  [ { "id": "", "type": "peer|stage-exit|gap|quality-review|quality-gap", "artifacts": [], "reviewers": [], "date": "", "verdict": "", "path": "" } ],
   "findings": [ { "id": "", "review": "", "source": "", "target": "", "category": "", "severity": "Critical|High|Medium|Low",
                   "status": "Open|In-progress|Resolved|Accepted-risk|Deferred-to-CR", "owner": "", "due": "", "summary": "" } ],
-  "coverage": [ { "from": "Mockups", "to": "BRD", "total": 0, "covered": 0, "partial": 0, "missing": 0, "orphans": [], "source": "" } ],
+  "coverage": [ { "from": "Mockups", "to": "BRD", "total": 0, "covered": 0, "partial": 0, "missing": 0, "orphans": [], "source": "",
+                  "review": "QR-NNN|null", "declared": 0, "inferred": 0,
+                  "by_module": { "EIMS": { "total": 0, "covered": 0, "partial": 0, "missing": 0 } } } ],
+  "quality_rubrics": [ { "id": "RUB-BRD", "version": "1.0", "kind": "set|gap", "unit": "", "pair": "UX→BRD|null",
+                         "stage": 2, "gate": 2, "threshold": 75, "components": { "coverage": 40, "orphans": 15, "consistency": 30, "findings": 15 },
+                         "rules": [ { "id": "BRD-R01", "criterion": "", "weight": 10, "critical": true } ], "path": "smd/rubrics/RUB-BRD.yaml" } ],
+  "quality_scores": [ { "id": "QR-003", "kind": "set|gap", "rubric": "RUB-BRD", "rubric_version": "1.0", "stage": 2, "gate": 2, "pair": "UX→BRD|null",
+                        "documents": [ { "code": "PMS-BRD-M3-LMS", "version": "1.0", "revision": "0.7", "path": "" } ],
+                        "runs": [78.0, 76.5], "variance": "low|high|null",
+                        "score": 76.5, "stored_score": 76.5, "band": "Pass|Conditional|Fail", "knockouts": [],
+                        "components": { "coverage": 0, "orphans": 0, "consistency": 0, "findings": 0 },
+                        "by_module": { "EIMS": 0, "AMS": 0, "LMS": 0, "SMS": 0, "SUP": 0 },
+                        "rules": [ { "id": "", "score": 0, "na": false, "weight": 0, "contribution": 0, "lost": 0,
+                                     "evidence": "", "rationale": "", "confidence": "High|Medium|Low" } ],
+                        "findings": ["QF-001"], "confirmed_by": "name, date|null", "stale": false,
+                        "previous": "QR-NNN|null", "history": [ { "id": "QR-001", "date": "", "score": 64.0, "rubric_version": "1.0" } ],
+                        "date": "" } ],
   "decisions": [ { "id": "", "title": "", "date": "", "author": "", "stage": 0, "summary": "", "path": "" } ],
-  "activity":  [ { "date": "", "actor": "", "kind": "human|agent", "type": "commit|session|review|decision|status-change",
+  "activity":  [ { "date": "", "actor": "", "kind": "human|agent", "type": "commit|session|review|quality-review|decision|status-change",
                    "summary": "", "ref": "" } ],
   "change_requests": [ { "id": "", "title": "", "requester": "", "modules": [], "type": "", "priority": "",
                          "status": "", "pipeline": "", "path": "" } ],
@@ -201,7 +271,7 @@ Keep this shape stable. It is designed so the future SDLC-Pipe app can import it
   "repo_files": [ { "path": "services/lms/src/leave.controller.js", "folder": "services/lms/src", "kind": "code|test|config|artifact|doc|log|memory",
                     "ext": ".js", "size": 0, "last_updated": "", "last_author": "", "links": ["STORY-LMS-03"] } ],
   "changes_since_last": [ { "entity": "", "id": "", "change": "", "from": "", "to": "" } ],
-  "data_quality": { "artifacts_declared": 0, "artifacts_inferred": 0, "warnings": [] }
+  "data_quality": { "artifacts_declared": 0, "artifacts_inferred": 0, "scores_recomputed": 0, "scores_mismatched": 0, "warnings": [] }
 }
 ```
 
@@ -209,23 +279,29 @@ Keep this shape stable. It is designed so the future SDLC-Pipe app can import it
 
 1. **Overview (`#/`)**
    - Header: app name, health badge with reason, current stage, go-live countdown, "Data as of" timestamp and commit.
-   - **Pipeline strip:** stages 0–8 as clickable chevrons with status icon, dates and Manual/BMAD badge. The current stage is highlighted, and the "BMAD-ready" gate marker sits between stages 3 and 4.
-   - KPI tiles: stages done / total, artifacts approved / total, stories done / total, open Critical/High findings, overdue items.
+   - **Pipeline strip:** stages 0–8 as clickable chevrons with status icon, dates and Manual/BMAD badge. The current stage is highlighted, and the "BMAD-ready" gate marker sits between stages 3 and 4. *(v1.1)* Each chevron carries a small **quality badge** (✔ / ◐ / ✖ with the score; "—" when not reviewed; a clock icon when stale), and the connector between two chevrons carries the **gap score** of that pair when one exists.
+   - KPI tiles: stages done / total, artifacts approved / total, stories done / total, open Critical/High findings, overdue items, *(v1.1)* **average Quality Review Score of completed stages**, **lowest Gap Score** (with the pair).
    - **Done / Doing / Next** columns, with author and date on every item.
-   - **What changed since last update** (from `changes_since_last`).
+   - **What changed since last update** (from `changes_since_last`), including score changes.
    - Planned vs actual timeline (SVG Gantt-lite).
-2. **Stage detail (`#/stage/{seq}`):** gate checklist with evidence links, steps (with BMAD agent role), milestones, artifact table (sortable and filterable by status, module, author), the findings that block the gate, and related decisions.
+2. **Stage detail (`#/stage/{seq}`):** gate checklist with evidence links (*v1.1:* quality criteria show score, band and "unconfirmed" until confirmed), a *(v1.1)* **Quality panel** (stage score, each set's score with a trend sparkline, the gate pair's gap score), steps (with BMAD agent role), milestones, artifact table (sortable and filterable by status, module, author), the findings that block the gate, and related decisions.
 3. **Build matrix (`#/build`):** Story × 10 coding steps grid, grouped by epic and filterable by module, with roll-up percentages.
-4. **Artifacts (`#/artifacts`, `#/artifact/{code}`):** a searchable register. The detail page shows metadata, summary, version, upstream/downstream chain (mini-flow), reviews, findings, and source badge, plus **"Open file"** (relative link), **"Open on remote"** (if available) and **"Copy path"**. Upstream and downstream items are also clickable file links.
+4. **Artifacts (`#/artifacts`, `#/artifact/{code}`):** a searchable register. The detail page shows metadata, summary, version, *(v1.1)* the Quality Review Score of its set (score, band, stale / unconfirmed flags, link to the score detail), upstream/downstream chain (mini-flow), reviews, findings, and source badge, plus **"Open file"** (relative link), **"Open on remote"** (if available) and **"Copy path"**. Upstream and downstream items are also clickable file links.
 4a. **Repository / Code browser (`#/repo`, `#/repo/{folder}`):** a collapsible folder tree of `repo_files`, with a filter by kind (code / test / config / artifact / log / memory) and module. Every file is a clickable link that opens the actual file. Each row shows its last-updated date, author and linked stories / artifacts. Story pages and Build matrix cells list the files touched for that story, as links.
-5. **Reviews & Gaps (`#/gaps`):** a coverage matrix for consecutive pairs (Mockups↔BRD, BRD↔HLD, HLD↔Architecture, BRD↔PRD, PRD↔Stories, Stories↔Tests) and a findings list filterable by severity and status.
+5. **Reviews & Gaps (`#/gaps`):** a coverage matrix for consecutive pairs (Mockups↔BRD, BRD↔HLD, HLD↔Architecture, BRD↔PRD, PRD↔Stories, Stories↔Tests) and a findings list filterable by severity and status. *(v1.1)* Declared vs inferred counts per pair, and a link from each pair to its gap score detail.
+5a. **Quality (`#/quality`, v1.1):**
+   - **Stage scores table:** stage, document sets, score, band, knockouts, confirmed by, stale, trend.
+   - **Gap heatmap:** rows = modules (EIMS / AMS / LMS / SMS / SUP / All), columns = gap pairs in lifecycle order, cells = gap score with band icon and label. "No rubric yet" and "Not reviewed" cells are hatched, not coloured.
+   - **Score trend:** per rubric, scores across review runs (SVG lines), with rubric-version changes marked.
+   - Links to each rubric file (`smd/rubrics/`).
+5b. **Score detail (`#/score/{QR-id}`, v1.1):** header (documents and versions, rubric and version, date, runs and variance, confirmed by); a **rule table** (rule, criterion, weight, score 0–4, contribution, points lost, evidence, rationale, confidence, critical flag), sorted by points lost; for gaps, the four components with their weights, the coverage table (filter by status, module, declared / inferred) and orphans; the findings raised; and a "Recomputed by SMD" note when the stored score differed. No link to the record file (internal).
 6. **Decisions (`#/decisions`):** decision log timeline.
-7. **Activity (`#/activity`):** combined human and agent activity feed (commits, agent sessions, reviews, status changes), filterable by actor and type.
+7. **Activity (`#/activity`):** combined human and agent activity feed (commits, agent sessions, reviews, quality reviews, status changes), filterable by actor and type.
 8. **Change Requests (`#/crs`):** CR intake list and CR pipelines with their own mini strips. Show an empty state before go-live.
 9. **Trend (`#/trend`):** artifacts approved and stories done over time, from the snapshot history embedded in `meta` as a compact series.
-10. **About / Data quality (`#/about`):** sources, counts of declared vs inferred values, warnings, and how to refresh.
+10. **About / Data quality (`#/about`):** sources, counts of declared vs inferred values, *(v1.1)* scores recomputed and mismatched, the scoring formulas (from the rubric README), warnings, and how to refresh.
 
-UX: a persistent left nav, a breadcrumb, a global search box (artifacts, stories, decisions), a module filter chip row (All / EIMS / AMS / LMS / SMS) that applies across screens, and a light theme with a dark-mode toggle.
+UX: a persistent left nav, a breadcrumb, a global search box (artifacts, stories, decisions), a module filter chip row (All / EIMS / AMS / LMS / SMS) that applies across screens (including the gap heatmap and `by_module` scores), and a light theme with a dark-mode toggle.
 
 ## 9. Acceptance criteria
 
@@ -239,5 +315,9 @@ UX: a persistent left nav, a breadcrumb, a global search box (artifacts, stories
 - [ ] `node smd/build.mjs` regenerates an identical file from the same `smd-data.json`.
 - [ ] The file is under 2 MB, and the Overview prints on one page.
 - [ ] When the usage logs exist, `PMS_SMD_Dashboard.html` shows the token utilization card (stage › outcome) under "Timeline (actual)", followed by the whole-session readings card (§6a).
+- [ ] *(v1.1)* Every score on the page can be recomputed from its record and rubric; `build.mjs` reports the counts of recomputed and mismatched scores.
+- [ ] *(v1.1)* Stale and unconfirmed scores are labelled, never mark a gate criterion as met, and never change the decision of a gate signed off before v1.1.
+- [ ] *(v1.1)* The gap heatmap shows every configured pair per module; pairs without a rubric or review are labelled, not shown as 0.
+- [ ] *(v1.1)* Outside the two internal token cards, no text names AI tools, models or agents, and no record from `memory/quality/` is linked (PR-03).
 
 **PROMPT END**
