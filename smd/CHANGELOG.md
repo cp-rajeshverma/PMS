@@ -1,5 +1,14 @@
 # SMD changelog
 
+## 2026-12-13 12:44 IST – refresh (first Quality Review Scores and Gap Scores)
+
+- Refreshed from commit `0f4102e` (14 commits since `ed67956`: the previous refresh, six quality review records QR-001 to QR-006 and their internal housekeeping commits); no project document, decision or session note changed; clean working tree.
+- Quality Review Scores (all Pass, unconfirmed, information only for the signed-off Stages 0–3): templates 78.8 (QR-001), UX 85.0 (QR-002), BRD 75.0 (QR-003, at the threshold), HLD 80.0 (QR-004). Gap Scores, gate-grade with two runs and low variance: UX→BRD 87.6 (QR-005), BRD→HLD 92.0 (QR-006). No knockouts, none stale; the build recomputed all six with 0 mismatches. No gate decision changed.
+- Findings: 83 opened from the reviews (QF-001 to QF-083: High 1, Medium 22, Low 60); none closed. One finding text reworded to neutral wording.
+- Health **Green → Amber**: High finding QF-012 open (BRD changes dated 9 Dec 2026 below the approved 1.0 baseline without a new version or re-approval). Stage 4 Agile Planning still current and not started.
+- Coverage now declared from the Gap Scores: screens 15 covered + 2 partial of 17, journeys 30 of 30, BRD→HLD 285 covered + 4 partial of 289 (FR, BR, VR, NFR); NFR coverage 100 %.
+- Data: six reviews, three activity entries and three next actions added; the "run the first quality reviews" action removed; reviewed artifacts now link to their score.
+
 ## 2026-12-13 11:49 IST – refresh with the v1.1 quality upgrade (Quality Review Score and Gap Score)
 
 - Refreshed from commit `ed67956` (4 commits since `6297661`: the previous refresh, the quality scoring method for the dashboard and two housekeeping commits); no project document, decision or session note changed; clean working tree.
