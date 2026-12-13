@@ -1,11 +1,11 @@
 # PMS – BRD-M1: Employee Information Management System (EIMS)
 
-Document ID: PMS-BRD-M1-EIMS-v1.3
+Document ID: PMS-BRD-M1-EIMS-v1.4
 Module: Employee Information Management System (EIMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
-Status: Approved baseline v1.3 (D-223)
+Status: Draft v1.4 revision 0.1 – change request D-224, awaiting approval
 
 ## 1. Document control
 
@@ -27,6 +27,7 @@ Status: Approved baseline v1.3 (D-223)
 | 1.2 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-222); later changes only through change requests |
 | 1.3 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-223): FR-EIMS-019 (role change ends open sessions) with §3.3, §11 INT-08; BR-EIMS-06 and FR-EIMS-016 (role change refused while decisions of inactive reports wait), §3.3 and §11 INT-11; FR-EIMS-013 regenerated salary record; FR-EIMS-001 inactive employees; age check without date of birth (VR-EIMS-01, BR-EIMS-05, FR-EIMS-015); §8.1 edge cases; §9 retention; NFR-EIMS-03; §15 traces; §2.2 references |
 | 1.3 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-223); later changes only through change requests |
+| 1.4 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-224): FR-EIMS-022 cites VR-EIMS-10; §9.1 Role attribute; §15 UJ-EIMS-05 rule ids; §16 OI-13; §1.2 re-review pending; §2.2 references |
 
 ### 1.2 Review and approval
 
@@ -41,6 +42,8 @@ Reviewer names are sample names for the POC; each review decision was confirmed 
 | Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.1 re-baseline signed off (D-217) |
 | Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.2 re-baseline signed off (D-222) |
 | Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.3 re-baseline signed off (D-223) |
+| Business analyst | To be assigned | – | Pending – re-review of the v1.1 to v1.4 changes before the v1.4 baseline approval (D-224) |
+| Module business owner / SME | To be assigned | – | Pending – re-review of the v1.1 to v1.4 changes before the v1.4 baseline approval (D-224) |
 
 ## 2. Introduction
 
@@ -54,10 +57,10 @@ Glossary, roles, the end-to-end process, cross-module rules (BR-CMN) and system-
 
 | # | Document | Version | Use |
 | --- | --- | --- | --- |
-| 1 | PMS-BRD (anchor) | v1.3 | Glossary, roles, end-to-end process, cross-module rules, integrations, system-wide NFRs |
+| 1 | PMS-BRD (anchor) | v1.4 | Glossary, roles, end-to-end process, cross-module rules, integrations, system-wide NFRs |
 | 2 | UX Journey Index and UX Summaries SCR-EIMS-01 to SCR-EIMS-04 | v1.5 (D-221) | Journeys, screens, fields, actions |
 | 3 | PMS – Business Requirements Document (baseline) §6 | v1.0 (D-09) | Employee entity, validations EIMS-V1 to V6, user stories EIMS-US1 to US6 |
-| 4 | Decision log | Decision log (current entries) | Approved decisions |
+| 4 | Decision log | Entries up to D-224 (13 Dec 2026) | Approved decisions |
 
 ## 3. Module overview and scope
 
@@ -272,7 +275,7 @@ All requirements are priority Must and phase POC unless stated otherwise. Approv
 | --- | --- | --- | --- | --- | --- |
 | FR-EIMS-020 | The employee sees a status banner and a read-only block "Set by your administrator" (Employee Id, manager, date of joining, hourly wage rate), followed by the editable sections Name, Parents, Birth, Employment (last employer), Address and Contact. | Must | POC | SCR-EIMS-03 | Given a Draft profile on first sign-in, then only the Admin-entered values are filled and the Draft banner is shown. |
 | FR-EIMS-021 | In Draft or Rejected the employee can save a draft at any time without required-field checks; the status does not change. | Must | POC | SCR-EIMS-03 | Given half the fields are empty, when the employee saves a draft, then "Draft saved." is shown and the status stays Draft. |
-| FR-EIMS-022 | Submit checks all required fields and validations; on success the profile becomes Submitted and "Profile submitted to <approver> for approval." is shown. | Must | POC | SCR-EIMS-03, VR-EIMS-01 to VR-EIMS-03, VR-EIMS-07 to VR-EIMS-09 | Given a 10-digit mobile number is missing, when the employee submits, then the field is highlighted, "Please correct the highlighted fields." is shown and the status stays Draft. |
+| FR-EIMS-022 | Submit checks all required fields and validations; on success the profile becomes Submitted and "Profile submitted to <approver> for approval." is shown. | Must | POC | SCR-EIMS-03, VR-EIMS-01 to VR-EIMS-03, VR-EIMS-07 to VR-EIMS-10 | Given a 10-digit mobile number is missing, when the employee submits, then the field is highlighted, "Please correct the highlighted fields." is shown and the status stays Draft. |
 | FR-EIMS-023 | A Submitted profile is read only with the banner "Waiting for <approver>"; until a decision is taken the employee can withdraw it back to Draft. | Must | POC | D-70 | Given a Submitted profile not yet decided, when the employee withdraws, then the status is Draft and the item leaves the approver's inbox. |
 | FR-EIMS-024 | A Rejected profile shows the approver's remarks in a banner and can be corrected and resubmitted. | Must | POC | SCR-EIMS-03, BR-CMN-04 | Given a rejection with remarks, when the employee opens My Profile, then the remarks are shown and the fields are editable. |
 | FR-EIMS-025 | An Approved profile is read only. "Request a change" starts a profile change request, filled with the approved values, unless the employee already has an open request. | Must | POC | D-70, UJ-EIMS-05 | Given an open request in Draft, when the employee opens My Profile, then "Request a change" is replaced by a link to the open request. |
@@ -382,6 +385,7 @@ Cross-module rules that also apply: BR-CMN-01 to BR-CMN-09, BR-CMN-11 to BR-CMN-
 | Email | Contact email | Email | Y | VR-EIMS-02 | Admin at creation, then employee | Y |
 | Mobile Number | | 10 digits | Y | VR-EIMS-03 | Employee | Y |
 | Manager Id | Employee Id of the manager; empty for the top-level employee | Employee Id | Y (or "None – top-level") | VR-EIMS-05 | Admin | N |
+| Role | Read-only copy of the role held with the user account (the authority), kept on the employee record for lists and approver lookup (BR-EIMS-09, D-224) | Employee, Manager | Y | VR-EIMS-10, BR-EIMS-06 | Admin, through the role change (FR-EIMS-019), together with the user account | N |
 | Hourly Wage Rate | Wage per hour | Decimal, INR, 2 decimals | Y | VR-EIMS-06 | Admin | Y |
 | Status | Profile status (§6.1) | Draft, Submitted, Approved, Rejected | Y | – | System on action | N |
 | Submitted Date | When the profile was last submitted (shown on review) | Date and time, IST | – | – | System | N |
@@ -485,7 +489,7 @@ System-wide NFRs (anchor §8) apply; module-specific additions:
 | UJ-EIMS-02 | SCR-SH-03, SCR-EIMS-03 | FR-EIMS-020, 021, 022, 023 | VR-EIMS-01, 02, 03, 07, 08, 09, 10; BR-EIMS-02; BR-CMN-09; NFR-EIMS-01 | |
 | UJ-EIMS-03 | SCR-SH-04, SCR-EIMS-04 | FR-EIMS-030, 031, 032, 033, 035 | BR-CMN-01, 02, 03, 08, 12; NFR-EIMS-01 | |
 | UJ-EIMS-04 | SCR-SH-03, SCR-EIMS-03 | FR-EIMS-024, 027 | BR-CMN-04 | |
-| UJ-EIMS-05 | SCR-EIMS-03 | FR-EIMS-025, 026, 027, 028 | BR-EIMS-03, 04; BR-CMN-05, 11 | |
+| UJ-EIMS-05 | SCR-EIMS-03 | FR-EIMS-025, 026, 027, 028 | VR-EIMS-01, 02, 03, 07, 08, 09, 10; BR-EIMS-03, 04; BR-CMN-05, 11 | |
 | UJ-EIMS-06 | SCR-EIMS-01, SCR-EIMS-02 | FR-EIMS-012, 013, 014, 015, 016, 017, 019; FR-AUTH-025 | VR-EIMS-01, 04, 05, 06; BR-EIMS-04, 05, 06, 09; BR-CMN-13, 14 | |
 | UJ-EIMS-07 | SCR-EIMS-01, SCR-EIMS-02 | FR-EIMS-018; FR-UM-007 | BR-EIMS-07; BR-CMN-06, 14 | |
 | UJ-EIMS-08 | SCR-EIMS-01 | FR-EIMS-005; FR-UM-006 | NFR-EIMS-02 | |
@@ -494,7 +498,7 @@ System-wide NFRs (anchor §8) apply; module-specific additions:
 
 ## 16. Open items
 
-Cross-module open items OI-02 (pending items of a deactivated employee; closed, D-104), OI-04 (pending items on a manager change; closed, D-104), OI-07 (UX updates for the change request) and OI-11 (UX summaries SCR-EIMS-01 and SCR-EIMS-02 to name the identity provider) – both closed (D-105) –, and OI-12 (whether more than one top-level employee is allowed; closed, D-104) are in the anchor §12.
+Cross-module open items OI-02 (pending items of a deactivated employee; closed, D-104), OI-04 (pending items on a manager change; closed, D-104), OI-07 (UX updates for the change request) and OI-11 (UX summaries SCR-EIMS-01 and SCR-EIMS-02 to name the identity provider) – both closed (D-105) –, and OI-12 (whether more than one top-level employee is allowed; closed, D-104) are in the anchor §12. Open item OI-13 (statutory retention period for payroll records and their audit entries, NFR-10) also affects EIMS: it is open, owned by the Finance Manager and due before live use (Phase 2) (D-222, D-223); the retention statements in §9 depend on it.
 
 | Id | Question | Owner | Due | Status / decision |
 | --- | --- | --- | --- | --- |

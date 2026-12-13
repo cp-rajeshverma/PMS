@@ -1,11 +1,11 @@
 # PMS – BRD-M5: Supporting Functions (SUP)
 
-Document ID: PMS-BRD-M5-SUP-v1.3
+Document ID: PMS-BRD-M5-SUP-v1.4
 Module: Supporting functions – user management (UM) and authentication and authorization (AUTH); administration and master data (ADM), notifications (NM) and document management (DM) on a need basis
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
-Status: Approved baseline v1.3 (D-223)
+Status: Draft v1.4 revision 0.1 – change request D-224, awaiting approval
 
 ## 1. Document control
 
@@ -27,6 +27,7 @@ Status: Approved baseline v1.3 (D-223)
 | 1.2 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-222); later changes only through change requests |
 | 1.3 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-223): a locked account gets the generic sign-in message, standing help text and lock-count rules (FR-AUTH-005, BR-AUTH-01, BR-AUTH-02, NFR-SUP-03, §11.1); new FR-AUTH-025 role change ends sessions (with FR-UM-011, FR-AUTH-022, BR-AUTH-04); §5.3 reset of a temporary password and Admin account note; §3.3 manager-change and role-change hand-overs; §5.2 user-management actions; new §8.3 JOB-SUP-01 and lock expiry; retention in §11 and FR-AUTH-030; edge cases in §10.1; §12 anchor NFR-01, NFR-02; §13 NFR and user-story rows and counts; §2.2 template note and decision log reference |
 | 1.3 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-223); later changes only through change requests |
+| 1.4 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-224): header status; §1.2 business analyst, business owner and Security / IT re-review pending; new BR-AUTH-05 (sign-in to a Disabled account; disabling clears the lock and the failed count) with §5.3, §10.1, §11.1 and §13; BR-UM-02 scope of the Admin account; FR-AUTH-024 UX reference; §2.2 references and decisions; §12 activity-log volume; §13 rule count; §14 OI-13 |
 
 ### 1.2 Review and approval
 
@@ -42,6 +43,9 @@ Reviewer names are sample names for the POC; each review decision was confirmed 
 | Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.1 re-baseline signed off (D-217) |
 | Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.2 re-baseline signed off (D-222) |
 | Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.3 re-baseline signed off (D-223) |
+| Business analyst | To be assigned | – | Pending – re-review of the v1.1 to v1.4 changes before the v1.4 baseline approval (D-224) |
+| Module business owner / SME | To be assigned | – | Pending – re-review of the v1.1 to v1.4 changes before the v1.4 baseline approval (D-224) |
+| Security / IT | To be assigned | – | Pending – re-review of the v1.1 to v1.4 sign-in and account changes before the v1.4 baseline approval (D-224) |
 
 ## 2. Introduction
 
@@ -60,12 +64,12 @@ The Admin screens that drive user management – onboarding, role, deactivation 
 
 | # | Document | Version | Use |
 | --- | --- | --- | --- |
-| 1 | PMS-BRD (anchor) | v1.3 | Glossary, scope (§3.3), roles and role catalogue (§4.2), role × module access (§4.3), end-to-end step 2 (§5.1), journeys UJ-SH-01, 02, 05 (§5.2), FR-CMN-015, 016 (§5.3), BR-CMN-01, 06, 08, 19, INT-08, NFR-03 to NFR-05, NFR-09, C-05, C-06, DEP-01, R-04 |
-| 2 | PMS-BRD-M1-EIMS | v1.3 | Admin screens that drive user management: FR-EIMS-005, 010, 012, 016, 018, 040, 041; hand-over to the identity provider (§3.3, INT-08) |
-| 3 | PMS-BRD-M2-AMS, PMS-BRD-M3-LMS, PMS-BRD-M4-SMS | v1.3 | Consumers of sign-in, roles and data scope |
+| 1 | PMS-BRD (anchor) | v1.4 | Glossary, scope (§3.3), roles and role catalogue (§4.2), role × module access (§4.3), end-to-end step 2 (§5.1), journeys UJ-SH-01, 02, 05 (§5.2), FR-CMN-015, 016 (§5.3), BR-CMN-01, 06, 08, 14, 19, BR-SMS-14 (through PMS-BRD-M4-SMS), INT-08, NFR-03 to NFR-05, NFR-09, C-05, C-06, DEP-01, R-04 |
+| 2 | PMS-BRD-M1-EIMS | v1.4 | Admin screens that drive user management: FR-EIMS-005, 010, 012, 016, 018, 040, 041; hand-over to the identity provider (§3.3, INT-08) |
+| 3 | PMS-BRD-M2-AMS, PMS-BRD-M3-LMS, PMS-BRD-M4-SMS | v1.4 | Consumers of sign-in, roles and data scope |
 | 4 | UX Journey Index (navigation map, user menu) and UX Summaries SCR-SH-00, SCR-SH-01, SCR-SH-02, SCR-EIMS-01, SCR-EIMS-02, with their mockups | v1.5 (D-221) | Journeys, screens, fields, messages |
 | 5 | PMS – Business Requirements Document (baseline) §4 | v1.0 (D-09) | Roles, permissions matrix, login (Employee Id and password, no single sign-on, no self-registration) |
-| 6 | Decision log | Decision log (current entries) | Approved decisions, in particular D-01, D-07, D-24, D-26, D-28, D-29, D-57, D-58, D-63, D-71, D-97 to D-101 |
+| 6 | Decision log (`docs/decisions/decision-log.md`) | Entries up to D-224 (13 Dec 2026) | Approved decisions, in particular D-01, D-02, D-04, D-07, D-24, D-26, D-28, D-29, D-31, D-57, D-58, D-63, D-71, D-77, D-97 to D-101, D-104, D-105, D-131, D-214, D-221, D-223, D-224 |
 
 This document follows the supporting-module BRD template (templates/02-brd/brd-sup-template.md), so rules are in §10, data in §11, NFRs in §12, traceability in §13 and open items in §14.
 
@@ -222,7 +226,7 @@ stateDiagram-v2
     LOCKED --> ACTIVE : 15 minutes pass (was own password)
     TEMP --> DISABLED : Admin deactivates employee
     ACTIVE --> DISABLED : Admin deactivates employee
-    LOCKED --> DISABLED : Admin deactivates employee
+    LOCKED --> DISABLED : Admin deactivates employee (lock and count cleared)
 ```
 
 | Status code | Status | Business meaning | Set by |
@@ -230,7 +234,7 @@ stateDiagram-v2
 | TEMP | Enabled – temporary password | Can sign in only to set an own password (FR-AUTH-006) | System at onboarding, installation or Admin reset |
 | ACTIVE | Enabled – own password | Normal use | User (set password) |
 | LOCKED | Locked | Sign-in refused for 15 minutes, even with the correct password (FR-AUTH-005) | System after 5 failed sign-ins in a row |
-| DISABLED | Disabled | Cannot sign in; kept, never removed (FR-UM-003) | Admin (deactivate) |
+| DISABLED | Disabled | Cannot sign in; kept, never removed (FR-UM-003); attempts are not counted and never lock it (BR-AUTH-05) | Admin (deactivate) |
 
 | From | To | Action | Actor | Rule |
 | --- | --- | --- | --- | --- |
@@ -241,7 +245,7 @@ stateDiagram-v2
 | Enabled (either) | Locked | 5th failed sign-in in a row | System | FR-AUTH-005, BR-AUTH-01 |
 | Locked | Previous enabled status | 15 minutes pass | System | FR-AUTH-005 |
 | Locked | Enabled – temporary password | Reset password | Admin | FR-UM-006 |
-| Enabled (either), Locked | Disabled | Deactivate employee | Admin | FR-UM-007; never for the Admin account (FR-UM-005) |
+| Enabled (either), Locked | Disabled | Deactivate employee | Admin | FR-UM-007; any lock and the failed-attempt count are cleared (BR-AUTH-05); never for the Admin account (FR-UM-005) |
 | Disabled | – | Reactivation | – | Not in the POC (BR-EIMS-07) |
 
 Note: the PMS Administrator's own account is never reset in PMS; its password is reset outside PMS by IT operations (FR-UM-005).
@@ -282,7 +286,7 @@ Business policy only; the architecture is in PMS-HLD-Part01-Architecture-and-Des
 | FR-AUTH-021 | A user may be signed in on several browsers at the same time; each session times out on its own. | Must | POC | D-97 | Given EMP0007 is signed in on two browsers, then both work, and logging out of one does not end the other. |
 | FR-AUTH-022 | All the user's sessions end at once when the Admin deactivates the user, resets the password or changes the role (FR-UM-006, FR-UM-007, FR-AUTH-025); when the user changes their own password, all their other sessions end (FR-AUTH-011). The next action in an ended session opens the sign-in page. | Must | POC | D-97, D-100 | Given EMP0007 is signed in, when the Admin resets the password, then EMP0007's next action opens the sign-in page. |
 | FR-AUTH-023 | Log out is in the user menu and needs no confirmation. It ends the session in PMS and in the identity provider and opens the sign-in page without a message; the browser Back button does not show PMS pages again. | Must | POC | SCR-SH-00, UJ-SH-05, D-97 | Given a signed-in user logs out, when they press Back, then the sign-in page is shown, not the previous screen. |
-| FR-AUTH-024 | The header shows the signed-in user's name, role and Employee Id; for the PMS Administrator it shows "PMS Administrator" without an Employee Id (UX v1.1). | Must | POC | SCR-SH-00, FR-CMN-015, D-105 | Given the Admin signs in, then the header shows "PMS Administrator" and no Employee Id. |
+| FR-AUTH-024 | The header shows the signed-in user's name, role and Employee Id; for the PMS Administrator it shows "PMS Administrator" without an Employee Id (UX v1.5 (D-221)). | Must | POC | SCR-SH-00, FR-CMN-015, D-105, D-221 | Given the Admin signs in, then the header shows "PMS Administrator" and no Employee Id. |
 | FR-AUTH-025 | When the Admin changes a user's role, all of that user's open sessions end; the new role applies at the next sign-in (FR-EIMS-019, INT-08). | Must | POC | SCR-SH-00, SCR-EIMS-02, D-223 | Given EMP0007 is signed in as Employee on two browsers, when the Admin changes the role to Manager, then the next action in each browser opens the sign-in page, and after signing in again the menu shows Approvals. |
 
 ### 6.4 Security events
@@ -370,8 +374,9 @@ Cross-module rules are in the anchor §6 and referenced here: BR-CMN-01 (manager
 | BR-AUTH-02 | Sign-in messages never reveal whether an Employee Id exists or is locked: a wrong password, an unknown Employee Id and a locked account get the same message (FR-AUTH-003, FR-AUTH-005); the inactive-account message is shown only after the correct password. | Business | SCR-SH-01 | NFR-03, D-97, D-223 |
 | BR-AUTH-03 | A temporary password does not expire, must be replaced before any other screen can be used, and stops working when a later reset issues a new one. | Business | SCR-SH-01, SCR-SH-02 | D-07, D-97 |
 | BR-AUTH-04 | A session ends after 30 minutes idle; several sessions per user are allowed. All sessions end on deactivation, Admin password reset or role change (FR-AUTH-025); the user's other sessions end when they change their own password. | Business | All screens | D-26, D-97, D-100 |
+| BR-AUTH-05 | Sign-in to a Disabled account is refused with the same generic message as an unknown Employee Id, a wrong password or a locked account (BR-AUTH-02, NFR-SUP-03); the inactive-account message is shown only after the correct password (FR-AUTH-004). Attempts on a Disabled account are not counted and never lock it. Disabling an account clears any lock and the failed count, and if the account is ever enabled again (no reactivation in the POC, BR-EIMS-07) the count starts at 0. | Business | SCR-SH-01, SCR-EIMS-02 | D-97, D-224 |
 | BR-UM-01 | Every employee has exactly one user account, whose user name is the Employee Id; accounts are created only by Admin onboarding, never removed, and their user names are never reused. | Business | SCR-EIMS-02 | D-02, D-71, D-97 |
-| BR-UM-02 | There is one PMS Administrator account, set up at installation; it is not an employee and cannot be deactivated or changed in PMS. | Business | SCR-EIMS-01, SCR-EIMS-02 | D-24, D-97 |
+| BR-UM-02 | There is one PMS Administrator account, set up at installation; it is not an employee. In PMS it cannot be deactivated and its role cannot be changed; the Admin still sets and changes its own password (FR-UM-004, FR-AUTH-011). | Business | SCR-EIMS-01, SCR-EIMS-02, SCR-SH-02 | D-24, D-97, D-224 |
 | BR-UM-03 | Every user holds one role (Employee, Manager or Admin); the role is set by the Admin and takes effect at the next sign-in. | Business | SCR-EIMS-02, SCR-SH-00 | D-29, D-97 |
 | BR-UM-04 | Every request is checked against the user's role and data scope; a request outside them shows the neutral no-access page and reveals no data. | Business | All screens | Anchor §4.3, NFR-03, D-99 |
 | BR-ADM-01 | Audit entries are written for every change of a business record or user account, cannot be changed or deleted, and are kept as long as the record. | Business | All modules | BR-CMN-19, D-101 |
@@ -388,6 +393,7 @@ Cross-module rules are in the anchor §6 and referenced here: BR-CMN-01 (manager
 | Overlapping requests: several sessions and a password change | BR-AUTH-04, FR-AUTH-011, FR-AUTH-021 | Given EMP0007 is signed in on two browsers, when the password is changed in one, then the other's next action opens the sign-in page and the first session continues. |
 | Overlapping requests: Admin action while the user is signed in | BR-AUTH-04, FR-UM-006, FR-AUTH-025 | Given EMP0007 is signed in, when the Admin resets the password or changes the role, then all of EMP0007's sessions end and the next action opens the sign-in page. |
 | Deactivated employees: sign-in | BR-AUTH-02, FR-AUTH-004, BR-CMN-06 | Given EMP0009 is inactive, when signing in with the correct password, then the inactive-account message is shown; with a wrong password, the generic message of FR-AUTH-003 is shown. |
+| Deactivated employees: locked account disabled | BR-AUTH-05, FR-UM-007 | Given EMP0009 was locked at 10:00 on 14-Dec-2026 after 5 failed sign-ins, when the Admin deactivates EMP0009 at 10:05, then the lock and the failed-attempt count are cleared; given 6 more sign-ins with a wrong password are then tried, then each shows "Employee Id or password is incorrect. Please try again.", none is counted and the account is never locked. |
 | Deactivated employees: user name | BR-UM-01, FR-UM-003 | Given EMP0012 is deactivated, when a new employee is onboarded, then the new account is not EMP0012 and EMP0012 is kept, disabled. |
 | Corrections after rejection: refused new password | VR-AUTH-01, FR-AUTH-012 | Given a new password that contains the Employee Id is refused, when the user enters one that meets every rule, then it is saved. SUP has no record that is submitted, rejected and corrected; that case applies to the business modules. |
 | Salary record generation | – | Does not apply: SUP generates no salary records (PMS-BRD-M4-SMS). |
@@ -405,7 +411,7 @@ The user account is held in the identity provider, not in a PMS module database 
 | User account | Temporary password flag | Password must be replaced at the next sign-in | Yes / No | Y | N |
 | User account | Role | Employee, Manager or Admin | Code | Y | N |
 | User account | Enabled | No when the employee is inactive | Yes / No | Y | N |
-| User account | Failed sign-in count | Consecutive failed attempts with no successful sign-in between them, with no time window; back to zero on a successful sign-in, when the lock ends after 15 minutes and on an Admin password reset; attempts made while locked are not counted (BR-AUTH-01) | Number | Y | N |
+| User account | Failed sign-in count | Consecutive failed attempts with no successful sign-in between them, with no time window; back to zero on a successful sign-in, when the lock ends after 15 minutes, on an Admin password reset and when the account is disabled; attempts made while locked or on a Disabled account are not counted (BR-AUTH-01, BR-AUTH-05) | Number | Y | N |
 | User account | Locked until | End of the current lock, if any | Date-time (IST) | N | N |
 
 Retention: kept for the life of the system; never physically deleted (BR-CMN-06, NFR-10); statutory period for payroll records to be confirmed (OI-13). Identity-provider security events (FR-AUTH-030): kept 90 days, as the activity log.
@@ -459,13 +465,13 @@ Sign-in response time and identity-provider availability are covered by anchor N
 | --- | --- | --- | --- |
 | User accounts | About 101 (about 100 employees and 1 Admin) | 0 % (20 % headroom) | Anchor §8.1 |
 | Sign-ins per day | About 125 (about one per user a day, plus about 25 % repeat sign-ins after the idle timeout) | – | Peak periods as anchor §8.1 |
-| Audit and activity log entries | Audit: about 350,000 entries a year (about 6 to 7 field and status entries per attendance and salary record, plus leave and profiles). Activity: a few entries per service operation; final sizing in the HLD | – | Sized in the HLD from the record volumes in anchor §8.1 |
+| Audit and activity log entries | Audit: about 350,000 entries a year (about 6 to 7 field and status entries per attendance and salary record, plus leave and profiles). Activity: about 3,750 entries a day (about 125 sign-ins × about 30 logged activities per session), about 1.4 million a year, about 340,000 held at any time with 90-day retention – planning assumption (D-224); final sizing in the HLD | – | Sized in the HLD from the record volumes in anchor §8.1 |
 
 ## 13. Traceability matrix
 
 | Capability | Screen id | Req id | Rule ids | Test ref (later) |
 | --- | --- | --- | --- | --- |
-| Sign in (UJ-SH-01) | SCR-SH-01 | FR-AUTH-001 to 008; FR-UM-002 | VR-AUTH-03; BR-AUTH-01, 02; BR-CMN-06 | |
+| Sign in (UJ-SH-01) | SCR-SH-01 | FR-AUTH-001 to 008; FR-UM-002 | VR-AUTH-03; BR-AUTH-01, 02, 05; BR-CMN-06 | |
 | Set password on first sign-in (UJ-SH-02) | SCR-SH-01, SCR-SH-02 | FR-AUTH-006, 010, 012 to 015 | VR-AUTH-01, 02; BR-AUTH-03 | |
 | Change my password (UJ-SH-06) | SCR-SH-00, SCR-SH-02 | FR-AUTH-011, 012, 015 | VR-AUTH-01, 02; BR-AUTH-04 | |
 | Session and log out (UJ-SH-05) | SCR-SH-00 | FR-AUTH-020 to 025 | BR-AUTH-04 | |
@@ -473,7 +479,7 @@ Sign-in response time and identity-provider availability are covered by anchor N
 | User account at onboarding (UJ-EIMS-01, UJ-SYS-04) | SCR-EIMS-02 | FR-UM-001 to 003 (with FR-EIMS-010, 040, 041) | BR-UM-01 | |
 | PMS Administrator account | – | FR-UM-004, 005 | BR-UM-02 | |
 | Password reset (UJ-EIMS-08) | SCR-EIMS-01 | FR-UM-006 (with FR-EIMS-005) | BR-AUTH-01, 03, 04 | |
-| Deactivation (UJ-EIMS-07) | SCR-EIMS-02 | FR-UM-007 (with FR-EIMS-018) | BR-AUTH-04; BR-CMN-06, 14 | |
+| Deactivation (UJ-EIMS-07) | SCR-EIMS-02 | FR-UM-007 (with FR-EIMS-018) | BR-AUTH-04, 05; BR-CMN-06, 14 | |
 | Role (UJ-EIMS-01, UJ-EIMS-06) | SCR-EIMS-02 | FR-UM-010, 011; FR-AUTH-025 (with FR-EIMS-012, 016, 019) | BR-UM-03; BR-AUTH-04 | |
 | Authorization (all journeys) | SCR-SH-00 and all screens | FR-UM-012 to 015 | BR-UM-04; BR-CMN-01, 08 | |
 | Audit log (all modules) | – | FR-ADM-101 to 105 | BR-ADM-01; BR-CMN-19 | |
@@ -481,13 +487,13 @@ Sign-in response time and identity-provider availability are covered by anchor N
 | Scheduled jobs and system events | – | JOB-SUP-01 (FR-ADM-116); lock expiry (FR-AUTH-005) | BR-ADM-02; BR-AUTH-01 | |
 | Non-functional requirement NFR-SUP-01 – passwords never readable | SCR-SH-01, SCR-SH-02, SCR-EIMS-01 | FR-AUTH-014; FR-ADM-104, 115 (with NFR-EIMS-02) | BR-ADM-02 | |
 | Non-functional requirement NFR-SUP-02 – role and data scope checked on every request | SCR-SH-00 and all screens | FR-UM-013, 015 | BR-UM-04 | |
-| Non-functional requirement NFR-SUP-03 – sign-in messages and lock | SCR-SH-01 | FR-AUTH-003, 004, 005 | BR-AUTH-01, 02 | |
+| Non-functional requirement NFR-SUP-03 – sign-in messages and lock | SCR-SH-01 | FR-AUTH-003, 004, 005 | BR-AUTH-01, 02, 05 | |
 | Non-functional requirement NFR-SUP-04 – activity log masking | – | FR-ADM-115 | BR-ADM-02 | |
 | Non-functional requirement NFR-SUP-05 – audit log and flow reference | – | FR-ADM-101 to 105, 111 to 113 | BR-ADM-01 | |
 | User story US-UM-01 | SCR-SH-00 and all screens | FR-UM-012, 013 | BR-UM-04 | |
 | User story US-UM-02 | SCR-EIMS-01, SCR-EIMS-02 | FR-UM-001, 006, 007 (with FR-EIMS-005, 010, 018) | BR-UM-01; BR-AUTH-01, 03, 04 | |
 | User story US-UM-03 | SCR-SH-00 and all screens | FR-UM-013, 015 | BR-UM-04 | |
-| User story US-AUTH-01 | SCR-SH-01 | FR-AUTH-001 to 005, 007, 008 | VR-AUTH-03; BR-AUTH-01, 02 | |
+| User story US-AUTH-01 | SCR-SH-01 | FR-AUTH-001 to 005, 007, 008 | VR-AUTH-03; BR-AUTH-01, 02, 05 | |
 | User story US-AUTH-02 | SCR-SH-01, SCR-SH-02 | FR-AUTH-006, 010, 012, 013 | VR-AUTH-01, 02; BR-AUTH-03 | |
 | User story US-AUTH-03 | SCR-SH-00, SCR-SH-02 | FR-AUTH-011, 012, 015 | VR-AUTH-01, 02; BR-AUTH-04 | |
 | User story US-AUTH-04 | SCR-SH-00 | FR-AUTH-020 to 023 | BR-AUTH-04 | |
@@ -496,12 +502,13 @@ Sign-in response time and identity-provider availability are covered by anchor N
 | User story US-ADM-02 | – (error reference on SCR-SH-00) | FR-ADM-111 to 114, 117 | BR-ADM-02 | |
 | Admin functions and master data, notifications, documents | – | None (Phase 2, §4, §7, §9) | – | – |
 
-Counts: functional requirements 46 (FR-UM 13, FR-AUTH 21, FR-ADM 12); rules 13 (VR-AUTH-01 to 03, BR-AUTH-01 to 04, BR-UM-01 to 04, BR-ADM-01, 02); supporting NFRs 5 (NFR-SUP-01 to 05); scheduled jobs 1 (JOB-SUP-01); user stories 10 (US-UM-01 to 03, US-AUTH-01 to 05, US-ADM-01, 02).
+Counts: functional requirements 46 (FR-UM 13, FR-AUTH 21, FR-ADM 12); rules 14 (VR-AUTH-01 to 03, BR-AUTH-01 to 05, BR-UM-01 to 04, BR-ADM-01, 02); supporting NFRs 5 (NFR-SUP-01 to 05); scheduled jobs 1 (JOB-SUP-01); user stories 10 (US-UM-01 to 03, US-AUTH-01 to 05, US-ADM-01, 02).
 
 ## 14. Open items
 
-Cross-module open items that affect SUP are in the anchor §12 and are not repeated: OI-02 (pending items of a deactivated employee) and OI-04 (pending items on a manager change, FR-UM-014) – both closed (D-104) – and OI-11 (shell UX updates for SUP and the error reference; closed, D-105). OI-EIMS-01 (how the temporary password reaches the employee; closed, D-104) is in PMS-BRD-M1-EIMS.
+Cross-module open items that affect SUP are in the anchor §12 and are not repeated: OI-02 (pending items of a deactivated employee) and OI-04 (pending items on a manager change, FR-UM-014) – both closed (D-104) – and OI-11 (shell UX updates for SUP and the error reference; closed, D-105). OI-EIMS-01 (how the temporary password reaches the employee; closed, D-104) is in PMS-BRD-M1-EIMS. The cross-module open item OI-13 is still open and affects SUP: the retention of user accounts and audit entries in §11 depends on it.
 
 | Id | Question | Owner | Due | Status / decision |
 | --- | --- | --- | --- | --- |
 | OI-SUP-01 | Does changing one's own password end the user's other open sessions? | Product owner | Before §6 approval | Closed (D-100): yes; the session in which the password was changed continues |
+| OI-13 (anchor §12, cross-module) | Statutory retention period for payroll records and their audit entries (NFR-10); the retention in §11.1 and §11.2 depends on it | Finance Manager | Before live use (Phase 2) | Open (D-222, D-223) |
