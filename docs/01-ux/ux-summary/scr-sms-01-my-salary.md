@@ -7,7 +7,7 @@
 | Roles | Employee, Manager (own salary; Manager also sees a "Team" tab) |
 | User journeys | UJ-SMS-02, UJ-SMS-04 |
 | Mockup | `docs/01-ux/mockups/html/scr-sms-01-my-salary.html` |
-| Version / status | 1.3 / Draft – approval pending (D-219); v1.1 approved (D-105) |
+| Version / status | 1.3 / Approved (D-219; v1.1 D-105) |
 | Last updated | 2026-12-13 |
 
 ## 1. Purpose

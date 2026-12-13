@@ -7,7 +7,7 @@
 | Roles | All |
 | User journeys | UJ-SH-01, UJ-SH-02, UJ-SH-05 |
 | Mockup | `docs/01-ux/mockups/html/scr-sh-01-login.html` |
-| Version / status | 1.3 / Draft – approval pending (D-219); v1.1 approved (D-105) |
+| Version / status | 1.3 / Approved (D-219; v1.1 D-105) |
 | Last updated | 2026-12-13 |
 
 ## 1. Purpose
