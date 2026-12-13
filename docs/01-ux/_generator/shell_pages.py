@@ -23,6 +23,7 @@ SH02_BODY = r"""
       <li data-r="num">○ A number</li>
       <li data-r="sp">○ A special character (e.g. ! @ # $)</li>
       <li data-r="id">○ Not your Employee Id</li>
+      <li data-r="cur">○ Not your current or temporary password</li>
     </ul>
     <div class="field">
       <label for="cp" class="req">Confirm new password</label>
@@ -31,14 +32,14 @@ SH02_BODY = r"""
     </div>
     <button class="btn primary" style="width:100%;height:42px;justify-content:center" type="submit">Save password</button>
     <p class="small muted" style="text-align:center;margin:16px 0 0" id="backWrap"><a href="scr-sh-03-dashboard.html">Cancel and go back</a></p>
-    <p class="small muted" style="text-align:center;margin:16px 0 0">PMS POC · v1.3</p>
+    <p class="small muted" style="text-align:center;margin:16px 0 0">PMS POC · v1.4</p>
   </form>
 </div>
 """
 
 SH02_SCRIPT = r"""
 const $ = id => document.getElementById(id);
-const EMP = 'EMP0007';
+const EMP = 'EMP0007', TEMP = 'Tmp#4rTz9W';
 function setMode(m) {
   const first = m === 'first';
   $('title').textContent = first ? 'Set your password' : 'Change password';
@@ -51,7 +52,8 @@ $('mode').addEventListener('change', e => setMode(e.target.value));
 setMode(new URLSearchParams(location.search).get('first') ? 'first' : 'change');
 const tests = {
   len: v => v.length >= 8, up: v => /[A-Z]/.test(v) && /[a-z]/.test(v), num: v => /\d/.test(v),
-  sp: v => /[^A-Za-z0-9]/.test(v), id: v => v && v.toUpperCase() !== EMP
+  sp: v => /[^A-Za-z0-9]/.test(v), id: v => v && v.toUpperCase() !== EMP,
+  cur: v => !!v && v !== ($('mode').value === 'change' ? $('cur').value : TEMP)
 };
 function check() {
   const v = $('np').value; let all = true;
@@ -96,11 +98,14 @@ SH03_BODY = r"""
   </div>
   <div class="grid g2">
     <div class="card">
-      <h2>Things to do <span class="badge b-warn" style="margin-left:6px">4</span></h2>
+      <h2>Things to do <span class="badge b-warn" id="todoCount" style="margin-left:6px">4</span></h2>
+      <div id="todoList">
       <div class="list-row"><div><div class="t1"><span class="dot" style="background:var(--danger)"></span>Attendance for Thu 12 Nov was rejected</div><div class="t2">Manager remark: "Out time looks wrong, please check."</div></div><a class="btn sm" href="scr-ams-02-entry.html?case=fix">Fix</a></div>
       <div class="list-row"><div><div class="t1"><span class="dot" style="background:var(--warning)"></span>Attendance not entered for Wed 04 Nov</div><div class="t2">Working day up to yesterday with no attendance or leave</div></div><a class="btn sm" href="scr-ams-02-entry.html?date=2026-11-04">Enter</a></div>
       <div class="list-row"><div><div class="t1"><span class="dot" style="background:var(--primary)"></span>3 salary records waiting for your review</div><div class="t2">₹ 6,250 · 09–11 Nov</div></div><a class="btn sm" href="scr-sms-01-my-salary.html">Review</a></div>
       <div class="list-row"><div><div class="t1"><span class="dot" style="background:var(--primary)"></span>Leave request 23–24 Nov is waiting for approval</div><div class="t2">Casual leave · submitted 14 Nov</div></div><a class="btn sm" href="scr-lms-01-my-leave.html">View</a></div>
+      </div>
+      <p class="muted" id="todoEmpty" style="display:none;margin:8px 0 0">You're all caught up.</p>
     </div>
     <div class="card">
       <div data-roles="manager">
@@ -150,11 +155,15 @@ SH03_BODY = r"""
 
 SH03_SCRIPT = r"""
 function onRole(r) { document.getElementById('greet').textContent = 'Good morning, ' + USERS[r].name.split(' ')[0]; }
+document.getElementById('todo').addEventListener('change', e => { const none = e.target.value === 'none';
+  document.getElementById('todoList').style.display = none ? 'none' : ''; document.getElementById('todoEmpty').style.display = none ? '' : 'none';
+  document.getElementById('todoCount').style.display = none ? 'none' : ''; });
 """
 
 
 def sh03():
-    return shell("SCR-SH-03", "Dashboard", "home", "Home", SH03_HEAD, SH03_BODY, SH03_SCRIPT)
+    return shell("SCR-SH-03", "Dashboard", "home", "Home", SH03_HEAD, SH03_BODY, SH03_SCRIPT,
+                 extra_controls=' Things to do: <select id="todo" aria-label="Things to do example"><option value="some">Some items</option><option value="none">All caught up</option></select>')
 
 
 # ---------------------------------------------------------------- SCR-SH-04
@@ -174,6 +183,7 @@ SH04_BODY = r"""
   <button class="btn sm" id="bulkClear">Clear</button>
   <span class="small muted">Reject one at a time — remarks are required. Salary records cannot be rejected; disputes are resolved by keeping as is or reopening attendance.</span>
 </div>
+<div class="alert error" id="stale" role="alert" style="display:none;margin-bottom:12px">This item was changed by someone else. Refresh to see the latest. <button class="btn sm" id="staleRefresh" style="margin-left:8px">Refresh</button></div>
 <div class="tbl-wrap" id="tblWrap">
   <table class="t">
     <thead><tr>
@@ -314,6 +324,8 @@ document.getElementById('rjOk').onclick = () => { if (!document.getElementById('
 document.getElementById('kCancel').onclick = () => document.getElementById('keepModal').classList.remove('open');
 document.getElementById('kOk').onclick = () => { if (!document.getElementById('kText').value.trim()) { document.getElementById('kErr').style.display = 'block'; return; } document.getElementById('keepModal').classList.remove('open'); remove([current.id]); toast('Dispute closed. ' + current.emp + ' can accept the record.'); };
 document.getElementById('roCancel').onclick = () => document.getElementById('reopenModal').classList.remove('open');
+document.getElementById('mockStale').onclick = () => { document.querySelectorAll('.modal-bg.open').forEach(m => m.classList.remove('open')); document.getElementById('stale').style.display = ''; };
+document.getElementById('staleRefresh').onclick = () => { document.getElementById('stale').style.display = 'none'; render(); toast('List refreshed.'); };
 document.getElementById('jsCancel').onclick = () => document.getElementById('jsModal').classList.remove('open');
 document.getElementById('jsOk').onclick = () => { if (!document.getElementById('jsText').value.trim()) { document.getElementById('jsErr').style.display = 'block'; return; } document.getElementById('jsModal').classList.remove('open'); remove([current.id]); toast('Salary for ' + current.emp + ' approved as an exception. Justification recorded.'); };
 document.getElementById('roOk').onclick = () => { if (!document.getElementById('roText').value.trim()) { document.getElementById('roErr').style.display = 'block'; return; } document.getElementById('reopenModal').classList.remove('open'); remove([current.id]); toast('Attendance reopened. Salary record voided.'); };
@@ -322,7 +334,8 @@ document.getElementById('roOk').onclick = () => { if (!document.getElementById('
 
 def sh04():
     return shell("SCR-SH-04", "Approvals inbox", "approvals", "Home / Approvals", SH04_HEAD, SH04_BODY, SH04_SCRIPT,
-                 roles=("manager", "admin"), default="manager", modal=SH04_MODAL)
+                 roles=("manager", "admin"), default="manager", modal=SH04_MODAL,
+                 extra_controls=' <button type="button" class="btn sm" id="mockStale">Show: changed by someone else</button>')
 
 
 
@@ -374,7 +387,7 @@ SH01_BODY = r"""
     </div>
     <button class="btn primary" id="submit" type="submit" style="width:100%;height:42px;justify-content:center;margin-top:4px">Sign in</button>
     <p class="small" style="text-align:center;color:var(--text-2);margin:18px 0 0">Forgot your password? Contact your PMS administrator.</p>
-    <p class="small muted" style="text-align:center;margin:18px 0 0">PMS POC · v1.3</p>
+    <p class="small muted" style="text-align:center;margin:18px 0 0">PMS POC · v1.4</p>
   </form>
 </div>
 """

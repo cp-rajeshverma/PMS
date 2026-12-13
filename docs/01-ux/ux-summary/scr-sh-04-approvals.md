@@ -5,9 +5,9 @@
 | Screen Id | SCR-SH-04 |
 | Module | Shell (aggregates pending items from EIMS, AMS, LMS, SMS) |
 | Roles | Manager (direct reports), Admin (all items of the top-level employee: profile and change requests, attendance, leave, salary, D-58); as an exception, a salary record left without an active approver, decided with a justification (BR-SMS-14, D-214) |
-| User journeys | UJ-SH-04, UJ-EIMS-03, UJ-AMS-03, UJ-LMS-04, UJ-SMS-01, UJ-SMS-03 |
+| User journeys | UJ-SH-04, UJ-EIMS-03, UJ-AMS-03, UJ-AMS-04, UJ-LMS-04, UJ-SMS-01, UJ-SMS-03 |
 | Mockup | `docs/01-ux/mockups/html/scr-sh-04-approvals.html` |
-| Version / status | 1.3 / Approved (D-219; v1.2 D-218) |
+| Version / status | 1.4 / Draft – approval pending (D-220); v1.3 approved (D-219) |
 | Last updated | 2026-12-13 |
 
 ## 1. Purpose

@@ -8,7 +8,7 @@
 </head>
 <body>
 <div class="mock-bar" role="region" aria-label="Mockup controls"><strong>Mockup controls</strong>View as: <label><input type="radio" name="role" value="admin" checked> Admin</label> Mode: <select id="mode" aria-label="Mode"><option value="create">Create (onboard)</option><option value="edit">Edit existing</option></select>
-<span>Tip: email vikram.singh@pms.local shows the duplicate error</span><span class="mock-id">SCR-EIMS-02 · Employee admin form · v1.3</span></div>
+<span>Tip: email vikram.singh@pms.local shows the duplicate error</span><span class="mock-id">SCR-EIMS-02 · Employee admin form · v1.4</span></div>
 <div class="app">
   <header class="header">
     <div class="brand"><div class="brand-mark" aria-hidden="true">P</div>PMS <small>Payroll Management System</small></div>
@@ -51,7 +51,7 @@
     <div class="field"><label for="em" class="req">Email</label><input class="in" id="em" type="email"><div class="err-text" hidden>Enter a valid email that is not used by another employee.</div></div>
     <div class="field"><label for="doj" class="req">Date of joining</label><input class="in" id="doj" type="date" max="2026-11-16"><div class="err-text" hidden>Date of joining cannot be after today.</div></div>
     <div class="field"><label for="role" class="req">Role</label><select class="in" id="role"><option>Employee</option><option>Manager</option></select><div class="hint">Managers can approve their direct reports.</div></div>
-    <div class="field"><label for="mgr" class="req">Manager</label><select class="in" id="mgr"><option value="">Select manager…</option><option>Rahul Mehta (EMP0002)</option><option>None – top-level (approved by Admin)</option></select><div class="err-text" hidden>Select an active manager.</div><div class="hint">Approves this employee's profile, attendance, leave and salary.</div></div>
+    <div class="field"><label for="mgr" class="req">Manager</label><select class="in" id="mgr"><option value="">Select manager…</option><option>Rahul Mehta (EMP0002)</option><option disabled>None – top-level (not available: Rahul Mehta is the top-level employee)</option></select><div class="err-text" hidden>Select an active manager.</div><div class="hint">Approves this employee's profile, attendance, leave and salary.</div></div>
     <div class="field"><label for="rate" class="req">Hourly wage rate (₹)</label><input class="in" id="rate" inputmode="decimal" placeholder="e.g. 250.00"><div class="err-text" hidden>Enter an amount greater than 0, up to 2 decimals.</div><div class="hint" id="rateHint">Used for every new salary record.</div></div>
   </div>
   <div id="danger" style="display:none;border-top:1px solid var(--border);margin-top:8px;padding-top:16px">
@@ -61,7 +61,7 @@
   <div class="form-actions"><a class="btn" href="scr-eims-01-directory.html">Cancel</a><button class="btn primary" type="submit" id="save">Create employee</button></div>
 </form>
 
-    <div class="footer">PMS POC · v1.3</div>
+    <div class="footer">PMS POC · v1.4</div>
   </main>
 </div>
 

@@ -117,7 +117,7 @@ E02_BODY = r"""
     <div class="field"><label for="em" class="req">Email</label><input class="in" id="em" type="email"><div class="err-text" hidden>Enter a valid email that is not used by another employee.</div></div>
     <div class="field"><label for="doj" class="req">Date of joining</label><input class="in" id="doj" type="date" max="2026-11-16"><div class="err-text" hidden>Date of joining cannot be after today.</div></div>
     <div class="field"><label for="role" class="req">Role</label><select class="in" id="role"><option>Employee</option><option>Manager</option></select><div class="hint">Managers can approve their direct reports.</div></div>
-    <div class="field"><label for="mgr" class="req">Manager</label><select class="in" id="mgr"><option value="">Select manager…</option><option>Rahul Mehta (EMP0002)</option><option>None – top-level (approved by Admin)</option></select><div class="err-text" hidden>Select an active manager.</div><div class="hint">Approves this employee's profile, attendance, leave and salary.</div></div>
+    <div class="field"><label for="mgr" class="req">Manager</label><select class="in" id="mgr"><option value="">Select manager…</option><option>Rahul Mehta (EMP0002)</option><option disabled>None – top-level (not available: Rahul Mehta is the top-level employee)</option></select><div class="err-text" hidden>Select an active manager.</div><div class="hint">Approves this employee's profile, attendance, leave and salary.</div></div>
     <div class="field"><label for="rate" class="req">Hourly wage rate (₹)</label><input class="in" id="rate" inputmode="decimal" placeholder="e.g. 250.00"><div class="err-text" hidden>Enter an amount greater than 0, up to 2 decimals.</div><div class="hint" id="rateHint">Used for every new salary record.</div></div>
   </div>
   <div id="danger" style="display:none;border-top:1px solid var(--border);margin-top:8px;padding-top:16px">
@@ -299,7 +299,7 @@ E04_BODY = r"""
 <div class="alert info" id="banner" style="margin-bottom:16px"></div>
 <div class="card">
   <table class="t" id="tbl">
-    <thead><tr><th style="width:22%">Field</th><th id="thOld">Previously approved</th><th id="thNew">Submitted</th></tr></thead>
+    <thead><tr><th style="width:22%">Field</th><th id="thOld">Approved profile</th><th id="thNew">Submitted</th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
   <div class="form-actions" id="acts"><a class="btn" href="scr-sh-04-approvals.html">Back</a><button class="btn danger" id="rej">Reject</button><button class="btn primary" id="apr">Approve</button></div>

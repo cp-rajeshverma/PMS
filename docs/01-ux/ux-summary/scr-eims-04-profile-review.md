@@ -7,7 +7,7 @@
 | Roles | Manager (direct reports), Admin (top-level employees) |
 | User journeys | UJ-EIMS-03, UJ-EIMS-09 (read-only) |
 | Mockup | `docs/01-ux/mockups/html/scr-eims-04-profile-review.html` |
-| Version / status | 1.3 / Approved (D-219; v1.1 D-105) |
+| Version / status | 1.4 / Draft – approval pending (D-220); v1.3 approved (D-219) |
 | Last updated | 2026-12-13 |
 
 ## 1. Purpose
@@ -68,7 +68,7 @@ Header with name, Employee Id, joining and submission dates, and status. Three c
 
 ## 8. Accessibility
 
-Changed rows are marked by a text badge, not only colour; struck-through old values are also in their own column header ("Previously approved").
+Changed rows are marked by a text badge, not only colour; struck-through old values are also in their own column ("Approved profile").
 
 ## 9. Open questions
 

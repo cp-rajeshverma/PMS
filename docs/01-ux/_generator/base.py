@@ -212,7 +212,7 @@ def mock_bar(screen_id, title, roles=("employee", "manager", "admin"), default="
         for r in roles)
     view = f"View as: {radios}" if roles else ""
     return (f'<div class="mock-bar" role="region" aria-label="Mockup controls"><strong>Mockup controls</strong>'
-            f'{view}{extra}<span class="mock-id">{screen_id} · {title} · v1.3</span></div>')
+            f'{view}{extra}<span class="mock-id">{screen_id} · {title} · v1.4</span></div>')
 
 
 def shell(screen_id, title, active, crumbs, head, body, script="", roles=("employee", "manager", "admin"),
@@ -255,7 +255,7 @@ def shell(screen_id, title, active, crumbs, head, body, script="", roles=("emplo
     <div class="crumbs">{crumbs}</div>
     <div class="page-head">{head}</div>
 {body}
-    <div class="footer">PMS POC · v1.3</div>
+    <div class="footer">PMS POC · v1.4</div>
   </main>
 </div>
 {modal}

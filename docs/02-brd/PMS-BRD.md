@@ -34,6 +34,7 @@ Date: December 2026
 | 1.1 | 0.2 | 13-Dec-2026 | Rajesh Verma | Change for baseline v1.1 (D-217): Administrator exception for salary records left without an active approver (D-214) in §4.2 ROLE-ADM, §4.3 note and BR-CMN-14; §2.2 and §2.3 references; §11 rule counts (BR-SMS-14, VR-SMS-05) |
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-217); later changes only through change requests |
 | 1.1 | 1.1 | 13-Dec-2026 | Rajesh Verma | Reference update only (D-219): §2.2 UX Journey Index and summaries v1.3; no requirement change |
+| 1.1 | 1.2 | 13-Dec-2026 | Rajesh Verma | Draft, approval pending (D-220): §5.2 journey UJ-SH-06 Change my password and journey count (UX v1.3); reference only, no requirement change |
 
 ### 1.2 Review and approval
 
@@ -310,7 +311,7 @@ Alongside the main flow: the dashboard and approvals inbox guide every user to t
 
 ### 5.2 Journey index
 
-PMS has 30 journeys (26 user-facing, 4 system) across 17 screens, as approved in the UX Journey Index v1.0.
+PMS has 31 journeys (27 user-facing, 4 system) across 17 screens, as approved in the UX Journey Index v1.3 (D-219).
 
 | Journey id | Journey | Actor | Module(s) | Module BRD ref |
 | --- | --- | --- | --- | --- |
@@ -319,6 +320,7 @@ PMS has 30 journeys (26 user-facing, 4 system) across 17 screens, as approved in
 | UJ-SH-03 | See my tasks and status at a glance | All roles | Shell (all modules) | This anchor §5.3 |
 | UJ-SH-04 | Work through pending approvals | Manager, Admin | Shell (all modules) | This anchor §5.3 |
 | UJ-SH-05 | Log out | All roles | Shell, SUP | M5-SUP (AUTH) |
+| UJ-SH-06 | Change my password | All roles | Shell, SUP | M5-SUP (AUTH) |
 | UJ-EIMS-01 | Onboard a new employee | Admin | EIMS | M1-EIMS |
 | UJ-EIMS-02 | Complete and submit my profile | Employee | EIMS | M1-EIMS |
 | UJ-EIMS-03 | Review a team member's profile | Manager (Admin for top-level) | EIMS | M1-EIMS |

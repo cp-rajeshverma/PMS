@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="assets/pms-mockup.css">
 </head>
 <body>
-<div class="mock-bar" role="region" aria-label="Mockup controls"><strong>Mockup controls</strong>View as: <label><input type="radio" name="role" value="manager" checked> Manager</label><label><input type="radio" name="role" value="admin"> Admin</label><span class="mock-id">SCR-SH-04 · Approvals inbox · v1.3</span></div>
+<div class="mock-bar" role="region" aria-label="Mockup controls"><strong>Mockup controls</strong>View as: <label><input type="radio" name="role" value="manager" checked> Manager</label><label><input type="radio" name="role" value="admin"> Admin</label> <button type="button" class="btn sm" id="mockStale">Show: changed by someone else</button><span class="mock-id">SCR-SH-04 · Approvals inbox · v1.4</span></div>
 <div class="app">
   <header class="header">
     <div class="brand"><div class="brand-mark" aria-hidden="true">P</div>PMS <small>Payroll Management System</small></div>
@@ -41,6 +41,7 @@
   <button class="btn sm" id="bulkClear">Clear</button>
   <span class="small muted">Reject one at a time — remarks are required. Salary records cannot be rejected; disputes are resolved by keeping as is or reopening attendance.</span>
 </div>
+<div class="alert error" id="stale" role="alert" style="display:none;margin-bottom:12px">This item was changed by someone else. Refresh to see the latest. <button class="btn sm" id="staleRefresh" style="margin-left:8px">Refresh</button></div>
 <div class="tbl-wrap" id="tblWrap">
   <table class="t">
     <thead><tr>
@@ -52,7 +53,7 @@
 </div>
 <div class="card empty" id="empty" style="display:none"><b>All caught up</b>Nothing is waiting for your approval.</div>
 
-    <div class="footer">PMS POC · v1.3</div>
+    <div class="footer">PMS POC · v1.4</div>
   </main>
 </div>
 
@@ -185,6 +186,8 @@ document.getElementById('rjOk').onclick = () => { if (!document.getElementById('
 document.getElementById('kCancel').onclick = () => document.getElementById('keepModal').classList.remove('open');
 document.getElementById('kOk').onclick = () => { if (!document.getElementById('kText').value.trim()) { document.getElementById('kErr').style.display = 'block'; return; } document.getElementById('keepModal').classList.remove('open'); remove([current.id]); toast('Dispute closed. ' + current.emp + ' can accept the record.'); };
 document.getElementById('roCancel').onclick = () => document.getElementById('reopenModal').classList.remove('open');
+document.getElementById('mockStale').onclick = () => { document.querySelectorAll('.modal-bg.open').forEach(m => m.classList.remove('open')); document.getElementById('stale').style.display = ''; };
+document.getElementById('staleRefresh').onclick = () => { document.getElementById('stale').style.display = 'none'; render(); toast('List refreshed.'); };
 document.getElementById('jsCancel').onclick = () => document.getElementById('jsModal').classList.remove('open');
 document.getElementById('jsOk').onclick = () => { if (!document.getElementById('jsText').value.trim()) { document.getElementById('jsErr').style.display = 'block'; return; } document.getElementById('jsModal').classList.remove('open'); remove([current.id]); toast('Salary for ' + current.emp + ' approved as an exception. Justification recorded.'); };
 document.getElementById('roOk').onclick = () => { if (!document.getElementById('roText').value.trim()) { document.getElementById('roErr').style.display = 'block'; return; } document.getElementById('reopenModal').classList.remove('open'); remove([current.id]); toast('Attendance reopened. Salary record voided.'); };

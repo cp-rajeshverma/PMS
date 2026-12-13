@@ -7,7 +7,7 @@
 | Roles | Manager (direct reports); Admin (top-level employee only, read limited to those records, D-58) |
 | User journeys | UJ-AMS-03, UJ-AMS-04, UJ-SMS-03 |
 | Mockup | `docs/01-ux/mockups/html/scr-ams-03-team-review.html` |
-| Version / status | 1.3 / Approved (D-219; v1.1 D-105) |
+| Version / status | 1.4 / Draft – approval pending (D-220); v1.3 approved (D-219) |
 | Last updated | 2026-12-13 |
 
 ## 1. Purpose
@@ -16,13 +16,13 @@ Lets a manager approve or reject direct reports' attendance, review history, and
 
 ## 2. Description
 
-Under Attendance, a "Team" tab with two sub-tabs: **Pending** (count) and **History**. Filters: team member, date range (History opens on the current month and includes reports who became inactive, marked "Inactive", D-77). Pending rows above 12 hours carry an **"Over 12 h"** flag (information only). The Admin sees the same screen limited to the top-level employee, without the team-member filter or the "My attendance" tab. Pending rows have checkboxes for multi-select approve (UXQ-01), plus Approve / Reject per row. History shows the decision, remarks and status; an approved day whose salary is disputed shows a "Salary disputed" badge and a **Reopen** button.
+Under Attendance, a "Team" tab with two sub-tabs: **Pending** (count) and **History**. Filters: team member, date range (History opens on the current month and includes reports who became inactive, marked "Inactive", D-77). Pending rows above 12 hours carry an **"Over 12 h"** flag (information only). The Admin sees the same screen limited to the top-level employee, without the team-member filter or the "My attendance" tab. Pending rows have checkboxes for multi-select approve (UXQ-01), plus Approve / Reject per row. History shows the decision, remarks and status; an approved day whose salary is disputed shows a "Salary disputed" badge and a **Reopen** button (the same reopen is also offered as "Reopen attendance" on SCR-SMS-02 and SCR-SH-04, UJ-AMS-04).
 
 ## 3. Navigation
 
 | From (entry point) | To (exit point) | Condition |
 | --- | --- | --- |
-| Attendance → Team tab, SCR-SH-04 "Open", SCR-SMS-02 "Resolve" | This screen | Manager |
+| Attendance → Team tab, SCR-SH-04 "Open" | This screen | Manager |
 | SCR-SH-04 "Open" | This screen (top-level employee only) | Admin |
 | "My attendance" tab | SCR-AMS-01 | – |
 

@@ -7,7 +7,7 @@
 | Roles | Employee / Manager / Admin (different content per role) |
 | User journeys | UJ-SH-01, UJ-SH-03; entry point to UJ-EIMS-02/04, UJ-AMS-01/02, UJ-LMS-01, UJ-SMS-02 |
 | Mockup | `docs/01-ux/mockups/html/scr-sh-03-dashboard.html` |
-| Version / status | 1.3 / Approved (D-219; v1.1 D-105) |
+| Version / status | 1.4 / Draft – approval pending (D-220); v1.3 approved (D-219) |
 | Last updated | 2026-12-13 |
 
 ## 1. Purpose
@@ -26,6 +26,7 @@ Shows each user, right after login, what needs their action and where they stand
 | --- | --- | --- |
 | Login, Home menu | This screen | Signed in |
 | "Fix" / "Enter" (attendance) | SCR-AMS-02 | Item listed |
+| Banner "Complete your profile", "Fix" (rejected profile or change request) | SCR-EIMS-03 | Employee, Manager; profile not approved, or returned with remarks |
 | "Review" (salary) | SCR-SMS-01 | Item listed |
 | "View" (leave) | SCR-LMS-01 | Item listed |
 | "Open approvals inbox" / "Review" | SCR-SH-04 | Manager, Admin |

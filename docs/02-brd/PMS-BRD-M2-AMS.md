@@ -21,6 +21,7 @@ Date: December 2026
 | 1.1 | 0.1 | 09-Dec-2026 | Rajesh Verma | Business decisions of 9 Dec 2026 (D-213, PMS-HLD-Open-Items-Note): reopen only for an active owner (BR-CMN-15) |
 | 1.1 | 0.2 | 13-Dec-2026 | Rajesh Verma | Re-baselined with the BRD set for v1.1 (D-217): §2.2 references updated to the v1.1 set, UX v1.1 (D-105) and decisions D-01 to D-217; no requirement change |
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-217); later changes only through change requests |
+| 1.1 | 1.1 | 13-Dec-2026 | Rajesh Verma | Draft, approval pending (D-220): §5 UJ-AMS-04 screens – the reopen is done in the Reopen attendance dialog of SCR-SMS-02 or SCR-SH-04, also from SCR-AMS-03 History (UX v1.3); reference only, no requirement change |
 
 ### 1.2 Review and approval
 
@@ -119,7 +120,7 @@ Requirement ids are assigned in §7 and listed in the traceability matrix (§15)
 | UJ-AMS-01 | Enter and submit daily attendance (or discard a draft) | Employee | SCR-AMS-01 → SCR-AMS-02 | §7.1, §7.2 |
 | UJ-AMS-02 | Fix and resubmit (or discard) rejected attendance | Employee | SCR-AMS-01 → SCR-AMS-02 | §7.2 |
 | UJ-AMS-03 | Approve or reject team attendance | Manager (Admin for top-level) | SCR-SH-04 → SCR-AMS-03 | §7.3 |
-| UJ-AMS-04 | Reopen attendance after a salary dispute | Manager (Admin for top-level) | SCR-SMS-02 or SCR-SH-04 → SCR-AMS-03 | §7.3 |
+| UJ-AMS-04 | Reopen attendance after a salary dispute | Manager (Admin for top-level) | SCR-SMS-02 or SCR-SH-04 (Reopen attendance dialog); also SCR-AMS-03 History | §7.3 |
 
 ## 6. Status lifecycle
 

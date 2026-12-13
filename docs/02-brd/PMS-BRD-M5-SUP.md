@@ -21,6 +21,7 @@ Date: December 2026
 | 1.1 | 0.1 | 09-Dec-2026 | Rajesh Verma | Aligned with the HLD (D-131, D-141): role wording in FR-UM-010 |
 | 1.1 | 0.2 | 13-Dec-2026 | Rajesh Verma | Change for baseline v1.1 (D-217): FR-UM-013 Admin data scope includes the salary exception of D-214 (BR-SMS-14); §2.2 references updated to the v1.1 set, UX v1.1 (D-105) and decisions D-01 to D-217 |
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-217); later changes only through change requests |
+| 1.1 | 1.1 | 13-Dec-2026 | Rajesh Verma | Draft, approval pending (D-220): journey id UJ-SH-06 in the §6.2 heading and the §13 traceability row (UX v1.3); reference only, no requirement change |
 
 ### 1.2 Review and approval
 
@@ -187,7 +188,7 @@ Business policy only; the architecture is in PMS-HLD-Part01-Architecture-and-Des
 | FR-AUTH-007 | A forgotten password is handled by the Admin; the sign-in page says "Forgot your password? Contact your PMS administrator." There is no self-service reset (C-06). | Must | POC | SCR-SH-01, D-07 | Given the sign-in page, then the help text is shown and no reset link is offered. |
 | FR-AUTH-008 | When sign-in is not possible for technical reasons, the page shows "PMS is unavailable right now. Please try again shortly." and no attempt is counted. | Must | POC | SCR-SH-01 | Given the identity provider cannot be reached, when the user signs in, then the unavailable message is shown. |
 
-### 6.2 Passwords – SCR-SH-02 (UJ-SH-02, change password)
+### 6.2 Passwords – SCR-SH-02 (UJ-SH-02, UJ-SH-06)
 
 | Req id | Requirement | Priority | Phase | UX ref | Acceptance criteria (Given / When / Then) |
 | --- | --- | --- | --- | --- | --- |
@@ -360,7 +361,7 @@ System-wide NFRs are in the anchor §8 and apply in full: NFR-01 (sign-in and pa
 | --- | --- | --- | --- | --- |
 | Sign in (UJ-SH-01) | SCR-SH-01 | FR-AUTH-001 to 008; FR-UM-002 | VR-AUTH-03; BR-AUTH-01, 02; BR-CMN-06 | |
 | Set password on first sign-in (UJ-SH-02) | SCR-SH-01, SCR-SH-02 | FR-AUTH-006, 010, 012 to 015 | VR-AUTH-01, 02; BR-AUTH-03 | |
-| Change password (user menu) | SCR-SH-00, SCR-SH-02 | FR-AUTH-011, 012, 015 | VR-AUTH-01, 02; BR-AUTH-04 | |
+| Change my password (UJ-SH-06) | SCR-SH-00, SCR-SH-02 | FR-AUTH-011, 012, 015 | VR-AUTH-01, 02; BR-AUTH-04 | |
 | Session and log out (UJ-SH-05) | SCR-SH-00 | FR-AUTH-020 to 024 | BR-AUTH-04 | |
 | Security events | – | FR-AUTH-030 | – | |
 | User account at onboarding (UJ-EIMS-01, UJ-SYS-04) | SCR-EIMS-02 | FR-UM-001 to 003 (with FR-EIMS-010, 040, 041) | BR-UM-01 | |
