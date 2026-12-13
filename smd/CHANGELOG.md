@@ -1,5 +1,14 @@
 # SMD changelog
 
+## 2026-12-13 20:08 IST – refresh (UX set v1.5 approved; RUB-UX re-reviewed and confirmed)
+
+- Refreshed from commit `60967c2` (32 commits since `4692655`: three RUB-UX re-reviews, UX set v1.3, v1.4 and v1.5 approved, BRD reference revisions, mockup screenshots retaken, review instructions and internal housekeeping); clean working tree.
+- Quality: Stage 1 Quality Review Score now **81.3 Pass** from QR-009 (UX v1.5, current, confirmed); its Stage 1 quality criterion is met (information only, gate decision unchanged). QR-002 85.0, QR-007 78.8 and QR-008 81.3 are its history (stale). QR-003 to QR-006 stay stale against BRD / HLD v1.1 and UX v1.5. 9 scores recomputed, 0 mismatched.
+- Artifacts: UX Journey Index and 17 UX screens now v1.5 (approved, D-221); PMS-BRD v1.1 rev 1.2, PMS-BRD-M2-AMS and PMS-BRD-M5-SUP v1.1 rev 1.1 (UX references only, approved with D-220). Decisions D-219, D-220 and D-221 added.
+- Findings: 26 opened from the re-reviews (QF-084 to QF-109); QF-084 to QF-100 and the earlier QF-008 to QF-011 closed as fixed in UX v1.4 / v1.5. Open now: QF-101 to QF-109 (1 Medium, 8 Low) for UX.
+- Health stays **Amber**: High finding QF-012 is still open in its review record; it closes with the RUB-BRD re-review.
+- Data: eight activity entries; next actions updated (remaining re-reviews RUB-BRD, RUB-HLD and both gap pairs; decide QF-101 to QF-109; align BRD FR-UM-011 and the anchor UX reference with UX v1.5).
+
 ## 2026-12-13 16:09 IST – refresh (BRD and HLD re-baselined as v1.1; scores confirmed)
 
 - Refreshed from commit `4692655` (11 commits since `fecd62f`: score confirmation, Stage 4 rubric drafts, BRD v1.1 (D-217), HLD v1.1 (D-218), UX summaries SCR-SMS-02 and SCR-SH-04 v1.2, and internal housekeeping); clean working tree.

@@ -1,12 +1,12 @@
 {
   "meta": {
     "smd_version": "1.1",
-    "generated_at": "2026-12-13T16:09+05:30",
+    "generated_at": "2026-12-13T20:08+05:30",
     "generated_by": "SMD update run",
     "repo_root": "D:\\POC\\PMS",
-    "repo_commit": "4692655",
-    "working_tree_note": "Refreshed at 4692655 (12 commits since 0f4102e: score confirmation, Stage 4 rubric drafts, BRD v1.1 (D-217), HLD v1.1 (D-218), UX summaries v1.2 and internal housekeeping); clean working tree apart from this run.",
-    "previous_snapshot": "snapshots/2026-12-13_1244.json",
+    "repo_commit": "60967c2",
+    "working_tree_note": "Refreshed at 60967c2 (25 commits since 4692655: three RUB-UX re-reviews QR-007 to QR-009, UX set v1.3 / v1.4 / v1.5 approved (D-219, D-220, D-221), BRD reference revisions, mockup screenshots retaken, review instructions and internal housekeeping); clean working tree apart from this run.",
+    "previous_snapshot": "snapshots/2026-12-13_1609.json",
     "repo_rel_prefix": "../../",
     "remote_base_url": "https://github.com/cp-rajeshverma/PMS/blob/main/",
     "audience": "customer-facing (rule PR-03 applied)",
@@ -115,8 +115,8 @@
       },
       {
         "date": "2026-12-13",
-        "decisions": 224,
-        "commits": 307,
+        "decisions": 227,
+        "commits": 333,
         "artifacts_done": 72
       }
     ],
@@ -209,7 +209,7 @@
     },
     "target_go_live": "2027-01-29",
     "health": "A",
-    "health_reason": "Stage 3 Solution Design signed off on 9 Dec 2026 (D-216); BRD and HLD re-baselined as v1.1 on 13 Dec 2026 (D-217, D-218). Stage 4 Agile Planning is next and not yet started (dates to be planned). Amber: High finding QF-012 is still open in its review record – the change it asks for is made (BRD v1.1, D-217) and closes with the re-review. Quality scores confirmed on 13 Dec 2026; QR-002, QR-003, QR-004, QR-005, QR-006 are stale against the v1.1 / v1.2 documents and need a re-review. No Critical finding open; nothing overdue."
+    "health_reason": "Stage 3 Solution Design signed off on 9 Dec 2026 (D-216); BRD and HLD re-baselined as v1.1 (D-217, D-218); UX set approved as v1.5 on 13 Dec 2026 (D-219, D-220, D-221). Stage 4 Agile Planning is next and not yet started (dates to be planned). Amber: High finding QF-012 is still open in its review record – the change it asks for is made (BRD v1.1, D-217) and closes with the RUB-BRD re-review. UX Quality Review Score 81.3 Pass, current and confirmed (QR-009); QR-003 to QR-006 are stale and need a re-review. No Critical finding open; nothing overdue."
   },
   "people": [
     {
@@ -434,8 +434,8 @@
                 "kind": "manual"
               },
               {
-                "text": "Information – gate already signed off before quality scoring. Quality Review Score of the stage is Pass (or Conditional with recorded conditions), no knockouts, confirmed – QR-002 85.0 Pass, confirmed, stale – re-review",
-                "met": false,
+                "text": "Information – gate already signed off before quality scoring. Quality Review Score of the stage is Pass (or Conditional with recorded conditions), no knockouts, confirmed – QR-009 81.3 Pass, confirmed",
+                "met": true,
                 "evidence": null,
                 "kind": "quality-score"
               }
@@ -519,14 +519,14 @@
             }
           ],
           "quality": {
-            "score": 85.0,
+            "score": 81.3,
             "band": "Pass",
             "knockouts": [],
             "set_scores": [
-              "QR-002"
+              "QR-009"
             ],
             "gap_scores": [],
-            "stale": true,
+            "stale": false,
             "confirmed": true,
             "information_only": true,
             "sets": [
@@ -534,7 +534,7 @@
                 "rubric": "RUB-UX",
                 "weight": 1,
                 "status": "Reviewed",
-                "id": "QR-002"
+                "id": "QR-009"
               }
             ],
             "pairs": []
@@ -2032,14 +2032,14 @@
     },
     {
       "code": "PMS-UX-JOURNEYS",
-      "name": "UX Journey Index v1.0",
+      "name": "UX Journey Index",
       "type": "UX journey index",
       "stage": 1,
       "step": "Journey index",
-      "version": "1.1",
+      "version": "1.5",
       "status": "Approved",
       "completed": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "path": "docs/01-ux/ux-journey-index.md",
       "source": "declared",
       "reviewers": [
@@ -2053,7 +2053,7 @@
       "author": "Rajesh Verma",
       "planned": null,
       "started": null,
-      "quality_score": "QR-002"
+      "quality_score": "QR-009"
     },
     {
       "code": "PMS-UX-SCR-SH-01",
@@ -2062,10 +2062,10 @@
       "stage": 1,
       "step": "Shell screens",
       "module": "ALL",
-      "version": "1.1",
+      "version": "1.5",
       "status": "Approved",
       "completed": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "path": "docs/01-ux/ux-summary/scr-sh-01-login.md",
       "files": [
         {
@@ -2094,7 +2094,7 @@
       "author": "Rajesh Verma",
       "planned": null,
       "started": null,
-      "quality_score": "QR-002"
+      "quality_score": "QR-009"
     },
     {
       "code": "PMS-UX-SCR-SH-02",
@@ -2103,10 +2103,10 @@
       "stage": 1,
       "step": "Shell screens",
       "module": "ALL",
-      "version": "1.1",
+      "version": "1.5",
       "status": "Approved",
       "completed": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "path": "docs/01-ux/ux-summary/scr-sh-02-set-password.md",
       "files": [
         {
@@ -2131,7 +2131,7 @@
       "author": "Rajesh Verma",
       "planned": null,
       "started": null,
-      "quality_score": "QR-002"
+      "quality_score": "QR-009"
     },
     {
       "code": "PMS-UX-SCR-SH-03",
@@ -2140,10 +2140,10 @@
       "stage": 1,
       "step": "Shell screens",
       "module": "ALL",
-      "version": "1.1",
+      "version": "1.5",
       "status": "Approved",
       "completed": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "path": "docs/01-ux/ux-summary/scr-sh-03-dashboard.md",
       "files": [
         {
@@ -2172,7 +2172,7 @@
       "author": "Rajesh Verma",
       "planned": null,
       "started": null,
-      "quality_score": "QR-002"
+      "quality_score": "QR-009"
     },
     {
       "code": "PMS-UX-SCR-SH-04",
@@ -2181,7 +2181,7 @@
       "stage": 1,
       "step": "Shell screens",
       "module": "ALL",
-      "version": "1.2",
+      "version": "1.5",
       "status": "Approved",
       "completed": "2026-11-15",
       "last_updated": "2026-12-13",
@@ -2213,7 +2213,7 @@
       "author": "Rajesh Verma",
       "planned": null,
       "started": null,
-      "quality_score": "QR-002"
+      "quality_score": "QR-009"
     },
     {
       "code": "PMS-UX-SCR-EIMS-01",
@@ -2222,10 +2222,10 @@
       "stage": 1,
       "step": "EIMS screens",
       "module": "EIMS",
-      "version": "1.1",
+      "version": "1.5",
       "status": "Approved",
       "completed": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "path": "docs/01-ux/ux-summary/scr-eims-01-directory.md",
       "files": [
         {
@@ -2254,7 +2254,7 @@
       "author": "Rajesh Verma",
       "planned": null,
       "started": null,
-      "quality_score": "QR-002"
+      "quality_score": "QR-009"
     },
     {
       "code": "PMS-UX-SCR-EIMS-02",
@@ -2263,10 +2263,10 @@
       "stage": 1,
       "step": "EIMS screens",
       "module": "EIMS",
-      "version": "1.1",
+      "version": "1.5",
       "status": "Approved",
       "completed": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "path": "docs/01-ux/ux-summary/scr-eims-02-admin-form.md",
       "files": [
         {
@@ -2291,7 +2291,7 @@
       "author": "Rajesh Verma",
       "planned": null,
       "started": null,
-      "quality_score": "QR-002"
+      "quality_score": "QR-009"
     },
     {
       "code": "PMS-UX-SCR-EIMS-03",
@@ -2300,10 +2300,10 @@
       "stage": 1,
       "step": "EIMS screens",
       "module": "EIMS",
-      "version": "1.1",
+      "version": "1.5",
       "status": "Approved",
       "completed": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "path": "docs/01-ux/ux-summary/scr-eims-03-my-profile.md",
       "files": [
         {
@@ -2332,7 +2332,7 @@
       "author": "Rajesh Verma",
       "planned": null,
       "started": null,
-      "quality_score": "QR-002"
+      "quality_score": "QR-009"
     },
     {
       "code": "PMS-UX-SCR-EIMS-04",
@@ -2341,10 +2341,10 @@
       "stage": 1,
       "step": "EIMS screens",
       "module": "EIMS",
-      "version": "1.1",
+      "version": "1.5",
       "status": "Approved",
       "completed": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "path": "docs/01-ux/ux-summary/scr-eims-04-profile-review.md",
       "files": [
         {
@@ -2373,7 +2373,7 @@
       "author": "Rajesh Verma",
       "planned": null,
       "started": null,
-      "quality_score": "QR-002"
+      "quality_score": "QR-009"
     },
     {
       "code": "PMS-UX-SCR-AMS-01",
@@ -2382,10 +2382,10 @@
       "stage": 1,
       "step": "AMS screens",
       "module": "AMS",
-      "version": "1.1",
+      "version": "1.5",
       "status": "Approved",
       "completed": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "path": "docs/01-ux/ux-summary/scr-ams-01-my-attendance.md",
       "files": [
         {
@@ -2414,7 +2414,7 @@
       "author": "Rajesh Verma",
       "planned": null,
       "started": null,
-      "quality_score": "QR-002"
+      "quality_score": "QR-009"
     },
     {
       "code": "PMS-UX-SCR-AMS-02",
@@ -2423,10 +2423,10 @@
       "stage": 1,
       "step": "AMS screens",
       "module": "AMS",
-      "version": "1.1",
+      "version": "1.5",
       "status": "Approved",
       "completed": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "path": "docs/01-ux/ux-summary/scr-ams-02-entry.md",
       "files": [
         {
@@ -2455,7 +2455,7 @@
       "author": "Rajesh Verma",
       "planned": null,
       "started": null,
-      "quality_score": "QR-002"
+      "quality_score": "QR-009"
     },
     {
       "code": "PMS-UX-SCR-AMS-03",
@@ -2464,10 +2464,10 @@
       "stage": 1,
       "step": "AMS screens",
       "module": "AMS",
-      "version": "1.1",
+      "version": "1.5",
       "status": "Approved",
       "completed": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "path": "docs/01-ux/ux-summary/scr-ams-03-team-review.md",
       "files": [
         {
@@ -2496,7 +2496,7 @@
       "author": "Rajesh Verma",
       "planned": null,
       "started": null,
-      "quality_score": "QR-002"
+      "quality_score": "QR-009"
     },
     {
       "code": "PMS-UX-SCR-LMS-01",
@@ -2505,10 +2505,10 @@
       "stage": 1,
       "step": "LMS screens",
       "module": "LMS",
-      "version": "1.1",
+      "version": "1.5",
       "status": "Approved",
       "completed": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "path": "docs/01-ux/ux-summary/scr-lms-01-my-leave.md",
       "files": [
         {
@@ -2537,7 +2537,7 @@
       "author": "Rajesh Verma",
       "planned": null,
       "started": null,
-      "quality_score": "QR-002"
+      "quality_score": "QR-009"
     },
     {
       "code": "PMS-UX-SCR-LMS-02",
@@ -2546,10 +2546,10 @@
       "stage": 1,
       "step": "LMS screens",
       "module": "LMS",
-      "version": "1.1",
+      "version": "1.5",
       "status": "Approved",
       "completed": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "path": "docs/01-ux/ux-summary/scr-lms-02-request.md",
       "files": [
         {
@@ -2578,7 +2578,7 @@
       "author": "Rajesh Verma",
       "planned": null,
       "started": null,
-      "quality_score": "QR-002"
+      "quality_score": "QR-009"
     },
     {
       "code": "PMS-UX-SCR-LMS-03",
@@ -2587,10 +2587,10 @@
       "stage": 1,
       "step": "LMS screens",
       "module": "LMS",
-      "version": "1.1",
+      "version": "1.5",
       "status": "Approved",
       "completed": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "path": "docs/01-ux/ux-summary/scr-lms-03-team-review.md",
       "files": [
         {
@@ -2619,7 +2619,7 @@
       "author": "Rajesh Verma",
       "planned": null,
       "started": null,
-      "quality_score": "QR-002"
+      "quality_score": "QR-009"
     },
     {
       "code": "PMS-UX-SCR-SMS-01",
@@ -2628,10 +2628,10 @@
       "stage": 1,
       "step": "SMS screens",
       "module": "SMS",
-      "version": "1.1",
+      "version": "1.5",
       "status": "Approved",
       "completed": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "path": "docs/01-ux/ux-summary/scr-sms-01-my-salary.md",
       "files": [
         {
@@ -2660,7 +2660,7 @@
       "author": "Rajesh Verma",
       "planned": null,
       "started": null,
-      "quality_score": "QR-002"
+      "quality_score": "QR-009"
     },
     {
       "code": "PMS-UX-SCR-SMS-02",
@@ -2669,7 +2669,7 @@
       "stage": 1,
       "step": "SMS screens",
       "module": "SMS",
-      "version": "1.2",
+      "version": "1.5",
       "status": "Approved",
       "completed": "2026-11-15",
       "last_updated": "2026-12-13",
@@ -2701,7 +2701,7 @@
       "author": "Rajesh Verma",
       "planned": null,
       "started": null,
-      "quality_score": "QR-002"
+      "quality_score": "QR-009"
     },
     {
       "code": "PMS-UX-SCR-SH-00",
@@ -2710,10 +2710,10 @@
       "stage": 1,
       "step": "Shell screens",
       "module": "ALL",
-      "version": "1.1",
+      "version": "1.5",
       "status": "Approved",
       "completed": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "path": "docs/01-ux/ux-summary/scr-sh-00-layout.md",
       "files": [
         {
@@ -2742,7 +2742,7 @@
       "author": "Rajesh Verma",
       "planned": null,
       "started": null,
-      "quality_score": "QR-002"
+      "quality_score": "QR-009"
     },
     {
       "code": "PMS-UX-GENERATOR",
@@ -2753,7 +2753,7 @@
       "version": "—",
       "status": "Approved",
       "completed": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "path": "docs/01-ux/_generator/build.py",
       "source": "git",
       "files": [
@@ -2786,7 +2786,7 @@
       "type": "BRD",
       "stage": 2,
       "step": "BRD anchor",
-      "version": "v1.1 (approved baseline)",
+      "version": "v1.1 rev 1.2 (approved; reference update D-220)",
       "status": "Approved",
       "started": "2026-11-18",
       "completed": "2026-11-21",
@@ -2851,7 +2851,7 @@
       "stage": 2,
       "step": "Module BRD AMS",
       "module": "AMS",
-      "version": "v1.1 (approved baseline)",
+      "version": "v1.1 rev 1.1 (approved; reference update D-220)",
       "status": "Approved",
       "started": "2026-11-19",
       "completed": "2026-11-21",
@@ -2949,7 +2949,7 @@
       "stage": 2,
       "step": "Module BRD SUP",
       "module": "ALL",
-      "version": "v1.1 (approved baseline)",
+      "version": "v1.1 rev 1.1 (approved; reference update D-220)",
       "status": "Approved",
       "completed": "2026-11-21",
       "last_updated": "2026-12-13",
@@ -4462,7 +4462,7 @@
       ],
       "reviewers": [],
       "date": "2026-12-13",
-      "verdict": "Pass 78.8 (unconfirmed)",
+      "verdict": "Pass 78.8 (confirmed)",
       "path": null,
       "title": "Quality Review Score RUB-TEMPLATE v1.0"
     },
@@ -4508,7 +4508,7 @@
       ],
       "reviewers": [],
       "date": "2026-12-13",
-      "verdict": "Pass 85.0 (unconfirmed)",
+      "verdict": "Pass 85.0 (confirmed, stale)",
       "path": null,
       "title": "Quality Review Score RUB-UX v1.0"
     },
@@ -4525,7 +4525,7 @@
       ],
       "reviewers": [],
       "date": "2026-12-13",
-      "verdict": "Pass 75.0 (unconfirmed)",
+      "verdict": "Pass 75.0 (confirmed, stale)",
       "path": null,
       "title": "Quality Review Score RUB-BRD v1.0"
     },
@@ -4550,7 +4550,7 @@
       ],
       "reviewers": [],
       "date": "2026-12-13",
-      "verdict": "Pass 80.0 (unconfirmed)",
+      "verdict": "Pass 80.0 (confirmed, stale)",
       "path": null,
       "title": "Quality Review Score RUB-HLD v1.0"
     },
@@ -4585,7 +4585,7 @@
       ],
       "reviewers": [],
       "date": "2026-12-13",
-      "verdict": "Pass 87.6 (unconfirmed)",
+      "verdict": "Pass 87.6 (confirmed, stale)",
       "path": null,
       "title": "Gap Score GAP-UX-BRD v1.0"
     },
@@ -4616,9 +4616,147 @@
       ],
       "reviewers": [],
       "date": "2026-12-13",
-      "verdict": "Pass 92.0 (unconfirmed)",
+      "verdict": "Pass 92.0 (confirmed, stale)",
       "path": null,
       "title": "Gap Score GAP-BRD-HLD v1.0"
+    },
+    {
+      "id": "QR-007",
+      "type": "quality-review",
+      "artifacts": [
+        "PMS-UX-JOURNEY-INDEX",
+        "UXS-SCR-AMS-01",
+        "UXS-SCR-AMS-02",
+        "UXS-SCR-AMS-03",
+        "UXS-SCR-EIMS-01",
+        "UXS-SCR-EIMS-02",
+        "UXS-SCR-EIMS-03",
+        "UXS-SCR-EIMS-04",
+        "UXS-SCR-LMS-01",
+        "UXS-SCR-LMS-02",
+        "UXS-SCR-LMS-03",
+        "UXS-SCR-SH-00",
+        "UXS-SCR-SH-01",
+        "UXS-SCR-SH-02",
+        "UXS-SCR-SH-03",
+        "UXS-SCR-SH-04",
+        "UXS-SCR-SMS-01",
+        "UXS-SCR-SMS-02",
+        "MOCK-SCR-AMS-01",
+        "MOCK-SCR-AMS-02",
+        "MOCK-SCR-AMS-03",
+        "MOCK-SCR-EIMS-01",
+        "MOCK-SCR-EIMS-02",
+        "MOCK-SCR-EIMS-03",
+        "MOCK-SCR-EIMS-04",
+        "MOCK-SCR-LMS-01",
+        "MOCK-SCR-LMS-02",
+        "MOCK-SCR-LMS-03",
+        "MOCK-SCR-SH-00",
+        "MOCK-SCR-SH-01",
+        "MOCK-SCR-SH-02",
+        "MOCK-SCR-SH-03",
+        "MOCK-SCR-SH-04",
+        "MOCK-SCR-SMS-01",
+        "MOCK-SCR-SMS-02"
+      ],
+      "reviewers": [],
+      "date": "2026-12-13",
+      "verdict": "Pass 78.8 (unconfirmed, stale)",
+      "path": null,
+      "title": "Quality Review Score RUB-UX v1.0"
+    },
+    {
+      "id": "QR-008",
+      "type": "quality-review",
+      "artifacts": [
+        "PMS-UX-JOURNEY-INDEX",
+        "UXS-SCR-AMS-01",
+        "UXS-SCR-AMS-02",
+        "UXS-SCR-AMS-03",
+        "UXS-SCR-EIMS-01",
+        "UXS-SCR-EIMS-02",
+        "UXS-SCR-EIMS-03",
+        "UXS-SCR-EIMS-04",
+        "UXS-SCR-LMS-01",
+        "UXS-SCR-LMS-02",
+        "UXS-SCR-LMS-03",
+        "UXS-SCR-SH-00",
+        "UXS-SCR-SH-01",
+        "UXS-SCR-SH-02",
+        "UXS-SCR-SH-03",
+        "UXS-SCR-SH-04",
+        "UXS-SCR-SMS-01",
+        "UXS-SCR-SMS-02",
+        "MOCK-SCR-AMS-01",
+        "MOCK-SCR-AMS-02",
+        "MOCK-SCR-AMS-03",
+        "MOCK-SCR-EIMS-01",
+        "MOCK-SCR-EIMS-02",
+        "MOCK-SCR-EIMS-03",
+        "MOCK-SCR-EIMS-04",
+        "MOCK-SCR-LMS-01",
+        "MOCK-SCR-LMS-02",
+        "MOCK-SCR-LMS-03",
+        "MOCK-SCR-SH-00",
+        "MOCK-SCR-SH-01",
+        "MOCK-SCR-SH-02",
+        "MOCK-SCR-SH-03",
+        "MOCK-SCR-SH-04",
+        "MOCK-SCR-SMS-01",
+        "MOCK-SCR-SMS-02"
+      ],
+      "reviewers": [],
+      "date": "2026-12-13",
+      "verdict": "Pass 81.3 (unconfirmed, stale)",
+      "path": null,
+      "title": "Quality Review Score RUB-UX v1.0"
+    },
+    {
+      "id": "QR-009",
+      "type": "quality-review",
+      "artifacts": [
+        "PMS-UX-JOURNEY-INDEX",
+        "PMS-UX-SCR-AMS-01",
+        "PMS-UX-SCR-AMS-02",
+        "PMS-UX-SCR-AMS-03",
+        "PMS-UX-SCR-EIMS-01",
+        "PMS-UX-SCR-EIMS-02",
+        "PMS-UX-SCR-EIMS-03",
+        "PMS-UX-SCR-EIMS-04",
+        "PMS-UX-SCR-LMS-01",
+        "PMS-UX-SCR-LMS-02",
+        "PMS-UX-SCR-LMS-03",
+        "PMS-UX-SCR-SH-00",
+        "PMS-UX-SCR-SH-01",
+        "PMS-UX-SCR-SH-02",
+        "PMS-UX-SCR-SH-03",
+        "PMS-UX-SCR-SH-04",
+        "PMS-UX-SCR-SMS-01",
+        "PMS-UX-SCR-SMS-02",
+        "MOCK-SCR-AMS-01",
+        "MOCK-SCR-AMS-02",
+        "MOCK-SCR-AMS-03",
+        "MOCK-SCR-EIMS-01",
+        "MOCK-SCR-EIMS-02",
+        "MOCK-SCR-EIMS-03",
+        "MOCK-SCR-EIMS-04",
+        "MOCK-SCR-LMS-01",
+        "MOCK-SCR-LMS-02",
+        "MOCK-SCR-LMS-03",
+        "MOCK-SCR-SH-00",
+        "MOCK-SCR-SH-01",
+        "MOCK-SCR-SH-02",
+        "MOCK-SCR-SH-03",
+        "MOCK-SCR-SH-04",
+        "MOCK-SCR-SMS-01",
+        "MOCK-SCR-SMS-02"
+      ],
+      "reviewers": [],
+      "date": "2026-12-13",
+      "verdict": "Pass 81.3 (confirmed)",
+      "path": null,
+      "title": "Quality Review Score RUB-UX v1.0"
     }
   ],
   "findings": [
@@ -5468,7 +5606,7 @@
       "target": null,
       "category": "Missing",
       "severity": "Low",
-      "status": "Open",
+      "status": "Resolved",
       "owner": "UX designer",
       "due": null,
       "summary": "Changing one's own password from the user menu has a screen (SCR-SH-02, change mode) but no journey id in the journey index",
@@ -5482,7 +5620,7 @@
       "target": null,
       "category": "Inconsistent",
       "severity": "Low",
-      "status": "Open",
+      "status": "Resolved",
       "owner": "UX designer",
       "due": null,
       "summary": "Field validation references mix older rule ids (EIMS-V2, AMS-V1, BR-C3, BR-C6) with BRD ids (VR-EIMS-05, BR-CMN-08); several input validations (names, address, Zip) carry no rule id",
@@ -5496,7 +5634,7 @@
       "target": null,
       "category": "Inconsistent",
       "severity": "Low",
-      "status": "Open",
+      "status": "Resolved",
       "owner": "UX designer",
       "due": null,
       "summary": "Screen navigation tables miss some journey paths: SCR-SH-03 has no exit row to SCR-EIMS-03 (UJ-EIMS-02/04), and SCR-SMS-02 has no exit to SCR-AMS-03 although SCR-AMS-03 lists it as an entry",
@@ -5510,7 +5648,7 @@
       "target": "PMS-UX-JOURNEY-INDEX",
       "category": "Inconsistent",
       "severity": "Low",
-      "status": "Open",
+      "status": "Resolved",
       "owner": "UX designer",
       "due": null,
       "summary": "Manager menu item is 'My Team' in SCR-SH-00 §6 and 'Employees (team)' in the journey index navigation map; SCR-SH-03 empty text and SCR-SH-04 'item changed meanwhile' state are not shown in the mockups",
@@ -6524,6 +6662,370 @@
       "summary": "The AMS §3.1.4 transition row for saving a Rejected entry is worded as a review note rather than a stated transition",
       "origin": "declared",
       "rule": "GBH-R04"
+    },
+    {
+      "id": "QF-084",
+      "review": "QR-007",
+      "source": "MOCK-SCR-SMS-02",
+      "target": "UXS-SCR-SMS-02",
+      "category": "Inconsistent",
+      "severity": "Medium",
+      "status": "Resolved",
+      "owner": "UX designer",
+      "due": null,
+      "summary": "SCR-SMS-02 and SCR-SH-04 summaries are v1.2 (Admin decides a salary record left without an active approver, with a justification, flagged in the list; BR-SMS-14, D-214) but both mockups are still v1.1 and show neither the exception row nor the flag",
+      "origin": "declared",
+      "rule": "UX-R07"
+    },
+    {
+      "id": "QF-085",
+      "review": "QR-007",
+      "source": "MOCK-SCR-AMS-03",
+      "target": "UXS-SCR-AMS-03",
+      "category": "Inconsistent",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "UX designer",
+      "due": null,
+      "summary": "Reopen-attendance dialogs in the SCR-SH-04, SCR-AMS-03 and SCR-SMS-02 mockups pre-fill the remarks and accept a blank value; the summaries make the remarks required (not blank, max 500)",
+      "origin": "declared",
+      "rule": "UX-R07"
+    },
+    {
+      "id": "QF-086",
+      "review": "QR-007",
+      "source": "MOCK-SCR-SH-02",
+      "target": "UXS-SCR-SH-02",
+      "category": "Inconsistent",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "UX designer",
+      "due": null,
+      "summary": "Smaller summary–mockup mismatches: SCR-SH-02 checklist omits 'different from the current or temporary password' (D-97); SCR-EIMS-02 offers 'None – top-level' while a top-level employee exists (D-104); SCR-EIMS-04 §8 names the old-value column 'Previously approved', §2 and the mockup 'Approved profile'",
+      "origin": "declared",
+      "rule": "UX-R07"
+    },
+    {
+      "id": "QF-087",
+      "review": "QR-007",
+      "source": "UXS-SCR-LMS-02",
+      "target": null,
+      "category": "Inconsistent",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "UX designer",
+      "due": null,
+      "summary": "Leave request / submission date has three data-source names: Leave.date (SCR-LMS-02), Leave.requestDate (SCR-LMS-01), Leave.submittedDate (SCR-LMS-03); align with the BRD data requirements",
+      "origin": "declared",
+      "rule": "UX-R03"
+    },
+    {
+      "id": "QF-088",
+      "review": "QR-007",
+      "source": "PMS-UX-JOURNEY-INDEX",
+      "target": "UXS-SCR-SMS-02",
+      "category": "Inconsistent",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "UX designer",
+      "due": null,
+      "summary": "Journey index (v1.1) not updated for the v1.2 Admin exception: screen catalogue roles of SCR-SH-04 and SCR-SMS-02 and the journeys (UJ-SMS-01 / UJ-SMS-03 actor) do not mention deciding a salary record left without an active approver",
+      "origin": "declared",
+      "rule": "UX-R04"
+    },
+    {
+      "id": "QF-089",
+      "review": "QR-007",
+      "source": "UXS-SCR-SMS-02",
+      "target": null,
+      "category": "Missing",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "UX designer",
+      "due": null,
+      "summary": "Concurrent-change state ('changed by someone else, refresh') is defined on SCR-SH-04 only; SCR-AMS-03 and SCR-SMS-02, where the same items are decided, have no such state",
+      "origin": "declared",
+      "rule": "UX-R05"
+    },
+    {
+      "id": "QF-090",
+      "review": "QR-007",
+      "source": "MOCK-SCR-SH-00",
+      "target": "UXS-SCR-SH-00",
+      "category": "NFR-gap",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "UX designer",
+      "due": null,
+      "summary": "Muted text colour #7b8794 gives 3.66:1 on white and 3.23:1 on the voided / inactive badge background (warning badge 4.48:1), below the 4.5:1 stated in SCR-SH-00 §8; used for 12 px table headers, hints and notes. SCR-EIMS-02 'Employee Id' label is not bound to its input",
+      "origin": "declared",
+      "rule": "UX-R08"
+    },
+    {
+      "id": "QF-091",
+      "review": "QR-008",
+      "source": "PMS-UX-JOURNEY-INDEX",
+      "target": "UXS-SCR-EIMS-02",
+      "category": "Missing",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "UX designer",
+      "due": null,
+      "summary": "Changing an employee's role (Employee ↔ Manager) is an Admin task on SCR-EIMS-02 (BR-EIMS-06) but no journey names it; UJ-EIMS-06 covers manager and hourly wage rate only",
+      "origin": "declared",
+      "rule": "UX-R01"
+    },
+    {
+      "id": "QF-092",
+      "review": "QR-008",
+      "source": "PMS-UX-JOURNEY-INDEX",
+      "target": "UXS-SCR-EIMS-01",
+      "category": "Inconsistent",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "UX designer",
+      "due": null,
+      "summary": "UJ-EIMS-09 gives Manager and Admin the path SCR-EIMS-01 → SCR-EIMS-04 (read-only), but SCR-EIMS-01 offers 'View' to the Manager only; Admin rows have Edit and Reset password",
+      "origin": "declared",
+      "rule": "UX-R04"
+    },
+    {
+      "id": "QF-093",
+      "review": "QR-008",
+      "source": "UXS-SCR-AMS-03",
+      "target": "UXS-SCR-SH-04",
+      "category": "Missing",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "UX designer",
+      "due": null,
+      "summary": "SCR-AMS-03, SCR-LMS-03 and SCR-SMS-02 are opened from the inbox ('Open') but their navigation tables give no return to SCR-SH-04; SCR-EIMS-04 does ('Back')",
+      "origin": "declared",
+      "rule": "UX-R04"
+    },
+    {
+      "id": "QF-094",
+      "review": "QR-008",
+      "source": "UXS-SCR-EIMS-02",
+      "target": "MOCK-SCR-EIMS-02",
+      "category": "Missing",
+      "severity": "Medium",
+      "status": "Resolved",
+      "owner": "UX designer",
+      "due": null,
+      "summary": "Agreed block on deactivating a manager with active direct reports (UXQ-13, D-29) and on Manager → Employee while reports exist (BR-EIMS-06) has no message in §7 or the mockup",
+      "origin": "declared",
+      "rule": "UX-R05"
+    },
+    {
+      "id": "QF-095",
+      "review": "QR-008",
+      "source": "UXS-SCR-LMS-02",
+      "target": "MOCK-SCR-LMS-02",
+      "category": "Missing",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "UX designer",
+      "due": null,
+      "summary": "SCR-LMS-02 has no profile-not-approved state (VR-LMS-06 is listed in §6); only SCR-LMS-01 disables '+ Request leave'. Mockups of SCR-AMS-01 / SCR-LMS-01 do not show that banner either",
+      "origin": "declared",
+      "rule": "UX-R05"
+    },
+    {
+      "id": "QF-096",
+      "review": "QR-008",
+      "source": "UXS-SCR-EIMS-04",
+      "target": null,
+      "category": "Ambiguous",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "UX designer",
+      "due": null,
+      "summary": "Field tables: filter validations without rule id (SCR-AMS-01 month, SCR-AMS-03 / SCR-LMS-03 'From ≤ To'); SCR-SMS-02 filters not listed; SCR-EIMS-04 profile fields in one row and reject remarks sourced from Employee.remarks also for a change request",
+      "origin": "declared",
+      "rule": "UX-R03"
+    },
+    {
+      "id": "QF-097",
+      "review": "QR-008",
+      "source": "MOCK-SCR-SH-02",
+      "target": "UXS-SCR-SH-02",
+      "category": "Inconsistent",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "UX designer",
+      "due": null,
+      "summary": "Password policy: SCR-SH-02 §6 says 'not containing the Employee Id'; the mockup checklist reads 'Not your Employee Id' and checks equality only",
+      "origin": "declared",
+      "rule": "UX-R07"
+    },
+    {
+      "id": "QF-098",
+      "review": "QR-008",
+      "source": "UXS-SCR-EIMS-04",
+      "target": "MOCK-SCR-EIMS-04",
+      "category": "Inconsistent",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "UX designer",
+      "due": null,
+      "summary": "SCR-EIMS-04 §2 announces 'Three cases' but lists four; the §7 'Already approved/rejected by <name>' banner is not in the mockup. SCR-EIMS-02 deactivate dialog says open items 'stay as they are' while §5 says they stay with the approver (D-104)",
+      "origin": "declared",
+      "rule": "UX-R07"
+    },
+    {
+      "id": "QF-099",
+      "review": "QR-008",
+      "source": "MOCK-SCR-SH-00",
+      "target": "UXS-SCR-SH-00",
+      "category": "NFR-gap",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "UX designer",
+      "due": null,
+      "summary": "Summaries state that errors are linked to fields and dialogs trap focus; the mockups' error texts carry no aria-describedby link and dialogs do not keep focus inside",
+      "origin": "declared",
+      "rule": "UX-R08"
+    },
+    {
+      "id": "QF-100",
+      "review": "QR-008",
+      "source": "PMS-UX-JOURNEY-INDEX",
+      "target": null,
+      "category": "Ambiguous",
+      "severity": "Low",
+      "status": "Resolved",
+      "owner": "UX designer",
+      "due": null,
+      "summary": "UX documents have no Document ID or revision (version only), and 12 of 17 summaries are labelled 1.3 while the index and all mockups are 1.4; pinning and staleness rely on file path and version",
+      "origin": "declared",
+      "rule": "UX-R02"
+    },
+    {
+      "id": "QF-101",
+      "review": "QR-009",
+      "source": "PMS-UX-SCR-AMS-03",
+      "target": "PMS-UX-JOURNEY-INDEX",
+      "category": "Inconsistent",
+      "severity": "Medium",
+      "status": "Open",
+      "owner": "UX designer",
+      "due": null,
+      "summary": "SCR-AMS-03, SCR-LMS-03 and SCR-SMS-02 §5 name only the Manager for Approve, Reject, Reopen and Keep as is, and their remark fields are editable by the Manager only, while the Roles rows, UJ-AMS-03/04, UJ-LMS-04, UJ-SMS-01/03 and the mockups let the Admin decide the top-level employee's items",
+      "origin": "declared",
+      "rule": "UX-R04"
+    },
+    {
+      "id": "QF-102",
+      "review": "QR-009",
+      "source": "PMS-UX-JOURNEY-INDEX",
+      "target": "PMS-UX-SCR-AMS-03",
+      "category": "Inconsistent",
+      "severity": "Low",
+      "status": "Open",
+      "owner": "UX designer",
+      "due": null,
+      "summary": "SCR-AMS-03 lists UJ-SMS-03 among its journeys, but the index gives UJ-SMS-03 the screens SCR-SMS-02 or SCR-SH-04 only",
+      "origin": "declared",
+      "rule": "UX-R04"
+    },
+    {
+      "id": "QF-103",
+      "review": "QR-009",
+      "source": "PMS-UX-SCR-SH-03",
+      "target": "MOCK-SCR-SH-03",
+      "category": "Missing",
+      "severity": "Low",
+      "status": "Open",
+      "owner": "UX designer",
+      "due": null,
+      "summary": "Admin dashboard tile 'Profiles not yet approved' has no navigation row (e.g. to SCR-EIMS-01 with the status filter) in the summary or the mockup",
+      "origin": "declared",
+      "rule": "UX-R04"
+    },
+    {
+      "id": "QF-104",
+      "review": "QR-009",
+      "source": "PMS-UX-SCR-SH-04",
+      "target": "PMS-UX-SCR-SMS-02",
+      "category": "Missing",
+      "severity": "Low",
+      "status": "Open",
+      "owner": "UX designer",
+      "due": null,
+      "summary": "SCR-SH-04 §4 has no row for the Keep as is explanation (Salary.resolutionExplanation, VR-SMS-02); its single dialog row maps remarks, reopen remarks and justification to a generic 'Record.remarks'",
+      "origin": "declared",
+      "rule": "UX-R03"
+    },
+    {
+      "id": "QF-105",
+      "review": "QR-009",
+      "source": "PMS-UX-SCR-SMS-01",
+      "target": "PMS-UX-SCR-AMS-02",
+      "category": "Missing",
+      "severity": "Low",
+      "status": "Open",
+      "owner": "UX designer",
+      "due": null,
+      "summary": "SCR-SMS-01 has no state for a record changed or voided (reopen, nightly reconciliation) while the employee accepts or disputes it; SCR-AMS-02 has no profile-not-approved state for direct entry although VR-AMS-05 is listed",
+      "origin": "declared",
+      "rule": "UX-R05"
+    },
+    {
+      "id": "QF-106",
+      "review": "QR-009",
+      "source": "MOCK-SCR-SH-04",
+      "target": "MOCK-SCR-EIMS-01",
+      "category": "Inconsistent",
+      "severity": "Low",
+      "status": "Open",
+      "owner": "UX designer",
+      "due": null,
+      "summary": "Sample data differ across mockups: the top-level employee's rate is 400.00 on SCR-EIMS-01/02 but salary rows on SCR-SH-04 / SCR-SMS-02 use ₹ 600/h; the manager dashboard approval counts (1/3/2/3, badge 9) differ from the 12 items in the SCR-SH-04 inbox",
+      "origin": "declared",
+      "rule": "UX-R07"
+    },
+    {
+      "id": "QF-107",
+      "review": "QR-009",
+      "source": "PMS-UX-SCR-SH-03",
+      "target": "MOCK-SCR-SH-03",
+      "category": "Inconsistent",
+      "severity": "Low",
+      "status": "Open",
+      "owner": "UX designer",
+      "due": null,
+      "summary": "SCR-SH-03 summary gives the Manager the Employee content plus the approvals card, but the mockup shows 'Recent activity' to the Employee only and has no profile-not-approved banner variant; SCR-SH-04 mockup gives disputed rows no 'Open' action although §3 offers 'Open' on a row",
+      "origin": "declared",
+      "rule": "UX-R07"
+    },
+    {
+      "id": "QF-108",
+      "review": "QR-009",
+      "source": "PMS-UX-JOURNEY-INDEX",
+      "target": "PMS-UX-SCR-AMS-02",
+      "category": "Missing",
+      "severity": "Low",
+      "status": "Open",
+      "owner": "UX designer",
+      "due": null,
+      "summary": "Discarding a Draft or Rejected attendance (BR-AMS-04, D-77; Discard on SCR-AMS-02) has no journey; UJ-AMS-02 ends with 'Submitted again' only",
+      "origin": "declared",
+      "rule": "UX-R01"
+    },
+    {
+      "id": "QF-109",
+      "review": "QR-009",
+      "source": "MOCK-SCR-SH-04",
+      "target": "PMS-UX-SCR-AMS-03",
+      "category": "NFR-gap",
+      "severity": "Low",
+      "status": "Open",
+      "owner": "UX designer",
+      "due": null,
+      "summary": "Selected tab shown by styling only: SCR-SH-04 tabs use role='tablist' with links lacking role='tab' / aria-selected; team sub-tabs on SCR-AMS-03, SCR-LMS-03, SCR-SMS-02 carry no aria-current or aria-selected",
+      "origin": "declared",
+      "rule": "UX-R08"
     }
   ],
   "coverage": [
@@ -6585,6 +7087,36 @@
     }
   ],
   "decisions": [
+    {
+      "id": "D-221",
+      "title": "UX set v1.5 approved",
+      "date": "2026-12-13",
+      "author": "Rajesh Verma",
+      "area": "UX",
+      "stage": 1,
+      "summary": "findings of the UX quality review QR-008 (QF-091 to QF-100) applied. Product-owner decisions taken on 13 Dec 2026: (a) QF-094 – SCR-EIMS-02 refuses to deactivate an employee who has active direct reports, or for whom decisions of inactive direct reports still wait, and refuses Manager → Employee while active reports exist; the message lists the reports (with links to reassign them) or the waiting items (applies D-29, D-71, D-213, BR-CMN-14, BR-EIMS-06; HLD EIMS-BUS-002, 004, 008); (b) QF-091 – the role change is part of UJ-EIMS-06, renamed \"Change role, manager, hourly wage rate or date of joining\" as in PMS-BRD-M1-EIMS §5; no new journey (31 journeys); (c) QF-091 – a role change ends all the user's open sessions and the new role applies at the next sign-in, as the approved HLD already designs it (EIMS0040, UM0050, XF-09); BRD FR-UM-011 (\"until then the menu stays as it was\") reads as if sessions continue and should be aligned in the next BRD revision (wording only). Other changes: (1) UX Journey Index v1.5 – UJ-EIMS-06 and UJ-EIMS-07 outcomes, document control (Document ID, revision); (2) 17 UX summaries v1.5 – Document ID PMS-UX-SCR-… and revision rows; SCR-EIMS-01 Admin \"View\" to the read-only profile; SCR-EIMS-02 role-change effect, deactivation and role-change blocked states and dialog text; SCR-EIMS-04 five cases incl. \"Already decided\", one field row per profile field, change-request remarks source; \"Back to approvals\" exits on SCR-AMS-03, SCR-LMS-03, SCR-SMS-02; SCR-LMS-02 profile-not-approved state; filter rule references (FR-AMS-001, FR-AMS-020, FR-LMS-020, VR-SMS-03); SCR-SMS-02 filter rows; SCR-SH-00 session ended by a role change; (3) 17 mockups rebuilt from the generator as v1.5 – the SCR-EIMS-02 cases above, Admin \"View\" in SCR-EIMS-01, \"Already decided\" case in SCR-EIMS-04, back link from the inbox, profile-not-approved controls on SCR-AMS-01, SCR-LMS-01 and SCR-LMS-02, password rule \"Doesn't contain your Employee Id\" checked as such (VR-AUTH-01), field errors linked to their inputs and dialogs keeping focus (Esc closes, focus returns). Screenshots (mockups/png) to be retaken from the v1.5 mockups. No business rule change. Applied on approval: version rows \"1.5 / Approved (D-221)\" and revision 1.0 in the journey index and the 17 summaries, journey index sign-off row. Approved by the product owner on 13 Dec 2026.",
+      "path": "docs/decisions/decision-log.md"
+    },
+    {
+      "id": "D-220",
+      "title": "UX set v1.4 approved",
+      "date": "2026-12-13",
+      "author": "Rajesh Verma",
+      "area": "UX",
+      "stage": 1,
+      "summary": "small corrections after v1.3 (D-219): (1) UX Journey Index v1.4 – UJ-AMS-04 screens corrected (the reopen is done in the \"Reopen attendance\" dialog of SCR-SMS-02 or SCR-SH-04, and from SCR-AMS-03 History; no navigation to SCR-AMS-03), navigation map names the manager's item \"My Team\" and the Admin's \"Employees\"; (2) UX summaries v1.4 – SCR-SH-03 navigation row to SCR-EIMS-03 (profile banner and \"Fix\"), SCR-AMS-03 entry \"SCR-SMS-02 Resolve\" removed, SCR-SH-04 lists UJ-AMS-04, SCR-EIMS-04 old-value column named \"Approved profile\" throughout; the other 13 summaries stay v1.3; (3) 17 mockups rebuilt as v1.4 – SCR-SH-03 shows \"You're all caught up.\" (mockup control), SCR-SH-04 shows the \"changed by someone else\" state (mockup control), SCR-SH-02 checklist adds \"Not your current or temporary password\" (VR-AUTH-01), SCR-EIMS-02 does not offer \"None – top-level\" while a top-level employee exists (VR-EIMS-05), SCR-EIMS-04 column \"Approved profile\"; 15 screenshots retaken from the v1.4 mockups; (4) BRD references only, no requirement change: PMS-BRD 1.1 rev 1.2 (§5.2 UJ-SH-06 and journey count), PMS-BRD-M2-AMS 1.1 rev 1.1 (§5 UJ-AMS-04 screens), PMS-BRD-M5-SUP 1.1 rev 1.1 (§6.2 heading and §13 row for UJ-SH-06). Applied on approval: version rows \"1.4 / Approved (D-220)\" in the journey index and the four changed summaries, journey index sign-off row, BRD revision rows marked approved and the anchor §2.2 UX reference set to v1.4. Approved by the product owner on 13 Dec 2026.",
+      "path": "docs/decisions/decision-log.md"
+    },
+    {
+      "id": "D-219",
+      "title": "UX set v1.3 approved",
+      "date": "2026-12-13",
+      "author": "Rajesh Verma",
+      "area": "UX",
+      "stage": 1,
+      "summary": "prepared after the UX quality review of 13 Dec 2026: (1) UX Journey Index v1.3 – new journey UJ-SH-06 Change my password (31 journeys, 27 user-facing); the Administrator exception of D-214 (a salary record left without an active approver, decided with a justification, BR-SMS-14) added to UJ-SMS-01, UJ-SMS-03 and the screen catalogue roles of SCR-SH-04 and SCR-SMS-02; (2) 17 UX summaries v1.3 – rule references aligned with the BRD baseline v1.1 (D-217): the old ids (EIMS-V1..V6, AMS-V1..V5, LMS-V1..V6, SMS-R1..R4, BR-C1..C8, decision items such as E1, S5, O3) replaced by the BRD BR / VR / FR ids, validations without a rule id now cite one (e.g. VR-EIMS-07..09, VR-AMS-06, VR-AUTH-01..03); leave dates named as in the BRD (Request Date and Submitted Date, BR-LMS-07; replaces Leave.date in SCR-LMS-02); SCR-SH-04 and SCR-SMS-02 describe the exception approval with its justification dialog (VR-SMS-05) and messages; SCR-AMS-03 and SCR-SMS-02 add the state \"This item was changed by someone else. Refresh to see the latest.\"; (3) 17 mockups rebuilt from the generator as v1.3 – exception rows flagged \"No active approver\" with a justification dialog in SCR-SH-04 and SCR-SMS-02 (Admin view; Admin pending count 6), reopen-attendance remarks required (no pre-filled text) in SCR-SH-04, SCR-AMS-03 and SCR-SMS-02, a mockup control to show the \"changed by someone else\" state in SCR-AMS-03 and SCR-SMS-02, muted text #616d7a and warning #9a5900 so that text meets the 4.5:1 contrast stated in SCR-SH-00 §8, Employee Id label bound to its field in SCR-EIMS-02. No business rule change; BRD and HLD unchanged. Screenshots (mockups/png) are retaken with the next mockup build. Applied on approval: version rows \"1.3 / Approved (D-219)\", sign-off row in the journey index, BRD anchor §2.2 UX reference v1.3 (PMS-BRD 1.1 rev 1.1, reference only). Approved by the product owner on 13 Dec 2026.",
+      "path": "docs/decisions/decision-log.md"
+    },
     {
       "id": "D-218",
       "title": "HLD v1.1 for the Administrator exception (D-214) and BRD v1.1",
@@ -10928,6 +11460,70 @@
       "type": "status-change",
       "summary": "Eight Stage 4 rubrics drafted for review (brief, PRD, UX specification, architecture, stories; BRD→PRD, HLD→Architecture, PRD→Stories).",
       "ref": "#/quality"
+    },
+    {
+      "date": "2026-12-13",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "commit",
+      "summary": "Quality review instructions updated: the review command is chosen per session; large sets are read in slices; re-review rules.",
+      "ref": "8e65b88"
+    },
+    {
+      "date": "2026-12-13",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "quality-review",
+      "summary": "Quality Review Score RUB-UX re-review recorded: 78.8 Pass (QR-007); 7 findings raised (1 Medium, 6 Low).",
+      "ref": "#/score/QR-007"
+    },
+    {
+      "date": "2026-12-13",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "decision",
+      "summary": "UX set v1.3 approved (D-219): Administrator exception (D-214) in the journeys and mockups, journey UJ-SH-06, BRD rule ids, contrast; BRD anchor UX reference v1.3.",
+      "ref": "D-219"
+    },
+    {
+      "date": "2026-12-13",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "decision",
+      "summary": "UX set v1.4 approved (D-220): UJ-AMS-04 screens, \"My Team\" label, dashboard and inbox states; 15 screenshots retaken; BRD reference revisions approved.",
+      "ref": "D-220"
+    },
+    {
+      "date": "2026-12-13",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "quality-review",
+      "summary": "Quality Review Score RUB-UX re-review recorded: 81.3 Pass (QR-008); 10 findings raised (1 Medium, 9 Low); 11 earlier findings closed as fixed in UX v1.4.",
+      "ref": "#/score/QR-008"
+    },
+    {
+      "date": "2026-12-13",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "decision",
+      "summary": "UX set v1.5 approved (D-221): role change in UJ-EIMS-06 ends open sessions, deactivation and role-change blocks, Admin read-only view, back to approvals, profile-not-approved state, document control (Document ID and revision).",
+      "ref": "D-221"
+    },
+    {
+      "date": "2026-12-13",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "quality-review",
+      "summary": "Quality Review Score RUB-UX re-review recorded on UX v1.5: 81.3 Pass (QR-009), confirmed by the product owner; 9 findings raised (1 Medium, 8 Low); the 10 findings of QR-008 closed as fixed.",
+      "ref": "#/score/QR-009"
+    },
+    {
+      "date": "2026-12-13",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "commit",
+      "summary": "15 mockup screenshots retaken from the v1.5 mockups (D-221).",
+      "ref": "60967c2"
     }
   ],
   "change_requests": [],
@@ -11013,10 +11609,22 @@
       "ref": "#/stage/4"
     },
     {
-      "item": "Re-run the quality reviews against the v1.1 documents in a new session: RUB-BRD, RUB-HLD, RUB-UX, GAP-UX-BRD --gate, GAP-BRD-HLD --gate; then confirm them",
+      "item": "Re-run the remaining quality reviews against the v1.1 documents in a new session: RUB-BRD, RUB-HLD, GAP-UX-BRD --gate, GAP-BRD-HLD --gate; then confirm them (RUB-UX done: QR-009)",
       "owner": "Enterprise Architect",
       "when": "Before Stage 4 starts",
       "ref": "#/quality"
+    },
+    {
+      "item": "Decide owner, due date and status of findings QF-101 to QF-109 (QR-009, UX v1.5)",
+      "owner": "Product owner",
+      "when": "Before Stage 4 starts",
+      "ref": "#/score/QR-009"
+    },
+    {
+      "item": "Align BRD FR-UM-011 wording with the role-change behaviour of D-221 (sessions end; new role at next sign-in) and the anchor UX reference (§2.2 v1.4, §5.2 v1.3) with UX v1.5 in the next BRD revision",
+      "owner": "Enterprise Architect",
+      "when": "Next BRD revision",
+      "ref": "D-221"
     },
     {
       "item": "Approve the eight Stage 4 rubrics after fixing the PRD and story id formats in the configuration",
@@ -11075,9 +11683,9 @@
       "folder": "docs/01-ux/_generator",
       "kind": "code",
       "ext": ".py",
-      "size": 26835,
+      "size": 28695,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "AMS",
       "links": []
@@ -11087,9 +11695,9 @@
       "folder": "docs/01-ux/_generator",
       "kind": "code",
       "ext": ".py",
-      "size": 19424,
+      "size": 21056,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": []
@@ -11113,9 +11721,9 @@
       "folder": "docs/01-ux/_generator",
       "kind": "code",
       "ext": ".py",
-      "size": 29163,
+      "size": 33431,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "EIMS",
       "links": []
@@ -11125,9 +11733,9 @@
       "folder": "docs/01-ux/_generator",
       "kind": "code",
       "ext": ".py",
-      "size": 21236,
+      "size": 22598,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "LMS",
       "links": []
@@ -11137,9 +11745,9 @@
       "folder": "docs/01-ux/_generator",
       "kind": "code",
       "ext": ".py",
-      "size": 30288,
+      "size": 35161,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": []
@@ -11149,9 +11757,9 @@
       "folder": "docs/01-ux/_generator",
       "kind": "code",
       "ext": ".py",
-      "size": 20730,
+      "size": 24198,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "SMS",
       "links": []
@@ -11163,7 +11771,7 @@
       "ext": ".css",
       "size": 13710,
       "created": "2026-11-15",
-      "last_updated": "2026-11-19",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11175,9 +11783,9 @@
       "folder": "docs/01-ux/mockups/html/assets",
       "kind": "code",
       "ext": ".js",
-      "size": 1799,
+      "size": 3431,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11189,9 +11797,9 @@
       "folder": "docs/01-ux/mockups/html",
       "kind": "artifact",
       "ext": ".html",
-      "size": 10067,
+      "size": 10795,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "AMS",
       "links": [
@@ -11205,7 +11813,7 @@
       "ext": ".html",
       "size": 11556,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "AMS",
       "links": [
@@ -11217,9 +11825,9 @@
       "folder": "docs/01-ux/mockups/html",
       "kind": "artifact",
       "ext": ".html",
-      "size": 12671,
+      "size": 13748,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "AMS",
       "links": [
@@ -11231,9 +11839,9 @@
       "folder": "docs/01-ux/mockups/html",
       "kind": "artifact",
       "ext": ".html",
-      "size": 9528,
+      "size": 9603,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "EIMS",
       "links": [
@@ -11245,9 +11853,9 @@
       "folder": "docs/01-ux/mockups/html",
       "kind": "artifact",
       "ext": ".html",
-      "size": 9449,
+      "size": 13110,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "EIMS",
       "links": [
@@ -11261,7 +11869,7 @@
       "ext": ".html",
       "size": 12609,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "EIMS",
       "links": [
@@ -11273,9 +11881,9 @@
       "folder": "docs/01-ux/mockups/html",
       "kind": "artifact",
       "ext": ".html",
-      "size": 7202,
+      "size": 7734,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "EIMS",
       "links": [
@@ -11287,9 +11895,9 @@
       "folder": "docs/01-ux/mockups/html",
       "kind": "artifact",
       "ext": ".html",
-      "size": 8371,
+      "size": 9096,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "LMS",
       "links": [
@@ -11301,9 +11909,9 @@
       "folder": "docs/01-ux/mockups/html",
       "kind": "artifact",
       "ext": ".html",
-      "size": 9310,
+      "size": 9685,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "LMS",
       "links": [
@@ -11315,9 +11923,9 @@
       "folder": "docs/01-ux/mockups/html",
       "kind": "artifact",
       "ext": ".html",
-      "size": 11914,
+      "size": 12157,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "LMS",
       "links": [
@@ -11331,7 +11939,7 @@
       "ext": ".html",
       "size": 4007,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11345,7 +11953,7 @@
       "ext": ".html",
       "size": 4339,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11357,9 +11965,9 @@
       "folder": "docs/01-ux/mockups/html",
       "kind": "artifact",
       "ext": ".html",
-      "size": 4632,
+      "size": 4826,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11371,9 +11979,9 @@
       "folder": "docs/01-ux/mockups/html",
       "kind": "artifact",
       "ext": ".html",
-      "size": 8890,
+      "size": 9565,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11385,9 +11993,9 @@
       "folder": "docs/01-ux/mockups/html",
       "kind": "artifact",
       "ext": ".html",
-      "size": 15517,
+      "size": 19453,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11401,7 +12009,7 @@
       "ext": ".html",
       "size": 10798,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "SMS",
       "links": [
@@ -11413,9 +12021,9 @@
       "folder": "docs/01-ux/mockups/html",
       "kind": "artifact",
       "ext": ".html",
-      "size": 14676,
+      "size": 18108,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "SMS",
       "links": [
@@ -11427,9 +12035,9 @@
       "folder": "docs/01-ux/mockups/png",
       "kind": "image",
       "ext": ".png",
-      "size": 165586,
+      "size": 168244,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11441,9 +12049,9 @@
       "folder": "docs/01-ux/mockups/png",
       "kind": "image",
       "ext": ".png",
-      "size": 139614,
+      "size": 139854,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11455,9 +12063,9 @@
       "folder": "docs/01-ux/mockups/png",
       "kind": "image",
       "ext": ".png",
-      "size": 148152,
+      "size": 152705,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11469,9 +12077,9 @@
       "folder": "docs/01-ux/mockups/png",
       "kind": "image",
       "ext": ".png",
-      "size": 207661,
+      "size": 211233,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11483,9 +12091,9 @@
       "folder": "docs/01-ux/mockups/png",
       "kind": "image",
       "ext": ".png",
-      "size": 185064,
+      "size": 185398,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11497,9 +12105,9 @@
       "folder": "docs/01-ux/mockups/png",
       "kind": "image",
       "ext": ".png",
-      "size": 157517,
+      "size": 157955,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11511,9 +12119,9 @@
       "folder": "docs/01-ux/mockups/png",
       "kind": "image",
       "ext": ".png",
-      "size": 158087,
+      "size": 160101,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11525,9 +12133,9 @@
       "folder": "docs/01-ux/mockups/png",
       "kind": "image",
       "ext": ".png",
-      "size": 119366,
+      "size": 119642,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11539,9 +12147,9 @@
       "folder": "docs/01-ux/mockups/png",
       "kind": "image",
       "ext": ".png",
-      "size": 116504,
+      "size": 116709,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11553,9 +12161,9 @@
       "folder": "docs/01-ux/mockups/png",
       "kind": "image",
       "ext": ".png",
-      "size": 82868,
+      "size": 83626,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11567,9 +12175,9 @@
       "folder": "docs/01-ux/mockups/png",
       "kind": "image",
       "ext": ".png",
-      "size": 63503,
+      "size": 63724,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11581,9 +12189,9 @@
       "folder": "docs/01-ux/mockups/png",
       "kind": "image",
       "ext": ".png",
-      "size": 176410,
+      "size": 176307,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11595,9 +12203,9 @@
       "folder": "docs/01-ux/mockups/png",
       "kind": "image",
       "ext": ".png",
-      "size": 210709,
+      "size": 221502,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11609,9 +12217,9 @@
       "folder": "docs/01-ux/mockups/png",
       "kind": "image",
       "ext": ".png",
-      "size": 149565,
+      "size": 152498,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11623,9 +12231,9 @@
       "folder": "docs/01-ux/mockups/png",
       "kind": "image",
       "ext": ".png",
-      "size": 195396,
+      "size": 294792,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11637,9 +12245,9 @@
       "folder": "docs/01-ux",
       "kind": "artifact",
       "ext": ".md",
-      "size": 10969,
+      "size": 12795,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11651,9 +12259,9 @@
       "folder": "docs/01-ux/ux-summary",
       "kind": "artifact",
       "ext": ".md",
-      "size": 3510,
+      "size": 3670,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "AMS",
       "links": [
@@ -11665,9 +12273,9 @@
       "folder": "docs/01-ux/ux-summary",
       "kind": "artifact",
       "ext": ".md",
-      "size": 4285,
+      "size": 4572,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "AMS",
       "links": [
@@ -11679,9 +12287,9 @@
       "folder": "docs/01-ux/ux-summary",
       "kind": "artifact",
       "ext": ".md",
-      "size": 3804,
+      "size": 4354,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "AMS",
       "links": [
@@ -11693,9 +12301,9 @@
       "folder": "docs/01-ux/ux-summary",
       "kind": "artifact",
       "ext": ".md",
-      "size": 3193,
+      "size": 3371,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "EIMS",
       "links": [
@@ -11707,9 +12315,9 @@
       "folder": "docs/01-ux/ux-summary",
       "kind": "artifact",
       "ext": ".md",
-      "size": 4667,
+      "size": 6867,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "EIMS",
       "links": [
@@ -11721,9 +12329,9 @@
       "folder": "docs/01-ux/ux-summary",
       "kind": "artifact",
       "ext": ".md",
-      "size": 5933,
+      "size": 6319,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "EIMS",
       "links": [
@@ -11735,9 +12343,9 @@
       "folder": "docs/01-ux/ux-summary",
       "kind": "artifact",
       "ext": ".md",
-      "size": 3453,
+      "size": 4855,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "EIMS",
       "links": [
@@ -11749,9 +12357,9 @@
       "folder": "docs/01-ux/ux-summary",
       "kind": "artifact",
       "ext": ".md",
-      "size": 3086,
+      "size": 3263,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "LMS",
       "links": [
@@ -11763,9 +12371,9 @@
       "folder": "docs/01-ux/ux-summary",
       "kind": "artifact",
       "ext": ".md",
-      "size": 3079,
+      "size": 3516,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "LMS",
       "links": [
@@ -11777,9 +12385,9 @@
       "folder": "docs/01-ux/ux-summary",
       "kind": "artifact",
       "ext": ".md",
-      "size": 3461,
+      "size": 3716,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "LMS",
       "links": [
@@ -11791,9 +12399,9 @@
       "folder": "docs/01-ux/ux-summary",
       "kind": "artifact",
       "ext": ".md",
-      "size": 4281,
+      "size": 4420,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11805,9 +12413,9 @@
       "folder": "docs/01-ux/ux-summary",
       "kind": "artifact",
       "ext": ".md",
-      "size": 3740,
+      "size": 3886,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11819,9 +12427,9 @@
       "folder": "docs/01-ux/ux-summary",
       "kind": "artifact",
       "ext": ".md",
-      "size": 3124,
+      "size": 3251,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11833,9 +12441,9 @@
       "folder": "docs/01-ux/ux-summary",
       "kind": "artifact",
       "ext": ".md",
-      "size": 4420,
+      "size": 4801,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": [
@@ -11861,9 +12469,9 @@
       "folder": "docs/01-ux/ux-summary",
       "kind": "artifact",
       "ext": ".md",
-      "size": 4092,
+      "size": 4317,
       "created": "2026-11-15",
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-13",
       "last_author": "cp-rajeshverma",
       "module": "SMS",
       "links": [
@@ -12664,227 +13272,430 @@
   "changes_since_last": [
     {
       "entity": "quality",
-      "id": "QR-001",
-      "change": "Score confirmed",
-      "from": "unconfirmed",
-      "to": "confirmed"
+      "id": "QR-007",
+      "change": "New Quality Review Score RUB-UX (re-review; previous QR-002)",
+      "from": "—",
+      "to": "78.8 Pass, unconfirmed"
     },
     {
       "entity": "quality",
-      "id": "QR-002",
-      "change": "Score confirmed; stale against UXS-SCR-SH-04 1.1/None → 1.2/None; UXS-SCR-SMS-02 1.1/None → 1.2/None",
-      "from": "unconfirmed",
-      "to": "confirmed, stale"
+      "id": "QR-008",
+      "change": "New Quality Review Score RUB-UX (re-review; previous QR-007)",
+      "from": "—",
+      "to": "81.3 Pass, unconfirmed"
     },
     {
       "entity": "quality",
-      "id": "QR-003",
-      "change": "Score confirmed; stale against PMS-BRD 1.0/1.0 → 1.1/1.0; PMS-BRD-M1-EIMS 1.0/1.0 → 1.1/1.0; PMS-BRD-M2-AMS 1.0/1.0 → 1.1/1.0; PMS-BRD-M3-LMS 1.0/1.0 → 1.1/1.0; PMS-BRD-M4-SMS 1.0/1.0 → 1.1/1.0; PMS-BRD-M5-SUP 1.0/1.0 → 1.1/1.0",
-      "from": "unconfirmed",
-      "to": "confirmed, stale"
+      "id": "QR-009",
+      "change": "New Quality Review Score RUB-UX (re-review; previous QR-008)",
+      "from": "—",
+      "to": "81.3 Pass, confirmed"
     },
     {
       "entity": "quality",
-      "id": "QR-004",
-      "change": "Score confirmed; stale against PMS-HLD-Part01-Architecture-and-Design 1.0/1.0 → 1.1/1.0; PMS-HLD-Part01a-Principles-Patterns-Decisions 1.0/1.0 → 1.1/1.0; PMS-HLD-Part02-Functional 1.0/1.0 → 1.1/1.0; PMS-HLD-Part02-M1-EIMS-Functional 1.0/1.0 → 1.1/1.0; PMS-HLD-Part02-M2-AMS-Functional 1.0/1.0 → 1.1/1.0; PMS-HLD-Part02-M3-LMS-Functional 1.0/1.0 → 1.1/1.0; PMS-HLD-Part02-M4-SMS-Functional 1.0/1.0 → 1.1/1.0; PMS-HLD-Part02-M5-SUP-Functional 1.0/1.0 → 1.1/1.0; PMS-HLD-Part03-Datamodel 1.0/1.0 → 1.1/1.0; PMS-HLD-Part03-M1-EIMS-Datamodel 1.0/1.0 → 1.1/1.0; PMS-HLD-Part03-M2-AMS-Datamodel 1.0/1.0 → 1.1/1.0; PMS-HLD-Part03-M3-LMS-Datamodel 1.0/1.0 → 1.1/1.0; PMS-HLD-Part03-M4-SMS-Datamodel 1.0/1.0 → 1.1/1.0; PMS-HLD-Part03-M5-SUP-Datamodel 1.0/1.0 → 1.1/1.0",
-      "from": "unconfirmed",
-      "to": "confirmed, stale"
+      "id": "QR-007",
+      "change": "Stale against UX v1.4 / v1.5 (35 documents moved on); superseded by QR-008",
+      "from": "—",
+      "to": "stale"
     },
     {
       "entity": "quality",
-      "id": "QR-005",
-      "change": "Score confirmed; stale against UXS-SCR-SH-04 1.1/None → 1.2/None; UXS-SCR-SMS-02 1.1/None → 1.2/None; PMS-BRD 1.0/1.0 → 1.1/1.0; PMS-BRD-M1-EIMS 1.0/1.0 → 1.1/1.0; PMS-BRD-M2-AMS 1.0/1.0 → 1.1/1.0; PMS-BRD-M3-LMS 1.0/1.0 → 1.1/1.0; PMS-BRD-M4-SMS 1.0/1.0 → 1.1/1.0; PMS-BRD-M5-SUP 1.0/1.0 → 1.1/1.0",
-      "from": "unconfirmed",
-      "to": "confirmed, stale"
+      "id": "QR-008",
+      "change": "Stale against UX v1.4 / v1.5 (35 documents moved on); superseded by QR-009",
+      "from": "—",
+      "to": "stale"
     },
     {
-      "entity": "quality",
-      "id": "QR-006",
-      "change": "Score confirmed; stale against PMS-BRD 1.0/1.0 → 1.1/1.0; PMS-BRD-M1-EIMS 1.0/1.0 → 1.1/1.0; PMS-BRD-M2-AMS 1.0/1.0 → 1.1/1.0; PMS-BRD-M3-LMS 1.0/1.0 → 1.1/1.0; PMS-BRD-M4-SMS 1.0/1.0 → 1.1/1.0; PMS-BRD-M5-SUP 1.0/1.0 → 1.1/1.0; PMS-HLD-Part01-Architecture-and-Design 1.0/1.0 → 1.1/1.0; PMS-HLD-Part01a-Principles-Patterns-Decisions 1.0/1.0 → 1.1/1.0; PMS-HLD-Part02-Functional 1.0/1.0 → 1.1/1.0; PMS-HLD-Part02-M1-EIMS-Functional 1.0/1.0 → 1.1/1.0; PMS-HLD-Part02-M2-AMS-Functional 1.0/1.0 → 1.1/1.0; PMS-HLD-Part02-M3-LMS-Functional 1.0/1.0 → 1.1/1.0; PMS-HLD-Part02-M4-SMS-Functional 1.0/1.0 → 1.1/1.0; PMS-HLD-Part02-M5-SUP-Functional 1.0/1.0 → 1.1/1.0; PMS-HLD-Part03-Datamodel 1.0/1.0 → 1.1/1.0; PMS-HLD-Part03-M1-EIMS-Datamodel 1.0/1.0 → 1.1/1.0; PMS-HLD-Part03-M2-AMS-Datamodel 1.0/1.0 → 1.1/1.0; PMS-HLD-Part03-M3-LMS-Datamodel 1.0/1.0 → 1.1/1.0; PMS-HLD-Part03-M4-SMS-Datamodel 1.0/1.0 → 1.1/1.0; PMS-HLD-Part03-M5-SUP-Datamodel 1.0/1.0 → 1.1/1.0",
-      "from": "unconfirmed",
-      "to": "confirmed, stale"
+      "entity": "finding",
+      "id": "QF-084",
+      "change": "Opened (Medium, QR-007) and resolved in a later version",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-085",
+      "change": "Opened (Low, QR-007) and resolved in a later version",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-086",
+      "change": "Opened (Low, QR-007) and resolved in a later version",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-087",
+      "change": "Opened (Low, QR-007) and resolved in a later version",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-088",
+      "change": "Opened (Low, QR-007) and resolved in a later version",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-089",
+      "change": "Opened (Low, QR-007) and resolved in a later version",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-090",
+      "change": "Opened (Low, QR-007) and resolved in a later version",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-091",
+      "change": "Opened (Low, QR-008) and resolved in a later version",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-092",
+      "change": "Opened (Low, QR-008) and resolved in a later version",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-093",
+      "change": "Opened (Low, QR-008) and resolved in a later version",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-094",
+      "change": "Opened (Medium, QR-008) and resolved in a later version",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-095",
+      "change": "Opened (Low, QR-008) and resolved in a later version",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-096",
+      "change": "Opened (Low, QR-008) and resolved in a later version",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-097",
+      "change": "Opened (Low, QR-008) and resolved in a later version",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-098",
+      "change": "Opened (Low, QR-008) and resolved in a later version",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-099",
+      "change": "Opened (Low, QR-008) and resolved in a later version",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-100",
+      "change": "Opened (Low, QR-008) and resolved in a later version",
+      "from": "—",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-101",
+      "change": "Opened (Medium, QR-009)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-102",
+      "change": "Opened (Low, QR-009)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-103",
+      "change": "Opened (Low, QR-009)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-104",
+      "change": "Opened (Low, QR-009)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-105",
+      "change": "Opened (Low, QR-009)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-106",
+      "change": "Opened (Low, QR-009)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-107",
+      "change": "Opened (Low, QR-009)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-108",
+      "change": "Opened (Low, QR-009)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-109",
+      "change": "Opened (Low, QR-009)",
+      "from": "—",
+      "to": "Open"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-008",
+      "change": "Closed (fixed in UX v1.4 / v1.5)",
+      "from": "Open",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-009",
+      "change": "Closed (fixed in UX v1.4 / v1.5)",
+      "from": "Open",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-010",
+      "change": "Closed (fixed in UX v1.4 / v1.5)",
+      "from": "Open",
+      "to": "Resolved"
+    },
+    {
+      "entity": "finding",
+      "id": "QF-011",
+      "change": "Closed (fixed in UX v1.4 / v1.5)",
+      "from": "Open",
+      "to": "Resolved"
+    },
+    {
+      "entity": "decision",
+      "id": "D-219",
+      "change": "UX set v1.3 approved",
+      "from": "—",
+      "to": "approved"
+    },
+    {
+      "entity": "decision",
+      "id": "D-220",
+      "change": "UX set v1.4 approved",
+      "from": "—",
+      "to": "approved"
+    },
+    {
+      "entity": "decision",
+      "id": "D-221",
+      "change": "UX set v1.5 approved",
+      "from": "—",
+      "to": "approved"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-UX-JOURNEYS",
+      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
+      "from": "v1.1",
+      "to": "v1.5"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-UX-SCR-SH-01",
+      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
+      "from": "v1.1",
+      "to": "v1.5"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-UX-SCR-SH-02",
+      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
+      "from": "v1.1",
+      "to": "v1.5"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-UX-SCR-SH-03",
+      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
+      "from": "v1.1",
+      "to": "v1.5"
     },
     {
       "entity": "artifact",
       "id": "PMS-UX-SCR-SH-04",
-      "change": "Version bump (re-baseline D-217 / D-218)",
-      "from": "1.1",
-      "to": "1.2"
+      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
+      "from": "v1.2",
+      "to": "v1.5"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-UX-SCR-EIMS-01",
+      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
+      "from": "v1.1",
+      "to": "v1.5"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-UX-SCR-EIMS-02",
+      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
+      "from": "v1.1",
+      "to": "v1.5"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-UX-SCR-EIMS-03",
+      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
+      "from": "v1.1",
+      "to": "v1.5"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-UX-SCR-EIMS-04",
+      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
+      "from": "v1.1",
+      "to": "v1.5"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-UX-SCR-AMS-01",
+      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
+      "from": "v1.1",
+      "to": "v1.5"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-UX-SCR-AMS-02",
+      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
+      "from": "v1.1",
+      "to": "v1.5"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-UX-SCR-AMS-03",
+      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
+      "from": "v1.1",
+      "to": "v1.5"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-UX-SCR-LMS-01",
+      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
+      "from": "v1.1",
+      "to": "v1.5"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-UX-SCR-LMS-02",
+      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
+      "from": "v1.1",
+      "to": "v1.5"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-UX-SCR-LMS-03",
+      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
+      "from": "v1.1",
+      "to": "v1.5"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-UX-SCR-SMS-01",
+      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
+      "from": "v1.1",
+      "to": "v1.5"
     },
     {
       "entity": "artifact",
       "id": "PMS-UX-SCR-SMS-02",
-      "change": "Version bump (re-baseline D-217 / D-218)",
-      "from": "1.1",
-      "to": "1.2"
+      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
+      "from": "v1.2",
+      "to": "v1.5"
+    },
+    {
+      "entity": "artifact",
+      "id": "PMS-UX-SCR-SH-00",
+      "change": "Version bump (UX v1.3 D-219, v1.4 D-220, v1.5 D-221)",
+      "from": "v1.1",
+      "to": "v1.5"
     },
     {
       "entity": "artifact",
       "id": "PMS-BRD",
-      "change": "Version bump (re-baseline D-217 / D-218)",
-      "from": "v1.0",
-      "to": "v1.1"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-BRD-M1-EIMS",
-      "change": "Version bump (re-baseline D-217 / D-218)",
-      "from": "v1.0",
-      "to": "v1.1"
+      "change": "Revision bump – UX references only, no requirement change",
+      "from": "v1.1 (approved baseline)",
+      "to": "v1.1 rev 1.2 (approved; reference update D-220)"
     },
     {
       "entity": "artifact",
       "id": "PMS-BRD-M2-AMS",
-      "change": "Version bump (re-baseline D-217 / D-218)",
-      "from": "v1.0",
-      "to": "v1.1"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-BRD-M3-LMS",
-      "change": "Version bump (re-baseline D-217 / D-218)",
-      "from": "v1.0",
-      "to": "v1.1"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-BRD-M4-SMS",
-      "change": "Version bump (re-baseline D-217 / D-218)",
-      "from": "v1.0",
-      "to": "v1.1"
+      "change": "Revision bump – UX references only, no requirement change",
+      "from": "v1.1 (approved baseline)",
+      "to": "v1.1 rev 1.1 (approved; reference update D-220)"
     },
     {
       "entity": "artifact",
       "id": "PMS-BRD-M5-SUP",
-      "change": "Version bump (re-baseline D-217 / D-218)",
-      "from": "v1.0",
-      "to": "v1.1"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part01-Architecture-and-Design",
-      "change": "Version bump (re-baseline D-217 / D-218)",
-      "from": "v1.0",
-      "to": "v1.1"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part01a-Principles-Patterns-Decisions",
-      "change": "Version bump (re-baseline D-217 / D-218)",
-      "from": "v1.0",
-      "to": "v1.1"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part02-Functional",
-      "change": "Version bump (re-baseline D-217 / D-218)",
-      "from": "v1.0",
-      "to": "v1.1"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part02-M1-EIMS-Functional",
-      "change": "Version bump (re-baseline D-217 / D-218)",
-      "from": "v1.0",
-      "to": "v1.1"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part02-M2-AMS-Functional",
-      "change": "Version bump (re-baseline D-217 / D-218)",
-      "from": "v1.0",
-      "to": "v1.1"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part02-M3-LMS-Functional",
-      "change": "Version bump (re-baseline D-217 / D-218)",
-      "from": "v1.0",
-      "to": "v1.1"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part02-M5-SUP-Functional",
-      "change": "Version bump (re-baseline D-217 / D-218)",
-      "from": "v1.0",
-      "to": "v1.1"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part03-Datamodel",
-      "change": "Version bump (re-baseline D-217 / D-218)",
-      "from": "v1.0",
-      "to": "v1.1"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part03-M1-EIMS-Datamodel",
-      "change": "Version bump (re-baseline D-217 / D-218)",
-      "from": "v1.0",
-      "to": "v1.1"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part03-M2-AMS-Datamodel",
-      "change": "Version bump (re-baseline D-217 / D-218)",
-      "from": "v1.0",
-      "to": "v1.1"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part03-M3-LMS-Datamodel",
-      "change": "Version bump (re-baseline D-217 / D-218)",
-      "from": "v1.0",
-      "to": "v1.1"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part02-M4-SMS-Functional",
-      "change": "Version bump (re-baseline D-217 / D-218)",
-      "from": "v1.0",
-      "to": "v1.1"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part03-M4-SMS-Datamodel",
-      "change": "Version bump (re-baseline D-217 / D-218)",
-      "from": "v1.0",
-      "to": "v1.1"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part03-M5-SUP-Datamodel",
-      "change": "Version bump (re-baseline D-217 / D-218)",
-      "from": "v1.0",
-      "to": "v1.1"
-    },
-    {
-      "entity": "decision",
-      "id": "D-218",
-      "change": "HLD v1.1 for the Administrator exception (D-214) and BRD v1.1",
-      "from": "—",
-      "to": "approved"
-    },
-    {
-      "entity": "decision",
-      "id": "D-217",
-      "change": "BRD baseline v1.1 (change request)",
-      "from": "—",
-      "to": "approved"
-    },
-    {
-      "entity": "quality",
-      "id": "Stage 4 rubrics",
-      "change": "Eight rubrics drafted; Stage 4 sets and pairs now show \"Not reviewed (rubric draft)\"",
-      "from": "No rubric yet",
-      "to": "draft"
+      "change": "Revision bump – UX references only, no requirement change",
+      "from": "v1.1 (approved baseline)",
+      "to": "v1.1 rev 1.1 (approved; reference update D-220)"
     },
     {
       "entity": "gate",
-      "id": "Stage 0",
-      "change": "Quality criterion met (QR-001 Pass, confirmed, current) – information only, gate decision unchanged",
+      "id": "Stage 1",
+      "change": "Quality criterion met (QR-009 Pass, confirmed, current) – information only, gate decision unchanged",
       "from": "not met",
       "to": "met"
+    },
+    {
+      "entity": "quality",
+      "id": "Stage 1",
+      "change": "Stage Quality Review Score now from QR-009 (current, confirmed); QR-002 history",
+      "from": "85.0 Pass (stale)",
+      "to": "81.3 Pass"
     }
   ],
   "data_quality": {
@@ -12916,9 +13727,11 @@
       "Decision D-215 is an internal delivery-tooling decision; it was shown in full in the refresh of 9 Dec 2026 and is now shown with neutral wording.",
       "QR-001 pins the templates to their last commit (templates carry no version of their own); staleness of the template score is checked against git, not a document-control table.",
       "QF-051 says the EIMS functional document closes OI-P02M1-04 without a decision reference; the decision log records it as D-214 – the finding concerns the document text only.",
-      "Quality scores QR-002, QR-003, QR-004, QR-005, QR-006 are stale: the BRD and HLD sets are v1.1 (D-217, D-218) and two UX summaries v1.2; the scores stay visible, greyed out, until re-reviewed.",
       "Findings QF-012, QF-013, QF-034 and QF-077 describe changes now made in BRD / HLD v1.1; they stay open in their review records until the re-review (or a status update in the records).",
-      "Eight Stage 4 rubrics are drafts (status: draft); the id patterns of PRD requirements and stories are still to be added to the configuration."
+      "Eight Stage 4 rubrics are drafts (status: draft); the id patterns of PRD requirements and stories are still to be added to the configuration.",
+      "Quality scores QR-003, QR-004, QR-005, QR-006 are stale against the BRD and HLD v1.1 and the UX v1.5 documents; the scores stay visible, greyed out, until re-reviewed. RUB-UX is current (QR-009); QR-002, QR-007 and QR-008 are its history.",
+      "The BRD anchor still names UX Journey Index v1.4 in §2.2 and v1.3 in §5.2 after the UX v1.5 approval (D-221), and FR-UM-011 reads as if sessions continue after a role change (D-221 (c)); wording alignment is noted for the next BRD revision.",
+      "QR-007 and QR-008 carry no confirmation (confirmed_by not set); they are history of RUB-UX and do not affect any criterion."
     ],
     "scores_recomputed": 0,
     "scores_mismatched": 0
@@ -19089,6 +19902,1073 @@
         }
       ],
       "orphans": []
+    },
+    {
+      "id": "QR-007",
+      "kind": "set",
+      "rubric": "RUB-UX",
+      "rubric_version": "1.0",
+      "stage": 1,
+      "gate": null,
+      "pair": null,
+      "documents": [
+        {
+          "code": "PMS-UX-JOURNEY-INDEX",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/ux-journey-index.md"
+        },
+        {
+          "code": "UXS-SCR-AMS-01",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-ams-01-my-attendance.md"
+        },
+        {
+          "code": "UXS-SCR-AMS-02",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-ams-02-entry.md"
+        },
+        {
+          "code": "UXS-SCR-AMS-03",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-ams-03-team-review.md"
+        },
+        {
+          "code": "UXS-SCR-EIMS-01",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-eims-01-directory.md"
+        },
+        {
+          "code": "UXS-SCR-EIMS-02",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-eims-02-admin-form.md"
+        },
+        {
+          "code": "UXS-SCR-EIMS-03",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-eims-03-my-profile.md"
+        },
+        {
+          "code": "UXS-SCR-EIMS-04",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-eims-04-profile-review.md"
+        },
+        {
+          "code": "UXS-SCR-LMS-01",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-lms-01-my-leave.md"
+        },
+        {
+          "code": "UXS-SCR-LMS-02",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-lms-02-request.md"
+        },
+        {
+          "code": "UXS-SCR-LMS-03",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-lms-03-team-review.md"
+        },
+        {
+          "code": "UXS-SCR-SH-00",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-sh-00-layout.md"
+        },
+        {
+          "code": "UXS-SCR-SH-01",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-sh-01-login.md"
+        },
+        {
+          "code": "UXS-SCR-SH-02",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-sh-02-set-password.md"
+        },
+        {
+          "code": "UXS-SCR-SH-03",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-sh-03-dashboard.md"
+        },
+        {
+          "code": "UXS-SCR-SH-04",
+          "version": "1.2",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-sh-04-approvals.md"
+        },
+        {
+          "code": "UXS-SCR-SMS-01",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-sms-01-my-salary.md"
+        },
+        {
+          "code": "UXS-SCR-SMS-02",
+          "version": "1.2",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-sms-02-team-review.md"
+        },
+        {
+          "code": "MOCK-SCR-AMS-01",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-ams-01-my-attendance.html"
+        },
+        {
+          "code": "MOCK-SCR-AMS-02",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-ams-02-entry.html"
+        },
+        {
+          "code": "MOCK-SCR-AMS-03",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-ams-03-team-review.html"
+        },
+        {
+          "code": "MOCK-SCR-EIMS-01",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-eims-01-directory.html"
+        },
+        {
+          "code": "MOCK-SCR-EIMS-02",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-eims-02-admin-form.html"
+        },
+        {
+          "code": "MOCK-SCR-EIMS-03",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-eims-03-my-profile.html"
+        },
+        {
+          "code": "MOCK-SCR-EIMS-04",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-eims-04-profile-review.html"
+        },
+        {
+          "code": "MOCK-SCR-LMS-01",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-lms-01-my-leave.html"
+        },
+        {
+          "code": "MOCK-SCR-LMS-02",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-lms-02-request.html"
+        },
+        {
+          "code": "MOCK-SCR-LMS-03",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-lms-03-team-review.html"
+        },
+        {
+          "code": "MOCK-SCR-SH-00",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-sh-00-layout.html"
+        },
+        {
+          "code": "MOCK-SCR-SH-01",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-sh-01-login.html"
+        },
+        {
+          "code": "MOCK-SCR-SH-02",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-sh-02-set-password.html"
+        },
+        {
+          "code": "MOCK-SCR-SH-03",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-sh-03-dashboard.html"
+        },
+        {
+          "code": "MOCK-SCR-SH-04",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-sh-04-approvals.html"
+        },
+        {
+          "code": "MOCK-SCR-SMS-01",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-sms-01-my-salary.html"
+        },
+        {
+          "code": "MOCK-SCR-SMS-02",
+          "version": "1.1",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-sms-02-team-review.html"
+        }
+      ],
+      "runs": [
+        78.8
+      ],
+      "variance": null,
+      "score": 78.8,
+      "stored_score": 78.8,
+      "band": "Pass",
+      "knockouts": [],
+      "components": null,
+      "by_module": {
+        "EIMS": 90.0,
+        "AMS": 86.3,
+        "LMS": 92.5,
+        "SMS": 78.8,
+        "SUP": 85.0
+      },
+      "rules": [
+        {
+          "id": "UX-R01",
+          "score": 3,
+          "na": false,
+          "weight": 20,
+          "contribution": 15.0,
+          "lost": 5.0,
+          "evidence": "UX journey index: 30 journeys (UJ-SH-01..05, UJ-EIMS-01..09, UJ-AMS-01..04, UJ-LMS-01..04, UJ-SMS-01..04, UJ-SYS-01..04) over 17 screens; SCR-SH-02 'User journeys' row; SCR-SH-04 and SCR-SMS-02 v1.2 'Roles' (BR-SMS-14, D-214)",
+          "rationale": "Shell and every module have screens and nearly every role task has a journey; changing one's own password and the Admin deciding a salary record left without an active approver (new in v1.2) have screens but no UJ id. Torn between 3 and 4; took 3",
+          "confidence": "High"
+        },
+        {
+          "id": "UX-R02",
+          "score": 4,
+          "na": false,
+          "weight": 15,
+          "contribution": 15.0,
+          "lost": 0.0,
+          "evidence": "Journey index 'Screen catalogue' (17 rows with mockup and summary file); 17 files in ux-summary/ and 17 in mockups/html/; every journey row lists its screens; backend jobs carry 'Visible to users as'",
+          "rationale": "Complete for every screen and journey",
+          "confidence": "High"
+        },
+        {
+          "id": "UX-R03",
+          "score": 3,
+          "na": false,
+          "weight": 15,
+          "contribution": 11.25,
+          "lost": 3.75,
+          "evidence": "§4 Fields in all 17 summaries; SCR-EIMS-02 §4 (EIMS-V2, EIMS-V4, VR-EIMS-05, EIMS-V6); SCR-EIMS-03 §4 (names, address, Zip without rule id); SCR-LMS-01 §4 'Leave.requestDate', SCR-LMS-02 §4 'Leave.date', SCR-LMS-03 §4 'Leave.submittedDate'",
+          "rationale": "Every table has type, required, validation, data source and editable-by; references mix older ids with BRD ids, several validations have no rule id, and the leave request date is sourced from three differently named attributes",
+          "confidence": "High"
+        },
+        {
+          "id": "UX-R04",
+          "score": 3,
+          "na": false,
+          "weight": 15,
+          "contribution": 11.25,
+          "lost": 3.75,
+          "evidence": "§3 Navigation in all 17 summaries; journey index 'Navigation map' and catalogue; UJ-AMS-04 (SCR-SMS-02 → SCR-AMS-03) and SCR-AMS-03 §3 entry 'SCR-SMS-02 Resolve' vs SCR-SMS-02 §3 (no such exit); SCR-SH-03 §3 (no row to SCR-EIMS-03); catalogue roles for SCR-SH-04 / SCR-SMS-02 vs their v1.2 'Roles' rows",
+          "rationale": "Navigation and roles stated on every screen; a few journey paths are missing from screen tables and the journey index (v1.1) does not carry the v1.2 Admin exception",
+          "confidence": "Medium"
+        },
+        {
+          "id": "UX-R05",
+          "score": 3,
+          "na": false,
+          "weight": 10,
+          "contribution": 7.5,
+          "lost": 2.5,
+          "evidence": "§5 Actions and §7 Screen states in all summaries; SCR-SH-00 §7 (no access, session expired, system error with reference); SCR-SH-04 §7 'Item changed meanwhile'; SCR-LMS-03 §7 'Request cancelled meanwhile'; SCR-AMS-03 §7 and SCR-SMS-02 §7 (no concurrent-change state)",
+          "rationale": "Empty, loading, validation, system error, read-only, rejected / corrected, no-access and confirmation messages are covered; the concurrent-change state is defined in the inbox but not on the module review screens where the same items are decided",
+          "confidence": "Medium"
+        },
+        {
+          "id": "UX-R06",
+          "score": 4,
+          "na": false,
+          "weight": 10,
+          "contribution": 10.0,
+          "lost": 0.0,
+          "evidence": "SCR-AMS-01 §2 (leave days, 'Leave on this day – discard'); SCR-LMS-02 §6 (attendance clash); SCR-AMS-03 §5 (approval → salary record); SCR-SMS-02 §5 (reopen attendance → Voided); SCR-AMS-03 / SCR-LMS-03 / SCR-SMS-02 'Inactive' reports; SCR-EIMS-02 §5 deactivation; SCR-SH-04",
+          "rationale": "Leave–attendance, attendance–salary, deactivated employees and the approvals inbox are explicit on the screens concerned",
+          "confidence": "High"
+        },
+        {
+          "id": "UX-R07",
+          "score": 2,
+          "na": false,
+          "weight": 10,
+          "contribution": 5.0,
+          "lost": 5.0,
+          "evidence": "SCR-SH-04 and SCR-SMS-02 summaries v1.2 ('Roles', §6 BR-SMS-14) vs their mockups (mock-id 'v1.1', no exception row or flag); reopen dialogs in the SCR-SH-04, SCR-AMS-03 and SCR-SMS-02 mockups (remarks pre-filled, no blank check) vs summaries §4 'Y, not blank'; SCR-SH-02 §6 policy vs mockup checklist (5 rules); SCR-EIMS-02 §4 'None – top-level' rule vs mockup option list; SCR-EIMS-04 §8 'Previously approved' vs §2 and mockup 'Approved profile'",
+          "rationale": "Most screens match, but the two v1.2 summaries describe behaviour their mockups do not show, and several smaller label and validation mismatches remain. Torn between 2 and 3; took 2",
+          "confidence": "High"
+        },
+        {
+          "id": "UX-R08",
+          "score": 3,
+          "na": false,
+          "weight": 5,
+          "contribution": 3.75,
+          "lost": 1.25,
+          "evidence": "§8 Accessibility in all 17 summaries; mockups: labels and aria attributes on every screen, ':focus-visible' outline, status as text badges; assets/pms-mockup.css --text-3 #7b8794 (3.66:1 on white, 3.23:1 on the voided / inactive badge background), --warning on --warning-tint 4.48:1; SCR-SH-00 §8 'at least 4.5:1'; SCR-EIMS-02 mockup 'Employee Id' label without 'for'",
+          "rationale": "Labelled fields, keyboard use and status-not-by-colour are applied consistently; the stated 4.5:1 contrast is not met by the muted text colour used for table headers, hints, notes and voided / inactive badges",
+          "confidence": "High"
+        }
+      ],
+      "findings": [
+        "QF-084",
+        "QF-085",
+        "QF-086",
+        "QF-087",
+        "QF-088",
+        "QF-089",
+        "QF-090"
+      ],
+      "confirmed_by": null,
+      "stale": true,
+      "previous": "QR-002",
+      "history": [
+        {
+          "id": "QR-002",
+          "date": "2026-12-13",
+          "score": 85.0,
+          "rubric_version": "1.0"
+        }
+      ],
+      "date": "2026-12-13"
+    },
+    {
+      "id": "QR-008",
+      "kind": "set",
+      "rubric": "RUB-UX",
+      "rubric_version": "1.0",
+      "stage": 1,
+      "gate": null,
+      "pair": null,
+      "documents": [
+        {
+          "code": "PMS-UX-JOURNEY-INDEX",
+          "version": "1.4",
+          "revision": null,
+          "path": "docs/01-ux/ux-journey-index.md"
+        },
+        {
+          "code": "UXS-SCR-AMS-01",
+          "version": "1.3",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-ams-01-my-attendance.md"
+        },
+        {
+          "code": "UXS-SCR-AMS-02",
+          "version": "1.3",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-ams-02-entry.md"
+        },
+        {
+          "code": "UXS-SCR-AMS-03",
+          "version": "1.4",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-ams-03-team-review.md"
+        },
+        {
+          "code": "UXS-SCR-EIMS-01",
+          "version": "1.3",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-eims-01-directory.md"
+        },
+        {
+          "code": "UXS-SCR-EIMS-02",
+          "version": "1.3",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-eims-02-admin-form.md"
+        },
+        {
+          "code": "UXS-SCR-EIMS-03",
+          "version": "1.3",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-eims-03-my-profile.md"
+        },
+        {
+          "code": "UXS-SCR-EIMS-04",
+          "version": "1.4",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-eims-04-profile-review.md"
+        },
+        {
+          "code": "UXS-SCR-LMS-01",
+          "version": "1.3",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-lms-01-my-leave.md"
+        },
+        {
+          "code": "UXS-SCR-LMS-02",
+          "version": "1.3",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-lms-02-request.md"
+        },
+        {
+          "code": "UXS-SCR-LMS-03",
+          "version": "1.3",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-lms-03-team-review.md"
+        },
+        {
+          "code": "UXS-SCR-SH-00",
+          "version": "1.3",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-sh-00-layout.md"
+        },
+        {
+          "code": "UXS-SCR-SH-01",
+          "version": "1.3",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-sh-01-login.md"
+        },
+        {
+          "code": "UXS-SCR-SH-02",
+          "version": "1.3",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-sh-02-set-password.md"
+        },
+        {
+          "code": "UXS-SCR-SH-03",
+          "version": "1.4",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-sh-03-dashboard.md"
+        },
+        {
+          "code": "UXS-SCR-SH-04",
+          "version": "1.4",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-sh-04-approvals.md"
+        },
+        {
+          "code": "UXS-SCR-SMS-01",
+          "version": "1.3",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-sms-01-my-salary.md"
+        },
+        {
+          "code": "UXS-SCR-SMS-02",
+          "version": "1.3",
+          "revision": null,
+          "path": "docs/01-ux/ux-summary/scr-sms-02-team-review.md"
+        },
+        {
+          "code": "MOCK-SCR-AMS-01",
+          "version": "1.4",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-ams-01-my-attendance.html"
+        },
+        {
+          "code": "MOCK-SCR-AMS-02",
+          "version": "1.4",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-ams-02-entry.html"
+        },
+        {
+          "code": "MOCK-SCR-AMS-03",
+          "version": "1.4",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-ams-03-team-review.html"
+        },
+        {
+          "code": "MOCK-SCR-EIMS-01",
+          "version": "1.4",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-eims-01-directory.html"
+        },
+        {
+          "code": "MOCK-SCR-EIMS-02",
+          "version": "1.4",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-eims-02-admin-form.html"
+        },
+        {
+          "code": "MOCK-SCR-EIMS-03",
+          "version": "1.4",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-eims-03-my-profile.html"
+        },
+        {
+          "code": "MOCK-SCR-EIMS-04",
+          "version": "1.4",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-eims-04-profile-review.html"
+        },
+        {
+          "code": "MOCK-SCR-LMS-01",
+          "version": "1.4",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-lms-01-my-leave.html"
+        },
+        {
+          "code": "MOCK-SCR-LMS-02",
+          "version": "1.4",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-lms-02-request.html"
+        },
+        {
+          "code": "MOCK-SCR-LMS-03",
+          "version": "1.4",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-lms-03-team-review.html"
+        },
+        {
+          "code": "MOCK-SCR-SH-00",
+          "version": "1.4",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-sh-00-layout.html"
+        },
+        {
+          "code": "MOCK-SCR-SH-01",
+          "version": "1.4",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-sh-01-login.html"
+        },
+        {
+          "code": "MOCK-SCR-SH-02",
+          "version": "1.4",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-sh-02-set-password.html"
+        },
+        {
+          "code": "MOCK-SCR-SH-03",
+          "version": "1.4",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-sh-03-dashboard.html"
+        },
+        {
+          "code": "MOCK-SCR-SH-04",
+          "version": "1.4",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-sh-04-approvals.html"
+        },
+        {
+          "code": "MOCK-SCR-SMS-01",
+          "version": "1.4",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-sms-01-my-salary.html"
+        },
+        {
+          "code": "MOCK-SCR-SMS-02",
+          "version": "1.4",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-sms-02-team-review.html"
+        }
+      ],
+      "runs": [
+        81.3
+      ],
+      "variance": null,
+      "score": 81.3,
+      "stored_score": 81.3,
+      "band": "Pass",
+      "knockouts": [],
+      "components": null,
+      "by_module": {
+        "EIMS": 81.3,
+        "AMS": 91.3,
+        "LMS": 88.8,
+        "SMS": 91.3,
+        "SUP": 92.5
+      },
+      "rules": [
+        {
+          "id": "UX-R01",
+          "score": 3,
+          "na": false,
+          "weight": 20,
+          "contribution": 15.0,
+          "lost": 5.0,
+          "evidence": "Journey index v1.4: 31 journeys (UJ-SH-01..06, UJ-EIMS-01..09, UJ-AMS-01..04, UJ-LMS-01..04, UJ-SMS-01..04, UJ-SYS-01..04) over 17 screens; UJ-EIMS-06 'Change manager or hourly wage rate'; SCR-EIMS-02 §4 Role (BR-EIMS-06)",
+          "rationale": "Shell and every module have screens, and nearly every role task has a journey with its screens (change password now UJ-SH-06; Admin exception in UJ-SMS-01/03). Changing an employee's role (Employee / Manager) is possible on SCR-EIMS-02 but no journey names it. Torn between 3 and 4; took 3",
+          "confidence": "High"
+        },
+        {
+          "id": "UX-R02",
+          "score": 4,
+          "na": false,
+          "weight": 15,
+          "contribution": 15.0,
+          "lost": 0.0,
+          "evidence": "Journey index 'Screen catalogue' (17 rows, mockup and summary file each); 17 files in ux-summary/ and 17 in mockups/html/, each with its SCR id; every journey row lists its screens; backend jobs carry 'Visible to users as'",
+          "rationale": "Complete for every screen and journey",
+          "confidence": "High"
+        },
+        {
+          "id": "UX-R03",
+          "score": 3,
+          "na": false,
+          "weight": 15,
+          "contribution": 11.25,
+          "lost": 3.75,
+          "evidence": "§4 Fields in all 17 summaries; SCR-EIMS-03 §4 (VR-EIMS-01..10 on every input); SCR-LMS-01/02/03 §4 (Leave.requestDate / submittedDate, BR-LMS-07); SCR-AMS-03 / SCR-LMS-03 §4 filters 'From ≤ To' without rule id; SCR-SMS-02 §4 (no filter rows); SCR-EIMS-04 §4 single 'Profile fields' row",
+          "rationale": "Every table gives type, required, validation, data source and editable-by, and input validations now carry BRD rule ids; filter validations lack rule references, SCR-SMS-02 omits its filters and SCR-EIMS-04 lists the profile fields as one row",
+          "confidence": "High"
+        },
+        {
+          "id": "UX-R04",
+          "score": 3,
+          "na": false,
+          "weight": 15,
+          "contribution": 11.25,
+          "lost": 3.75,
+          "evidence": "§3 Navigation in all 17 summaries; journey index 'Navigation map'; UJ-EIMS-09 'SCR-EIMS-01 → SCR-EIMS-04 (read-only)' for Manager, Admin vs SCR-EIMS-01 §3 'View … Manager' and mockup (Admin rows: Edit, Reset password); SCR-AMS-03 / SCR-LMS-03 / SCR-SMS-02 §3 (no return to SCR-SH-04)",
+          "rationale": "Paths and roles are stated on every screen and match the journey index (SH-03 → EIMS-03 and the reopen paths now aligned); the Admin read-only profile path of UJ-EIMS-09 has no route, and the module review screens opened from the inbox do not state their way back",
+          "confidence": "High"
+        },
+        {
+          "id": "UX-R05",
+          "score": 3,
+          "na": false,
+          "weight": 10,
+          "contribution": 7.5,
+          "lost": 2.5,
+          "evidence": "§5 Actions and §7 Screen states in all summaries; SCR-SH-00 §7 (no access, session expired, system error with reference); 'Item changed meanwhile' on SCR-SH-04, SCR-AMS-03, SCR-SMS-02; SCR-EIMS-02 §7 and UXQ-13 (D-29 'block with message listing the reports'); SCR-LMS-02 §7 (no profile-not-approved state)",
+          "rationale": "Empty, loading, validation, system error, read-only, rejected / corrected, no-access, concurrent-change and confirmation messages are covered; the agreed block on deactivating a manager with active direct reports (and on Manager → Employee) has no message on SCR-EIMS-02, and SCR-LMS-02 has no profile-not-approved state",
+          "confidence": "High"
+        },
+        {
+          "id": "UX-R06",
+          "score": 4,
+          "na": false,
+          "weight": 10,
+          "contribution": 10.0,
+          "lost": 0.0,
+          "evidence": "SCR-AMS-01 §2 ('Leave on this day – discard'); SCR-AMS-02 §2 leave-day banner; SCR-LMS-02 §6 attendance clash; SCR-AMS-03 §5 (approval → salary record); SCR-SMS-02 §5 reopen → Voided; SCR-LMS-03 §6 BR-CMN-17; 'Inactive' reports and 'No active approver' flag (SCR-SH-04, SCR-SMS-02); SCR-SH-01 inactive message",
+          "rationale": "Leave–attendance, attendance and leave into salary, deactivated employees and the approvals inbox are explicit on the screens concerned, in both summaries and mockups",
+          "confidence": "High"
+        },
+        {
+          "id": "UX-R07",
+          "score": 3,
+          "na": false,
+          "weight": 10,
+          "contribution": 7.5,
+          "lost": 2.5,
+          "evidence": "All 17 summary–mockup pairs compared (fields, labels, buttons, messages); SCR-SH-02 §6 'not containing the Employee Id' vs mockup checklist 'Not your Employee Id'; SCR-EIMS-04 §2 'Three cases' with four rows, §7 'Already decided' banner not in mockup; SCR-EIMS-02 §5 deactivation effect vs mockup dialog text",
+          "rationale": "Summaries and mockups match on almost every screen, including the Admin exception, reopen dialogs and leave date names; a few small label and wording mismatches remain",
+          "confidence": "High"
+        },
+        {
+          "id": "UX-R08",
+          "score": 3,
+          "na": false,
+          "weight": 5,
+          "contribution": 3.75,
+          "lost": 1.25,
+          "evidence": "§8 Accessibility in all 17 summaries; mockups: bound labels, aria-label / aria-pressed / role=alert / aria-live, ':focus-visible' outline, status as text badges; assets/pms-mockup.css --text-3 #616d7a (5.28:1 on white, 4.92:1 on page background); mockup error texts without aria-describedby; dialogs without focus trap",
+          "rationale": "Labelled fields, contrast, status-not-by-colour and keyboard use are applied; the summaries' 'errors linked to fields' and 'dialogs trap focus' are not shown in the mockups. Torn between 3 and 4; took 3",
+          "confidence": "Medium"
+        }
+      ],
+      "findings": [
+        "QF-091",
+        "QF-092",
+        "QF-093",
+        "QF-094",
+        "QF-095",
+        "QF-096",
+        "QF-097",
+        "QF-098",
+        "QF-099",
+        "QF-100"
+      ],
+      "confirmed_by": null,
+      "stale": true,
+      "previous": "QR-007",
+      "history": [
+        {
+          "id": "QR-002",
+          "date": "2026-12-13",
+          "score": 85.0,
+          "rubric_version": "1.0"
+        },
+        {
+          "id": "QR-007",
+          "date": "2026-12-13",
+          "score": 78.8,
+          "rubric_version": "1.0"
+        }
+      ],
+      "date": "2026-12-13"
+    },
+    {
+      "id": "QR-009",
+      "kind": "set",
+      "rubric": "RUB-UX",
+      "rubric_version": "1.0",
+      "stage": 1,
+      "gate": null,
+      "pair": null,
+      "documents": [
+        {
+          "code": "PMS-UX-JOURNEY-INDEX",
+          "version": "1.5",
+          "revision": "1.0",
+          "path": "docs/01-ux/ux-journey-index.md"
+        },
+        {
+          "code": "PMS-UX-SCR-AMS-01",
+          "version": "1.5",
+          "revision": "1.0",
+          "path": "docs/01-ux/ux-summary/scr-ams-01-my-attendance.md"
+        },
+        {
+          "code": "PMS-UX-SCR-AMS-02",
+          "version": "1.5",
+          "revision": "1.0",
+          "path": "docs/01-ux/ux-summary/scr-ams-02-entry.md"
+        },
+        {
+          "code": "PMS-UX-SCR-AMS-03",
+          "version": "1.5",
+          "revision": "1.0",
+          "path": "docs/01-ux/ux-summary/scr-ams-03-team-review.md"
+        },
+        {
+          "code": "PMS-UX-SCR-EIMS-01",
+          "version": "1.5",
+          "revision": "1.0",
+          "path": "docs/01-ux/ux-summary/scr-eims-01-directory.md"
+        },
+        {
+          "code": "PMS-UX-SCR-EIMS-02",
+          "version": "1.5",
+          "revision": "1.0",
+          "path": "docs/01-ux/ux-summary/scr-eims-02-admin-form.md"
+        },
+        {
+          "code": "PMS-UX-SCR-EIMS-03",
+          "version": "1.5",
+          "revision": "1.0",
+          "path": "docs/01-ux/ux-summary/scr-eims-03-my-profile.md"
+        },
+        {
+          "code": "PMS-UX-SCR-EIMS-04",
+          "version": "1.5",
+          "revision": "1.0",
+          "path": "docs/01-ux/ux-summary/scr-eims-04-profile-review.md"
+        },
+        {
+          "code": "PMS-UX-SCR-LMS-01",
+          "version": "1.5",
+          "revision": "1.0",
+          "path": "docs/01-ux/ux-summary/scr-lms-01-my-leave.md"
+        },
+        {
+          "code": "PMS-UX-SCR-LMS-02",
+          "version": "1.5",
+          "revision": "1.0",
+          "path": "docs/01-ux/ux-summary/scr-lms-02-request.md"
+        },
+        {
+          "code": "PMS-UX-SCR-LMS-03",
+          "version": "1.5",
+          "revision": "1.0",
+          "path": "docs/01-ux/ux-summary/scr-lms-03-team-review.md"
+        },
+        {
+          "code": "PMS-UX-SCR-SH-00",
+          "version": "1.5",
+          "revision": "1.0",
+          "path": "docs/01-ux/ux-summary/scr-sh-00-layout.md"
+        },
+        {
+          "code": "PMS-UX-SCR-SH-01",
+          "version": "1.5",
+          "revision": "1.0",
+          "path": "docs/01-ux/ux-summary/scr-sh-01-login.md"
+        },
+        {
+          "code": "PMS-UX-SCR-SH-02",
+          "version": "1.5",
+          "revision": "1.0",
+          "path": "docs/01-ux/ux-summary/scr-sh-02-set-password.md"
+        },
+        {
+          "code": "PMS-UX-SCR-SH-03",
+          "version": "1.5",
+          "revision": "1.0",
+          "path": "docs/01-ux/ux-summary/scr-sh-03-dashboard.md"
+        },
+        {
+          "code": "PMS-UX-SCR-SH-04",
+          "version": "1.5",
+          "revision": "1.0",
+          "path": "docs/01-ux/ux-summary/scr-sh-04-approvals.md"
+        },
+        {
+          "code": "PMS-UX-SCR-SMS-01",
+          "version": "1.5",
+          "revision": "1.0",
+          "path": "docs/01-ux/ux-summary/scr-sms-01-my-salary.md"
+        },
+        {
+          "code": "PMS-UX-SCR-SMS-02",
+          "version": "1.5",
+          "revision": "1.0",
+          "path": "docs/01-ux/ux-summary/scr-sms-02-team-review.md"
+        },
+        {
+          "code": "MOCK-SCR-AMS-01",
+          "version": "1.5",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-ams-01-my-attendance.html"
+        },
+        {
+          "code": "MOCK-SCR-AMS-02",
+          "version": "1.5",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-ams-02-entry.html"
+        },
+        {
+          "code": "MOCK-SCR-AMS-03",
+          "version": "1.5",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-ams-03-team-review.html"
+        },
+        {
+          "code": "MOCK-SCR-EIMS-01",
+          "version": "1.5",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-eims-01-directory.html"
+        },
+        {
+          "code": "MOCK-SCR-EIMS-02",
+          "version": "1.5",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-eims-02-admin-form.html"
+        },
+        {
+          "code": "MOCK-SCR-EIMS-03",
+          "version": "1.5",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-eims-03-my-profile.html"
+        },
+        {
+          "code": "MOCK-SCR-EIMS-04",
+          "version": "1.5",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-eims-04-profile-review.html"
+        },
+        {
+          "code": "MOCK-SCR-LMS-01",
+          "version": "1.5",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-lms-01-my-leave.html"
+        },
+        {
+          "code": "MOCK-SCR-LMS-02",
+          "version": "1.5",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-lms-02-request.html"
+        },
+        {
+          "code": "MOCK-SCR-LMS-03",
+          "version": "1.5",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-lms-03-team-review.html"
+        },
+        {
+          "code": "MOCK-SCR-SH-00",
+          "version": "1.5",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-sh-00-layout.html"
+        },
+        {
+          "code": "MOCK-SCR-SH-01",
+          "version": "1.5",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-sh-01-login.html"
+        },
+        {
+          "code": "MOCK-SCR-SH-02",
+          "version": "1.5",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-sh-02-set-password.html"
+        },
+        {
+          "code": "MOCK-SCR-SH-03",
+          "version": "1.5",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-sh-03-dashboard.html"
+        },
+        {
+          "code": "MOCK-SCR-SH-04",
+          "version": "1.5",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-sh-04-approvals.html"
+        },
+        {
+          "code": "MOCK-SCR-SMS-01",
+          "version": "1.5",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-sms-01-my-salary.html"
+        },
+        {
+          "code": "MOCK-SCR-SMS-02",
+          "version": "1.5",
+          "revision": null,
+          "path": "docs/01-ux/mockups/html/scr-sms-02-team-review.html"
+        }
+      ],
+      "runs": [
+        81.3
+      ],
+      "variance": null,
+      "score": 81.3,
+      "stored_score": 81.3,
+      "band": "Pass",
+      "knockouts": [],
+      "components": null,
+      "by_module": {
+        "EIMS": 97.5,
+        "AMS": 87.5,
+        "LMS": 91.3,
+        "SMS": 86.3,
+        "SUP": 88.8
+      },
+      "rules": [
+        {
+          "id": "UX-R01",
+          "score": 3,
+          "na": false,
+          "weight": 20,
+          "contribution": 15.0,
+          "lost": 5.0,
+          "evidence": "Journey index v1.5: 31 journeys (UJ-SH-01..06, UJ-EIMS-01..09, UJ-AMS-01..04, UJ-LMS-01..04, UJ-SMS-01..04, UJ-SYS-01..04) over 17 screens; UJ-AMS-02 outcome 'Submitted again'; SCR-AMS-02 §5 Discard (BR-AMS-04, D-77)",
+          "rationale": "Shell and every module have screens and every main role task has a journey with its screens, including role change (UJ-EIMS-06) and the Admin read-only view (UJ-EIMS-09). Discarding a Draft or Rejected attendance is an employee task on SCR-AMS-02 that no journey names. Torn between 3 and 4; took 3",
+          "confidence": "High"
+        },
+        {
+          "id": "UX-R02",
+          "score": 4,
+          "na": false,
+          "weight": 15,
+          "contribution": 15.0,
+          "lost": 0.0,
+          "evidence": "Journey index 'Screen catalogue' (17 rows with mockup and summary file); 17 summaries each with Screen Id, Document ID PMS-UX-SCR-*, version 1.5, revision 1.0; 17 mockups each with its SCR id in the mock-id; every journey row lists its screens; backend jobs carry 'Visible to users as'",
+          "rationale": "Complete for every screen and journey; document control now uniform across the set",
+          "confidence": "High"
+        },
+        {
+          "id": "UX-R03",
+          "score": 3,
+          "na": false,
+          "weight": 15,
+          "contribution": 11.25,
+          "lost": 3.75,
+          "evidence": "§4 Fields in all 17 summaries; input and filter validations carry rule ids (e.g. SCR-AMS-01 FR-AMS-001, SCR-AMS-03 FR-AMS-020, SCR-SMS-02 VR-SMS-03, SCR-EIMS-04 field rows); SCR-SH-04 §4 single 'Remarks / justification (dialog)' row → 'Record.remarks'; SCR-LMS-03 §4 Remarks 'Editable by: Manager'; SCR-SMS-02 §4 reopen remarks 'Manager'",
+          "rationale": "Every table gives type / control, required, validation with rule reference, data source and editable-by. Remaining gaps: SCR-SH-04 does not list the Keep as is explanation field (VR-SMS-02, Salary.resolutionExplanation) and maps all dialog texts to a generic source; decision remark fields on the team screens name the Manager only as editor although the Admin decides the top-level employee's items",
+          "confidence": "High"
+        },
+        {
+          "id": "UX-R04",
+          "score": 3,
+          "na": false,
+          "weight": 15,
+          "contribution": 11.25,
+          "lost": 3.75,
+          "evidence": "§3 Navigation and Roles rows in all 17 summaries; journey index 'Navigation map'; SCR-AMS-03 / SCR-LMS-03 / SCR-SMS-02 §5 'Who: Manager' for Approve, Reject, Reopen, Keep as is vs their Roles rows and UJ-AMS-03/04, UJ-LMS-04, UJ-SMS-01/03 (Admin for top-level); SCR-AMS-03 header 'User journeys … UJ-SMS-03' vs index UJ-SMS-03 screens 'SCR-SMS-02 or SCR-SH-04'; SCR-SH-03 §3 (no exit from the Admin 'Profiles not yet approved' tile)",
+          "rationale": "All paths, including 'Back to approvals' and the Admin read-only view, are stated and agree with the journey index; roles per screen are stated. Per-action roles on the three team review screens omit the Admin, one journey reference is not in the index, and one Admin dashboard tile has no exit",
+          "confidence": "High"
+        },
+        {
+          "id": "UX-R05",
+          "score": 3,
+          "na": false,
+          "weight": 10,
+          "contribution": 7.5,
+          "lost": 2.5,
+          "evidence": "§5 Actions and §7 Screen states in all summaries; SCR-SH-00 §7 (no access, session expired, session ended by Admin or password change); SCR-EIMS-02 §7 deactivation and role-change blocks; SCR-LMS-02 §7 profile not approved; 'Item changed meanwhile' on SCR-SH-04, SCR-AMS-03, SCR-SMS-02; SCR-SMS-01 §7 and SCR-AMS-02 §7 (no such states)",
+          "rationale": "Empty, loading, validation, system error, read-only, rejected / corrected, no-access, concurrent-change, blocked and confirmation messages are covered on nearly every key screen. SCR-SMS-01 has no state for a record changed or voided while the employee accepts or disputes it, and SCR-AMS-02 has no profile-not-approved state although VR-AMS-05 applies",
+          "confidence": "High"
+        },
+        {
+          "id": "UX-R06",
+          "score": 4,
+          "na": false,
+          "weight": 10,
+          "contribution": 10.0,
+          "lost": 0.0,
+          "evidence": "SCR-AMS-01 §2 'Leave on this day – discard'; SCR-AMS-02 §2 leave-day banner; SCR-LMS-02 §6 attendance clash; SCR-AMS-03 §5 approval → salary record; SCR-SMS-02 §5 reopen → Voided; SCR-LMS-03 §6 BR-CMN-17; SCR-EIMS-02 §7 deactivation blocks; 'Inactive' reports and 'No active approver' flag (SCR-SH-04, SCR-SMS-02)",
+          "rationale": "Leave–attendance, attendance and leave into salary, deactivated employees and the approvals inbox are explicit on the screens concerned, in summaries and mockups",
+          "confidence": "High"
+        },
+        {
+          "id": "UX-R07",
+          "score": 3,
+          "na": false,
+          "weight": 10,
+          "contribution": 7.5,
+          "lost": 2.5,
+          "evidence": "All 17 summary–mockup pairs compared (fields, labels, buttons, messages); SCR-SH-03 mockup ('Recent activity' data-roles employee only; no profile-not-approved banner); SCR-SH-04 mockup disputed rows without 'Open'; sample data: top-level employee rate 400.00 (SCR-EIMS-01/02 mockups) vs ₹ 600/h salary rows (SCR-SH-04, SCR-SMS-02 mockups); SCR-SH-03 manager counts 1/3/2/3 vs 12 inbox items in SCR-SH-04",
+          "rationale": "Labels, buttons and messages match verbatim on almost every screen (blocks, dialogs, toasts, password checklist). A few shell-screen mismatches and inconsistent sample data across mockups remain",
+          "confidence": "High"
+        },
+        {
+          "id": "UX-R08",
+          "score": 3,
+          "na": false,
+          "weight": 5,
+          "contribution": 3.75,
+          "lost": 1.25,
+          "evidence": "§8 Accessibility in all 17 summaries; assets/pms-mockup.js (errors linked via aria-describedby, focus kept in dialogs, Esc closes, focus returned); assets/pms-mockup.css --text-3 #616d7a, ':focus-visible' outline; SCR-SH-04 mockup tabs role='tablist' with links lacking role='tab' / aria-selected; team sub-tabs (SCR-AMS-03, SCR-LMS-03, SCR-SMS-02) selected state by class only",
+          "rationale": "Labelled fields, contrast, status as text and keyboard use are applied, and the dialog / error-link gaps are closed. The selected tab is conveyed by styling only. Torn between 3 and 4; took 3",
+          "confidence": "Medium"
+        }
+      ],
+      "findings": [
+        "QF-101",
+        "QF-102",
+        "QF-103",
+        "QF-104",
+        "QF-105",
+        "QF-106",
+        "QF-107",
+        "QF-108",
+        "QF-109"
+      ],
+      "confirmed_by": "Rajesh Verma, 2026-12-13",
+      "stale": false,
+      "previous": "QR-008",
+      "history": [
+        {
+          "id": "QR-002",
+          "date": "2026-12-13",
+          "score": 85.0,
+          "rubric_version": "1.0"
+        },
+        {
+          "id": "QR-007",
+          "date": "2026-12-13",
+          "score": 78.8,
+          "rubric_version": "1.0"
+        },
+        {
+          "id": "QR-008",
+          "date": "2026-12-13",
+          "score": 81.3,
+          "rubric_version": "1.0"
+        }
+      ],
+      "date": "2026-12-13"
     }
   ]
 }
