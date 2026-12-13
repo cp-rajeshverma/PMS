@@ -80,6 +80,12 @@ tr:hover td{background:var(--accent-soft)}
 .matrix td.c{text-align:center}
 svg text{fill:var(--muted);font-size:11px}
 footer{color:var(--muted);font-size:12px;margin-top:24px}
+.qb{margin-top:3px;font-size:11px}.qb .badge{font-size:11px;padding:0 7px}
+.gapc{flex:0 0 auto;align-self:center;font-size:10.5px;display:flex;flex-direction:column;gap:2px}
+.gapc a{border:1px solid var(--line);border-radius:6px;padding:1px 5px;background:var(--panel);white-space:nowrap}
+.hatch{background:repeating-linear-gradient(45deg,var(--none-soft),var(--none-soft) 5px,transparent 5px,transparent 10px);color:var(--muted)}
+.heat td.c{text-align:center;font-size:12px;min-width:92px}.heat td.ok{background:var(--ok-soft)}.heat td.warn{background:var(--warn-soft)}.heat td.bad{background:var(--bad-soft)}
+.qstale{opacity:.55}.qtag{font-size:10.5px;border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-right:6px;color:var(--muted)}
 @media (max-width:900px){.app{grid-template-columns:1fr}nav{position:static;height:auto}.g2,.g3,.cols3{grid-template-columns:1fr}}
 @media print{nav,.top,.chips,.banner,.noprint{display:none!important}.app{display:block}main{padding:0}.card,.kpi{box-shadow:none;break-inside:avoid}body{background:#fff;font-size:11px}}
 </style>
@@ -96,6 +102,7 @@ footer{color:var(--muted);font-size:12px;margin-top:24px}
   <a href="#/artifacts" data-r="artifacts">▤ Artifacts</a>
   <a href="#/repo" data-r="repo">🗀 Repository</a>
   <a href="#/gaps" data-r="gaps">⚑ Reviews &amp; gaps</a>
+  <a href="#/quality" data-r="quality">◎ Quality</a>
   <a href="#/decisions" data-r="decisions">✔ Decisions</a>
   <a href="#/risks" data-r="risks">△ Risks</a>
   <a href="#/activity" data-r="activity">↻ Activity</a>
@@ -161,6 +168,73 @@ function sortable(tbl){ tbl.querySelectorAll('th').forEach((th,i)=>{ th.title='S
   rows.sort((a,b)=>{const x=a.cells[i].innerText,y=b.cells[i].innerText;return (dir==='a'?1:-1)*x.localeCompare(y,undefined,{numeric:true});}); rows.forEach(r=>tb.appendChild(r)); }); }); }
 
 /* ---------- views ---------- */
+/* ---------- v1.1 quality: Quality Review Score and Gap Score ---------- */
+const QSC = D.quality_scores || [], QRB = Object.fromEntries((D.quality_rubrics || []).map(r => [r.id, r]));
+const QSI = Object.fromEntries(QSC.map(s => [s.id, s]));
+const QC = (D.meta && D.meta.quality) || { stage_sets: {}, gap_pairs: [], signed_off_before_v1_1: [] };
+const QMODS = ['EIMS','AMS','LMS','SMS','SUP'];
+const BAND = { Pass:['b-ok','✔'], Conditional:['b-warn','◐'], Fail:['b-bad','✖'], 'Not reviewed':['b-none','—'], 'No rubric yet':['b-none','∅'], 'Not applicable':['b-none','·'] };
+const curScore = rid => QSC.filter(s => s.rubric === rid).sort((a,b) => (b.date||'').localeCompare(a.date||'') || b.id.localeCompare(a.id))[0] || null;
+const rubStatus = rid => { const s = curScore(rid); return s ? s : { band: QRB[rid] ? 'Not reviewed' : 'No rubric yet', score: null }; };
+const fmtS = v => v == null ? '' : (Math.round(v * 10) / 10).toFixed(1);
+function qbadge(o){ o = o || {}; const b = o.band || 'Not reviewed'; const [c,i] = BAND[b] || ['b-none','•'];
+  const flags = (o.stale ? ' <span title="stale – re-review">🕒 stale</span>' : '') + (o.id && !o.confirmed_by ? ' <span class="muted">unconfirmed</span>' : '');
+  const inner = `<span class="badge ${c}" title="${esc(b)}"><span aria-hidden="true">${i}</span>${o.score != null ? fmtS(o.score) + ' ' : ''}${esc(b)}</span>${flags}`;
+  return o.id ? `<a href="#/score/${encodeURIComponent(o.id)}" class="${o.stale?'qstale':''}">${inner}</a>` : inner; }
+const stageQ = s => { const q = s.quality || { band: 'Not reviewed' }; return qbadge({ band: q.band, score: q.score, stale: q.stale, id: null }) + (q.score != null && !q.confirmed ? ' <span class="muted">unconfirmed</span>' : ''); };
+const pairsAtGate = n => (QC.gap_pairs || []).filter(p => p.gate === n);
+function gapConn(n){ const cells = pairsAtGate(n).map(p => ({ p, s: curScore(p.rubric) })).filter(x => x.s);
+  return cells.length ? `<span class="gapc" title="Gap Score">${cells.map(x => `<a href="#/score/${encodeURIComponent(x.s.id)}" title="Gap Score ${esc(x.p.pair)}">${(BAND[x.s.band]||['','•'])[1]} ${fmtS(x.s.score)}</a>`).join('')}</span>` : ''; }
+function qAvgDone(){ const v = ST.filter(s => s.status === 'Completed' && s.quality && s.quality.score != null).map(s => s.quality.score); return v.length ? fmtS(v.reduce((a,b)=>a+b,0)/v.length) : null; }
+function gapMin(){ const v = (QC.gap_pairs || []).map(p => ({ p, s: curScore(p.rubric) })).filter(x => x.s).sort((a,b) => a.s.score - b.s.score); return v[0] || null; }
+function spark(hist){ if (!hist || hist.length < 2) return ''; const w = 90, h = 22, xs = hist.map((_,i) => i*(w/(hist.length-1))), ys = hist.map(x => h - (x.score/100)*h);
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-label="trend"><polyline fill="none" stroke="var(--accent)" stroke-width="1.5" points="${xs.map((x,i)=>x.toFixed(1)+','+ys[i].toFixed(1)).join(' ')}"/></svg>`; }
+const critTag = c => !c.kind || c.kind === 'manual' ? '' : `<span class="qtag">${c.kind === 'gap-score' ? 'Gap Score' : 'Quality Review Score'}</span>`;
+function stageQPanel(s){ const q = s.quality; if (!q) return '';
+  const sets = (q.sets || []).map(x => { const st = rubStatus(x.rubric); return `<tr><td>${esc(x.rubric)}${QRB[x.rubric] ? ` <span class="muted small">v${esc(QRB[x.rubric].version)}</span>` : ''}</td><td class="small">${esc(QRB[x.rubric] ? QRB[x.rubric].unit || '' : '')}</td><td>${x.weight}</td><td>${qbadge(st)}</td><td>${spark(st.history)}</td></tr>`; }).join('');
+  const pairs = (q.pairs || []).map(x => `<tr><td>${esc(x.pair)}</td><td>${esc(x.rubric)}</td><td>${qbadge(rubStatus(x.rubric))}</td></tr>`).join('');
+  return `<div class="card"><h2>Quality <span class="muted small">Quality Review Score${pairs ? ' and Gap Score' : ''}</span></h2>
+   <p>Stage score: ${stageQ(s)} ${q.knockouts && q.knockouts.length ? '<span class="badge b-bad">knockout</span>' : ''} ${q.information_only ? '<span class="muted small">· information – gate signed off before quality scoring; scores do not change the gate decision</span>' : ''}</p>
+   ${sets ? `<table><thead><tr><th>Rubric</th><th>Document set</th><th>Weight</th><th>Score</th><th>Trend</th></tr></thead><tbody>${sets}</tbody></table>` : '<div class="empty">No document set is scored in this stage.</div>'}
+   ${pairs ? `<h3>Gap Score at this gate</h3><table><thead><tr><th>Pair</th><th>Rubric</th><th>Score</th></tr></thead><tbody>${pairs}</tbody></table>` : ''}
+   <div class="small muted" style="margin-top:6px"><a href="#/quality">All quality scores →</a></div></div>`; }
+function artQ(a){ const sets = Object.keys((QC.stage_sets || {})[String(a.stage)] || {}); if (a.quality_score && QSI[a.quality_score]) return qbadge(QSI[a.quality_score]);
+  if (!sets.length) return '<span class="muted">not applicable</span>'; return sets.map(r => `${esc(r)}: ${qbadge(rubStatus(r))}`).join(' · '); }
+function pairForCoverage(c){ const f = (c.from||'') + ' ' + (c.to||''); return (QC.gap_pairs || []).find(p => { const [a,b] = p.pair.split('→'); return (a === 'UX' ? /Mockups|UX/.test(c.from) : c.from.indexOf(a) === 0) && (c.to||'').indexOf(b) === 0; }) || null; }
+function vQuality(){
+  const rows = ST.map(s => { const q = s.quality || {}; return `<tr><td><a href="#/stage/${s.seq}">${esc(stageName(s.seq))}</a></td><td class="small">${(q.sets||[]).map(x=>esc(x.rubric)).join(', ') || '—'}</td><td>${stageQ(s)}</td><td>${(q.knockouts||[]).map(esc).join(', ') || '—'}</td><td>${q.confirmed ? 'yes' : '<span class="muted">—</span>'}</td><td>${q.stale ? '🕒' : '—'}</td><td>${q.information_only ? '<span class="small muted">information only</span>' : ''}</td></tr>`; }).join('');
+  const pairs = QC.gap_pairs || [];
+  const mods = MOD === 'ALL' ? QMODS.concat(['All']) : [MOD, 'All'];
+  const cell = (p, m) => { const s = curScore(p.rubric); if (!s) { const lab = QRB[p.rubric] ? 'Not reviewed' : 'No rubric yet'; return `<td class="c hatch" title="${esc(lab)}">${esc(lab)}</td>`; }
+    const v = m === 'All' ? s.score : (s.by_module || {})[m]; if (v == null) return '<td class="c hatch">—</td>';
+    const r = QRB[p.rubric] || { threshold: 85 }, BN = { Pass:['ok','✔ Pass'], Conditional:['warn','◐ Conditional'], Fail:['bad','✖ Fail'] }, b = m === 'All' ? (BN[s.band] || BN.Fail) : v >= r.threshold ? BN.Pass : v >= r.threshold - 15 ? BN.Conditional : BN.Fail;
+    return `<td class="c ${b[0]}"><a href="#/score/${encodeURIComponent(s.id)}">${fmtS(v)}</a><div class="small">${b[1]}${s.stale ? ' · stale' : ''}${!s.confirmed_by ? ' · unconfirmed' : ''}</div></td>`; };
+  const heat = `<table class="heat"><thead><tr><th>Module</th>${pairs.map(p => `<th>${esc(p.pair)}<div class="small muted">gate ${p.gate}</div></th>`).join('')}</tr></thead><tbody>${mods.map(m => `<tr><td><b>${esc(m)}</b></td>${pairs.map(p => cell(p, m)).join('')}</tr>`).join('')}</tbody></table>`;
+  const withHist = (D.quality_rubrics || []).map(r => ({ r, s: curScore(r.id) })).filter(x => x.s);
+  const trend = withHist.length ? withHist.map(x => { const h = (x.s.history || []).concat([{ id: x.s.id, date: x.s.date, score: x.s.score, rubric_version: x.s.rubric_version }]);
+      return `<div class="item">${esc(x.r.id)} ${spark(h)} <span class="small muted">${h.map(e => `${fd(e.date)} ${fmtS(e.score)}${e.rubric_version !== x.r.version ? ' (rubric v' + esc(e.rubric_version) + ')' : ''}`).join(' → ')}</span></div>`; }).join('')
+    : '<div class="empty">No review runs yet – the trend appears after the first Quality Review.</div>';
+  const rubs = (D.quality_rubrics || []).map(r => `<tr><td><b>${esc(r.id)}</b></td><td>${esc(r.version)}</td><td>${r.kind === 'gap' ? 'Gap Score' : 'Quality Review Score'}</td><td class="small">${esc(r.pair || r.unit || '')}</td><td>${r.stage != null ? 'Stage ' + r.stage : ''}</td><td>${r.threshold}</td><td>${r.rules.length} (${r.rules.filter(x=>x.critical).length} critical)</td><td>${flink(r.path)}</td></tr>`).join('');
+  return `<h1>Quality</h1><p class="sub">Quality Review Score per stage document set and Gap Score per pair of consecutive document sets, scored against versioned rubrics. Scores count towards a gate only when confirmed by a person; stale scores need a re-review.</p>
+  <div class="card"><h2>Stage scores</h2><table><thead><tr><th>Stage</th><th>Document sets</th><th>Score</th><th>Knockouts</th><th>Confirmed</th><th>Stale</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div class="card"><h2>Gap heatmap <span class="muted small">modules × pairs in lifecycle order</span></h2>${heat}<div class="small muted" style="margin-top:6px">Hatched cells: no rubric yet or not reviewed – never shown as 0.</div></div>
+  <div class="card"><h2>Score trend</h2>${trend}</div>
+  <div class="card"><h2>Rubrics (${(D.quality_rubrics||[]).length})</h2><table class="sortable"><thead><tr><th>Rubric</th><th>Version</th><th>Kind</th><th>Unit / pair</th><th>Stage</th><th>Pass at</th><th>Rules</th><th>File</th></tr></thead><tbody>${rubs}</tbody></table></div>`;
+}
+function vScore(id){
+  const s = QSI[id]; if (!s) return `<div class="empty">No score with id ${esc(id)}. Scores appear once a Quality Review has been recorded.</div>`;
+  const r = QRB[s.rubric] || { rules: [] }, crit = Object.fromEntries(r.rules.map(x => [x.id, x]));
+  const rules = (s.rules || []).slice().sort((a,b) => (b.lost||0) - (a.lost||0)).map(x => `<tr><td><b>${esc(x.id)}</b>${(crit[x.id]||{}).critical ? ' <span class="badge b-bad" title="critical">critical</span>' : ''}</td><td class="small">${esc((crit[x.id]||{}).criterion || '')}</td><td>${x.weight}</td><td>${x.na ? 'N/A' : x.score}</td><td>${fmtS(x.contribution)}</td><td>${fmtS(x.lost)}</td><td class="small">${esc(x.evidence)}</td><td class="small">${esc(x.rationale)}</td><td>${esc(x.confidence||'')}</td></tr>`).join('');
+  const comp = s.components && s.kind === 'gap' ? `<h3>Components</h3><table><tbody>${Object.entries(s.components).map(([k,v]) => `<tr><td>${esc(k)}</td><td>${fmtS(v)}</td><td class="muted small">weight ${(r.components||{})[k] ?? ''}</td></tr>`).join('')}</tbody></table>` : '';
+  const cov = (s.coverage || []).length ? `<h3>Coverage</h3><table class="sortable"><thead><tr><th>Source</th><th>Targets</th><th>Status</th><th>Trace</th><th>Note</th></tr></thead><tbody>${s.coverage.map(c => `<tr><td>${esc(c.source)}</td><td class="small">${(c.targets||[]).map(esc).join(', ')}</td><td>${esc(c.status)}</td><td>${src(c.trace)}</td><td class="small">${esc(c.note||'')}</td></tr>`).join('')}</tbody></table>${(s.orphans||[]).length ? `<p class="small">Orphans: ${s.orphans.map(esc).join(', ')}</p>` : ''}` : '';
+  const finds = D.findings.filter(f => f.review === s.id);
+  return `<div class="card"><h1>${s.kind === 'gap' ? 'Gap Score' : 'Quality Review Score'} ${esc(s.id)}</h1><p class="sub">${esc(s.rubric)} v${esc(s.rubric_version)}${s.pair ? ' · ' + esc(s.pair) : ''} · Stage ${s.stage} · ${fd(s.date)}</p>
+   <p>${qbadge(Object.assign({}, s, { id: null }))} ${s.confirmed_by ? `<span class="small">confirmed by ${esc(s.confirmed_by)}</span>` : '<span class="small muted">unconfirmed</span>'} ${s.stale ? '<span class="small">🕒 stale – re-review</span>' : ''}</p>
+   ${s.stored_score != null && Math.abs(s.stored_score - s.score) > 0.1 ? `<p class="small">Recomputed by SMD: recorded ${fmtS(s.stored_score)} → ${fmtS(s.score)}.</p>` : ''}
+   <dl class="kv"><dt>Documents</dt><dd>${(s.documents||[]).map(x => `${alink(x.code)} v${esc(x.version)}${x.revision ? ' rev ' + esc(x.revision) : ''}`).join('<br>')}</dd><dt>Runs</dt><dd>${(s.runs||[]).map(fmtS).join(' / ') || '—'}${s.variance ? ' · variance ' + esc(s.variance) : ''}</dd><dt>Knockouts</dt><dd>${(s.knockouts||[]).map(esc).join(', ') || 'none'}</dd></dl></div>
+  <div class="card"><h2>Rules <span class="muted small">sorted by points lost</span></h2><table><thead><tr><th>Rule</th><th>Criterion</th><th>Weight</th><th>Score 0–4</th><th>Contribution</th><th>Lost</th><th>Evidence</th><th>Rationale</th><th>Confidence</th></tr></thead><tbody>${rules}</tbody></table>${comp}${cov}</div>
+  <div class="card"><h2>Findings raised (${finds.length})</h2>${finds.length ? finds.map(f => `<div class="item doing">${sev(f.severity)} <a href="#/gaps/${f.id}">${esc(f.id)}</a> ${badge(f.status)} ${esc(f.summary)}</div>`).join('') : '<div class="empty">None</div>'}</div>`;
+}
 function vOverview(){
   const cur = ST[P.current_stage];
   const arts = D.artifacts.filter(a => modOK(a.module));
@@ -171,9 +245,9 @@ function vOverview(){
   const golive = D.app.target_go_live ? Math.ceil((new Date(D.app.target_go_live)-new Date())/864e5)+' days' : 'not set';
   const done = ST.flatMap(s=>s.milestones.filter(m=>m.status==='Completed').map(m=>Object.assign({stage:s.seq},m))).sort((a,b)=>(b.actual||'').localeCompare(a.actual||'')||b.id.localeCompare(a.id)).slice(0,7);
   const doing = arts.filter(a => a.status==='Draft' || a.status==='In Review');
-  const strip = ST.map(s => `${s.seq===4?'<span class="gatemark" title="Mockups + BRD + HLD baselined">ready for agile delivery</span>':''}<button class="chev s-${s.status.replace(' ','')} ${s.seq===P.current_stage?'cur':''}" onclick="location.hash='#/stage/${s.seq}'" aria-label="${esc(stageName(s.seq))}: ${esc(s.status)}">
+  const strip = ST.map(s => `${gapConn(s.seq)}${s.seq===4?'<span class="gatemark" title="Mockups + BRD + HLD baselined">ready for agile delivery</span>':''}<button class="chev s-${s.status.replace(' ','')} ${s.seq===P.current_stage?'cur':''}" onclick="location.hash='#/stage/${s.seq}'" aria-label="${esc(stageName(s.seq))}: ${esc(s.status)}">
     <div class="n">Stage ${s.seq} · ${esc(s.repo_step)}</div><div class="nm">${esc(s.name)}</div><div>${badge(s.status)}</div>
-    <div class="d">${s.actual_end?'done '+fd(s.actual_end):s.actual_start?'since '+fd(s.actual_start):'&nbsp;'}</div></button>`).join('');
+    <div class="qb">${stageQ(s)}</div><div class="d">${s.actual_end?'done '+fd(s.actual_end):s.actual_start?'since '+fd(s.actual_start):'&nbsp;'}</div></button>`).join('');
   return `
   <div class="card hero">
     <div class="t"><h1>${esc(D.app.name)} <span class="muted" style="font-weight:400">(${esc(D.app.code)})</span></h1>
@@ -191,6 +265,8 @@ function vOverview(){
     <div class="kpi"><div class="v">${D.stories.filter(s=>s.status==='Done').length}/${D.stories.length}</div><div class="l">Stories done</div></div>
     <div class="kpi"><div class="v" style="color:var(--bad)">${openHi}</div><div class="l"><a href="#/gaps">Open High / Critical items</a></div></div>
     <div class="kpi"><div class="v">${D.decisions.filter(d=>d.id.startsWith('D-')).length}</div><div class="l"><a href="#/decisions">Decisions recorded</a></div></div>
+    <div class="kpi"><div class="v">${qAvgDone() ?? '—'}</div><div class="l"><a href="#/quality">Avg Quality Review Score – completed stages</a>${qAvgDone() == null ? '<div class="small">not reviewed yet</div>' : ''}</div></div>
+    <div class="kpi"><div class="v">${gapMin() ? fmtS(gapMin().s.score) : '—'}</div><div class="l"><a href="#/quality">Lowest Gap Score</a><div class="small">${gapMin() ? esc(gapMin().p.pair) : 'no gap score yet'}</div></div></div>
     <div class="kpi"><div class="v" style="font-size:16px;padding:5px 0">${golive}</div><div class="l">To go-live</div></div>
   </div>
   <div class="cols3">
@@ -254,11 +330,12 @@ function vStage(n){
     <div class="small" style="margin-top:8px">${prev?`← <a href="#/stage/${n-1}">${esc(stageName(n-1))}</a>`:''} ${next?` &nbsp; | &nbsp; <a href="#/stage/${n+1}">${esc(stageName(n+1))}</a> →`:''}</div></div>
   <div class="grid g2">
    <div class="card"><h2>Exit gate ${badge(s.gate.decision)}</h2>${s.gate.decided_by?`<p class="small muted">Decided by ${esc(s.gate.decided_by)} on ${fd(s.gate.date)}</p>`:''}
-     <table><tbody>${s.gate.criteria.map(c=>`<tr><td style="width:24px">${c.met?'<span class="badge b-ok" title="met">✓</span>':'<span class="badge b-none" title="not met">○</span>'}</td><td>${esc(c.text)}${c.evidence?'<div class="small">'+flink(c.evidence,'evidence')+'</div>':''}</td></tr>`).join('')}</tbody></table>
+     <table><tbody>${s.gate.criteria.map(c=>`<tr><td style="width:24px">${c.met?'<span class="badge b-ok" title="met">✓</span>':'<span class="badge b-none" title="not met">○</span>'}</td><td>${critTag(c)}${esc(c.text)}${c.evidence?'<div class="small">'+flink(c.evidence,'evidence')+'</div>':''}</td></tr>`).join('')}</tbody></table>
      ${blocking.length?`<h3>Open items affecting this stage</h3>${blocking.map(f=>`<div class="item doing">${sev(f.severity)} <a href="#/gaps/${f.id}">${esc(f.id)}</a> ${esc(f.summary)}</div>`).join('')}`:''}</div>
    <div class="card"><h2>Steps</h2><table><thead><tr><th>#</th><th>Step</th><th>Role</th><th>Status</th><th>Date</th></tr></thead><tbody>${s.steps.map(t=>`<tr><td class="muted">${esc(t.id)}</td><td>${esc(t.name)} ${t.artifact?'· '+alink(t.artifact):''}</td><td>${esc(t.agent||'')}</td><td>${badge(t.status)}</td><td>${fd(t.date)}</td></tr>`).join('')}</tbody></table>
    ${s.milestones.length?`<h3>Milestones</h3><table><tbody>${s.milestones.map(m=>`<tr><td>${esc(m.name)}</td><td>${badge(m.status)}</td><td>${fd(m.actual)}</td></tr>`).join('')}</tbody></table>`:''}</div>
   </div>
+  ${stageQPanel(s)}
   <div class="card"><h2>Artifacts (${arts.length})</h2>${artTable(arts)}</div>
   ${decs.length?`<div class="card"><h2>Decisions in this stage (${decs.length})</h2>${decTable(decs)}</div>`:''}`;
 }
@@ -286,7 +363,7 @@ function vArtifact(code){
   return `<div class="card"><h1>${esc(a.name)}</h1><p class="sub">${esc(a.code)} · ${esc(a.type)} · <a href="#/stage/${a.stage}">${esc(stageName(a.stage))}</a></p>
    <div class="grid g2"><dl class="kv"><dt>Status</dt><dd>${badge(a.status)}</dd><dt>Version</dt><dd>${esc(a.version)}</dd><dt>Author</dt><dd>${esc(a.author)}</dd>
    <dt>Reviewers</dt><dd>${esc(a.reviewers.join(', ')||'—')}</dd><dt>Module</dt><dd>${esc(a.module)}</dd><dt>Step</dt><dd>${esc(a.step||'—')}</dd>
-   <dt>Started</dt><dd>${fd(a.started)}</dd><dt>Completed</dt><dd>${fd(a.completed)}</dd><dt>Last updated</dt><dd>${fd(a.last_updated)}</dd><dt>Data source</dt><dd>${src(a.source)}</dd></dl>
+   <dt>Started</dt><dd>${fd(a.started)}</dd><dt>Completed</dt><dd>${fd(a.completed)}</dd><dt>Last updated</dt><dd>${fd(a.last_updated)}</dd><dt>Data source</dt><dd>${src(a.source)}</dd><dt>Quality Review Score</dt><dd>${artQ(a)}</dd></dl>
    <div><h3 style="margin-top:0">Files</h3>${files.length?files.map(f=>`<div style="margin-bottom:6px">${esc(f.label)}: ${flink(f.path)}</div>`).join(''):'<span class="muted">Not yet in the repository</span>'}
    ${a.png_inferred?'<div class="small muted">Screenshot mapping inferred from file name.</div>':''}
    <h3>Summary</h3><p>${esc(a.summary)}</p></div></div></div>
@@ -309,9 +386,9 @@ function vRepo(folder){
 }
 function vGaps(id){
   const f = D.findings.filter(x=>qOK(x.id,x.summary,x.source,x.target));
-  const cov = D.coverage.map(c=>{ const pct=c.total?Math.round(c.covered/c.total*100):0; return `<tr><td>${esc(c.from)} → ${esc(c.to)}</td><td>${c.total?`${c.covered}/${c.total}`:'—'}</td><td style="width:160px">${c.total?`<div class="bar"><i style="width:${pct}%;background:${pct===100?'var(--ok)':'var(--warn)'}"></i></div><span class="small">${pct}%</span>`:'<span class="muted small">not started</span>'}</td><td>${c.missing_items.map(esc).join(', ')||'—'}</td><td class="small muted">${esc(c.note)} ${src(c.source)}</td></tr>`; }).join('');
+  const cov = D.coverage.map(c=>{ const pct=c.total?Math.round(c.covered/c.total*100):0; return `<tr><td>${esc(c.from)} → ${esc(c.to)}</td><td>${c.total?`${c.covered}/${c.total}`:'—'}</td><td style="width:160px">${c.total?`<div class="bar"><i style="width:${pct}%;background:${pct===100?'var(--ok)':'var(--warn)'}"></i></div><span class="small">${pct}%</span>`:'<span class="muted small">not started</span>'}</td><td>${c.missing_items.map(esc).join(', ')||'—'}</td><td class="small">${c.declared ?? '—'} / ${c.inferred ?? '—'}</td><td>${(()=>{ const p = pairForCoverage(c); if (!p) return '<span class="muted small">—</span>'; const s = curScore(p.rubric); return `${esc(p.pair)}: ` + qbadge(s || { band: QRB[p.rubric] ? 'Not reviewed' : 'No rubric yet' }); })()}</td><td class="small muted">${esc(c.note)} ${src(c.source)}</td></tr>`; }).join('');
   return `<h1>Reviews &amp; gaps</h1><p class="sub">Coverage between consecutive stages, recorded reviews, and open items / findings.</p>
-  <div class="card"><h2>Coverage between consecutive stages</h2><table><thead><tr><th>Pair</th><th>Covered</th><th>%</th><th>Missing</th><th>Note</th></tr></thead><tbody>${cov}</tbody></table></div>
+  <div class="card"><h2>Coverage between consecutive stages</h2><table><thead><tr><th>Pair</th><th>Covered</th><th>%</th><th>Missing</th><th>Declared / inferred</th><th>Gap Score</th><th>Note</th></tr></thead><tbody>${cov}</tbody></table></div>
   <div class="card"><h2>Open items and findings (${f.filter(x=>x.status==='Open').length} open)</h2><label class="small muted">Severity <select id="vf"><option value="">All</option><option>High</option><option>Medium</option><option>Low</option></select></label>
   <table class="sortable" style="margin-top:8px"><thead><tr><th>Id</th><th>Severity</th><th>Category</th><th>Summary</th><th>Between</th><th>Owner</th><th>Due</th><th>Status</th></tr></thead><tbody>${f.map(x=>`<tr id="f-${esc(x.id)}" data-s="${x.severity}" ${x.id===id?'style="outline:2px solid var(--accent)"':''}><td><b>${esc(x.id)}</b> ${x.origin==='inferred'?src('inferred'):''}</td><td>${sev(x.severity)}</td><td>${esc(x.category)}</td><td>${esc(x.summary)}</td><td class="small">${alink(x.source)} → ${alink(x.target)}</td><td>${esc(x.owner)}</td><td class="small">${esc(x.due)}</td><td>${badge(x.status)}</td></tr>`).join('')}</tbody></table></div>
   <div class="card"><h2>Reviews (${D.reviews.length})</h2><table><thead><tr><th>Id</th><th>Type</th><th>Review</th><th>Date</th><th>Verdict</th><th>Evidence</th></tr></thead><tbody>${D.reviews.map(r=>`<tr><td>${esc(r.id)}</td><td>${esc(r.type)}</td><td>${esc(r.title)}<div class="small">${r.artifacts.map(alink).join(', ')}</div></td><td>${fd(r.date)}</td><td>${badge(r.verdict)}</td><td>${flink(r.path,'decision log')}</td></tr>`).join('')}</tbody></table></div>`;
@@ -352,6 +429,9 @@ function vAbout(){
   <dt>Audience</dt><dd>${esc(D.meta.audience||'')}</dd>
   <dt>Artifact sources</dt><dd>${q.artifacts_declared} declared · ${q.artifacts_git} git · ${q.artifacts_config} config · ${q.artifacts_inferred} inferred</dd><dt>Repository files</dt><dd>${D.repo_files.length} linked</dd></dl></div>
   <div class="card"><h2>Warnings</h2>${q.warnings.map(w=>`<div class="item doing">${esc(w)}</div>`).join('')}</div>
+  <div class="card"><h2>Quality scoring</h2><dl class="kv"><dt>Rubrics</dt><dd>${(D.quality_rubrics||[]).length} loaded (<a href="#/quality">Quality</a>)</dd><dt>Scores</dt><dd>${QSC.length} · ${q.scores_recomputed ?? 0} recomputed · ${q.scores_mismatched ?? 0} mismatched</dd>
+  <dt>Quality Review Score</dt><dd class="small">${esc((QC.formulas||{}).set||'')}</dd><dt>Gap Score</dt><dd class="small">${esc((QC.formulas||{}).gap||'')}</dd><dt>Bands</dt><dd class="small">${esc((QC.formulas||{}).bands||'')}</dd>
+  <dt>Gate rule</dt><dd class="small">A score counts towards a gate only when Pass (or Conditional with recorded conditions) and confirmed by a person. Stages signed off before quality scoring show scores as information only.</dd></dl></div>
   <div class="card"><h2>How to refresh</h2><p>Run the update instructions in <code>smd/prompt/smd-update-prompt.md</code>. The refreshed page is written to <code>smd/web/PMS_SMD_Dashboard.html</code>. Source badges: <b>declared</b> = document control / decision log / front-matter; <b>git</b> = commit history; <b>config</b> = SMD configuration; <b>inferred</b> (dotted) = derived from content or file names.</p></div>`;
 }
 /* ---------- router ---------- */
@@ -369,6 +449,8 @@ function route(){
   else if (r==='activity') { html=vActivity(); crumb.push(['Activity']); }
   else if (r==='crs') { html=vCRs(); crumb.push(['Change requests']); }
   else if (r==='trend') { html=vTrend(); crumb.push(['Trend']); }
+  else if (r==='quality') { html=vQuality(); crumb.push(['Quality']); }
+  else if (r==='score') { html=vScore(arg); crumb.push(['Quality','#/quality'],[arg]); }
   else if (r==='about') { html=vAbout(); crumb.push(['Data & quality']); }
   else html=vOverview();
   $('#view').innerHTML = html;

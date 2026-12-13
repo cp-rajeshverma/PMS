@@ -10,7 +10,7 @@ A read-only, static, single-file HTML dashboard of the PMS delivery lifecycle, g
 
 ## Screens
 
-Overview (pipeline strip, KPIs, Done / Doing / Next, changes, timeline) · Stage 0–8 detail (gate, steps, milestones, artifacts, decisions) · Build matrix · Artifacts · Repository browser · Reviews & gaps (coverage, open items, reviews) · Decisions · Risks · Activity · Change requests · Trend · Data & quality.
+Overview (pipeline strip, KPIs, Done / Doing / Next, changes, timeline) · Stage 0–8 detail (gate, steps, milestones, artifacts, decisions) · Build matrix · Artifacts · Repository browser · Reviews & gaps (coverage with declared / inferred counts and Gap Score, open items, reviews) · Quality (stage scores, gap heatmap, score trend, rubrics) and score detail (v1.1) · Decisions · Risks · Activity · Change requests · Trend · Data & quality.
 
 ## Files
 
@@ -18,6 +18,7 @@ Overview (pipeline strip, KPIs, Done / Doing / Next, changes, timeline) · Stage
 | --- | --- |
 | `prompt/` | Generate, update and conventions prompts; `SDLC-Pipe_Master_Prompt.md` is the phase-2 dynamic app (not used by SMD) |
 | `smd-config.yaml` | Stages, repo-path mapping, exclusions, ID patterns, audience (customer-facing) |
+| `rubrics/` | Quality Review Score and Gap Score rule catalogues (v1.1); read by SMD, never edited by a refresh |
 | `CONVENTIONS.md` | Front-matter, review, decision, story and CR file conventions |
 | `smd-data.json` | Current dashboard data (source copy of the embedded block) |
 | `smd-template.html` | Renderer (HTML + CSS + vanilla JS, empty data placeholder) |

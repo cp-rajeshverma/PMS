@@ -1,5 +1,14 @@
 # SMD changelog
 
+## 2026-12-13 11:49 IST – refresh with the v1.1 quality upgrade (Quality Review Score and Gap Score)
+
+- Refreshed from commit `ed67956` (4 commits since `6297661`: the previous refresh, the quality scoring method for the dashboard and two housekeeping commits); no project document, decision or session note changed; clean working tree.
+- **v1.1 upgrade**: quality settings added to the configuration, conventions copied from the prompt folder, data extended (rubrics, scores, stage quality, coverage declared / inferred counts), new screens Quality (`#/quality`) and score detail (`#/score/…`), stage Quality panel, quality badges on the pipeline, two KPI tiles, artifact score line and About additions; the build now re-checks every score.
+- Stage 4 Agile Planning still current and not started; Stages 0–3 unchanged (signed off). Health **Green**: no Critical or High findings open, nothing overdue, no Fail band.
+- Quality: six rubrics loaded (RUB-TEMPLATE, RUB-UX, RUB-BRD, RUB-HLD, GAP-UX-BRD, GAP-BRD-HLD, weights 100 each); no review records yet, so Stages 0–3 and both pairs show "Not reviewed" (information only for Stages 0–3); Stage 4 sets and four later pairs show "No rubric yet". Quality criteria added to the gates; no gate decision changed.
+- Decision D-215 (internal delivery tooling) is now shown with neutral wording, as D-89 and D-96.
+- Findings: none opened or closed. Data: 74 artifacts, 222 decisions / ADRs, 28 reviews, one activity entry, two next actions added.
+
 ## 2026-12-09 18:40 IST – refresh (Stage 3 signed off)
 
 - Refreshed from the latest commit (6 commits since `8668f14`: review summary update, Stage 3 sign-off, usage-reading rule); clean working tree.

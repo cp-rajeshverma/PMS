@@ -1,12 +1,12 @@
 {
   "meta": {
-    "smd_version": "1.0",
-    "generated_at": "2026-12-09T18:40+05:30",
-    "generated_by": "SMD update run",
+    "smd_version": "1.1",
+    "generated_at": "2026-12-13T11:49+05:30",
+    "generated_by": "SMD update run (v1.1 quality upgrade)",
     "repo_root": "D:\\POC\\PMS",
-    "repo_commit": "6297661",
-    "working_tree_note": "Refreshed at 6297661 (6 commits since 8668f14: review summary update, Stage 3 sign-off D-216, token-reading rule D-215); clean working tree apart from this run.",
-    "previous_snapshot": "snapshots/2026-12-09_1755.json",
+    "repo_commit": "ed67956",
+    "working_tree_note": "Refreshed at ed67956 (4 commits since 6297661: the previous dashboard refresh, the quality review and gap scoring method v1.1 for the dashboard, and two internal housekeeping commits); no project document changed; clean working tree apart from this run.",
+    "previous_snapshot": "snapshots/2026-12-09_1840.json",
     "repo_rel_prefix": "../../",
     "remote_base_url": "https://github.com/cp-rajeshverma/PMS/blob/main/",
     "audience": "customer-facing (rule PR-03 applied)",
@@ -112,8 +112,84 @@
         "decisions": 222,
         "commits": 277,
         "artifacts_done": 72
+      },
+      {
+        "date": "2026-12-13",
+        "decisions": 222,
+        "commits": 281,
+        "artifacts_done": 72
       }
-    ]
+    ],
+    "quality": {
+      "set_threshold_default": 75,
+      "gap_threshold_default": 85,
+      "conditional_band": 15,
+      "stage_sets": {
+        "0": {
+          "RUB-TEMPLATE": 1
+        },
+        "1": {
+          "RUB-UX": 1
+        },
+        "2": {
+          "RUB-BRD": 1
+        },
+        "3": {
+          "RUB-HLD": 1
+        },
+        "4": {
+          "RUB-BRIEF": 1,
+          "RUB-PRD": 2,
+          "RUB-UXSPEC": 1,
+          "RUB-ARCH": 2,
+          "RUB-STORY": 1
+        }
+      },
+      "gap_pairs": [
+        {
+          "pair": "UX→BRD",
+          "rubric": "GAP-UX-BRD",
+          "gate": 2
+        },
+        {
+          "pair": "BRD→HLD",
+          "rubric": "GAP-BRD-HLD",
+          "gate": 3
+        },
+        {
+          "pair": "HLD→Architecture",
+          "rubric": "GAP-HLD-ARCH",
+          "gate": 4
+        },
+        {
+          "pair": "BRD→PRD",
+          "rubric": "GAP-BRD-PRD",
+          "gate": 4
+        },
+        {
+          "pair": "PRD→Stories",
+          "rubric": "GAP-PRD-STORIES",
+          "gate": 4
+        },
+        {
+          "pair": "Stories→Tests",
+          "rubric": "GAP-STORIES-TESTS",
+          "gate": 6
+        }
+      ],
+      "signed_off_before_v1_1": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rubrics_dir": "smd/rubrics",
+      "formulas": {
+        "set": "Score = Σ (rule score ÷ 4 × weight) ÷ Σ weight (excluding N/A) × 100; a critical rule below 2 caps the score at threshold − 16 (Fail).",
+        "gap": "Gap score = (C × w_cov + O × w_orph + K × w_cons + P × w_find) ÷ 100; C = (covered + 0.5 × partial) ÷ source IDs × 100; O = 100 − orphan share; K = consistency rules; P = max(0, 100 − open-finding penalties: Critical 10, High 5, Medium 2, Low 0.5).",
+        "bands": "Pass: score ≥ threshold, no knockouts · Conditional: threshold − 15 ≤ score < threshold · Fail: below that, or any knockout."
+      }
+    }
   },
   "app": {
     "code": "PMS",
@@ -133,7 +209,7 @@
     },
     "target_go_live": "2027-01-29",
     "health": "G",
-    "health_reason": "Stage 3 Solution Design completed and signed off on 9 Dec 2026 (D-216), two days ahead of the planned end (11 Dec 2026): 14 HLD documents and 12 standards approved as baseline v1.0. No Critical or High findings open. Next: Stage 4 Agile Planning, with the API and event contracts written before build (D-212)."
+    "health_reason": "Stage 3 Solution Design signed off on 9 Dec 2026 (D-216); Stage 4 Agile Planning is next and not yet started (dates to be planned). No Critical or High findings open and nothing overdue. Quality Review Scores: no reviews yet (Stages 0–3 information only); no rubric yet for Stage 4."
   },
   "people": [
     {
@@ -196,17 +272,26 @@
               {
                 "text": "Repository structure, folders and decision log in place",
                 "met": true,
-                "evidence": "README.md"
+                "evidence": "README.md",
+                "kind": "manual"
               },
               {
                 "text": "Design templates (UX, BRD, HLD) drafted and approved section by section (D-35 to D-51)",
                 "met": true,
-                "evidence": "docs/decisions/decision-log.md"
+                "evidence": "docs/decisions/decision-log.md",
+                "kind": "manual"
               },
               {
                 "text": "Template set frozen and final (D-42, D-52)",
                 "met": true,
-                "evidence": "docs/decisions/decision-log.md"
+                "evidence": "docs/decisions/decision-log.md",
+                "kind": "manual"
+              },
+              {
+                "text": "Information – gate already signed off before quality scoring. Quality Review Score of the stage is Pass (or Conditional with recorded conditions), no knockouts, confirmed – Not reviewed",
+                "met": false,
+                "evidence": null,
+                "kind": "quality-score"
               }
             ],
             "decision": "Passed",
@@ -285,7 +370,25 @@
               "actual": "2026-11-18",
               "status": "Completed"
             }
-          ]
+          ],
+          "quality": {
+            "score": null,
+            "band": "Not reviewed",
+            "knockouts": [],
+            "set_scores": [],
+            "gap_scores": [],
+            "stale": false,
+            "confirmed": false,
+            "information_only": true,
+            "sets": [
+              {
+                "rubric": "RUB-TEMPLATE",
+                "weight": 1,
+                "status": "Not reviewed"
+              }
+            ],
+            "pairs": []
+          }
         },
         {
           "seq": 1,
@@ -306,22 +409,32 @@
               {
                 "text": "UX journey index complete (30 journeys, 17 screens)",
                 "met": true,
-                "evidence": "docs/01-ux/ux-journey-index.md"
+                "evidence": "docs/01-ux/ux-journey-index.md",
+                "kind": "manual"
               },
               {
                 "text": "17 clickable HTML mockups with UX summaries",
                 "met": true,
-                "evidence": "docs/01-ux/mockups/html/scr-sh-03-dashboard.html"
+                "evidence": "docs/01-ux/mockups/html/scr-sh-03-dashboard.html",
+                "kind": "manual"
               },
               {
                 "text": "UX open questions decided (D-24 to D-33)",
                 "met": true,
-                "evidence": "docs/decisions/decision-log.md"
+                "evidence": "docs/decisions/decision-log.md",
+                "kind": "manual"
               },
               {
                 "text": "UX approved by product owner (D-34)",
                 "met": true,
-                "evidence": "docs/decisions/decision-log.md"
+                "evidence": "docs/decisions/decision-log.md",
+                "kind": "manual"
+              },
+              {
+                "text": "Information – gate already signed off before quality scoring. Quality Review Score of the stage is Pass (or Conditional with recorded conditions), no knockouts, confirmed – Not reviewed",
+                "met": false,
+                "evidence": null,
+                "kind": "quality-score"
               }
             ],
             "decision": "Passed",
@@ -401,7 +514,25 @@
               "actual": "2026-11-15",
               "status": "Completed"
             }
-          ]
+          ],
+          "quality": {
+            "score": null,
+            "band": "Not reviewed",
+            "knockouts": [],
+            "set_scores": [],
+            "gap_scores": [],
+            "stale": false,
+            "confirmed": false,
+            "information_only": true,
+            "sets": [
+              {
+                "rubric": "RUB-UX",
+                "weight": 1,
+                "status": "Not reviewed"
+              }
+            ],
+            "pairs": []
+          }
         },
         {
           "seq": 2,
@@ -422,32 +553,50 @@
               {
                 "text": "All six BRD documents drafted (anchor, EIMS, AMS, LMS, SMS, SUP) – 6 of 6 done",
                 "met": true,
-                "evidence": "docs/02-brd/PMS-BRD-M5-SUP.md"
+                "evidence": "docs/02-brd/PMS-BRD-M5-SUP.md",
+                "kind": "manual"
               },
               {
                 "text": "Business open items OI-02, OI-03, OI-04, OI-12, OI-EIMS-01, OI-EIMS-02 decided (D-104; OI-05 closed, D-97)",
                 "met": true,
-                "evidence": "docs/decisions/decision-log.md"
+                "evidence": "docs/decisions/decision-log.md",
+                "kind": "manual"
               },
               {
                 "text": "BRD set consistency check: ids, cross-references, coverage and decisions consistent (D-103)",
                 "met": true,
-                "evidence": "docs/02-brd/reviews/PMS-BRD-Consistency-Report.md"
+                "evidence": "docs/02-brd/reviews/PMS-BRD-Consistency-Report.md",
+                "kind": "manual"
               },
               {
                 "text": "Stakeholder review: BA, HR Manager, Finance Manager, Security / IT owner – approved, no comments (D-106; sample reviewer names for the POC)",
                 "met": true,
-                "evidence": "docs/02-brd/reviews/PMS-BRD-Stakeholder-Review.md"
+                "evidence": "docs/02-brd/reviews/PMS-BRD-Stakeholder-Review.md",
+                "kind": "manual"
               },
               {
                 "text": "Mockups ↔ BRD gaps closed: UX set v1.1 (OI-01, OI-06 to OI-11 closed, D-105)",
                 "met": true,
-                "evidence": "docs/01-ux/ux-journey-index.md"
+                "evidence": "docs/01-ux/ux-journey-index.md",
+                "kind": "manual"
               },
               {
                 "text": "BRD set signed off as approved baseline v1.0 (D-107)",
                 "met": true,
-                "evidence": "docs/decisions/decision-log.md"
+                "evidence": "docs/decisions/decision-log.md",
+                "kind": "manual"
+              },
+              {
+                "text": "Information – gate already signed off before quality scoring. Quality Review Score of the stage is Pass (or Conditional with recorded conditions), no knockouts, confirmed – Not reviewed",
+                "met": false,
+                "evidence": null,
+                "kind": "quality-score"
+              },
+              {
+                "text": "Information – gate already signed off before quality scoring. Gap Score UX→BRD is Pass with no open Critical findings – Not reviewed",
+                "met": false,
+                "evidence": null,
+                "kind": "gap-score"
               }
             ],
             "decision": "Passed",
@@ -600,7 +749,31 @@
               "actual": "2026-11-21",
               "status": "Completed"
             }
-          ]
+          ],
+          "quality": {
+            "score": null,
+            "band": "Not reviewed",
+            "knockouts": [],
+            "set_scores": [],
+            "gap_scores": [],
+            "stale": false,
+            "confirmed": false,
+            "information_only": true,
+            "sets": [
+              {
+                "rubric": "RUB-BRD",
+                "weight": 1,
+                "status": "Not reviewed"
+              }
+            ],
+            "pairs": [
+              {
+                "pair": "UX→BRD",
+                "rubric": "GAP-UX-BRD",
+                "status": "Not reviewed"
+              }
+            ]
+          }
         },
         {
           "seq": 3,
@@ -621,32 +794,50 @@
               {
                 "text": "HLD Part01 / Part01a approved – all sections reviewed (D-109 to D-121); approved at the sign-off (D-216)",
                 "met": true,
-                "evidence": "docs/03-hld/PMS-HLD-Part01a-Principles-Patterns-Decisions.md"
+                "evidence": "docs/03-hld/PMS-HLD-Part01a-Principles-Patterns-Decisions.md",
+                "kind": "manual"
               },
               {
                 "text": "HLD Part02 (functional) set approved (D-216)",
                 "met": true,
-                "evidence": "docs/03-hld/PMS-HLD-Part02-Functional.md"
+                "evidence": "docs/03-hld/PMS-HLD-Part02-Functional.md",
+                "kind": "manual"
               },
               {
                 "text": "HLD Part03 (data model) set approved (D-216)",
                 "met": true,
-                "evidence": "docs/03-hld/PMS-HLD-Part03-Datamodel.md"
+                "evidence": "docs/03-hld/PMS-HLD-Part03-Datamodel.md",
+                "kind": "manual"
               },
               {
                 "text": "BRD ↔ HLD coverage complete",
                 "met": true,
-                "evidence": "docs/03-hld/reviews/PMS-HLD-Consistency-Report.md"
+                "evidence": "docs/03-hld/reviews/PMS-HLD-Consistency-Report.md",
+                "kind": "manual"
               },
               {
                 "text": "HLD set and 12 standards baselined with the BRD and mockups → ready for agile delivery (D-216)",
                 "met": true,
-                "evidence": "docs/03-hld/reviews/PMS-HLD-Stage3-Review-Record.md"
+                "evidence": "docs/03-hld/reviews/PMS-HLD-Stage3-Review-Record.md",
+                "kind": "manual"
               },
               {
                 "text": "Stakeholder review and sign-off: HLD set (14 documents) and the 12 standards approved (D-216; reviewer decisions confirmed by the product owner on behalf of the roles)",
                 "met": true,
-                "evidence": "docs/03-hld/reviews/PMS-HLD-Stage3-Review-Record.md"
+                "evidence": "docs/03-hld/reviews/PMS-HLD-Stage3-Review-Record.md",
+                "kind": "manual"
+              },
+              {
+                "text": "Information – gate already signed off before quality scoring. Quality Review Score of the stage is Pass (or Conditional with recorded conditions), no knockouts, confirmed – Not reviewed",
+                "met": false,
+                "evidence": null,
+                "kind": "quality-score"
+              },
+              {
+                "text": "Information – gate already signed off before quality scoring. Gap Score BRD→HLD is Pass with no open Critical findings – Not reviewed",
+                "met": false,
+                "evidence": null,
+                "kind": "gap-score"
               }
             ],
             "decision": "Passed",
@@ -858,7 +1049,31 @@
               "actual": "2026-12-09",
               "status": "Completed"
             }
-          ]
+          ],
+          "quality": {
+            "score": null,
+            "band": "Not reviewed",
+            "knockouts": [],
+            "set_scores": [],
+            "gap_scores": [],
+            "stale": false,
+            "confirmed": false,
+            "information_only": true,
+            "sets": [
+              {
+                "rubric": "RUB-HLD",
+                "weight": 1,
+                "status": "Not reviewed"
+              }
+            ],
+            "pairs": [
+              {
+                "pair": "BRD→HLD",
+                "rubric": "GAP-BRD-HLD",
+                "status": "Not reviewed"
+              }
+            ]
+          }
         },
         {
           "seq": 4,
@@ -879,17 +1094,44 @@
               {
                 "text": "PRD ↔ BRD coverage ≥ 95%",
                 "met": false,
-                "evidence": null
+                "evidence": null,
+                "kind": "manual"
               },
               {
                 "text": "Architecture consistent with HLD",
                 "met": false,
-                "evidence": null
+                "evidence": null,
+                "kind": "manual"
               },
               {
                 "text": "Stories ↔ PRD coverage = 100%",
                 "met": false,
-                "evidence": null
+                "evidence": null,
+                "kind": "manual"
+              },
+              {
+                "text": "Quality Review Score of the stage is Pass (or Conditional with recorded conditions), no knockouts, confirmed – No rubric yet",
+                "met": false,
+                "evidence": null,
+                "kind": "quality-score"
+              },
+              {
+                "text": "Gap Score HLD→Architecture is Pass with no open Critical findings – No rubric yet",
+                "met": false,
+                "evidence": null,
+                "kind": "gap-score"
+              },
+              {
+                "text": "Gap Score BRD→PRD is Pass with no open Critical findings – No rubric yet",
+                "met": false,
+                "evidence": null,
+                "kind": "gap-score"
+              },
+              {
+                "text": "Gap Score PRD→Stories is Pass with no open Critical findings – No rubric yet",
+                "met": false,
+                "evidence": null,
+                "kind": "gap-score"
               }
             ],
             "decision": "Pending",
@@ -946,7 +1188,61 @@
               "artifact": null
             }
           ],
-          "milestones": []
+          "milestones": [],
+          "quality": {
+            "score": null,
+            "band": "No rubric yet",
+            "knockouts": [],
+            "set_scores": [],
+            "gap_scores": [],
+            "stale": false,
+            "confirmed": false,
+            "information_only": false,
+            "sets": [
+              {
+                "rubric": "RUB-BRIEF",
+                "weight": 1,
+                "status": "No rubric yet"
+              },
+              {
+                "rubric": "RUB-PRD",
+                "weight": 2,
+                "status": "No rubric yet"
+              },
+              {
+                "rubric": "RUB-UXSPEC",
+                "weight": 1,
+                "status": "No rubric yet"
+              },
+              {
+                "rubric": "RUB-ARCH",
+                "weight": 2,
+                "status": "No rubric yet"
+              },
+              {
+                "rubric": "RUB-STORY",
+                "weight": 1,
+                "status": "No rubric yet"
+              }
+            ],
+            "pairs": [
+              {
+                "pair": "HLD→Architecture",
+                "rubric": "GAP-HLD-ARCH",
+                "status": "No rubric yet"
+              },
+              {
+                "pair": "BRD→PRD",
+                "rubric": "GAP-BRD-PRD",
+                "status": "No rubric yet"
+              },
+              {
+                "pair": "PRD→Stories",
+                "rubric": "GAP-PRD-STORIES",
+                "status": "No rubric yet"
+              }
+            ]
+          }
         },
         {
           "seq": 5,
@@ -967,17 +1263,20 @@
               {
                 "text": "All stories Done",
                 "met": false,
-                "evidence": null
+                "evidence": null,
+                "kind": "manual"
               },
               {
                 "text": "Code review and unit-test evidence present",
                 "met": false,
-                "evidence": null
+                "evidence": null,
+                "kind": "manual"
               },
               {
                 "text": "CI green on main",
                 "met": false,
-                "evidence": null
+                "evidence": null,
+                "kind": "manual"
               }
             ],
             "decision": "Pending",
@@ -1066,7 +1365,19 @@
               "artifact": null
             }
           ],
-          "milestones": []
+          "milestones": [],
+          "quality": {
+            "score": null,
+            "band": "Not applicable",
+            "knockouts": [],
+            "set_scores": [],
+            "gap_scores": [],
+            "stale": false,
+            "confirmed": false,
+            "information_only": false,
+            "sets": [],
+            "pairs": []
+          }
         },
         {
           "seq": 6,
@@ -1087,12 +1398,20 @@
               {
                 "text": "No open Critical / High defects",
                 "met": false,
-                "evidence": null
+                "evidence": null,
+                "kind": "manual"
               },
               {
                 "text": "UAT signed off",
                 "met": false,
-                "evidence": null
+                "evidence": null,
+                "kind": "manual"
+              },
+              {
+                "text": "Gap Score Stories→Tests is Pass with no open Critical findings – No rubric yet",
+                "met": false,
+                "evidence": null,
+                "kind": "gap-score"
               }
             ],
             "decision": "Pending",
@@ -1141,7 +1460,25 @@
               "artifact": null
             }
           ],
-          "milestones": []
+          "milestones": [],
+          "quality": {
+            "score": null,
+            "band": "Not applicable",
+            "knockouts": [],
+            "set_scores": [],
+            "gap_scores": [],
+            "stale": false,
+            "confirmed": false,
+            "information_only": false,
+            "sets": [],
+            "pairs": [
+              {
+                "pair": "Stories→Tests",
+                "rubric": "GAP-STORIES-TESTS",
+                "status": "No rubric yet"
+              }
+            ]
+          }
         },
         {
           "seq": 7,
@@ -1162,7 +1499,8 @@
               {
                 "text": "Go / No-Go approved",
                 "met": false,
-                "evidence": null
+                "evidence": null,
+                "kind": "manual"
               }
             ],
             "decision": "Pending",
@@ -1203,7 +1541,19 @@
               "artifact": null
             }
           ],
-          "milestones": []
+          "milestones": [],
+          "quality": {
+            "score": null,
+            "band": "Not applicable",
+            "knockouts": [],
+            "set_scores": [],
+            "gap_scores": [],
+            "stale": false,
+            "confirmed": false,
+            "information_only": false,
+            "sets": [],
+            "pairs": []
+          }
         },
         {
           "seq": 8,
@@ -1224,12 +1574,14 @@
               {
                 "text": "Hypercare exit criteria met",
                 "met": false,
-                "evidence": null
+                "evidence": null,
+                "kind": "manual"
               },
               {
                 "text": "Baseline v1.0 frozen",
                 "met": false,
-                "evidence": null
+                "evidence": null,
+                "kind": "manual"
               }
             ],
             "decision": "Pending",
@@ -1262,7 +1614,19 @@
               "artifact": null
             }
           ],
-          "milestones": []
+          "milestones": [],
+          "quality": {
+            "score": null,
+            "band": "Not applicable",
+            "knockouts": [],
+            "set_scores": [],
+            "gap_scores": [],
+            "stale": false,
+            "confirmed": false,
+            "information_only": false,
+            "sets": [],
+            "pairs": []
+          }
         }
       ]
     }
@@ -1300,7 +1664,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-GOV-ADR001",
@@ -1322,7 +1687,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-GOV-DECLOG",
@@ -1344,7 +1710,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-TPL-UX-JOURNEY-INDEX",
@@ -1366,7 +1733,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-TPL-UX-SUMMARY",
@@ -1388,7 +1756,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-TPL-BRD-ANCHOR",
@@ -1410,7 +1779,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-TPL-BRD-MODULE",
@@ -1432,7 +1802,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-TPL-BRD-SUP",
@@ -1454,7 +1825,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-TPL-HLD-PART01-ARCHITECTURE-AND-DESIGN",
@@ -1476,7 +1848,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-TPL-HLD-PART01A-PRINCIPLES-PATTERNS-DECISIONS",
@@ -1498,7 +1871,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-TPL-HLD-PART02-ANCHOR-FUNCTIONAL",
@@ -1520,7 +1894,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-TPL-HLD-PART02-MODULE-FUNCTIONAL",
@@ -1542,7 +1917,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-TPL-HLD-PART02-SUP-FUNCTIONAL",
@@ -1564,7 +1940,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-TPL-HLD-PART03-ANCHOR-DATAMODEL",
@@ -1586,7 +1963,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-TPL-HLD-PART03-MODULE-DATAMODEL",
@@ -1608,7 +1986,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-TPL-HLD-PART03-SUP-DATAMODEL",
@@ -1630,7 +2009,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-UX-JOURNEYS",
@@ -1654,7 +2034,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-UX-SCR-SH-01",
@@ -1694,7 +2075,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-UX-SCR-SH-02",
@@ -1730,7 +2112,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-UX-SCR-SH-03",
@@ -1770,7 +2153,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-UX-SCR-SH-04",
@@ -1810,7 +2194,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-UX-SCR-EIMS-01",
@@ -1850,7 +2235,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-UX-SCR-EIMS-02",
@@ -1886,7 +2272,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-UX-SCR-EIMS-03",
@@ -1926,7 +2313,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-UX-SCR-EIMS-04",
@@ -1966,7 +2354,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-UX-SCR-AMS-01",
@@ -2006,7 +2395,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-UX-SCR-AMS-02",
@@ -2046,7 +2436,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-UX-SCR-AMS-03",
@@ -2086,7 +2477,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-UX-SCR-LMS-01",
@@ -2126,7 +2518,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-UX-SCR-LMS-02",
@@ -2166,7 +2559,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-UX-SCR-LMS-03",
@@ -2206,7 +2600,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-UX-SCR-SMS-01",
@@ -2246,7 +2641,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-UX-SCR-SMS-02",
@@ -2286,7 +2682,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-UX-SCR-SH-00",
@@ -2326,7 +2723,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-UX-GENERATOR",
@@ -2361,7 +2759,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-BRD",
@@ -2390,7 +2789,8 @@
       "module": "ALL",
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
-      "planned": null
+      "planned": null,
+      "quality_score": null
     },
     {
       "code": "PMS-BRD-M1-EIMS",
@@ -2423,7 +2823,8 @@
       "files": [],
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
-      "planned": null
+      "planned": null,
+      "quality_score": null
     },
     {
       "code": "PMS-BRD-M2-AMS",
@@ -2455,7 +2856,8 @@
       "files": [],
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
-      "planned": null
+      "planned": null,
+      "quality_score": null
     },
     {
       "code": "PMS-BRD-M3-LMS",
@@ -2487,7 +2889,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": "2026-11-19"
+      "started": "2026-11-19",
+      "quality_score": null
     },
     {
       "code": "PMS-BRD-M4-SMS",
@@ -2518,7 +2921,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": "2026-11-19"
+      "started": "2026-11-19",
+      "quality_score": null
     },
     {
       "code": "PMS-BRD-M5-SUP",
@@ -2552,7 +2956,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": "2026-11-20"
+      "started": "2026-11-20",
+      "quality_score": null
     },
     {
       "code": "PMS-GOV-ADR002",
@@ -2578,7 +2983,8 @@
       "module": "ALL",
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
-      "planned": null
+      "planned": null,
+      "quality_score": null
     },
     {
       "code": "PMS-GOV-ADR003",
@@ -2604,7 +3010,8 @@
       "module": "ALL",
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
-      "planned": null
+      "planned": null,
+      "quality_score": null
     },
     {
       "code": "PMS-GOV-ADR004",
@@ -2630,7 +3037,8 @@
       "module": "ALL",
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
-      "planned": null
+      "planned": null,
+      "quality_score": null
     },
     {
       "code": "PMS-GOV-ADR005",
@@ -2656,7 +3064,8 @@
       "module": "ALL",
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
-      "planned": null
+      "planned": null,
+      "quality_score": null
     },
     {
       "code": "PMS-GOV-ADR006",
@@ -2682,7 +3091,8 @@
       "module": "ALL",
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
-      "planned": null
+      "planned": null,
+      "quality_score": null
     },
     {
       "code": "PMS-HLD-Part01-Architecture-and-Design",
@@ -2709,7 +3119,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": "2026-12-11",
-      "started": "2026-11-22"
+      "started": "2026-11-22",
+      "quality_score": null
     },
     {
       "code": "PMS-HLD-Part01a-Principles-Patterns-Decisions",
@@ -2736,7 +3147,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": "2026-12-11",
-      "started": "2026-11-23"
+      "started": "2026-11-23",
+      "quality_score": null
     },
     {
       "code": "PMS-HLD-Part02-Functional",
@@ -2765,7 +3177,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": "2026-12-11",
-      "started": "2026-11-23"
+      "started": "2026-11-23",
+      "quality_score": null
     },
     {
       "code": "PMS-HLD-Part02-M1-EIMS-Functional",
@@ -2797,7 +3210,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": "2026-11-23"
+      "started": "2026-11-23",
+      "quality_score": null
     },
     {
       "code": "PMS-HLD-Part02-M2-AMS-Functional",
@@ -2830,7 +3244,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": "2026-12-03"
+      "started": "2026-12-03",
+      "quality_score": null
     },
     {
       "code": "PMS-HLD-Part02-M3-LMS-Functional",
@@ -2863,7 +3278,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": "2026-12-04"
+      "started": "2026-12-04",
+      "quality_score": null
     },
     {
       "code": "PMS-HLD-Part02-M1..M4-Functional",
@@ -2887,7 +3303,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-HLD-Part02-M5-SUP-Functional",
@@ -2919,7 +3336,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": "2026-12-04"
+      "started": "2026-12-04",
+      "quality_score": null
     },
     {
       "code": "PMS-HLD-Part03-Datamodel",
@@ -2948,7 +3366,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": "2026-11-23"
+      "started": "2026-11-23",
+      "quality_score": null
     },
     {
       "code": "PMS-HLD-Part03-M1-EIMS-Datamodel",
@@ -2978,7 +3397,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": "2026-11-24"
+      "started": "2026-11-24",
+      "quality_score": null
     },
     {
       "code": "PMS-HLD-Part03-M2-AMS-Datamodel",
@@ -3010,7 +3430,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": "2026-12-03"
+      "started": "2026-12-03",
+      "quality_score": null
     },
     {
       "code": "PMS-HLD-Part03-M3-LMS-Datamodel",
@@ -3042,7 +3463,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": "2026-12-04"
+      "started": "2026-12-04",
+      "quality_score": null
     },
     {
       "code": "PMS-HLD-Part02-M4-SMS-Functional",
@@ -3075,7 +3497,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": "2026-12-04"
+      "started": "2026-12-04",
+      "quality_score": null
     },
     {
       "code": "PMS-HLD-Part03-M4-SMS-Datamodel",
@@ -3107,7 +3530,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": "2026-12-04"
+      "started": "2026-12-04",
+      "quality_score": null
     },
     {
       "code": "PMS-HLD-Part03-M1..M4-Datamodel",
@@ -3131,7 +3555,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": null
+      "started": null,
+      "quality_score": null
     },
     {
       "code": "PMS-HLD-Part03-M5-SUP-Datamodel",
@@ -3163,7 +3588,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": "2026-12-05"
+      "started": "2026-12-05",
+      "quality_score": null
     },
     {
       "code": "PMS-STD-01",
@@ -3192,7 +3618,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": "2026-12-09"
+      "started": "2026-12-09",
+      "quality_score": null
     },
     {
       "code": "PMS-STD-02",
@@ -3221,7 +3648,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": "2026-12-09"
+      "started": "2026-12-09",
+      "quality_score": null
     },
     {
       "code": "PMS-STD-03",
@@ -3250,7 +3678,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": "2026-12-09"
+      "started": "2026-12-09",
+      "quality_score": null
     },
     {
       "code": "PMS-STD-04",
@@ -3279,7 +3708,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": "2026-12-09"
+      "started": "2026-12-09",
+      "quality_score": null
     },
     {
       "code": "PMS-STD-05",
@@ -3308,7 +3738,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": "2026-12-09"
+      "started": "2026-12-09",
+      "quality_score": null
     },
     {
       "code": "PMS-STD-06",
@@ -3337,7 +3768,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": "2026-12-09"
+      "started": "2026-12-09",
+      "quality_score": null
     },
     {
       "code": "PMS-STD-07",
@@ -3366,7 +3798,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": "2026-12-09"
+      "started": "2026-12-09",
+      "quality_score": null
     },
     {
       "code": "PMS-STD-08",
@@ -3395,7 +3828,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": "2026-12-09"
+      "started": "2026-12-09",
+      "quality_score": null
     },
     {
       "code": "PMS-STD-09",
@@ -3424,7 +3858,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": "2026-12-09"
+      "started": "2026-12-09",
+      "quality_score": null
     },
     {
       "code": "PMS-STD-10",
@@ -3453,7 +3888,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": "2026-12-09"
+      "started": "2026-12-09",
+      "quality_score": null
     },
     {
       "code": "PMS-STD-11",
@@ -3482,7 +3918,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": "2026-12-09"
+      "started": "2026-12-09",
+      "quality_score": null
     },
     {
       "code": "PMS-STD-12",
@@ -3511,7 +3948,8 @@
       "pipeline": "PMS-TX-01",
       "author": "Rajesh Verma",
       "planned": null,
-      "started": "2026-12-09"
+      "started": "2026-12-09",
+      "quality_score": null
     }
   ],
   "stories": [],
@@ -4740,7 +5178,11 @@
       "missing_items": [],
       "orphans": [],
       "source": "inferred",
-      "note": "ID references found in all six BRD documents (anchor, EIMS, AMS, LMS, SMS, SUP)."
+      "note": "ID references found in all six BRD documents (anchor, EIMS, AMS, LMS, SMS, SUP).",
+      "review": null,
+      "declared": 0,
+      "inferred": 17,
+      "by_module": null
     },
     {
       "from": "UX journeys (UJ)",
@@ -4752,7 +5194,11 @@
       "missing_items": [],
       "orphans": [],
       "source": "inferred",
-      "note": "ID references found in all six BRD documents (anchor, EIMS, AMS, LMS, SMS, SUP)."
+      "note": "ID references found in all six BRD documents (anchor, EIMS, AMS, LMS, SMS, SUP).",
+      "review": null,
+      "declared": 0,
+      "inferred": 30,
+      "by_module": null
     },
     {
       "from": "BRD (FR / BR / VR)",
@@ -4764,7 +5210,11 @@
       "missing_items": [],
       "orphans": [],
       "source": "declared",
-      "note": "All 175 functional requirement ids assigned to system functions and designed in the module documents; the HLD Part02 anchor §9 shows every row Designed with its module section (D-195). Every BRD id, journey and screen is cited in the HLD set."
+      "note": "All 175 functional requirement ids assigned to system functions and designed in the module documents; the HLD Part02 anchor §9 shows every row Designed with its module section (D-195). Every BRD id, journey and screen is cited in the HLD set.",
+      "review": null,
+      "declared": 175,
+      "inferred": 0,
+      "by_module": null
     }
   ],
   "decisions": [
@@ -4781,12 +5231,12 @@
     },
     {
       "id": "D-215",
-      "title": "Token reading taken by the session itself (amends PR-04, D-89, D-96)",
+      "title": "Internal delivery-tooling decision (details in the internal decision log)",
       "date": "2026-12-09",
       "author": "Rajesh Verma",
       "area": "Process",
       "stage": 3,
-      "summary": "the session takes every token reading itself with the usage explanation (explain-usage) at each outcome checkpoint and at each SMD refresh, appends the row to `memory/usage/token-log.csv` and the reading to `memory/usage/session-readings.csv`, and does not ask the product owner for it; a row is `not-recorded` only when the reading is truly impossible. Figures are still never invented. Token data stays internal …",
+      "summary": "Internal delivery-tooling decision (details in the internal decision log)",
       "path": "docs/decisions/decision-log.md",
       "status": "Approved"
     },
@@ -7213,6 +7663,14 @@
   ],
   "activity": [
     {
+      "date": "2026-12-13",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "commit",
+      "summary": "Quality review and gap scoring method added to the delivery dashboard: rule catalogues for templates, UX, BRD and HLD, and for the UX→BRD and BRD→HLD pairs.",
+      "ref": "3c72ea0"
+    },
+    {
       "date": "2026-12-09",
       "actor": "Rajesh Verma",
       "kind": "human",
@@ -7241,7 +7699,7 @@
       "actor": "Rajesh Verma",
       "kind": "human",
       "type": "decision",
-      "summary": "D-215: token readings taken by the session at each outcome and refresh.",
+      "summary": "Internal delivery-tooling decision / housekeeping",
       "ref": "D-215"
     },
     {
@@ -9112,6 +9570,18 @@
       "ref": "#/stage/4"
     },
     {
+      "item": "Write the Stage 4 rubrics (brief, PRD, UX specification, architecture, stories) and the HLD→Architecture, BRD→PRD and PRD→Stories gap rubrics",
+      "owner": "Enterprise Architect",
+      "when": "Before Stage 4 starts",
+      "ref": "#/quality"
+    },
+    {
+      "item": "Run the first Quality Reviews (templates, UX, BRD and HLD sets) and Gap Scores (UX→BRD, BRD→HLD), and confirm them",
+      "owner": "Enterprise Architect",
+      "when": "Before Stage 4 starts",
+      "ref": "#/quality"
+    },
+    {
       "item": "Decide the 11 open items of the standards (nine at build start, DB-01 before go-live, OBS-01 at the end of the first month in Production)",
       "owner": "Dev lead, QA, IT operations, Enterprise Architect",
       "when": "Build start and later",
@@ -10750,235 +11220,53 @@
   ],
   "changes_since_last": [
     {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part01-Architecture-and-Design",
-      "change": "Approved at the Stage 3 sign-off (D-216)",
-      "from": "In Review · v1.0 rev 0.13",
-      "to": "Approved · v1.0 (approved baseline)"
+      "entity": "dashboard",
+      "id": "SMD",
+      "change": "Quality Review Score and Gap Score screens added (Quality page, score detail, stage quality panel, quality badges and two KPI tiles)",
+      "from": "v1.0",
+      "to": "v1.1"
     },
     {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part01a-Principles-Patterns-Decisions",
-      "change": "Approved at the Stage 3 sign-off (D-216)",
-      "from": "In Review · v1.0 rev 0.10",
-      "to": "Approved · v1.0 (approved baseline)"
+      "entity": "quality",
+      "id": "rubrics",
+      "change": "Six rule catalogues loaded: RUB-TEMPLATE, RUB-UX, RUB-BRD, RUB-HLD (document sets) and GAP-UX-BRD, GAP-BRD-HLD (pairs), version 1.0",
+      "from": "—",
+      "to": "6 rubrics"
     },
     {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part02-Functional",
-      "change": "Approved at the Stage 3 sign-off (D-216)",
-      "from": "In Review · v1.0 rev 0.14",
-      "to": "Approved · v1.0 (approved baseline)"
+      "entity": "quality",
+      "id": "Stages 0–3",
+      "change": "Stage quality shown as \"Not reviewed\" (information only – gates signed off before quality scoring)",
+      "from": "—",
+      "to": "Not reviewed"
     },
     {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part02-M1-EIMS-Functional",
-      "change": "Approved at the Stage 3 sign-off (D-216)",
-      "from": "In Review · v1.0 rev 0.16",
-      "to": "Approved · v1.0 (approved baseline)"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part02-M2-AMS-Functional",
-      "change": "Approved at the Stage 3 sign-off (D-216)",
-      "from": "In Review · v1.0 rev 0.15",
-      "to": "Approved · v1.0 (approved baseline)"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part02-M3-LMS-Functional",
-      "change": "Approved at the Stage 3 sign-off (D-216)",
-      "from": "In Review · v1.0 rev 0.11",
-      "to": "Approved · v1.0 (approved baseline)"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part02-M5-SUP-Functional",
-      "change": "Approved at the Stage 3 sign-off (D-216)",
-      "from": "In Review · v1.0 rev 0.10",
-      "to": "Approved · v1.0 (approved baseline)"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part03-Datamodel",
-      "change": "Approved at the Stage 3 sign-off (D-216)",
-      "from": "In Review · v1.0 rev 0.12",
-      "to": "Approved · v1.0 (approved baseline)"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part03-M1-EIMS-Datamodel",
-      "change": "Approved at the Stage 3 sign-off (D-216)",
-      "from": "In Review · v1.0 rev 0.9",
-      "to": "Approved · v1.0 (approved baseline)"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part03-M2-AMS-Datamodel",
-      "change": "Approved at the Stage 3 sign-off (D-216)",
-      "from": "In Review · v1.0 rev 0.8",
-      "to": "Approved · v1.0 (approved baseline)"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part03-M3-LMS-Datamodel",
-      "change": "Approved at the Stage 3 sign-off (D-216)",
-      "from": "In Review · v1.0 rev 0.6",
-      "to": "Approved · v1.0 (approved baseline)"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part02-M4-SMS-Functional",
-      "change": "Approved at the Stage 3 sign-off (D-216)",
-      "from": "In Review · v1.0 rev 0.15",
-      "to": "Approved · v1.0 (approved baseline)"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part03-M4-SMS-Datamodel",
-      "change": "Approved at the Stage 3 sign-off (D-216)",
-      "from": "In Review · v1.0 rev 0.9",
-      "to": "Approved · v1.0 (approved baseline)"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-HLD-Part03-M5-SUP-Datamodel",
-      "change": "Approved at the Stage 3 sign-off (D-216)",
-      "from": "In Review · v1.0 rev 0.5",
-      "to": "Approved · v1.0 (approved baseline)"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-STD-01",
-      "change": "Approved at the Stage 3 sign-off (D-216)",
-      "from": "In Review · v1.0 rev 0.1",
-      "to": "Approved · v1.0 (approved baseline)"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-STD-02",
-      "change": "Approved at the Stage 3 sign-off (D-216)",
-      "from": "In Review · v1.0 rev 0.1",
-      "to": "Approved · v1.0 (approved baseline)"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-STD-03",
-      "change": "Approved at the Stage 3 sign-off (D-216)",
-      "from": "In Review · v1.0 rev 0.1",
-      "to": "Approved · v1.0 (approved baseline)"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-STD-04",
-      "change": "Approved at the Stage 3 sign-off (D-216)",
-      "from": "In Review · v1.0 rev 0.2",
-      "to": "Approved · v1.0 (approved baseline)"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-STD-05",
-      "change": "Approved at the Stage 3 sign-off (D-216)",
-      "from": "In Review · v1.0 rev 0.1",
-      "to": "Approved · v1.0 (approved baseline)"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-STD-06",
-      "change": "Approved at the Stage 3 sign-off (D-216)",
-      "from": "In Review · v1.0 rev 0.2",
-      "to": "Approved · v1.0 (approved baseline)"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-STD-07",
-      "change": "Approved at the Stage 3 sign-off (D-216)",
-      "from": "In Review · v1.0 rev 0.1",
-      "to": "Approved · v1.0 (approved baseline)"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-STD-08",
-      "change": "Approved at the Stage 3 sign-off (D-216)",
-      "from": "In Review · v1.0 rev 0.1",
-      "to": "Approved · v1.0 (approved baseline)"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-STD-09",
-      "change": "Approved at the Stage 3 sign-off (D-216)",
-      "from": "In Review · v1.0 rev 0.1",
-      "to": "Approved · v1.0 (approved baseline)"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-STD-10",
-      "change": "Approved at the Stage 3 sign-off (D-216)",
-      "from": "In Review · v1.0 rev 0.1",
-      "to": "Approved · v1.0 (approved baseline)"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-STD-11",
-      "change": "Approved at the Stage 3 sign-off (D-216)",
-      "from": "In Review · v1.0 rev 0.1",
-      "to": "Approved · v1.0 (approved baseline)"
-    },
-    {
-      "entity": "artifact",
-      "id": "PMS-STD-12",
-      "change": "Approved at the Stage 3 sign-off (D-216)",
-      "from": "In Review · v1.0 rev 0.1",
-      "to": "Approved · v1.0 (approved baseline)"
-    },
-    {
-      "entity": "stage",
-      "id": "S3",
-      "change": "Stage 3 Solution Design signed off; gate Passed (D-216)",
-      "from": "In Progress · 95%",
-      "to": "Completed · 100%"
-    },
-    {
-      "entity": "step",
-      "id": "S3.5",
-      "change": "HLD approval completed",
-      "from": "Not Started",
-      "to": "Completed"
+      "entity": "quality",
+      "id": "Stage 4 and pairs",
+      "change": "Stage 4 sets and four later pairs shown as \"No rubric yet\"",
+      "from": "—",
+      "to": "No rubric yet"
     },
     {
       "entity": "gate",
-      "id": "S3",
-      "change": "Stage 3 gate decided",
-      "from": "Pending",
-      "to": "Passed"
+      "id": "Stages 0–4, 6",
+      "change": "Quality criteria added to the exit gates (not met until a confirmed review exists); gate decisions unchanged",
+      "from": "—",
+      "to": "added"
     },
     {
       "entity": "pipeline",
       "id": "PMS-TX-01",
-      "change": "Current stage moves to Stage 4 Agile Planning (not started)",
-      "from": "Stage 3",
-      "to": "Stage 4"
+      "change": "No stage, artifact, finding or decision changed since the last refresh",
+      "from": "Stage 4 Not Started",
+      "to": "Stage 4 Not Started"
     },
     {
       "entity": "decision",
-      "id": "D-215, D-216",
-      "change": "Two decisions added (usage reading by the session; Stage 3 sign-off)",
-      "from": null,
-      "to": "Approved"
-    },
-    {
-      "entity": "review",
-      "id": "RV-28",
-      "change": "Stage 3 sign-off review recorded",
-      "from": null,
-      "to": "Approved"
-    },
-    {
-      "entity": "repo_files",
-      "id": "docs/03-hld/reviews/PMS-HLD-Stage3-Review-Record.md",
-      "change": "Indexed",
-      "from": null,
-      "to": "Indexed"
+      "id": "D-215",
+      "change": "Shown with neutral wording (internal delivery-tooling decision), as for D-89 and D-96",
+      "from": "full text",
+      "to": "neutral"
     }
   ],
   "data_quality": {
@@ -11002,7 +11290,457 @@
       "The BRD review documents (docs/02-brd/reviews/) are not in the repository file index although the mapping covers them; the HLD review documents are indexed from this refresh.",
       "The folder docs/05-contracts (API and event contracts plan, D-212) is not covered by the path mapping; proposed mapping line: { glob: \"docs/05-contracts/**\", stage: 3, type: Plan } (the contracts themselves, in contracts/, are already mapped to Stage 5).",
       "The approved BRD baseline was widened for the business decisions of 9 Dec 2026 (BR-CMN-14, BR-CMN-15, FR-EIMS-018, VR-EIMS-02, INT-11); the BRD artifacts keep the label \"v1.0 (approved baseline)\" with new revision rows in the documents; the approved message texts are held in the HLD only.",
-      "The Stage 3 sign-off decisions of the reviewer roles were confirmed by the product owner on behalf of the roles (sample reviewer names for the POC, as in D-106); real names replace them if the customer shares them."
-    ]
-  }
+      "The Stage 3 sign-off decisions of the reviewer roles were confirmed by the product owner on behalf of the roles (sample reviewer names for the POC, as in D-106); real names replace them if the customer shares them.",
+      "Quality Review Scores and Gap Scores (added 13 Dec 2026): no review records exist yet, so every stage shows \"Not reviewed\". Rubrics exist for the Stage 0–3 document sets (templates, UX, BRD, HLD) and the UX→BRD and BRD→HLD pairs, but none has been reviewed.",
+      "Stages 0–3 were signed off before quality scoring; their scores, once reviewed, are shown as information and do not change those gate decisions.",
+      "No rubric yet for the Stage 4 sets (brief, PRD, UX specification, architecture, stories) and the pairs HLD→Architecture, BRD→PRD, PRD→Stories and Stories→Tests; they are needed before Stage 4 Agile Planning and Stage 6 Testing.",
+      "The internal folder for review records (configured as memory/quality/) does not exist yet; it is created with the first review.",
+      "Decision D-215 is an internal delivery-tooling decision; it was shown in full in the refresh of 9 Dec 2026 and is now shown with neutral wording."
+    ],
+    "scores_recomputed": 0,
+    "scores_mismatched": 0
+  },
+  "quality_rubrics": [
+    {
+      "id": "GAP-BRD-HLD",
+      "version": "1.0",
+      "kind": "gap",
+      "unit": "BRD set → HLD set",
+      "pair": "BRD→HLD",
+      "stage": 3,
+      "gate": 3,
+      "threshold": 85,
+      "components": {
+        "coverage": 40,
+        "orphans": 15,
+        "consistency": 30,
+        "findings": 15
+      },
+      "findings_penalty": {
+        "Critical": 10,
+        "High": 5,
+        "Medium": 2,
+        "Low": 0.5
+      },
+      "knockouts": [
+        {
+          "rule": "coverage < 95",
+          "reason": "BRD requirements without a design home"
+        },
+        {
+          "rule": "nfr_coverage < 100",
+          "reason": "Every NFR needs a design approach before Agile Planning"
+        },
+        {
+          "rule": "open_critical_findings > 0",
+          "reason": "Critical gap open"
+        }
+      ],
+      "description": null,
+      "rules": [
+        {
+          "id": "GBH-R01",
+          "criterion": "Every BRD data requirement (§9) is represented in the Part03 entities with matching fields and validations",
+          "weight": 25,
+          "critical": false
+        },
+        {
+          "id": "GBH-R02",
+          "criterion": "Every BR and VR is enforced in a named function (validation & error handling section) or job",
+          "weight": 25,
+          "critical": false
+        },
+        {
+          "id": "GBH-R03",
+          "criterion": "Every NFR has a design approach with a measurable target",
+          "weight": 20,
+          "critical": false
+        },
+        {
+          "id": "GBH-R04",
+          "criterion": "Status lifecycles in the BRD (§6) match the technical handling in the HLD (status lifecycle per module, §3.1.4)",
+          "weight": 15,
+          "critical": false
+        },
+        {
+          "id": "GBH-R05",
+          "criterion": "Roles, data scope and integrations in the BRD (§4, §11) match the HLD security design and INT inventory",
+          "weight": 15,
+          "critical": false
+        }
+      ],
+      "weights_total": 100,
+      "path": "smd/rubrics/GAP-BRD-HLD.yaml"
+    },
+    {
+      "id": "GAP-UX-BRD",
+      "version": "1.0",
+      "kind": "gap",
+      "unit": "UX set → BRD set",
+      "pair": "UX→BRD",
+      "stage": 2,
+      "gate": 2,
+      "threshold": 85,
+      "components": {
+        "coverage": 40,
+        "orphans": 15,
+        "consistency": 30,
+        "findings": 15
+      },
+      "findings_penalty": {
+        "Critical": 10,
+        "High": 5,
+        "Medium": 2,
+        "Low": 0.5
+      },
+      "knockouts": [
+        {
+          "rule": "coverage < 95",
+          "reason": "Screens or journeys without requirements"
+        },
+        {
+          "rule": "open_critical_findings > 0",
+          "reason": "Critical gap open"
+        }
+      ],
+      "description": null,
+      "rules": [
+        {
+          "id": "GUB-R01",
+          "criterion": "Fields agree: UX summary §4 fields (required, format, data source) match the BRD data requirements (§9)",
+          "weight": 30,
+          "critical": false
+        },
+        {
+          "id": "GUB-R02",
+          "criterion": "Validations shown in the UX summaries match the BRD business and validation rules (§8), by rule reference",
+          "weight": 25,
+          "critical": false
+        },
+        {
+          "id": "GUB-R03",
+          "criterion": "Actions and statuses agree with the BRD status lifecycles (§6), including rejection and correction",
+          "weight": 25,
+          "critical": false
+        },
+        {
+          "id": "GUB-R04",
+          "criterion": "Roles per screen match the BRD role × screen access matrix (§4.2)",
+          "weight": 20,
+          "critical": false
+        }
+      ],
+      "weights_total": 100,
+      "path": "smd/rubrics/GAP-UX-BRD.yaml"
+    },
+    {
+      "id": "RUB-BRD",
+      "version": "1.0",
+      "kind": "set",
+      "unit": "docs/02-brd/PMS-BRD.md (anchor), PMS-BRD-M1-EIMS, PMS-BRD-M2-AMS, PMS-BRD-M3-LMS, PMS-BRD-M4-SMS, PMS-BRD-M5-SUP",
+      "pair": null,
+      "stage": 2,
+      "gate": null,
+      "threshold": 75,
+      "components": null,
+      "findings_penalty": null,
+      "knockouts": [
+        {
+          "rule": "critical rule < 2",
+          "reason": "Critical rule below Partial"
+        }
+      ],
+      "description": "Quality of the BRD set (anchor + four module documents + SUP).",
+      "rules": [
+        {
+          "id": "BRD-R01",
+          "criterion": "Stable, unique IDs: FR-<MOD>-NNN for requirements, BR / VR for business and validation rules, NFR for non-functional requirements",
+          "weight": 10,
+          "critical": true
+        },
+        {
+          "id": "BRD-R02",
+          "criterion": "Scope stated per module: in scope, out of scope, assumptions, constraints, dependencies (module §3.2 and §14)",
+          "weight": 10,
+          "critical": false
+        },
+        {
+          "id": "BRD-R03",
+          "criterion": "Functional coverage: every screen and journey has functional requirements (module §5 and §7); anchor end-to-end process and cross-module hand-overs (§3.3) complete",
+          "weight": 15,
+          "critical": true
+        },
+        {
+          "id": "BRD-R04",
+          "criterion": "Business and validation rules (§8) precise and testable, including edge cases (date-range boundaries, overlapping requests, deactivated employees, corrections after rejection, salary record generation)",
+          "weight": 20,
+          "critical": false
+        },
+        {
+          "id": "BRD-R05",
+          "criterion": "Users and access: users of the module, role × screen access matrix (§4.2), approval chains",
+          "weight": 10,
+          "critical": false
+        },
+        {
+          "id": "BRD-R06",
+          "criterion": "Status lifecycles (§6) and data requirements (§9: entities, fields, validations, retention)",
+          "weight": 10,
+          "critical": false
+        },
+        {
+          "id": "BRD-R07",
+          "criterion": "NFRs measurable, with NFR ids and volumetrics (anchor system-wide NFRs, module §13)",
+          "weight": 10,
+          "critical": false
+        },
+        {
+          "id": "BRD-R08",
+          "criterion": "Notifications, scheduled jobs and integrations stated (§10, §11)",
+          "weight": 5,
+          "critical": false
+        },
+        {
+          "id": "BRD-R09",
+          "criterion": "Traceability matrix (§15) complete; open items (§16) closed or owned with a decision reference",
+          "weight": 5,
+          "critical": false
+        },
+        {
+          "id": "BRD-R10",
+          "criterion": "Template conformance and document control (Document ID, revision history, review and approval, authorship per PR-03)",
+          "weight": 5,
+          "critical": false
+        }
+      ],
+      "weights_total": 100,
+      "path": "smd/rubrics/RUB-BRD.yaml"
+    },
+    {
+      "id": "RUB-HLD",
+      "version": "1.0",
+      "kind": "set",
+      "unit": "docs/03-hld/PMS-HLD-Part01*, Part01a, Part02 (anchor, M1-EIMS … M4-SMS, M5-SUP), Part03 (anchor, M1-EIMS … M4-SMS, M5-SUP)",
+      "pair": null,
+      "stage": 3,
+      "gate": null,
+      "threshold": 75,
+      "components": null,
+      "findings_penalty": null,
+      "knockouts": [
+        {
+          "rule": "critical rule < 2",
+          "reason": "Critical rule below Partial"
+        }
+      ],
+      "description": "Quality of the HLD set. The 12 standards in docs/04-standards are not scored here (see RUB-STD, to be written).",
+      "rules": [
+        {
+          "id": "HLD-R01",
+          "criterion": "Architecture and design (Part01): building blocks, domains and micro-applications, integration landscape and technology stack are clear, consistent and technology-neutral where the principles require it",
+          "weight": 15,
+          "critical": true
+        },
+        {
+          "id": "HLD-R02",
+          "criterion": "Function design (Part02): every system function (<MOD>0010 …) is in the function index, Approved, and has the full per-function chapter (purpose, actor & scope, traceability, navigation, solution approach, scenarios)",
+          "weight": 15,
+          "critical": false
+        },
+        {
+          "id": "HLD-R03",
+          "criterion": "Data model (Part03): entities per module with keys, ownership and relationships; database per service; key-reference policy (no foreign keys, D-201) applied consistently",
+          "weight": 15,
+          "critical": false
+        },
+        {
+          "id": "HLD-R04",
+          "criterion": "APIs and integration: API ids, common API / event / error conventions (Part02 anchor), INT and JOB inventories",
+          "weight": 10,
+          "critical": false
+        },
+        {
+          "id": "HLD-R05",
+          "criterion": "Every NFR id has a design approach with a measurable target (Part01 quality attributes, Part02 cross-module NFR summary)",
+          "weight": 10,
+          "critical": false
+        },
+        {
+          "id": "HLD-R06",
+          "criterion": "Security and privacy: identity, roles and data scope, sensitive data handling, audit (Part01 §9 and each function's security & data privacy section)",
+          "weight": 15,
+          "critical": true
+        },
+        {
+          "id": "HLD-R07",
+          "criterion": "Decisions: ADR register (Part01a §5) with alternatives and rationale; principles and patterns catalogue applied",
+          "weight": 5,
+          "critical": false
+        },
+        {
+          "id": "HLD-R08",
+          "criterion": "Operability: environments, deployment, observability (Part01 §10), backup and recovery",
+          "weight": 5,
+          "critical": false
+        },
+        {
+          "id": "HLD-R09",
+          "criterion": "Open items closed or owned with a decision reference; risks stated",
+          "weight": 5,
+          "critical": false
+        },
+        {
+          "id": "HLD-R10",
+          "criterion": "Document control and conformance: Document IDs, revision history, status values, text-version table under every diagram",
+          "weight": 5,
+          "critical": false
+        }
+      ],
+      "weights_total": 100,
+      "path": "smd/rubrics/RUB-HLD.yaml"
+    },
+    {
+      "id": "RUB-TEMPLATE",
+      "version": "1.0",
+      "kind": "set",
+      "unit": "templates/** excluding templates/00-prompt/**",
+      "pair": null,
+      "stage": 0,
+      "gate": null,
+      "threshold": 75,
+      "components": null,
+      "findings_penalty": null,
+      "knockouts": [
+        {
+          "rule": "critical rule < 2",
+          "reason": "Critical rule below Partial"
+        }
+      ],
+      "description": "Quality of the frozen document templates (UX, BRD, HLD, standards) that every later document follows.",
+      "rules": [
+        {
+          "id": "TPL-R01",
+          "criterion": "Template set is complete for the planned document set: UX journey index and UX summary; BRD anchor, module and SUP; HLD Part01, Part01a, Part02 and Part03 (anchor, module, SUP); standard",
+          "weight": 15,
+          "critical": true
+        },
+        {
+          "id": "TPL-R02",
+          "criterion": "Each template lists its mandatory sections, with guidance text and a short example per section",
+          "weight": 15,
+          "critical": false
+        },
+        {
+          "id": "TPL-R03",
+          "criterion": "Document control in every template: Document ID <PRJ>-<DOC>-v<x.y>, version / revision history, review and approval table",
+          "weight": 15,
+          "critical": true
+        },
+        {
+          "id": "TPL-R04",
+          "criterion": "ID conventions defined and used consistently (SCR, UJ, FR, BR, VR, NFR, function ids <MOD>0010, API, JOB, INT, OI)",
+          "weight": 15,
+          "critical": false
+        },
+        {
+          "id": "TPL-R05",
+          "criterion": "Traceability built in (BRD traceability matrix, per-function requirement traceability, Part02 anchor requirement coverage)",
+          "weight": 15,
+          "critical": false
+        },
+        {
+          "id": "TPL-R06",
+          "criterion": "Prompts for NFRs, security and data privacy, audit and notifications where relevant",
+          "weight": 10,
+          "critical": false
+        },
+        {
+          "id": "TPL-R07",
+          "criterion": "Consistency across templates: anchor + module + SUP pattern, status values (Draft, In review, Approved, Deferred, Moved, Removed), text-version table for every diagram",
+          "weight": 10,
+          "critical": false
+        },
+        {
+          "id": "TPL-R08",
+          "criterion": "Technology-neutral and usable (no stack lock-in in design templates, clear placeholders, quick to fill)",
+          "weight": 5,
+          "critical": false
+        }
+      ],
+      "weights_total": 100,
+      "path": "smd/rubrics/RUB-TEMPLATE.yaml"
+    },
+    {
+      "id": "RUB-UX",
+      "version": "1.0",
+      "kind": "set",
+      "unit": "docs/01-ux/ux-journey-index.md, docs/01-ux/ux-summary/*.md, docs/01-ux/mockups/html/*.html",
+      "pair": null,
+      "stage": 1,
+      "gate": null,
+      "threshold": 75,
+      "components": null,
+      "findings_penalty": null,
+      "knockouts": [
+        {
+          "rule": "critical rule < 2",
+          "reason": "Critical rule below Partial"
+        }
+      ],
+      "description": "Quality and completeness of the UX journeys, screen summaries and mockups (Shell, EIMS, AMS, LMS, SMS).",
+      "rules": [
+        {
+          "id": "UX-R01",
+          "criterion": "Core screens exist for the shell and every module (SCR-SH, SCR-EIMS, SCR-AMS, SCR-LMS, SCR-SMS), and the UJ journeys cover each role's tasks",
+          "weight": 20,
+          "critical": true
+        },
+        {
+          "id": "UX-R02",
+          "criterion": "Every screen has an SCR id, a UX summary and a mockup; every journey has a UJ id and lists its screens",
+          "weight": 15,
+          "critical": true
+        },
+        {
+          "id": "UX-R03",
+          "criterion": "Field tables complete: type / control, required, validation (with rule reference), data source, editable by",
+          "weight": 15,
+          "critical": false
+        },
+        {
+          "id": "UX-R04",
+          "criterion": "Navigation tables (entry, exit, condition) complete and consistent with the journeys; roles per screen stated",
+          "weight": 15,
+          "critical": false
+        },
+        {
+          "id": "UX-R05",
+          "criterion": "Actions, messages and states covered (empty, error, validation message, confirmation, rejected / corrected, no permission)",
+          "weight": 10,
+          "critical": false
+        },
+        {
+          "id": "UX-R06",
+          "criterion": "Cross-module touchpoints shown (leave and attendance, attendance and leave into salary, deactivated employees, approvals inbox)",
+          "weight": 10,
+          "critical": false
+        },
+        {
+          "id": "UX-R07",
+          "criterion": "UX summaries and HTML mockups agree (fields, labels, buttons); terminology consistent across screens",
+          "weight": 10,
+          "critical": false
+        },
+        {
+          "id": "UX-R08",
+          "criterion": "Accessibility basics (labelled fields, contrast, status not shown by colour alone, keyboard use)",
+          "weight": 5,
+          "critical": false
+        }
+      ],
+      "weights_total": 100,
+      "path": "smd/rubrics/RUB-UX.yaml"
+    }
+  ],
+  "quality_scores": []
 }

@@ -1,4 +1,4 @@
-// SMD build – injects smd-data.json and the token logs into smd-template.html → web/PMS_SMD_Dashboard.html (single dashboard, D-96)
+// SMD build (v1.1) – injects smd-data.json and the token logs into smd-template.html → web/PMS_SMD_Dashboard.html (single dashboard, D-96)
 // Zero dependencies (Node built-ins only). Usage: node smd/build.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -32,6 +32,48 @@ data.reviews.forEach(r => add(r.path));
 data.risks.forEach(r => add(r.path));
 data.pipelines.forEach(p => p.stages.forEach(s => s.gate.criteria.forEach(c => add(c.evidence))));
 const broken = [...paths].filter(p => !fs.existsSync(path.join(ROOT, p)));
+
+// 2b. re-check every quality score against its rule scores and rubric (v1.1); the recomputed value wins
+const RUBS = Object.fromEntries((data.quality_rubrics || []).map(r => [r.id + '@' + r.version, r]));
+const qwarn = []; let recomputed = 0, mismatched = 0;
+const bandOf = (v, thr, ko) => ko.length ? 'Fail' : v >= thr ? 'Pass' : v >= thr - 15 ? 'Conditional' : 'Fail';
+const ruleScore = (rules, rub) => { let num = 0, den = 0; for (const x of rules) { if (x.na || !x.evidence) continue;
+  const w = (rub.rules.find(r => r.id === x.id) || {}).weight ?? x.weight; num += x.score / 4 * w; den += w; } return den ? num / den * 100 : 0; };
+const koTest = (rule, vars) => { const m = /^(\w+)\s*([<>]=?)\s*([\d.]+)$/.exec(String(rule).trim()); if (!m || vars[m[1]] == null) return false;
+  const a = vars[m[1]], b = Number(m[3]); return m[2] === '<' ? a < b : m[2] === '<=' ? a <= b : m[2] === '>' ? a > b : a >= b; };
+for (const r of data.quality_rubrics || []) { const sum = r.rules.reduce((t, x) => t + x.weight, 0); if (sum !== 100) qwarn.push(`Rubric ${r.id} v${r.version}: weights sum to ${sum}, not 100`); }
+for (const s of data.quality_scores || []) {
+  const rub = RUBS[s.rubric + '@' + s.rubric_version];
+  if (!rub) { qwarn.push(`${s.id}: rubric ${s.rubric} v${s.rubric_version} retired – score kept, not trended`); continue; }
+  const rules = s.rules || [], ids = new Set(rules.map(x => x.id));
+  const miss = rub.rules.filter(r => !ids.has(r.id)).map(r => r.id); if (miss.length) qwarn.push(`${s.id}: rubric rules missing (${miss.join(', ')})`);
+  rules.filter(x => !x.na && !x.evidence).forEach(x => qwarn.push(`${s.id}: rule ${x.id} has no evidence – excluded`));
+  const ko = []; let v;
+  if (rub.kind === 'set') {
+    v = ruleScore(rules, rub);
+    rub.rules.filter(r => r.critical).forEach(r => { const x = rules.find(y => y.id === r.id); if (x && !x.na && x.evidence && x.score < 2) ko.push(r.id); });
+    if (ko.length) v = Math.min(v, rub.threshold - 16);
+  } else {
+    const cov = s.coverage || [], part = st => cov.filter(c => c.status === st).length;
+    const C = cov.length ? (part('covered') + 0.5 * part('partial')) / cov.length * 100 : ((s.components || {}).coverage ?? 0);
+    const nfr = cov.filter(c => /^NFR/.test(c.source)), NC = nfr.length ? nfr.filter(c => c.status === 'covered').length / nfr.length * 100 : null;
+    const O = (s.components || {}).orphans ?? 100, K = ruleScore(rules, rub);
+    const pen = rub.findings_penalty || { Critical: 10, High: 5, Medium: 2, Low: 0.5 };
+    const open = data.findings.filter(f => f.review === s.id && f.status === 'Open');
+    const Pn = Math.max(0, 100 - open.reduce((t, f) => t + (pen[f.severity] || 0), 0));
+    const w = rub.components || { coverage: 40, orphans: 15, consistency: 30, findings: 15 };
+    v = (C * w.coverage + O * w.orphans + K * w.consistency + Pn * w.findings) / 100;
+    const vars = { coverage: C, orphans: O, nfr_coverage: NC, open_critical_findings: open.filter(f => f.severity === 'Critical').length };
+    (rub.knockouts || []).forEach(k => { if (koTest(k.rule, vars)) ko.push(k.rule); });
+    s.components = { coverage: Math.round(C * 10) / 10, orphans: O, consistency: Math.round(K * 10) / 10, findings: Pn };
+  }
+  v = Math.round(v * 10) / 10; recomputed++;
+  s.stored_score = s.stored_score ?? s.score;
+  if (Math.abs(v - s.stored_score) > 0.1) { mismatched++; qwarn.push(`${s.id}: recorded ${s.stored_score}, recomputed ${v} – recomputed value used`); }
+  const b = bandOf(v, rub.threshold, ko); if (s.band && s.band !== b) qwarn.push(`${s.id}: band ${s.band} → ${b}`);
+  Object.assign(s, { score: v, band: b, knockouts: ko });
+}
+data.data_quality.scores_recomputed = recomputed; data.data_quality.scores_mismatched = mismatched;
 
 // 3. inject (escape "</script" and U+2028/2029 so the JSON cannot break out of its script tag)
 const json = JSON.stringify(data)
@@ -96,6 +138,8 @@ const kb = (fs.statSync(OUT).size / 1024).toFixed(1);
 console.log(`SMD build OK → ${path.relative(ROOT, OUT)} (${kb} KB)`);
 if (tokens) console.log(`Token sections (internal – remove manually before sharing with the customer): ${tokens.measured_rows} measured, ${tokens.unrecorded_rows} not recorded outcome row(s); ${tokens.sessions.length} session(s) with readings`);
 console.log(`Linked paths checked: ${paths.size}; broken: ${broken.length}`);
+console.log(`Quality scores: ${(data.quality_rubrics || []).length} rubric(s), ${recomputed} score(s) recomputed, ${mismatched} mismatched`);
+qwarn.forEach(w => console.log('  QUALITY WARNING:', w));
 broken.forEach(p => console.log('  BROKEN LINK:', p));
 if (fs.statSync(OUT).size > 2 * 1024 * 1024) console.log('WARNING: output exceeds 2 MB');
 process.exitCode = broken.length ? 2 : 0;

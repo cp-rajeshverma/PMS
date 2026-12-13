@@ -96,3 +96,24 @@ coverage_pairs:
   - { from: Mockups (SCR), to: BRD (FR / journeys) }
   - { from: UX journeys (UJ), to: BRD }
   - { from: BRD (FR/BR/VR), to: HLD Part02 }      # empty until HLD starts
+
+quality:                         # v1.1 – Quality Review Score and Gap Score (added 2026-12-13, --quality-upgrade)
+  rubrics_dir: smd/rubrics
+  records_dir: memory/quality    # internal records (PR-03); read, never linked
+  set_threshold_default: 75
+  gap_threshold_default: 85
+  conditional_band: 15
+  stage_sets:                    # rubric → weight in the stage score
+    0: { RUB-TEMPLATE: 1 }
+    1: { RUB-UX: 1 }
+    2: { RUB-BRD: 1 }
+    3: { RUB-HLD: 1 }
+    4: { RUB-BRIEF: 1, RUB-PRD: 2, RUB-UXSPEC: 1, RUB-ARCH: 2, RUB-STORY: 1 }
+  gap_pairs:                     # ordered; gate = stage whose exit gate uses the pair
+    - { pair: UX→BRD,           rubric: GAP-UX-BRD,      gate: 2 }
+    - { pair: BRD→HLD,          rubric: GAP-BRD-HLD,     gate: 3 }
+    - { pair: HLD→Architecture, rubric: GAP-HLD-ARCH,    gate: 4 }
+    - { pair: BRD→PRD,          rubric: GAP-BRD-PRD,     gate: 4 }
+    - { pair: PRD→Stories,      rubric: GAP-PRD-STORIES, gate: 4 }
+    - { pair: Stories→Tests,    rubric: GAP-STORIES-TESTS, gate: 6 }
+  signed_off_before_v1_1: [0, 1, 2, 3]   # scores shown as information; they do not reopen these gates
