@@ -1,10 +1,11 @@
 # PMS – BRD-M3: Leave Management System (LMS)
 
-Document ID: PMS-BRD-M3-LMS-v1.2
+Document ID: PMS-BRD-M3-LMS-v1.3
 Module: Leave Management System (LMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
+Status: Draft v1.3 revision 0.1 – change request D-223, awaiting approval
 
 ## 1. Document control
 
@@ -22,6 +23,7 @@ Date: December 2026
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-217); later changes only through change requests |
 | 1.2 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-222): INT-11 in §3.3 and §11; inactive reports left out of "Also away" (BR-LMS-09, FR-LMS-022); cancellation volume in §13; §2.2 UX reference |
 | 1.2 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-222); later changes only through change requests |
+| 1.3 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-223): BR-LMS-10 (leave of a deactivated employee); BR-LMS-11 (joining-date change); FR-LMS-029 (joining-date check and waiting leave of inactive reports on manager deactivation or role change) with §3.3 and §11 INT-09, INT-11; FR-LMS-014 overlap message; §8.1 edge cases; §9 retention; §13 applicable system NFRs; §15 traces; §2.2 references |
 
 ### 1.2 Review and approval
 
@@ -48,10 +50,10 @@ Glossary, roles, the end-to-end process, cross-module rules (BR-CMN) and system-
 
 | # | Document | Version | Use |
 | --- | --- | --- | --- |
-| 1 | PMS-BRD (anchor) | v1.1 | Glossary, roles, end-to-end process, cross-module rules, integrations, system-wide NFRs |
+| 1 | PMS-BRD (anchor) | v1.3 | Glossary, roles, end-to-end process, cross-module rules, integrations, system-wide NFRs |
 | 2 | UX Journey Index and UX Summaries SCR-LMS-01 to SCR-LMS-03 | v1.5 (D-221) | Journeys, screens, fields, actions |
 | 3 | PMS – Business Requirements Document (baseline) §8 | v1.0 (D-09) | Leave entity, validations LMS-V1 to V6, user stories LMS-US1 to US4 |
-| 4 | Decision log | D-01 to D-217 | Approved decisions |
+| 4 | Decision log | Decision log (current entries) | Approved decisions |
 
 ## 3. Module overview and scope
 
@@ -80,8 +82,8 @@ LMS covers steps 5 and 6 of the end-to-end process (anchor §5.1) and journeys U
 | --- | --- | --- | --- | --- |
 | In | EIMS | Approved profile, date of joining, active flag, Manager Id / approver, names of the approver's direct reports | Request, submit, approval views | BR-CMN-09, BR-CMN-01, INT-03, INT-04 |
 | In / out | AMS | Dates with submitted or approved attendance (for LMS's check); dates with submitted or approved leave (for AMS's check) | Submit; attendance entry and submit | BR-CMN-10, INT-06 |
-| Out | EIMS | Whether leave other than Cancelled exists before a proposed new joining date | Admin changes date of joining | INT-09 |
-| Out | EIMS | Submitted leave of a manager's inactive direct reports still waiting | Admin deactivates a manager | BR-CMN-14, INT-11 |
+| Out | EIMS | Whether leave other than Cancelled exists before a proposed new joining date | Admin changes date of joining | INT-09, BR-LMS-11, FR-LMS-029 |
+| Out | EIMS | Submitted leave of a manager's inactive direct reports still waiting | Admin deactivates a manager or changes a manager's role to Employee | BR-CMN-14, BR-EIMS-06, INT-11, FR-LMS-029 |
 | Out | Shell | Leave this month tile, to-do items (rejected requests, pending requests), pending approvals, leave days for the missing-attendance reminder | Dashboard or inbox opened | §5.3, FR-CMN-004, INT-07 |
 | – | SMS | Nothing: approved leave earns no wage | – | BR-CMN-17 |
 
@@ -184,7 +186,7 @@ All requirements are priority Must and phase POC. Approve-several-at-once and ch
 | FR-LMS-011 | Past dates back to the date of joining and any future date are accepted, with no limit on the length of a request. | Must | POC | SCR-LMS-02, D-07, D-84 | Given a from date three weeks ago (after the date of joining), when the employee submits sick leave, then it is Submitted. |
 | FR-LMS-012 | A side panel lists the rules: full days only; calendar days inclusive; balances not checked; no overlap with own submitted or approved leave; no day with submitted or approved attendance; cancel possible until the manager decides. | Must | POC | SCR-LMS-02 | Given the form opens, then the rules panel is shown. |
 | FR-LMS-013 | Submit for approval checks all rules (§8); on success the request becomes Submitted, "<Type> leave <range> submitted to <approver>." is shown and the employee returns to My leave. There is no draft (D-32). | Must | POC | SCR-LMS-02, UJ-LMS-01 | Given valid dates, when the employee submits, then the request appears in the approver's inbox. |
-| FR-LMS-014 | Errors are shown at the date fields: "To date must be on or after From date", "Overlaps your submitted <type> leave (<range>)", "You already have attendance on <date>", and a from date before the date of joining is refused. Submit is disabled while saving; if saving fails: "Leave request could not be submitted. Please try again." | Must | POC | SCR-LMS-02 | Given submitted attendance on Tue 10-Nov, when the employee submits leave 09-Nov to 11-Nov, then the attendance message names 10-Nov and nothing is saved. |
+| FR-LMS-014 | Errors are shown at the date fields: "To date must be on or after From date", "Overlaps your submitted or approved <type> leave (<range>)", "You already have attendance on <date>", and a from date before the date of joining is refused. Submit is disabled while saving; if saving fails: "Leave request could not be submitted. Please try again." | Must | POC | SCR-LMS-02, VR-LMS-03, D-223 | Given submitted attendance on Tue 10-Nov, when the employee submits leave 09-Nov to 11-Nov, then the attendance message names 10-Nov and nothing is saved. |
 | FR-LMS-015 | When fixing a rejected request, a red banner shows the approver's name, decision date and remarks; type and both dates can be changed; the request's own earlier dates do not count as an overlap; Submit sends it back as Submitted. | Must | POC | SCR-LMS-02, UJ-LMS-03, BR-CMN-04, D-84 | Given a Rejected Earned request 22–26 Dec, when the employee changes it to 22–24 Dec and submits, then it is Submitted with the new dates. |
 | FR-LMS-016 | Cancel on the form returns to My leave without saving anything. | Must | POC | SCR-LMS-02 | Given a new form with dates entered, when the employee clicks Cancel, then no request exists. |
 
@@ -208,6 +210,7 @@ All requirements are priority Must and phase POC. Approve-several-at-once and ch
 | FR-LMS-026 | History shows decided requests with the decision, approver, decision date, remarks and status. | Must | POC | SCR-LMS-03 | Given a rejected request, then History shows its remarks. |
 | FR-LMS-027 | A manager sees and decides only direct reports' leave, never their own; the Admin sees and decides only the top-level employee's leave. | Must | POC | BR-CMN-01, BR-CMN-08, D-58 | Given a manager opens Team, then their own requests are not listed. |
 | FR-LMS-028 | With nothing pending: "Nothing pending – All leave requests have been decided." | Must | POC | SCR-LMS-03 | Given no submitted requests, then the message is shown. |
+| FR-LMS-029 | LMS answers two checks from EIMS. When the Admin proposes a new date of joining, LMS reports the employee's leave other than Cancelled that lies before the new date, and the change is refused while any exists (BR-LMS-11, INT-09). When the Admin deactivates a manager or changes a manager's role to Employee, LMS reports Submitted leave of that manager's inactive direct reports still waiting for the manager, and the deactivation or role change is refused while any waits (INT-11, BR-CMN-14, BR-EIMS-06). | Must | POC | UJ-EIMS-06, UJ-EIMS-07, INT-09, INT-11, D-223 | Given Rejected sick leave 03-Nov to 04-Nov, when the Admin proposes 10-Nov as the date of joining, then LMS reports that request and the change is refused; given only a Cancelled request before 10-Nov, then nothing is reported. Given an inactive report's leave is Submitted and waits for the manager, when the Admin deactivates the manager or changes the manager's role to Employee, then LMS reports the request and the action is refused. |
 
 **User stories**
 
@@ -235,8 +238,26 @@ All requirements are priority Must and phase POC. Approve-several-at-once and ch
 | BR-LMS-07 | The Request Date is set on the first submission and never changes; the Submitted Date is set on every submission. | Business | SCR-LMS-02, SCR-LMS-03 | D-04 (L1), D-84 |
 | BR-LMS-08 | In monthly and yearly figures, each leave day is counted in the calendar month and year in which it falls. | Business | SCR-LMS-01, SCR-SH-03 | D-84 |
 | BR-LMS-09 | "Also away" lists the approver's other direct reports whose submitted or approved leave overlaps the request's dates; it is empty for the top-level employee's requests. Inactive employees are not listed. | Business | SCR-LMS-03 | D-84; UX SCR-LMS-03 |
+| BR-LMS-10 | When an employee is deactivated, their Submitted leave stays with the approver, who can still approve or reject it; Rejected requests stay as they are (leave has no drafts, D-32); approved leave dated after the deactivation stays as it stands and has no effect on wages (BR-CMN-06, BR-CMN-17, D-222). | Business | SCR-LMS-03, SCR-SH-04 | D-223 |
+| BR-LMS-11 | A change of the employee's date of joining is refused while leave other than Cancelled lies before the new date (INT-09, BR-EIMS-05, D-71). | Business | SCR-EIMS-02 (date of joining change); INT-09 | D-223 |
 
 Cross-module rules that also apply: BR-CMN-01 to BR-CMN-12, BR-CMN-14, BR-CMN-17 to BR-CMN-19 (anchor §6).
+
+### 8.1 Edge cases
+
+| Edge case | Rule(s) | Example |
+| --- | --- | --- |
+| Date boundaries: date of joining, one-day leave, from and to dates | VR-LMS-01, VR-LMS-02, BR-LMS-01 | Given the date of joining is 10-Nov, when the employee requests leave from 10-Nov, then it is accepted; from 09-Nov it is refused. Given from and to both 13-Nov, then 1 day is counted. Given the to date before the from date, then "To date must be on or after From date" is shown. |
+| Leave across a weekend or the year end | BR-LMS-01, BR-LMS-08, FR-LMS-001 | Given Fri 13-Nov to Mon 16-Nov, then 4 days are counted. Given approved Casual leave 30-Dec-2026 to 02-Jan-2027, then the 2026 Casual tile counts 2 days. |
+| Overlapping requests | VR-LMS-03, FR-LMS-014, FR-LMS-015 | Given approved Casual leave 12-Nov to 13-Nov, when the employee submits Sick leave 13-Nov to 14-Nov, then "Overlaps your submitted or approved Casual leave (12-Nov to 13-Nov)" is shown and nothing is saved. Given a Rejected or Cancelled request on those dates, then it does not block. Given a Rejected request is fixed, then its own earlier dates do not count as an overlap. |
+| Leave and attendance on the same date | VR-LMS-04, BR-CMN-10 | Given submitted attendance on Tue 10-Nov, when the employee submits leave 09-Nov to 11-Nov, then the message names 10-Nov and nothing is saved. Given only Draft or Rejected attendance on 10-Nov, then the leave is accepted. |
+| Deactivated employee with leave | BR-LMS-10, BR-CMN-06, FR-LMS-020 | Given EMP0007's leave is Submitted, when the Admin deactivates EMP0007, then the request stays in the approver's Pending list and can still be approved or rejected; History shows it with an Inactive mark. Given approved leave dated after the deactivation, then it stays Approved and has no effect on wages. |
+| Inactive reports in "Also away" | BR-LMS-09, FR-LMS-022 | Given a report with approved leave on the same dates is inactive, then that report is not listed in "Also away". |
+| Manager deactivation or role change while inactive reports' leave waits | BR-CMN-14, BR-EIMS-06, FR-LMS-029, INT-11 | Given an inactive report's leave is Submitted and waits for the manager, when the Admin deactivates the manager or changes the role to Employee, then the action is refused and the request is reported; after the manager decides it, the action is no longer blocked by LMS. |
+| Joining date moved after leave exists | BR-LMS-11, BR-EIMS-05, FR-LMS-029, INT-09 | Given Rejected sick leave on 03-Nov, when the Admin proposes 10-Nov as the date of joining, then the change is refused; given the only earlier request is Cancelled, then LMS does not block it. |
+| Correction after rejection | BR-LMS-05, BR-LMS-07, FR-LMS-015, BR-CMN-04 | Given a Rejected Earned request 22–26 Dec, when the employee changes it to 22–24 Dec and resubmits, then it is Submitted with the new dates, the Request Date is kept and the Submitted Date is updated. A Rejected request cannot be cancelled. |
+| Cancel after the approver decided | BR-LMS-04, FR-LMS-005, FR-LMS-025 | Given the approver approved the request a moment ago, when the employee confirms Cancel, then the request stays Approved and the refresh message is shown. |
+| Salary record generation | – | Does not apply: approved leave earns no wage and LMS hands nothing to SMS (BR-CMN-17). |
 
 ## 9. Data requirements
 
@@ -259,6 +280,8 @@ Cross-module rules that also apply: BR-CMN-01 to BR-CMN-12, BR-CMN-14, BR-CMN-17
 | Is Active | Soft-delete flag (BR-CMN-06); no user action sets it in the POC | Yes / No | Y | – | System | N |
 | Created By, Created Date, Updated By, Updated Date | Audit fields | User id; date and time, IST | Y | – | System (BR-CMN-07) | N |
 
+Retention: kept for the life of the system; never physically deleted (BR-CMN-06, NFR-10); statutory period for payroll records to be confirmed (OI-13).
+
 ## 10. Notifications and alerts
 
 All notifications are in-app (anchor C-05): dashboard, approvals inbox and screen banners.
@@ -280,8 +303,8 @@ LMS has no scheduled jobs of its own. It takes part in these anchor integrations
 | INT-03, INT-04 | Employee details and approver | API | Request, submit, approval views | EIMS → LMS | Approved profile, joining date, approver and direct reports (VR-LMS-02, VR-LMS-06, BR-LMS-09) |
 | INT-06 | Attendance and leave date check | API | Leave submit; attendance entry and submit | AMS ↔ LMS | No date with both (VR-LMS-04, BR-CMN-10) |
 | INT-07 | Dashboard and approvals inbox | API | Dashboard or inbox opened | LMS → Shell | Items in §12, leave days for the missing-attendance reminder (FR-CMN-004), NOT-LMS-01 to 05 |
-| INT-09 | Records before a new joining date | API | Admin changes date of joining | LMS → EIMS | Leave other than Cancelled before the new date is reported |
-| INT-11 | Waiting decisions of inactive direct reports | API | Admin deactivates a manager who has inactive direct reports | EIMS → LMS | Waiting Submitted leave of the inactive reports is reported; deactivation is refused while any waits |
+| INT-09 | Records before a new joining date | API | Admin changes date of joining | LMS → EIMS | Leave other than Cancelled before the new date is reported; the change is refused while any exists (BR-LMS-11, FR-LMS-029) |
+| INT-11 | Waiting decisions of inactive direct reports | API | Admin deactivates a manager who has inactive direct reports, or changes such a manager's role to Employee | EIMS → LMS | Waiting Submitted leave of the inactive reports is reported; the deactivation or role change is refused while any waits (FR-LMS-029) |
 
 ## 12. Reporting and dashboard
 
@@ -296,6 +319,20 @@ LMS has no scheduled jobs of its own. It takes part in these anchor integrations
 ## 13. Module non-functional requirements and volumetrics
 
 System-wide NFRs (anchor §8) apply; LMS has no module-specific additions.
+
+**Applicable system NFRs**
+
+| Module behaviour | Anchor NFR | Measure |
+| --- | --- | --- |
+| My leave, leave request and team review load (SCR-LMS-01 to 03) | NFR-01 | Page load p95 ≤ 2 s and service response p95 ≤ 500 ms at 25 concurrent users |
+| Submit, cancel, approve and reject (FR-LMS-004, 013, 023, 024) | NFR-01 | Page load p95 ≤ 2 s and service response p95 ≤ 500 ms at 25 concurrent users |
+| Hand-over of leave dates to AMS and checks for EIMS (INT-06, INT-09, INT-11) | NFR-01 | Page load p95 ≤ 2 s and service response p95 ≤ 500 ms at 25 concurrent users |
+| Availability | NFR-02 | 99 % in Production, 08:00–20:00 IST, Monday to Sunday; daily backup; RPO 24 h; RTO 8 h (D-59) |
+| Access only to own leave, direct reports' or the top-level employee's (FR-LMS-027) | NFR-03 | 0 access-control defects in security testing |
+| Status shown without colour alone; keyboard operable lists and forms | NFR-04 | Latest Chrome and Edge; designed for 1366 px wide screens; WCAG 2.1 AA, text contrast at least 4.5:1 (D-08, D-24, D-59, UX summaries §8) |
+| Audit of requests and decisions | NFR-05 | 100 % of records with complete audit fields (KPI-03) |
+| Activity log of leave operations and hand-over events | NFR-09 | 100 % of service operations, jobs and events logged with a flow reference; 0 unmasked sensitive values in log review; kept 90 days in Production (D-98, D-101) |
+| Retention of leave records | NFR-10 | 100 % of business records and audit entries retrievable for the life of the system (D-222) |
 
 | Volume type | Year 1 | Growth % per year | Peak |
 | --- | --- | --- | --- |
@@ -321,7 +358,9 @@ System-wide NFRs (anchor §8) apply; LMS has no module-specific additions.
 | UJ-LMS-01 | SCR-LMS-01, SCR-LMS-02 | FR-LMS-001, 002, 003, 007, 008, 010, 011, 012, 013, 014, 016 | VR-LMS-01 to 07; BR-LMS-01, 02, 03, 07, 08; BR-CMN-09, 10 | |
 | UJ-LMS-02 | SCR-LMS-01 | FR-LMS-004, 005 | BR-LMS-04, 06 | |
 | UJ-LMS-03 | SCR-SH-03, SCR-LMS-01, SCR-LMS-02 | FR-LMS-006, 013, 014, 015 | VR-LMS-03; BR-LMS-05, 07; BR-CMN-04 | |
-| UJ-LMS-04 | SCR-SH-04, SCR-LMS-01, SCR-LMS-03 | FR-LMS-009, 020 to 028 | BR-LMS-09; BR-CMN-01, 03, 08, 12, 17 | |
+| UJ-LMS-04 | SCR-SH-04, SCR-LMS-01, SCR-LMS-03 | FR-LMS-009, 020 to 028 | BR-LMS-09, 10; BR-CMN-01, 03, 06, 08, 12, 17 | |
+| UJ-EIMS-06 | SCR-EIMS-02 | FR-LMS-029 | BR-LMS-11; BR-EIMS-05, 06; BR-CMN-14 | |
+| UJ-EIMS-07 | SCR-EIMS-02 | FR-LMS-029 | BR-LMS-10; BR-CMN-06, 14 | |
 
 ## 16. Open items
 

@@ -1,10 +1,11 @@
 # PMS – BRD-M1: Employee Information Management System (EIMS)
 
-Document ID: PMS-BRD-M1-EIMS-v1.2
+Document ID: PMS-BRD-M1-EIMS-v1.3
 Module: Employee Information Management System (EIMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
+Status: Draft v1.3 revision 0.1 – change request D-223, awaiting approval
 
 ## 1. Document control
 
@@ -24,6 +25,7 @@ Date: December 2026
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-217); later changes only through change requests |
 | 1.2 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-222): INT-11 in §11; manager-change hand-over in §3.3; RPT-EIMS-04; NFR-EIMS-02 measure; FR-EIMS-018 confirmation; volumes in §13; §2.2 UX reference |
 | 1.2 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-222); later changes only through change requests |
+| 1.3 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-223): FR-EIMS-019 (role change ends open sessions) with §3.3, §11 INT-08; BR-EIMS-06 and FR-EIMS-016 (role change refused while decisions of inactive reports wait), §3.3 and §11 INT-11; FR-EIMS-013 regenerated salary record; FR-EIMS-001 inactive employees; age check without date of birth (VR-EIMS-01, BR-EIMS-05, FR-EIMS-015); §8.1 edge cases; §9 retention; NFR-EIMS-03; §15 traces; §2.2 references |
 
 ### 1.2 Review and approval
 
@@ -50,10 +52,10 @@ Glossary, roles, the end-to-end process, cross-module rules (BR-CMN) and system-
 
 | # | Document | Version | Use |
 | --- | --- | --- | --- |
-| 1 | PMS-BRD (anchor) | v1.1 | Glossary, roles, end-to-end process, cross-module rules, integrations, system-wide NFRs |
+| 1 | PMS-BRD (anchor) | v1.3 | Glossary, roles, end-to-end process, cross-module rules, integrations, system-wide NFRs |
 | 2 | UX Journey Index and UX Summaries SCR-EIMS-01 to SCR-EIMS-04 | v1.5 (D-221) | Journeys, screens, fields, actions |
 | 3 | PMS – Business Requirements Document (baseline) §6 | v1.0 (D-09) | Employee entity, validations EIMS-V1 to V6, user stories EIMS-US1 to US6 |
-| 4 | Decision log | D-01 to D-217 | Approved decisions |
+| 4 | Decision log | Decision log (current entries) | Approved decisions |
 
 ## 3. Module overview and scope
 
@@ -90,8 +92,9 @@ EIMS covers steps 1, 3 and 4 of the end-to-end process (anchor §5.1) and journe
 | Out | SMS | Current hourly wage rate | When a salary record is generated | BR-CMN-13, INT-05 |
 | Out | Shell | Profile status tile, profile to-do items, pending profiles and change requests for the inbox, Admin tiles | When the dashboard or inbox opens | §5.3 FR-CMN, INT-07 |
 | In | AMS, LMS | Whether attendance or leave exists before a proposed new date of joining | When the Admin changes the date of joining | D-71, INT-09 |
-| In | AMS, LMS, SMS | Decisions still waiting for inactive direct reports | When the Admin deactivates a manager who has inactive reports | BR-CMN-14, INT-11 |
+| In | AMS, LMS, SMS | Decisions still waiting for inactive direct reports | When the Admin deactivates a manager who has inactive reports, or changes such a manager's role to Employee | BR-CMN-14, BR-EIMS-06, INT-11 |
 | Out / in | Identity provider (SUP) | User account (Employee Id as user name), role, temporary password, active / inactive | Onboarding, role change, password reset, deactivation | INT-08 |
+| Out | Sign-in / identity provider (SUP) | Role change: all open sessions of the employee end; the new role, menu and data scope apply from the next sign-in | When the Admin saves a role change | INT-08, FR-EIMS-019, FR-AUTH-025 |
 
 ## 4. Users and access
 
@@ -224,7 +227,7 @@ All requirements are priority Must and phase POC unless stated otherwise. Approv
 
 | Req id | Requirement | Priority | Phase | UX ref | Acceptance criteria (Given / When / Then) |
 | --- | --- | --- | --- | --- | --- |
-| FR-EIMS-001 | The Admin sees all employees with Employee Id, name with role, email, manager, date of joining, hourly wage rate and profile status. The Admin account itself is not listed. | Must | POC | SCR-EIMS-01 | Given the Admin opens Employees, when the list loads, then every active employee is listed with these columns and no Admin account appears. |
+| FR-EIMS-001 | The Admin sees all active employees with Employee Id, name with role, email, manager, date of joining, hourly wage rate and profile status; inactive employees are listed through "Show inactive" (FR-EIMS-004). The Admin account itself is not listed. | Must | POC | SCR-EIMS-01, D-223 | Given the Admin opens Employees, when the list loads, then every active employee is listed with these columns, inactive employees appear only when "Show inactive" is on, and no Admin account appears. |
 | FR-EIMS-002 | A manager sees only their direct reports, without the manager and hourly wage rate columns, and can open a read-only profile view. | Must | POC | SCR-EIMS-01 | Given a manager opens My Team, when the list loads, then only employees whose Manager Id is that manager appear, no rate is shown, and View opens SCR-EIMS-04 read only. |
 | FR-EIMS-003 | Users can search by name, Employee Id or email and filter by profile status; the result count updates. With no match the screen shows "No employees found – Try a different search or filter." | Must | POC | SCR-EIMS-01 | Given the list is shown, when the user types "EMP0007", then only matching rows remain and the count shows 1. |
 | FR-EIMS-004 | Inactive employees are hidden by default; "Show inactive" lists them dimmed with an "Inactive" badge. | Must | POC | SCR-EIMS-01, BR-CMN-06 | Given an inactive employee exists, when "Show inactive" is off, then it is not listed; when on, then it is listed with the badge. |
@@ -245,12 +248,13 @@ All requirements are priority Must and phase POC unless stated otherwise. Approv
 | FR-EIMS-010 | The Admin creates an employee with first, middle and last name, email, date of joining, role (Employee or Manager), manager (or "None – top-level") and hourly wage rate. On save the employee is created as Draft and Active, a user account is created, and a panel shows the Employee Id and temporary password once, with Copy. | Must | POC | SCR-EIMS-02, UJ-EIMS-01, D-02 | Given valid details, when the Admin saves, then the employee exists as Draft / Active with a new Employee Id, and the temporary password is shown once and never again. |
 | FR-EIMS-011 | Creation is refused with field-level messages for a duplicate or invalid email, a future date of joining, a missing manager choice or an invalid rate. | Must | POC | SCR-EIMS-02, VR-EIMS-02, VR-EIMS-04, VR-EIMS-06 | Given an email already used by any employee (active or inactive), when the Admin saves, then the form shows the duplicate-email message and nothing is created. |
 | FR-EIMS-012 | In edit mode name and email are read only (maintained by the employee); the Admin can change date of joining, role, manager and hourly wage rate. Saving does not change the profile status. | Must | POC | SCR-EIMS-02, BR-CMN-13 | Given an Approved employee, when the Admin changes the rate and saves, then the profile stays Approved and "Changes saved." is shown. |
-| FR-EIMS-013 | A new hourly wage rate applies only to salary records generated after the change. | Must | POC | BR-CMN-13 | Given salary records exist at INR 250, when the rate changes to INR 300, then existing records keep 250 and the next generated record uses 300. |
+| FR-EIMS-013 | A new hourly wage rate applies to salary records generated after the change, including a record generated again after its attendance is reopened and approved again; the rate is the one in force when the record is generated, not on the work date (BR-CMN-13, BR-SMS-01). | Must | POC | BR-CMN-13, BR-SMS-01, D-223 | Given salary records exist at INR 250, when the rate changes to INR 300, then existing records keep 250 and the next generated record uses 300. Given a salary record at INR 250 was voided when its attendance was reopened, and the rate then changes to INR 300, when the corrected attendance is approved again, then the newly generated record uses 300. |
 | FR-EIMS-014 | The manager list offers only active employees with the Manager role, excluding the employee and anyone who would create a reporting loop; "None – top-level" means the Admin approves this employee's records and can be chosen only if no other active employee is top-level; otherwise the form names the current top-level employee. | Must | POC | SCR-EIMS-02, VR-EIMS-05, D-71, D-104 | Given A manages B, when the Admin edits A, then B is not offered as A's manager. Given C is the top-level employee, when the Admin chooses "None – top-level" for D, then saving is refused with a message naming C. |
-| FR-EIMS-015 | A change of date of joining is accepted only if no attendance or leave (other than Cancelled) lies before the new date and the employee is still at least 18 on it; otherwise the blocking records are shown. | Must | POC | D-71, INT-09 | Given attendance on 05-Nov, when the Admin sets the joining date to 10-Nov, then the change is refused and the 05-Nov attendance is named. |
-| FR-EIMS-016 | Changing a Manager's role to Employee is blocked while they have active direct reports; the message lists the reports. | Must | POC | D-71 | Given a manager with 3 active reports, when the Admin selects role Employee, then saving is refused and the 3 reports are listed. |
+| FR-EIMS-015 | A change of date of joining is accepted only if no attendance or leave (other than Cancelled) lies before the new date and the employee is still at least 18 on it; otherwise the blocking records are shown. When no date of birth is entered yet, the age rule is checked when the date of birth is entered or the profile is submitted (VR-EIMS-01). | Must | POC | D-71, INT-09, D-223 | Given attendance on 05-Nov, when the Admin sets the joining date to 10-Nov, then the change is refused and the 05-Nov attendance is named. Given a Draft profile with no date of birth, when the Admin changes the joining date, then the age rule does not block the change and is checked when the employee enters the date of birth or submits the profile. |
+| FR-EIMS-016 | Changing a Manager's role to Employee is blocked while they have active direct reports, listing them, and while decisions of former (inactive) direct reports still wait for the manager, listing the items – as for deactivation (FR-EIMS-018). | Must | POC | D-71, BR-EIMS-06, BR-CMN-14, INT-11, D-223 | Given a manager with 3 active reports, when the Admin selects role Employee, then saving is refused and the 3 reports are listed. Given a manager with no active reports whose inactive report's attendance is still Submitted and waiting for them, when the Admin selects role Employee and saves, then saving is refused and the waiting item is listed. |
 | FR-EIMS-017 | After a manager change, new submissions go to the new manager (or the Admin for top-level). Items already waiting move to the new manager and are decided there; the old manager no longer sees them. | Must | POC | BR-CMN-01, D-104 | Given B's manager changes from M1 to M2, when B submits attendance afterwards, then it appears in M2's inbox. Given B's leave was waiting in M1's inbox, then after the change it is in M2's inbox and not in M1's. |
 | FR-EIMS-018 | The Admin deactivates an employee after confirmation: the employee becomes Inactive, can no longer sign in, and all records are kept; the user account is disabled and all open sessions end (FR-UM-007). Items waiting for a decision stay with the approver and can still be decided; other open items stay as they are (BR-CMN-06). Deactivation is blocked for a manager with active direct reports, listing them, and while decisions of inactive direct reports still wait for the manager, listing the items (D-213). The confirmation reminds the Admin that the employee can no longer enter attendance after deactivation. | Must | POC | SCR-EIMS-02, UJ-EIMS-07, BR-CMN-06, BR-CMN-14 | Given an employee with no reports, when the Admin confirms Deactivate, then "<name> deactivated." is shown and a sign-in with the correct password shows the inactive-account message. |
+| FR-EIMS-019 | When the Admin changes an employee's role and saves, all of that employee's open sessions end; the new role, menu and data scope apply from the next sign-in (INT-08, FR-AUTH-025). | Must | POC | UJ-EIMS-06, SCR-EIMS-02, INT-08, D-221, D-223 | Given EMP0007 is signed in with the Employee role, when the Admin changes EMP0007's role to Manager and saves, then EMP0007's open sessions end, and at the next sign-in EMP0007 sees the Manager menu with My Team for their direct reports. |
 
 **User stories**
 
@@ -311,7 +315,7 @@ All requirements are priority Must and phase POC unless stated otherwise. Approv
 
 | Rule id | Rule | Type (business / validation) | Applies to (screen / function) | Source (decision / UX) |
 | --- | --- | --- | --- | --- |
-| VR-EIMS-01 | The employee is at least 18 years old on the date of joining. | Validation | SCR-EIMS-03 (date of birth); SCR-EIMS-02 (date of joining change) | D-02; baseline EIMS-V1 |
+| VR-EIMS-01 | The employee is at least 18 years old on the date of joining. When no date of birth is entered yet, the rule is checked when the date of birth is entered or the profile is submitted. | Validation | SCR-EIMS-03 (date of birth); SCR-EIMS-02 (date of joining change) | D-02, D-223; baseline EIMS-V1 |
 | VR-EIMS-02 | Email is in a valid format, at most 254 characters, and unique across all employees, active and inactive. | Validation | SCR-EIMS-02, SCR-EIMS-03 | D-02, D-71; baseline EIMS-V2 |
 | VR-EIMS-03 | Mobile number is exactly 10 digits; it does not have to be unique. | Validation | SCR-EIMS-03 | D-02, D-71; baseline EIMS-V3 |
 | VR-EIMS-04 | Date of joining is not later than today. | Validation | SCR-EIMS-02 | D-02, D-71; baseline EIMS-V4 |
@@ -325,14 +329,28 @@ All requirements are priority Must and phase POC unless stated otherwise. Approv
 | BR-EIMS-02 | Only the owner completes, submits and withdraws their profile; a Submitted profile can be withdrawn to Draft only before a decision. | Business | SCR-EIMS-03 | D-70 |
 | BR-EIMS-03 | An approved profile changes only through a profile change request. An employee has at most one open request (Draft, Submitted or Rejected); a request needs at least one changed value to be submitted; the owner can withdraw it in Draft, Submitted (before decision) or Rejected. | Business | SCR-EIMS-03, SCR-EIMS-04 | D-70, D-72 |
 | BR-EIMS-04 | A change request covers only employee-editable fields. Admin-owned details (date of joining, role, manager, hourly wage rate) are changed by the Admin directly and need no approval. | Business | SCR-EIMS-02, SCR-EIMS-03 | D-70, BR-CMN-13 |
-| BR-EIMS-05 | A new date of joining is accepted only if no attendance or leave (other than Cancelled) lies before it and VR-EIMS-01 still holds. | Business | SCR-EIMS-02 | D-71, INT-09 |
-| BR-EIMS-06 | A Manager's role cannot change to Employee while they have active direct reports. | Business | SCR-EIMS-02 | D-71 |
+| BR-EIMS-05 | A new date of joining is accepted only if no attendance or leave (other than Cancelled) lies before it and VR-EIMS-01 still holds; when no date of birth is entered yet, the age rule is checked when the date of birth is entered or the profile is submitted. | Business | SCR-EIMS-02 | D-71, INT-09, D-223 |
+| BR-EIMS-06 | A Manager's role cannot change to Employee while they have active direct reports, or while decisions of former (inactive) direct reports still wait for them (as for deactivation, BR-CMN-14, INT-11); the Admin reassigns the reports or decides those items first. | Business | SCR-EIMS-02 | D-71, D-223 |
 | BR-EIMS-07 | An inactive employee cannot be reactivated in the POC. | Business | SCR-EIMS-02 | D-71 |
 | BR-EIMS-08 | The Admin is a system role, not an employee: no profile, not listed in the directory, not selectable as a manager. | Business | SCR-EIMS-01, SCR-EIMS-02 | D-24 |
 | BR-EIMS-09 | The role (Employee or Manager) is held with the user account, which is the authority; it is set by the Admin, is not part of profile approval, and EIMS keeps a read-only copy on the employee record for lists and approver lookup (D-131, D-141). | Business | SCR-EIMS-02 | D-29 |
 | BR-EIMS-10 | Managers do not see their reports' hourly wage rates; the employee sees their own rate read only; the Admin sees all rates. | Business | SCR-EIMS-01, SCR-EIMS-03 | UX SCR-EIMS-01, SCR-EIMS-03 |
 
 Cross-module rules that also apply: BR-CMN-01 to BR-CMN-09, BR-CMN-11 to BR-CMN-14, BR-CMN-18, BR-CMN-19 (anchor §6).
+
+### 8.1 Edge cases
+
+| Edge case | Rule(s) | Example |
+| --- | --- | --- |
+| Date of joining on the boundary: today, or the same day as the first attendance | VR-EIMS-04, BR-EIMS-05, FR-EIMS-015 | Given today is 19-Nov, when the Admin sets the date of joining to 19-Nov, then it is accepted; when 20-Nov, then it is refused. Given attendance on 10-Nov and none earlier, when the Admin sets the joining date to 10-Nov, then the change is accepted, as no record lies before the new date. |
+| Age on the boundary, or no date of birth yet | VR-EIMS-01, BR-EIMS-05, FR-EIMS-015 | Given the employee turns 18 on the date of joining, when the profile is submitted, then the age rule passes. Given a Draft profile with no date of birth, when the Admin changes the date of joining, then the age rule is checked later, when the date of birth is entered or the profile is submitted. |
+| Overlapping requests: a second profile change request while one is open | BR-EIMS-03, FR-EIMS-025 | Given a Rejected change request, when the employee opens My Profile, then "Request a change" is replaced by a link to the open request; after the employee withdraws it, a new request can be started. |
+| Deactivated employee with items waiting for a decision | BR-CMN-06, FR-EIMS-018 | Given EMP0007's change request is Submitted, when the Admin deactivates EMP0007, then the request stays with the approver, who can still approve or reject it. |
+| Deactivated employee's email and Employee Id | VR-EIMS-02, BR-EIMS-01, FR-EIMS-040 | Given an inactive employee uses an email address, when the Admin onboards a new employee with the same email, then creation is refused with the duplicate-email message; the inactive employee's Employee Id is never given to anyone else. |
+| Manager deactivation or demotion while reports or their decisions remain | BR-CMN-14, BR-EIMS-06, FR-EIMS-016, FR-EIMS-018, INT-11 | Given a manager whose only report is inactive and whose Submitted leave still waits for the manager, when the Admin deactivates the manager or changes the role to Employee, then the action is refused and the waiting leave is listed; after the manager decides it, the action is accepted. |
+| Role change of a signed-in employee | FR-EIMS-019, INT-08 | Given a Manager is signed in, when the Admin changes the role to Employee (no reports, nothing waiting) and saves, then the open sessions end and the next sign-in shows the Employee menu without My Team. |
+| Corrections after rejection | BR-CMN-04, BR-EIMS-02, BR-EIMS-03, FR-EIMS-024, FR-EIMS-027 | Given a Rejected profile, when the employee corrects it and resubmits, then it is Submitted again to the same approver. Given a Rejected change request, when the employee withdraws it, then it becomes Withdrawn and the approved profile is unchanged. |
+| Salary record generation after a rate change | BR-CMN-13, FR-EIMS-013 | Given a salary record at INR 250 was voided when its attendance was reopened and the rate then changed to INR 300, when the corrected attendance is approved again, then the new record uses 300; records already generated keep 250. |
 
 ## 9. Data requirements
 
@@ -369,6 +387,8 @@ Cross-module rules that also apply: BR-CMN-01 to BR-CMN-09, BR-CMN-11 to BR-CMN-
 | Is Active | Active / Inactive (§6.2) | Yes / No | Y | – | System at creation; Admin on deactivation | N |
 | Created By, Created Date, Updated By, Updated Date | Audit fields | User id; date and time, IST | Y | – | System (BR-CMN-07) | N |
 
+Retention: kept for the life of the system; never physically deleted (BR-CMN-06, NFR-10); statutory period for payroll records to be confirmed (OI-13).
+
 The role (Employee / Manager) is held with the user account, which is the authority; the employee record carries a copy that is set and changed only together with the account, never edited on its own (BR-EIMS-09, D-131, D-141).
 
 ### 9.2 Profile change request
@@ -384,6 +404,8 @@ The role (Employee / Manager) is held with the user account, which is the author
 | Approver Id, Approved Date, Remarks | Workflow fields | Employee Id; date and time; text ≤ 500 | – | BR-CMN-03 | System / approver (BR-CMN-02) | N |
 | Is Active | Soft-delete flag | Yes / No | Y | – | System (BR-CMN-06) | N |
 | Created By, Created Date, Updated By, Updated Date | Audit fields | User id; date and time, IST | Y | – | System (BR-CMN-07) | N |
+
+Retention: kept for the life of the system; never physically deleted (BR-CMN-06, NFR-10); statutory period for payroll records to be confirmed (OI-13).
 
 ## 10. Notifications and alerts
 
@@ -408,9 +430,9 @@ EIMS has no scheduled jobs. It takes part in these anchor integrations (anchor �
 | INT-04 | Approver resolution | API | On submit and in approval views | EIMS → AMS, LMS, SMS, Shell | Manager, or Admin for the top-level employee (BR-CMN-01, BR-CMN-08) |
 | INT-05 | Hourly wage rate | API | Salary record generation | EIMS → SMS | Current rate (BR-CMN-13, FR-EIMS-013) |
 | INT-07 | Dashboard and approvals inbox | API | Dashboard or inbox opened | EIMS → Shell | Items in §12 and NOT-EIMS-01 to 05 |
-| INT-08 | Identity provider | External system | Create, role change, password reset, deactivation | EIMS ↔ identity provider | Account with Employee Id as user name, role, temporary password; sign-in disabled and sessions ended when inactive; a reset clears a lock and ends all sessions (FR-UM-006, FR-UM-007) |
+| INT-08 | Identity provider | External system | Create, role change, password reset, deactivation | EIMS ↔ identity provider | Account with Employee Id as user name, role, temporary password; sign-in disabled and sessions ended when inactive; a reset clears a lock and ends all sessions (FR-UM-006, FR-UM-007); a role change ends all open sessions and the new role, menu and data scope apply from the next sign-in (FR-EIMS-019, FR-AUTH-025) |
 | INT-09 | Records before a new joining date | API | Admin changes date of joining | AMS, LMS → EIMS | Change refused when attendance or leave (other than Cancelled) lies before the new date (BR-EIMS-05) |
-| INT-11 | Waiting decisions of inactive direct reports | API | Admin deactivates a manager who has inactive direct reports | EIMS → AMS, LMS, SMS | Deactivation refused while Submitted attendance, Submitted leave or generated or disputed salary records of the inactive reports wait (BR-CMN-14, FR-EIMS-018) |
+| INT-11 | Waiting decisions of inactive direct reports | API | Admin deactivates a manager who has inactive direct reports, or changes such a manager's role to Employee | EIMS → AMS, LMS, SMS | Deactivation or role change refused while Submitted attendance, Submitted leave or generated or disputed salary records of the inactive reports wait (BR-CMN-14, BR-EIMS-06, FR-EIMS-016, FR-EIMS-018) |
 
 ## 12. Reporting and dashboard
 
@@ -433,6 +455,7 @@ System-wide NFRs (anchor §8) apply; module-specific additions:
 | --- | --- | --- | --- |
 | NFR-EIMS-01 | Security / privacy | Sensitive employee attributes (§9) are shown only within the role's data scope and never appear in logs, error messages or test data in readable form. | 0 sensitive values found in log and test-data review (D-71) |
 | NFR-EIMS-02 | Security | A temporary password is visible only once, to the Admin, at creation or reset; it cannot be displayed again. | 0 cases in security testing where a temporary password can be displayed or retrieved again after the one-time panel is closed (FR-EIMS-005, FR-EIMS-041) |
+| NFR-EIMS-03 | Performance | Directory search and filter (FR-EIMS-003, FR-EIMS-004) meet the anchor NFR-01 response target. | Page load p95 ≤ 2 s and service response p95 ≤ 500 ms at 25 concurrent users (NFR-01) |
 
 | Volume type | Year 1 | Growth % per year | Peak |
 | --- | --- | --- | --- |
@@ -457,14 +480,14 @@ System-wide NFRs (anchor §8) apply; module-specific additions:
 | Journey id | Screen id | Req id | Rule ids | Test ref (later) |
 | --- | --- | --- | --- | --- |
 | UJ-EIMS-01 | SCR-EIMS-01, SCR-EIMS-02 | FR-EIMS-006, 010, 011, 014 | VR-EIMS-02, 04, 05, 06, 07, 10; BR-EIMS-08, 09; BR-CMN-01 | |
-| UJ-EIMS-02 | SCR-SH-03, SCR-EIMS-03 | FR-EIMS-020, 021, 022, 023 | VR-EIMS-01, 02, 03, 07, 08, 09, 10; BR-EIMS-02; BR-CMN-09 | |
-| UJ-EIMS-03 | SCR-SH-04, SCR-EIMS-04 | FR-EIMS-030, 031, 032, 033, 035 | BR-CMN-01, 02, 03, 08, 12 | |
+| UJ-EIMS-02 | SCR-SH-03, SCR-EIMS-03 | FR-EIMS-020, 021, 022, 023 | VR-EIMS-01, 02, 03, 07, 08, 09, 10; BR-EIMS-02; BR-CMN-09; NFR-EIMS-01 | |
+| UJ-EIMS-03 | SCR-SH-04, SCR-EIMS-04 | FR-EIMS-030, 031, 032, 033, 035 | BR-CMN-01, 02, 03, 08, 12; NFR-EIMS-01 | |
 | UJ-EIMS-04 | SCR-SH-03, SCR-EIMS-03 | FR-EIMS-024, 027 | BR-CMN-04 | |
 | UJ-EIMS-05 | SCR-EIMS-03 | FR-EIMS-025, 026, 027, 028 | BR-EIMS-03, 04; BR-CMN-05, 11 | |
-| UJ-EIMS-06 | SCR-EIMS-01, SCR-EIMS-02 | FR-EIMS-012, 013, 014, 015, 016, 017 | VR-EIMS-01, 04, 05, 06; BR-EIMS-04, 05, 06; BR-CMN-13 | |
+| UJ-EIMS-06 | SCR-EIMS-01, SCR-EIMS-02 | FR-EIMS-012, 013, 014, 015, 016, 017, 019; FR-AUTH-025 | VR-EIMS-01, 04, 05, 06; BR-EIMS-04, 05, 06, 09; BR-CMN-13, 14 | |
 | UJ-EIMS-07 | SCR-EIMS-01, SCR-EIMS-02 | FR-EIMS-018; FR-UM-007 | BR-EIMS-07; BR-CMN-06, 14 | |
 | UJ-EIMS-08 | SCR-EIMS-01 | FR-EIMS-005; FR-UM-006 | NFR-EIMS-02 | |
-| UJ-EIMS-09 | SCR-EIMS-01, SCR-EIMS-04 | FR-EIMS-001, 002, 003, 004, 034 | BR-EIMS-10 | |
+| UJ-EIMS-09 | SCR-EIMS-01, SCR-EIMS-04 | FR-EIMS-001, 002, 003, 004, 034 | BR-EIMS-10; NFR-EIMS-01, 03 | |
 | UJ-SYS-04 | SCR-EIMS-02 | FR-EIMS-040, 041 | BR-EIMS-01; NFR-EIMS-02 | |
 
 ## 16. Open items
