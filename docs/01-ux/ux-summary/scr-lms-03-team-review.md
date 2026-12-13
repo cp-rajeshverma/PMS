@@ -8,8 +8,8 @@
 | Roles | Manager (direct reports); Admin (top-level employee only, read limited to those records, D-58) |
 | User journeys | UJ-LMS-04 |
 | Mockup | `docs/01-ux/mockups/html/scr-lms-03-team-review.html` |
-| Version / status | 1.5 / Draft – approval pending (D-221); previous 1.3 / Approved (D-219; v1.1 D-105) |
-| Revision | 0.1 |
+| Version / status | 1.5 / Approved (D-221); previous 1.3 / Approved (D-219; v1.1 D-105) |
+| Revision | 1.0 |
 | Last updated | 2026-12-13 |
 
 ## 1. Purpose

@@ -8,8 +8,8 @@
 | Roles | Manager (direct reports), Admin (top-level employee; read-only view of any employee from Employees) |
 | User journeys | UJ-EIMS-03, UJ-EIMS-09 (read-only) |
 | Mockup | `docs/01-ux/mockups/html/scr-eims-04-profile-review.html` |
-| Version / status | 1.5 / Draft – approval pending (D-221); previous 1.4 / Approved (D-220; v1.3 D-219) |
-| Revision | 0.1 |
+| Version / status | 1.5 / Approved (D-221); previous 1.4 / Approved (D-220; v1.3 D-219) |
+| Revision | 1.0 |
 | Last updated | 2026-12-13 |
 
 ## 1. Purpose

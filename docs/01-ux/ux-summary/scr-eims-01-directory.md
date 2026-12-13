@@ -8,8 +8,8 @@
 | Roles | Admin (all employees, full actions), Manager ("My Team": direct reports, read-only) |
 | User journeys | UJ-EIMS-01, 06, 07, 08, 09 |
 | Mockup | `docs/01-ux/mockups/html/scr-eims-01-directory.html` |
-| Version / status | 1.5 / Draft – approval pending (D-221); previous 1.3 / Approved (D-219; v1.1 D-105) |
-| Revision | 0.1 |
+| Version / status | 1.5 / Approved (D-221); previous 1.3 / Approved (D-219; v1.1 D-105) |
+| Revision | 1.0 |
 | Last updated | 2026-12-13 |
 
 ## 1. Purpose

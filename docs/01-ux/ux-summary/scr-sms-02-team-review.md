@@ -8,8 +8,8 @@
 | Roles | Manager (direct reports; never their own records, BR-CMN-08); Admin (top-level employee only, read limited to those records, D-58); as an exception, a salary record left without an active approver, decided with a justification (BR-SMS-14, D-214) |
 | User journeys | UJ-SMS-01, UJ-SMS-03, UJ-AMS-04 |
 | Mockup | `docs/01-ux/mockups/html/scr-sms-02-team-review.html` |
-| Version / status | 1.5 / Draft – approval pending (D-221); previous 1.3 / Approved (D-219; v1.2 D-218) |
-| Revision | 0.1 |
+| Version / status | 1.5 / Approved (D-221); previous 1.3 / Approved (D-219; v1.2 D-218) |
+| Revision | 1.0 |
 | Last updated | 2026-12-13 |
 
 ## 1. Purpose

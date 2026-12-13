@@ -8,8 +8,8 @@
 | Roles | Employee, Manager (own attendance) |
 | User journeys | UJ-AMS-01, UJ-AMS-02 |
 | Mockup | `docs/01-ux/mockups/html/scr-ams-02-entry.html` |
-| Version / status | 1.5 / Draft – approval pending (D-221); previous 1.3 / Approved (D-219; v1.1 D-105) |
-| Revision | 0.1 |
+| Version / status | 1.5 / Approved (D-221); previous 1.3 / Approved (D-219; v1.1 D-105) |
+| Revision | 1.0 |
 | Last updated | 2026-12-13 |
 
 ## 1. Purpose
