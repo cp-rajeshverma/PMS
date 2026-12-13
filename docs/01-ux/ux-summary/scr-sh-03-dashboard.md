@@ -7,8 +7,8 @@
 | Roles | Employee / Manager / Admin (different content per role) |
 | User journeys | UJ-SH-01, UJ-SH-03; entry point to UJ-EIMS-02/04, UJ-AMS-01/02, UJ-LMS-01, UJ-SMS-02 |
 | Mockup | `docs/01-ux/mockups/html/scr-sh-03-dashboard.html` |
-| Version / status | 1.1 / Approved (D-105; v1.0 D-34) |
-| Last updated | 2026-11-21 |
+| Version / status | 1.3 / Draft – approval pending (D-219); v1.1 approved (D-105) |
+| Last updated | 2026-12-13 |
 
 ## 1. Purpose
 
@@ -18,7 +18,7 @@ Shows each user, right after login, what needs their action and where they stand
 
 - **Employee:** four tiles (hours this month, earnings this month excluding voided, leave this month, profile status – with the status of an open profile change request, D-70); a "Things to do" list (rejected items to fix, including a rejected profile change request; missing attendance days up to yesterday; salary records to review; pending requests); recent activity.
 - **Manager:** same as Employee, plus a "Waiting for your approval" card with counts per module and a button to the approvals inbox.
-- **Admin:** tiles for active employees, profiles not yet approved, items waiting for Admin (all the top-level employee's items), and the last reconciliation run with its time, result, records created and voided and mismatches logged (UJ-SYS-02, D-90); recently onboarded employees; "+ Onboard employee" button.
+- **Admin:** tiles for active employees, profiles not yet approved, items waiting for Admin (all the top-level employee's items, and salary records left without an active approver – BR-SMS-14), and the last reconciliation run with its time, result, records created and voided and mismatches logged (UJ-SYS-02, D-90); recently onboarded employees; "+ Onboard employee" button.
 
 ## 3. Navigation
 
@@ -37,7 +37,7 @@ Shows each user, right after login, what needs their action and where they stand
 | Field | Type / control | Required | Validation | Data source | Editable by |
 | --- | --- | --- | --- | --- | --- |
 | Hours this month | Tile | – | – | Sum of approved Attendance hours, current month | None |
-| Earnings this month | Tile | – | Excludes Voided and Disputed | Sum of Salary.dayWageAmount (Manager Approved + Accepted) | None |
+| Earnings this month | Tile | – | Excludes Generated, Voided and Disputed (BR-SMS-09) | Sum of Salary.dayWageAmount (Manager Approved + Accepted) | None |
 | Leave this month | Tile | – | – | Approved Leave days in month; pending count | None |
 | Profile status | Badge + text | – | – | Employee.status; open profile change request status | None |
 | Things to do | List | – | – | Rejected records, missing days, salary to review, pending requests | None |
@@ -56,10 +56,10 @@ Shows each user, right after login, what needs their action and where they stand
 
 | Rule Id | Summary |
 | --- | --- |
-| D-25 | Voided salary excluded from earnings |
-| D-24 / UXQ-04 | Admin has no personal tiles |
-| UXQ-11 / D-28, D-104 | "Missing attendance" reminder for Mon–Fri days with no attendance or leave, from date of joining up to yesterday (today never missing) |
-| D-90 | Reconciliation tile shows records created and voided and mismatches |
+| BR-CMN-16 (D-25) | Voided salary excluded from earnings |
+| BR-EIMS-08 (D-24) | Admin has no personal tiles |
+| FR-CMN-004, BR-AMS-06 (D-28, D-104) | "Missing attendance" reminder for Mon–Fri days with no attendance or leave, from date of joining up to yesterday (today never missing) |
+| BR-SMS-11 (D-90) | Reconciliation tile shows records created and voided and mismatches |
 
 ## 7. Screen states
 

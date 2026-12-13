@@ -7,8 +7,8 @@
 | Roles | Employee, Manager (own attendance) |
 | User journeys | UJ-AMS-01, UJ-AMS-02 |
 | Mockup | `docs/01-ux/mockups/html/scr-ams-02-entry.html` |
-| Version / status | 1.1 / Approved (D-105; v1.0 D-34) |
-| Last updated | 2026-11-21 |
+| Version / status | 1.3 / Draft – approval pending (D-219); v1.1 approved (D-105) |
+| Last updated | 2026-12-13 |
 
 ## 1. Purpose
 
@@ -38,11 +38,11 @@ Date, From time and To time, with hours worked calculated live. A side panel lis
 
 | Field | Type / control | Required | Validation | Data source | Editable by |
 | --- | --- | --- | --- | --- | --- |
-| Date | Date picker | Y | Not future; not before date of joining (AMS-V3); unique per employee (AMS-V1); not a leave day (AMS-V4). Read-only once the record exists | Attendance.date | Owner |
-| From time | Time | Y | – | Attendance.fromTime | Owner |
-| To time | Time | Y | After From time, same day (AMS-V2) | Attendance.toTime | Owner |
-| Hours worked | Calculated, read-only | – | To − From, 2 decimals | (shown only; SMS stores Day Hour) | System |
-| Confirm over 12 hours | Checkbox, shown above 12 hours | Y when shown | Must be ticked to submit (warn, not block, D-31) | – | Owner |
+| Date | Date picker | Y | Not future; not before date of joining (VR-AMS-03); unique per employee (VR-AMS-01); not a leave day (VR-AMS-04). Read-only once the record exists | Attendance.date | Owner |
+| From time | Time | Y | 15-minute steps, 00:00–23:45 (VR-AMS-06) | Attendance.fromTime | Owner |
+| To time | Time | Y | After From time, same day (VR-AMS-02); 15-minute steps, at least 0.25 h (VR-AMS-06) | Attendance.toTime | Owner |
+| Hours worked | Calculated, read-only | – | To − From, 2 decimals (BR-AMS-01) | (shown only; SMS stores Day Hour) | System |
+| Confirm over 12 hours | Checkbox, shown above 12 hours | Y when shown | Must be ticked to submit (warn, not block; BR-AMS-03) | – | Owner |
 
 ## 5. Actions
 
@@ -57,11 +57,11 @@ Date, From time and To time, with hours worked calculated live. A side panel lis
 
 | Rule Id | Summary |
 | --- | --- |
-| AMS-V1 to V5 | One per day, same-day times, no future, no leave clash, approved profile needed |
+| VR-AMS-01 to VR-AMS-07 | One per day, same-day times, no future, no leave clash, approved profile needed, 15-minute steps, required fields |
 | BR-CMN-04, BR-CMN-05 | Rejected can be fixed; approved is locked |
-| D-77 | Draft or Rejected can be discarded (soft delete); 15-minute steps 00:00–23:45, minimum 0.25 h |
-| D-31 | Above 12 hours the employee confirms the times before submitting |
-| S4 / SMS-R1 | Approval triggers the salary record (UJ-SYS-01) |
+| BR-AMS-04, VR-AMS-06 (D-77) | Draft or Rejected can be discarded (soft delete); 15-minute steps 00:00–23:45, minimum 0.25 h |
+| BR-AMS-03 (D-31) | Above 12 hours the employee confirms the times before submitting |
+| BR-SMS-01 (D-05) | Approval triggers the salary record (UJ-SYS-01) |
 
 ## 7. Screen states
 

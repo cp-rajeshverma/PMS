@@ -7,8 +7,8 @@
 | Roles | All |
 | User journeys | UJ-SH-01, UJ-SH-02, UJ-SH-05 |
 | Mockup | `docs/01-ux/mockups/html/scr-sh-01-login.html` |
-| Version / status | 1.1 / Approved (D-105; v1.0 D-34) |
-| Last updated | 2026-11-21 |
+| Version / status | 1.3 / Draft – approval pending (D-219); v1.1 approved (D-105) |
+| Last updated | 2026-12-13 |
 
 ## 1. Purpose
 
@@ -30,8 +30,8 @@ A centred card with the PMS brand, Employee Id and Password fields, a Show/Hide 
 
 | Field | Type / control | Required | Validation | Data source (entity.attribute) | Editable by |
 | --- | --- | --- | --- | --- | --- |
-| Employee Id | Text | Y | Not empty; case-insensitive (EMP0007 = emp0007) | User name in the identity provider = Employee.employeeId; the PMS Administrator uses its fixed user name (D-97) | User |
-| Password | Password, Show/Hide toggle | Y | Not empty | Credential in the identity provider | User |
+| Employee Id | Text | Y | Not empty; case-insensitive (EMP0007 = emp0007) (VR-AUTH-03) | User name in the identity provider = Employee.employeeId; the PMS Administrator uses its fixed user name (D-97) | User |
+| Password | Password, Show/Hide toggle | Y | Not empty (VR-AUTH-03) | Credential in the identity provider | User |
 
 ## 5. Actions
 
@@ -48,10 +48,10 @@ A centred card with the PMS brand, Employee Id and Password fields, a Show/Hide 
 
 | Rule Id | Summary |
 | --- | --- |
-| C3 / D-01 | Login with Employee Id + password; roles Employee, Manager, Admin |
-| BR-C6 / EIMS-US6 | Deactivated employees cannot sign in |
-| D-07 / O6 | No self-service reset; Admin resets passwords |
-| Security, D-97 | The message never reveals whether the Employee Id exists; the inactive message only after the correct password; unknown Employee Ids are never locked |
+| BR-UM-01, BR-UM-03 (D-01) | Login with Employee Id + password; roles Employee, Manager, Admin |
+| BR-CMN-06 | Deactivated employees cannot sign in |
+| BR-AUTH-03 (D-07) | No self-service reset; Admin resets passwords |
+| BR-AUTH-01, BR-AUTH-02 (D-97) | The message never reveals whether the Employee Id exists; the inactive message only after the correct password; unknown Employee Ids are never locked |
 
 ## 7. Screen states
 

@@ -31,7 +31,7 @@ SH02_BODY = r"""
     </div>
     <button class="btn primary" style="width:100%;height:42px;justify-content:center" type="submit">Save password</button>
     <p class="small muted" style="text-align:center;margin:16px 0 0" id="backWrap"><a href="scr-sh-03-dashboard.html">Cancel and go back</a></p>
-    <p class="small muted" style="text-align:center;margin:16px 0 0">PMS POC · v1.1</p>
+    <p class="small muted" style="text-align:center;margin:16px 0 0">PMS POC · v1.3</p>
   </form>
 </div>
 """
@@ -127,7 +127,7 @@ SH03_BODY = r"""
   <div class="grid g4" style="margin-bottom:16px">
     <div class="card tile"><div class="k">Active employees</div><div class="v">19</div><div class="s">1 inactive</div></div>
     <div class="card tile"><div class="k">Profiles not yet approved</div><div class="v">3</div><div class="s">2 Draft · 1 Submitted</div></div>
-    <div class="card tile"><div class="k">Waiting for you</div><div class="v">4</div><div class="s">Top-level employee's items</div></div>
+    <div class="card tile"><div class="k">Waiting for you</div><div class="v">6</div><div class="s">Top-level employee's items; 2 without an active approver</div></div>
     <div class="card tile"><div class="k">Last reconciliation</div><div class="v" style="font-size:18px;margin-top:8px"><span class="badge b-approved">Succeeded</span></div><div class="s">Today 01:00 IST · 0 created · 1 voided · 0 mismatches</div></div>
   </div>
   <div class="grid g2">
@@ -158,7 +158,7 @@ def sh03():
 
 
 # ---------------------------------------------------------------- SCR-SH-04
-SH04_HEAD = r"""<div><h1>Approvals</h1><p class="lead">Everything waiting for your decision, across all modules (Admin: the top-level employee's items only). Your own items never appear here.</p></div>"""
+SH04_HEAD = r"""<div><h1>Approvals</h1><p class="lead">Everything waiting for your decision, across all modules (Admin: the top-level employee's items, and as an exception salary records left without an active approver). Your own items never appear here.</p></div>"""
 
 SH04_BODY = r"""
 <div class="tabs" role="tablist" id="tabs">
@@ -219,9 +219,23 @@ SH04_MODAL = r"""
     <div class="alert info" style="margin-bottom:16px">Reopening sends the attendance back to the employee as <b>Rejected</b> to correct. This salary record becomes <b>Voided</b>; a new one is generated when the corrected attendance is approved.</div>
     <div class="field">
       <label for="roText" class="req">Remarks for the employee</label>
-      <textarea class="in" id="roText">Please correct the out time and resubmit.</textarea>
+      <textarea class="in" id="roText" placeholder="Explain what needs to be corrected"></textarea>
+      <div class="err-text" id="roErr" style="display:none">Remarks are required to reopen attendance.</div>
     </div>
     <div class="actions"><button class="btn" id="roCancel">Cancel</button><button class="btn primary" id="roOk">Reopen attendance</button></div>
+  </div>
+</div>
+<div class="modal-bg" id="jsModal" role="dialog" aria-modal="true" aria-labelledby="jsTitle">
+  <div class="modal">
+    <h2 id="jsTitle">Approve salary record (exception)</h2>
+    <p id="jsWhat"></p>
+    <div class="alert warn" style="margin-bottom:16px">This record has no active approver: its manager was deactivated after it was generated. As Admin you may approve it so the process can close. Your justification is kept in the remarks and the audit trail.</div>
+    <div class="field">
+      <label for="jsText" class="req">Justification</label>
+      <textarea class="in" id="jsText" placeholder="e.g. Manager left on 13 Nov; hours match the approved attendance."></textarea>
+      <div class="err-text" id="jsErr" style="display:none">A justification is required.</div>
+    </div>
+    <div class="actions"><button class="btn" id="jsCancel">Cancel</button><button class="btn primary" id="jsOk">Approve</button></div>
   </div>
 </div>
 """
@@ -246,7 +260,9 @@ const ITEMS = {
     { id: 7, type: 'Profile', emp: 'Rahul Mehta', eid: 'EMP0002', det: 'Profile change request · address changed', sub: '15 Nov, 16:40', st: 'Submitted', open: 'scr-eims-04-profile-review.html' },
     { id: 14, type: 'Attendance', emp: 'Rahul Mehta', eid: 'EMP0002', det: 'Fri 13 Nov · 09:00–18:00 · 9.0 h', sub: '13 Nov, 18:30', st: 'Submitted', open: 'scr-ams-03-team-review.html' },
     { id: 15, type: 'Leave', emp: 'Rahul Mehta', eid: 'EMP0002', det: 'Earned · 25–27 Nov · 3 days', sub: '15 Nov, 11:20', st: 'Submitted', open: 'scr-lms-03-team-review.html' },
-    { id: 16, type: 'Salary', emp: 'Rahul Mehta', eid: 'EMP0002', det: 'Thu 12 Nov · 8.5 h × ₹ 600 = ₹ 5,100', sub: 'Generated 13 Nov, 10:02', st: 'Generated', open: 'scr-sms-02-team-review.html' }
+    { id: 16, type: 'Salary', emp: 'Rahul Mehta', eid: 'EMP0002', det: 'Thu 12 Nov · 8.5 h × ₹ 600 = ₹ 5,100', sub: 'Generated 13 Nov, 10:02', st: 'Generated', open: 'scr-sms-02-team-review.html' },
+    { id: 17, type: 'Salary', emp: 'Sunil Kapoor', eid: 'EMP0012', det: 'Mon 16 Nov · 8.0 h × ₹ 250 = ₹ 2,000', sub: 'Generated 16 Nov, 10:05 · manager Imran Sheikh (EMP0004) inactive', st: 'Generated', exc: true, open: 'scr-sms-02-team-review.html' },
+    { id: 18, type: 'Salary', emp: 'Sunil Kapoor', eid: 'EMP0012', det: 'Fri 13 Nov · 8.0 h × ₹ 250 = ₹ 2,000', sub: 'Employee remark: "My out time was 18:00, not 17:00." · manager inactive', st: 'Disputed', exc: true, open: 'scr-sms-02-team-review.html' }
   ],
   employee: []
 };
@@ -258,13 +274,14 @@ function render() {
   document.getElementById('rows').innerHTML = rows.map(i => {
     const disputed = i.st === 'Disputed';
     return '<tr data-id="' + i.id + '">' +
-      '<td>' + (disputed ? '' : '<input type="checkbox" class="sel" aria-label="Select ' + i.type + ' of ' + i.emp + '">') + '</td>' +
+      '<td>' + (disputed || i.exc ? '' : '<input type="checkbox" class="sel" aria-label="Select ' + i.type + ' of ' + i.emp + '">') + '</td>' +
       '<td><span class="chip">' + i.type.toUpperCase() + '</span></td>' +
       '<td><div style="font-weight:500;white-space:nowrap">' + i.emp + '</div><div class="small muted">' + i.eid + '</div></td>' +
-      '<td>' + i.det + '</td><td class="small ' + (disputed ? '' : 'muted') + '" style="max-width:220px">' + i.sub + '</td>' +
+      '<td>' + i.det + (i.exc ? ' <span class="badge b-warn">No active approver</span>' : '') + '</td><td class="small ' + (disputed ? '' : 'muted') + '" style="max-width:220px">' + i.sub + '</td>' +
       '<td>' + badge(i.st) + '</td><td class="act">' +
       (disputed
-        ? '<button class="btn sm" data-a="keep">Keep as is</button><button class="btn primary sm" data-a="reopen">Reopen attendance</button>'
+        ? (i.exc ? '<button class="btn sm" data-a="keep">Keep as is</button>' : '<button class="btn sm" data-a="keep">Keep as is</button><button class="btn primary sm" data-a="reopen">Reopen attendance</button>')
+        : i.exc ? '<button class="btn primary sm" data-a="justify">Approve</button><a class="btn sm" href="' + i.open + '">Open</a>'
         : i.type === 'Salary' ? '<button class="btn primary sm" data-a="approve">Approve</button><a class="btn sm" href="' + i.open + '">Open</a>'
         : '<button class="btn primary sm" data-a="approve">Approve</button><button class="btn danger sm" data-a="reject">Reject</button><a class="btn sm" href="' + i.open + '">Open</a>') +
       '</td></tr>';
@@ -288,15 +305,18 @@ document.getElementById('rows').addEventListener('click', e => {
   current = data.find(i => i.id === +b.closest('tr').dataset.id);
   if (b.dataset.a === 'approve') { remove([current.id]); toast(current.type + ' for ' + current.emp + ' approved.' + (current.type === 'Attendance' ? ' Salary record will be generated.' : '')); }
   if (b.dataset.a === 'reject') { document.getElementById('rjWhat').textContent = current.type + ' · ' + current.emp + ' · ' + current.det; document.getElementById('rjText').value = ''; document.getElementById('rjErr').style.display = 'none'; document.getElementById('rejectModal').classList.add('open'); document.getElementById('rjText').focus(); }
-  if (b.dataset.a === 'keep') { document.getElementById('kWhat').textContent = current.emp + ' · ' + current.det; document.getElementById('kText').value = ''; document.getElementById('kErr').style.display = 'none'; document.getElementById('keepModal').classList.add('open'); }
-  if (b.dataset.a === 'reopen') { document.getElementById('roWhat').textContent = current.emp + ' · ' + current.det; document.getElementById('reopenModal').classList.add('open'); }
+  if (b.dataset.a === 'justify') { document.getElementById('jsWhat').textContent = current.emp + ' · ' + current.det; document.getElementById('jsText').value = ''; document.getElementById('jsErr').style.display = 'none'; document.getElementById('jsModal').classList.add('open'); document.getElementById('jsText').focus(); }
+  if (b.dataset.a === 'keep') { document.getElementById('kWhat').textContent = current.emp + ' · ' + current.det + (current.exc ? ' · No active approver: your explanation is kept as the justification.' : ''); document.getElementById('kText').value = ''; document.getElementById('kErr').style.display = 'none'; document.getElementById('keepModal').classList.add('open'); }
+  if (b.dataset.a === 'reopen') { document.getElementById('roWhat').textContent = current.emp + ' · ' + current.det; document.getElementById('roText').value = ''; document.getElementById('roErr').style.display = 'none'; document.getElementById('reopenModal').classList.add('open'); document.getElementById('roText').focus(); }
 });
 document.getElementById('rjCancel').onclick = () => document.getElementById('rejectModal').classList.remove('open');
 document.getElementById('rjOk').onclick = () => { if (!document.getElementById('rjText').value.trim()) { document.getElementById('rjErr').style.display = 'block'; return; } document.getElementById('rejectModal').classList.remove('open'); remove([current.id]); toast(current.type + ' for ' + current.emp + ' rejected and returned to the employee.'); };
 document.getElementById('kCancel').onclick = () => document.getElementById('keepModal').classList.remove('open');
 document.getElementById('kOk').onclick = () => { if (!document.getElementById('kText').value.trim()) { document.getElementById('kErr').style.display = 'block'; return; } document.getElementById('keepModal').classList.remove('open'); remove([current.id]); toast('Dispute closed. ' + current.emp + ' can accept the record.'); };
 document.getElementById('roCancel').onclick = () => document.getElementById('reopenModal').classList.remove('open');
-document.getElementById('roOk').onclick = () => { document.getElementById('reopenModal').classList.remove('open'); remove([current.id]); toast('Attendance reopened. Salary record voided.'); };
+document.getElementById('jsCancel').onclick = () => document.getElementById('jsModal').classList.remove('open');
+document.getElementById('jsOk').onclick = () => { if (!document.getElementById('jsText').value.trim()) { document.getElementById('jsErr').style.display = 'block'; return; } document.getElementById('jsModal').classList.remove('open'); remove([current.id]); toast('Salary for ' + current.emp + ' approved as an exception. Justification recorded.'); };
+document.getElementById('roOk').onclick = () => { if (!document.getElementById('roText').value.trim()) { document.getElementById('roErr').style.display = 'block'; return; } document.getElementById('reopenModal').classList.remove('open'); remove([current.id]); toast('Attendance reopened. Salary record voided.'); };
 """
 
 
@@ -354,7 +374,7 @@ SH01_BODY = r"""
     </div>
     <button class="btn primary" id="submit" type="submit" style="width:100%;height:42px;justify-content:center;margin-top:4px">Sign in</button>
     <p class="small" style="text-align:center;color:var(--text-2);margin:18px 0 0">Forgot your password? Contact your PMS administrator.</p>
-    <p class="small muted" style="text-align:center;margin:18px 0 0">PMS POC · v1.1</p>
+    <p class="small muted" style="text-align:center;margin:18px 0 0">PMS POC · v1.3</p>
   </form>
 </div>
 """

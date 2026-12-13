@@ -7,8 +7,8 @@
 | Roles | Employee, Manager (own salary; Manager also sees a "Team" tab) |
 | User journeys | UJ-SMS-02, UJ-SMS-04 |
 | Mockup | `docs/01-ux/mockups/html/scr-sms-01-my-salary.html` |
-| Version / status | 1.1 / Approved (D-105; v1.0 D-34) |
-| Last updated | 2026-11-21 |
+| Version / status | 1.3 / Draft – approval pending (D-219); v1.1 approved (D-105) |
+| Last updated | 2026-12-13 |
 
 ## 1. Purpose
 
@@ -31,13 +31,13 @@ Tiles: earned in period (Accepted + Manager Approved), to review (count and amou
 | --- | --- | --- | --- | --- | --- |
 | Date, Attendance | Text | – | – | Salary.date; Attendance times (via attendanceId) | None |
 | Hours | Number, 2 decimals | – | – | Salary.dayHour | None |
-| Rate (₹/h) | Number | – | Copied at generation (SMS-R2) | Salary.dayWageRate | None |
-| Amount | Currency, 2 decimals | – | Hours × Rate | Salary.dayWageAmount | None |
+| Rate (₹/h) | Number | – | Copied at generation (BR-SMS-02) | Salary.dayWageRate | None |
+| Amount | Currency, 2 decimals | – | Hours × Rate, rounded half up to 2 decimals (BR-SMS-05) | Salary.dayWageAmount | None |
 | Status | Badge | – | Generated, Manager Approved, Accepted, Disputed, Voided | Salary.status | None |
 | Notes | Text | – | – | Your latest dispute remark, the manager's Keep as is explanation and the void reason, each shown as its own note (D-90) | None |
 | Accepted date | Text under the status | – | – | Salary.acceptedDate (set by the system) | None |
-| Dispute remark (dialog) | Text area | Y | Not blank, max 500 | Salary.remarks | Employee |
-| Period, Show voided | Dates, checkbox | N | From ≤ To | – | User |
+| Dispute remark (dialog) | Text area | Y | Not blank, max 500 (VR-SMS-01) | Salary.remarks | Employee |
+| Period, Show voided | Dates, checkbox | N | From ≤ To (VR-SMS-03) | – | User |
 
 ## 5. Actions
 
@@ -51,12 +51,12 @@ Tiles: earned in period (Accepted + Manager Approved), to review (count and amou
 
 | Rule Id | Summary |
 | --- | --- |
-| S3 / D-05 | Amount = hours × rate, 2 decimals, INR |
-| S5 / D-05 | Manager approves first, then employee accepts or disputes |
-| D-90 | After Keep as is the record is Manager Approved again and can be accepted or disputed again; Accepted Date and Disputed Date set by the system |
-| SMS-R2 | Rate fixed at generation |
-| SMS-R4 | No one edits hours, rate or amount |
-| D-25 | Voided: visible on demand, excluded from totals |
+| BR-SMS-05 (D-05) | Amount = hours × rate, 2 decimals, INR |
+| BR-SMS-07 (D-05) | Manager approves first, then employee accepts or disputes |
+| BR-SMS-08, BR-SMS-12 (D-90) | After Keep as is the record is Manager Approved again and can be accepted or disputed again; Accepted Date and Disputed Date set by the system |
+| BR-SMS-02 | Rate fixed at generation |
+| BR-SMS-04 | No one edits hours, rate or amount |
+| BR-SMS-10, BR-CMN-16 (D-25) | Voided: visible on demand, excluded from totals |
 
 ## 7. Screen states
 

@@ -5,10 +5,10 @@
 | Screen Id | SCR-SH-00 |
 | Module | Shell |
 | Roles | Employee / Manager / Admin |
-| User journeys | UJ-SH-03, UJ-SH-04, UJ-SH-05 (frame for all journeys) |
+| User journeys | UJ-SH-03, UJ-SH-04, UJ-SH-05, UJ-SH-06 (frame for all journeys) |
 | Mockup | `docs/01-ux/mockups/html/scr-sh-00-layout.html` |
-| Version / status | 1.1 / Approved (D-105; v1.0 D-34) |
-| Last updated | 2026-11-21 |
+| Version / status | 1.3 / Draft – approval pending (D-219); v1.1 approved (D-105) |
+| Last updated | 2026-12-13 |
 
 ## 1. Purpose
 
@@ -51,10 +51,10 @@ Gives every PMS screen one consistent frame: header, role-based menu and user me
 
 | Rule Id | Summary |
 | --- | --- |
-| Permissions matrix (BRD §4) | Menu items shown by role |
-| D-24 / UXQ-04 | Admin has no personal records, so no My Profile, Attendance, Leave or Salary items |
+| BR-UM-04 (BRD §4.2 access matrix) | Menu items shown by role |
+| BR-EIMS-08 (D-24) | Admin has no personal records, so no My Profile, Attendance, Leave or Salary items |
 | D-24 / UXQ-03 | Approvals inbox for Manager and Admin |
-| D-99 | A page outside the user's role or data scope shows a neutral no-access page |
+| BR-UM-04 (D-99) | A page outside the user's role or data scope shows a neutral no-access page |
 | D-101 | System error messages show "Reference: <flow reference>" so the user can quote it to support |
 
 **Menu by role:** Employee – Home, My Profile, Attendance, Leave, Salary. Manager – adds Approvals and My Team. Admin – Home, Approvals, Employees.

@@ -199,6 +199,7 @@ A03_HEAD = r"""<div><h1>Team attendance</h1><p class="lead">Approve your direct 
 A03_BODY = r"""
 <div class="tabs" data-roles="manager"><a href="scr-ams-01-my-attendance.html">My attendance</a><a href="#" class="on">Team</a></div>
 <div class="alert info" data-roles="admin" style="margin-bottom:12px">You see only the top-level employee's attendance, for review and decision (D-58).</div>
+<div class="alert error" id="stale" role="alert" style="display:none;margin-bottom:12px">This item was changed by someone else. Refresh to see the latest. <button class="btn sm" id="staleRefresh" style="margin-left:8px">Refresh</button></div>
 <div class="tabs" id="sub" style="border-bottom:0;margin-bottom:8px">
   <a href="#" class="on" data-t="pending">Pending<span class="count" id="cP"></span></a><a href="#" data-t="history">History</a>
 </div>
@@ -218,7 +219,7 @@ A03_MODAL = r"""
   <div class="actions"><button class="btn" id="rjNo">Cancel</button><button class="btn danger" id="rjYes">Reject</button></div></div></div>
 <div class="modal-bg" id="roModal" role="dialog" aria-modal="true" aria-labelledby="roT"><div class="modal"><h2 id="roT">Reopen attendance</h2><p id="roWhat"></p>
   <div class="alert info" style="margin-bottom:16px">The attendance goes back to the employee as <b>Rejected</b> to correct. The linked salary record becomes <b>Voided</b>; a new one is generated when the corrected attendance is approved.</div>
-  <div class="field"><label for="roText" class="req">Remarks for the employee</label><textarea class="in" id="roText">Please correct the out time and resubmit.</textarea></div>
+  <div class="field"><label for="roText" class="req">Remarks for the employee</label><textarea class="in" id="roText" placeholder="Explain what needs to be corrected"></textarea><div class="err-text" id="roErr" hidden>Remarks are required to reopen attendance.</div></div>
   <div class="actions"><button class="btn" id="roNo">Cancel</button><button class="btn primary" id="roYes">Reopen attendance</button></div></div></div>
 """
 
@@ -271,18 +272,21 @@ $('rows').addEventListener('click', e => { const b = e.target.closest('button[da
   const what = cur.emp + ' · ' + nice(cur.d) + ' · ' + cur.f + '–' + cur.t;
   if (b.dataset.a === 'ok') { decide([cur.id], 'Approved'); toast('Approved. Salary record for ' + cur.emp + ' will be generated.'); }
   if (b.dataset.a === 'rj') { $('rjWhat').textContent = what; $('rjText').value = ''; $('rjErr').hidden = true; $('rjModal').classList.add('open'); $('rjText').focus(); }
-  if (b.dataset.a === 'ro') { $('roWhat').textContent = what + ' · salary disputed: "I left at 17:00, not 18:00."'; $('roModal').classList.add('open'); } });
+  if (b.dataset.a === 'ro') { $('roWhat').textContent = what + ' · salary disputed: "I left at 17:00, not 18:00."'; $('roText').value = ''; $('roErr').hidden = true; $('roModal').classList.add('open'); $('roText').focus(); } });
 $('rjNo').onclick = () => $('rjModal').classList.remove('open');
 $('rjYes').onclick = () => { if (!$('rjText').value.trim()) { $('rjErr').hidden = false; return; } $('rjModal').classList.remove('open'); decide([cur.id], 'Rejected', $('rjText').value.trim()); toast('Rejected and returned to ' + cur.emp + '.'); };
 $('roNo').onclick = () => $('roModal').classList.remove('open');
-$('roYes').onclick = () => { $('roModal').classList.remove('open'); cur.disputed = false; decide([cur.id], 'Rejected', $('roText').value.trim()); toast('Attendance reopened. Salary record voided.'); };
+$('mockStale').onclick = () => { document.querySelectorAll('.modal-bg.open').forEach(m => m.classList.remove('open')); $('stale').style.display = ''; };
+$('staleRefresh').onclick = () => { $('stale').style.display = 'none'; render(); toast('List refreshed.'); };
+$('roYes').onclick = () => { if (!$('roText').value.trim()) { $('roErr').hidden = false; return; } $('roModal').classList.remove('open'); cur.disputed = false; decide([cur.id], 'Rejected', $('roText').value.trim()); toast('Attendance reopened. Salary record voided.'); };
 render();
 """
 
 
 def a03():
     return shell("SCR-AMS-03", "Team attendance review", "attendance", "My work / Attendance / Team", A03_HEAD, A03_BODY, A03_SCRIPT,
-                 roles=("manager", "admin"), default="manager", modal=A03_MODAL)
+                 roles=("manager", "admin"), default="manager", modal=A03_MODAL,
+                 extra_controls=' <button type="button" class="btn sm" id="mockStale">Show: changed by someone else</button>')
 
 
 PAGES = {

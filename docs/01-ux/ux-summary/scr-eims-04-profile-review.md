@@ -7,8 +7,8 @@
 | Roles | Manager (direct reports), Admin (top-level employees) |
 | User journeys | UJ-EIMS-03, UJ-EIMS-09 (read-only) |
 | Mockup | `docs/01-ux/mockups/html/scr-eims-04-profile-review.html` |
-| Version / status | 1.1 / Approved (D-105; v1.0 D-34) |
-| Last updated | 2026-11-21 |
+| Version / status | 1.3 / Draft – approval pending (D-219); v1.1 approved (D-105) |
+| Last updated | 2026-12-13 |
 
 ## 1. Purpose
 
@@ -38,7 +38,7 @@ Header with name, Employee Id, joining and submission dates, and status. Three c
 | Field | Type / control | Required | Validation | Data source | Editable by |
 | --- | --- | --- | --- | --- | --- |
 | Profile fields | Read-only table | – | – | Submitted Employee record; for a change request, the approved profile and the requested values | None |
-| Remarks (reject dialog) | Text area | Y | Not blank, max 500 | Employee.remarks | Approver |
+| Remarks (reject dialog) | Text area | Y | Not blank, max 500 (BR-CMN-03) | Employee.remarks | Approver |
 
 ## 5. Actions
 
@@ -51,10 +51,10 @@ Header with name, Employee Id, joining and submission dates, and status. Three c
 
 | Rule Id | Summary |
 | --- | --- |
-| BR-C3 | Remarks required to reject |
-| BR-C8 | A manager cannot approve their own profile |
-| O3 / D-07 | Admin approves top-level employees |
-| D-70, D-72 | Change requests show what changed against the approved profile; the profile stays Approved |
+| BR-CMN-03 | Remarks required to reject |
+| BR-CMN-08 | A manager cannot approve their own profile |
+| BR-CMN-01 (D-07) | Admin approves top-level employees |
+| BR-EIMS-03 (D-70, D-72) | Change requests show what changed against the approved profile; the profile stays Approved |
 
 ## 7. Screen states
 

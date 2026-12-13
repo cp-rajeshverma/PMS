@@ -7,7 +7,7 @@
 | Roles | Manager (direct reports; never their own records, BR-CMN-08); Admin (top-level employee only, read limited to those records, D-58); as an exception, a salary record left without an active approver, decided with a justification (BR-SMS-14, D-214) |
 | User journeys | UJ-SMS-01, UJ-SMS-03, UJ-AMS-04 |
 | Mockup | `docs/01-ux/mockups/html/scr-sms-02-team-review.html` |
-| Version / status | 1.2 / Approved (D-218; v1.1 D-105) |
+| Version / status | 1.3 / Draft – approval pending (D-219); v1.2 approved (D-218) |
 | Last updated | 2026-12-13 |
 
 ## 1. Purpose
@@ -16,7 +16,7 @@ Lets a manager approve the team's generated wages and resolve disputes, with tea
 
 ## 2. Description
 
-Under Salary, a "Team" tab with **Needs action** (every Generated and Disputed record regardless of the date range, disputes first) and **All records** sub-tabs; filters for team member, date range and "Show voided". All records and team totals default to the current month to today and include reports who became inactive, marked "Inactive" (D-90). The manager's own salary records are never listed (BR-CMN-08). Generated rows: Approve (row or selected). Disputed rows: the employee's latest dispute remark and, after an earlier Keep as is, the approver's explanation as a separate note (a record may be disputed again after Keep as is, D-90); **Keep as is** (wage was correct; explanation required) and **Reopen attendance** (wage was wrong), each with a dialog explaining the effect. There is no Reject for salary (D-07 / O2). A "Team totals in period" table shows approved hours, earned amount and open items per employee.
+Under Salary, a "Team" tab with **Needs action** (every Generated and Disputed record regardless of the date range, disputes first) and **All records** sub-tabs; filters for team member, date range and "Show voided". All records and team totals default to the current month to today and include reports who became inactive, marked "Inactive" (D-90). The manager's own salary records are never listed (BR-CMN-08). Generated rows: Approve (row or selected). Disputed rows: the employee's latest dispute remark and, after an earlier Keep as is, the approver's explanation as a separate note (a record may be disputed again after Keep as is, D-90); **Keep as is** (wage was correct; explanation required) and **Reopen attendance** (wage was wrong), each with a dialog explaining the effect. There is no Reject for salary (D-07 / O2). For the Admin, a record left without an active approver (BR-SMS-14) carries a "No active approver" flag: Approve opens a dialog that requires a justification, and a dispute offers Keep as is only (the explanation is the justification). A "Team totals in period" table shows approved hours, earned amount and open items per employee.
 
 ## 3. Navigation
 
@@ -32,15 +32,17 @@ Under Salary, a "Team" tab with **Needs action** (every Generated and Disputed r
 | --- | --- | --- | --- | --- | --- |
 | Employee, Date, Hours, Rate, Amount, Status | Text, badges | – | – | Salary + Employee | None |
 | Notes | Text | – | – | Dispute Remark (employee, latest), Resolution Explanation (Keep as is, latest) and void reason (Remarks), each as its own note | None |
-| Keep as is explanation (dialog) | Text area | Y | Not blank, max 500 | Salary.resolutionExplanation | Manager, Admin |
-| Team totals | Table | – | Accepted + Manager Approved only | Salary aggregates | None |
-| Remarks (reopen dialog) | Text area | Y | Not blank, max 500 | Attendance.remarks | Manager |
+| Keep as is explanation (dialog) | Text area | Y | Not blank, max 500 (VR-SMS-02) | Salary.resolutionExplanation | Manager, Admin |
+| Justification (exception approval dialog) | Text area | Y | Not blank, max 500 (VR-SMS-05) | Salary.remarks | Admin |
+| Team totals | Table | – | Accepted + Manager Approved only (BR-SMS-09) | Salary aggregates | None |
+| Remarks (reopen dialog) | Text area | Y | Not blank, max 500 (BR-CMN-03) | Attendance.remarks | Manager |
 
 ## 5. Actions
 
 | Action | Who | Result | Status change | Message shown |
 | --- | --- | --- | --- | --- |
 | Approve (row or selected) | Manager | Employee can review | Generated → Manager Approved | "Approved. <name> can now review it." |
+| Approve (exception record) | Admin | Dialog → justification required | Generated → Manager Approved | "Salary for <name> approved as an exception. Justification recorded." |
 | Keep as is (disputed) | Manager | Dialog → explanation required; employee asked to accept again | Disputed → Manager Approved | "Dispute closed. <name> can accept the record." |
 | Reopen attendance (disputed) | Manager | `AttendanceReopened` → attendance back to employee | Attendance Approved → Rejected; Salary Disputed → Voided | "Attendance reopened. Salary record voided." |
 
@@ -48,13 +50,13 @@ Under Salary, a "Team" tab with **Needs action** (every Generated and Disputed r
 
 | Rule Id | Summary |
 | --- | --- |
-| S4, S5 / D-05 | Generated on attendance approval; manager approves |
-| D-07 / O1, O2 | Disputes resolved by reopening attendance; no salary reject |
-| D-25 | Voided records hidden by default, excluded from totals |
+| BR-SMS-01, BR-SMS-07 (D-05) | Generated on attendance approval; manager approves |
+| BR-SMS-06, BR-SMS-08, BR-CMN-15 (D-07) | Disputes resolved by reopening attendance; no salary reject |
+| BR-SMS-10, BR-CMN-16 (D-25) | Voided records hidden by default, excluded from totals |
 | BR-CMN-08 | Manager's own salary is approved by their manager and never listed here |
-| D-90 | Separate dispute remark and explanation; dispute again after Keep as is; All records default current month incl. inactive reports; Needs action not filtered by date |
-| D-58, D-63 | Admin decides only the top-level employee's records |
-| BR-SMS-14, D-214 | Exception: the Admin decides a salary record left without an active approver (its manager inactive), with a justification in the remarks; flagged in the list |
+| BR-SMS-12, BR-SMS-13 (D-90) | Separate dispute remark and explanation; dispute again after Keep as is; All records default current month incl. inactive reports; Needs action not filtered by date |
+| BR-CMN-01 (D-58, D-63) | Admin decides the top-level employee's records (and the BR-SMS-14 exception below) |
+| BR-SMS-14, D-214 | Exception: the Admin decides a salary record left without an active approver (its manager inactive), with a justification in the remarks (VR-SMS-05); flagged in the list |
 
 ## 7. Screen states
 
@@ -62,8 +64,9 @@ Under Salary, a "Team" tab with **Needs action** (every Generated and Disputed r
 | --- | --- |
 | Empty | "Nothing needs action — All generated records are approved and there are no open disputes." |
 | Loading | Table skeleton |
-| Validation error | Remarks required in reopen dialog |
+| Validation error | "Remarks are required to reopen attendance." / "An explanation is required." / "A justification is required." |
 | System error | Alert; failed bulk items stay selected |
+| Item changed meanwhile | "This item was changed by someone else. Refresh to see the latest." with Refresh; an open dialog closes (e.g. the employee accepted the record, or the nightly check voided it) |
 | Dispute where attendance was right | Keep as is (D-33) |
 
 ## 8. Accessibility

@@ -7,8 +7,8 @@
 | Roles | Manager (direct reports); Admin (top-level employee only, read limited to those records, D-58) |
 | User journeys | UJ-AMS-03, UJ-AMS-04, UJ-SMS-03 |
 | Mockup | `docs/01-ux/mockups/html/scr-ams-03-team-review.html` |
-| Version / status | 1.1 / Approved (D-105; v1.0 D-34) |
-| Last updated | 2026-11-21 |
+| Version / status | 1.3 / Draft – approval pending (D-219); v1.1 approved (D-105) |
+| Last updated | 2026-12-13 |
 
 ## 1. Purpose
 
@@ -34,7 +34,7 @@ Under Attendance, a "Team" tab with two sub-tabs: **Pending** (count) and **Hist
 | Submitted / Decision | Text | – | – | updatedDate; approverId, approvedDate, remarks | None |
 | Status + Salary disputed badge | Badges | – | – | Attendance.status; Salary.status (SMS) | None |
 | Filters | Dropdown, dates | N | From ≤ To | – | Manager |
-| Remarks (dialogs) | Text area | Y | Not blank, max 500 | Attendance.remarks | Manager |
+| Remarks (dialogs) | Text area | Y | Not blank, max 500 (BR-CMN-03) | Attendance.remarks | Manager |
 
 ## 5. Actions
 
@@ -48,12 +48,12 @@ Under Attendance, a "Team" tab with two sub-tabs: **Pending** (count) and **Hist
 
 | Rule Id | Summary |
 | --- | --- |
-| BR-C3, BR-C8 | Remarks required; no self-approval |
-| D-07 / O1, D-25 | Reopen only for a disputed salary; voids the salary record |
+| BR-CMN-03, BR-CMN-08 | Remarks required; no self-approval |
+| BR-CMN-15, BR-SMS-08 (D-07, D-25) | Reopen only for a disputed salary; voids the salary record |
 | D-16 | Approve / reopen publish events consumed by SMS |
-| D-24 / UXQ-01 | Multi-select approve; reject one at a time |
-| D-31, D-77 | "Over 12 h" flag for approvers; History default current month incl. inactive reports |
-| D-58, D-63 | Admin decides only the top-level employee's attendance |
+| BR-CMN-12 (D-24) | Multi-select approve; reject one at a time |
+| BR-AMS-03 (D-31, D-77) | "Over 12 h" flag for approvers; History default current month incl. inactive reports |
+| BR-CMN-01 (D-58, D-63) | Admin decides only the top-level employee's attendance |
 
 ## 7. Screen states
 
@@ -61,8 +61,9 @@ Under Attendance, a "Team" tab with two sub-tabs: **Pending** (count) and **Hist
 | --- | --- |
 | Empty | "Nothing pending — All attendance in this range has been decided." |
 | Loading | Table skeleton |
-| Validation error | "Remarks are required to reject." |
+| Validation error | "Remarks are required to reject." / "Remarks are required to reopen attendance." |
 | System error | Alert; failed bulk items stay selected with per-row error |
+| Item changed meanwhile | "This item was changed by someone else. Refresh to see the latest." with Refresh; an open dialog closes (e.g. the item moved to a new manager after a manager change, D-104) |
 | Rejected rows in History | Action column shows "With employee" |
 
 ## 8. Accessibility

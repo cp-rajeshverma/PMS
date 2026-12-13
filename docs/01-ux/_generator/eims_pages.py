@@ -104,7 +104,7 @@ E02_BODY = r"""
 <form class="card" id="form" novalidate>
   <div class="section-title">Identity</div>
   <div class="form-grid">
-    <div class="field"><label>Employee Id</label><input class="in" id="eid" value="Generated on save" readonly></div>
+    <div class="field"><label for="eid">Employee Id</label><input class="in" id="eid" value="Generated on save" readonly></div>
   </div>
   <div class="section-title">Name</div>
   <div class="form-grid">

@@ -7,8 +7,8 @@
 | Roles | Employee, Manager (own attendance; Manager also sees a "Team" tab) |
 | User journeys | UJ-AMS-01, UJ-AMS-02 |
 | Mockup | `docs/01-ux/mockups/html/scr-ams-01-my-attendance.html` |
-| Version / status | 1.1 / Approved (D-105; v1.0 D-34) |
-| Last updated | 2026-11-21 |
+| Version / status | 1.3 / Draft – approval pending (D-219); v1.1 approved (D-105) |
+| Last updated | 2026-12-13 |
 
 ## 1. Purpose
 
@@ -48,11 +48,11 @@ Four tiles: approved hours (and days), waiting for approval, needs your action (
 
 | Rule Id | Summary |
 | --- | --- |
-| A1 / AMS-V1 | One entry per day |
-| A3 / AMS-V4 | Leave days cannot hold attendance (no entry possible from a leave cell) |
-| D-08 | Weekends allowed; not flagged as missing |
-| D-28 / UXQ-11, D-104 | Missing-weekday reminder, days up to yesterday |
-| D-77 | Draft or Rejected entry on a leave day is flagged and can only be discarded |
+| VR-AMS-01 (D-03) | One entry per day |
+| VR-AMS-04, BR-CMN-10 (D-03) | Leave days cannot hold attendance (no entry possible from a leave cell) |
+| BR-AMS-06 (D-08) | Weekends allowed; not flagged as missing |
+| FR-CMN-004 (D-28, D-104) | Missing-weekday reminder, days up to yesterday |
+| BR-AMS-04 (D-77) | Draft or Rejected entry on a leave day is flagged and can only be discarded |
 
 ## 7. Screen states
 
@@ -62,7 +62,7 @@ Four tiles: approved hours (and days), waiting for approval, needs your action (
 | Loading | Calendar skeleton |
 | Validation error | n/a |
 | System error | Alert with Retry; leave data failing alone shows "Leave days unavailable" note, attendance still shown |
-| Profile not approved | Banner: "Your profile must be approved before you can enter attendance." "+ Enter attendance" disabled (AMS-V5) |
+| Profile not approved | Banner: "Your profile must be approved before you can enter attendance." "+ Enter attendance" disabled (VR-AMS-05) |
 
 ## 8. Accessibility
 

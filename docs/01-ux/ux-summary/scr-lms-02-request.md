@@ -7,8 +7,8 @@
 | Roles | Employee, Manager (own leave) |
 | User journeys | UJ-LMS-01, UJ-LMS-03 |
 | Mockup | `docs/01-ux/mockups/html/scr-lms-02-request.html` |
-| Version / status | 1.1 / Approved (D-105; v1.0 D-34) |
-| Last updated | 2026-11-21 |
+| Version / status | 1.3 / Draft – approval pending (D-219); v1.1 approved (D-105) |
+| Last updated | 2026-12-13 |
 
 ## 1. Purpose
 
@@ -30,11 +30,11 @@ Leave type as three option buttons (Casual, Sick, Earned), From and To dates, an
 
 | Field | Type / control | Required | Validation | Data source | Editable by |
 | --- | --- | --- | --- | --- | --- |
-| Leave type | Option buttons | Y | Casual / Sick / Earned (LMS-V5) | Leave.leaveType | Owner |
-| From date | Date | Y | Not before date of joining (LMS-V2); past allowed (D-07 / O5) | Leave.fromDate | Owner |
-| To date | Date | Y | ≥ From date (LMS-V1); defaults to From date | Leave.toDate | Owner |
-| Leave days | Calculated | – | Calendar days inclusive | – | System |
-| Request date | Hidden | – | Set to today on submit (L1) | Leave.date | System |
+| Leave type | Option buttons | Y | Casual / Sick / Earned (VR-LMS-05) | Leave.leaveType | Owner |
+| From date | Date | Y | Not before date of joining; past allowed (VR-LMS-02) | Leave.fromDate | Owner |
+| To date | Date | Y | ≥ From date (VR-LMS-01); defaults to From date | Leave.toDate | Owner |
+| Leave days | Calculated | – | Calendar days inclusive (BR-LMS-01) | – | System |
+| Request Date, Submitted Date | Hidden | – | Request Date set on the first submission and kept on resubmission; Submitted Date set on every submission (BR-LMS-07) | Leave.requestDate, Leave.submittedDate | System |
 
 ## 5. Actions
 
@@ -47,8 +47,8 @@ Leave type as three option buttons (Casual, Sick, Earned), From and To dates, an
 
 | Rule Id | Summary |
 | --- | --- |
-| LMS-V1 to V6 | Range valid, not before joining, no overlap with own submitted/approved leave, no day with submitted/approved attendance, valid type, approved profile |
-| BR-C4 | Rejected request can be corrected and resubmitted |
+| VR-LMS-01 to VR-LMS-07 | Range valid, not before joining, no overlap with own submitted/approved leave, no day with submitted/approved attendance, valid type, approved profile, required fields |
+| BR-CMN-04, BR-LMS-05 | Rejected request can be corrected and resubmitted |
 
 ## 7. Screen states
 

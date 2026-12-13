@@ -7,8 +7,8 @@
 | Roles | Admin |
 | User journeys | UJ-EIMS-01, UJ-EIMS-06, UJ-EIMS-07, UJ-SYS-04 |
 | Mockup | `docs/01-ux/mockups/html/scr-eims-02-admin-form.html` |
-| Version / status | 1.1 / Approved (D-105; v1.0 D-34) |
-| Last updated | 2026-11-21 |
+| Version / status | 1.3 / Draft – approval pending (D-219); v1.1 approved (D-105) |
+| Last updated | 2026-12-13 |
 
 ## 1. Purpose
 
@@ -31,13 +31,13 @@ Lets Admin onboard a new employee with the minimum details needed to sign in, an
 
 | Field | Type / control | Required | Validation | Data source | Editable by |
 | --- | --- | --- | --- | --- | --- |
-| Employee Id | Read-only | – | System-generated, unique (EMP0001…) | Employee.employeeId | System |
-| First / Middle / Last name | Text | First, Last | Max 50 characters | Employee name fields | Admin on create; employee after |
-| Email | Email | Y | Valid format; unique (EIMS-V2) | Employee.email | Admin on create; employee after |
-| Date of joining | Date | Y | Not after today (EIMS-V4) | Employee.dateOfJoining | Admin |
-| Role | Dropdown: Employee, Manager | Y | – | role held in the identity provider (not an Employee column) – see UXQ-12 | Admin |
+| Employee Id | Read-only | – | System-generated, unique (EMP0001…) (BR-EIMS-01) | Employee.employeeId | System |
+| First / Middle / Last name | Text | First, Last | Max 50 characters (VR-EIMS-07) | Employee name fields | Admin on create; employee after |
+| Email | Email | Y | Valid format, at most 254 characters; unique (VR-EIMS-02) | Employee.email | Admin on create; employee after |
+| Date of joining | Date | Y | Not after today (VR-EIMS-04) | Employee.dateOfJoining | Admin |
+| Role | Dropdown: Employee, Manager | Y | Manager → Employee not while the manager has active direct reports (BR-EIMS-06) | role held in the identity provider (not an Employee column) – see UXQ-12 | Admin |
 | Manager | Dropdown of active managers, or "None – top-level" | Y | Active Manager; not self; no reporting loop (VR-EIMS-05); "None – top-level" only if no other active employee is top-level (D-104) | Employee.managerId | Admin |
-| Hourly wage rate (₹) | Decimal | Y | > 0, max 2 decimals (EIMS-V6) | Employee.hourlyWageRate | Admin |
+| Hourly wage rate (₹) | Decimal | Y | > 0, max 2 decimals (VR-EIMS-06) | Employee.hourlyWageRate | Admin |
 
 ## 5. Actions
 
@@ -52,11 +52,11 @@ Lets Admin onboard a new employee with the minimum details needed to sign in, an
 
 | Rule Id | Summary |
 | --- | --- |
-| E1 / D-02 | Admin creates with basic details; system generates Employee Id and temporary password |
-| C1, S1 / D-01, D-05 | Manager Id and hourly rate set by Admin |
-| SMS-R2 | Rate change applies only to salary records generated afterwards |
-| BR-C6 / EIMS-US6 | Deactivate is a soft delete; history kept |
-| O3 / D-07, D-104 | "None – top-level" means Admin approves this employee's records; there is exactly one top-level employee |
+| BR-EIMS-01, BR-UM-01 (D-02) | Admin creates with basic details; system generates Employee Id and temporary password |
+| BR-CMN-01, BR-CMN-13 (D-01, D-05) | Manager Id and hourly rate set by Admin |
+| BR-SMS-02, BR-CMN-13 | Rate change applies only to salary records generated afterwards |
+| BR-CMN-06 | Deactivate is a soft delete; history kept |
+| BR-CMN-01 (D-07, D-104) | "None – top-level" means Admin approves this employee's records; there is exactly one top-level employee |
 | D-104 | After a manager change, items already waiting move to the new manager |
 
 ## 7. Screen states

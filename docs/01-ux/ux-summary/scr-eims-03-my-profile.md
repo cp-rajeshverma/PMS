@@ -7,8 +7,8 @@
 | Roles | Employee, Manager (own profile) |
 | User journeys | UJ-EIMS-02, UJ-EIMS-04, UJ-EIMS-05 |
 | Mockup | `docs/01-ux/mockups/html/scr-eims-03-my-profile.html` |
-| Version / status | 1.1 / Approved (D-105; v1.0 D-34) |
-| Last updated | 2026-11-21 |
+| Version / status | 1.3 / Draft – approval pending (D-219); v1.1 approved (D-105) |
+| Last updated | 2026-12-13 |
 
 ## 1. Purpose
 
@@ -46,17 +46,17 @@ Profile change request (approved profile only; one open request per employee, D-
 
 | Field | Type / control | Required | Validation | Data source | Editable by |
 | --- | --- | --- | --- | --- | --- |
-| First / Middle / Last name | Text | First, Last | Max 50 | Employee name fields | Employee |
-| Father's / Mother's name | Text | Y | Max 100 | Employee.fatherName / motherName | Employee |
-| Date of birth | Date | Y | Age ≥ 18 on date of joining (EIMS-V1) | Employee.dateOfBirth | Employee |
-| Place of birth | Text | Y | Max 100 | Employee.placeOfBirth | Employee |
-| Country of birth | Dropdown | Y | From country list | Employee.countryOfBirth | Employee |
-| Last employer | Text | N | Max 100 | Employee.lastEmployer | Employee |
-| Address line 1 / 2, City, State | Text | All but line 2 | Max 100 | Employee address fields | Employee |
-| Country | Dropdown | Y | – | Employee.country | Employee |
-| Zip / PIN code | Text | Y | 6 digits when country is India | Employee.zip | Employee |
-| Email | Email | Y | Valid; unique (EIMS-V2) | Employee.email | Employee |
-| Mobile number | Text | Y | Exactly 10 digits (EIMS-V3) | Employee.mobile | Employee |
+| First / Middle / Last name | Text | First, Last | Max 50 (VR-EIMS-07) | Employee name fields | Employee |
+| Father's / Mother's name | Text | Y | Max 100 (VR-EIMS-07) | Employee.fatherName / motherName | Employee |
+| Date of birth | Date | Y | Age ≥ 18 on date of joining (VR-EIMS-01) | Employee.dateOfBirth | Employee |
+| Place of birth | Text | Y | Max 100 (VR-EIMS-07) | Employee.placeOfBirth | Employee |
+| Country of birth | Dropdown | Y | From country list (VR-EIMS-09) | Employee.countryOfBirth | Employee |
+| Last employer | Text | N | Max 100 (VR-EIMS-07) | Employee.lastEmployer | Employee |
+| Address line 1 / 2, City, State | Text | All but line 2 | Max 100 (VR-EIMS-07) | Employee address fields | Employee |
+| Country | Dropdown | Y | From country list (VR-EIMS-09) | Employee.country | Employee |
+| Zip / PIN code | Text | Y | Exactly 6 digits when the country is India; otherwise 3 to 10 letters, digits, spaces or hyphens (VR-EIMS-08) | Employee.zip | Employee |
+| Email | Email | Y | Valid, at most 254 characters; unique (VR-EIMS-02) | Employee.email | Employee |
+| Mobile number | Text | Y | Exactly 10 digits (VR-EIMS-03) | Employee.mobile | Employee |
 | Employee Id, Manager, Date of joining, Hourly rate | Read-only | – | – | Employee | Admin only |
 
 ## 5. Actions
@@ -74,10 +74,10 @@ Profile change request (approved profile only; one open request per employee, D-
 
 | Rule Id | Summary |
 | --- | --- |
-| D-70, D-72, BR-CMN-05, BR-CMN-11 | An approved profile changes only through a profile change request; it stays Approved meanwhile (replaces D-02 E2) |
+| BR-EIMS-03, BR-CMN-05, BR-CMN-11 (D-70, D-72) | An approved profile changes only through a profile change request; it stays Approved meanwhile (replaces D-02 E2) |
 | BR-CMN-04 | Rejected profile or request can be fixed and resubmitted |
-| AMS-V5, LMS-V6 | Attendance and leave need an approved profile |
-| EIMS-V1 to V4 | Field validations |
+| BR-CMN-09 | Attendance and leave need an approved profile |
+| VR-EIMS-01 to VR-EIMS-03, VR-EIMS-07 to VR-EIMS-10 | Field validations and the fields required to submit |
 
 ## 7. Screen states
 

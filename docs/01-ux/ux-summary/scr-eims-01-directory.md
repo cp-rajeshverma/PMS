@@ -7,8 +7,8 @@
 | Roles | Admin (all employees, full actions), Manager ("My Team": direct reports, read-only) |
 | User journeys | UJ-EIMS-01, 06, 07, 08, 09 |
 | Mockup | `docs/01-ux/mockups/html/scr-eims-01-directory.html` |
-| Version / status | 1.1 / Approved (D-105; v1.0 D-34) |
-| Last updated | 2026-11-21 |
+| Version / status | 1.3 / Draft – approval pending (D-219); v1.1 approved (D-105) |
+| Last updated | 2026-12-13 |
 
 ## 1. Purpose
 
@@ -36,7 +36,7 @@ Search box (name, Employee Id, email), profile-status filter and a "Show inactiv
 | Email | Text | – | – | Employee.email | None |
 | Manager | Text | – | Admin only | Employee.managerId → name | None |
 | Joined | Date | – | – | Employee.dateOfJoining | None |
-| Rate (₹/h) | Number | – | Admin only | Employee.hourlyWageRate | None |
+| Rate (₹/h) | Number | – | Admin only (BR-EIMS-10) | Employee.hourlyWageRate | None |
 | Profile | Badge | – | – | Employee.status | None |
 | Search, status filter, show inactive | Inputs | N | – | – | User |
 
@@ -53,10 +53,10 @@ Search box (name, Employee Id, email), profile-status filter and a "Show inactiv
 
 | Rule Id | Summary |
 | --- | --- |
-| Permissions matrix (BRD §4) | Admin views all; Manager views own team |
-| D-07 / O6 | Admin resets passwords; no self-service reset |
-| BR-C6 | Inactive employees hidden by default, never deleted |
-| D-24 / UXQ-04 | Admin is a system account, not listed as an employee |
+| BR-UM-04 (BRD §4.2 access matrix) | Admin views all; Manager views own team |
+| BR-AUTH-03, BR-AUTH-04 (D-07, D-97) | Admin resets passwords; no self-service reset |
+| BR-CMN-06 | Inactive employees hidden by default, never deleted |
+| BR-EIMS-08 (D-24) | Admin is a system account, not listed as an employee |
 
 ## 7. Screen states
 

@@ -2,13 +2,13 @@
 
 | Field | Value |
 | --- | --- |
-| Version | 1.1 |
-| Status | Approved v1.1 (D-105) – BRD open items OI-01, OI-06 to OI-11 applied; v1.0 approved (D-34) |
+| Version | 1.3 |
+| Status | Draft v1.3 – approval pending (D-219): Administrator exception of D-214 shown in the journeys and mockups, journey UJ-SH-06 added, rule references aligned with the BRD baseline v1.1; v1.1 approved (D-105) – BRD open items OI-01, OI-06 to OI-11 applied; v1.0 approved (D-34) |
 | Owner | Rajesh Verma (product owner) |
-| Inputs | BRD v1.0 baseline, decisions D-01 to D-32; v1.1: BRD set (PMS-BRD v1.0 rev 0.15) and decisions D-58 to D-104 |
-| Last updated | 2026-11-21 |
+| Inputs | BRD v1.0 baseline, decisions D-01 to D-32; v1.1: BRD set (PMS-BRD v1.0 rev 0.15) and decisions D-58 to D-104; v1.3: BRD baseline v1.1 (D-217) and decisions D-214, D-218 |
+| Last updated | 2026-12-13 |
 
-PMS has **30 user journeys** (26 user-facing, 4 backend jobs) across **17 screens**. Every screen sits inside one shell app (ADR-001).
+PMS has **31 user journeys** (27 user-facing, 4 backend jobs) across **17 screens**. Every screen sits inside one shell app (ADR-001).
 
 ## Journeys
 
@@ -21,6 +21,7 @@ PMS has **30 user journeys** (26 user-facing, 4 backend jobs) across **17 screen
 | UJ-SH-03 | See my tasks and status at a glance | All roles | After login / Home | SCR-SH-03 | Knows what needs action |
 | UJ-SH-04 | Work through pending approvals | Manager, Admin | Pending count on dashboard | SCR-SH-04 → module review screen | All pending items decided |
 | UJ-SH-05 | Log out | All roles | User menu | Any → SCR-SH-01 | Session ended |
+| UJ-SH-06 | Change my password | All roles | User menu → Change password | SCR-SH-00 → SCR-SH-02 → SCR-SH-03 | Own password changed; the user's other sessions end (D-100) |
 
 ### EIMS – Employee Information
 
@@ -58,9 +59,9 @@ PMS has **30 user journeys** (26 user-facing, 4 backend jobs) across **17 screen
 
 | Journey Id | Journey name | Actor | Trigger | Screens (in order) | Outcome |
 | --- | --- | --- | --- | --- | --- |
-| UJ-SMS-01 | Approve generated salary records | Manager (Admin for top-level) | Pending approval | SCR-SH-04 → SCR-SMS-02 | Manager Approved |
+| UJ-SMS-01 | Approve generated salary records | Manager (Admin for top-level; Admin also decides, with a justification, a salary record left without an active approver (BR-SMS-14, D-214)) | Pending approval | SCR-SH-04 → SCR-SMS-02 | Manager Approved |
 | UJ-SMS-02 | Accept or dispute my salary | Employee | Records awaiting review | SCR-SH-03 → SCR-SMS-01 | Accepted, or Disputed with remark |
-| UJ-SMS-03 | Resolve a dispute | Manager (Admin for top-level) | Disputed record | SCR-SMS-02 or SCR-SH-04 | Either kept as is (back to Manager Approved, D-33) or attendance reopened for correction (UJ-AMS-04) |
+| UJ-SMS-03 | Resolve a dispute | Manager (Admin for top-level; Admin also decides, with a justification, a salary record left without an active approver (BR-SMS-14, D-214); for such a record only Keep as is) | Disputed record | SCR-SMS-02 or SCR-SH-04 | Either kept as is (back to Manager Approved, D-33) or attendance reopened for correction (UJ-AMS-04) |
 | UJ-SMS-04 | See my earnings for a period | Employee | Menu | SCR-SMS-01 | Total wages for date range shown |
 
 ### Backend jobs (no screens)
@@ -79,7 +80,7 @@ PMS has **30 user journeys** (26 user-facing, 4 backend jobs) across **17 screen
 | SCR-SH-01 | Login | Shell | All | `mockups/html/scr-sh-01-login.html` | `ux-summary/scr-sh-01-login.md` |
 | SCR-SH-02 | Set password | Shell | All | `mockups/html/scr-sh-02-set-password.html` | `ux-summary/scr-sh-02-set-password.md` |
 | SCR-SH-03 | Dashboard (my tasks and status) | Shell | All | `mockups/html/scr-sh-03-dashboard.html` | `ux-summary/scr-sh-03-dashboard.md` |
-| SCR-SH-04 | Approvals inbox (all modules) | Shell | Manager, Admin | `mockups/html/scr-sh-04-approvals.html` | `ux-summary/scr-sh-04-approvals.md` |
+| SCR-SH-04 | Approvals inbox (all modules) | Shell | Manager, Admin (top-level employee; salary records left without an active approver, BR-SMS-14) | `mockups/html/scr-sh-04-approvals.html` | `ux-summary/scr-sh-04-approvals.md` |
 | SCR-EIMS-01 | Employee directory | EIMS | Manager (team), Admin (all) | `mockups/html/scr-eims-01-directory.html` | `ux-summary/scr-eims-01-directory.md` |
 | SCR-EIMS-02 | Employee admin form (create / edit / deactivate) | EIMS | Admin | `mockups/html/scr-eims-02-admin-form.html` | `ux-summary/scr-eims-02-admin-form.md` |
 | SCR-EIMS-03 | My profile | EIMS | All | `mockups/html/scr-eims-03-my-profile.html` | `ux-summary/scr-eims-03-my-profile.md` |
@@ -91,7 +92,7 @@ PMS has **30 user journeys** (26 user-facing, 4 backend jobs) across **17 screen
 | SCR-LMS-02 | Leave request | LMS | All | `mockups/html/scr-lms-02-request.html` | `ux-summary/scr-lms-02-request.md` |
 | SCR-LMS-03 | Team leave review | LMS | Manager; Admin (top-level employee) | `mockups/html/scr-lms-03-team-review.html` | `ux-summary/scr-lms-03-team-review.md` |
 | SCR-SMS-01 | My salary | SMS | All | `mockups/html/scr-sms-01-my-salary.html` | `ux-summary/scr-sms-01-my-salary.md` |
-| SCR-SMS-02 | Team salary review | SMS | Manager; Admin (top-level employee) | `mockups/html/scr-sms-02-team-review.html` | `ux-summary/scr-sms-02-team-review.md` |
+| SCR-SMS-02 | Team salary review | SMS | Manager; Admin (top-level employee; records left without an active approver, BR-SMS-14) | `mockups/html/scr-sms-02-team-review.html` | `ux-summary/scr-sms-02-team-review.md` |
 | SCR-SH-00 | Shell layout (header, menu, user menu) | Shell | All | `mockups/html/scr-sh-00-layout.html` | `ux-summary/scr-sh-00-layout.md` |
 
 ## Status lists (from the mockups)
@@ -137,4 +138,5 @@ Shell menu by role (all screens open inside the shell layout, SCR-SH-00):
 | --- | --- | --- | --- |
 | Product owner | Rajesh Verma | 16 Nov 2026 | Approved (D-34) |
 | Product owner | Rajesh Verma | 21 Nov 2026 | Approved v1.1 (D-105) |
+| Product owner | Rajesh Verma | | v1.3 pending (D-219) |
 | Business stakeholder | | | |

@@ -7,8 +7,8 @@
 | Roles | Employee, Manager (own leave; Manager also sees a "Team" tab) |
 | User journeys | UJ-LMS-01, UJ-LMS-02, UJ-LMS-03 |
 | Mockup | `docs/01-ux/mockups/html/scr-lms-01-my-leave.html` |
-| Version / status | 1.1 / Approved (D-105; v1.0 D-34) |
-| Last updated | 2026-11-21 |
+| Version / status | 1.3 / Draft – approval pending (D-219); v1.1 approved (D-105) |
+| Last updated | 2026-12-13 |
 
 ## 1. Purpose
 
@@ -31,9 +31,9 @@ Tiles: approved days this year by type (Casual, Sick, Earned) and pending reques
 
 | Field | Type / control | Required | Validation | Data source | Editable by |
 | --- | --- | --- | --- | --- | --- |
-| Tiles | Numbers | – | Approved only, current calendar year | Leave aggregates | None |
-| Dates, Type, Days | Text | – | Days = To − From + 1 | Leave.fromDate, toDate, leaveType | None |
-| Requested | Date | – | – | Leave.requestDate: date of the first submission, unchanged on resubmission (L1, D-84) | None |
+| Tiles | Numbers | – | Approved only, current calendar year (BR-LMS-08) | Leave aggregates | None |
+| Dates, Type, Days | Text | – | Days = To − From + 1 (BR-LMS-01) | Leave.fromDate, toDate, leaveType | None |
+| Requested | Date | – | – | Leave.requestDate (Request Date): date of the first submission, unchanged on resubmission (BR-LMS-07) | None |
 | Status, Manager remarks | Badge, text | – | – | Leave.status, remarks | None |
 
 ## 5. Actions
@@ -48,9 +48,9 @@ Tiles: approved days this year by type (Casual, Sick, Earned) and pending reques
 
 | Rule Id | Summary |
 | --- | --- |
-| L2, L3 / D-04 | Three full-day types; no balances |
-| O4 / D-07 | Cancel only while Submitted |
-| D-08 | Calendar days, weekends counted (see UXQ-19) |
+| BR-LMS-02, BR-LMS-03 (D-04) | Three full-day types; no balances |
+| BR-LMS-04 (D-07, D-32) | Cancel only while Submitted |
+| BR-LMS-01 (D-08, D-32) | Calendar days, weekends counted (see UXQ-19) |
 
 ## 7. Screen states
 
@@ -60,7 +60,7 @@ Tiles: approved days this year by type (Casual, Sick, Earned) and pending reques
 | Loading | Table skeleton |
 | Validation error | n/a |
 | System error | Alert with Retry |
-| Profile not approved | Banner; "+ Request leave" disabled (LMS-V6) |
+| Profile not approved | Banner; "+ Request leave" disabled (VR-LMS-06) |
 
 ## 8. Accessibility
 

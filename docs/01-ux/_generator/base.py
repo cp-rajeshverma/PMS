@@ -3,9 +3,9 @@
 CSS = r"""
   :root {
     --bg: #f5f7fa; --surface: #ffffff; --border: #dde3ea; --border-strong: #c3ccd7;
-    --text: #1f2933; --text-2: #52606d; --text-3: #7b8794;
+    --text: #1f2933; --text-2: #52606d; --text-3: #616d7a;
     --primary: #1f5fae; --primary-hover: #184d8e; --primary-tint: #e8f0fa;
-    --success: #1e7b4f; --success-tint: #e3f4ea; --warning: #a35f00; --warning-tint: #fdf1dc;
+    --success: #1e7b4f; --success-tint: #e3f4ea; --warning: #9a5900; --warning-tint: #fdf1dc;
     --danger: #b42318; --danger-tint: #fdeceb; --muted-tint: #eef1f4;
     --radius: 8px; --shadow: 0 1px 2px rgba(16,24,40,.06);
     --font: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
@@ -166,7 +166,7 @@ JS = r"""/* PMS mockup shared behaviour: role switcher, user menu, toast. Mockup
 const USERS = {
   employee: { name: 'Anita Sharma', initials: 'AS', meta: 'Employee · EMP0007', pending: 0 },
   manager:  { name: 'Rahul Mehta',  initials: 'RM', meta: 'Manager · EMP0002', pending: 9 },
-  admin:    { name: 'PMS Administrator', initials: 'PA', meta: 'Administrator',   pending: 4 }
+  admin:    { name: 'PMS Administrator', initials: 'PA', meta: 'Administrator',   pending: 6 }
 };
 let ROLE = 'employee';
 function applyRole(role) {
@@ -212,7 +212,7 @@ def mock_bar(screen_id, title, roles=("employee", "manager", "admin"), default="
         for r in roles)
     view = f"View as: {radios}" if roles else ""
     return (f'<div class="mock-bar" role="region" aria-label="Mockup controls"><strong>Mockup controls</strong>'
-            f'{view}{extra}<span class="mock-id">{screen_id} · {title} · v1.1</span></div>')
+            f'{view}{extra}<span class="mock-id">{screen_id} · {title} · v1.3</span></div>')
 
 
 def shell(screen_id, title, active, crumbs, head, body, script="", roles=("employee", "manager", "admin"),
@@ -255,7 +255,7 @@ def shell(screen_id, title, active, crumbs, head, body, script="", roles=("emplo
     <div class="crumbs">{crumbs}</div>
     <div class="page-head">{head}</div>
 {body}
-    <div class="footer">PMS POC · v1.1</div>
+    <div class="footer">PMS POC · v1.3</div>
   </main>
 </div>
 {modal}
