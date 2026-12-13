@@ -5,7 +5,7 @@ Module: Supporting functions – user management (UM) and authentication and aut
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
-Status: Draft v1.3 revision 0.1 – change request D-223, awaiting approval
+Status: Approved baseline v1.3 (D-223)
 
 ## 1. Document control
 
@@ -26,6 +26,7 @@ Status: Draft v1.3 revision 0.1 – change request D-223, awaiting approval
 | 1.2 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-222): new §3.4 assumptions, constraints, dependencies; new §5.3 user-account lifecycle; shell screen access table in §5.2; NFR-SUP-03 measure; volumes in §12; §2.2 UX reference |
 | 1.2 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-222); later changes only through change requests |
 | 1.3 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-223): a locked account gets the generic sign-in message, standing help text and lock-count rules (FR-AUTH-005, BR-AUTH-01, BR-AUTH-02, NFR-SUP-03, §11.1); new FR-AUTH-025 role change ends sessions (with FR-UM-011, FR-AUTH-022, BR-AUTH-04); §5.3 reset of a temporary password and Admin account note; §3.3 manager-change and role-change hand-overs; §5.2 user-management actions; new §8.3 JOB-SUP-01 and lock expiry; retention in §11 and FR-AUTH-030; edge cases in §10.1; §12 anchor NFR-01, NFR-02; §13 NFR and user-story rows and counts; §2.2 template note and decision log reference |
+| 1.3 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-223); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -40,6 +41,7 @@ Reviewer names are sample names for the POC; each review decision was confirmed 
 | Security / IT owner | Arvind Kulkarni (sample reviewer, POC – confirmed by Rajesh Verma) | 21-Nov-2026 | Reviewed – approved, no comments |
 | Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.1 re-baseline signed off (D-217) |
 | Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.2 re-baseline signed off (D-222) |
+| Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.3 re-baseline signed off (D-223) |
 
 ## 2. Introduction
 

@@ -5,7 +5,7 @@ Scope: business context, roles, end-to-end process, cross-module rules and syste
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
-Status: Draft v1.3 revision 0.1 – change request D-223, awaiting approval
+Status: Approved baseline v1.3 (D-223)
 
 ## 1. Document control
 
@@ -39,6 +39,7 @@ Status: Draft v1.3 revision 0.1 – change request D-223, awaiting approval
 | 1.2 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-222): FR-CMN-007, 010, 011 and §4.3 for the Administrator exception (BR-SMS-14); §11 and KPI-01 journey count 31; §2.2, §5.2, C-07 UX references; §2.5 FR numbering; NFR-08 measure; NFR-10 retention; BR-CMN-06 deactivation; INT-04 manager change; INT-10 / INT-11 order |
 | 1.2 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-222); later changes only through change requests |
 | 1.3 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-223): header status; §1.2 business stakeholder confirmation and §4.1; §2.2 UX and decision-log references; BR-CMN-14; BR-CMN-20 with the deactivation and role-change table (§6.1); worked examples for FR-CMN-004 and BR-CMN-10 (§6.2); INT-08, INT-09, INT-11; NFR-02, NFR-10; §8.1 audit and activity log volumes; OI-13; §11 and §12 introductions and §11 status |
+| 1.3 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-223); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -52,7 +53,9 @@ Reviewer names are sample names for the POC; each review decision was confirmed 
 | Business stakeholder | Meenakshi Pillai (sample reviewer, POC – confirmed by Rajesh Verma) | 21-Nov-2026 | Reviewed – approved, no comments |
 | Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.1 re-baseline signed off (D-217) |
 | Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.2 re-baseline signed off (D-222) |
+| Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.3 re-baseline signed off (D-223) |
 | Business stakeholders (HR Manager, Finance Manager) | Rajesh Verma, on behalf of the roles (D-106) | 13-Dec-2026 | Business decisions (a) to (c) of v1.2 and the volume estimates confirmed by the product owner on behalf of the HR Manager and Finance Manager (D-222) |
+| Business stakeholders (HR Manager, Finance Manager) | Rajesh Verma, on behalf of the roles (D-106) | 13-Dec-2026 | Business decisions of v1.3 confirmed (D-223) |
 
 ## 2. Introduction
 
@@ -536,12 +539,12 @@ Functional requirement and rule counts are taken from the approved module BRDs a
 
 | Module | Journeys | Screens | Functional requirements | Rules | Coverage status |
 | --- | --- | --- | --- | --- | --- |
-| Shared (this anchor) | 2: UJ-SH-03, UJ-SH-04 | 3: SCR-SH-00, SCR-SH-03, SCR-SH-04 | 15: FR-CMN-001 to FR-CMN-016 | 20: BR-CMN-01 to BR-CMN-20 | Approved v1.2 (D-222); v1.3 change D-223 in progress |
-| M1 – EIMS | 10: UJ-EIMS-01 to UJ-EIMS-09, UJ-SYS-04 | 4: SCR-EIMS-01 to SCR-EIMS-04 | 33: FR-EIMS-001 to FR-EIMS-041 | 20: VR-EIMS-01 to 10, BR-EIMS-01 to 10 | Approved v1.2 (D-222); v1.3 change D-223 in progress |
-| M2 – AMS | 4: UJ-AMS-01 to UJ-AMS-04 | 3: SCR-AMS-01 to SCR-AMS-03 | 29: FR-AMS-001 to FR-AMS-034 | 13: VR-AMS-01 to 07, BR-AMS-01 to 06 | Approved v1.2 (D-222); v1.3 change D-223 in progress |
-| M3 – LMS | 4: UJ-LMS-01 to UJ-LMS-04 | 3: SCR-LMS-01 to SCR-LMS-03 | 26: FR-LMS-001 to FR-LMS-029 | 18: VR-LMS-01 to 07, BR-LMS-01 to 11 | Approved v1.2 (D-222); v1.3 change D-223 in progress |
-| M4 – SMS | 7: UJ-SMS-01 to UJ-SMS-04, UJ-SYS-01 to UJ-SYS-03 | 2: SCR-SMS-01, SCR-SMS-02 | 31: FR-SMS-001 to FR-SMS-046 | 20: VR-SMS-01 to 05, BR-SMS-01 to 15 | Approved v1.2 (D-222); v1.3 change D-223 in progress |
-| M5 – SUP | 4: UJ-SH-01, UJ-SH-02, UJ-SH-05, UJ-SH-06 | 2: SCR-SH-01, SCR-SH-02 | 46: FR-UM-001 to 015, FR-AUTH-001 to 030, FR-ADM-101 to 117 | 13: VR-AUTH-01 to 03, BR-AUTH-01 to 04, BR-UM-01 to 04, BR-ADM-01, 02 | Approved v1.2 (D-222); v1.3 change D-223 in progress |
+| Shared (this anchor) | 2: UJ-SH-03, UJ-SH-04 | 3: SCR-SH-00, SCR-SH-03, SCR-SH-04 | 15: FR-CMN-001 to FR-CMN-016 | 20: BR-CMN-01 to BR-CMN-20 | Approved v1.3 (D-223) |
+| M1 – EIMS | 10: UJ-EIMS-01 to UJ-EIMS-09, UJ-SYS-04 | 4: SCR-EIMS-01 to SCR-EIMS-04 | 33: FR-EIMS-001 to FR-EIMS-041 | 20: VR-EIMS-01 to 10, BR-EIMS-01 to 10 | Approved v1.3 (D-223) |
+| M2 – AMS | 4: UJ-AMS-01 to UJ-AMS-04 | 3: SCR-AMS-01 to SCR-AMS-03 | 29: FR-AMS-001 to FR-AMS-034 | 13: VR-AMS-01 to 07, BR-AMS-01 to 06 | Approved v1.3 (D-223) |
+| M3 – LMS | 4: UJ-LMS-01 to UJ-LMS-04 | 3: SCR-LMS-01 to SCR-LMS-03 | 26: FR-LMS-001 to FR-LMS-029 | 18: VR-LMS-01 to 07, BR-LMS-01 to 11 | Approved v1.3 (D-223) |
+| M4 – SMS | 7: UJ-SMS-01 to UJ-SMS-04, UJ-SYS-01 to UJ-SYS-03 | 2: SCR-SMS-01, SCR-SMS-02 | 31: FR-SMS-001 to FR-SMS-046 | 20: VR-SMS-01 to 05, BR-SMS-01 to 15 | Approved v1.3 (D-223) |
+| M5 – SUP | 4: UJ-SH-01, UJ-SH-02, UJ-SH-05, UJ-SH-06 | 2: SCR-SH-01, SCR-SH-02 | 46: FR-UM-001 to 015, FR-AUTH-001 to 030, FR-ADM-101 to 117 | 13: VR-AUTH-01 to 03, BR-AUTH-01 to 04, BR-UM-01 to 04, BR-ADM-01, 02 | Approved v1.3 (D-223) |
 | **Total** | **31** | **17** | | | |
 
 ## 12. Open items

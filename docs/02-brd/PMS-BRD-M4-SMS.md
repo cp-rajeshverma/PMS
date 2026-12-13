@@ -5,7 +5,7 @@ Module: Salary Management System (SMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
-Status: Draft v1.3 revision 0.1 – change request D-223, awaiting approval
+Status: Approved baseline v1.3 (D-223)
 
 ## 1. Document control
 
@@ -25,6 +25,7 @@ Status: Draft v1.3 revision 0.1 – change request D-223, awaiting approval
 | 1.2 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-222): Administrator exception on SCR-SH-04 (§4.2) and in NOT-SMS-01, NOT-SMS-04; INT-11 in §3.3 and §11; dispute volume in §13; §2.2 UX reference |
 | 1.2 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-222); later changes only through change requests |
 | 1.3 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-223): BR-SMS-14 and FR-SMS-028 trigger based on the record's state; Admin exception in §4.1; new BR-SMS-15 (inactive owner) referenced in §6.1; an Accepted record is never voided by the reconciliation (FR-SMS-043, FR-SMS-044, BR-SMS-11, §3.1, §4.1, §6.1); NOT-SMS-06 dashboard notice; retention in §9; edge cases in §8.1; §2.2 decision log reference; §15 |
+| 1.3 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-223); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -38,6 +39,7 @@ Reviewer names are sample names for the POC; each review decision was confirmed 
 | Module business owner / SME | Meenakshi Pillai (sample reviewer, POC – confirmed by Rajesh Verma) | 21-Nov-2026 | Reviewed – approved, no comments |
 | Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.1 re-baseline signed off (D-217) |
 | Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.2 re-baseline signed off (D-222) |
+| Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.3 re-baseline signed off (D-223) |
 
 ## 2. Introduction
 
