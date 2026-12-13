@@ -27,7 +27,7 @@ smd-quality:
   band: Pass
   knockouts: []
   by_module: null                # templates are not module-specific
-  confirmed_by: null
+  confirmed_by: "Rajesh Verma, 2026-12-13"
   previous: { id: null, score: null }
   rules:
     - { id: TPL-R01, score: 4, weight: 15, critical: true, evidence: "templates/01-ux (2), 02-brd (anchor, module, sup), 03-hld (Part01, Part01a, Part02 anchor/module/sup, Part03 anchor/module/sup), 04-standards (1)", rationale: "All 14 planned document types have a template", confidence: High }
