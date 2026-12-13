@@ -5,7 +5,7 @@ Module: Leave Management System (LMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
-Status: Draft v1.4 revision 0.1 – change request D-224, awaiting approval
+Status: Draft v1.4 revision 0.2 – change request D-224, awaiting approval
 
 ## 1. Document control
 
@@ -26,6 +26,7 @@ Status: Draft v1.4 revision 0.1 – change request D-224, awaiting approval
 | 1.3 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-223): BR-LMS-10 (leave of a deactivated employee); BR-LMS-11 (joining-date change); FR-LMS-029 (joining-date check and waiting leave of inactive reports on manager deactivation or role change) with §3.3 and §11 INT-09, INT-11; FR-LMS-014 overlap message; §8.1 edge cases; §9 retention; §13 applicable system NFRs; §15 traces; §2.2 references |
 | 1.3 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-223); later changes only through change requests |
 | 1.4 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-224): FR-LMS-030 (waiting leave moves to the new manager on a manager change) with §3.3, §8.1 and §15; §4.2 SCR-SH-03 dashboard row; §9.1 Approved Date holds the decision date; §13 service-response measure for INT-06, INT-09, INT-11; §16 OI-13; §1.2 re-review pending; §2.2 references |
+| 1.4 | 0.2 | 13-Dec-2026 | Rajesh Verma | Stakeholder re-review of the v1.1 to v1.4 changes held, all approved (D-224, PMS-BRD-SR §7); §1.2 updated |
 
 ### 1.2 Review and approval
 
@@ -40,8 +41,8 @@ Reviewer names are sample names for the POC; each review decision was confirmed 
 | Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.1 re-baseline signed off (D-217) |
 | Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.2 re-baseline signed off (D-222) |
 | Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.3 re-baseline signed off (D-223) |
-| Business analyst | To be assigned | – | Pending – re-review of the v1.1 to v1.4 changes before the v1.4 baseline approval (D-224) |
-| Module business owner / SME | To be assigned | – | Pending – re-review of the v1.1 to v1.4 changes before the v1.4 baseline approval (D-224) |
+| Business analyst | Ananya Desai (sample reviewer, POC – confirmed by Rajesh Verma) | 13-Dec-2026 | Reviewed – approved, no comments: re-review of the v1.1 to v1.4 changes (PMS-BRD-SR §7, D-106, D-224) |
+| Module business owner / SME | Sunil Bhatt and Meenakshi Pillai (sample reviewers, POC – confirmed by Rajesh Verma) | 13-Dec-2026 | Reviewed – approved, no comments: re-review of the v1.1 to v1.4 changes (PMS-BRD-SR §7, D-106, D-224) |
 
 ## 2. Introduction
 
