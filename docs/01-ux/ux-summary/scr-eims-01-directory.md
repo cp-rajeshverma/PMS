@@ -3,11 +3,13 @@
 | Field | Value |
 | --- | --- |
 | Screen Id | SCR-EIMS-01 |
+| Document ID | PMS-UX-SCR-EIMS-01 |
 | Module | EIMS |
 | Roles | Admin (all employees, full actions), Manager ("My Team": direct reports, read-only) |
 | User journeys | UJ-EIMS-01, 06, 07, 08, 09 |
 | Mockup | `docs/01-ux/mockups/html/scr-eims-01-directory.html` |
-| Version / status | 1.3 / Approved (D-219; v1.1 D-105) |
+| Version / status | 1.5 / Draft – approval pending (D-221); previous 1.3 / Approved (D-219; v1.1 D-105) |
+| Revision | 0.1 |
 | Last updated | 2026-12-13 |
 
 ## 1. Purpose
@@ -16,7 +18,7 @@ Lets Admin find and manage any employee, and lets a manager see who is in their 
 
 ## 2. Description
 
-Search box (name, Employee Id, email), profile-status filter and a "Show inactive" toggle above a table. Admin sees Manager and Hourly rate columns and Edit / Reset password actions; managers see their direct reports only, without rates, and a View action. Inactive employees are dimmed with an "Inactive" badge.
+Search box (name, Employee Id, email), profile-status filter and a "Show inactive" toggle above a table. Admin sees Manager and Hourly rate columns and View / Edit / Reset password actions; managers see their direct reports only, without rates, and a View action. Inactive employees are dimmed with an "Inactive" badge.
 
 ## 3. Navigation
 
@@ -25,7 +27,7 @@ Search box (name, Employee Id, email), profile-status filter and a "Show inactiv
 | Menu "Employees" / "My Team", Admin dashboard | This screen | Admin, Manager |
 | "+ Onboard employee" | SCR-EIMS-02 (create) | Admin |
 | "Edit" | SCR-EIMS-02 (edit) | Admin |
-| "View" | SCR-EIMS-04 (read-only) | Manager |
+| "View" | SCR-EIMS-04 (read-only) | Manager, Admin |
 
 ## 4. Fields
 
@@ -47,7 +49,7 @@ Search box (name, Employee Id, email), profile-status filter and a "Show inactiv
 | Search / filter | Admin, Manager | List narrows | – | Count updates |
 | Reset password | Admin | Confirm dialog → temporary password shown once with Copy | Identity provider: temporary password, must change at next sign-in; earlier passwords stop working, any lock is cleared and all the user's sessions end (D-97) | "Temporary password issued…" |
 | Edit | Admin | Opens SCR-EIMS-02 | – | – |
-| View | Manager | Opens read-only profile | – | – |
+| View | Manager, Admin | Opens read-only profile (SCR-EIMS-04) | – | – |
 
 ## 6. Business rules applied
 

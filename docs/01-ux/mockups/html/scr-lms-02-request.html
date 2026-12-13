@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="assets/pms-mockup.css">
 </head>
 <body>
-<div class="mock-bar" role="region" aria-label="Mockup controls"><strong>Mockup controls</strong>View as: <label><input type="radio" name="role" value="employee" checked> Employee</label><label><input type="radio" name="role" value="manager"> Manager</label> Case: <select id="case" aria-label="Case"><option value="new">New request</option><option value="fix">Fix rejected (Earned, 22–26 Dec)</option><option value="overlap">Overlap with pending leave (submit)</option><option value="att">Clash with attendance (submit)</option></select><span class="mock-id">SCR-LMS-02 · Leave request · v1.4</span></div>
+<div class="mock-bar" role="region" aria-label="Mockup controls"><strong>Mockup controls</strong>View as: <label><input type="radio" name="role" value="employee" checked> Employee</label><label><input type="radio" name="role" value="manager"> Manager</label> Case: <select id="case" aria-label="Case"><option value="new">New request</option><option value="fix">Fix rejected (Earned, 22–26 Dec)</option><option value="overlap">Overlap with pending leave (submit)</option><option value="att">Clash with attendance (submit)</option><option value="noprof">Profile not approved</option></select><span class="mock-id">SCR-LMS-02 · Leave request · v1.5</span></div>
 <div class="app">
   <header class="header">
     <div class="brand"><div class="brand-mark" aria-hidden="true">P</div>PMS <small>Payroll Management System</small></div>
@@ -61,7 +61,7 @@
   </div>
 </div>
 
-    <div class="footer">PMS POC · v1.4</div>
+    <div class="footer">PMS POC · v1.5</div>
   </main>
 </div>
 
@@ -110,8 +110,11 @@ $('form').addEventListener('submit', e => {
 let editingId = null;
 function setCase(c) {
   $('case').value = c; editingId = c === 'fix' ? 2 : null;
-  $('banner').style.display = c === 'fix' ? '' : 'none';
-  $('banner').textContent = 'Rejected by Rahul Mehta on 30 Oct 2026: "Year-end release week — please pick dates in January." Change the dates and submit again.';
+  const np = c === 'noprof';
+  $('banner').style.display = c === 'fix' || np ? '' : 'none';
+  $('banner').className = 'alert ' + (np ? 'warn' : 'error');
+  $('banner').innerHTML = np ? 'Your profile must be approved before you can request leave. <a href="scr-eims-03-my-profile.html">Open My Profile</a>' : 'Rejected by Rahul Mehta on 30 Oct 2026: "Year-end release week — please pick dates in January." Change the dates and submit again.';
+  document.querySelectorAll('#form input, #form button[type=submit]').forEach(x => x.disabled = np);
   $('ttl').textContent = c === 'fix' ? 'Edit leave request' : 'Request leave';
   $('stBadge').innerHTML = c === 'fix' ? badge('Rejected') : '';
   if (c === 'fix') { document.querySelector('input[value=Earned]').checked = true; $('fd').value = '2026-12-22'; $('td').value = '2026-12-26'; }

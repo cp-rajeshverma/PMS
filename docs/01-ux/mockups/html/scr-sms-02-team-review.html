@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="assets/pms-mockup.css">
 </head>
 <body>
-<div class="mock-bar" role="region" aria-label="Mockup controls"><strong>Mockup controls</strong>View as: <label><input type="radio" name="role" value="manager" checked> Manager</label><label><input type="radio" name="role" value="admin"> Admin</label> <button type="button" class="btn sm" id="mockStale">Show: changed by someone else</button><span class="mock-id">SCR-SMS-02 · Team salary review · v1.4</span></div>
+<div class="mock-bar" role="region" aria-label="Mockup controls"><strong>Mockup controls</strong>View as: <label><input type="radio" name="role" value="manager" checked> Manager</label><label><input type="radio" name="role" value="admin"> Admin</label> <button type="button" class="btn sm" id="mockStale">Show: changed by someone else</button><span class="mock-id">SCR-SMS-02 · Team salary review · v1.5</span></div>
 <div class="app">
   <header class="header">
     <div class="brand"><div class="brand-mark" aria-hidden="true">P</div>PMS <small>Payroll Management System</small></div>
@@ -26,7 +26,8 @@
   <nav class="side" aria-label="Main menu"><div class="nav"><a href="scr-sh-03-dashboard.html" data-roles="employee manager admin">Home</a><a href="scr-sh-04-approvals.html" data-roles="manager admin">Approvals <span class="count" id="pending">0</span></a><div class="nav-label" data-roles="employee manager">My work</div><a href="scr-eims-03-my-profile.html" data-roles="employee manager">My Profile</a><a href="scr-ams-01-my-attendance.html" data-roles="employee manager">Attendance</a><a href="scr-lms-01-my-leave.html" data-roles="employee manager">Leave</a><a href="scr-sms-01-my-salary.html" class="active" data-roles="employee manager">Salary</a><div class="nav-label" data-roles="manager admin">People</div><a href="scr-eims-01-directory.html" id="empLink" data-roles="manager admin">Employees</a></div></nav>
   <main class="main">
     <div class="crumbs">My work / Salary / Team</div>
-    <div class="page-head"><div><h1>Team salary</h1><p class="lead">Approve your direct reports' generated wages and resolve disputes (Admin: the top-level employee's and, as an exception, records left without an active approver). Your own salary records are not listed here.</p></div></div>
+    <div class="page-head"><div><h1>Team salary</h1><p class="lead">Approve your direct reports' generated wages and resolve disputes (Admin: the top-level employee's and, as an exception, records left without an active approver). Your own salary records are not listed here.</p></div>
+<div id="backInbox" style="display:none"><a class="btn" href="scr-sh-04-approvals.html">← Back to approvals</a></div></div>
 
 <div class="tabs" data-roles="manager"><a href="scr-sms-01-my-salary.html">My salary</a><a href="#" class="on">Team</a></div>
 <div class="alert info" data-roles="admin" style="margin-bottom:12px">You see the top-level employee's salary records, for approval and dispute decisions (D-58), and, as an exception, records left without an active approver because their manager was deactivated after they were generated (BR-SMS-14). Each decision on those needs a justification.</div>
@@ -44,7 +45,7 @@
 <div class="card empty" id="empty" style="display:none"><b>Nothing needs action</b>All generated records are approved and there are no open disputes.</div>
 <div class="card" style="margin-top:16px" id="sumCard"><h2>Team totals in period</h2><div class="tbl-wrap" style="box-shadow:none"><table class="t"><thead><tr><th>Employee</th><th class="num">Approved hours</th><th class="num">Earned (accepted + manager approved)</th><th class="num">Open items</th></tr></thead><tbody id="sumRows"></tbody></table></div></div>
 
-    <div class="footer">PMS POC · v1.4</div>
+    <div class="footer">PMS POC · v1.5</div>
   </main>
 </div>
 
@@ -135,6 +136,7 @@ $('staleRefresh').onclick = () => { $('stale').style.display = 'none'; render();
 function onRole() { render(); }
 $('roYes').onclick = () => { if (!$('roText').value.trim()) { $('roErr').hidden = false; return; } $('roModal').classList.remove('open'); cur.st = 'Voided'; cur.note = 'Void reason: attendance reopened after dispute'; render(); toast('Attendance reopened. Salary record voided.'); };
 render();
+if (new URLSearchParams(location.search).get('from') === 'inbox') document.getElementById('backInbox').style.display = '';
 
 applyRole('manager');
 </script>

@@ -22,7 +22,7 @@ SH02_BODY = r"""
       <li data-r="up">○ An uppercase and a lowercase letter</li>
       <li data-r="num">○ A number</li>
       <li data-r="sp">○ A special character (e.g. ! @ # $)</li>
-      <li data-r="id">○ Not your Employee Id</li>
+      <li data-r="id">○ Doesn't contain your Employee Id</li>
       <li data-r="cur">○ Not your current or temporary password</li>
     </ul>
     <div class="field">
@@ -32,7 +32,7 @@ SH02_BODY = r"""
     </div>
     <button class="btn primary" style="width:100%;height:42px;justify-content:center" type="submit">Save password</button>
     <p class="small muted" style="text-align:center;margin:16px 0 0" id="backWrap"><a href="scr-sh-03-dashboard.html">Cancel and go back</a></p>
-    <p class="small muted" style="text-align:center;margin:16px 0 0">PMS POC · v1.4</p>
+    <p class="small muted" style="text-align:center;margin:16px 0 0">PMS POC · v1.5</p>
   </form>
 </div>
 """
@@ -52,7 +52,7 @@ $('mode').addEventListener('change', e => setMode(e.target.value));
 setMode(new URLSearchParams(location.search).get('first') ? 'first' : 'change');
 const tests = {
   len: v => v.length >= 8, up: v => /[A-Z]/.test(v) && /[a-z]/.test(v), num: v => /\d/.test(v),
-  sp: v => /[^A-Za-z0-9]/.test(v), id: v => v && v.toUpperCase() !== EMP,
+  sp: v => /[^A-Za-z0-9]/.test(v), id: v => !!v && !v.toUpperCase().includes(EMP),
   cur: v => !!v && v !== ($('mode').value === 'change' ? $('cur').value : TEMP)
 };
 function check() {
@@ -254,25 +254,25 @@ SH04_SCRIPT = r"""
 const ITEMS = {
   manager: [
     { id: 1, type: 'Profile', emp: 'Meera Joshi', eid: 'EMP0018', det: 'New profile · joined 02 Nov 2026', sub: '15 Nov, 09:12', st: 'Submitted', open: 'scr-eims-04-profile-review.html' },
-    { id: 2, type: 'Attendance', emp: 'Anita Sharma', eid: 'EMP0007', det: 'Fri 13 Nov · 09:00–17:30 · 8.5 h', sub: '13 Nov, 18:02', st: 'Submitted', open: 'scr-ams-03-team-review.html' },
-    { id: 3, type: 'Attendance', emp: 'Vikram Singh', eid: 'EMP0008', det: 'Fri 13 Nov · 10:00–18:00 · 8.0 h', sub: '13 Nov, 18:15', st: 'Submitted', open: 'scr-ams-03-team-review.html' },
-    { id: 4, type: 'Attendance', emp: 'Neha Gupta', eid: 'EMP0009', det: 'Mon 16 Nov · 08:30–13:00 · 4.5 h', sub: '16 Nov, 13:05', st: 'Submitted', open: 'scr-ams-03-team-review.html' },
-    { id: 11, type: 'Attendance', emp: 'Arjun Rao', eid: 'EMP0010', det: 'Fri 13 Nov · 07:00–20:00 · 13.0 h <span class="badge b-warn">Over 12 h</span>', sub: '13 Nov, 20:10', st: 'Submitted', open: 'scr-ams-03-team-review.html' },
+    { id: 2, type: 'Attendance', emp: 'Anita Sharma', eid: 'EMP0007', det: 'Fri 13 Nov · 09:00–17:30 · 8.5 h', sub: '13 Nov, 18:02', st: 'Submitted', open: 'scr-ams-03-team-review.html?from=inbox' },
+    { id: 3, type: 'Attendance', emp: 'Vikram Singh', eid: 'EMP0008', det: 'Fri 13 Nov · 10:00–18:00 · 8.0 h', sub: '13 Nov, 18:15', st: 'Submitted', open: 'scr-ams-03-team-review.html?from=inbox' },
+    { id: 4, type: 'Attendance', emp: 'Neha Gupta', eid: 'EMP0009', det: 'Mon 16 Nov · 08:30–13:00 · 4.5 h', sub: '16 Nov, 13:05', st: 'Submitted', open: 'scr-ams-03-team-review.html?from=inbox' },
+    { id: 11, type: 'Attendance', emp: 'Arjun Rao', eid: 'EMP0010', det: 'Fri 13 Nov · 07:00–20:00 · 13.0 h <span class="badge b-warn">Over 12 h</span>', sub: '13 Nov, 20:10', st: 'Submitted', open: 'scr-ams-03-team-review.html?from=inbox' },
     { id: 12, type: 'Profile', emp: 'Anita Sharma', eid: 'EMP0007', det: 'Profile change request · address changed', sub: '18 Nov, 11:05', st: 'Submitted', open: 'scr-eims-04-profile-review.html' },
-    { id: 13, type: 'Salary', emp: 'Neha Gupta', eid: 'EMP0009', det: 'Thu 29 Oct · 8.0 h × ₹ 275 = ₹ 2,200', sub: 'Employee remark: "Still think 08:30 start is missing."<br><span class="muted">Your earlier explanation: "Attendance shows 09:00 start as you entered it."</span>', st: 'Disputed', open: 'scr-sms-02-team-review.html' },
-    { id: 8, type: 'Leave', emp: 'Anita Sharma', eid: 'EMP0007', det: 'Casual · 23–24 Nov · 2 days', sub: '14 Nov, 17:05', st: 'Submitted', open: 'scr-lms-03-team-review.html' },
-    { id: 5, type: 'Leave', emp: 'Arjun Rao', eid: 'EMP0010', det: 'Casual · 20–21 Nov · 2 days', sub: '14 Nov, 11:30', st: 'Submitted', open: 'scr-lms-03-team-review.html' },
-    { id: 9, type: 'Salary', emp: 'Neha Gupta', eid: 'EMP0009', det: 'Wed 11 Nov · 8.5 h × ₹ 275 = ₹ 2,337.50', sub: 'Generated 12 Nov, 10:01', st: 'Generated', open: 'scr-sms-02-team-review.html' },
-    { id: 10, type: 'Salary', emp: 'Arjun Rao', eid: 'EMP0010', det: 'Wed 11 Nov · 6.0 h × ₹ 250 = ₹ 1,500', sub: 'Generated 12 Nov, 10:01', st: 'Generated', open: 'scr-sms-02-team-review.html' },
-    { id: 6, type: 'Salary', emp: 'Vikram Singh', eid: 'EMP0008', det: 'Tue 10 Nov · 9.0 h × ₹ 250 = ₹ 2,250', sub: 'Employee remark: "I left at 17:00, not 18:00."', st: 'Disputed', open: 'scr-sms-02-team-review.html' }
+    { id: 13, type: 'Salary', emp: 'Neha Gupta', eid: 'EMP0009', det: 'Thu 29 Oct · 8.0 h × ₹ 275 = ₹ 2,200', sub: 'Employee remark: "Still think 08:30 start is missing."<br><span class="muted">Your earlier explanation: "Attendance shows 09:00 start as you entered it."</span>', st: 'Disputed', open: 'scr-sms-02-team-review.html?from=inbox' },
+    { id: 8, type: 'Leave', emp: 'Anita Sharma', eid: 'EMP0007', det: 'Casual · 23–24 Nov · 2 days', sub: '14 Nov, 17:05', st: 'Submitted', open: 'scr-lms-03-team-review.html?from=inbox' },
+    { id: 5, type: 'Leave', emp: 'Arjun Rao', eid: 'EMP0010', det: 'Casual · 20–21 Nov · 2 days', sub: '14 Nov, 11:30', st: 'Submitted', open: 'scr-lms-03-team-review.html?from=inbox' },
+    { id: 9, type: 'Salary', emp: 'Neha Gupta', eid: 'EMP0009', det: 'Wed 11 Nov · 8.5 h × ₹ 275 = ₹ 2,337.50', sub: 'Generated 12 Nov, 10:01', st: 'Generated', open: 'scr-sms-02-team-review.html?from=inbox' },
+    { id: 10, type: 'Salary', emp: 'Arjun Rao', eid: 'EMP0010', det: 'Wed 11 Nov · 6.0 h × ₹ 250 = ₹ 1,500', sub: 'Generated 12 Nov, 10:01', st: 'Generated', open: 'scr-sms-02-team-review.html?from=inbox' },
+    { id: 6, type: 'Salary', emp: 'Vikram Singh', eid: 'EMP0008', det: 'Tue 10 Nov · 9.0 h × ₹ 250 = ₹ 2,250', sub: 'Employee remark: "I left at 17:00, not 18:00."', st: 'Disputed', open: 'scr-sms-02-team-review.html?from=inbox' }
   ],
   admin: [
     { id: 7, type: 'Profile', emp: 'Rahul Mehta', eid: 'EMP0002', det: 'Profile change request · address changed', sub: '15 Nov, 16:40', st: 'Submitted', open: 'scr-eims-04-profile-review.html' },
-    { id: 14, type: 'Attendance', emp: 'Rahul Mehta', eid: 'EMP0002', det: 'Fri 13 Nov · 09:00–18:00 · 9.0 h', sub: '13 Nov, 18:30', st: 'Submitted', open: 'scr-ams-03-team-review.html' },
-    { id: 15, type: 'Leave', emp: 'Rahul Mehta', eid: 'EMP0002', det: 'Earned · 25–27 Nov · 3 days', sub: '15 Nov, 11:20', st: 'Submitted', open: 'scr-lms-03-team-review.html' },
-    { id: 16, type: 'Salary', emp: 'Rahul Mehta', eid: 'EMP0002', det: 'Thu 12 Nov · 8.5 h × ₹ 600 = ₹ 5,100', sub: 'Generated 13 Nov, 10:02', st: 'Generated', open: 'scr-sms-02-team-review.html' },
-    { id: 17, type: 'Salary', emp: 'Sunil Kapoor', eid: 'EMP0012', det: 'Mon 16 Nov · 8.0 h × ₹ 250 = ₹ 2,000', sub: 'Generated 16 Nov, 10:05 · manager Imran Sheikh (EMP0004) inactive', st: 'Generated', exc: true, open: 'scr-sms-02-team-review.html' },
-    { id: 18, type: 'Salary', emp: 'Sunil Kapoor', eid: 'EMP0012', det: 'Fri 13 Nov · 8.0 h × ₹ 250 = ₹ 2,000', sub: 'Employee remark: "My out time was 18:00, not 17:00." · manager inactive', st: 'Disputed', exc: true, open: 'scr-sms-02-team-review.html' }
+    { id: 14, type: 'Attendance', emp: 'Rahul Mehta', eid: 'EMP0002', det: 'Fri 13 Nov · 09:00–18:00 · 9.0 h', sub: '13 Nov, 18:30', st: 'Submitted', open: 'scr-ams-03-team-review.html?from=inbox' },
+    { id: 15, type: 'Leave', emp: 'Rahul Mehta', eid: 'EMP0002', det: 'Earned · 25–27 Nov · 3 days', sub: '15 Nov, 11:20', st: 'Submitted', open: 'scr-lms-03-team-review.html?from=inbox' },
+    { id: 16, type: 'Salary', emp: 'Rahul Mehta', eid: 'EMP0002', det: 'Thu 12 Nov · 8.5 h × ₹ 600 = ₹ 5,100', sub: 'Generated 13 Nov, 10:02', st: 'Generated', open: 'scr-sms-02-team-review.html?from=inbox' },
+    { id: 17, type: 'Salary', emp: 'Sunil Kapoor', eid: 'EMP0012', det: 'Mon 16 Nov · 8.0 h × ₹ 250 = ₹ 2,000', sub: 'Generated 16 Nov, 10:05 · manager Imran Sheikh (EMP0004) inactive', st: 'Generated', exc: true, open: 'scr-sms-02-team-review.html?from=inbox' },
+    { id: 18, type: 'Salary', emp: 'Sunil Kapoor', eid: 'EMP0012', det: 'Fri 13 Nov · 8.0 h × ₹ 250 = ₹ 2,000', sub: 'Employee remark: "My out time was 18:00, not 17:00." · manager inactive', st: 'Disputed', exc: true, open: 'scr-sms-02-team-review.html?from=inbox' }
   ],
   employee: []
 };
@@ -387,7 +387,7 @@ SH01_BODY = r"""
     </div>
     <button class="btn primary" id="submit" type="submit" style="width:100%;height:42px;justify-content:center;margin-top:4px">Sign in</button>
     <p class="small" style="text-align:center;color:var(--text-2);margin:18px 0 0">Forgot your password? Contact your PMS administrator.</p>
-    <p class="small muted" style="text-align:center;margin:18px 0 0">PMS POC · v1.4</p>
+    <p class="small muted" style="text-align:center;margin:18px 0 0">PMS POC · v1.5</p>
   </form>
 </div>
 """

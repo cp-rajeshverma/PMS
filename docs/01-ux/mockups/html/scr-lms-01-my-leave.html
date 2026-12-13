@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="assets/pms-mockup.css">
 </head>
 <body>
-<div class="mock-bar" role="region" aria-label="Mockup controls"><strong>Mockup controls</strong>View as: <label><input type="radio" name="role" value="employee" checked> Employee</label><label><input type="radio" name="role" value="manager"> Manager</label><span class="mock-id">SCR-LMS-01 · My leave · v1.4</span></div>
+<div class="mock-bar" role="region" aria-label="Mockup controls"><strong>Mockup controls</strong>View as: <label><input type="radio" name="role" value="employee" checked> Employee</label><label><input type="radio" name="role" value="manager"> Manager</label> Profile: <select id="pst" aria-label="Profile status"><option value="ok">Approved</option><option value="no">Not approved</option></select><span class="mock-id">SCR-LMS-01 · My leave · v1.5</span></div>
 <div class="app">
   <header class="header">
     <div class="brand"><div class="brand-mark" aria-hidden="true">P</div>PMS <small>Payroll Management System</small></div>
@@ -27,8 +27,9 @@
   <main class="main">
     <div class="crumbs">My work / Leave</div>
     <div class="page-head"><div><h1>Leave</h1><p class="lead">Your leave requests. Each request needs your manager's approval.</p></div>
-<div><a class="btn primary" href="scr-lms-02-request.html">+ Request leave</a></div></div>
+<div><a class="btn primary" id="newBtn" href="scr-lms-02-request.html">+ Request leave</a></div></div>
 
+<div class="alert warn" id="profBanner" role="status" style="display:none;margin-bottom:16px">Your profile must be approved before you can request leave. <a href="scr-eims-03-my-profile.html">Open My Profile</a></div>
 <div class="tabs" data-roles="manager"><a href="scr-lms-01-my-leave.html" class="on">My leave</a><a href="scr-lms-03-team-review.html">Team<span class="count">2</span></a></div>
 <div class="grid g4" style="margin-bottom:16px">
   <div class="card tile"><div class="k">Casual taken (2026)</div><div class="v" id="tC"></div><div class="s">Approved days</div></div>
@@ -44,7 +45,7 @@
 <div class="tbl-wrap"><table class="t"><thead><tr><th>Dates</th><th>Type</th><th class="num">Days</th><th>Requested</th><th>Status</th><th>Manager remarks</th><th class="act">Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="card empty" id="empty" style="display:none"><b>No leave requests</b>Use "+ Request leave" to apply.</div>
 
-    <div class="footer">PMS POC · v1.4</div>
+    <div class="footer">PMS POC · v1.5</div>
   </main>
 </div>
 
@@ -90,6 +91,7 @@ $('cNo').onclick = () => $('cModal').classList.remove('open');
 $('cYes').onclick = () => { $('cModal').classList.remove('open'); cur.st = 'Cancelled'; render(); toast('Leave request cancelled.'); };
 ['fs', 'ft'].forEach(i => $(i).addEventListener('input', render));
 render();
+document.getElementById('pst').addEventListener('change', e => { const no = e.target.value === 'no', b = document.getElementById('newBtn'); document.getElementById('profBanner').style.display = no ? '' : 'none'; b.setAttribute('aria-disabled', no); b.style.pointerEvents = no ? 'none' : ''; b.style.opacity = no ? '.5' : ''; b.tabIndex = no ? -1 : 0; });
 
 applyRole('employee');
 </script>

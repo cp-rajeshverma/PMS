@@ -3,11 +3,13 @@
 | Field | Value |
 | --- | --- |
 | Screen Id | SCR-AMS-01 |
+| Document ID | PMS-UX-SCR-AMS-01 |
 | Module | AMS (leave days read from LMS) |
 | Roles | Employee, Manager (own attendance; Manager also sees a "Team" tab) |
 | User journeys | UJ-AMS-01, UJ-AMS-02 |
 | Mockup | `docs/01-ux/mockups/html/scr-ams-01-my-attendance.html` |
-| Version / status | 1.3 / Approved (D-219; v1.1 D-105) |
+| Version / status | 1.5 / Draft – approval pending (D-221); previous 1.3 / Approved (D-219; v1.1 D-105) |
+| Revision | 0.1 |
 | Last updated | 2026-12-13 |
 
 ## 1. Purpose
@@ -34,7 +36,7 @@ Four tiles: approved hours (and days), waiting for approval, needs your action (
 | Tiles | Numbers | – | – | Aggregates of Attendance for month | None |
 | Day cell | Badge + times + hours | – | – | Attendance (date, fromTime, toTime, status); Leave (LMS) | None |
 | List columns | Date, From, To, Hours, Status (with the leave flag where it applies), Manager remarks | – | – | Attendance; Leave (LMS) | None |
-| Month | Prev / Next | – | Not before date of joining; not after current month | – | User |
+| Month | Prev / Next | – | Not before the joining month; not after the current month (FR-AMS-001) | – | User |
 
 ## 5. Actions
 

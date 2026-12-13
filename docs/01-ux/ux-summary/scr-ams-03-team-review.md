@@ -3,11 +3,13 @@
 | Field | Value |
 | --- | --- |
 | Screen Id | SCR-AMS-03 |
+| Document ID | PMS-UX-SCR-AMS-03 |
 | Module | AMS |
 | Roles | Manager (direct reports); Admin (top-level employee only, read limited to those records, D-58) |
 | User journeys | UJ-AMS-03, UJ-AMS-04, UJ-SMS-03 |
 | Mockup | `docs/01-ux/mockups/html/scr-ams-03-team-review.html` |
-| Version / status | 1.4 / Approved (D-220; v1.3 D-219) |
+| Version / status | 1.5 / Draft – approval pending (D-221); previous 1.4 / Approved (D-220; v1.3 D-219) |
+| Revision | 0.1 |
 | Last updated | 2026-12-13 |
 
 ## 1. Purpose
@@ -25,6 +27,7 @@ Under Attendance, a "Team" tab with two sub-tabs: **Pending** (count) and **Hist
 | Attendance → Team tab, SCR-SH-04 "Open" | This screen | Manager |
 | SCR-SH-04 "Open" | This screen (top-level employee only) | Admin |
 | "My attendance" tab | SCR-AMS-01 | – |
+| "Back to approvals" | SCR-SH-04 | Opened from the inbox |
 
 ## 4. Fields
 
@@ -33,7 +36,7 @@ Under Attendance, a "Team" tab with two sub-tabs: **Pending** (count) and **Hist
 | Employee, Date, From, To, Hours (+ "Over 12 h", "Inactive") | Text, badges | – | – | Attendance + Employee | None |
 | Submitted / Decision | Text | – | – | updatedDate; approverId, approvedDate, remarks | None |
 | Status + Salary disputed badge | Badges | – | – | Attendance.status; Salary.status (SMS) | None |
-| Filters | Dropdown, dates | N | From ≤ To | – | Manager |
+| Filters | Dropdown, dates | N | From ≤ To (FR-AMS-020) | – | Manager |
 | Remarks (dialogs) | Text area | Y | Not blank, max 500 (BR-CMN-03) | Attendance.remarks | Manager |
 
 ## 5. Actions

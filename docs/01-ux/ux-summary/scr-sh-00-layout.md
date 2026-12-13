@@ -3,11 +3,13 @@
 | Field | Value |
 | --- | --- |
 | Screen Id | SCR-SH-00 |
+| Document ID | PMS-UX-SCR-SH-00 |
 | Module | Shell |
 | Roles | Employee / Manager / Admin |
 | User journeys | UJ-SH-03, UJ-SH-04, UJ-SH-05, UJ-SH-06 (frame for all journeys) |
 | Mockup | `docs/01-ux/mockups/html/scr-sh-00-layout.html` |
-| Version / status | 1.3 / Approved (D-219; v1.1 D-105) |
+| Version / status | 1.5 / Draft – approval pending (D-221); previous 1.3 / Approved (D-219; v1.1 D-105) |
+| Revision | 0.1 |
 | Last updated | 2026-12-13 |
 
 ## 1. Purpose
@@ -69,7 +71,7 @@ Gives every PMS screen one consistent frame: header, role-based menu and user me
 | System error | Content area shows an error panel with Retry and "Reference: <flow reference>" (D-101); menu stays usable. The same reference line is added to every system error message in the module screens |
 | No access | "You don't have access to this page." with a link to Home; no record data shown, existence of the record not revealed (D-99) |
 | Session expired | Redirect to SCR-SH-01 with message "Your session has expired. Please sign in again." |
-| Session ended by the Admin or by a password change elsewhere | Next action opens SCR-SH-01 (deactivation, password reset, own password change in another session; D-97, D-100) |
+| Session ended by the Admin or by a password change elsewhere | Next action opens SCR-SH-01 (deactivation, password reset, role change, own password change in another session; D-97, D-100, D-221) |
 
 ## 8. Accessibility
 

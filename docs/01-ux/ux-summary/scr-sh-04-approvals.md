@@ -3,11 +3,13 @@
 | Field | Value |
 | --- | --- |
 | Screen Id | SCR-SH-04 |
+| Document ID | PMS-UX-SCR-SH-04 |
 | Module | Shell (aggregates pending items from EIMS, AMS, LMS, SMS) |
 | Roles | Manager (direct reports), Admin (all items of the top-level employee: profile and change requests, attendance, leave, salary, D-58); as an exception, a salary record left without an active approver, decided with a justification (BR-SMS-14, D-214) |
 | User journeys | UJ-SH-04, UJ-EIMS-03, UJ-AMS-03, UJ-AMS-04, UJ-LMS-04, UJ-SMS-01, UJ-SMS-03 |
 | Mockup | `docs/01-ux/mockups/html/scr-sh-04-approvals.html` |
-| Version / status | 1.4 / Approved (D-220; v1.3 D-219) |
+| Version / status | 1.5 / Draft – approval pending (D-221); previous 1.4 / Approved (D-220; v1.3 D-219) |
+| Revision | 0.1 |
 | Last updated | 2026-12-13 |
 
 ## 1. Purpose
@@ -23,7 +25,7 @@ Tabs filter by module (All, Profiles, Attendance, Leave, Salary) with counts. A 
 | From (entry point) | To (exit point) | Condition |
 | --- | --- | --- |
 | Menu "Approvals", Dashboard | This screen | Manager, Admin |
-| "Open" on a row | Module review screen (SCR-EIMS-04, SCR-AMS-03, SCR-LMS-03, SCR-SMS-02) | Needs full detail |
+| "Open" on a row | Module review screen (SCR-EIMS-04, SCR-AMS-03, SCR-LMS-03, SCR-SMS-02), which offers "Back to approvals" | Needs full detail |
 
 ## 4. Fields
 

@@ -23,9 +23,10 @@ const nice = iso => { const d = new Date(iso + 'T00:00:00'); return DOW[d.getDay
 
 # ---------------------------------------------------------------- SCR-AMS-01
 A01_HEAD = r"""<div><h1>Attendance</h1><p class="lead">Your daily attendance. Each day needs your manager's approval.</p></div>
-<div><a class="btn primary" href="scr-ams-02-entry.html">+ Enter attendance</a></div>"""
+<div><a class="btn primary" id="newBtn" href="scr-ams-02-entry.html">+ Enter attendance</a></div>"""
 
 A01_BODY = r"""
+<div class="alert warn" id="profBanner" role="status" style="display:none;margin-bottom:16px">Your profile must be approved before you can enter attendance. <a href="scr-eims-03-my-profile.html">Open My Profile</a></div>
 <div class="tabs" data-roles="manager"><a href="scr-ams-01-my-attendance.html" class="on">My attendance</a><a href="scr-ams-03-team-review.html">Team<span class="count">3</span></a></div>
 <div class="grid g4" style="margin-bottom:16px">
   <div class="card tile"><div class="k">Approved hours</div><div class="v" id="tH"></div><div class="s" id="tD"></div></div>
@@ -86,12 +87,13 @@ $('grid').addEventListener('click', e => { const c = e.target.closest('button.ce
 function view(v) { const cal = v === 'cal'; $('cal').style.display = cal ? '' : 'none'; $('legend').style.display = cal ? 'flex' : 'none'; $('list').style.display = cal ? 'none' : '';
   $('vCal').setAttribute('aria-pressed', cal); $('vList').setAttribute('aria-pressed', !cal); $('vCal').classList.toggle('primary', cal); $('vList').classList.toggle('primary', !cal); }
 $('vCal').onclick = () => view('cal'); $('vList').onclick = () => view('list'); view('cal');
+document.getElementById('pst').addEventListener('change', e => { const no = e.target.value === 'no', b = document.getElementById('newBtn'); document.getElementById('profBanner').style.display = no ? '' : 'none'; b.setAttribute('aria-disabled', no); b.style.pointerEvents = no ? 'none' : ''; b.style.opacity = no ? '.5' : ''; b.tabIndex = no ? -1 : 0; });
 """
 
 
 def a01():
     return shell("SCR-AMS-01", "My attendance", "attendance", "My work / Attendance", A01_HEAD, A01_BODY, A01_SCRIPT,
-                 roles=("employee", "manager"), default="employee")
+                 roles=("employee", "manager"), default="employee", extra_controls=' Profile: <select id="pst" aria-label="Profile status"><option value="ok">Approved</option><option value="no">Not approved</option></select>')
 
 
 # ---------------------------------------------------------------- SCR-AMS-02
@@ -194,7 +196,8 @@ def a02():
 
 
 # ---------------------------------------------------------------- SCR-AMS-03
-A03_HEAD = r"""<div><h1>Team attendance</h1><p class="lead">Approve your direct reports' daily attendance (Admin: the top-level employee's). Approval generates their salary record. History shows the current month by default and includes reports who became inactive.</p></div>"""
+A03_HEAD = r"""<div><h1>Team attendance</h1><p class="lead">Approve your direct reports' daily attendance (Admin: the top-level employee's). Approval generates their salary record. History shows the current month by default and includes reports who became inactive.</p></div>
+<div id="backInbox" style="display:none"><a class="btn" href="scr-sh-04-approvals.html">← Back to approvals</a></div>"""
 
 A03_BODY = r"""
 <div class="tabs" data-roles="manager"><a href="scr-ams-01-my-attendance.html">My attendance</a><a href="#" class="on">Team</a></div>
@@ -280,6 +283,7 @@ $('mockStale').onclick = () => { document.querySelectorAll('.modal-bg.open').for
 $('staleRefresh').onclick = () => { $('stale').style.display = 'none'; render(); toast('List refreshed.'); };
 $('roYes').onclick = () => { if (!$('roText').value.trim()) { $('roErr').hidden = false; return; } $('roModal').classList.remove('open'); cur.disputed = false; decide([cur.id], 'Rejected', $('roText').value.trim()); toast('Attendance reopened. Salary record voided.'); };
 render();
+if (new URLSearchParams(location.search).get('from') === 'inbox') document.getElementById('backInbox').style.display = '';
 """
 
 

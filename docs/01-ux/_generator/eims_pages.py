@@ -61,7 +61,7 @@ function render() {
     (e.active ? '' : ' <span class="badge b-inactive">Inactive</span>') + '</td><td>' + e.email + '</td>' +
     (admin ? '<td>' + e.mgr + '</td>' : '') + '<td style="white-space:nowrap">' + e.doj + '</td>' + (admin ? '<td class="num">' + e.rate + '</td>' : '') +
     '<td>' + badge(e.st) + '</td><td class="act">' +
-    (admin ? '<a class="btn sm" href="scr-eims-02-admin-form.html?mode=edit&id=' + e.id + '">Edit</a>' + (e.active ? '<button class="btn sm" data-rp="' + e.id + '">Reset password</button>' : '')
+    (admin ? '<a class="btn sm" href="scr-eims-04-profile-review.html?mode=view">View</a><a class="btn sm" href="scr-eims-02-admin-form.html?mode=edit&id=' + e.id + '">Edit</a>' + (e.active ? '<button class="btn sm" data-rp="' + e.id + '">Reset password</button>' : '')
            : '<a class="btn sm" href="scr-eims-04-profile-review.html?mode=view">View</a>') + '</td></tr>').join('');
   document.getElementById('cnt').textContent = list.length + ' employee' + (list.length === 1 ? '' : 's');
   document.getElementById('empty').style.display = list.length ? 'none' : '';
@@ -101,6 +101,7 @@ E02_BODY = r"""
   <div class="kv" style="margin-top:10px"><dt>Employee Id</dt><dd><b>EMP0021</b></dd><dt>Temporary password</dt><dd><code style="background:#fff;padding:2px 8px;border-radius:4px">Tmp#4rTz9W</code> <button class="btn sm" onclick="toast('Copied to clipboard.')">Copy</button></dd></div>
   <div style="margin-top:10px"><a href="scr-eims-01-directory.html">Back to employees</a> · <a href="scr-eims-02-admin-form.html">Onboard another</a></div>
 </div>
+<div class="alert error" id="block" role="alert" style="display:none;margin-bottom:16px"></div>
 <form class="card" id="form" novalidate>
   <div class="section-title">Identity</div>
   <div class="form-grid">
@@ -116,7 +117,7 @@ E02_BODY = r"""
   <div class="form-grid">
     <div class="field"><label for="em" class="req">Email</label><input class="in" id="em" type="email"><div class="err-text" hidden>Enter a valid email that is not used by another employee.</div></div>
     <div class="field"><label for="doj" class="req">Date of joining</label><input class="in" id="doj" type="date" max="2026-11-16"><div class="err-text" hidden>Date of joining cannot be after today.</div></div>
-    <div class="field"><label for="role" class="req">Role</label><select class="in" id="role"><option>Employee</option><option>Manager</option></select><div class="hint">Managers can approve their direct reports.</div></div>
+    <div class="field"><label for="role" class="req">Role</label><select class="in" id="role"><option>Employee</option><option>Manager</option></select><div class="err-text" id="roleErr" hidden></div><div class="hint" id="roleHint">Managers can approve their direct reports.</div></div>
     <div class="field"><label for="mgr" class="req">Manager</label><select class="in" id="mgr"><option value="">Select manager…</option><option>Rahul Mehta (EMP0002)</option><option disabled>None – top-level (not available: Rahul Mehta is the top-level employee)</option></select><div class="err-text" hidden>Select an active manager.</div><div class="hint">Approves this employee's profile, attendance, leave and salary.</div></div>
     <div class="field"><label for="rate" class="req">Hourly wage rate (₹)</label><input class="in" id="rate" inputmode="decimal" placeholder="e.g. 250.00"><div class="err-text" hidden>Enter an amount greater than 0, up to 2 decimals.</div><div class="hint" id="rateHint">Used for every new salary record.</div></div>
   </div>
@@ -131,48 +132,71 @@ E02_BODY = r"""
 E02_MODAL = r"""
 <div class="modal-bg" id="dModal" role="dialog" aria-modal="true" aria-labelledby="dTitle">
   <div class="modal"><h2 id="dTitle">Deactivate Anita Sharma?</h2>
-    <p>Anita can no longer sign in, and will not appear in active lists. All profile, attendance, leave and salary records are kept. Open items waiting for her action stay as they are.</p>
+    <p id="dText">Anita Sharma can no longer sign in and will not appear in active lists. All profile, attendance, leave and salary records are kept. Items already waiting for a decision stay with their approver and can still be decided; other open items stay as they are.</p>
     <div class="actions"><button class="btn" id="dNo">Cancel</button><button class="btn danger" id="dYes">Deactivate</button></div></div>
 </div>
 """
 
 E02_SCRIPT = r"""
 const $ = id => document.getElementById(id);
+const MGR_OPTS = $('mgr').innerHTML;
+const CASES = {
+  edit: { name: 'Anita Sharma', fn: 'Anita', ln: 'Sharma', id: 'EMP0007', em: 'anita.sharma@pms.local', doj: '2025-07-01', role: 'Employee', mgr: 'Rahul Mehta (EMP0002)', rate: '250.00', reports: [], waiting: [] },
+  mgr: { name: 'Rahul Mehta', fn: 'Rahul', ln: 'Mehta', id: 'EMP0002', em: 'rahul.mehta@pms.local', doj: '2024-03-15', role: 'Manager', mgr: 'top', rate: '400.00',
+    reports: ['Anita Sharma (EMP0007)', 'Vikram Singh (EMP0008)', 'Neha Gupta (EMP0009)', 'Arjun Rao (EMP0010)', 'Meera Joshi (EMP0018)', 'Sameer Khan (EMP0019)', 'Kavya Iyer (EMP0020)'], waiting: [] },
+  wait: { name: 'Priya Nair', fn: 'Priya', ln: 'Nair', id: 'EMP0003', em: 'priya.nair@pms.local', doj: '2024-06-03', role: 'Manager', mgr: 'Rahul Mehta (EMP0002)', rate: '380.00', reports: [],
+    waiting: ['Attendance – Rohan Pillai (EMP0016, inactive): Tue 10 Nov, Submitted', 'Salary – Rohan Pillai (EMP0016, inactive): Mon 09 Nov, Generated'] }
+};
+let C = null;
+const links = l => l.map(x => '<a href="scr-eims-02-admin-form.html?mode=edit">' + x + '</a>').join(', ');
 function setMode(m) {
-  const edit = m === 'edit';
-  $('ttl').textContent = edit ? 'Edit employee · Anita Sharma' : 'Onboard employee';
+  const edit = m !== 'create'; C = edit ? CASES[m] : null;
+  $('ttl').textContent = edit ? 'Edit employee · ' + C.name : 'Onboard employee';
   $('sub').textContent = edit ? 'Admin-managed details. Personal details are maintained by the employee in My Profile.' : 'Create the employee with basic details. The employee completes the rest of the profile.';
-  $('eid').value = edit ? 'EMP0007' : 'Generated on save';
-  if (edit) { $('fn').value = 'Anita'; $('ln').value = 'Sharma'; $('em').value = 'anita.sharma@pms.local'; $('doj').value = '2025-07-01'; $('mgr').value = 'Rahul Mehta (EMP0002)'; $('rate').value = '250.00'; }
+  $('eid').value = edit ? C.id : 'Generated on save';
+  $('mgr').innerHTML = edit && C.mgr === 'top' ? '<option value="top">None – top-level</option><option>Priya Nair (EMP0003)</option>' : MGR_OPTS;
+  if (edit) { $('fn').value = C.fn; $('ln').value = C.ln; $('em').value = C.em; $('doj').value = C.doj; $('role').value = C.role; $('mgr').value = C.mgr; $('rate').value = C.rate; }
+  else { ['fn', 'mn', 'ln', 'em', 'doj', 'rate'].forEach(i => $(i).value = ''); $('role').value = 'Employee'; $('mgr').value = ''; }
   ['fn', 'mn', 'ln', 'em'].forEach(i => $(i).readOnly = edit);
   $('rateHint').textContent = edit ? 'A change applies to salary records generated from now on. Past records keep their rate.' : 'Used for every new salary record.';
-  $('danger').style.display = edit ? '' : 'none';
+  $('roleHint').textContent = edit ? "Changing the role ends the employee's open sessions; the new role applies at their next sign-in." : 'Managers can approve their direct reports.';
+  $('danger').style.display = edit ? '' : 'none'; $('deact').disabled = false; $('block').style.display = 'none'; err('role', false);
   $('stBadges').innerHTML = edit ? '<span class="badge b-approved">Profile approved</span> <span class="badge b-approved">Active</span>' : '';
   $('save').textContent = edit ? 'Save changes' : 'Create employee';
   $('mode').value = m; $('created').style.display = 'none'; $('form').style.display = '';
 }
+function err(id, bad, msg) { const f = $(id); f.classList.toggle('invalid', !!bad); const t = f.parentElement.querySelector('.err-text'); if (t) { t.hidden = !bad; if (msg) t.innerHTML = msg; } return !!bad; }
 $('mode').addEventListener('change', e => setMode(e.target.value));
 setMode(new URLSearchParams(location.search).get('mode') === 'edit' ? 'edit' : 'create');
-function err(id, bad) { const f = $(id); f.classList.toggle('invalid', bad); const t = f.parentElement.querySelector('.err-text'); if (t) t.hidden = !bad; return bad; }
 $('form').addEventListener('submit', e => {
   e.preventDefault();
   let bad = false;
   bad = err('fn', !$('fn').value.trim()) | bad;
   bad = err('ln', !$('ln').value.trim()) | bad;
-  bad = err('em', !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('em').value) || $('em').value === 'vikram.singh@pms.local') | bad;
+  bad = err('em', !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('em').value) || (!C && $('em').value === 'vikram.singh@pms.local')) | bad;
   bad = err('doj', !$('doj').value || $('doj').value > '2026-11-16') | bad;
   bad = err('mgr', !$('mgr').value) | bad;
   bad = err('rate', !/^\d+(\.\d{1,2})?$/.test($('rate').value) || +$('rate').value <= 0) | bad;
+  const roleChanged = C && $('role').value !== C.role;
+  bad = err('role', roleChanged && $('role').value === 'Employee' && C.reports.length, C && C.name + ' cannot become an Employee while they have active direct reports: ' + links(C.reports) + '. Assign them a new manager first.') | bad;
   if (bad) return;
-  if ($('mode').value === 'edit') { toast('Changes saved.'); return; }
-  $('form').style.display = 'none'; $('created').style.display = ''; window.scrollTo(0, 0);
+  if (!C) { $('form').style.display = 'none'; $('created').style.display = ''; window.scrollTo(0, 0); return; }
+  if (roleChanged) { C.role = $('role').value; toast('Changes saved. Role is now ' + C.role + ': ' + C.name + "'s open sessions have ended; the new role applies at the next sign-in."); }
+  else toast('Changes saved.');
 });
-$('deact').onclick = () => $('dModal').classList.add('open');
+$('deact').onclick = () => {
+  const b = $('block');
+  if (C.reports.length) { b.innerHTML = '<b>' + C.name + ' cannot be deactivated.</b> They have ' + C.reports.length + ' active direct reports: ' + links(C.reports) + '. Assign them a new manager first.'; b.style.display = ''; window.scrollTo(0, 0); return; }
+  if (C.waiting.length) { b.innerHTML = '<b>' + C.name + ' cannot be deactivated yet.</b> Decisions of inactive direct reports still wait for this manager:<ul style="margin:6px 0 0 18px;padding:0">' + C.waiting.map(x => '<li>' + x + '</li>').join('') + '</ul>The manager decides these items first.'; b.style.display = ''; window.scrollTo(0, 0); return; }
+  b.style.display = 'none'; $('dTitle').textContent = 'Deactivate ' + C.name + '?';
+  $('dText').textContent = C.name + ' can no longer sign in and will not appear in active lists. All profile, attendance, leave and salary records are kept. Items already waiting for a decision stay with their approver and can still be decided; other open items stay as they are.';
+  $('dModal').classList.add('open');
+};
 $('dNo').onclick = () => $('dModal').classList.remove('open');
-$('dYes').onclick = () => { $('dModal').classList.remove('open'); $('stBadges').innerHTML = '<span class="badge b-approved">Profile approved</span> <span class="badge b-inactive">Inactive</span>'; $('deact').disabled = true; toast('Anita Sharma deactivated.'); };
+$('dYes').onclick = () => { $('dModal').classList.remove('open'); $('stBadges').innerHTML = '<span class="badge b-approved">Profile approved</span> <span class="badge b-inactive">Inactive</span>'; $('deact').disabled = true; toast(C.name + ' deactivated.'); };
 """
 
-E02_CTRL = r""" Mode: <select id="mode" aria-label="Mode"><option value="create">Create (onboard)</option><option value="edit">Edit existing</option></select>
+E02_CTRL = r""" Mode: <select id="mode" aria-label="Mode"><option value="create">Create (onboard)</option><option value="edit">Edit existing (Anita Sharma)</option><option value="mgr">Edit a manager with active reports (Rahul Mehta)</option><option value="wait">Edit a manager whose inactive report has waiting items (Priya Nair)</option></select>
 <span>Tip: email vikram.singh@pms.local shows the duplicate error</span>"""
 
 
@@ -303,7 +327,8 @@ E04_BODY = r"""
     <tbody id="rows"></tbody>
   </table>
   <div class="form-actions" id="acts"><a class="btn" href="scr-sh-04-approvals.html">Back</a><button class="btn danger" id="rej">Reject</button><button class="btn primary" id="apr">Approve</button></div>
-  <div class="form-actions" id="back" style="display:none"><a class="btn" href="scr-eims-01-directory.html">Back to My Team</a></div>
+  <div class="form-actions" id="back" style="display:none"><a class="btn" id="backLink" href="scr-eims-01-directory.html">Back to My Team</a></div>
+  <div class="form-actions" id="backInbox" style="display:none"><a class="btn" href="scr-sh-04-approvals.html">Back to approvals</a></div>
 </div>
 """
 
@@ -333,22 +358,23 @@ function setMode(m) {
   $('rows').innerHTML = F.map(([k, o, n]) => { const ch = upd && o !== n;
     return '<tr' + (ch ? ' style="background:var(--warning-tint)"' : '') + '><td class="muted">' + k + '</td>' + (upd ? '<td' + (ch ? ' style="text-decoration:line-through;color:var(--text-3)"' : '') + '>' + o + '</td>' : '') +
       '<td>' + n + (ch ? ' <span class="badge b-warn">Changed</span>' : '') + '</td></tr>'; }).join('');
-  const wd = m === 'withdrawn';
+  const wd = m === 'withdrawn', dec = m === 'decided';
   $('banner').style.display = view ? 'none' : '';
-  $('banner').className = 'alert ' + (wd ? 'warn' : 'info');
-  $('banner').textContent = wd ? 'Withdrawn by the employee on 18 Nov 2026, 14:30. No action is possible.' : upd ? 'Profile change request: 2 fields changed (highlighted). The profile stays Approved; approving applies the new values.' : 'New profile, first submission. Check the details before approving.';
-  $('acts').style.display = view || wd ? 'none' : ''; $('back').style.display = view ? '' : 'none';
-  $('stBadge').innerHTML = view ? '<span class="badge b-approved">Approved</span>' : wd ? '<span class="badge b-cancelled">Withdrawn</span>' : upd ? '<span class="badge b-approved">Approved</span> <span class="badge b-submitted">Change request: Submitted</span>' : '<span class="badge b-submitted">Submitted</span>';
+  $('banner').className = 'alert ' + (wd || dec ? 'warn' : 'info');
+  $('banner').textContent = dec ? 'Already approved by Rahul Mehta on 16 Nov 2026, 10:05. No action is possible.' : wd ? 'Withdrawn by the employee on 18 Nov 2026, 14:30. No action is possible.' : upd ? 'Profile change request: 2 fields changed (highlighted). The profile stays Approved; approving applies the new values.' : 'New profile, first submission. Check the details before approving.';
+  $('acts').style.display = view || wd || dec ? 'none' : ''; $('back').style.display = view ? '' : 'none'; $('backInbox').style.display = wd || dec ? '' : 'none';
+  $('stBadge').innerHTML = view || dec ? '<span class="badge b-approved">Approved</span>' : wd ? '<span class="badge b-cancelled">Withdrawn</span>' : upd ? '<span class="badge b-approved">Approved</span> <span class="badge b-submitted">Change request: Submitted</span>' : '<span class="badge b-submitted">Submitted</span>';
 }
 $('mode').addEventListener('change', e => setMode(e.target.value));
 setMode(new URLSearchParams(location.search).get('mode') || 'update');
+function onRole(r) { $('backLink').textContent = r === 'admin' ? 'Back to employees' : 'Back to My Team'; }
 $('apr').onclick = () => { $('acts').style.display = 'none'; $('stBadge').innerHTML = '<span class="badge b-approved">Approved</span>'; toast('Profile approved.'); };
 $('rej').onclick = () => { $('rjText').value = ''; $('rjErr').hidden = true; $('rjModal').classList.add('open'); };
 $('rjNo').onclick = () => $('rjModal').classList.remove('open');
 $('rjYes').onclick = () => { if (!$('rjText').value.trim()) { $('rjErr').hidden = false; return; } $('rjModal').classList.remove('open'); $('acts').style.display = 'none'; $('stBadge').innerHTML = '<span class="badge b-rejected">Rejected</span>'; toast('Profile rejected and returned to Meera Joshi.'); };
 """
 
-E04_CTRL = r""" Case: <select id="mode" aria-label="Case"><option value="new">New profile (first submission)</option><option value="update" selected>Profile change request</option><option value="withdrawn">Change request withdrawn by the employee</option><option value="view">Read-only view (from My Team)</option></select>"""
+E04_CTRL = r""" Case: <select id="mode" aria-label="Case"><option value="new">New profile (first submission)</option><option value="update" selected>Profile change request</option><option value="withdrawn">Change request withdrawn by the employee</option><option value="decided">Already decided (opened from an old link)</option><option value="view">Read-only view (from My Team / Employees)</option></select>"""
 
 
 def e04():

@@ -24,9 +24,10 @@ const LV = [
 
 # ---------------------------------------------------------------- SCR-LMS-01
 L01_HEAD = r"""<div><h1>Leave</h1><p class="lead">Your leave requests. Each request needs your manager's approval.</p></div>
-<div><a class="btn primary" href="scr-lms-02-request.html">+ Request leave</a></div>"""
+<div><a class="btn primary" id="newBtn" href="scr-lms-02-request.html">+ Request leave</a></div>"""
 
 L01_BODY = r"""
+<div class="alert warn" id="profBanner" role="status" style="display:none;margin-bottom:16px">Your profile must be approved before you can request leave. <a href="scr-eims-03-my-profile.html">Open My Profile</a></div>
 <div class="tabs" data-roles="manager"><a href="scr-lms-01-my-leave.html" class="on">My leave</a><a href="scr-lms-03-team-review.html">Team<span class="count">2</span></a></div>
 <div class="grid g4" style="margin-bottom:16px">
   <div class="card tile"><div class="k">Casual taken (2026)</div><div class="v" id="tC"></div><div class="s">Approved days</div></div>
@@ -66,12 +67,13 @@ $('cNo').onclick = () => $('cModal').classList.remove('open');
 $('cYes').onclick = () => { $('cModal').classList.remove('open'); cur.st = 'Cancelled'; render(); toast('Leave request cancelled.'); };
 ['fs', 'ft'].forEach(i => $(i).addEventListener('input', render));
 render();
+document.getElementById('pst').addEventListener('change', e => { const no = e.target.value === 'no', b = document.getElementById('newBtn'); document.getElementById('profBanner').style.display = no ? '' : 'none'; b.setAttribute('aria-disabled', no); b.style.pointerEvents = no ? 'none' : ''; b.style.opacity = no ? '.5' : ''; b.tabIndex = no ? -1 : 0; });
 """
 
 
 def l01():
     return shell("SCR-LMS-01", "My leave", "leave", "My work / Leave", L01_HEAD, L01_BODY, L01_SCRIPT,
-                 roles=("employee", "manager"), default="employee", modal=L01_MODAL)
+                 roles=("employee", "manager"), default="employee", modal=L01_MODAL, extra_controls=' Profile: <select id="pst" aria-label="Profile status"><option value="ok">Approved</option><option value="no">Not approved</option></select>')
 
 
 # ---------------------------------------------------------------- SCR-LMS-02
@@ -136,8 +138,11 @@ $('form').addEventListener('submit', e => {
 let editingId = null;
 function setCase(c) {
   $('case').value = c; editingId = c === 'fix' ? 2 : null;
-  $('banner').style.display = c === 'fix' ? '' : 'none';
-  $('banner').textContent = 'Rejected by Rahul Mehta on 30 Oct 2026: "Year-end release week — please pick dates in January." Change the dates and submit again.';
+  const np = c === 'noprof';
+  $('banner').style.display = c === 'fix' || np ? '' : 'none';
+  $('banner').className = 'alert ' + (np ? 'warn' : 'error');
+  $('banner').innerHTML = np ? 'Your profile must be approved before you can request leave. <a href="scr-eims-03-my-profile.html">Open My Profile</a>' : 'Rejected by Rahul Mehta on 30 Oct 2026: "Year-end release week — please pick dates in January." Change the dates and submit again.';
+  document.querySelectorAll('#form input, #form button[type=submit]').forEach(x => x.disabled = np);
   $('ttl').textContent = c === 'fix' ? 'Edit leave request' : 'Request leave';
   $('stBadge').innerHTML = c === 'fix' ? badge('Rejected') : '';
   if (c === 'fix') { document.querySelector('input[value=Earned]').checked = true; $('fd').value = '2026-12-22'; $('td').value = '2026-12-26'; }
@@ -150,7 +155,7 @@ $('case').addEventListener('change', e => setCase(e.target.value));
 setCase(new URLSearchParams(location.search).get('case') || 'new');
 """
 
-L02_CTRL = r""" Case: <select id="case" aria-label="Case"><option value="new">New request</option><option value="fix">Fix rejected (Earned, 22–26 Dec)</option><option value="overlap">Overlap with pending leave (submit)</option><option value="att">Clash with attendance (submit)</option></select>"""
+L02_CTRL = r""" Case: <select id="case" aria-label="Case"><option value="new">New request</option><option value="fix">Fix rejected (Earned, 22–26 Dec)</option><option value="overlap">Overlap with pending leave (submit)</option><option value="att">Clash with attendance (submit)</option><option value="noprof">Profile not approved</option></select>"""
 
 
 def l02():
@@ -159,7 +164,8 @@ def l02():
 
 
 # ---------------------------------------------------------------- SCR-LMS-03
-L03_HEAD = r"""<div><h1>Team leave</h1><p class="lead">Approve your direct reports' leave (Admin: the top-level employee's). See who else is away before deciding.</p></div>"""
+L03_HEAD = r"""<div><h1>Team leave</h1><p class="lead">Approve your direct reports' leave (Admin: the top-level employee's). See who else is away before deciding.</p></div>
+<div id="backInbox" style="display:none"><a class="btn" href="scr-sh-04-approvals.html">← Back to approvals</a></div>"""
 
 L03_BODY = r"""
 <div class="tabs" data-roles="manager"><a href="scr-lms-01-my-leave.html">My leave</a><a href="#" class="on">Team</a></div>
@@ -226,6 +232,7 @@ $('rows').addEventListener('click', e => { const b = e.target.closest('button[da
 $('rjNo').onclick = () => $('rjModal').classList.remove('open');
 $('rjYes').onclick = () => { if (!$('rjText').value.trim()) { $('rjErr').hidden = false; return; } $('rjModal').classList.remove('open'); decide([cur.id], 'Rejected', $('rjText').value.trim()); toast('Leave rejected and returned to ' + cur.emp + '.'); };
 render();
+if (new URLSearchParams(location.search).get('from') === 'inbox') document.getElementById('backInbox').style.display = '';
 """
 
 

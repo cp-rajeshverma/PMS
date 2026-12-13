@@ -3,11 +3,13 @@
 | Field | Value |
 | --- | --- |
 | Screen Id | SCR-LMS-03 |
+| Document ID | PMS-UX-SCR-LMS-03 |
 | Module | LMS |
 | Roles | Manager (direct reports); Admin (top-level employee only, read limited to those records, D-58) |
 | User journeys | UJ-LMS-04 |
 | Mockup | `docs/01-ux/mockups/html/scr-lms-03-team-review.html` |
-| Version / status | 1.3 / Approved (D-219; v1.1 D-105) |
+| Version / status | 1.5 / Draft – approval pending (D-221); previous 1.3 / Approved (D-219; v1.1 D-105) |
+| Revision | 0.1 |
 | Last updated | 2026-12-13 |
 
 ## 1. Purpose
@@ -25,6 +27,7 @@ Under Leave, a "Team" tab with **Pending** and **History** sub-tabs, filters by 
 | Leave → Team tab, SCR-SH-04 "Open" | This screen | Manager |
 | SCR-SH-04 "Open" | This screen (top-level employee only) | Admin |
 | "My leave" tab | SCR-LMS-01 | – |
+| "Back to approvals" | SCR-SH-04 | Opened from the inbox |
 
 ## 4. Fields
 
@@ -33,7 +36,7 @@ Under Leave, a "Team" tab with **Pending** and **History** sub-tabs, filters by 
 | Employee, Type, Dates, Days | Text | – | – | Leave + Employee | None |
 | Also away | Text + count | – | Overlapping approved or submitted leave of the same manager's team (BR-LMS-09) | Leave (team) | None |
 | Submitted / Decision | Text | – | – | Leave.submittedDate (Submitted Date, last submission, BR-LMS-07); approverId, approvedDate, remarks | None |
-| History date range | Dates | N | From ≤ To; default current month | – | Manager, Admin |
+| History date range | Dates | N | From ≤ To; default current month (FR-LMS-020) | – | Manager, Admin |
 | Remarks (dialog) | Text area | Y | Not blank, max 500 (BR-CMN-03) | Leave.remarks | Manager |
 
 ## 5. Actions

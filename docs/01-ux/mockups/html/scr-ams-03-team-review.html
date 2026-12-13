@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="assets/pms-mockup.css">
 </head>
 <body>
-<div class="mock-bar" role="region" aria-label="Mockup controls"><strong>Mockup controls</strong>View as: <label><input type="radio" name="role" value="manager" checked> Manager</label><label><input type="radio" name="role" value="admin"> Admin</label> <button type="button" class="btn sm" id="mockStale">Show: changed by someone else</button><span class="mock-id">SCR-AMS-03 · Team attendance review · v1.4</span></div>
+<div class="mock-bar" role="region" aria-label="Mockup controls"><strong>Mockup controls</strong>View as: <label><input type="radio" name="role" value="manager" checked> Manager</label><label><input type="radio" name="role" value="admin"> Admin</label> <button type="button" class="btn sm" id="mockStale">Show: changed by someone else</button><span class="mock-id">SCR-AMS-03 · Team attendance review · v1.5</span></div>
 <div class="app">
   <header class="header">
     <div class="brand"><div class="brand-mark" aria-hidden="true">P</div>PMS <small>Payroll Management System</small></div>
@@ -26,7 +26,8 @@
   <nav class="side" aria-label="Main menu"><div class="nav"><a href="scr-sh-03-dashboard.html" data-roles="employee manager admin">Home</a><a href="scr-sh-04-approvals.html" data-roles="manager admin">Approvals <span class="count" id="pending">0</span></a><div class="nav-label" data-roles="employee manager">My work</div><a href="scr-eims-03-my-profile.html" data-roles="employee manager">My Profile</a><a href="scr-ams-01-my-attendance.html" class="active" data-roles="employee manager">Attendance</a><a href="scr-lms-01-my-leave.html" data-roles="employee manager">Leave</a><a href="scr-sms-01-my-salary.html" data-roles="employee manager">Salary</a><div class="nav-label" data-roles="manager admin">People</div><a href="scr-eims-01-directory.html" id="empLink" data-roles="manager admin">Employees</a></div></nav>
   <main class="main">
     <div class="crumbs">My work / Attendance / Team</div>
-    <div class="page-head"><div><h1>Team attendance</h1><p class="lead">Approve your direct reports' daily attendance (Admin: the top-level employee's). Approval generates their salary record. History shows the current month by default and includes reports who became inactive.</p></div></div>
+    <div class="page-head"><div><h1>Team attendance</h1><p class="lead">Approve your direct reports' daily attendance (Admin: the top-level employee's). Approval generates their salary record. History shows the current month by default and includes reports who became inactive.</p></div>
+<div id="backInbox" style="display:none"><a class="btn" href="scr-sh-04-approvals.html">← Back to approvals</a></div></div>
 
 <div class="tabs" data-roles="manager"><a href="scr-ams-01-my-attendance.html">My attendance</a><a href="#" class="on">Team</a></div>
 <div class="alert info" data-roles="admin" style="margin-bottom:12px">You see only the top-level employee's attendance, for review and decision (D-58).</div>
@@ -43,7 +44,7 @@
 <div class="tbl-wrap" id="wrap"><table class="t"><thead id="thead"></thead><tbody id="rows"></tbody></table></div>
 <div class="card empty" id="empty" style="display:none"><b>Nothing pending</b>All attendance in this range has been decided.</div>
 
-    <div class="footer">PMS POC · v1.4</div>
+    <div class="footer">PMS POC · v1.5</div>
   </main>
 </div>
 
@@ -115,6 +116,7 @@ $('mockStale').onclick = () => { document.querySelectorAll('.modal-bg.open').for
 $('staleRefresh').onclick = () => { $('stale').style.display = 'none'; render(); toast('List refreshed.'); };
 $('roYes').onclick = () => { if (!$('roText').value.trim()) { $('roErr').hidden = false; return; } $('roModal').classList.remove('open'); cur.disputed = false; decide([cur.id], 'Rejected', $('roText').value.trim()); toast('Attendance reopened. Salary record voided.'); };
 render();
+if (new URLSearchParams(location.search).get('from') === 'inbox') document.getElementById('backInbox').style.display = '';
 
 applyRole('manager');
 </script>

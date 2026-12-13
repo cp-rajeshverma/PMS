@@ -3,11 +3,13 @@
 | Field | Value |
 | --- | --- |
 | Screen Id | SCR-EIMS-03 |
+| Document ID | PMS-UX-SCR-EIMS-03 |
 | Module | EIMS |
 | Roles | Employee, Manager (own profile) |
 | User journeys | UJ-EIMS-02, UJ-EIMS-04, UJ-EIMS-05 |
 | Mockup | `docs/01-ux/mockups/html/scr-eims-03-my-profile.html` |
-| Version / status | 1.3 / Approved (D-219; v1.1 D-105) |
+| Version / status | 1.5 / Draft – approval pending (D-221); previous 1.3 / Approved (D-219; v1.1 D-105) |
+| Revision | 0.1 |
 | Last updated | 2026-12-13 |
 
 ## 1. Purpose

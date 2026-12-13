@@ -2,10 +2,12 @@
 
 | Field | Value |
 | --- | --- |
-| Version | 1.4 |
-| Status | Approved v1.4 (D-220): UJ-AMS-04 screens and the manager's "My Team" menu label corrected; approved v1.3 (D-219): Administrator exception of D-214 shown in the journeys and mockups, journey UJ-SH-06 added, rule references aligned with the BRD baseline v1.1; v1.1 approved (D-105) – BRD open items OI-01, OI-06 to OI-11 applied; v1.0 approved (D-34) |
+| Document ID | PMS-UX-JOURNEY-INDEX |
+| Version | 1.5 |
+| Revision | 0.1 |
+| Status | Draft v1.5 – approval pending (D-221): findings of the UX quality review QR-008 applied (role change in UJ-EIMS-06, deactivation block in UJ-EIMS-07, document control); approved v1.4 (D-220): UJ-AMS-04 screens and the manager's "My Team" menu label corrected; approved v1.3 (D-219): Administrator exception of D-214 shown in the journeys and mockups, journey UJ-SH-06 added, rule references aligned with the BRD baseline v1.1; v1.1 approved (D-105) – BRD open items OI-01, OI-06 to OI-11 applied; v1.0 approved (D-34) |
 | Owner | Rajesh Verma (product owner) |
-| Inputs | BRD v1.0 baseline, decisions D-01 to D-32; v1.1: BRD set (PMS-BRD v1.0 rev 0.15) and decisions D-58 to D-104; v1.3: BRD baseline v1.1 (D-217) and decisions D-214, D-218 |
+| Inputs | BRD v1.0 baseline, decisions D-01 to D-32; v1.1: BRD set (PMS-BRD v1.0 rev 0.15) and decisions D-58 to D-104; v1.3: BRD baseline v1.1 (D-217) and decisions D-214, D-218; v1.5: findings QF-091 to QF-100 and decision D-221 |
 | Last updated | 2026-12-13 |
 
 PMS has **31 user journeys** (27 user-facing, 4 backend jobs) across **17 screens**. Every screen sits inside one shell app (ADR-001).
@@ -32,8 +34,8 @@ PMS has **31 user journeys** (27 user-facing, 4 backend jobs) across **17 screen
 | UJ-EIMS-03 | Review a team member's profile | Manager (Admin for top-level) | Pending approval | SCR-SH-04 → SCR-EIMS-04 | New profile or change request Approved, or Rejected with remarks |
 | UJ-EIMS-04 | Fix and resubmit a rejected profile | Employee | Rejection on dashboard | SCR-SH-03 → SCR-EIMS-03 | Profile Submitted again |
 | UJ-EIMS-05 | Update my approved profile | Employee | Personal details change | SCR-EIMS-03 | Profile change request submitted; the profile stays Approved and in use until the request is decided (D-70) |
-| UJ-EIMS-06 | Change manager or hourly wage rate | Admin | Org or pay change | SCR-EIMS-01 → SCR-EIMS-02 | Updated; future wages use new rate |
-| UJ-EIMS-07 | Deactivate an employee | Admin | Leaver | SCR-EIMS-01 → SCR-EIMS-02 | Inactive; cannot log in; history kept |
+| UJ-EIMS-06 | Change role, manager, hourly wage rate or date of joining | Admin | Org, role or pay change | SCR-EIMS-01 → SCR-EIMS-02 | Updated; future wages use the new rate; a role change ends the employee's open sessions and applies at the next sign-in; Manager → Employee refused while they have active direct reports (BR-EIMS-06, D-221) |
+| UJ-EIMS-07 | Deactivate an employee | Admin | Leaver | SCR-EIMS-01 → SCR-EIMS-02 | Inactive; cannot log in; history kept. Refused while the employee has active direct reports, or decisions of inactive direct reports still wait for them; the message lists them (BR-CMN-14, D-29, D-213, D-221) |
 | UJ-EIMS-08 | Reset an employee's password | Admin | User request | SCR-EIMS-01 | Temporary password issued |
 | UJ-EIMS-09 | View my team / all employees | Manager, Admin | Menu | SCR-EIMS-01 → SCR-EIMS-04 (read-only) | Information found |
 

@@ -3,11 +3,13 @@
 | Field | Value |
 | --- | --- |
 | Screen Id | SCR-LMS-02 |
+| Document ID | PMS-UX-SCR-LMS-02 |
 | Module | LMS (checks attendance days via AMS) |
 | Roles | Employee, Manager (own leave) |
 | User journeys | UJ-LMS-01, UJ-LMS-03 |
 | Mockup | `docs/01-ux/mockups/html/scr-lms-02-request.html` |
-| Version / status | 1.3 / Approved (D-219; v1.1 D-105) |
+| Version / status | 1.5 / Draft – approval pending (D-221); previous 1.3 / Approved (D-219; v1.1 D-105) |
+| Revision | 0.1 |
 | Last updated | 2026-12-13 |
 
 ## 1. Purpose
@@ -58,6 +60,7 @@ Leave type as three option buttons (Casual, Sick, Earned), From and To dates, an
 | Loading | Submit disabled while saving |
 | Validation error | "To date must be on or after From date", "Overlaps your submitted Casual leave (…)", "You already have attendance on Tue 10 Nov…" |
 | System error | Alert: "Leave request could not be submitted. Please try again." |
+| Profile not approved | Banner: "Your profile must be approved before you can request leave." with a link to My Profile; fields and Submit disabled (VR-LMS-06) |
 
 ## 8. Accessibility
 

@@ -3,11 +3,13 @@
 | Field | Value |
 | --- | --- |
 | Screen Id | SCR-SH-02 |
+| Document ID | PMS-UX-SCR-SH-02 |
 | Module | Shell ("Update password" page of the identity provider, same style as SCR-SH-01) |
 | Roles | All |
 | User journeys | UJ-SH-02, UJ-SH-06 |
 | Mockup | `docs/01-ux/mockups/html/scr-sh-02-set-password.html` |
-| Version / status | 1.3 / Approved (D-219; v1.1 D-105) |
+| Version / status | 1.5 / Draft – approval pending (D-221); previous 1.3 / Approved (D-219; v1.1 D-105) |
+| Revision | 0.1 |
 | Last updated | 2026-12-13 |
 
 ## 1. Purpose

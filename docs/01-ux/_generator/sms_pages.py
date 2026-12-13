@@ -84,7 +84,8 @@ def s01():
 
 
 # ---------------------------------------------------------------- SCR-SMS-02
-S02_HEAD = r"""<div><h1>Team salary</h1><p class="lead">Approve your direct reports' generated wages and resolve disputes (Admin: the top-level employee's and, as an exception, records left without an active approver). Your own salary records are not listed here.</p></div>"""
+S02_HEAD = r"""<div><h1>Team salary</h1><p class="lead">Approve your direct reports' generated wages and resolve disputes (Admin: the top-level employee's and, as an exception, records left without an active approver). Your own salary records are not listed here.</p></div>
+<div id="backInbox" style="display:none"><a class="btn" href="scr-sh-04-approvals.html">← Back to approvals</a></div>"""
 
 S02_BODY = r"""
 <div class="tabs" data-roles="manager"><a href="scr-sms-01-my-salary.html">My salary</a><a href="#" class="on">Team</a></div>
@@ -184,6 +185,7 @@ $('staleRefresh').onclick = () => { $('stale').style.display = 'none'; render();
 function onRole() { render(); }
 $('roYes').onclick = () => { if (!$('roText').value.trim()) { $('roErr').hidden = false; return; } $('roModal').classList.remove('open'); cur.st = 'Voided'; cur.note = 'Void reason: attendance reopened after dispute'; render(); toast('Attendance reopened. Salary record voided.'); };
 render();
+if (new URLSearchParams(location.search).get('from') === 'inbox') document.getElementById('backInbox').style.display = '';
 """
 
 

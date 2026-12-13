@@ -3,11 +3,13 @@
 | Field | Value |
 | --- | --- |
 | Screen Id | SCR-SMS-01 |
+| Document ID | PMS-UX-SCR-SMS-01 |
 | Module | SMS |
 | Roles | Employee, Manager (own salary; Manager also sees a "Team" tab) |
 | User journeys | UJ-SMS-02, UJ-SMS-04 |
 | Mockup | `docs/01-ux/mockups/html/scr-sms-01-my-salary.html` |
-| Version / status | 1.3 / Approved (D-219; v1.1 D-105) |
+| Version / status | 1.5 / Draft – approval pending (D-221); previous 1.3 / Approved (D-219; v1.1 D-105) |
+| Revision | 0.1 |
 | Last updated | 2026-12-13 |
 
 ## 1. Purpose

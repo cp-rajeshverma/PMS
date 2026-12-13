@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="assets/pms-mockup.css">
 </head>
 <body>
-<div class="mock-bar" role="region" aria-label="Mockup controls"><strong>Mockup controls</strong>View as: <label><input type="radio" name="role" value="employee" checked> Employee</label><label><input type="radio" name="role" value="manager"> Manager</label><span class="mock-id">SCR-AMS-01 · My attendance · v1.4</span></div>
+<div class="mock-bar" role="region" aria-label="Mockup controls"><strong>Mockup controls</strong>View as: <label><input type="radio" name="role" value="employee" checked> Employee</label><label><input type="radio" name="role" value="manager"> Manager</label> Profile: <select id="pst" aria-label="Profile status"><option value="ok">Approved</option><option value="no">Not approved</option></select><span class="mock-id">SCR-AMS-01 · My attendance · v1.5</span></div>
 <div class="app">
   <header class="header">
     <div class="brand"><div class="brand-mark" aria-hidden="true">P</div>PMS <small>Payroll Management System</small></div>
@@ -27,8 +27,9 @@
   <main class="main">
     <div class="crumbs">My work / Attendance</div>
     <div class="page-head"><div><h1>Attendance</h1><p class="lead">Your daily attendance. Each day needs your manager's approval.</p></div>
-<div><a class="btn primary" href="scr-ams-02-entry.html">+ Enter attendance</a></div></div>
+<div><a class="btn primary" id="newBtn" href="scr-ams-02-entry.html">+ Enter attendance</a></div></div>
 
+<div class="alert warn" id="profBanner" role="status" style="display:none;margin-bottom:16px">Your profile must be approved before you can enter attendance. <a href="scr-eims-03-my-profile.html">Open My Profile</a></div>
 <div class="tabs" data-roles="manager"><a href="scr-ams-01-my-attendance.html" class="on">My attendance</a><a href="scr-ams-03-team-review.html">Team<span class="count">3</span></a></div>
 <div class="grid g4" style="margin-bottom:16px">
   <div class="card tile"><div class="k">Approved hours</div><div class="v" id="tH"></div><div class="s" id="tD"></div></div>
@@ -57,7 +58,7 @@
   <table class="t"><thead><tr><th>Date</th><th>From</th><th>To</th><th class="num">Hours</th><th>Status</th><th>Manager remarks</th><th class="act">Actions</th></tr></thead><tbody id="rows"></tbody></table>
 </div>
 
-    <div class="footer">PMS POC · v1.4</div>
+    <div class="footer">PMS POC · v1.5</div>
   </main>
 </div>
 
@@ -113,6 +114,7 @@ $('grid').addEventListener('click', e => { const c = e.target.closest('button.ce
 function view(v) { const cal = v === 'cal'; $('cal').style.display = cal ? '' : 'none'; $('legend').style.display = cal ? 'flex' : 'none'; $('list').style.display = cal ? 'none' : '';
   $('vCal').setAttribute('aria-pressed', cal); $('vList').setAttribute('aria-pressed', !cal); $('vCal').classList.toggle('primary', cal); $('vList').classList.toggle('primary', !cal); }
 $('vCal').onclick = () => view('cal'); $('vList').onclick = () => view('list'); view('cal');
+document.getElementById('pst').addEventListener('change', e => { const no = e.target.value === 'no', b = document.getElementById('newBtn'); document.getElementById('profBanner').style.display = no ? '' : 'none'; b.setAttribute('aria-disabled', no); b.style.pointerEvents = no ? 'none' : ''; b.style.opacity = no ? '.5' : ''; b.tabIndex = no ? -1 : 0; });
 
 applyRole('employee');
 </script>

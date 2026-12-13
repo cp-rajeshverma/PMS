@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="assets/pms-mockup.css">
 </head>
 <body>
-<div class="mock-bar" role="region" aria-label="Mockup controls"><strong>Mockup controls</strong>View as: <label><input type="radio" name="role" value="manager" checked> Manager</label><label><input type="radio" name="role" value="admin"> Admin</label> Case: <select id="mode" aria-label="Case"><option value="new">New profile (first submission)</option><option value="update" selected>Profile change request</option><option value="withdrawn">Change request withdrawn by the employee</option><option value="view">Read-only view (from My Team)</option></select><span class="mock-id">SCR-EIMS-04 · Profile review · v1.4</span></div>
+<div class="mock-bar" role="region" aria-label="Mockup controls"><strong>Mockup controls</strong>View as: <label><input type="radio" name="role" value="manager" checked> Manager</label><label><input type="radio" name="role" value="admin"> Admin</label> Case: <select id="mode" aria-label="Case"><option value="new">New profile (first submission)</option><option value="update" selected>Profile change request</option><option value="withdrawn">Change request withdrawn by the employee</option><option value="decided">Already decided (opened from an old link)</option><option value="view">Read-only view (from My Team / Employees)</option></select><span class="mock-id">SCR-EIMS-04 · Profile review · v1.5</span></div>
 <div class="app">
   <header class="header">
     <div class="brand"><div class="brand-mark" aria-hidden="true">P</div>PMS <small>Payroll Management System</small></div>
@@ -35,10 +35,11 @@
     <tbody id="rows"></tbody>
   </table>
   <div class="form-actions" id="acts"><a class="btn" href="scr-sh-04-approvals.html">Back</a><button class="btn danger" id="rej">Reject</button><button class="btn primary" id="apr">Approve</button></div>
-  <div class="form-actions" id="back" style="display:none"><a class="btn" href="scr-eims-01-directory.html">Back to My Team</a></div>
+  <div class="form-actions" id="back" style="display:none"><a class="btn" id="backLink" href="scr-eims-01-directory.html">Back to My Team</a></div>
+  <div class="form-actions" id="backInbox" style="display:none"><a class="btn" href="scr-sh-04-approvals.html">Back to approvals</a></div>
 </div>
 
-    <div class="footer">PMS POC · v1.4</div>
+    <div class="footer">PMS POC · v1.5</div>
   </main>
 </div>
 
@@ -69,15 +70,16 @@ function setMode(m) {
   $('rows').innerHTML = F.map(([k, o, n]) => { const ch = upd && o !== n;
     return '<tr' + (ch ? ' style="background:var(--warning-tint)"' : '') + '><td class="muted">' + k + '</td>' + (upd ? '<td' + (ch ? ' style="text-decoration:line-through;color:var(--text-3)"' : '') + '>' + o + '</td>' : '') +
       '<td>' + n + (ch ? ' <span class="badge b-warn">Changed</span>' : '') + '</td></tr>'; }).join('');
-  const wd = m === 'withdrawn';
+  const wd = m === 'withdrawn', dec = m === 'decided';
   $('banner').style.display = view ? 'none' : '';
-  $('banner').className = 'alert ' + (wd ? 'warn' : 'info');
-  $('banner').textContent = wd ? 'Withdrawn by the employee on 18 Nov 2026, 14:30. No action is possible.' : upd ? 'Profile change request: 2 fields changed (highlighted). The profile stays Approved; approving applies the new values.' : 'New profile, first submission. Check the details before approving.';
-  $('acts').style.display = view || wd ? 'none' : ''; $('back').style.display = view ? '' : 'none';
-  $('stBadge').innerHTML = view ? '<span class="badge b-approved">Approved</span>' : wd ? '<span class="badge b-cancelled">Withdrawn</span>' : upd ? '<span class="badge b-approved">Approved</span> <span class="badge b-submitted">Change request: Submitted</span>' : '<span class="badge b-submitted">Submitted</span>';
+  $('banner').className = 'alert ' + (wd || dec ? 'warn' : 'info');
+  $('banner').textContent = dec ? 'Already approved by Rahul Mehta on 16 Nov 2026, 10:05. No action is possible.' : wd ? 'Withdrawn by the employee on 18 Nov 2026, 14:30. No action is possible.' : upd ? 'Profile change request: 2 fields changed (highlighted). The profile stays Approved; approving applies the new values.' : 'New profile, first submission. Check the details before approving.';
+  $('acts').style.display = view || wd || dec ? 'none' : ''; $('back').style.display = view ? '' : 'none'; $('backInbox').style.display = wd || dec ? '' : 'none';
+  $('stBadge').innerHTML = view || dec ? '<span class="badge b-approved">Approved</span>' : wd ? '<span class="badge b-cancelled">Withdrawn</span>' : upd ? '<span class="badge b-approved">Approved</span> <span class="badge b-submitted">Change request: Submitted</span>' : '<span class="badge b-submitted">Submitted</span>';
 }
 $('mode').addEventListener('change', e => setMode(e.target.value));
 setMode(new URLSearchParams(location.search).get('mode') || 'update');
+function onRole(r) { $('backLink').textContent = r === 'admin' ? 'Back to employees' : 'Back to My Team'; }
 $('apr').onclick = () => { $('acts').style.display = 'none'; $('stBadge').innerHTML = '<span class="badge b-approved">Approved</span>'; toast('Profile approved.'); };
 $('rej').onclick = () => { $('rjText').value = ''; $('rjErr').hidden = true; $('rjModal').classList.add('open'); };
 $('rjNo').onclick = () => $('rjModal').classList.remove('open');
