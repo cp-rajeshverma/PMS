@@ -1,5 +1,14 @@
 # SMD changelog
 
+## 2026-12-13 23:45 IST – refresh (BRD set v1.4 approved; QR-013 confirmed; health Green)
+
+- Refreshed from commit `ce94cb2` (5 commits since `5b850fe`: the previous refresh, BRD set v1.4 approved (D-224), QR-013 confirmed and BRD findings resolved, internal housekeeping); clean working tree.
+- Artifacts: the six BRD documents are now v1.4 (approved baseline, D-224); D-224 updated with the approval.
+- Quality: QR-013 (BRD 77.5 Pass) confirmed and now **stale** – it reviewed v1.4 revision 0.2 and the approval moved the documents to revision 1.0 (approval rows only); the Stage 2 quality criterion stays not met (information only, gate decision unchanged). 13 scores recomputed, 0 mismatched.
+- Findings: 30 closed – QF-012 to QF-026 (QR-003, fixed in BRD v1.1 / v1.2) and QF-142 to QF-157 except QF-146 (QR-012, fixed in v1.4). Open now: 30 Medium, 65 Low; no Critical or High.
+- Health **Amber → Green**: no Critical or High finding open, nothing overdue, no Fail band for the current stage or its next gate pairs.
+- Data: two activity entries; next actions updated (decide QF-158 to QF-178; re-run RUB-BRD on v1.4 rev 1.0 with the other stale reviews).
+
 ## 2026-12-13 23:35 IST – refresh (BRD set v1.2 and v1.3 approved, v1.4 re-reviewed; RUB-BRD re-reviewed)
 
 - Refreshed from commit `5b850fe` (28 commits since `60967c2`: four RUB-BRD re-reviews QR-010 to QR-013, BRD set v1.2 and v1.3 approved (D-222, D-223), BRD v1.4 change request (D-224) and its business re-review, SUP template §3.4 and internal housekeeping); clean working tree.
