@@ -1,10 +1,10 @@
 # PMS – Business Requirements Document (BRD) – Anchor
 
-Document ID: PMS-BRD-v1.0
+Document ID: PMS-BRD-v1.1
 Scope: business context, roles, end-to-end process, cross-module rules and system-wide NFRs; module requirements are in the module BRDs
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
-Date: November 2026
+Date: December 2026
 
 ## 1. Document control
 
@@ -29,8 +29,9 @@ Date: November 2026
 | 1.0 | 0.15 | 20-Nov-2026 | Rajesh Verma | Business open items decided (D-104): BR-CMN-01 (one top-level employee), BR-CMN-06 (pending items on deactivation), FR-CMN-004 (missing days up to yesterday), R-02, glossary, §3.3 and §13.1 (bulk import Phase 2); OI-02, OI-03, OI-04, OI-12 closed; module status in §2.3 |
 | 1.0 | 0.16 | 21-Nov-2026 | Rajesh Verma | UX set v1.1 approved (D-105): §2.2 UX input versions; §4.3 note; FR-CMN-015 source; OI-01, OI-06 to OI-11 closed; module BRD revisions in §2.3 |
 | 1.0 | 0.17 | 21-Nov-2026 | Rajesh Verma | Stakeholder review held (D-106): reviewers recorded in §1.2, verdict approved with no comments; HR Manager confirmed the business decisions of D-104; R-07 updated; module BRD revisions in §2.3 |
-| 1.0 | 0.18 | 09-Dec-2026 | Rajesh Verma | Business decisions of 9 Dec 2026 (D-213, PMS-HLD-Open-Items-Note): BR-CMN-14 and BR-CMN-15 widened; INT-11 added |
 | 1.0 | 1.0 | 21-Nov-2026 | Rajesh Verma | Approved baseline v1.0 (D-107); later changes only through change requests |
+| 1.1 | 0.1 | 09-Dec-2026 | Rajesh Verma | Business decisions of 9 Dec 2026 (D-213, PMS-HLD-Open-Items-Note): BR-CMN-14 and BR-CMN-15 widened; INT-11 added |
+| 1.1 | 0.2 | 13-Dec-2026 | Rajesh Verma | Change for baseline v1.1 (D-217, pending approval): Administrator exception for salary records left without an active approver (D-214) in §4.2 ROLE-ADM, §4.3 note and BR-CMN-14; §2.2 and §2.3 references; §11 rule counts (BR-SMS-14, VR-SMS-05) |
 
 ### 1.2 Review and approval
 
@@ -42,6 +43,7 @@ Reviewer names are sample names for the POC; each review decision was confirmed 
 | Business analyst | Ananya Desai (sample reviewer, POC – confirmed by Rajesh Verma) | 21-Nov-2026 | Reviewed – approved, no comments |
 | Business stakeholder | Sunil Bhatt (sample reviewer, POC – confirmed by Rajesh Verma) | 21-Nov-2026 | Reviewed – approved, no comments |
 | Business stakeholder | Meenakshi Pillai (sample reviewer, POC – confirmed by Rajesh Verma) | 21-Nov-2026 | Reviewed – approved, no comments |
+| Product owner | Rajesh Verma | – | v1.1 re-approval pending (D-217) |
 
 ## 2. Introduction
 
@@ -68,7 +70,7 @@ Users of the BRD set:
 | 2 | UX Summaries (`docs/01-ux/ux-summary/*.md`, 17 screens) | v1.1, approved (D-105) | Fields, actions, rules per screen |
 | 3 | UX mockups (`docs/01-ux/mockups/html/*.html`, 17 screens) | v1.1, approved (D-105) | Screen behaviour and layout |
 | 4 | PMS – Business Requirements Document (baseline) | v1.0 (D-09) | Input only; content redistributed into this BRD set (D-53) |
-| 5 | Decision log (`docs/decisions/decision-log.md`) | D-01 to D-103 | Approved decisions |
+| 5 | Decision log (`docs/decisions/decision-log.md`) | D-01 to D-217 | Approved decisions |
 | 6 | ADR-001 Frontend composition (`docs/decisions/adr/`) | Accepted (D-23) | Shell and module frontend constraint |
 
 **Downstream documents (consume the BRD set)**
@@ -84,11 +86,11 @@ Users of the BRD set:
 
 | Module | Document | Business owner / SME | Version | Status |
 | --- | --- | --- | --- | --- |
-| EIMS – Employee Information | PMS-BRD-M1-EIMS | HR Manager, Finance Manager | v1.0 (approved baseline) | Approved (D-107) |
-| AMS – Attendance | PMS-BRD-M2-AMS | HR Manager, Finance Manager | v1.0 (approved baseline) | Approved (D-107) |
-| LMS – Leave | PMS-BRD-M3-LMS | HR Manager, Finance Manager | v1.0 (approved baseline) | Approved (D-107) |
-| SMS – Salary | PMS-BRD-M4-SMS | HR Manager, Finance Manager | v1.0 (approved baseline) | Approved (D-107) |
-| SUP – Supporting functions | PMS-BRD-M5-SUP | HR Manager, Finance Manager | v1.0 (approved baseline) | Approved (D-107) |
+| EIMS – Employee Information | PMS-BRD-M1-EIMS | HR Manager, Finance Manager | v1.1 (re-baseline pending, D-217) | In review |
+| AMS – Attendance | PMS-BRD-M2-AMS | HR Manager, Finance Manager | v1.1 (re-baseline pending, D-217) | In review |
+| LMS – Leave | PMS-BRD-M3-LMS | HR Manager, Finance Manager | v1.1 (re-baseline pending, D-217) | In review |
+| SMS – Salary | PMS-BRD-M4-SMS | HR Manager, Finance Manager | v1.1 (re-baseline pending, D-217) | In review |
+| SUP – Supporting functions | PMS-BRD-M5-SUP | HR Manager, Finance Manager | v1.1 (re-baseline pending, D-217) | In review |
 
 ### 2.4 Glossary and abbreviations
 
@@ -232,7 +234,7 @@ All out-of-scope items are deferred, not rejected.
 | --- | --- | --- | --- | --- |
 | ROLE-EMP | Employee | Internal | Completes and maintains own profile; enters and submits own attendance; requests and cancels own leave; accepts or disputes own salary records; changes own password | Own |
 | ROLE-MGR | Manager | Internal | Everything an Employee can do for own records, plus: approves or rejects direct reports' profiles, attendance and leave; approves direct reports' salary records; resolves their salary disputes (keep as is, or reopen attendance). Own records are approved by own manager (BR-CMN-08) | Own + direct reports (no skip-level) |
-| ROLE-ADM | PMS Administrator (Admin) | Internal | Onboards employees; maintains role, manager, hourly wage rate and date of joining; deactivates employees; resets passwords; approves all records of the top-level employee (profile, attendance, leave, salary, disputes) (D-58). Has no personal records (D-24) | All employee master data (EIMS); top-level employee's records for approval only |
+| ROLE-ADM | PMS Administrator (Admin) | Internal | Onboards employees; maintains role, manager, hourly wage rate and date of joining; deactivates employees; resets passwords; approves all records of the top-level employee (profile, attendance, leave, salary, disputes) (D-58); as an exception, decides a salary record left without an active approver, with a justification (D-214, BR-SMS-14). Has no personal records (D-24) | All employee master data (EIMS); top-level employee's records for approval only; salary records left without an active approver (exception, BR-SMS-14) |
 | SYS-EIMS | Employee service | System | Generates the Employee Id and temporary password at onboarding (UJ-SYS-04) | Employee records it creates |
 | SYS-SMS | Salary service | System | Generates salary records on attendance approval and voids them when attendance is reopened (UJ-SYS-01, UJ-SYS-03) | All salary records |
 | SYS-REC | Reconciliation job | System | Nightly at 01:00 IST: creates missed salary records, voids salary records whose attendance is no longer Approved and logs other mismatches (UJ-SYS-02, D-90) | All approved attendance and salary records |
@@ -255,7 +257,7 @@ Screen-level access is in each module BRD §4.2. R = read, R/W = read and write,
 
 Notes:
 
-- Admin has no access to other employees' attendance, leave or salary (D-58). For the top-level employee only, Admin opens the module review screen to see the detail and decide (UX v1.1, D-105).
+- Admin has no access to other employees' attendance, leave or salary (D-58). For the top-level employee only, Admin opens the module review screen to see the detail and decide (UX v1.1, D-105). As an exception, the Admin may also decide a salary record left without an active approver after its manager was deactivated, with a justification in the remarks, to close the process (D-214, BR-SMS-14).
 - A manager never sees or approves their own records in approval views (BR-CMN-08).
 - Inactive employees cannot sign in; their history is kept (BR-CMN-06).
 
@@ -382,7 +384,7 @@ Rules that affect two or more modules are defined here once and referenced by id
 | BR-CMN-11 | While a profile change request is open, the profile stays Approved; the other modules keep using it and the employee keeps working normally. Approved changes apply from the moment of approval. | EIMS, AMS, LMS, SMS | D-29 (UXQ-14), D-70 |
 | BR-CMN-12 | An approver can approve several records at once; rejection is one record at a time. | EIMS, AMS, LMS, SMS | D-24 (UXQ-01) |
 | BR-CMN-13 | Admin-owned details (role, manager, hourly wage rate, date of joining) change without employee approval or a change request. A new hourly wage rate applies only to salary records generated after the change; existing salary records keep the rate copied when they were generated. | EIMS, SMS | D-05 (S1), SCR-EIMS-02; baseline SMS-R2 |
-| BR-CMN-14 | A manager who still has active direct reports cannot be deactivated until the Admin reassigns those reports. A manager is also not deactivated while decisions of former (inactive) direct reports still wait for them – Submitted attendance, Submitted leave, generated or disputed salary records and pending profile changes; the Admin decides those first. | EIMS, AMS, LMS, SMS | D-29 (UXQ-13) |
+| BR-CMN-14 | A manager who still has active direct reports cannot be deactivated until the Admin reassigns those reports. A manager is also not deactivated while decisions of former (inactive) direct reports still wait for them – Submitted attendance, Submitted leave, generated or disputed salary records and pending profile changes; the Admin decides those first. A salary record generated after this check, and so left without an active approver, is decided by the Admin as an exception, with a justification (BR-SMS-14); deactivation does not wait for it (D-214). | EIMS, AMS, LMS, SMS | D-29 (UXQ-13), D-213, D-214 |
 | BR-CMN-15 | Approved attendance can be reopened only to resolve a disputed salary record, and only while its owner is active; for an inactive owner the dispute is closed with Keep as is. Reopening sets the attendance back to Rejected and the system sets the linked salary record to Voided; the employee corrects and resubmits, and a new salary record is generated when the attendance is approved again. | AMS, SMS | D-07 (O1, O2), D-25 |
 | BR-CMN-16 | Voided salary records are excluded from every total and earnings figure (dashboard and salary screens); they stay visible on request. | SMS, Shell | D-25 |
 | BR-CMN-17 | Wages come only from approved attendance; approved leave earns no wage. | LMS, SMS | D-05 (S6); baseline SMS-R3 |
@@ -488,7 +490,7 @@ Functional requirement and rule counts for the modules are filled in as each mod
 | M1 – EIMS | 10: UJ-EIMS-01 to UJ-EIMS-09, UJ-SYS-04 | 4: SCR-EIMS-01 to SCR-EIMS-04 | 32: FR-EIMS-001 to FR-EIMS-041 | 20: VR-EIMS-01 to 10, BR-EIMS-01 to 10 | Approved (D-107) |
 | M2 – AMS | 4: UJ-AMS-01 to UJ-AMS-04 | 3: SCR-AMS-01 to SCR-AMS-03 | 27: FR-AMS-001 to FR-AMS-032 | 13: VR-AMS-01 to 07, BR-AMS-01 to 06 | Approved (D-107) |
 | M3 – LMS | 4: UJ-LMS-01 to UJ-LMS-04 | 3: SCR-LMS-01 to SCR-LMS-03 | 25: FR-LMS-001 to FR-LMS-028 | 16: VR-LMS-01 to 07, BR-LMS-01 to 09 | Approved (D-107) |
-| M4 – SMS | 7: UJ-SMS-01 to UJ-SMS-04, UJ-SYS-01 to UJ-SYS-03 | 2: SCR-SMS-01, SCR-SMS-02 | 31: FR-SMS-001 to FR-SMS-046 | 17: VR-SMS-01 to 04, BR-SMS-01 to 13 | Approved (D-107) |
+| M4 – SMS | 7: UJ-SMS-01 to UJ-SMS-04, UJ-SYS-01 to UJ-SYS-03 | 2: SCR-SMS-01, SCR-SMS-02 | 31: FR-SMS-001 to FR-SMS-046 | 19: VR-SMS-01 to 05, BR-SMS-01 to 14 | Approved (D-107) |
 | M5 – SUP | 3: UJ-SH-01, UJ-SH-02, UJ-SH-05 | 2: SCR-SH-01, SCR-SH-02 | 45: FR-UM-001 to 015, FR-AUTH-001 to 030, FR-ADM-101 to 117 | 13: VR-AUTH-01 to 03, BR-AUTH-01 to 04, BR-UM-01 to 04, BR-ADM-01, 02 | Approved (D-107) |
 | **Total** | **30** | **17** | | | |
 

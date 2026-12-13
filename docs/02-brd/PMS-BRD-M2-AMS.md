@@ -1,10 +1,10 @@
 # PMS – BRD-M2: Attendance Management System (AMS)
 
-Document ID: PMS-BRD-M2-AMS-v1.0
+Document ID: PMS-BRD-M2-AMS-v1.1
 Module: Attendance Management System (AMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
-Date: November 2026
+Date: December 2026
 
 ## 1. Document control
 
@@ -17,8 +17,9 @@ Date: November 2026
 | 1.0 | 0.3 | 20-Nov-2026 | Rajesh Verma | Business open items decided (D-104): FR-AMS-003 today never missing; OI-02, OI-03, OI-04 closed in §14 and §16 |
 | 1.0 | 0.4 | 21-Nov-2026 | Rajesh Verma | UX set v1.1 approved (D-105): §4.2 note, FR-AMS-007, FR-AMS-017 references; OI-01, OI-08 closed in §16 |
 | 1.0 | 0.5 | 21-Nov-2026 | Rajesh Verma | Stakeholder review held (D-106): reviewers recorded in §1.2, verdict approved with no comments |
-| 1.0 | 0.6 | 09-Dec-2026 | Rajesh Verma | Business decisions of 9 Dec 2026 (D-213, PMS-HLD-Open-Items-Note): reopen only for an active owner (BR-CMN-15) |
 | 1.0 | 1.0 | 21-Nov-2026 | Rajesh Verma | Approved baseline v1.0 (D-107); later changes only through change requests |
+| 1.1 | 0.1 | 09-Dec-2026 | Rajesh Verma | Business decisions of 9 Dec 2026 (D-213, PMS-HLD-Open-Items-Note): reopen only for an active owner (BR-CMN-15) |
+| 1.1 | 0.2 | 13-Dec-2026 | Rajesh Verma | Re-baselined with the BRD set for v1.1 (D-217, pending approval): §2.2 references updated to the v1.1 set, UX v1.1 (D-105) and decisions D-01 to D-217; no requirement change |
 
 ### 1.2 Review and approval
 
@@ -30,6 +31,7 @@ Reviewer names are sample names for the POC; each review decision was confirmed 
 | Business analyst | Ananya Desai (sample reviewer, POC – confirmed by Rajesh Verma) | 21-Nov-2026 | Reviewed – approved, no comments |
 | Module business owner / SME | Sunil Bhatt (sample reviewer, POC – confirmed by Rajesh Verma) | 21-Nov-2026 | Reviewed – approved, no comments |
 | Module business owner / SME | Meenakshi Pillai (sample reviewer, POC – confirmed by Rajesh Verma) | 21-Nov-2026 | Reviewed – approved, no comments |
+| Product owner | Rajesh Verma | – | v1.1 re-approval pending (D-217) |
 
 ## 2. Introduction
 
@@ -43,10 +45,10 @@ Glossary, roles, the end-to-end process, cross-module rules (BR-CMN) and system-
 
 | # | Document | Version | Use |
 | --- | --- | --- | --- |
-| 1 | PMS-BRD (anchor) | v1.0 rev 0.14 | Glossary, roles, end-to-end process, cross-module rules, integrations, system-wide NFRs |
-| 2 | UX Journey Index and UX Summaries SCR-AMS-01 to SCR-AMS-03 | v1.0 (D-34) | Journeys, screens, fields, actions |
+| 1 | PMS-BRD (anchor) | v1.1 | Glossary, roles, end-to-end process, cross-module rules, integrations, system-wide NFRs |
+| 2 | UX Journey Index and UX Summaries SCR-AMS-01 to SCR-AMS-03 | v1.1 (D-105) | Journeys, screens, fields, actions |
 | 3 | PMS – Business Requirements Document (baseline) §7 | v1.0 (D-09) | Attendance entity, validations AMS-V1 to V5, user stories AMS-US1 to US4 |
-| 4 | Decision log | D-01 to D-103 | Approved decisions |
+| 4 | Decision log | D-01 to D-217 | Approved decisions |
 
 ## 3. Module overview and scope
 

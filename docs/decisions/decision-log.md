@@ -223,4 +223,6 @@ Every approved project decision, newest first. Approver for all entries: Rajesh 
 
 ## Pending decisions
 
-None.
+| Id | Date | Area | Decision |
+| --- | --- | --- | --- |
+| D-217 | 13 Dec 2026 (pending) | Business | **BRD baseline v1.1 (change request)**: re-baseline the BRD set as v1.1 to take in the changes made after the v1.0 baseline (D-107): the business decisions of 9 Dec 2026 (D-213: BR-CMN-14 and BR-CMN-15 widened, INT-11, FR-EIMS-018, VR-EIMS-02), the HLD alignments D-131 and D-141 (role wording in BR-EIMS-09, §9.1, FR-UM-010), and the Administrator exception of D-214 (BR-SMS-14, VR-SMS-05, FR-SMS-028, FR-UM-013, anchor §4.2, §4.3, BR-CMN-14). PMS-BRD-M3-LMS has no requirement change and is re-baselined with the set. To be approved by the product owner; on approval each document gets a "1.1 / 1.0 Approved baseline v1.1 (D-217)" row and a dated §1.2 sign-off. |

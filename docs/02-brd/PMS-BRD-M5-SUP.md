@@ -1,10 +1,10 @@
 # PMS – BRD-M5: Supporting Functions (SUP)
 
-Document ID: PMS-BRD-M5-SUP-v1.0
+Document ID: PMS-BRD-M5-SUP-v1.1
 Module: Supporting functions – user management (UM) and authentication and authorization (AUTH); administration and master data (ADM), notifications (NM) and document management (DM) on a need basis
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
-Date: November 2026
+Date: December 2026
 
 ## 1. Document control
 
@@ -17,8 +17,9 @@ Date: November 2026
 | 1.0 | 0.3 | 20-Nov-2026 | Rajesh Verma | Business open items decided (D-104): FR-UM-014 waiting items move to the new manager; FR-AUTH-013 temporary password by company email; §14 open items closed |
 | 1.0 | 0.4 | 21-Nov-2026 | Rajesh Verma | UX set v1.1 approved (D-105): FR-AUTH-024, FR-ADM-114 references; OI-11 closed in §14 |
 | 1.0 | 0.5 | 21-Nov-2026 | Rajesh Verma | Stakeholder review held (D-106): reviewers recorded in §1.2, verdict approved with no comments |
-| 1.0 | 0.6 | 09-Dec-2026 | Rajesh Verma | Aligned with the HLD (D-131, D-141): role wording in FR-UM-010 |
 | 1.0 | 1.0 | 21-Nov-2026 | Rajesh Verma | Approved baseline v1.0 (D-107); later changes only through change requests |
+| 1.1 | 0.1 | 09-Dec-2026 | Rajesh Verma | Aligned with the HLD (D-131, D-141): role wording in FR-UM-010 |
+| 1.1 | 0.2 | 13-Dec-2026 | Rajesh Verma | Change for baseline v1.1 (D-217, pending approval): FR-UM-013 Admin data scope includes the salary exception of D-214 (BR-SMS-14); §2.2 references updated to the v1.1 set, UX v1.1 (D-105) and decisions D-01 to D-217 |
 
 ### 1.2 Review and approval
 
@@ -31,6 +32,7 @@ Reviewer names are sample names for the POC; each review decision was confirmed 
 | Module business owner / SME | Sunil Bhatt (sample reviewer, POC – confirmed by Rajesh Verma) | 21-Nov-2026 | Reviewed – approved, no comments |
 | Module business owner / SME | Meenakshi Pillai (sample reviewer, POC – confirmed by Rajesh Verma) | 21-Nov-2026 | Reviewed – approved, no comments |
 | Security / IT owner | Arvind Kulkarni (sample reviewer, POC – confirmed by Rajesh Verma) | 21-Nov-2026 | Reviewed – approved, no comments |
+| Product owner | Rajesh Verma | – | v1.1 re-approval pending (D-217) |
 
 ## 2. Introduction
 
@@ -49,12 +51,12 @@ The Admin screens that drive user management – onboarding, role, deactivation 
 
 | # | Document | Version | Use |
 | --- | --- | --- | --- |
-| 1 | PMS-BRD (anchor) | v1.0 rev 0.14 | Glossary, scope (§3.3), roles and role catalogue (§4.2), role × module access (§4.3), end-to-end step 2 (§5.1), journeys UJ-SH-01, 02, 05 (§5.2), FR-CMN-015, 016 (§5.3), BR-CMN-01, 06, 08, 19, INT-08, NFR-03 to NFR-05, NFR-09, C-05, C-06, DEP-01, R-04 |
-| 2 | PMS-BRD-M1-EIMS | v1.0 rev 0.2 | Admin screens that drive user management: FR-EIMS-005, 010, 012, 016, 018, 040, 041; hand-over to the identity provider (§3.3, INT-08) |
-| 3 | PMS-BRD-M2-AMS, PMS-BRD-M3-LMS, PMS-BRD-M4-SMS | v1.0 rev 0.2 | Consumers of sign-in, roles and data scope |
-| 4 | UX Journey Index (navigation map, user menu) and UX Summaries SCR-SH-00, SCR-SH-01, SCR-SH-02, SCR-EIMS-01, SCR-EIMS-02, with their mockups | v1.0 (D-34) | Journeys, screens, fields, messages |
+| 1 | PMS-BRD (anchor) | v1.1 | Glossary, scope (§3.3), roles and role catalogue (§4.2), role × module access (§4.3), end-to-end step 2 (§5.1), journeys UJ-SH-01, 02, 05 (§5.2), FR-CMN-015, 016 (§5.3), BR-CMN-01, 06, 08, 19, INT-08, NFR-03 to NFR-05, NFR-09, C-05, C-06, DEP-01, R-04 |
+| 2 | PMS-BRD-M1-EIMS | v1.1 | Admin screens that drive user management: FR-EIMS-005, 010, 012, 016, 018, 040, 041; hand-over to the identity provider (§3.3, INT-08) |
+| 3 | PMS-BRD-M2-AMS, PMS-BRD-M3-LMS, PMS-BRD-M4-SMS | v1.1 | Consumers of sign-in, roles and data scope |
+| 4 | UX Journey Index (navigation map, user menu) and UX Summaries SCR-SH-00, SCR-SH-01, SCR-SH-02, SCR-EIMS-01, SCR-EIMS-02, with their mockups | v1.1 (D-105) | Journeys, screens, fields, messages |
 | 5 | PMS – Business Requirements Document (baseline) §4 | v1.0 (D-09) | Roles, permissions matrix, login (Employee Id and password, no single sign-on, no self-registration) |
-| 6 | Decision log | D-01 to D-103 | Approved decisions, in particular D-01, D-07, D-24, D-26, D-28, D-29, D-57, D-58, D-63, D-71, D-97 to D-101 |
+| 6 | Decision log | D-01 to D-217 | Approved decisions, in particular D-01, D-07, D-24, D-26, D-28, D-29, D-57, D-58, D-63, D-71, D-97 to D-101 |
 
 ### 2.3 Terms used in this document
 
@@ -155,7 +157,7 @@ User accounts are held in the identity provider (anchor DEP-01, INT-08). The Adm
 | FR-UM-010 | Every user holds exactly one role: Employee or Manager for employees, Admin for the PMS Administrator account only (anchor §4.2). The role is held with the user account (the authority; EIMS keeps a copy on the employee record, D-131), chosen by the Admin at onboarding and changed only by the Admin (FR-EIMS-012); it is not part of profile approval (BR-EIMS-09). A Manager cannot be changed to Employee while they have active direct reports (FR-EIMS-016). | Must | POC | SCR-EIMS-02, D-29, D-71 | Given the onboarding form, then the role list offers Employee and Manager only. |
 | FR-UM-011 | A role change takes effect at the user's next sign-in; until then the menu stays as it was, but every request is checked against the current role (FR-UM-013). | Must | POC | D-97 | Given EMP0007 is signed in as Employee, when the Admin changes the role to Manager, then Approvals appears only after EMP0007 signs in again. Given a signed-in Manager is changed to Employee, when they open Team attendance, then access is refused (FR-UM-015). |
 | FR-UM-012 | The menu shows only the items the role can use, as in the navigation map: Employee – Home, My Profile, Attendance, Leave, Salary; Manager – the same plus Approvals, the Team tabs and Employees (team); Admin – Home, Approvals, Employees (FR-CMN-015). | Must | POC | SCR-SH-00, UX Journey Index navigation map, D-24 | Given the Admin signs in, then the menu shows Home, Approvals and Employees only. |
-| FR-UM-013 | PMS checks every request – opening a screen, reading data, taking an action – against the user's role and data scope, not only by hiding menu items: Employee – own records; Manager – own records plus direct reports' records (current Manager Id, no skip-level, D-63); Admin – all employee master data, plus the top-level employee's records for review and decision only, with no other access to attendance, leave or salary (D-58). No one approves their own records (BR-CMN-08). | Must | POC | Anchor §4.3, NFR-03, R-04 | Given manager M1 manages B but not C, when M1 requests C's attendance, then no data of C is returned and access is refused. |
+| FR-UM-013 | PMS checks every request – opening a screen, reading data, taking an action – against the user's role and data scope, not only by hiding menu items: Employee – own records; Manager – own records plus direct reports' records (current Manager Id, no skip-level, D-63); Admin – all employee master data, plus the top-level employee's records for review and decision only, and, as an exception, salary records left without an active approver (BR-SMS-14, D-214), with no other access to attendance, leave or salary (D-58). No one approves their own records (BR-CMN-08). | Must | POC | Anchor §4.3, NFR-03, R-04 | Given manager M1 manages B but not C, when M1 requests C's attendance, then no data of C is returned and access is refused. |
 | FR-UM-014 | A manager's data scope follows the current Manager Id: after the Admin changes an employee's manager, the new manager sees and approves that employee's new items from then on, and the old manager no longer sees the employee. Items already waiting move to the new manager (D-104). | Must | POC | BR-CMN-01, FR-EIMS-017, D-104 | Given B's manager changes from M1 to M2, when M1 opens My Team, then B is not listed; when M2 opens it, B is listed. |
 | FR-UM-015 | A request outside the user's role or data scope (for example a saved link to another employee's record or to an Admin page) opens a neutral page "You don't have access to this page." with a link to Home. No data of the record is shown, and the message does not reveal whether the record exists. The attempt is written to the activity log (§8). | Must | POC | D-99 | Given an Employee opens a link to SCR-EIMS-02, then "You don't have access to this page." is shown with a link to Home and no employee data. |
 
