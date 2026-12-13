@@ -139,3 +139,4 @@ date,stage,outcome,module,activity,requests,input,cache_write,cache_read,output,
 2026-12-13,X,SMD quality scoring v1.1,ALL,"Quality review and gap scoring: rubrics, review prompt and SMD prompt merge (whole session in one reading, incl. design discussion on 12 and 13 Dec)",56,124,326130,13153058,106167,13585479,measured,3c72ea0,First reading of this session; covers all 56 requests
 2026-12-13,X,SMD refresh,ALL,"SMD dashboard refresh 2026-12-13 11:49 with the v1.1 quality upgrade (screens, rubrics, score re-check, D-215 neutral wording)",39,82,99211,8000155,38736,8138184,measured,647908d,Difference between session readings at 6 and 45 requests
 2026-12-13,0,QR-001,ALL,Quality review (RUB-TEMPLATE),10,22,52793,1829708,10162,1892685,measured,553d9ea,Difference between session readings at 11 and 21 requests
+2026-12-13,1,QR-002,ALL,Quality review (RUB-UX),11,24,50409,2544752,10570,2605755,measured,25ec741,Difference between session readings at 21 and 32 requests
