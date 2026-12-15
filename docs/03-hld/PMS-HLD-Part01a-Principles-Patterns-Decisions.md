@@ -23,12 +23,14 @@ Date: December 2026
 | 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Re-baselined with the HLD set for v1.1 (D-218): BRD reference updated to the approved baseline v1.1 (D-217); no design change |
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-218); later changes only through change requests |
 | 1.2 | 0.1 | 15-Dec-2026 | Rajesh Verma | Re-baselined with the HLD set for v1.2 (D-227); no design change |
+| 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
 | Architect | Rajesh Verma (Enterprise Architect) | 23-Nov-2026 | §1–§3 approved (D-117); §4 A–F approved (D-118); §4 G–L approved (D-119); §4 M–R approved (D-120); §5–§6 approved (D-121); all sections reviewed – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 | Product owner | Rajesh Verma | 23-Nov-2026 | §1–§3 approved (D-117); §4 A–F approved (D-118); §4 G–L approved (D-119); §4 M–R approved (D-120); §5–§6 approved (D-121); all sections reviewed – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 | Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.1 re-baseline signed off (D-218) |
+| Product owner | Rajesh Verma | 15-Dec-2026 | Approved – v1.2 re-baseline signed off (D-227) |
 
 ## 2. How to use this document
 

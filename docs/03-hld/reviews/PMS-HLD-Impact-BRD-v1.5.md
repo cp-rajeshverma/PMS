@@ -3,7 +3,7 @@
 Document ID: PMS-HLD-IMP-v1.0
 From: Rajesh Verma (Enterprise Architect)
 Date: 15 December 2026
-Status: **Draft – input to the HLD v1.2 change request (D-226, step A)**
+Status: **Applied – HLD set v1.2 approved (D-227)**
 
 ## 1. Purpose and method
 

@@ -28,6 +28,7 @@ Date: December 2026
 | 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Change for v1.1 (D-218): §9.1 ROLE-ADM data scope includes the salary exception of D-214 (BR-SMS-14); §2.1 BRD reference updated to the approved baseline v1.1 (D-217) |
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-218); later changes only through change requests |
 | 1.2 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change for v1.2 (D-227): account lockout policy (D-223, D-224); NFR-02 availability Monday to Sunday (D-223); NFR-04 verification and NFR-10 retention rows (D-222, D-223, D-225); §2.1 BRD reference updated to v1.5 (D-225) |
+| 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -36,6 +37,7 @@ Date: December 2026
 | Architect | Rajesh Verma (Enterprise Architect) | 22-Nov-2026 | §1–§4 approved (D-109); §5–§8 approved (D-110); §9–§10 approved (D-111); §11–§15 approved (D-112); §16–§20 approved (D-113); all sections reviewed – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 | Product owner | Rajesh Verma | 22-Nov-2026 | §1–§4 approved (D-109); §5–§8 approved (D-110); §9–§10 approved (D-111); §11–§15 approved (D-112); §16–§20 approved (D-113); all sections reviewed – approved with the HLD set at the Stage 3 sign-off on 9 Dec 2026 (D-216) |
 | Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.1 re-baseline signed off (D-218) |
+| Product owner | Rajesh Verma | 15-Dec-2026 | Approved – v1.2 re-baseline signed off (D-227) |
 
 ## 2. Introduction
 

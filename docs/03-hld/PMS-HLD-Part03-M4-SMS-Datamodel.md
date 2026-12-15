@@ -25,6 +25,7 @@ Date: December 2026
 | 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Change for v1.1 (D-218): SALARY_RECORD `remarks` may hold the Admin justification of BR-SMS-14 (D-214); ck_salary_record_void relaxed accordingly; §2.1 BRD reference updated to v1.1 (D-217, VR-SMS-05, BR-SMS-14) |
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-218); later changes only through change requests |
 | 1.2 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change for v1.2 (D-227): SALARY_RECORD `void_seen_at` (NOT-SMS-06, D-223); RECONCILIATION_MISMATCH kind ACCEPTED_NOT_APPROVED (BR-SMS-11, D-223); §2.1 BRD reference updated to v1.5 (D-225) |
+| 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -35,6 +36,7 @@ Date: December 2026
 | Data / DB lead | | | |
 | Dev lead | | | |
 | Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.1 re-baseline signed off (D-218) |
+| Product owner | Rajesh Verma | 15-Dec-2026 | Approved – v1.2 re-baseline signed off (D-227) |
 
 ## 2. Introduction
 

@@ -32,6 +32,7 @@ Date: December 2026
 | 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Change for v1.1 (D-218): EIMS0180 / API-EIMS-25 list, for the Admin, employees whose manager is inactive, marked exception (D-214, BR-SMS-14), scenario EIMS0180-S06; §5.2 OI-P02M1-04 cites D-214; §2.1 BRD reference updated to v1.1 (D-217) |
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-218); later changes only through change requests |
 | 1.2 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change for v1.2 (D-227): EIMS0040 refuses Manager → Employee while decisions of inactive reports wait (INT-11, EIMS-BUS-009, D-223), scenarios EIMS0040-S10 and S11 (age rule without a date of birth); EIMS0180 / API-EIMS-25 exception also when the manager is no longer a Manager (D-223, D-224), scenario EIMS0180-S07; message "Account service unavailable – try again." for role change, deactivation and reset (BR-AUTH-06, D-225); §2.1 BRD reference updated to v1.5 (D-225) |
+| 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -42,6 +43,7 @@ Date: December 2026
 | Business analyst | | | |
 | Dev lead | | | |
 | Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.1 re-baseline signed off (D-218) |
+| Product owner | Rajesh Verma | 15-Dec-2026 | Approved – v1.2 re-baseline signed off (D-227) |
 
 ## 2. Introduction: Function design
 

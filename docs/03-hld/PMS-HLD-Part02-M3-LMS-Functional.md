@@ -27,6 +27,7 @@ Date: December 2026
 | 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Re-baselined with the HLD set for v1.1 (D-218): BRD reference updated to the approved baseline v1.1 (D-217); no design change |
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-218); later changes only through change requests |
 | 1.2 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change for v1.2 (D-227): LMS0080 / API-LMS-10 count only Submitted and Approved leave before a new date of joining (BR-LMS-11, D-225; amends D-162), scenario LMS0080-S02; LMS0020 message when AMS is unavailable (FR-LMS-031, D-225); §2.1 BRD reference updated to v1.5 (D-225) |
+| 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -37,6 +38,7 @@ Date: December 2026
 | Business analyst | | | |
 | Dev lead | | | |
 | Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.1 re-baseline signed off (D-218) |
+| Product owner | Rajesh Verma | 15-Dec-2026 | Approved – v1.2 re-baseline signed off (D-227) |
 
 ## 2. Introduction: Function design
 
