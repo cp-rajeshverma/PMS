@@ -1,11 +1,11 @@
 # PMS – Business Requirements Document (BRD) – Anchor
 
-Document ID: PMS-BRD-v1.4
+Document ID: PMS-BRD-v1.6
 Scope: business context, roles, end-to-end process, cross-module rules and system-wide NFRs; module requirements are in the module BRDs
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
-Status: Approved baseline v1.5 (D-225)
+Status: Draft v1.6 rev 0.1 – change request (D-229); approved baseline v1.5 (D-225) until approval
 
 ## 1. Document control
 
@@ -45,6 +45,7 @@ Status: Approved baseline v1.5 (D-225)
 | 1.4 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.4 (D-224); later changes only through change requests |
 | 1.5 | 0.1 | 15-Dec-2026 | Rajesh Verma | Quality findings applied (D-225): header status; §1.2 business decisions of v1.5 confirmed; §2.2 decision-log reference (the move to UX v1.5 was recorded in revision 1.4 / 0.1 with D-221); §2.3 and §11 module status and counts; §2.4 Earnings and Approved Date; §2.5 anchor id prefixes; §4.1 Security / IT owner; §5.1 alternative paths and step 13 earnings; BR-CMN-06 Admin procedure; BR-CMN-16 earnings; §7 INT-04, INT-06, INT-09 references; NFR-01 month-end target; NFR-04 test criterion; DEP-05; R-02 reference |
 | 1.5 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.5 (D-225); later changes only through change requests |
+| 1.6 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: §8 NFR-08 measure names the one accepted exception – for the POC a module screen change also redeploys the shared shell; header Document ID |
 
 ### 1.2 Review and approval
 
@@ -495,7 +496,7 @@ Module-specific NFRs are in each module BRD §13. Targets are sized for about 10
 | NFR-05 | Auditability | Every record shows who created and last changed it and when (BR-CMN-07), and who approved it, when and with which remarks (BR-CMN-02); void reasons, dispute remarks and Keep as is explanations are kept; profile change requests keep old and new values (D-70); every reconciliation run is logged. | 100 % of records with complete audit fields (KPI-03) |
 | NFR-06 | Data integrity | Records are never physically deleted (BR-CMN-06); one attendance entry per employee per day; exactly one non-voided salary record per approved attendance; the hourly wage rate is copied at generation (BR-CMN-13); a change by another user is detected rather than overwritten (FR-CMN-014); amounts kept to 2 decimals in INR. | 0 mismatches after nightly reconciliation (KPI-04); 100 % wage accuracy (KPI-02) |
 | NFR-07 | Scalability | Each module can scale on its own as the number of employees grows, without redesign. | 100 employees in year 1; scale out per module to 10×; load-tested to 2× (200 employees, 50 concurrent users) (D-59) |
-| NFR-08 | Maintainability / configurability | Each module can be changed, tested and deployed on its own; the design stays technology-neutral so the backend can later move to another platform; separate Development, QA and Production environments. | Each module service has its own build, test and deployment pipeline. A release of one module needs no change to, or redeploy of, any other module: 0 exceptions, checked at every release. Development, QA and Production environments are in place before system testing (D-10, D-11, D-12, D-18). |
+| NFR-08 | Maintainability / configurability | Each module can be changed, tested and deployed on its own; the design stays technology-neutral so the backend can later move to another platform; separate Development, QA and Production environments. | Each module service has its own build, test and deployment pipeline. A release of one module needs no change to, or redeploy of, any other module's service: 0 exceptions, checked at every release from the deployment records. For the POC, module screens are built into the shared shell, so a module screen change also redeploys the shell – the one accepted exception, removed when screens load at run time after the POC (D-23, D-229). Development, QA and Production environments are in place before system testing (D-10, D-11, D-12, D-18). |
 | NFR-09 | Logging and observability | Every service operation, scheduled job and hand-over event writes an activity log of its entry, each completed step and its exit (result, duration), with process, user, date and time; one flow reference per user action or job run links the entries across modules and is shown in system error messages, so a complete execution flow can be followed when investigating an issue. Passwords are never logged; personally identifiable and confidential information is masked. Detailed in PMS-BRD-M5-SUP §8.2. | 100 % of service operations, jobs and events logged with a flow reference; 0 unmasked sensitive values in log review; kept 90 days in Production (D-98, D-101) |
 | NFR-10 | Data retention | Business records (employee, profile change request, attendance, leave, salary) and their audit entries are kept for the life of the system in the POC; none is purged. The statutory retention period for payroll records is confirmed by the Finance Manager before live use (Phase 2) (OI-13). The activity log is kept 90 days (NFR-09); identity-provider security events are kept 90 days, as the activity log. | 100 % of business records and audit entries retrievable for the life of the system (D-222, D-223) |
 

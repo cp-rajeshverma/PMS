@@ -1,6 +1,6 @@
 # PMS – HLD Part02-M3: Leave Management System (LMS) Functional Design
 
-Document ID: PMS-HLD-Part02-M3-LMS-Functional-v1.2
+Document ID: PMS-HLD-Part02-M3-LMS-Functional-v1.3
 Module: Leave Management System (LMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -28,6 +28,7 @@ Date: December 2026
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-218); later changes only through change requests |
 | 1.2 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change for v1.2 (D-227): LMS0080 / API-LMS-10 count only Submitted and Approved leave before a new date of joining (BR-LMS-11, D-225; amends D-162), scenario LMS0080-S02; LMS0020 message when AMS is unavailable (FR-LMS-031, D-225); §2.1 BRD reference updated to v1.5 (D-225) |
 | 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
+| 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: LMS0080 design note 1, sequence and text version – only Submitted and Approved requests count (BR-LMS-11, D-225) |
 
 ### 1.2 Review and approval
 
@@ -1623,7 +1624,7 @@ The [Check leave before a new date of joining] function covers two activities:
 
 ###### 3.2.8.5.2 Design notes
 
-1. **Rejected counts (D-162).** A Rejected request can still be resubmitted for its dates, so it blocks the move as the D-71 wording "leave other than Cancelled" says.
+1. **Only Submitted and Approved count (BR-LMS-11, D-225).** Cancelled and Rejected requests do not block the move; this replaces the D-162 rule that a Rejected request counts.
 2. **Check-then-act.** A backdated request submitted while the Admin moves the date is refused at approval by the date-of-joining re-check of LMS0050 (D-162).
 
 3. **Waiting requests (D-213).** EIMS0050 refuses to deactivate a manager while an inactive report has a Submitted request, because after the deactivation nobody could decide it (OI-P02M1-03 closed). An inactive employee cannot submit or cancel, so the set can only shrink between the check and the commit.
@@ -1637,7 +1638,7 @@ sequenceDiagram
   participant DB as lms database
   E->>L: GET internal/employees/id/leave-before?date (EIMS service token, X-Flow-Ref)
   L->>L: Check the service client and the date
-  L->>DB: Active requests other than Cancelled with from date before the date
+  L->>DB: Active Submitted or Approved requests with from date before the date
   DB-->>L: Count and the oldest 50
   L-->>E: 200 totalItems and items
 ```
@@ -1651,7 +1652,7 @@ sequenceDiagram
 | Step | From → to | Message | Result |
 | --- | --- | --- | --- |
 | 1 | EIMS → LMS | Leave before the date for one employee, with the flow reference | Wrong client: 403 LMS-ACC-002; bad date: 400 LMS-VAL-001 |
-| 2 | LMS → database | Active requests other than Cancelled with from date before the date | Count and the oldest 50 |
+| 2 | LMS → database | Active Submitted or Approved requests with from date before the date | Count and the oldest 50 |
 | 3 | LMS → EIMS | 200 with totalItems and items (0 when none) | – |
 
 ###### 3.2.8.5.3a Sequence – waiting decisions (INT-11)

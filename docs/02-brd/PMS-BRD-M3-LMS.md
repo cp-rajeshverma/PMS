@@ -1,11 +1,11 @@
 # PMS – BRD-M3: Leave Management System (LMS)
 
-Document ID: PMS-BRD-M3-LMS-v1.4
+Document ID: PMS-BRD-M3-LMS-v1.6
 Module: Leave Management System (LMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
-Status: Approved baseline v1.5 (D-225)
+Status: Draft v1.6 rev 0.1 – change request (D-229); approved baseline v1.5 (D-225) until approval
 
 ## 1. Document control
 
@@ -30,6 +30,7 @@ Status: Approved baseline v1.5 (D-225)
 | 1.4 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.4 (D-224); later changes only through change requests |
 | 1.5 | 0.1 | 15-Dec-2026 | Rajesh Verma | Quality findings applied (D-225): header status; §2.2 references; §3.3 manager-change hand-over references (INT-04, FR-EIMS-017); BR-LMS-11 and FR-LMS-029 count only Submitted and Approved leave for a joining-date change; FR-LMS-014 message for a date before joining; new FR-LMS-031 (submission refused when the attendance–leave check cannot run); §8.1 edge cases; §15 FR-LMS-031, UJ-LMS-04 screens, notification and dashboard ids |
 | 1.5 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.5 (D-225); later changes only through change requests |
+| 1.6 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: §3.3 and §11 INT-09 and the §8.1 joining-date example count only Submitted and Approved leave, as BR-LMS-11; header Document ID |
 
 ### 1.2 Review and approval
 
@@ -93,7 +94,7 @@ LMS covers steps 5 and 6 of the end-to-end process (anchor §5.1) and journeys U
 | --- | --- | --- | --- | --- |
 | In | EIMS | Approved profile, date of joining, active flag, Manager Id / approver, names of the approver's direct reports | Request, submit, approval views | BR-CMN-09, BR-CMN-01, INT-03, INT-04 |
 | In / out | AMS | Dates with submitted or approved attendance (for LMS's check); dates with submitted or approved leave (for AMS's check) | Submit; attendance entry and submit | BR-CMN-10, INT-06 |
-| Out | EIMS | Whether leave other than Cancelled exists before a proposed new joining date | Admin changes date of joining | INT-09, BR-LMS-11, FR-LMS-029 |
+| Out | EIMS | Whether Submitted or Approved leave exists before a proposed new joining date | Admin changes date of joining | INT-09, BR-LMS-11, FR-LMS-029 |
 | In | EIMS | New manager of an employee: Submitted leave waiting for a decision moves to the new manager | Admin changes an employee's manager | INT-04, FR-EIMS-017, FR-LMS-030, D-104 |
 | Out | EIMS | Submitted leave of a manager's inactive direct reports still waiting | Admin deactivates a manager or changes a manager's role to Employee | BR-CMN-14, BR-EIMS-06, INT-11, FR-LMS-029 |
 | Out | Shell | Leave this month tile, to-do items (rejected requests, pending requests), pending approvals, leave days for the missing-attendance reminder | Dashboard or inbox opened | §5.3, FR-CMN-004, INT-07 |
@@ -269,7 +270,7 @@ Cross-module rules that also apply: BR-CMN-01 to BR-CMN-12, BR-CMN-14, BR-CMN-17
 | Deactivated employee with leave | BR-LMS-10, BR-CMN-06, FR-LMS-020 | Given EMP0007's leave is Submitted, when the Admin deactivates EMP0007, then the request stays in the approver's Pending list and can still be approved or rejected; History shows it with an Inactive mark. Given approved leave dated after the deactivation, then it stays Approved and has no effect on wages. |
 | Inactive reports in "Also away" | BR-LMS-09, FR-LMS-022 | Given a report with approved leave on the same dates is inactive, then that report is not listed in "Also away". |
 | Manager deactivation or role change while inactive reports' leave waits | BR-CMN-14, BR-EIMS-06, FR-LMS-029, INT-11 | Given an inactive report's leave is Submitted and waits for the manager, when the Admin deactivates the manager or changes the role to Employee, then the action is refused and the request is reported; after the manager decides it, the action is no longer blocked by LMS. |
-| Joining date moved after leave exists | BR-LMS-11, BR-EIMS-05, FR-LMS-029, INT-09 | Given Rejected sick leave on 03-Nov, when the Admin proposes 10-Nov as the date of joining, then the change is refused; given the only earlier request is Cancelled, then LMS does not block it. |
+| Joining date moved after leave exists | BR-LMS-11, BR-EIMS-05, FR-LMS-029, INT-09 | Given Approved sick leave on 03-Nov, when the Admin proposes 10-Nov as the date of joining, then the change is refused; given the only earlier request is Cancelled or Rejected, then LMS does not block it. |
 | Correction after rejection | BR-LMS-05, BR-LMS-07, FR-LMS-015, BR-CMN-04 | Given a Rejected Earned request 22–26 Dec, when the employee changes it to 22–24 Dec and resubmits, then it is Submitted with the new dates, the Request Date is kept and the Submitted Date is updated. A Rejected request cannot be cancelled. |
 | Cancel after the approver decided | BR-LMS-04, FR-LMS-005, FR-LMS-025 | Given the approver approved the request a moment ago, when the employee confirms Cancel, then the request stays Approved and the refresh message is shown. |
 | Salary record generation | – | Does not apply: approved leave earns no wage and LMS hands nothing to SMS (BR-CMN-17). |
@@ -321,7 +322,7 @@ LMS has no scheduled jobs of its own. It takes part in these anchor integrations
 | INT-03, INT-04 | Employee details and approver | API | Request, submit, approval views | EIMS → LMS | Approved profile, joining date, approver and direct reports (VR-LMS-02, VR-LMS-06, BR-LMS-09) |
 | INT-06 | Attendance and leave date check | API | Leave submit; attendance entry and submit | AMS ↔ LMS | No date with both (VR-LMS-04, BR-CMN-10) |
 | INT-07 | Dashboard and approvals inbox | API | Dashboard or inbox opened | LMS → Shell | Items in §12, leave days for the missing-attendance reminder (FR-CMN-004), NOT-LMS-01 to 05 |
-| INT-09 | Records before a new joining date | API | Admin changes date of joining | LMS → EIMS | Leave other than Cancelled before the new date is reported; the change is refused while any exists (BR-LMS-11, FR-LMS-029) |
+| INT-09 | Records before a new joining date | API | Admin changes date of joining | LMS → EIMS | Submitted or Approved leave before the new date is reported; the change is refused while any exists (BR-LMS-11, FR-LMS-029) |
 | INT-11 | Waiting decisions of inactive direct reports | API | Admin deactivates a manager who has inactive direct reports, or changes such a manager's role to Employee | EIMS → LMS | Waiting Submitted leave of the inactive reports is reported; the deactivation or role change is refused while any waits (FR-LMS-029) |
 
 ## 12. Reporting and dashboard

@@ -1,6 +1,6 @@
 # PMS – HLD Part01: Application Architecture & Design
 
-Document ID: PMS-HLD-Part01-Architecture-and-Design-v1.2
+Document ID: PMS-HLD-Part01-Architecture-and-Design-v1.3
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
@@ -29,6 +29,7 @@ Date: December 2026
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-218); later changes only through change requests |
 | 1.2 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change for v1.2 (D-227): account lockout policy (D-223, D-224); NFR-02 availability Monday to Sunday (D-223); NFR-04 verification and NFR-10 retention rows (D-222, D-223, D-225); §2.1 BRD reference updated to v1.5 (D-225) |
 | 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
+| 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: §9.7 Admin data scope includes the salary exception (BR-SMS-14); §14.1, §14.4, §14.7 and §16.3 row 1 month-end peak target (NFR-01); §16.3 row 8 release check for NFR-08 with the shell exception (ADR-001) |
 
 ### 1.2 Review and approval
 
@@ -1084,7 +1085,7 @@ No second sign-in factor in the POC (FR-AUTH-001, BRD M5-SUP §3.2, D-109). The 
 | --- | --- | --- |
 | Coarse-grained (role → API / route) | RBAC: routes per module and per role group (for example Admin-only EIMS administration routes, Manager / Admin approval routes) | Gateway |
 | Fine-grained (role → feature / action) | Permission per API operation from the role claim; no self-approval (BR-CMN-08) | Service |
-| Data scope (own / reportees / all) | Own: record owner = token `preferred_username`. Reportees: current Manager Id from EIMS (INT-04). Admin: all EIMS employee data; other modules only the top-level employee's records (D-58). Applied in the query, so out-of-scope data is never read | Service / query |
+| Data scope (own / reportees / all) | Own: record owner = token `preferred_username`. Reportees: current Manager Id from EIMS (INT-04). Admin: all EIMS employee data; other modules only the top-level employee's records (D-58) and, as an exception, salary records left without an active approver, for approve or Keep as is (BR-SMS-14, D-214). Applied in the query, so out-of-scope data is never read | Service / query |
 | UI (menu, button visibility) | Role claim from the gateway session drives the menu (FR-UM-012); a refused request opens the neutral "You don't have access to this page." page (FR-UM-015) | Frontend (never the only check) |
 
 A refused request returns the same neutral response whether or not the record exists, and is written to the activity log with user, reason and flow reference (FR-UM-015, FR-ADM-117). A role change ends all the user's sessions at once (EIMS through the identity-provider admin API), so the new role applies to every request and to the menu from the next sign-in (FR-UM-011, D-97 (4), D-111).
@@ -1417,6 +1418,7 @@ Test data is always synthetic; no real personal data is used outside Production 
 | Service API (through the gateway) | ≤ 500 ms (NFR-01) | About 1,500 user iterations per hour at 50 users (§14.3) | < 1 % |
 | Salary record after attendance approval (INT-01) | ≤ 1 minute end to end (NFR-01) | All approvals of the peak hour | 0 lost (KPI-04) |
 | Nightly reconciliation (JOB-CMN-01) | < 5 minutes per run (NFR-01) | One year of data for 200 employees | 0 failures |
+| Month-end peak (last two working days of the month) | Page ≤ 2 s, service ≤ 500 ms (NFR-01) | Up to 3 × the average daily approvals (BRD §8.1), within the load test (NFR-07) | < 1 % |
 
 ### 14.2 Use cases for load testing
 
@@ -1450,7 +1452,7 @@ Planning assumptions from the volumetrics (BRD §8.1), confirmed after the first
 
 | Test type | Objective | Load profile | Duration |
 | --- | --- | --- | --- |
-| Load | Meet NFR-01 at normal peak and at 2× (NFR-07) | 25 users, then 50 users, ramp 5 minutes | 30 minutes at each level |
+| Load | Meet NFR-01 at normal peak, at the month-end peak mix (3 × daily approvals, PT-03 and PT-05) and at 2× (NFR-07) | 25 users, then 50 users, ramp 5 minutes | 30 minutes at each level |
 | Stress | Find the breaking point and how PMS degrades | Ramp from 50 to 150 users until p95 or error target is breached | Until breach (max 45 minutes) |
 | Soak / endurance | Detect memory or connection leaks, outbox backlog | 25 users steady | 2 hours |
 | Spike | Recover from a sudden peak (month-end approvals) | 5 → 50 users in 1 minute, hold 10 minutes, back to 5 | 20 minutes |
@@ -1471,7 +1473,7 @@ QA namespace scaled to Prod replicas for the test window (D-109); the load-test 
 | Environment | QA at Prod sizing; monitoring and dashboards working | – |
 | Data | Performance-test data loaded; snapshot taken | – |
 | Scripts | Load-test scripts reviewed and smoke-tested | – |
-| Targets | – | §14.1 targets met at 1× and 2× (load test) |
+| Targets | – | §14.1 targets met at 1×, at the month-end peak mix and at 2× (load test) |
 | Stability | – | No memory growth or backlog in the soak test; recovery within 5 minutes after the spike |
 | Reporting | – | Results report approved by the product owner; open issues recorded as defects or technical debt |
 
@@ -1599,14 +1601,14 @@ mindmap
 
 | Seq | NFR id (BRD) | NFR | Realization | Verification |
 | --- | --- | --- | --- | --- |
-| 1 | NFR-01 | Performance | Stateless services, one database per service, asynchronous AMS → SMS hand-over, per-card dashboard loading, indexes per Part03 | Performance tests §14 (local indicative, AWS final) |
+| 1 | NFR-01 | Performance | Stateless services, one database per service, asynchronous AMS → SMS hand-over, per-card dashboard loading, indexes per Part03 | Performance tests §14: p95 targets met at 1×, at the month-end peak mix and at 2× (local indicative, AWS final) |
 | 2 | NFR-02 | Availability, backup, RPO / RTO | 2 replicas per stateless tier in Prod; daily backup with tested restore; failure isolation per module (§6.4, §12) | Restore test before go-live and monthly; availability measured in the AWS production simulation, 08:00–20:00 IST Monday to Sunday (D-223) |
 | 3 | NFR-03 | Security | Identity provider policy and lockout, generic messages, role and data scope on every request (§9) | Security testing; 0 access-control defects |
 | 4 | NFR-04 | Usability and accessibility | Shell layout for 1366 px, WCAG 2.1 AA from the mockups; latest Chrome and Edge | Automated accessibility checks in end-to-end tests with no serious issues; a keyboard-only walk through every screen; manual review (D-225) |
 | 5 | NFR-05 | Auditability | Audit fields on every record; audit log per change; reconciliation run log | Audit completeness checks in system tests (KPI-03) |
 | 6 | NFR-06 | Data integrity | Soft delete, unique attendance per day, idempotent salary generation, rate copied at generation, version check against overwrites | Integration tests; reconciliation result 0 mismatches (KPI-04) |
 | 7 | NFR-07 | Scalability | Horizontal scale-out per service on the container platform | Load test at 2× (50 users) |
-| 8 | NFR-08 | Maintainability / configurability | Independent services and pipelines; technology-neutral design and contracts; settings per environment (D-97) | Architecture review against Part01a and standards |
+| 8 | NFR-08 | Maintainability / configurability | Independent services and pipelines; technology-neutral design and contracts; settings per environment (D-97) | At every release, the deployment records show no other module service redeployed; the shell redeploy for a module screen change is the accepted exception (ADR-001, AR-08, D-229); architecture review against Part01a and standards |
 | 9 | NFR-09 | Logging and observability | Activity log with flow reference across calls, events and jobs; masking; 90-day retention (§10) | Log review in testing: 100 % flows traceable, 0 unmasked values |
 | 10 | NFR-10 | Data retention | Business records and their audit entries kept for the life of the system, never purged (soft delete only, BR-CMN-06); activity log and identity-provider events 90 days; statutory period confirmed before live use (OI-13) – Part03 anchor §7 | Retention check in system tests: 100 % of business records and audit entries retrievable (D-222, D-223) |
 | 11 | NFR-EIMS-01 | Sensitive data shown only within scope, never in logs or test data | Data-scope queries; log allow-list; synthetic data | Log and test-data review |

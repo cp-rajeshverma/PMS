@@ -1,6 +1,6 @@
 # PMS – HLD Part03-M4: Salary Management System (SMS) Data Model
 
-Document ID: PMS-HLD-Part03-M4-SMS-Datamodel-v1.2
+Document ID: PMS-HLD-Part03-M4-SMS-Datamodel-v1.3
 Module: Salary Management System (SMS) – SMS service, database `sms`
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -26,6 +26,7 @@ Date: December 2026
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-218); later changes only through change requests |
 | 1.2 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change for v1.2 (D-227): SALARY_RECORD `void_seen_at` (NOT-SMS-06, D-223); RECONCILIATION_MISMATCH kind ACCEPTED_NOT_APPROVED (BR-SMS-11, D-223); §2.1 BRD reference updated to v1.5 (D-225) |
 | 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
+| 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: §3.1 note 4 – Accepted is final on every path (BR-SMS-11); classification row – Admin scope includes the BR-SMS-14 exception records |
 
 ### 1.2 Review and approval
 
@@ -153,7 +154,7 @@ Rules left to the service, because they need the caller, another service or the 
 
 | Column(s) | Classification | Protection |
 | --- | --- | --- |
-| day_wage_rate, day_wage_amount | Sensitive – pay (D-71, D-93) | Returned only within the data scope (owner; owner's current manager; Admin for the top-level employee, D-58); never in logs or INT-10 answers; encrypted storage, no field-level encryption (anchor §6) |
+| day_wage_rate, day_wage_amount | Sensitive – pay (D-71, D-93) | Returned only within the data scope (owner; owner's current manager; Admin for the top-level employee, D-58, and for BR-SMS-14 exception records, D-214); never in logs or INT-10 answers; encrypted storage, no field-level encryption (anchor §6) |
 | dispute_remark, resolution_explanation, remarks | Internal; free text never logged (Part01 §10.8) | As the record |
 | Other columns | Internal | Ids, dates and statuses may appear in logs |
 
@@ -164,7 +165,7 @@ Rules left to the service, because they need the caller, another service or the 
 1. **Status handling.** The transitions of BRD §6.1 are made by the functions of PMS-HLD-Part02-M4-SMS §3.1.4: user commands under the row lock with the version check on row_version; generate and void by the consumers and the reconciliation under the ATTENDANCE_APPLIED_VERSION lock (D-178, D-179). The database checks the codes and the field combinations above.
 2. **Generated values (D-182).** Hours and amount are computed by the database from the copied times and rate, so screens, totals, INT-10 and the reconciliation comparison always read consistent values; totals are sums of the stored rounded amounts (BR-SMS-05).
 3. **A void keeps the history.** The record keeps its decision fields, remark and explanation; the void reason and time are added. A voided record is never changed again (BR-SMS-10); a new record follows only from a new approval (FR-SMS-041).
-4. **Accepted is final.** The user APIs never change an `ACCEPTED` row; the checks above allow the system void path to keep accepted_at, should a reopen race a Keep as is and an accept within the event delay (PMS-HLD-Part02-M4-SMS §3.2.9).
+4. **Accepted is final.** No path changes an `ACCEPTED` row: the user APIs never do, and the void consumer (SMS0090) and the reconciliation (SMS0100) leave it unchanged and log it, also when a reopen races a Keep as is and an accept within the event delay (BR-SMS-11, D-223; PMS-HLD-Part02-M4-SMS §3.2.9, §3.2.10).
 5. **Not stored.** The approver of a waiting record (resolved at read time), the employee's name and active flag, the current rate, tiles and totals, the salary status for AMS (read from status) – all derived when read.
 
 ### 3.2 ATTENDANCE_APPLIED_VERSION (Approved)

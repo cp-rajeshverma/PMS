@@ -1,6 +1,6 @@
 # PMS – HLD Part02: Functional Design (Anchor)
 
-Document ID: PMS-HLD-Part02-Functional-v1.2
+Document ID: PMS-HLD-Part02-Functional-v1.3
 Scope: functional design anchor – module index, function index, cross-module flows, common design conventions and roll-up inventories; per-function designs are in the module documents
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -31,6 +31,7 @@ Date: December 2026
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-218); later changes only through change requests |
 | 1.2 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change for v1.2 (D-227): XF-10 and INT-11 also for a role change Manager → Employee (D-223); API-SMS-11 (81 APIs); §9 coverage of the 11 new BRD requirements (186 FR ids); §2.1 BRD reference updated to v1.5 (D-225) |
 | 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
+| 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: §3 SMS row Admin scope (BR-SMS-14); XF-03, XF-04, idempotent consumers and JOB-CMN-01: an Accepted salary record is never voided (BR-SMS-11); XF-04 Admin restart after two failed runs; XF-07 counts only Submitted and Approved leave (BR-LMS-11) |
 
 ### 1.2 Review and approval
 
@@ -89,7 +90,7 @@ The shell (layout, menu, dashboard, approvals inbox) has no module document of i
 | EIMS – Employee information | Onboarding with Employee Id and temporary password, profile and profile change request with approval, Admin-owned fields, deactivation, password reset, directory | Admin, Employee, Manager; system (SYS-EIMS) | Employee, profile change request | UM / identity provider (INT-08); AMS, LMS (INT-09) | Shell, AMS, LMS, SMS (INT-03, INT-04, INT-05) |
 | AMS – Attendance | Daily attendance entry, submit, discard, approve / reject, reopen after a salary dispute; hand-over to SMS | Employee, Manager, Admin (top-level employee only) | Attendance; outbox entries | EIMS (INT-03, INT-04, INT-09 as provider); LMS (INT-06); SMS (INT-10) | Shell (INT-07); SMS (INT-01, INT-02 events; JOB-CMN-01 query); LMS (INT-06); EIMS (INT-09) |
 | LMS – Leave | Full-day leave request, cancel while Submitted, approve / reject | Employee, Manager, Admin (top-level employee only) | Leave request | EIMS (INT-03, INT-04); AMS (INT-06) | Shell (INT-07); AMS (INT-06); EIMS (INT-09) |
-| SMS – Salary | Salary record generation and voiding from attendance events, manager approval, accept / dispute, keep as is, earnings, nightly reconciliation | Employee, Manager, Admin (top-level employee only); system (SYS-SMS, SYS-REC) | Salary record, reconciliation run; processed-event record | AMS (INT-01, INT-02, JOB-CMN-01); EIMS (INT-03, INT-04, INT-05) | Shell (INT-07); AMS (INT-10) |
+| SMS – Salary | Salary record generation and voiding from attendance events, manager approval, accept / dispute, keep as is, earnings, nightly reconciliation | Employee, Manager, Admin (top-level employee; BR-SMS-14 exception records); system (SYS-SMS, SYS-REC) | Salary record, reconciliation run; processed-event record | AMS (INT-01, INT-02, JOB-CMN-01); EIMS (INT-03, INT-04, INT-05) | Shell (INT-07); AMS (INT-10) |
 | SUP – UM | User accounts and roles held in the identity provider; role and data-scope checks (FR-UM-001 to 015) | Admin (through EIMS screens); every request | User account (in the identity provider) | Identity provider | EIMS (INT-08); every module (role and scope rules) |
 | SUP – AUTH | Sign-in, set and change password, lockout, idle timeout, log out, security events (FR-AUTH-001 to 030) | All roles | Session (gateway), credentials (identity provider) | Identity provider, API gateway | Shell; every module (authenticated requests) |
 | SUP – ADM (POC part) | Audit log and activity log with one flow reference per user action or job run (FR-ADM-101 to 117) | IT operations (no screen in the POC) | Audit log entry (per module database), activity log entry (log platform) | Log and monitoring platform | Every module, job and event |
@@ -374,7 +375,7 @@ sequenceDiagram
     A->>A: Rejected, version + 1, audit, outbox row (one transaction)
     A->>B: Outbox relay publishes attendance-reopened
     B->>S: Deliver
-    S->>S: Version above last applied? Void non-voided record, audit
+    S->>S: Version above last applied? Void non-voided record unless Accepted, audit
   end
 ```
 
@@ -389,12 +390,12 @@ sequenceDiagram
 | 4 | SMS | SMS0110 | Sync API (INT-10), user token relayed | Salary status | Reopen refused unless the record is Disputed (server-side, D-122) |
 | 5 | AMS | AMS0080 | Internal | – | Local transaction: status, version, audit, outbox row |
 | 6 | AMS | AMS0090 | Event publish | attendance-reopened (INT-02, §7.2) | Transactional outbox |
-| 7 | SMS | SMS0090 | Event consume | attendance-reopened | Idempotent consumer (event id, attendance version); void is idempotent |
+| 7 | SMS | SMS0090 | Event consume | attendance-reopened | Idempotent consumer (event id, attendance version); void is idempotent; an Accepted record is never voided, only logged (BR-SMS-11) |
 | 8 | AMS → SMS | AMS0030 → AMS0060 → SMS0080 | As XF-02 | attendance-approved | As XF-02; a new record because the earlier one is Voided (FR-SMS-041) |
 
 **Failure handling & compensation:** If SMS cannot answer the salary status (step 4), the reopen is refused with a retry message and "Reference: <flow reference>". Between steps 5 and 7 the salary record stays Disputed (normally under 1 minute, NFR-01). An event that keeps failing goes to the dead-letter queue (§6.2). If Keep as is is taken by another approver between steps 4 and 7, the void still applies, because the attendance is no longer Approved (BR-CMN-15). Late or out-of-order approved and reopened events for one attendance are resolved by the version rule (§6.2): an event whose version is lower than or equal to the last applied one is ignored.
 
-**Reconciliation:** XF-04 voids any non-voided salary record whose attendance is no longer Approved.
+**Reconciliation:** XF-04 voids any non-voided salary record whose attendance is no longer Approved, except an Accepted record, which is final and only logged (BR-SMS-11, D-223).
 
 ### 5.4 XF-04 – Nightly salary reconciliation
 
@@ -404,7 +405,7 @@ sequenceDiagram
 | Trigger | Schedule, daily at 01:00 IST (JOB-CMN-01) |
 | Modules involved | SMS (job), AMS, EIMS, shell (Admin dashboard) |
 | Requirement refs | FR-SMS-043 to 045; FR-AMS-032; FR-CMN-007; FR-ADM-112; JOB-CMN-01, INT-05; NFR-01 (run under 5 minutes), NFR-06; UJ-SYS-02; D-90; ADR-006 |
-| Pre-conditions / post-conditions | Pre: no other run holds the job lock. Post: missing records created, stale records voided, other mismatches logged; run logged with counts and shown as the last run on the Admin dashboard |
+| Pre-conditions / post-conditions | Pre: no other run holds the job lock. Post: missing records created, stale records voided (never an Accepted record, which is logged), other mismatches logged; run logged with counts and shown as the last run on the Admin dashboard |
 
 ```mermaid
 sequenceDiagram
@@ -420,7 +421,7 @@ sequenceDiagram
   end
   J->>DB: Compare with salary records
   J->>E: Hourly wage rate for each missing record (INT-05)
-  J->>DB: Create missing (Generated), void stale, one transaction per record
+  J->>DB: Create missing (Generated), void stale except Accepted, one transaction per record
   J->>DB: Log mismatches and run result, release lock
 ```
 
@@ -434,7 +435,7 @@ sequenceDiagram
 | 4 | SMS | SMS0100 | Internal | – | Local transaction per created or voided record; attendance version stored as for events (§6.2) |
 | 5 | SMS | SMS0100, SMS0120 | Internal; Admin dashboard card (INT-07) | Dashboard card | Run record (start, end, result, counts) |
 
-**Failure handling & compensation:** If AMS or EIMS cannot be reached, the job retries the run; a run that still fails is logged as failed with its flow reference, IT operations are alerted, and the Admin dashboard shows the failed last run; the next night repairs. Each record is created or voided in its own transaction, so a run that stops half-way leaves no partial record and can simply be repeated. Other mismatches (FR-SMS-044) are logged, never changed.
+**Failure handling & compensation:** If AMS or EIMS cannot be reached, the job retries the run; a run that still fails is logged as failed with its flow reference, IT operations are alerted, and the Admin dashboard shows the failed last run; the next night repairs, and the Admin restarts the service if two runs in a row fail (BRD §7 JOB-CMN-01, UJ-SYS-02). Each record is created or voided in its own transaction, so a run that stops half-way leaves no partial record and can simply be repeated. Other mismatches (FR-SMS-044) are logged, never changed.
 
 **Reconciliation:** This flow is the reconciliation for XF-02 and XF-03.
 
@@ -539,8 +540,8 @@ sequenceDiagram
 | Business purpose | No attendance or leave lies before an employee's date of joining |
 | Trigger | Admin changes the date of joining (SCR-EIMS-02) |
 | Modules involved | EIMS, AMS, LMS |
-| Requirement refs | FR-EIMS-015; INT-09; D-71 |
-| Pre-conditions / post-conditions | Pre: Admin signed in. Post: the new date is saved only if neither AMS nor LMS holds a record before it (leave other than Cancelled) |
+| Requirement refs | FR-EIMS-015; BR-EIMS-05; BR-LMS-11; INT-09; D-71, D-225 |
+| Pre-conditions / post-conditions | Pre: Admin signed in. Post: the new date is saved only if neither AMS nor LMS holds a record before it (leave: only Submitted or Approved counts; Cancelled and Rejected do not, BR-LMS-11) |
 
 ```mermaid
 sequenceDiagram
@@ -552,7 +553,7 @@ sequenceDiagram
   par
     E->>A: Attendance before the date? (INT-09)
   and
-    E->>L: Leave other than Cancelled before the date? (INT-09)
+    E->>L: Submitted or Approved leave before the date? (INT-09)
   end
   A-->>E: Yes / no
   L-->>E: Yes / no
@@ -730,7 +731,7 @@ Conventions every module document applies. Values that a standard will detail re
 | Payload | Approved: attendance id, Employee Id, work date, from and to time, hours, approver and approval time (FR-AMS-030). Reopened: attendance id, Employee Id, work date, reopen remarks, reopened by and reopen time (FR-AMS-031, FR-SMS-042). Schemas in `contracts/events/` (e.g. `ams.attendance.approved-v1.json`), designed in PMS-HLD-Part02-M2-AMS §3.2.9 and §4.3 (v1, D-153); the approved event carries the from and to time (D-147) |
 | Versioning and compatibility | Within one `eventVersion` only optional fields are added; a breaking change publishes a new version alongside the old until the consumer has moved; scheme in docs/04-standards/PMS-STD-03-API-and-Integration.md (STD-API-08 to 12, D-200; OI-P01a-11 closed) |
 | Delivery and ordering guarantees | At least once. The outbox row is written in the same transaction as the status change; the relay publishes unsent rows in the order they were written and marks them sent after the broker confirms (ADR-006). Arrival order is not guaranteed (redelivery, dead-letter, two SMS instances). **Ordering rule (D-122, closes OI-P01a-06):** for each attendance, SMS applies an event only if its `subject.version` is higher than the last version it applied for that attendance; otherwise it acknowledges the event, changes nothing and logs it as stale |
-| Idempotent consumers | In one local transaction SMS checks the event id (already processed → acknowledge, no change), checks the ordering rule, applies the change (approved: create the Generated record unless a non-voided record already exists for the attendance, FR-SMS-041; reopened: void the non-voided record if there is one) and stores the event id and the applied version. Without a salary record to void, the reopened version is still stored, so a late approved event with a lower version is ignored. The nightly reconciliation stores the version it read in the same way (XF-04). Storage in PMS-HLD-Part03 anchor §7 and PMS-HLD-Part03-M4-SMS §3.3 |
+| Idempotent consumers | In one local transaction SMS checks the event id (already processed → acknowledge, no change), checks the ordering rule, applies the change (approved: create the Generated record unless a non-voided record already exists for the attendance, FR-SMS-041; reopened: void the non-voided record if there is one, never an Accepted record, BR-SMS-11) and stores the event id and the applied version. Without a salary record to void, the reopened version is still stored, so a late approved event with a lower version is ignored. The nightly reconciliation stores the version it read in the same way (XF-04). Storage in PMS-HLD-Part03 anchor §7 and PMS-HLD-Part03-M4-SMS §3.3 |
 | Competing consumers | The SMS instances share the one subscription queue; each event goes to one instance (AP-CP-11). Two events for the same attendance handled at the same time by two instances are serialised by the per-attendance version record (one instance waits or fails and is redelivered), so the ordering rule holds |
 | Dead-letter and replay | Redelivery up to 5 times with backoff (1 s doubling); processing time limit 30 s; then the dead-letter queue, an alert to IT operations, and the nightly reconciliation repairs the business outcome (Part01 §8.5). A replayed event passes the same id and version checks, so a replay never undoes a newer change. The inspection and replay procedure is set in docs/04-standards/PMS-STD-03-API-and-Integration.md (STD-API-25, 26, D-200; OI-P01a-07 closed) |
 
@@ -922,7 +923,7 @@ Payload fields and schemas v1 of both events: PMS-HLD-Part02-M2-AMS §3.2.9 and 
 
 | Job | Module | Schedule | Purpose | Function |
 | --- | --- | --- | --- | --- |
-| JOB-CMN-01 Nightly salary reconciliation | SMS (one instance under a database lock) | Daily 01:00 IST | Create missing salary records, void stale ones, log other mismatches and the run result (XF-04); last step deletes processed event ids older than 90 days (PMS-HLD-Part03 anchor §7) | SMS0100 |
+| JOB-CMN-01 Nightly salary reconciliation | SMS (one instance under a database lock) | Daily 01:00 IST | Create missing salary records, void stale ones (never an Accepted record), log other mismatches and the run result (XF-04); last step deletes processed event ids older than 90 days (PMS-HLD-Part03 anchor §7) | SMS0100 |
 | JOB-AMS-01 Outbox clean-up | AMS (one instance under the AMS job lock) | Daily 02:00 IST | Delete outbox rows sent more than 90 days ago, never an unsent row (ADR-006 follow-up, PMS-HLD-Part03 anchor §7) | AMS0090 (clean-up step) |
 
 The outbox relay (AMS0090) runs continuously, not on a schedule; its clean-up of sent rows is JOB-AMS-01 (PMS-HLD-Part03 anchor §7, D-128). Platform jobs (backups) are in Part01 §12 and §15.

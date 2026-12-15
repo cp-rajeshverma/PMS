@@ -1,6 +1,6 @@
 # PMS – HLD Part02-M4: Salary Management System (SMS) Functional Design
 
-Document ID: PMS-HLD-Part02-M4-SMS-Functional-v1.2
+Document ID: PMS-HLD-Part02-M4-SMS-Functional-v1.3
 Module: Salary Management System (SMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -32,6 +32,7 @@ Date: December 2026
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-218); later changes only through change requests |
 | 1.2 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change for v1.2 (D-227): SMS0100 never voids an Accepted record, mismatch ACCEPTED_NOT_APPROVED (BR-SMS-11, D-223), scenario SMS0100-S13; SMS0040 Manager Approved record of an inactive owner final with the note "Owner inactive" (BR-SMS-15, D-225); voided-record notice on the home dashboard – SMS0010, SMS0120, API-SMS-11 (NOT-SMS-06, D-223), scenario SMS0120-S12; §2.1 BRD reference updated to v1.5 (D-225) |
 | 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
+| 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: §3.1.1, SMS0040 (scope, scenario S07) and SMS0120 include the BR-SMS-14 exception records in the Admin scope; SMS0090 never voids an Accepted record (§3.1.4 rows 2 and 10, step 2, post-conditions, error row, activity log, scenario S09; BR-SMS-11) |
 
 ### 1.2 Review and approval
 
@@ -111,7 +112,7 @@ SMS keeps one salary record per approved attendance day: hours, the hourly wage 
 | Item | Detail |
 | --- | --- |
 | What it does | My salary tiles, list and total for a period; accept one or several and dispute one with a remark; team salary with Needs action, All records and team totals; approve generated records (one or several); Keep as is with an explanation; the reopen dialog that calls AMS; generate on attendance approved and void on attendance reopened; nightly reconciliation with a run log; salary status for AMS; SMS card, to-do items, inbox items and the Admin last-run tile for the shell (PMS-BRD-M4-SMS §7, §11, §12) |
-| Who uses it | Employee and Manager (own salary); Manager (direct reports' records, active and inactive); Admin (the top-level employee's records only, through SCR-SMS-02 and the approvals inbox, D-58, D-63; the last reconciliation run on the dashboard); AMS (INT-10); the broker subscription (INT-01, INT-02); the scheduler (JOB-CMN-01) – BRD §4 |
+| Who uses it | Employee and Manager (own salary); Manager (direct reports' records, active and inactive); Admin (the top-level employee's records and, as an exception, records left without an active approver (BR-SMS-14, D-214), through SCR-SMS-02 and the approvals inbox, D-58, D-63; the last reconciliation run on the dashboard); AMS (INT-10); the broker subscription (INT-01, INT-02); the scheduler (JOB-CMN-01) – BRD §4 |
 | What it owns | Data in the sms database: SALARY_RECORD and the system tables ATTENDANCE_APPLIED_VERSION, PROCESSED_EVENT, RECONCILIATION_RUN, RECONCILIATION_MISMATCH, JOB_LOCK and AUDIT_ENTRY (Part03 anchor §2.2). APIs under `/api/sms/v1`: the screen APIs of SCR-SMS-01 and 02 and the APIs AMS and the shell use – INT-07 and INT-10 (§4.2). The durable SMS subscription on the attendance events topic |
 | What it does not own | Attendance and its status – AMS (events INT-01, INT-02; API-AMS-11; the reopen itself, AMS0080); employee details, reporting line, approver and approvees, the hourly wage rate – EIMS (INT-03 to INT-05) |
 | Depends on | EIMS (API-EIMS-22 to 26); AMS (API-AMS-10 from the SMS0070 dialog, API-AMS-11 for SMS0100); the broker topic and the SMS subscription; API gateway and shell (session, routing, layout); ADM0010 to ADM0060 for audit, activity log and flow reference |
@@ -155,7 +156,7 @@ flowchart TD
 | Step | Function id | Actor | From state | Action / decision | To state / handover |
 | --- | --- | --- | --- | --- | --- |
 | 1 | SMS0080 | System (SMS subscription) | – | Attendance approved event: duplicate and version checks, rate read, record generated | Generated; inbox item for the approver (SMS0120) |
-| 2 | SMS0100 | System (scheduler, 01:00 IST) | – or any non-voided status | Compare approved attendance with salary records; create missing, void stale, log other mismatches | Generated or Voided; run logged |
+| 2 | SMS0100 | System (scheduler, 01:00 IST) | – or any non-voided status | Compare approved attendance with salary records; create missing, void stale (never an Accepted record, which is only logged, BR-SMS-11), log other mismatches | Generated or Voided; Accepted unchanged; run logged |
 | 3 | SMS0040 | Manager; Admin for the top-level employee | Generated, Disputed, decided | Needs action, All records and team totals | Read only |
 | 4 | SMS0050 | As step 3 | Generated | Approve one or several (attendance still Approved) | Manager Approved |
 | 5 | SMS0010 | Employee, Manager (own) | Any | Tiles, list and total for a period; Show voided; Team tab for a manager | Read only |
@@ -163,7 +164,7 @@ flowchart TD
 | 7 | SMS0030 | Owner | Manager Approved | Dispute one with a remark | Disputed; inbox item for the approver |
 | 8 | SMS0060 | As step 3 | Disputed | Keep as is with an explanation | Manager Approved (back to step 5) |
 | 9 | SMS0070 | As step 3 | Disputed | Reopen dialog: remarks, then AMS0080 with the attendance version | Attendance Rejected in AMS; reopened event |
-| 10 | SMS0090 | System (SMS subscription) | Any non-voided | Attendance reopened event: duplicate and version checks, void | Voided (final) with the reopen remarks and date |
+| 10 | SMS0090 | System (SMS subscription) | Generated, Manager Approved or Disputed (never Accepted, BR-SMS-11) | Attendance reopened event: duplicate and version checks, void | Voided (final) with the reopen remarks and date; an Accepted record stays Accepted and is logged |
 | 11 | SMS0110 | AMS (relayed user token) | – | Salary status for up to 100 attendance ids | Read only (XF-03) |
 | 12 | SMS0120 | Shell | – | SMS card, to-do items, inbox items, Admin last-run tile | Read only (XF-05) |
 
@@ -842,7 +843,7 @@ The approver sees the salary records of their approvees that need action – eve
 | Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
 | --- | --- | --- |
 | Manager | Read; starts SMS0050 (Approve), SMS0060 (Keep as is), SMS0070 (Reopen attendance) | Records of the current approvees (API-EIMS-25): direct reports, active and inactive; never the manager's own records (BR-CMN-08, FR-SMS-028) |
-| Admin | Read; starts SMS0050 to SMS0070 | Records of the top-level employee only (D-58, D-63), as returned by API-EIMS-25 |
+| Admin | Read; starts SMS0050 to SMS0070 | Records of the top-level employee (D-58, D-63) and, as an exception, records of employees whose manager is inactive or no longer a Manager – `exception` in API-EIMS-25 – for approve or Keep as is only (BR-SMS-14, D-214) |
 | Employee | None – route refused (SMS-ACC-002) | – |
 
 ##### 3.2.4.3 Requirement traceability
@@ -1017,7 +1018,7 @@ No in-memory copy of other services' data (OI-P03-03, D-147). Index needs for th
 | SMS0040-S04 | Team totals | Positive | FR-SMS-027, BR-CMN-16 | Report with one Accepted 8.00 h record and one Voided 9.00 h record | approvedHours 8.00; voided not counted with Show voided on or off | API |
 | SMS0040-S05 | Totals rows | Positive | D-176 | 4 reports, one with no records in the period | 3 totals rows | API |
 | SMS0040-S06 | Own records not listed | Negative | FR-SMS-028, BR-CMN-08 | Manager with own records | None of the caller's records in items or totals | API |
-| SMS0040-S07 | Admin scope | Positive | D-58, D-63 | Admin; top-level employee and others with Generated records | Only the top-level employee's records | API |
+| SMS0040-S07 | Admin scope | Positive | D-58, D-63, BR-SMS-14 | Admin; top-level employee, one employee whose manager is inactive, and others with Generated records | The top-level employee's records and the exception records of the employee without an active approver; no others | API |
 | SMS0040-S08 | Employee outside the approvees | Negative | FR-UM-015 | employeeId of another team | 404 SMS-ACC-001; refused entry in the activity log | API |
 | SMS0040-S09 | Manager change | Edge | XF-08, D-104 | Report moved to another manager with a Generated record | Old manager no longer sees it; new manager sees it in Needs action | API |
 | SMS0040-S10 | Reopen data | Positive | D-152 | Disputed record, attendance at version 3 | Row carries attendanceId and attendanceVersion 3 | API |
@@ -1801,7 +1802,7 @@ A backend consumer in the SMS service applies each `ams.attendance.reopened` eve
 | Delivery phase | POC |
 | Trigger | Delivery of an `ams.attendance.reopened` v1 event on the SMS subscription (AMS0080 via AMS0090) |
 | Pre-conditions | Event valid against the v1 schema; event id not yet processed; subject version above the last applied version (anchor §6.2) |
-| Post-conditions | The non-voided record of the attendance, if any, Voided with the void reason (reopen remarks) and void date (reopen time), version + 1; event id and applied version stored even without a record; audit with the event's actor; event acknowledged |
+| Post-conditions | The non-voided record of the attendance, if any and not Accepted, Voided with the void reason (reopen remarks) and void date (reopen time), version + 1; event id and applied version stored even without a record; audit with the event's actor; event acknowledged |
 
 ##### 3.2.9.2 Actor & data scope
 
@@ -1845,7 +1846,7 @@ The [Void the salary record on attendance reopened] function covers these activi
 **Apply in one transaction**
 
 1. Lock or insert the attendance's ATTENDANCE_APPLIED_VERSION row; repeat both checks.
-2. If a non-voided record exists for the attendance – Disputed after a reopen from SCR-SMS-02 or AMS0050, or any other non-voided status if a Keep as is raced the reopen (BR-CMN-15, anchor XF-03) – set it to VOIDED with the void reason = the reopen remarks, the void date = `data.reopenedAt`, changed_by = the event's actor, version + 1 (FR-SMS-042, BR-SMS-10). A record already Voided is left as it is (the void is idempotent).
+2. If a non-voided record exists for the attendance – Disputed after a reopen from SCR-SMS-02 or AMS0050, or Manager Approved if a Keep as is raced the reopen (BR-CMN-15, anchor XF-03) – set it to VOIDED with the void reason = the reopen remarks, the void date = `data.reopenedAt`, changed_by = the event's actor, version + 1 (FR-SMS-042, BR-SMS-10). A record already Voided is left as it is (the void is idempotent). An Accepted record is final and is never voided, also not when an accept raced the reopen (BR-SMS-11, D-223): it is left unchanged, logged as `accepted-kept`, and the next reconciliation logs it as mismatch ACCEPTED_NOT_APPROVED (SMS0100).
 3. Without a non-voided record nothing is voided, but the version is still stored, so a late approved event with a lower version is ignored (anchor §6.2).
 4. Store the event id and the applied version; write the audit entries with the event's actor. Commit and acknowledge.
 
@@ -1920,6 +1921,7 @@ No API. Consumer of `ams.attendance.reopened` v1 on the SMS subscription (§4.3)
 | Anchor §6.2 – v1 schema, known version | Consumer | – (log `invalid-event`) | – | Dead-letter queue, alert (D-178) |
 | Anchor §6.2 – duplicate or stale | Consumer / DB | – (log `duplicate` or `stale`) | – | Acknowledged, no change |
 | FR-SMS-042 – no non-voided record | DB | – (log `nothing-to-void`) | – | Version and event id stored |
+| BR-SMS-11 – record Accepted | DB | – (log `accepted-kept`) | – | Record unchanged; version and event id stored; mismatch logged by SMS0100 |
 | – database or time limit | Consumer | – (log `failed`) | – | Redelivery; dead-letter and alert after 5 |
 
 ###### 3.2.9.5.8 Security & data privacy
@@ -1938,7 +1940,7 @@ No API. Consumer of `ams.attendance.reopened` v1 on the SMS subscription (§4.3)
 
 | Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
 | --- | --- | --- | --- |
-| Reopened event applied | None (C-05); NOT-SMS-06 is the Voided row with its reason; the item leaves Needs action and the inbox | `process` consumer SMS0090 with the event's flow reference; steps `validated`, `pre-checked`, `voided` or `nothing-to-void`; exit with outcome | `status` → VOIDED with the void reason; actor from the event |
+| Reopened event applied | None (C-05); NOT-SMS-06 is the Voided row with its reason; the item leaves Needs action and the inbox | `process` consumer SMS0090 with the event's flow reference; steps `validated`, `pre-checked`, `voided`, `nothing-to-void` or `accepted-kept`; exit with outcome | `status` → VOIDED with the void reason; actor from the event |
 
 ###### 3.2.9.5.10 Scenarios
 
@@ -1952,6 +1954,7 @@ No API. Consumer of `ams.attendance.reopened` v1 on the SMS subscription (§4.3)
 | SMS0090-S06 | Pending approve fails | Positive | D-177 | Approver approves with the old version after the void | SMS-CON-001 | API |
 | SMS0090-S07 | Database down | Failure | Part01 §8.5 | sms database unavailable | Redelivered; voided after recovery or by the reconciliation | Integration |
 | SMS0090-S08 | Invalid event | Negative | D-178 | `data.attendanceId` differs from `subject.id` | Dead-letter queue at once, alert | Integration |
+| SMS0090-S09 | Accept raced the reopen | Edge | BR-SMS-11, D-223 | Record Accepted by the owner after Keep as is, before the reopened event | Left Accepted, `accepted-kept`; next reconciliation logs ACCEPTED_NOT_APPROVED | Integration |
 
 ##### 3.2.9.6 Notes, issues & assumptions
 
@@ -2409,7 +2412,7 @@ SMS supplies the shell with its role-shaped Salary card – earnings this month,
 | --- | --- | --- |
 | Employee | Read – Salary card | Own records |
 | Manager | Read – Salary card with the waiting count; approval items | Own records; Generated and Disputed records of the current approvees (API-EIMS-25) |
-| Admin | Read – waiting count, last reconciliation run; approval items | The top-level employee's records; the run log (D-58, D-90) |
+| Admin | Read – waiting count, last reconciliation run; approval items | The top-level employee's records and the BR-SMS-14 exception records; the run log (D-58, D-90, D-214) |
 
 ##### 3.2.12.3 Requirement traceability
 
@@ -2445,7 +2448,7 @@ The [Supply SMS dashboard card, approval items and last reconciliation run] func
 3. Employee and Manager (RPT-SMS-01, 02): earnings this month – the sum of the amounts of the caller's Manager Approved and Accepted records with a work date in the current IST month up to today; Generated, Disputed and Voided excluded (FR-CMN-002, BR-SMS-09). To-do (NOT-SMS-02, 03, 05): one summary item when Manager Approved records wait – "<n> salary record(s) to review" with their amount, of any date, opening SCR-SMS-01 (FR-SMS-012: never accepted automatically, so it stays until acted on).
 4. Manager also (RPT-SMS-03): the waiting count – Generated and Disputed records of the approvees (API-EIMS-25).
 5. Employee and Manager, own records (NOT-SMS-06, D-223): a notice item "<n> salary record(s) voided – see My salary" while any of the caller's VOIDED records has no `void_seen_at`; it opens SCR-SMS-01 with Show voided on, and ends when SMS0010 marks the notices seen (API-SMS-11).
-6. Admin (RPT-SMS-03, 04): the waiting count of the top-level employee's records and the last reconciliation run – start and end time, result, records created, voided and mismatches logged, from the newest closed RECONCILIATION_RUN row (FR-SMS-045, FR-CMN-007, NOT-SMS-07); no earnings tile or to-do, the Admin has no salary (D-24, D-58). A run still RUNNING is not shown; the tile shows the newest finished run.
+6. Admin (RPT-SMS-03, 04): the waiting count of the top-level employee's records and of the BR-SMS-14 exception records, and the last reconciliation run – start and end time, result, records created, voided and mismatches logged, from the newest closed RECONCILIATION_RUN row (FR-SMS-045, FR-CMN-007, NOT-SMS-07); no earnings tile or to-do, the Admin has no salary (D-24, D-58). A run still RUNNING is not shown; the tile shows the newest finished run.
 
 **Approval items**
 

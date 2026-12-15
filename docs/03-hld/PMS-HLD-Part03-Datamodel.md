@@ -1,6 +1,6 @@
 # PMS – HLD Part03: Data Model (Anchor)
 
-Document ID: PMS-HLD-Part03-Datamodel-v1.2
+Document ID: PMS-HLD-Part03-Datamodel-v1.3
 Scope: data model anchor – conventions, ownership, index and cross-service view; entity definitions are in the module data model documents
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -29,6 +29,7 @@ Date: December 2026
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-218); later changes only through change requests |
 | 1.2 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change for v1.2 (D-227): §7 retention of business records for the life of the system (NFR-10, D-222, D-223); §2.1 BRD reference updated to v1.5 (D-225) |
 | 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
+| 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: §5 reopened-event and reconciliation rows never void an Accepted record (BR-SMS-11); §6 SALARY_RECORD Admin scope includes the BR-SMS-14 exception records |
 
 ### 1.2 Review and approval
 
@@ -249,7 +250,7 @@ Service-wise ER diagrams with full entity definitions are in each module data mo
 | Data object | Owner service | Consumer service | Mechanism (API call / event-replicated read copy / none) | Event(s) | Consistency (strong / eventual, max lag) | Reconciliation |
 | --- | --- | --- | --- | --- | --- | --- |
 | Approved attendance: attendance id, Employee Id, work date, from and to time, hours, version | AMS | SMS | Event; the values a salary record needs are copied into SALARY_RECORD when it is generated (SMS0080, XF-02) | ams.attendance.approved (INT-01) | Eventual: normally under 1 minute (NFR-01); up to the next night if delivery fails | JOB-CMN-01 creates any missing record (XF-04) |
-| Reopened attendance | AMS | SMS | Event; voids the non-voided salary record (SMS0090, XF-03) | ams.attendance.reopened (INT-02) | Eventual: normally under 1 minute; the record stays Disputed meanwhile | JOB-CMN-01 voids any record whose attendance is no longer Approved |
+| Reopened attendance | AMS | SMS | Event; voids the non-voided salary record unless Accepted (SMS0090, XF-03, BR-SMS-11) | ams.attendance.reopened (INT-02) | Eventual: normally under 1 minute; the record stays Disputed meanwhile | JOB-CMN-01 voids any record whose attendance is no longer Approved, except an Accepted record, which is only logged |
 | Order and duplicates of the two events | AMS | SMS | Version and event id stored in ATTENDANCE_APPLIED_VERSION and PROCESSED_EVENT in the salary change transaction (Part02 §6.2) | INT-01, INT-02 | A lower or equal version, or a known event id, changes nothing | JOB-CMN-01 stores the version it read in the same way |
 | Approved attendance for a date range | AMS | SMS (reconciliation job) | Paged API, service token (AMS0100) | – | Read at run time | This is the reconciliation |
 | Hourly wage rate | EIMS | SMS | API (INT-05, EIMS0190) at generation; copied into the salary record (BR-SMS-02) | – | Strong at the read; the copied rate is not changed by a later rate change (BR-CMN-13, no rate history, D-90) | None needed |
@@ -272,7 +273,7 @@ Roll-up of the classification tables in the module documents, based on the modul
 | EMPLOYEE – Employee Id, names, date of joining, manager, status, workflow and audit columns | Internal | Logs: Employee Id only (an id, allowed) | Storage encryption | Data scope (BRD anchor §4.3) | As above |
 | PROFILE_CHANGE_REQUEST – requested and previous values | As the EMPLOYEE field each value belongs to | As that field | As that field | Employee own; manager for direct reports; Admin for the top-level employee | As above |
 | ATTENDANCE, LEAVE_REQUEST – all columns | Internal – not sensitive (D-80, D-87) | Logs: ids and statuses only | Storage encryption | Owner; manager for direct reports; Admin only the top-level employee's records (D-58); System read for salary (AMS → SMS) | As above |
-| SALARY_RECORD – day wage rate, day wage amount | Sensitive – pay (D-93) | UI and API: within the data scope only; logs: never | Storage encryption; no field-level | Owner; manager for direct reports; Admin only the top-level employee's records (D-58); System R/W (generate, void, reconcile) | As above |
+| SALARY_RECORD – day wage rate, day wage amount | Sensitive – pay (D-93) | UI and API: within the data scope only; logs: never | Storage encryption; no field-level | Owner; manager for direct reports; Admin only the top-level employee's records (D-58) and the BR-SMS-14 exception records (D-214); System R/W (generate, void, reconcile) | As above |
 | SALARY_RECORD – other columns (dispute remark, explanation, remarks and dates) | Internal; free-text remarks never logged (Part01 §10.8) | As above | Storage encryption | As above | As above |
 | AUDIT_ENTRY – old value, new value | As the field audited (sensitive values kept in full, FR-ADM-104); passwords never recorded | No user screen in the POC; history extract by IT operations on request of the HR or Finance Manager only (FR-ADM-105); logs: never | Storage encryption | Service application user insert and select only (§2.5); IT operations for the extract | Kept as long as the record (FR-ADM-103) |
 | OUTBOX_EVENT – envelope and payload | Internal – attendance data only, no sensitive values (Part02 §6.2) | Payload never logged; event ids and types only | Storage encryption | AMS only; published to SMS | Sent rows 90 days (§7) |
