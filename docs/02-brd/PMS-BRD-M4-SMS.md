@@ -5,7 +5,7 @@ Module: Salary Management System (SMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
-Status: Draft v1.5 revision 0.1 – change request D-225, awaiting approval
+Status: Approved baseline v1.5 (D-225)
 
 ## 1. Document control
 
@@ -30,6 +30,7 @@ Status: Draft v1.5 revision 0.1 – change request D-225, awaiting approval
 | 1.4 | 0.2 | 13-Dec-2026 | Rajesh Verma | Stakeholder re-review of the v1.1 to v1.4 changes held, all approved (D-224, PMS-BRD-SR §7); §1.2 updated |
 | 1.4 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.4 (D-224); later changes only through change requests |
 | 1.5 | 0.1 | 15-Dec-2026 | Rajesh Verma | Quality findings applied (D-225): header status; §2.2 references; §3.3 INT-11 direction (In from EIMS) and manager-change hand-over; §6.1 and BR-SMS-15 Manager Approved record of an inactive owner is final (note "Owner inactive"); new FR-SMS-048 (waiting salary records move to the new manager on a manager change); BR-SMS-05 rounding example; §8.1 edge cases (wage rate, inactive owner, manager change); §13 dispute peak; §15 FR-SMS-048, user stories, notification and dashboard ids |
+| 1.5 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.5 (D-225); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -47,6 +48,7 @@ Reviewer names are sample names for the POC; each review decision was confirmed 
 | Business analyst | Ananya Desai (sample reviewer, POC – confirmed by Rajesh Verma) | 13-Dec-2026 | Reviewed – approved, no comments: re-review of the v1.1 to v1.4 changes (PMS-BRD-SR §7, D-106, D-224) |
 | Module business owner / SME | Sunil Bhatt and Meenakshi Pillai (sample reviewers, POC – confirmed by Rajesh Verma) | 13-Dec-2026 | Reviewed – approved, no comments: re-review of the v1.1 to v1.4 changes (PMS-BRD-SR §7, D-106, D-224) |
 | Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.4 re-baseline signed off (D-224) |
+| Product owner | Rajesh Verma | 15-Dec-2026 | Approved – v1.5 re-baseline signed off (D-225) |
 
 ## 2. Introduction
 
@@ -60,8 +62,8 @@ Glossary (salary terms), roles, the end-to-end process, cross-module rules (BR-C
 
 | # | Document | Version | Use |
 | --- | --- | --- | --- |
-| 1 | PMS-BRD (anchor) | v1.5 (draft revision 0.1) | Glossary, roles, end-to-end process (steps 9–13), cross-module rules, integrations, system-wide NFRs |
-| 2 | PMS-BRD-M2-AMS | v1.5 (draft revision 0.1) | Attendance hand-over to salary (§3.3, §7.4), reopen after a salary dispute (§7.3) |
+| 1 | PMS-BRD (anchor) | v1.5 | Glossary, roles, end-to-end process (steps 9–13), cross-module rules, integrations, system-wide NFRs |
+| 2 | PMS-BRD-M2-AMS | v1.5 | Attendance hand-over to salary (§3.3, §7.4), reopen after a salary dispute (§7.3) |
 | 3 | UX Journey Index and UX Summaries SCR-SMS-01, SCR-SMS-02 (salary items on SCR-SH-03, SCR-SH-04) | v1.5 (D-221) | Journeys, screens, fields, actions |
 | 4 | PMS – Business Requirements Document (baseline) §9 | v1.0 (D-09) | Salary entity, wage formula, rules SMS-R1 to R4, user stories SMS-US1 to US4 |
 | 5 | Decision log (`docs/decisions/decision-log.md`) | Entries up to D-225 (15 Dec 2026) | Approved decisions |

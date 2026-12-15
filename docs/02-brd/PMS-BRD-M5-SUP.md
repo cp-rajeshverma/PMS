@@ -5,7 +5,7 @@ Module: Supporting functions – user management (UM) and authentication and aut
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
-Status: Draft v1.5 revision 0.1 – change request D-225, awaiting approval
+Status: Approved baseline v1.5 (D-225)
 
 ## 1. Document control
 
@@ -31,6 +31,7 @@ Status: Draft v1.5 revision 0.1 – change request D-225, awaiting approval
 | 1.4 | 0.2 | 13-Dec-2026 | Rajesh Verma | Stakeholder re-review of the v1.1 to v1.4 changes held, all approved (D-224, PMS-BRD-SR §7); §1.2 updated |
 | 1.4 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.4 (D-224); later changes only through change requests |
 | 1.5 | 0.1 | 15-Dec-2026 | Rajesh Verma | Quality findings applied (D-225): header status; §2.2 references; new BR-AUTH-06 (Admin account action refused when the identity provider cannot be reached) with §10.1 and §13; BR-UM-02 forgotten PMS Administrator password; §11.1 authoritative audit record and retention; §12 activity-log volume of jobs and hand-over events; §13 rule count |
+| 1.5 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.5 (D-225); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -50,6 +51,7 @@ Reviewer names are sample names for the POC; each review decision was confirmed 
 | Module business owner / SME | Sunil Bhatt and Meenakshi Pillai (sample reviewers, POC – confirmed by Rajesh Verma) | 13-Dec-2026 | Reviewed – approved, no comments: re-review of the v1.1 to v1.4 changes (PMS-BRD-SR §7, D-106, D-224) |
 | Security / IT | Arvind Kulkarni (sample reviewer, POC – confirmed by Rajesh Verma) | 13-Dec-2026 | Reviewed – approved, no comments: re-review of the v1.1 to v1.4 changes (PMS-BRD-SR §7, D-106, D-224) |
 | Product owner | Rajesh Verma | 13-Dec-2026 | Approved – v1.4 re-baseline signed off (D-224) |
+| Product owner | Rajesh Verma | 15-Dec-2026 | Approved – v1.5 re-baseline signed off (D-225) |
 
 ## 2. Introduction
 
@@ -68,9 +70,9 @@ The Admin screens that drive user management – onboarding, role, deactivation 
 
 | # | Document | Version | Use |
 | --- | --- | --- | --- |
-| 1 | PMS-BRD (anchor) | v1.5 (draft revision 0.1) | Glossary, scope (§3.3), roles and role catalogue (§4.2), role × module access (§4.3), end-to-end step 2 (§5.1), journeys UJ-SH-01, 02, 05 (§5.2), FR-CMN-015, 016 (§5.3), BR-CMN-01, 06, 08, 14, 19, BR-SMS-14 (through PMS-BRD-M4-SMS), INT-08, NFR-03 to NFR-05, NFR-09, C-05, C-06, DEP-01, R-04 |
-| 2 | PMS-BRD-M1-EIMS | v1.5 (draft revision 0.1) | Admin screens that drive user management: FR-EIMS-005, 010, 012, 016, 018, 040, 041; hand-over to the identity provider (§3.3, INT-08) |
-| 3 | PMS-BRD-M2-AMS, PMS-BRD-M3-LMS, PMS-BRD-M4-SMS | v1.5 (draft revision 0.1) | Consumers of sign-in, roles and data scope |
+| 1 | PMS-BRD (anchor) | v1.5 | Glossary, scope (§3.3), roles and role catalogue (§4.2), role × module access (§4.3), end-to-end step 2 (§5.1), journeys UJ-SH-01, 02, 05 (§5.2), FR-CMN-015, 016 (§5.3), BR-CMN-01, 06, 08, 14, 19, BR-SMS-14 (through PMS-BRD-M4-SMS), INT-08, NFR-03 to NFR-05, NFR-09, C-05, C-06, DEP-01, R-04 |
+| 2 | PMS-BRD-M1-EIMS | v1.5 | Admin screens that drive user management: FR-EIMS-005, 010, 012, 016, 018, 040, 041; hand-over to the identity provider (§3.3, INT-08) |
+| 3 | PMS-BRD-M2-AMS, PMS-BRD-M3-LMS, PMS-BRD-M4-SMS | v1.5 | Consumers of sign-in, roles and data scope |
 | 4 | UX Journey Index (navigation map, user menu) and UX Summaries SCR-SH-00, SCR-SH-01, SCR-SH-02, SCR-EIMS-01, SCR-EIMS-02, with their mockups | v1.5 (D-221) | Journeys, screens, fields, messages |
 | 5 | PMS – Business Requirements Document (baseline) §4 | v1.0 (D-09) | Roles, permissions matrix, login (Employee Id and password, no single sign-on, no self-registration) |
 | 6 | Decision log (`docs/decisions/decision-log.md`) | Entries up to D-225 (15 Dec 2026) | Approved decisions, in particular D-01, D-02, D-04, D-07, D-24, D-26, D-28, D-29, D-31, D-57, D-58, D-63, D-71, D-77, D-97 to D-101, D-104, D-105, D-131, D-214, D-221, D-223, D-224 |
