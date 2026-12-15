@@ -1,11 +1,11 @@
 # PMS – BRD-M5: Supporting Functions (SUP)
 
-Document ID: PMS-BRD-M5-SUP-v1.4
+Document ID: PMS-BRD-M5-SUP-v1.6
 Module: Supporting functions – user management (UM) and authentication and authorization (AUTH); administration and master data (ADM), notifications (NM) and document management (DM) on a need basis
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
-Status: Approved baseline v1.5 (D-225)
+Status: Approved baseline v1.6 (D-231)
 
 ## 1. Document control
 
@@ -32,6 +32,8 @@ Status: Approved baseline v1.5 (D-225)
 | 1.4 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.4 (D-224); later changes only through change requests |
 | 1.5 | 0.1 | 15-Dec-2026 | Rajesh Verma | Quality findings applied (D-225): header status; §2.2 references; new BR-AUTH-06 (Admin account action refused when the identity provider cannot be reached) with §10.1 and §13; BR-UM-02 forgotten PMS Administrator password; §11.1 authoritative audit record and retention; §12 activity-log volume of jobs and hand-over events; §13 rule count |
 | 1.5 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.5 (D-225); later changes only through change requests |
+| 1.6 | 0.1 | 15-Dec-2026 | Rajesh Verma | Re-baselined with the BRD set for v1.6 (D-229): no content change |
+| 1.6 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.6 (D-231); later changes only through change requests |
 
 ### 1.2 Review and approval
 

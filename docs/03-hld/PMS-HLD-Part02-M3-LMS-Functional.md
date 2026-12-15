@@ -29,6 +29,7 @@ Date: December 2026
 | 1.2 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change for v1.2 (D-227): LMS0080 / API-LMS-10 count only Submitted and Approved leave before a new date of joining (BR-LMS-11, D-225; amends D-162), scenario LMS0080-S02; LMS0020 message when AMS is unavailable (FR-LMS-031, D-225); §2.1 BRD reference updated to v1.5 (D-225) |
 | 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
 | 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: LMS0080 design note 1, sequence and text version – only Submitted and Approved requests count (BR-LMS-11, D-225) |
+| 1.3 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-231); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -77,7 +78,7 @@ Reading rules:
 
 | # | Document | Version |
 | --- | --- | --- |
-| 1 | PMS-BRD (anchor) – §4.3 roles and data scope, §5.3 dashboard and inbox, §6 BR-CMN (BR-CMN-10 attendance / leave clash), §7 INT-03, INT-04, INT-06, INT-07, INT-09; PMS-BRD-M3-LMS; PMS-BRD-M5-SUP (FR-UM-015, FR-ADM-101 to 117) | v1.5, approved baseline (D-225) |
+| 1 | PMS-BRD (anchor) – §4.3 roles and data scope, §5.3 dashboard and inbox, §6 BR-CMN (BR-CMN-10 attendance / leave clash), §7 INT-03, INT-04, INT-06, INT-07, INT-09; PMS-BRD-M3-LMS; PMS-BRD-M5-SUP (FR-UM-015, FR-ADM-101 to 117) | v1.6, approved baseline (D-231) |
 | 2 | UX Journey Index and UX Summaries SCR-LMS-01 to 03, SCR-SH-03, SCR-SH-04; mockups `docs/01-ux/mockups/html/scr-lms-0*.html` | v1.1 (D-105) |
 | 3 | Decision log / ADRs | D-01 to D-162; ADR-001 to ADR-006 (ADR-001 and ADR-004 above all) |
 

@@ -5,7 +5,7 @@ Module: Employee Information Management System (EIMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
-Status: Draft v1.6 rev 0.1 – change request (D-229); approved baseline v1.5 (D-225) until approval
+Status: Approved baseline v1.6 (D-231)
 
 ## 1. Document control
 
@@ -33,6 +33,7 @@ Status: Draft v1.6 rev 0.1 – change request (D-229); approved baseline v1.5 (D
 | 1.5 | 0.1 | 15-Dec-2026 | Rajesh Verma | Quality findings applied (D-225): header status; §2.2 references; §4.2 home dashboard row (SCR-SH-03); BR-EIMS-03 Draft or Rejected change request of a deactivated employee; BR-EIMS-05 Rejected leave does not block a joining-date change; FR-EIMS-018 Admin procedure; §8.1 edge cases |
 | 1.5 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.5 (D-225); later changes only through change requests |
 | 1.6 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: FR-EIMS-015 and §11 INT-09 count only Submitted and Approved leave before a new date of joining, as BR-EIMS-05; header Document ID |
+| 1.6 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.6 (D-231); later changes only through change requests |
 
 ### 1.2 Review and approval
 

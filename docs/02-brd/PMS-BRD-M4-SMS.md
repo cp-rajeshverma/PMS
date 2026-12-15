@@ -1,11 +1,11 @@
 # PMS – BRD-M4: Salary Management System (SMS)
 
-Document ID: PMS-BRD-M4-SMS-v1.4
+Document ID: PMS-BRD-M4-SMS-v1.6
 Module: Salary Management System (SMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
-Status: Approved baseline v1.5 (D-225)
+Status: Approved baseline v1.6 (D-231)
 
 ## 1. Document control
 
@@ -31,6 +31,8 @@ Status: Approved baseline v1.5 (D-225)
 | 1.4 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.4 (D-224); later changes only through change requests |
 | 1.5 | 0.1 | 15-Dec-2026 | Rajesh Verma | Quality findings applied (D-225): header status; §2.2 references; §3.3 INT-11 direction (In from EIMS) and manager-change hand-over; §6.1 and BR-SMS-15 Manager Approved record of an inactive owner is final (note "Owner inactive"); new FR-SMS-048 (waiting salary records move to the new manager on a manager change); BR-SMS-05 rounding example; §8.1 edge cases (wage rate, inactive owner, manager change); §13 dispute peak; §15 FR-SMS-048, user stories, notification and dashboard ids |
 | 1.5 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.5 (D-225); later changes only through change requests |
+| 1.6 | 0.1 | 15-Dec-2026 | Rajesh Verma | Re-baselined with the BRD set for v1.6 (D-229): no content change |
+| 1.6 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.6 (D-231); later changes only through change requests |
 
 ### 1.2 Review and approval
 

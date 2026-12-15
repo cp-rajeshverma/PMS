@@ -30,6 +30,7 @@ Date: December 2026
 | 1.2 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change for v1.2 (D-227): account lockout policy (D-223, D-224); NFR-02 availability Monday to Sunday (D-223); NFR-04 verification and NFR-10 retention rows (D-222, D-223, D-225); §2.1 BRD reference updated to v1.5 (D-225) |
 | 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
 | 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: §9.7 Admin data scope includes the salary exception (BR-SMS-14); §14.1, §14.4, §14.7 and §16.3 row 1 month-end peak target (NFR-01); §16.3 row 8 release check for NFR-08 with the shell exception (ADR-001) |
+| 1.3 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-231); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -54,7 +55,7 @@ The design is technology-neutral wherever the replatforming goal requires it (D-
 
 | # | Document | Version |
 | --- | --- | --- |
-| 1 | PMS-BRD (anchor), PMS-BRD-M1-EIMS, PMS-BRD-M2-AMS, PMS-BRD-M3-LMS, PMS-BRD-M4-SMS, PMS-BRD-M5-SUP | v1.5 – approved baseline (D-225) |
+| 1 | PMS-BRD (anchor), PMS-BRD-M1-EIMS, PMS-BRD-M2-AMS, PMS-BRD-M3-LMS, PMS-BRD-M4-SMS, PMS-BRD-M5-SUP | v1.6 – approved baseline (D-231) |
 | 2 | UX Journey Index and 17 UX Summaries (with HTML mockups) | v1.1 (D-105) |
 | 3 | Decision log / ADRs | D-01 to D-116; ADR-001 to ADR-006 |
 

@@ -1,6 +1,6 @@
 # PMS – HLD Part02-M5: Supporting Modules (SUP) Functional Design
 
-Document ID: PMS-HLD-Part02-M5-SUP-Functional-v1.2
+Document ID: PMS-HLD-Part02-M5-SUP-Functional-v1.3
 Module: Supporting modules – Admin functions and master data (ADM), User and access management (UM), Authentication and session (AUTH), Notification management (NM), Document management (DM)
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -27,6 +27,8 @@ Date: December 2026
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-218); later changes only through change requests |
 | 1.2 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change for v1.2 (D-227): AUTH0010 – a locked account gets the generic message, count and lock rules, standing help text, disabled accounts never counted (BR-AUTH-01, 02, 05; D-223, D-224), scenarios AUTH0010-S07 to S09; UM0040 clears lock and count before disabling, scenarios UM0040-S04, S05; BR-AUTH-05, BR-AUTH-06 and FR-AUTH-025 coverage; JOB-SUP-01 met by the log-store retention (§5.4); §2.1 BRD reference updated to v1.5 (D-225) |
 | 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
+| 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Re-baselined with the HLD set for v1.3 (D-229): BRD reference updated to v1.6; no design change |
+| 1.3 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-231); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -80,7 +82,7 @@ Reading rules:
 
 | # | Document | Version |
 | --- | --- | --- |
-| 1 | PMS-BRD (anchor) – §4 roles and data scope, BR-CMN-06, BR-CMN-07, BR-CMN-19, INT-08, NFR-03, NFR-05, NFR-09; PMS-BRD-M5-SUP – §3 need basis, §4 fixed business values, §5 FR-UM-001 to 015, §6 FR-AUTH-001 to 030, §8 FR-ADM-101 to 117, §10 rules, §11 data, §12 NFR-SUP-01 to 05; PMS-BRD-M1-EIMS (FR-EIMS-005, 010, 012, 016, 018, 040, 041) | v1.5, approved baseline (D-225) |
+| 1 | PMS-BRD (anchor) – §4 roles and data scope, BR-CMN-06, BR-CMN-07, BR-CMN-19, INT-08, NFR-03, NFR-05, NFR-09; PMS-BRD-M5-SUP – §3 need basis, §4 fixed business values, §5 FR-UM-001 to 015, §6 FR-AUTH-001 to 030, §8 FR-ADM-101 to 117, §10 rules, §11 data, §12 NFR-SUP-01 to 05; PMS-BRD-M1-EIMS (FR-EIMS-005, 010, 012, 016, 018, 040, 041) | v1.6, approved baseline (D-231) |
 | 2 | UX Journey Index and UX Summaries SCR-SH-00 (layout, user menu, no-access and system-error pages), SCR-SH-01 (sign in), SCR-SH-02 (set and change password); mockups `docs/01-ux/mockups/html/scr-sh-00*.html` to `scr-sh-02*.html` | v1.1 (D-105) |
 | 3 | Decision log / ADRs | D-01 to D-187; ADR-003 (identity provider issues tokens and holds passwords), ADR-004 (gateway holds the user tokens), ADR-005 (edge gateway with WAF) |
 

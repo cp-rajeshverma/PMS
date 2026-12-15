@@ -1,11 +1,11 @@
 # PMS – BRD-M2: Attendance Management System (AMS)
 
-Document ID: PMS-BRD-M2-AMS-v1.4
+Document ID: PMS-BRD-M2-AMS-v1.6
 Module: Attendance Management System (AMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
-Status: Approved baseline v1.5 (D-225)
+Status: Approved baseline v1.6 (D-231)
 
 ## 1. Document control
 
@@ -32,6 +32,8 @@ Status: Approved baseline v1.5 (D-225)
 | 1.4 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.4 (D-224); later changes only through change requests |
 | 1.5 | 0.1 | 15-Dec-2026 | Rajesh Verma | Quality findings applied (D-225): header status; §2.2 references; §3.3 manager-change hand-over references (INT-04, FR-EIMS-017); §4.2 home dashboard row (SCR-SH-03); FR-AMS-035 reopen authority after a manager change; new FR-AMS-036 (submission refused when the attendance–leave check cannot run) with §8.1; §15 FR-AMS-036, notification and dashboard ids |
 | 1.5 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.5 (D-225); later changes only through change requests |
+| 1.6 | 0.1 | 15-Dec-2026 | Rajesh Verma | Re-baselined with the BRD set for v1.6 (D-229): no content change |
+| 1.6 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.6 (D-231); later changes only through change requests |
 
 ### 1.2 Review and approval
 

@@ -32,6 +32,7 @@ Date: December 2026
 | 1.2 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change for v1.2 (D-227): XF-10 and INT-11 also for a role change Manager → Employee (D-223); API-SMS-11 (81 APIs); §9 coverage of the 11 new BRD requirements (186 FR ids); §2.1 BRD reference updated to v1.5 (D-225) |
 | 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
 | 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: §3 SMS row Admin scope (BR-SMS-14); XF-03, XF-04, idempotent consumers and JOB-CMN-01: an Accepted salary record is never voided (BR-SMS-11); XF-04 Admin restart after two failed runs; XF-07 counts only Submitted and Approved leave (BR-LMS-11) |
+| 1.3 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-231); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -60,7 +61,7 @@ Reading rules:
 
 | # | Document | Purpose |
 | --- | --- | --- |
-| 1 | PMS-BRD (anchor), PMS-BRD-M1-EIMS, M2-AMS, M3-LMS, M4-SMS, PMS-BRD-M5-SUP – v1.5, approved baseline (D-225) | Requirements: roles and data scope (anchor §4), end-to-end process, 30 journeys and shared screens (§5), cross-module rules BR-CMN (§6), integrations INT-01 to INT-10 and JOB-CMN-01 (§7), NFR-01 to NFR-09 (§8); module functional requirements, statuses and NFRs |
+| 1 | PMS-BRD (anchor), PMS-BRD-M1-EIMS, M2-AMS, M3-LMS, M4-SMS, PMS-BRD-M5-SUP – v1.6, approved baseline (D-231) | Requirements: roles and data scope (anchor §4), end-to-end process, 30 journeys and shared screens (§5), cross-module rules BR-CMN (§6), integrations INT-01 to INT-10 and JOB-CMN-01 (§7), NFR-01 to NFR-09 (§8); module functional requirements, statuses and NFRs |
 | 2 | UX Journey Index v1.1 and 17 UX Summaries v1.1 (D-105); shared mockup assets `docs/01-ux/mockups/html/assets/` | Experience design, navigation map, screen states, approved visual style (D-27) |
 | 3 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.13 | Functional, integration, security and observability architecture (§5, §8, §9, §10), NFR realization (§16.3) |
 | 4 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.10 | Principles and patterns catalogue; ADR register ADR-001 to ADR-006; open items OI-P01a-01 to 17 |
@@ -952,7 +953,7 @@ Realization of the system-wide NFRs at Part01 level is in Part01 §16.3; this ta
 
 ## 9. Requirement coverage
 
-Every functional requirement of the approved BRD set (186 FR ids in BRD v1.5, D-225) is assigned to at least one function in §4; user stories are covered through their requirements. Cross-module rules, integrations, the job and the system-wide NFRs are covered by flows and conventions. Status "Designed" means the requirement is designed in the sections named, all reviewed and approved (D-122 to D-194); every row reached "Designed" at the set consistency check (D-195), which filled the module sections from §4.
+Every functional requirement of the approved BRD set (186 FR ids in BRD v1.6, D-231) is assigned to at least one function in §4; user stories are covered through their requirements. Cross-module rules, integrations, the job and the system-wide NFRs are covered by flows and conventions. Status "Designed" means the requirement is designed in the sections named, all reviewed and approved (D-122 to D-194); every row reached "Designed" at the set consistency check (D-195), which filled the module sections from §4.
 
 | BRD requirement | Function id(s) / flow | Module document section | Status |
 | --- | --- | --- | --- |

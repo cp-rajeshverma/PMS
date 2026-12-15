@@ -27,6 +27,7 @@ Date: December 2026
 | 1.2 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change for v1.2 (D-227): SALARY_RECORD `void_seen_at` (NOT-SMS-06, D-223); RECONCILIATION_MISMATCH kind ACCEPTED_NOT_APPROVED (BR-SMS-11, D-223); §2.1 BRD reference updated to v1.5 (D-225) |
 | 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
 | 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: §3.1 note 4 – Accepted is final on every path (BR-SMS-11); classification row – Admin scope includes the BR-SMS-14 exception records |
+| 1.3 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-231); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -65,7 +66,7 @@ Reading rules:
 
 | # | Document | Purpose |
 | --- | --- | --- |
-| 1 | PMS-BRD-M4-SMS v1.5 (§6.1 salary record lifecycle, §8 rules VR-SMS-01 to 05 and BR-SMS-01 to 14, §9.1 Salary record, §13 volumetrics); PMS-BRD anchor v1.5 (BR-CMN rules, §8.1 volumetrics); PMS-BRD-M5-SUP v1.5 (FR-ADM-101 to 105 audit) | Status lifecycle, data requirements, rules, volumetrics (approved baseline, D-217) |
+| 1 | PMS-BRD-M4-SMS v1.6 (§6.1 salary record lifecycle, §8 rules VR-SMS-01 to 05 and BR-SMS-01 to 14, §9.1 Salary record, §13 volumetrics); PMS-BRD anchor v1.6 (BR-CMN rules, §8.1 volumetrics); PMS-BRD-M5-SUP v1.6 (FR-ADM-101 to 105 audit) | Status lifecycle, data requirements, rules, volumetrics (approved baseline, D-217) |
 | 2 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.12 | Ownership (§2.2), conventions (§2.3), common columns (§2.4), common audit entry (§2.5), entity index (§3.2), cross-service data (§5), classification (§6), volumetrics and clean-up (§7), schema management (§8), OI-P03-02 (§9.1) |
 | 3 | PMS-HLD-Part02-M4-SMS-Functional v1.0 rev 0.15 | Functions SMS0010 to SMS0120 that use these entities; high-level ER (§3.1.3), status handling (§3.1.4), API inventory (§4.2), events consumed (§4.3), JOB-CMN-01 (§4.4), error catalogue (§4.5), requirements handed to this document (§5.3) |
 | 4 | PMS-HLD-Part03-M2-AMS-Datamodel v1.0 rev 0.8 (JOB_LOCK layout and lease rule §3.3, D-160); PMS-HLD-Part03-M3-LMS-Datamodel v1.0 rev 0.6; PMS-HLD-Part03-M1-EIMS-Datamodel v1.0 rev 0.9 | Pattern of this document |

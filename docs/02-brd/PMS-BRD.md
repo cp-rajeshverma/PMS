@@ -5,7 +5,7 @@ Scope: business context, roles, end-to-end process, cross-module rules and syste
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
-Status: Draft v1.6 rev 0.1 – change request (D-229); approved baseline v1.5 (D-225) until approval
+Status: Approved baseline v1.6 (D-231)
 
 ## 1. Document control
 
@@ -46,6 +46,7 @@ Status: Draft v1.6 rev 0.1 – change request (D-229); approved baseline v1.5 (D
 | 1.5 | 0.1 | 15-Dec-2026 | Rajesh Verma | Quality findings applied (D-225): header status; §1.2 business decisions of v1.5 confirmed; §2.2 decision-log reference (the move to UX v1.5 was recorded in revision 1.4 / 0.1 with D-221); §2.3 and §11 module status and counts; §2.4 Earnings and Approved Date; §2.5 anchor id prefixes; §4.1 Security / IT owner; §5.1 alternative paths and step 13 earnings; BR-CMN-06 Admin procedure; BR-CMN-16 earnings; §7 INT-04, INT-06, INT-09 references; NFR-01 month-end target; NFR-04 test criterion; DEP-05; R-02 reference |
 | 1.5 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.5 (D-225); later changes only through change requests |
 | 1.6 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: §8 NFR-08 measure names the one accepted exception – for the POC a module screen change also redeploys the shared shell; header Document ID |
+| 1.6 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.6 (D-231); later changes only through change requests |
 
 ### 1.2 Review and approval
 

@@ -5,7 +5,7 @@ Module: Leave Management System (LMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
-Status: Draft v1.6 rev 0.1 – change request (D-229); approved baseline v1.5 (D-225) until approval
+Status: Approved baseline v1.6 (D-231)
 
 ## 1. Document control
 
@@ -31,6 +31,7 @@ Status: Draft v1.6 rev 0.1 – change request (D-229); approved baseline v1.5 (D
 | 1.5 | 0.1 | 15-Dec-2026 | Rajesh Verma | Quality findings applied (D-225): header status; §2.2 references; §3.3 manager-change hand-over references (INT-04, FR-EIMS-017); BR-LMS-11 and FR-LMS-029 count only Submitted and Approved leave for a joining-date change; FR-LMS-014 message for a date before joining; new FR-LMS-031 (submission refused when the attendance–leave check cannot run); §8.1 edge cases; §15 FR-LMS-031, UJ-LMS-04 screens, notification and dashboard ids |
 | 1.5 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.5 (D-225); later changes only through change requests |
 | 1.6 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: §3.3 and §11 INT-09 and the §8.1 joining-date example count only Submitted and Approved leave, as BR-LMS-11; header Document ID |
+| 1.6 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.6 (D-231); later changes only through change requests |
 
 ### 1.2 Review and approval
 

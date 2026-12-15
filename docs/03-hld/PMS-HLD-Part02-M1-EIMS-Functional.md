@@ -34,6 +34,7 @@ Date: December 2026
 | 1.2 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change for v1.2 (D-227): EIMS0040 refuses Manager → Employee while decisions of inactive reports wait (INT-11, EIMS-BUS-009, D-223), scenarios EIMS0040-S10 and S11 (age rule without a date of birth); EIMS0180 / API-EIMS-25 exception also when the manager is no longer a Manager (D-223, D-224), scenario EIMS0180-S07; message "Account service unavailable – try again." for role change, deactivation and reset (BR-AUTH-06, D-225); §2.1 BRD reference updated to v1.5 (D-225) |
 | 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
 | 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: EIMS0040 INT-09 sequence and scenario S03 – only Submitted and Approved leave count (BR-EIMS-05, BR-LMS-11) |
+| 1.3 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-231); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -78,7 +79,7 @@ TB-1 and TB-4 are widened for the supporting functions in PMS-HLD-Part02-M5-SUP 
 
 | # | Document | Version |
 | --- | --- | --- |
-| 1 | PMS-BRD (anchor) – §4.3 roles and data scope, §5.3 dashboard and inbox, §6 BR-CMN, §7 INT-03 to INT-05, INT-07 to INT-09; PMS-BRD-M1-EIMS; PMS-BRD-M5-SUP (FR-UM-001 to 015, FR-AUTH, FR-ADM-101 to 117) | v1.5, approved baseline (D-225) |
+| 1 | PMS-BRD (anchor) – §4.3 roles and data scope, §5.3 dashboard and inbox, §6 BR-CMN, §7 INT-03 to INT-05, INT-07 to INT-09; PMS-BRD-M1-EIMS; PMS-BRD-M5-SUP (FR-UM-001 to 015, FR-AUTH, FR-ADM-101 to 117) | v1.6, approved baseline (D-231) |
 | 2 | UX Journey Index and UX Summaries SCR-EIMS-01 to 04, SCR-SH-03, SCR-SH-04; mockups `docs/01-ux/mockups/html/scr-eims-0*.html` | v1.1 (D-105) |
 | 3 | Decision log / ADRs | D-01 to D-139; ADR-001 to ADR-006 |
 

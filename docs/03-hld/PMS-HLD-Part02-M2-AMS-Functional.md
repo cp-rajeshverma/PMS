@@ -1,6 +1,6 @@
 # PMS – HLD Part02-M2: Attendance Management System (AMS) Functional Design
 
-Document ID: PMS-HLD-Part02-M2-AMS-Functional-v1.2
+Document ID: PMS-HLD-Part02-M2-AMS-Functional-v1.3
 Module: Attendance Management System (AMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -32,6 +32,8 @@ Date: December 2026
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-218); later changes only through change requests |
 | 1.2 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change for v1.2 (D-227): AMS0030 submit refused with the BRD message when LMS is unavailable (FR-AMS-036, D-225), scenario AMS0030-S13; §2.1 BRD reference updated to v1.5 (D-225) |
 | 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
+| 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Re-baselined with the HLD set for v1.3 (D-229): BRD reference updated to v1.6; no design change |
+| 1.3 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-231); later changes only through change requests |
 
 ### 1.2 Review and approval
 
@@ -79,7 +81,7 @@ Reading rules:
 
 | # | Document | Version |
 | --- | --- | --- |
-| 1 | PMS-BRD (anchor) – §4.3 roles and data scope, §5.3 dashboard and inbox, §6 BR-CMN, §7 INT-01 to INT-04, INT-06, INT-07, INT-09, INT-10, JOB-CMN-01; PMS-BRD-M2-AMS; PMS-BRD-M5-SUP (FR-UM-015, FR-ADM-101 to 117) | v1.5, approved baseline (D-225) |
+| 1 | PMS-BRD (anchor) – §4.3 roles and data scope, §5.3 dashboard and inbox, §6 BR-CMN, §7 INT-01 to INT-04, INT-06, INT-07, INT-09, INT-10, JOB-CMN-01; PMS-BRD-M2-AMS; PMS-BRD-M5-SUP (FR-UM-015, FR-ADM-101 to 117) | v1.6, approved baseline (D-231) |
 | 2 | UX Journey Index and UX Summaries SCR-AMS-01 to 03, SCR-SH-03, SCR-SH-04; mockups `docs/01-ux/mockups/html/scr-ams-0*.html` | v1.1 (D-105) |
 | 3 | Decision log / ADRs | D-01 to D-147; ADR-001 to ADR-006 (ADR-001, ADR-004 and ADR-006 above all) |
 
