@@ -5,7 +5,7 @@ Module: Salary Management System (SMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
-Status: Approved baseline v1.4 (D-224)
+Status: Draft v1.5 revision 0.1 – change request D-225, awaiting approval
 
 ## 1. Document control
 
@@ -29,6 +29,7 @@ Status: Approved baseline v1.4 (D-224)
 | 1.4 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-224): header status; §1.2 business analyst and business owner re-review pending; §2.2 references; new FR-SMS-047 (waiting salary records of inactive reports on manager deactivation or role change) with §3.3 and §11 INT-11 and §15; BR-SMS-14 limited to records that start waiting after the change; §8.1 edge cases; §13 applicable system NFRs and month-end peak planning assumption; §16 OI-13 |
 | 1.4 | 0.2 | 13-Dec-2026 | Rajesh Verma | Stakeholder re-review of the v1.1 to v1.4 changes held, all approved (D-224, PMS-BRD-SR §7); §1.2 updated |
 | 1.4 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.4 (D-224); later changes only through change requests |
+| 1.5 | 0.1 | 15-Dec-2026 | Rajesh Verma | Quality findings applied (D-225): header status; §2.2 references; §3.3 INT-11 direction (In from EIMS) and manager-change hand-over; §6.1 and BR-SMS-15 Manager Approved record of an inactive owner is final (note "Owner inactive"); new FR-SMS-048 (waiting salary records move to the new manager on a manager change); BR-SMS-05 rounding example; §8.1 edge cases (wage rate, inactive owner, manager change); §13 dispute peak; §15 FR-SMS-048, user stories, notification and dashboard ids |
 
 ### 1.2 Review and approval
 
@@ -59,11 +60,11 @@ Glossary (salary terms), roles, the end-to-end process, cross-module rules (BR-C
 
 | # | Document | Version | Use |
 | --- | --- | --- | --- |
-| 1 | PMS-BRD (anchor) | v1.4 | Glossary, roles, end-to-end process (steps 9–13), cross-module rules, integrations, system-wide NFRs |
-| 2 | PMS-BRD-M2-AMS | v1.4 | Attendance hand-over to salary (§3.3, §7.4), reopen after a salary dispute (§7.3) |
+| 1 | PMS-BRD (anchor) | v1.5 (draft revision 0.1) | Glossary, roles, end-to-end process (steps 9–13), cross-module rules, integrations, system-wide NFRs |
+| 2 | PMS-BRD-M2-AMS | v1.5 (draft revision 0.1) | Attendance hand-over to salary (§3.3, §7.4), reopen after a salary dispute (§7.3) |
 | 3 | UX Journey Index and UX Summaries SCR-SMS-01, SCR-SMS-02 (salary items on SCR-SH-03, SCR-SH-04) | v1.5 (D-221) | Journeys, screens, fields, actions |
 | 4 | PMS – Business Requirements Document (baseline) §9 | v1.0 (D-09) | Salary entity, wage formula, rules SMS-R1 to R4, user stories SMS-US1 to US4 |
-| 5 | Decision log (`docs/decisions/decision-log.md`) | Entries up to D-224 (13 Dec 2026) | Approved decisions |
+| 5 | Decision log (`docs/decisions/decision-log.md`) | Entries up to D-225 (15 Dec 2026) | Approved decisions |
 
 ## 3. Module overview and scope
 
@@ -99,7 +100,8 @@ SMS covers steps 9 to 13 of the end-to-end process (anchor §5.1) and journeys U
 | In | EIMS | Current hourly wage rate | When a salary record is generated | INT-05, BR-CMN-13 |
 | In | EIMS | Employee name, Manager Id, active flag; approver of the record (manager, or Admin for the top-level employee) | Approval and team views | INT-03, INT-04, BR-CMN-01, BR-CMN-08 |
 | Out | AMS, Shell | Salary status of approved attendance ("Salary disputed") so the approver can reopen | Attendance history and approvals inbox opened | INT-10 |
-| Out | EIMS | Generated or disputed salary records of a manager's inactive direct reports still waiting | Admin deactivates a manager or changes a manager's role to Employee | BR-CMN-14, BR-EIMS-06, INT-11, FR-SMS-047 |
+| In | EIMS | Check on a manager's deactivation or role change: SMS answers with the Generated or disputed salary records of the manager's inactive direct reports still waiting | Admin deactivates a manager or changes a manager's role to Employee | BR-CMN-14, BR-EIMS-06, INT-11, FR-SMS-047 |
+| In | EIMS | New manager of an employee: Generated and Disputed salary records waiting for a decision move to the new manager | Admin changes an employee's manager | INT-04, FR-EIMS-017, FR-SMS-048, D-104, D-225 |
 | Out | Shell | Earnings this month tile, salary records to review, pending salary approvals and disputes, last reconciliation run | Dashboard or inbox opened | §5.3, FR-CMN-002, FR-CMN-007, INT-07 |
 | – | LMS | Nothing: approved leave earns no wage | – | BR-CMN-17 |
 
@@ -164,7 +166,7 @@ stateDiagram-v2
 | Status code | Status | Business meaning | Set by |
 | --- | --- | --- | --- |
 | GENERATED | Generated | Created by the system from approved attendance; waiting for the approver; cannot be rejected (D-07) | System (SYS-SMS, SYS-REC) |
-| MANAGER_APPROVED | Manager Approved | Approved by the approver; waiting for the employee to accept or dispute; counts in earnings (FR-CMN-002) | Manager / Admin |
+| MANAGER_APPROVED | Manager Approved | Approved by the approver; waiting for the employee to accept or dispute; counts in earnings (FR-CMN-002); for an inactive owner it is final and shown with the note "Owner inactive" (BR-SMS-15, D-225) | Manager / Admin |
 | ACCEPTED | Accepted | Confirmed by the employee; final – no transition to Voided, also not by the reconciliation (BR-SMS-11, D-223); counts in earnings | Employee |
 | DISPUTED | Disputed | Questioned by the employee with a remark; waiting for the approver to keep as is or reopen the attendance; not counted in earnings; the attendance shows "Salary disputed" (INT-10) | Employee |
 | VOIDED | Voided | No longer valid because the linked attendance was reopened or, as found by the nightly reconciliation, is no longer Approved (D-90); final; kept for history, hidden by default, excluded from every total; void reason kept (D-25, BR-CMN-16) | System (SYS-SMS, SYS-REC) |
@@ -246,6 +248,7 @@ All requirements are priority Must and phase POC. Salary items in the approvals 
 | FR-SMS-045 | Every reconciliation run is logged with start and end time, result, records created, records voided and mismatches logged; the Admin dashboard shows the last run (FR-CMN-007). The run finishes in under 5 minutes (NFR-01). | Must | POC | UJ-SYS-02, SCR-SH-03, D-59, D-90 | Given last night's run created 2 records, then the Admin tile shows the run time, its result and "2 created". |
 | FR-SMS-046 | SMS provides the salary status of approved attendance to AMS and the shell; attendance whose salary record is Disputed is marked "Salary disputed" and can be reopened while its owner is active (BR-CMN-15, BR-SMS-15). | Must | POC | INT-10, FR-AMS-024 | Given a Disputed record, then the attendance shows "Salary disputed" in team attendance history. |
 | FR-SMS-047 | When the Admin deactivates a manager or changes a manager's role to Employee, SMS reports the Generated or Disputed salary records of that manager's inactive direct reports that still wait for the manager; the deactivation or role change is refused while any waits (INT-11, BR-CMN-14, BR-EIMS-06). | Must | POC | UJ-EIMS-06, UJ-EIMS-07, INT-11, BR-CMN-14, BR-EIMS-06, D-224 | Given an inactive report's salary record for 12-Nov is Generated and waits for the manager, when the Admin deactivates the manager or changes the role to Employee, then the action is refused and the record is reported; after the manager approves it, the action is no longer blocked. |
+| FR-SMS-048 | When the Admin changes an employee's manager, the employee's Generated and Disputed salary records that wait for a decision move to the new manager's approvals inbox and team salary views; the new manager approves them or resolves the dispute (Keep as is or Reopen attendance), and the former manager can no longer decide them (INT-04, FR-EIMS-017, D-104). | Must | POC | UJ-EIMS-06, UJ-SMS-01, UJ-SMS-03, INT-04, FR-EIMS-017, D-104, D-225 | Given EMP0007's salary record for 12-Nov is Disputed and waits for manager M1, when the Admin changes EMP0007's manager from M1 to M2, then the record is listed in M2's approvals inbox and Needs action list, M2 can keep it as is or reopen the attendance, and M1 no longer sees it as waiting. |
 
 **User stories**
 
@@ -266,7 +269,7 @@ All requirements are priority Must and phase POC. Salary items in the approvals 
 | BR-SMS-02 | The hourly wage rate is copied into the record when it is generated – also when it is generated late by the reconciliation or again after a reopen – so later rate changes do not alter it. | Business | UJ-SYS-01, UJ-SYS-02 | BR-CMN-13, D-90; baseline SMS-R2 |
 | BR-SMS-03 | Only approved attendance generates a salary record; approved leave earns no wage. | Business | UJ-SYS-01 | BR-CMN-17, D-05 (S6); baseline SMS-R3 |
 | BR-SMS-04 | No one – employee, manager or Admin – enters or edits Day Hour, Day Wage Rate or Day Wage Amount. | Business | All SMS screens | D-05; baseline SMS-R4 |
-| BR-SMS-05 | Day Hour = the approved attendance hours (2 decimals). Day Wage Amount = Day Hour × Day Wage Rate, rounded half up to 2 decimals, INR. Totals are the sum of the rounded amounts. | Business | UJ-SYS-01, SCR-SMS-01, SCR-SMS-02 | D-05 (S2, S3), D-90, BR-CMN-18 |
+| BR-SMS-05 | Day Hour = the approved attendance hours (2 decimals). Day Wage Amount = Day Hour × Day Wage Rate, rounded half up to 2 decimals, INR. Totals are the sum of the rounded amounts. Example: 1.25 h × ₹100.02 = ₹125.025, rounded half up to ₹125.03; 7.75 h × ₹123.45 = ₹956.7375, rounded to ₹956.74 (D-225). | Business | UJ-SYS-01, SCR-SMS-01, SCR-SMS-02 | D-05 (S2, S3), D-90, BR-CMN-18 |
 | BR-SMS-06 | A generated record can be approved but not rejected; a wrong wage is corrected through a dispute and a reopen of the attendance. | Business | SCR-SMS-02, SCR-SH-04 | D-07 (O2) |
 | BR-SMS-07 | The employee accepts one or several Manager Approved records at once, or disputes them one at a time. Accepted is final. Records are never accepted automatically. | Business | SCR-SMS-01 | D-05 (S5), D-33 |
 | BR-SMS-08 | A dispute is closed by the approver either with Keep as is (record back to Manager Approved) or by reopening the attendance (record Voided). After Keep as is the employee may dispute again; there is no limit. | Business | SCR-SMS-02, SCR-SH-04 | D-07 (O1), D-33, D-90 |
@@ -276,7 +279,7 @@ All requirements are priority Must and phase POC. Salary items in the approvals 
 | BR-SMS-12 | The latest dispute remark and the approver's Keep as is explanation are kept as separate values; earlier dispute rounds remain in the audit trail. The system records the Accepted Date and the Disputed Date. | Business | SCR-SMS-01, SCR-SMS-02 | D-90, NFR-05 |
 | BR-SMS-13 | In team views, Needs action shows every Generated and Disputed record regardless of the date range; All records and team totals default to the current month to today and include inactive reports. | Business | SCR-SMS-02 | D-90 |
 | BR-SMS-14 | Exception (POC): a salary record left without an active approver – a record waiting for a decision (Generated, or Disputed) whose owner's manager is inactive or no longer a Manager, whatever the order in which the record was generated and the manager was deactivated or changed to Employee – may be decided by the Admin (approve, or Keep as is for a dispute) with a justification in the remarks, so that the process can close; no other blocker applies. The justification and the Admin as approver are kept in the record and the audit trail. Because a deactivation or role change is refused while such records wait (BR-CMN-14, BR-EIMS-06, INT-11, FR-SMS-047), the exception arises only for a record that starts waiting after the manager became inactive or no longer a Manager: a record the nightly reconciliation generates later for attendance approved before the change (JOB-CMN-01, FR-SMS-043), or a dispute the employee raises on a Manager Approved record after the change. Leave needs no such exception, because no leave request can start waiting for an inactive manager (D-224). | Business | SCR-SMS-02, SCR-SH-04 | D-214, D-223, D-224 |
-| BR-SMS-15 | For an inactive owner (BR-CMN-06, BR-CMN-15): a Generated record stays with the approver, who can still approve it; a Manager Approved record stays as it is and is kept for history (it can no longer be accepted or disputed); a Disputed record cannot be reopened and is closed by its approver with Keep as is. Attendance behind a disputed record can be reopened only while the owner is active. | Business | SCR-SMS-01, SCR-SMS-02, SCR-SH-04 | D-222, D-223 |
+| BR-SMS-15 | For an inactive owner (BR-CMN-06, BR-CMN-15): a Generated record stays with the approver, who can still approve it; a Manager Approved record is final: it stays as it is, counts in earnings and team totals and is shown with the note "Owner inactive" (it can no longer be accepted or disputed, D-225); a Disputed record cannot be reopened and is closed by its approver with Keep as is. Attendance behind a disputed record can be reopened only while the owner is active. | Business | SCR-SMS-01, SCR-SMS-02, SCR-SH-04 | D-222, D-223, D-225 |
 
 Cross-module rules that also apply: BR-CMN-01 to BR-CMN-03, BR-CMN-06 to BR-CMN-08, BR-CMN-11 to BR-CMN-19 (anchor §6). BR-CMN-04 and BR-CMN-05 apply through AMS: a salary error is corrected by reopening and resubmitting the attendance.
 
@@ -299,6 +302,9 @@ Cross-module rules that also apply: BR-CMN-01 to BR-CMN-03, BR-CMN-06 to BR-CMN-
 | Salary record generation: approved leave | BR-SMS-03, BR-CMN-17 | Given an approved leave day, then no salary record is generated for it. |
 | Salary record generation: hand-over lost | BR-SMS-11, FR-SMS-043 | Given an approval whose hand-over was lost, when the reconciliation runs, then the missing record is created as Generated at the current rate. |
 | Salary record generation: Accepted record whose attendance is no longer Approved | BR-SMS-11, FR-SMS-044 | Given an Accepted record whose attendance is no longer Approved, when the reconciliation runs, then the record stays Accepted and the mismatch is logged. |
+| Hourly wage rate missing or zero at generation | VR-EIMS-06, BR-SMS-05, FR-SMS-040 | Cannot occur: the rate is required when an employee is created and must be greater than 0 (VR-EIMS-06), so every generated record has a positive rate (D-225). |
+| Manager Approved record of an inactive owner | BR-SMS-15, BR-CMN-06 | Given EMP0007's record for 12-Nov is Manager Approved, when the Admin deactivates EMP0007, then the record stays Manager Approved, counts in earnings and team totals, shows "Owner inactive" and can no longer be accepted or disputed. |
+| Manager change while a salary record waits | FR-SMS-048, INT-04 | Given EMP0007's 12-Nov record is Generated and waits for M1, when the Admin changes the manager to M2, then M2 approves it and M1 can no longer decide it. |
 
 ## 9. Data requirements
 
@@ -395,7 +401,7 @@ System-wide NFRs (anchor §8) apply; SMS has no module-specific additions. Gener
 | --- | --- | --- | --- |
 | Salary records generated | About 26,400 (one per approved attendance, anchor §8.1), plus regenerated records after reopens | 0 % (20 % headroom) | Anchor daily peaks; month-end: planning assumption up to 3 × the average daily approvals in the last two working days of the month (D-224) |
 | Salary approvals and acceptances | About 26,400 each (often several at once) | 0 % | Month-end: planning assumption up to 3 × the average daily approvals in the last two working days of the month (D-224) |
-| Disputes, Keep as is, voids | About 500 disputes (about 2 % of salary records); about half closed with Keep as is, half voided after a reopen – planning assumption | – | – |
+| Disputes, Keep as is, voids | About 500 disputes (about 2 % of salary records); about half closed with Keep as is, half voided after a reopen – planning assumption | – | Month-end: planning assumption up to 3 × the average daily disputes, Keep as is and voids in the last two working days of the month, following the approval peak (D-225) |
 | Reconciliation runs | 365 (one per night) | 0 % | Daily 01:00 IST |
 
 ## 14. Assumptions, constraints and dependencies
@@ -415,14 +421,15 @@ System-wide NFRs (anchor §8) apply; SMS has no module-specific additions. Gener
 
 | Journey id | Screen id | Req id | Rule ids | Test ref (later) |
 | --- | --- | --- | --- | --- |
-| UJ-SMS-01 | SCR-SH-04, SCR-SMS-02 | FR-SMS-020, 021, 022, 023, 024, 027, 028, 029 | VR-SMS-03, 04, 05; BR-SMS-06, 09, 13, 14, 15; BR-CMN-01, 08, 12 | |
-| UJ-SMS-02 | SCR-SH-03, SCR-SMS-01 | FR-SMS-003, 004, 007, 008, 009, 010, 011, 012, 013 | VR-SMS-01, 04; BR-SMS-04, 07, 08, 12, 15; BR-CMN-03 | |
-| UJ-SMS-03 | SCR-SMS-02, SCR-SH-04 (Reopen continues in UJ-AMS-04) | FR-SMS-025, 026, 046 | VR-SMS-02, 04, 05; BR-SMS-08, 12, 14, 15; BR-CMN-03, 15 | |
-| UJ-SMS-04 | SCR-SMS-01 | FR-SMS-001, 002, 005, 006, 014 | VR-SMS-03; BR-SMS-09, 10; BR-CMN-16, 18 | |
-| UJ-SYS-01 | – (SCR-SMS-02, SCR-SH-04) | FR-SMS-040, 041 | BR-SMS-01 to 05; BR-CMN-13, 17, 18 | |
+| UJ-SMS-01 | SCR-SH-04, SCR-SMS-02 | FR-SMS-020, 021, 022, 023, 024, 027, 028, 029, 048; US-SMS-04 | VR-SMS-03, 04, 05; BR-SMS-06, 09, 13, 14, 15; BR-CMN-01, 08, 12 | |
+| UJ-SMS-02 | SCR-SH-03, SCR-SMS-01 | FR-SMS-003, 004, 007, 008, 009, 010, 011, 012, 013; US-SMS-01, 02 | VR-SMS-01, 04; BR-SMS-04, 07, 08, 12, 15; BR-CMN-03 | |
+| UJ-SMS-03 | SCR-SMS-02, SCR-SH-04 (Reopen continues in UJ-AMS-04) | FR-SMS-025, 026, 046, 048; US-SMS-05 | VR-SMS-02, 04, 05; BR-SMS-08, 12, 14, 15; BR-CMN-03, 15 | |
+| UJ-SMS-04 | SCR-SMS-01 | FR-SMS-001, 002, 005, 006, 014; US-SMS-03 | VR-SMS-03; BR-SMS-09, 10; BR-CMN-16, 18 | |
+| UJ-SYS-01 | – (SCR-SMS-02, SCR-SH-04) | FR-SMS-040, 041; US-SMS-06 | BR-SMS-01 to 05; BR-CMN-13, 17, 18 | |
 | UJ-SYS-02 | SCR-SH-03 | FR-SMS-043, 044, 045 | BR-SMS-01, 02, 11 | |
 | UJ-SYS-03 | SCR-SMS-01, SCR-SMS-02 | FR-SMS-042 | BR-SMS-10; BR-CMN-15, 16 | |
-| UJ-EIMS-06, UJ-EIMS-07 | SCR-EIMS-02 | FR-SMS-047 | BR-CMN-14; BR-EIMS-06; BR-SMS-14 | |
+| UJ-EIMS-06, UJ-EIMS-07 | SCR-EIMS-02 | FR-SMS-047, 048 | BR-CMN-01, 14; BR-EIMS-06; BR-SMS-14 | |
+| UJ-SH-03, UJ-SH-04 | SCR-SH-03, SCR-SH-04 | NOT-SMS-01 to 07 (§10); RPT-SMS-01 to 07 (§12) | – | |
 
 ## 16. Open items
 

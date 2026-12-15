@@ -5,7 +5,7 @@ Module: Leave Management System (LMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
-Status: Approved baseline v1.4 (D-224)
+Status: Draft v1.5 revision 0.1 – change request D-225, awaiting approval
 
 ## 1. Document control
 
@@ -28,6 +28,7 @@ Status: Approved baseline v1.4 (D-224)
 | 1.4 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-224): FR-LMS-030 (waiting leave moves to the new manager on a manager change) with §3.3, §8.1 and §15; §4.2 SCR-SH-03 dashboard row; §9.1 Approved Date holds the decision date; §13 service-response measure for INT-06, INT-09, INT-11; §16 OI-13; §1.2 re-review pending; §2.2 references |
 | 1.4 | 0.2 | 13-Dec-2026 | Rajesh Verma | Stakeholder re-review of the v1.1 to v1.4 changes held, all approved (D-224, PMS-BRD-SR §7); §1.2 updated |
 | 1.4 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.4 (D-224); later changes only through change requests |
+| 1.5 | 0.1 | 15-Dec-2026 | Rajesh Verma | Quality findings applied (D-225): header status; §2.2 references; §3.3 manager-change hand-over references (INT-04, FR-EIMS-017); BR-LMS-11 and FR-LMS-029 count only Submitted and Approved leave for a joining-date change; FR-LMS-014 message for a date before joining; new FR-LMS-031 (submission refused when the attendance–leave check cannot run); §8.1 edge cases; §15 FR-LMS-031, UJ-LMS-04 screens, notification and dashboard ids |
 
 ### 1.2 Review and approval
 
@@ -58,10 +59,10 @@ Glossary, roles, the end-to-end process, cross-module rules (BR-CMN) and system-
 
 | # | Document | Version | Use |
 | --- | --- | --- | --- |
-| 1 | PMS-BRD (anchor) | v1.4 | Glossary, roles, end-to-end process, cross-module rules, integrations, system-wide NFRs |
+| 1 | PMS-BRD (anchor) | v1.5 (draft revision 0.1) | Glossary, roles, end-to-end process, cross-module rules, integrations, system-wide NFRs |
 | 2 | UX Journey Index and UX Summaries SCR-LMS-01 to SCR-LMS-03 | v1.5 (D-221) | Journeys, screens, fields, actions |
 | 3 | PMS – Business Requirements Document (baseline) §8 | v1.0 (D-09) | Leave entity, validations LMS-V1 to V6, user stories LMS-US1 to US4 |
-| 4 | Decision log | Entries up to D-224 (13 Dec 2026) | Approved decisions |
+| 4 | Decision log | Entries up to D-225 (15 Dec 2026) | Approved decisions |
 
 ## 3. Module overview and scope
 
@@ -91,7 +92,7 @@ LMS covers steps 5 and 6 of the end-to-end process (anchor §5.1) and journeys U
 | In | EIMS | Approved profile, date of joining, active flag, Manager Id / approver, names of the approver's direct reports | Request, submit, approval views | BR-CMN-09, BR-CMN-01, INT-03, INT-04 |
 | In / out | AMS | Dates with submitted or approved attendance (for LMS's check); dates with submitted or approved leave (for AMS's check) | Submit; attendance entry and submit | BR-CMN-10, INT-06 |
 | Out | EIMS | Whether leave other than Cancelled exists before a proposed new joining date | Admin changes date of joining | INT-09, BR-LMS-11, FR-LMS-029 |
-| In | EIMS | New manager of an employee: Submitted leave waiting for a decision moves to the new manager | Admin changes an employee's manager | BR-CMN-13, INT-04, FR-EIMS-017, FR-LMS-030, D-104 |
+| In | EIMS | New manager of an employee: Submitted leave waiting for a decision moves to the new manager | Admin changes an employee's manager | INT-04, FR-EIMS-017, FR-LMS-030, D-104 |
 | Out | EIMS | Submitted leave of a manager's inactive direct reports still waiting | Admin deactivates a manager or changes a manager's role to Employee | BR-CMN-14, BR-EIMS-06, INT-11, FR-LMS-029 |
 | Out | Shell | Leave this month tile, to-do items (rejected requests, pending requests), pending approvals, leave days for the missing-attendance reminder | Dashboard or inbox opened | §5.3, FR-CMN-004, INT-07 |
 | – | SMS | Nothing: approved leave earns no wage | – | BR-CMN-17 |
@@ -196,7 +197,7 @@ All requirements are priority Must and phase POC. Approve-several-at-once and ch
 | FR-LMS-011 | Past dates back to the date of joining and any future date are accepted, with no limit on the length of a request. | Must | POC | SCR-LMS-02, D-07, D-84 | Given a from date three weeks ago (after the date of joining), when the employee submits sick leave, then it is Submitted. |
 | FR-LMS-012 | A side panel lists the rules: full days only; calendar days inclusive; balances not checked; no overlap with own submitted or approved leave; no day with submitted or approved attendance; cancel possible until the manager decides. | Must | POC | SCR-LMS-02 | Given the form opens, then the rules panel is shown. |
 | FR-LMS-013 | Submit for approval checks all rules (§8); on success the request becomes Submitted, "<Type> leave <range> submitted to <approver>." is shown and the employee returns to My leave. There is no draft (D-32). | Must | POC | SCR-LMS-02, UJ-LMS-01 | Given valid dates, when the employee submits, then the request appears in the approver's inbox. |
-| FR-LMS-014 | Errors are shown at the date fields: "To date must be on or after From date", "Overlaps your submitted or approved <type> leave (<range>)", "You already have attendance on <date>", and a from date before the date of joining is refused. Submit is disabled while saving; if saving fails: "Leave request could not be submitted. Please try again." | Must | POC | SCR-LMS-02, VR-LMS-03, D-223 | Given submitted attendance on Tue 10-Nov, when the employee submits leave 09-Nov to 11-Nov, then the attendance message names 10-Nov and nothing is saved. |
+| FR-LMS-014 | Errors are shown at the date fields: "To date must be on or after From date", "Overlaps your submitted or approved <type> leave (<range>)", "You already have attendance on <date>", and a from date before the date of joining is refused with "Leave can't start before your date of joining (<date>)". Submit is disabled while saving; if saving fails: "Leave request could not be submitted. Please try again." | Must | POC | SCR-LMS-02, VR-LMS-02, VR-LMS-03, D-223, D-225 | Given submitted attendance on Tue 10-Nov, when the employee submits leave 09-Nov to 11-Nov, then the attendance message names 10-Nov and nothing is saved. |
 | FR-LMS-015 | When fixing a rejected request, a red banner shows the approver's name, decision date and remarks; type and both dates can be changed; the request's own earlier dates do not count as an overlap; Submit sends it back as Submitted. | Must | POC | SCR-LMS-02, UJ-LMS-03, BR-CMN-04, D-84 | Given a Rejected Earned request 22–26 Dec, when the employee changes it to 22–24 Dec and submits, then it is Submitted with the new dates. |
 | FR-LMS-016 | Cancel on the form returns to My leave without saving anything. | Must | POC | SCR-LMS-02 | Given a new form with dates entered, when the employee clicks Cancel, then no request exists. |
 
@@ -220,8 +221,9 @@ All requirements are priority Must and phase POC. Approve-several-at-once and ch
 | FR-LMS-026 | History shows decided requests with the decision, approver, decision date, remarks and status. | Must | POC | SCR-LMS-03 | Given a rejected request, then History shows its remarks. |
 | FR-LMS-027 | A manager sees and decides only direct reports' leave, never their own; the Admin sees and decides only the top-level employee's leave. | Must | POC | BR-CMN-01, BR-CMN-08, D-58 | Given a manager opens Team, then their own requests are not listed. |
 | FR-LMS-028 | With nothing pending: "Nothing pending – All leave requests have been decided." | Must | POC | SCR-LMS-03 | Given no submitted requests, then the message is shown. |
-| FR-LMS-029 | LMS answers two checks from EIMS. When the Admin proposes a new date of joining, LMS reports the employee's leave other than Cancelled that lies before the new date, and the change is refused while any exists (BR-LMS-11, INT-09). When the Admin deactivates a manager or changes a manager's role to Employee, LMS reports Submitted leave of that manager's inactive direct reports still waiting for the manager, and the deactivation or role change is refused while any waits (INT-11, BR-CMN-14, BR-EIMS-06). | Must | POC | UJ-EIMS-06, UJ-EIMS-07, INT-09, INT-11, D-223 | Given Rejected sick leave 03-Nov to 04-Nov, when the Admin proposes 10-Nov as the date of joining, then LMS reports that request and the change is refused; given only a Cancelled request before 10-Nov, then nothing is reported. Given an inactive report's leave is Submitted and waits for the manager, when the Admin deactivates the manager or changes the manager's role to Employee, then LMS reports the request and the action is refused. |
+| FR-LMS-029 | LMS answers two checks from EIMS. When the Admin proposes a new date of joining, LMS reports the employee's Submitted or Approved leave that lies before the new date, and the change is refused while any exists (BR-LMS-11, INT-09). When the Admin deactivates a manager or changes a manager's role to Employee, LMS reports Submitted leave of that manager's inactive direct reports still waiting for the manager, and the deactivation or role change is refused while any waits (INT-11, BR-CMN-14, BR-EIMS-06). | Must | POC | UJ-EIMS-06, UJ-EIMS-07, INT-09, INT-11, D-223, D-225 | Given Approved sick leave 03-Nov to 04-Nov, when the Admin proposes 10-Nov as the date of joining, then LMS reports that request and the change is refused; given only Cancelled or Rejected requests before 10-Nov, then nothing is reported. Given an inactive report's leave is Submitted and waits for the manager, when the Admin deactivates the manager or changes the manager's role to Employee, then LMS reports the request and the action is refused. |
 | FR-LMS-030 | When the Admin changes an employee's manager, the employee's Submitted leave that waits for a decision moves to the new manager's approvals inbox and team views; the former manager can no longer decide it (INT-04, FR-EIMS-017, D-104). | Must | POC | UJ-EIMS-06, INT-04, FR-EIMS-017, D-104, D-224 | Given EMP0007's leave for 20-Nov is Submitted and waits for manager M1, when the Admin changes EMP0007's manager from M1 to M2 on 14-Nov, then the request is listed in M2's approvals inbox and SCR-LMS-03 Pending list and M2 can approve or reject it, and it no longer appears in M1's inbox or Pending list, so M1 cannot decide it. |
+| FR-LMS-031 | If the attendance–leave check (VR-LMS-04, INT-06) cannot run when the employee submits a request, the submission is refused with "Attendance data unavailable – your request was not submitted. Try again later."; nothing is saved, the form keeps the entered values, and a Rejected request stays Rejected, so it can be submitted again. | Must | POC | SCR-LMS-02, VR-LMS-04, INT-06, D-225 | Given AMS is unavailable, when EMP0007 submits casual leave for 20-Nov, then the message is shown and no request is saved; given AMS is available again, when EMP0007 submits, then the request is Submitted. |
 
 **User stories**
 
@@ -250,7 +252,7 @@ All requirements are priority Must and phase POC. Approve-several-at-once and ch
 | BR-LMS-08 | In monthly and yearly figures, each leave day is counted in the calendar month and year in which it falls. | Business | SCR-LMS-01, SCR-SH-03 | D-84 |
 | BR-LMS-09 | "Also away" lists the approver's other direct reports whose submitted or approved leave overlaps the request's dates; it is empty for the top-level employee's requests. Inactive employees are not listed. | Business | SCR-LMS-03 | D-84; UX SCR-LMS-03 |
 | BR-LMS-10 | When an employee is deactivated, their Submitted leave stays with the approver, who can still approve or reject it; Rejected requests stay as they are (leave has no drafts, D-32); approved leave dated after the deactivation stays as it stands and has no effect on wages (BR-CMN-06, BR-CMN-17, D-222). | Business | SCR-LMS-03, SCR-SH-04 | D-223 |
-| BR-LMS-11 | A change of the employee's date of joining is refused while leave other than Cancelled lies before the new date (INT-09, BR-EIMS-05, D-71). | Business | SCR-EIMS-02 (date of joining change); INT-09 | D-223 |
+| BR-LMS-11 | A change of the employee's date of joining is refused while Submitted or Approved leave lies before the new date; Cancelled and Rejected leave do not count (INT-09, BR-EIMS-05, D-71). | Business | SCR-EIMS-02 (date of joining change); INT-09 | D-223, D-225 |
 
 Cross-module rules that also apply: BR-CMN-01 to BR-CMN-12, BR-CMN-14, BR-CMN-17 to BR-CMN-19 (anchor §6).
 
@@ -270,6 +272,8 @@ Cross-module rules that also apply: BR-CMN-01 to BR-CMN-12, BR-CMN-14, BR-CMN-17
 | Cancel after the approver decided | BR-LMS-04, FR-LMS-005, FR-LMS-025 | Given the approver approved the request a moment ago, when the employee confirms Cancel, then the request stays Approved and the refresh message is shown. |
 | Salary record generation | – | Does not apply: approved leave earns no wage and LMS hands nothing to SMS (BR-CMN-17). |
 | Manager change while leave waits | FR-LMS-030, FR-EIMS-017, INT-04, BR-CMN-01 | Given EMP0007's leave for 20-Nov is Submitted and waits for M1, when the Admin changes EMP0007's manager to M2, then the request moves to M2's Pending list and M1 can no longer approve or reject it. |
+| Attendance–leave check cannot run on submit | FR-LMS-031, VR-LMS-04, INT-06 | Given AMS cannot be reached, when EMP0007 submits a leave request, then the submission is refused with a retry message and nothing is sent for approval. |
+| Joining-date change with Rejected or Cancelled leave before the new date | BR-LMS-11, FR-LMS-029, BR-EIMS-05 | Given EMP0007 has only a Rejected request for 03-Nov, when the Admin moves the date of joining to 10-Nov, then LMS reports nothing and the change is accepted (as far as leave is concerned); the Rejected request stays for history. |
 
 ## 9. Data requirements
 
@@ -367,12 +371,13 @@ System-wide NFRs (anchor §8) apply; LMS has no module-specific additions.
 
 | Journey id | Screen id | Req id | Rule ids | Test ref (later) |
 | --- | --- | --- | --- | --- |
-| UJ-LMS-01 | SCR-LMS-01, SCR-LMS-02 | FR-LMS-001, 002, 003, 007, 008, 010, 011, 012, 013, 014, 016 | VR-LMS-01 to 07; BR-LMS-01, 02, 03, 07, 08; BR-CMN-09, 10 | |
+| UJ-LMS-01 | SCR-LMS-01, SCR-LMS-02 | FR-LMS-001, 002, 003, 007, 008, 010, 011, 012, 013, 014, 016, 031 | VR-LMS-01 to 07; BR-LMS-01, 02, 03, 07, 08; BR-CMN-09, 10 | |
 | UJ-LMS-02 | SCR-LMS-01 | FR-LMS-004, 005 | BR-LMS-04, 06 | |
-| UJ-LMS-03 | SCR-SH-03, SCR-LMS-01, SCR-LMS-02 | FR-LMS-006, 013, 014, 015 | VR-LMS-03; BR-LMS-05, 07; BR-CMN-04 | |
-| UJ-LMS-04 | SCR-SH-04, SCR-LMS-01, SCR-LMS-03 | FR-LMS-009, 020 to 028 | BR-LMS-09, 10; BR-CMN-01, 03, 06, 08, 12, 17 | |
-| UJ-EIMS-06 | SCR-EIMS-02 | FR-LMS-029, 030 | BR-LMS-11; BR-EIMS-05, 06; BR-CMN-01, 13, 14 | |
+| UJ-LMS-03 | SCR-SH-03, SCR-LMS-01, SCR-LMS-02 | FR-LMS-006, 013, 014, 015, 031 | VR-LMS-03; BR-LMS-05, 07; BR-CMN-04 | |
+| UJ-LMS-04 | SCR-SH-04, SCR-LMS-03 | FR-LMS-009, 020 to 028 | BR-LMS-09, 10; BR-CMN-01, 03, 06, 08, 12, 17 | |
+| UJ-EIMS-06 | SCR-EIMS-02 | FR-LMS-029, 030 | BR-LMS-11; BR-EIMS-05, 06; BR-CMN-01, 14 | |
 | UJ-EIMS-07 | SCR-EIMS-02 | FR-LMS-029 | BR-LMS-10; BR-CMN-06, 14 | |
+| UJ-SH-03, UJ-SH-04 | SCR-SH-03, SCR-SH-04 | NOT-LMS-01 to 05 (§10); RPT-LMS-01 to 05 (§12) | – | |
 
 ## 16. Open items
 

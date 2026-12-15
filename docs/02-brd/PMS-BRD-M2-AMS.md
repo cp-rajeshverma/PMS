@@ -5,7 +5,7 @@ Module: Attendance Management System (AMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Step 3 BRD
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
-Status: Approved baseline v1.4 (D-224)
+Status: Draft v1.5 revision 0.1 – change request D-225, awaiting approval
 
 ## 1. Document control
 
@@ -30,6 +30,7 @@ Status: Approved baseline v1.4 (D-224)
 | 1.4 | 0.1 | 13-Dec-2026 | Rajesh Verma | Quality findings applied (D-224): FR-AMS-035 (waiting attendance moves to the new manager on a manager change) with §3.3, §8.1 and §15; §3.1 and §5 system journeys UJ-SYS-01 to 03; FR-AMS-014 and §8.1 joining-date message; FR-AMS-024 and FR-AMS-025 UX refs; §13 month-end peak; §16 OI-13; §1.2 re-review pending; §2.2 references |
 | 1.4 | 0.2 | 13-Dec-2026 | Rajesh Verma | Stakeholder re-review of the v1.1 to v1.4 changes held, all approved (D-224, PMS-BRD-SR §7); §1.2 updated |
 | 1.4 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.4 (D-224); later changes only through change requests |
+| 1.5 | 0.1 | 15-Dec-2026 | Rajesh Verma | Quality findings applied (D-225): header status; §2.2 references; §3.3 manager-change hand-over references (INT-04, FR-EIMS-017); §4.2 home dashboard row (SCR-SH-03); FR-AMS-035 reopen authority after a manager change; new FR-AMS-036 (submission refused when the attendance–leave check cannot run) with §8.1; §15 FR-AMS-036, notification and dashboard ids |
 
 ### 1.2 Review and approval
 
@@ -60,10 +61,10 @@ Glossary, roles, the end-to-end process, cross-module rules (BR-CMN) and system-
 
 | # | Document | Version | Use |
 | --- | --- | --- | --- |
-| 1 | PMS-BRD (anchor) | v1.4 | Glossary, roles, end-to-end process, cross-module rules, integrations, system-wide NFRs |
+| 1 | PMS-BRD (anchor) | v1.5 (draft revision 0.1) | Glossary, roles, end-to-end process, cross-module rules, integrations, system-wide NFRs |
 | 2 | UX Journey Index and UX Summaries SCR-AMS-01 to SCR-AMS-03 | v1.5 (D-221) | Journeys, screens, fields, actions |
 | 3 | PMS – Business Requirements Document (baseline) §7 | v1.0 (D-09) | Attendance entity, validations AMS-V1 to V5, user stories AMS-US1 to US4 |
-| 4 | Decision log | Entries up to D-224 (13 Dec 2026) | Approved decisions |
+| 4 | Decision log | Entries up to D-225 (15 Dec 2026) | Approved decisions |
 
 ## 3. Module overview and scope
 
@@ -99,7 +100,7 @@ AMS covers steps 7, 8 and 12 of the end-to-end process (anchor §5.1) and journe
 | Out | SMS (reconciliation) | All approved attendance | Nightly, 01:00 IST | JOB-CMN-01 |
 | Out | EIMS | Whether attendance (other than discarded entries) exists before a proposed new joining date | Admin changes date of joining | INT-09, FR-AMS-033 |
 | Out | EIMS | Submitted attendance of a manager's inactive direct reports still waiting | Admin deactivates a manager or changes a manager's role to Employee | BR-CMN-14, BR-EIMS-06, INT-11, FR-AMS-034 |
-| In | EIMS | New manager of an employee; Submitted attendance waiting for a decision moves to the new manager | When the Admin changes an employee's manager | BR-CMN-13, INT-04, FR-EIMS-017, D-104, FR-AMS-035 |
+| In | EIMS | New manager of an employee; Submitted attendance waiting for a decision moves to the new manager | When the Admin changes an employee's manager | INT-04, FR-EIMS-017, D-104, FR-AMS-035 |
 | Out | Shell | Tiles, to-do items, missing days, pending approvals | Dashboard or inbox opened | §5.3, INT-07 |
 
 ## 4. Users and access
@@ -122,6 +123,7 @@ R = read, R/W = read and write, A = approve, — = no access.
 | SCR-AMS-01 | My attendance (calendar / list) | R (own) | R (own) | — | Own |
 | SCR-AMS-02 | Attendance entry | R/W (own) | R/W (own) | — | Own |
 | SCR-AMS-03 | Team attendance review (Pending / History, reopen) | — | R, A (direct reports) | R, A (top-level employee only) | Manager: direct reports; Admin: top-level employee |
+| SCR-SH-03 | Home dashboard – attendance tiles and items (RPT-AMS-01 to 05) | R (own hours and things to do) | R (own; attendance of direct reports waiting for a decision) | R (attendance of the top-level employee waiting for a decision) | Own; Manager: direct reports; Admin: top-level employee |
 | SCR-SH-04 | Approvals inbox – attendance items | — | A (direct reports) | A (top-level employee) | As SCR-AMS-03 |
 | SCR-SMS-02, SCR-SH-04 | Reopen attendance dialog (UJ-AMS-04) | — | A – reopen (disputed records of direct reports whose owner is active) | A – reopen (disputed records of the top-level employee, owner active) | Approver of the disputed record; never own record (BR-CMN-08, BR-CMN-15) |
 
@@ -250,7 +252,8 @@ All requirements are priority Must and phase POC. Approve-several-at-once from t
 | FR-AMS-032 | AMS provides all approved attendance to the nightly reconciliation. | Must | POC | UJ-SYS-02, JOB-CMN-01 | Given a hand-over was missed, when reconciliation runs at 01:00 IST, then the missing salary record is created. |
 | FR-AMS-033 | When the Admin proposes a new date of joining, AMS reports whether the employee has attendance (other than discarded entries) dated before the new date; the change is refused while any exists (INT-09, BR-EIMS-05, D-71). | Must | POC | UJ-EIMS-06, INT-09, BR-EIMS-05, D-71, D-223 | Given an employee with Draft attendance on 05-Nov, when the Admin proposes 10-Nov as the date of joining, then AMS reports the 05-Nov entry and the change is refused. Given the only entry before 10-Nov was discarded, then nothing is reported and the change is not blocked by AMS. |
 | FR-AMS-034 | When the Admin deactivates a manager or changes a manager's role to Employee, AMS reports Submitted attendance of that manager's inactive direct reports still waiting for the manager; the deactivation or role change is refused while any waits (INT-11, BR-CMN-14, BR-EIMS-06). | Must | POC | UJ-EIMS-06, UJ-EIMS-07, INT-11, BR-CMN-14, BR-EIMS-06, D-223 | Given an inactive report's attendance for 12-Nov is Submitted and waits for the manager, when the Admin deactivates the manager or changes the manager's role to Employee, then AMS reports the 12-Nov entry and the action is refused; after the manager decides it, AMS reports nothing. |
-| FR-AMS-035 | When the Admin changes an employee's manager, the employee's Submitted attendance that waits for a decision moves to the new manager's approvals inbox and team views; the former manager can no longer decide it (INT-04, FR-EIMS-017, D-104). | Must | POC | UJ-EIMS-06, INT-04, FR-EIMS-017, D-104, D-224 | Given EMP0007's attendance for 12-Nov is Submitted and waits for manager M1, when the Admin changes EMP0007's manager from M1 to M2 on 14-Nov, then the 12-Nov entry is listed in M2's approvals inbox and SCR-AMS-03 Pending list and M2 can approve or reject it, and it no longer appears in M1's inbox or Pending list, so M1 cannot decide it. |
+| FR-AMS-035 | When the Admin changes an employee's manager, the employee's Submitted attendance that waits for a decision moves to the new manager's approvals inbox and team views; the former manager can no longer decide it (INT-04, FR-EIMS-017, D-104). Attendance behind a disputed salary record is reopened by whoever now holds the dispute – the new manager after a manager change (FR-SMS-048, D-225). | Must | POC | UJ-EIMS-06, INT-04, FR-EIMS-017, D-104, D-224 | Given EMP0007's attendance for 12-Nov is Submitted and waits for manager M1, when the Admin changes EMP0007's manager from M1 to M2 on 14-Nov, then the 12-Nov entry is listed in M2's approvals inbox and SCR-AMS-03 Pending list and M2 can approve or reject it, and it no longer appears in M1's inbox or Pending list, so M1 cannot decide it. Given EMP0007's 5-Nov attendance was approved by M1 and its salary record is Disputed, when the manager changes to M2, then M2 resolves the dispute and may reopen the 5-Nov attendance (FR-SMS-048). |
+| FR-AMS-036 | If the attendance–leave check (VR-AMS-04, INT-06) cannot run when the employee submits an entry, the submission is refused with "Leave data unavailable – your entry was not submitted. Try again later."; the entry stays as it was (Draft or Rejected) and can be submitted again. | Must | POC | SCR-AMS-02, VR-AMS-04, INT-06, D-225 | Given LMS is unavailable, when EMP0007 submits the Draft entry for 12-Nov, then the message is shown and the entry stays Draft; given LMS is available again, when EMP0007 submits, then the entry is Submitted. |
 
 ## 8. Business and validation rules
 
@@ -288,6 +291,7 @@ Cross-module rules that also apply: BR-CMN-01 to BR-CMN-12, BR-CMN-14, BR-CMN-15
 | Joining date moved after attendance exists | BR-EIMS-05, FR-AMS-033, INT-09 | Given attendance on 05-Nov, when the Admin proposes 10-Nov as the date of joining, then the change is refused and the 05-Nov entry is named. |
 | Correction after rejection or reopen | BR-CMN-04, BR-AMS-04, BR-AMS-05, FR-AMS-016, FR-AMS-017 | Given a Rejected entry for 12-Nov with wrong times, when the employee corrects them and resubmits, then it is Submitted again. Given the entry was made for the wrong date, then the date cannot be changed; the employee discards it and enters the correct date. Given a reopened entry for a day not worked, when the employee discards it, then no salary is generated for it. |
 | Salary record generation | FR-AMS-022, FR-AMS-030, FR-AMS-031, FR-AMS-032, BR-CMN-15 | Given an entry is approved, then exactly one salary record is generated for it. Given it is reopened, then that record is voided; when the corrected entry is approved again, then a new record is generated at the hourly wage rate in force at that time (FR-EIMS-013). Given a hand-over was missed, then the nightly reconciliation creates the record. |
+| Attendance–leave check cannot run on submit | FR-AMS-036, VR-AMS-04, INT-06 | Given LMS cannot be reached, when EMP0007 submits a Draft entry, then the submission is refused with a retry message and the entry stays Draft; nothing is sent for approval. |
 
 ## 9. Data requirements
 
@@ -391,15 +395,16 @@ System-wide NFRs (anchor §8) apply; AMS has no module-specific additions. The h
 
 | Journey id | Screen id | Req id | Rule ids | Test ref (later) |
 | --- | --- | --- | --- | --- |
-| UJ-AMS-01 | SCR-AMS-01, SCR-AMS-02 | FR-AMS-001, 002, 003, 004, 005, 006, 008, 010, 011, 012, 013, 014, 015, 016, 017 | VR-AMS-01, 02, 03, 04, 05, 06, 07; BR-AMS-01, 02, 03, 04, 05, 06; BR-CMN-09, 10 | |
-| UJ-AMS-02 | SCR-AMS-01, SCR-AMS-02 | FR-AMS-007, 012, 016, 017 | VR-AMS-02, 04, 06, 07; BR-AMS-01, 03, 04, 05; BR-CMN-04, 10 | |
+| UJ-AMS-01 | SCR-AMS-01, SCR-AMS-02 | FR-AMS-001, 002, 003, 004, 005, 006, 008, 010, 011, 012, 013, 014, 015, 016, 017, 036 | VR-AMS-01, 02, 03, 04, 05, 06, 07; BR-AMS-01, 02, 03, 04, 05, 06; BR-CMN-09, 10 | |
+| UJ-AMS-02 | SCR-AMS-01, SCR-AMS-02 | FR-AMS-007, 012, 016, 017, 036 | VR-AMS-02, 04, 06, 07; BR-AMS-01, 03, 04, 05; BR-CMN-04, 10 | |
 | UJ-AMS-03 | SCR-SH-04, SCR-AMS-03 | FR-AMS-020, 021, 022, 023, 026, 027, 030 | BR-AMS-01, 03; BR-CMN-01, 03, 06, 08, 12, 17 | |
 | UJ-AMS-04 | SCR-SMS-02, SCR-SH-04, SCR-AMS-03 | FR-AMS-024, 025, 031 | BR-CMN-03, 08, 15 | |
 | UJ-SYS-01 | – | FR-AMS-030 | BR-AMS-01; BR-CMN-17; NFR-01, NFR-06 | |
 | UJ-SYS-02 | – | FR-AMS-032 | NFR-01, NFR-06 | |
 | UJ-SYS-03 | – | FR-AMS-031 | BR-CMN-15 | |
-| UJ-EIMS-06 | SCR-EIMS-02 | FR-AMS-033, 034, 035 | BR-EIMS-05, 06; BR-CMN-01, 13, 14 | |
+| UJ-EIMS-06 | SCR-EIMS-02 | FR-AMS-033, 034, 035 | BR-EIMS-05, 06; BR-CMN-01, 14 | |
 | UJ-EIMS-07 | SCR-EIMS-02 | FR-AMS-034 | BR-CMN-06, 14 | |
+| UJ-SH-03, UJ-SH-04 | SCR-SH-03, SCR-SH-04 | NOT-AMS-01 to 06 (§10); RPT-AMS-01 to 05 (§12) | – | |
 
 ## 16. Open items
 
