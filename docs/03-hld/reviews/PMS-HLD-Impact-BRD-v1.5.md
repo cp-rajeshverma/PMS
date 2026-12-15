@@ -11,12 +11,12 @@ The HLD set v1.1 (D-218) was aligned with the BRD set v1.1 (D-217). The BRD was 
 
 Method: every requirement, rule, integration, job, notification, report and NFR row that is new or changed between BRD v1.1 and v1.5 was listed (77 ids: 21 new, 56 changed). Each was searched in the 14 HLD documents, and the matching HLD sections were read to decide whether the design already does what the BRD now says.
 
-| Result | Count | Meaning |
+| Result | Items | Meaning |
 | --- | --- | --- |
-| A – change needed | 8 | The HLD designs a different behaviour, or none; HLD v1.2 must change it |
-| B – alignment | 7 | The behaviour is designed; a message, a value, a rule statement or a mapping must be aligned |
-| C – covered | 47 | The design already does what the BRD says; only the BRD id is added to the HLD traceability |
-| D – no HLD impact | 15 | Business procedure, wording, examples or references only |
+| A – change needed | 8 items | The HLD designs a different behaviour, or none; HLD v1.2 must change it |
+| B – alignment | 7 items | The behaviour is designed; a message, a value, a rule statement or a mapping must be aligned |
+| C – covered | rest of the 77 ids (§4) | The design already does what the BRD says; only the BRD id is added to the HLD traceability |
+| D – no HLD impact | listed in §5 | Business procedure, wording, examples or references only |
 
 ## 2. A – changes needed in HLD v1.2
 
