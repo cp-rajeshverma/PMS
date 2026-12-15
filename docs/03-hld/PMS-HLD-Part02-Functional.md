@@ -1,6 +1,6 @@
 # PMS – HLD Part02: Functional Design (Anchor)
 
-Document ID: PMS-HLD-Part02-Functional-v1.1
+Document ID: PMS-HLD-Part02-Functional-v1.2
 Scope: functional design anchor – module index, function index, cross-module flows, common design conventions and roll-up inventories; per-function designs are in the module documents
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -29,6 +29,7 @@ Date: December 2026
 | 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
 | 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Change for v1.1 (D-218): §9 FR-SMS-028 coverage includes the D-214 exception (EIMS0180, SMS0050, SMS0060); §2.1 BRD reference updated to v1.1 (D-217) |
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-218); later changes only through change requests |
+| 1.2 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change for v1.2 (D-227): XF-10 and INT-11 also for a role change Manager → Employee (D-223); API-SMS-11 (81 APIs); §9 coverage of the 11 new BRD requirements (186 FR ids); §2.1 BRD reference updated to v1.5 (D-225) |
 
 ### 1.2 Review and approval
 
@@ -56,7 +57,7 @@ Reading rules:
 
 | # | Document | Purpose |
 | --- | --- | --- |
-| 1 | PMS-BRD (anchor), PMS-BRD-M1-EIMS, M2-AMS, M3-LMS, M4-SMS, PMS-BRD-M5-SUP – v1.1, approved baseline (D-217) | Requirements: roles and data scope (anchor §4), end-to-end process, 30 journeys and shared screens (§5), cross-module rules BR-CMN (§6), integrations INT-01 to INT-10 and JOB-CMN-01 (§7), NFR-01 to NFR-09 (§8); module functional requirements, statuses and NFRs |
+| 1 | PMS-BRD (anchor), PMS-BRD-M1-EIMS, M2-AMS, M3-LMS, M4-SMS, PMS-BRD-M5-SUP – v1.5, approved baseline (D-225) | Requirements: roles and data scope (anchor §4), end-to-end process, 30 journeys and shared screens (§5), cross-module rules BR-CMN (§6), integrations INT-01 to INT-10 and JOB-CMN-01 (§7), NFR-01 to NFR-09 (§8); module functional requirements, statuses and NFRs |
 | 2 | UX Journey Index v1.1 and 17 UX Summaries v1.1 (D-105); shared mockup assets `docs/01-ux/mockups/html/assets/` | Experience design, navigation map, screen states, approved visual style (D-27) |
 | 3 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.13 | Functional, integration, security and observability architecture (§5, §8, §9, §10), NFR realization (§16.3) |
 | 4 | PMS-HLD-Part01a-Principles-Patterns-Decisions v1.0 rev 0.10 | Principles and patterns catalogue; ADR register ADR-001 to ADR-006; open items OI-P01a-01 to 17 |
@@ -123,7 +124,7 @@ flowchart LR
 | AMS, LMS, SMS, shell | EIMS | API (INT-04) | Approver resolution: owner's manager, or the Admin for the top-level employee; no self-approval | XF-02, XF-05, XF-08 |
 | SMS | EIMS | API (INT-05) | Current hourly wage rate, copied into the salary record at generation | XF-02, XF-04 |
 | EIMS | AMS, LMS | API (INT-09) | Records before a new date of joining | XF-07 |
-| EIMS | AMS, LMS, SMS | API (INT-11) | Decisions still waiting for inactive direct reports, checked before a manager is deactivated (D-213) | XF-10 |
+| EIMS | AMS, LMS, SMS | API (INT-11) | Decisions still waiting for inactive direct reports, checked before a manager is deactivated or changed to Employee (D-213, D-223) | XF-10 |
 | AMS | LMS | API (INT-06) | Leave on the attendance date (save and submit) | XF-06 |
 | LMS | AMS | API (INT-06) | Attendance on the leave dates (submit) | XF-06 |
 | AMS | SMS | Event (INT-01) | Attendance approved → salary record generated | XF-02 |
@@ -234,7 +235,7 @@ One subsection per business flow that spans two or more modules (D-122). The ste
 | XF-07 | Date-of-joining change check | INT-09 | EIMS, AMS, LMS |
 | XF-08 | Manager change moving waiting items | INT-04 | EIMS, AMS, LMS, SMS, shell |
 | XF-09 | Account changes ending sessions – deactivation, password reset, role change | INT-08 | EIMS, SUP (UM, AUTH), gateway |
-| XF-10 | Waiting decisions check before a manager is deactivated | INT-11 | EIMS, AMS, LMS, SMS |
+| XF-10 | Waiting decisions check before a manager is deactivated or changed to Employee | INT-11 | EIMS, AMS, LMS, SMS |
 
 ### 5.1 XF-01 – Onboarding and account creation
 
@@ -651,14 +652,14 @@ sequenceDiagram
 
 **Reconciliation:** None automatic in the POC; identity-provider security events (AUTH0060) and the activity log show every account change with its flow reference.
 
-### 5.10 XF-10 – Waiting decisions check before a manager is deactivated
+### 5.10 XF-10 – Waiting decisions check before a manager is deactivated or changed to Employee
 
 | Item | Detail |
 | --- | --- |
-| Business purpose | A manager is not deactivated while decisions of former team members still wait for them (BR-CMN-14, D-213) |
-| Trigger | Admin deactivates an employee who has inactive direct reports (SCR-EIMS-02) |
+| Business purpose | A manager is not deactivated, or changed to Employee, while decisions of former team members still wait for them (BR-CMN-14, BR-EIMS-06, D-213, D-223) |
+| Trigger | Admin deactivates an employee, or changes a Manager's role to Employee, who has inactive direct reports (SCR-EIMS-02) |
 | Modules involved | EIMS, AMS, LMS, SMS |
-| Requirement refs | FR-EIMS-018; BR-CMN-06, 14; INT-11; D-213 |
+| Requirement refs | FR-EIMS-018, FR-EIMS-016; BR-CMN-06, 14; BR-EIMS-06; INT-11; FR-AMS-034, FR-LMS-029, FR-SMS-047; D-213, D-223 |
 | Pre-conditions / post-conditions | Pre: Admin signed in; the employee has no active direct reports. Post: the employee is deactivated only if no Submitted attendance, Submitted leave, generated or disputed salary record or pending profile change of an inactive report waits for them |
 
 ```mermaid
@@ -679,7 +680,7 @@ sequenceDiagram
   A-->>E: Count and items
   L-->>E: Count and items
   S-->>E: Count and items
-  E-->>AD: Deactivated, or refused with the waiting items (EIMS-BUS-008)
+  E-->>AD: Deactivated (or role changed), or refused with the waiting items (EIMS-BUS-008, EIMS-BUS-009)
 ```
 
 **Text version of the diagram:** the step table below.
@@ -692,7 +693,7 @@ sequenceDiagram
 | 4 | SMS | SMS0110 | Sync API (INT-11), service token | Waiting salary records – API-SMS-10 (PMS-HLD-Part02-M4-SMS §3.2.11) | Read only |
 | 5 | EIMS | EIMS0050 | Internal | Deactivation transaction and UM call as in XF-09 | Local transaction and audit |
 
-**Failure handling & compensation:** Calls run in parallel, in batches of 50 employee ids. Waiting items give 422 EIMS-BUS-008 listing the items by module; a failed call gives 503 EIMS-SYS-003 with the flow reference (Part01 §8.2 row 15) and nothing changes. A decision item created after the check (for example a salary record generated by the nightly job) has no active approver: exception case OI-P02M1-04 (closed 9 Dec 2026) – the Administrator may decide it with a justification in the remarks.
+**Failure handling & compensation:** Calls run in parallel, in batches of 50 employee ids. Waiting items give 422 EIMS-BUS-008 (deactivation, EIMS0050) or EIMS-BUS-009 (role change Manager → Employee, EIMS0040, D-223) listing the items by module; a failed call gives 503 EIMS-SYS-003 with the flow reference (Part01 §8.2 row 15) and nothing changes. A decision item created after the check (for example a salary record generated by the nightly job) has no active approver: exception case OI-P02M1-04 (closed 9 Dec 2026) – the Administrator may decide it with a justification in the remarks.
 
 **Reconciliation:** None; the Admin repeats the deactivation after the items are decided.
 
@@ -820,7 +821,7 @@ Roll-ups of the module documents, keyed by id; complete for all five module docu
 
 ### 7.1 API inventory
 
-API ids `API-<MOD>-nn` and endpoints are assigned in the module documents (§6.1); this inventory rolls up all 80 APIs – EIMS 28, AMS 16, LMS 13, SMS 10, UM 7 (identity-provider admin interface, INT-08) and AUTH 6 (gateway session endpoints).
+API ids `API-<MOD>-nn` and endpoints are assigned in the module documents (§6.1); this inventory rolls up all 81 APIs – EIMS 28, AMS 16, LMS 13, SMS 11, UM 7 (identity-provider admin interface, INT-08) and AUTH 6 (gateway session endpoints).
 
 | API id | API name | Module | Method & endpoint | Roles | Idempotent | Function |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -891,6 +892,7 @@ API ids `API-<MOD>-nn` and endpoints are assigned in the module documents (§6.1
 | API-SMS-08 | SMS dashboard card with the Admin last reconciliation run (INT-07) | SMS | GET /api/sms/v1/dashboard-card | Employee, Manager, Admin | Yes (read) | SMS0120 |
 | API-SMS-09 | SMS approval items (INT-07) | SMS | GET /api/sms/v1/approval-items (paged) | Manager, Admin | Yes (read) | SMS0120 |
 | API-SMS-10 | Salary records waiting for a decision (INT-11) | SMS | GET /api/sms/v1/internal/waiting-decisions | Service token (EIMS) | Yes (read) | SMS0110 |
+| API-SMS-11 | Mark voided-record notices seen (NOT-SMS-06, D-223) | SMS | POST /api/sms/v1/my-salary/voided-notices/seen | Employee, Manager | Yes (idempotent) | SMS0010 |
 | API-UM-01 | Find account by user name (INT-08) | SUP (UM) | GET /idp-admin/users?username={employeeId}&exact=true | EIMS user-management client | Yes (read) | UM0010, UM0030 to UM0050 |
 | API-UM-02 | Create account (INT-08) | SUP (UM) | POST /idp-admin/users | EIMS user-management client | Keyed by Employee Id (take-over) | UM0010 |
 | API-UM-03 | Set role (INT-08) | SUP (UM) | PUT /idp-admin/users/{accountId}/role | EIMS user-management client | Yes | UM0010, UM0050 |
@@ -947,7 +949,7 @@ Realization of the system-wide NFRs at Part01 level is in Part01 §16.3; this ta
 
 ## 9. Requirement coverage
 
-Every functional requirement of the approved BRD set (175 FR ids) is assigned to at least one function in §4; user stories are covered through their requirements. Cross-module rules, integrations, the job and the system-wide NFRs are covered by flows and conventions. Status "Designed" means the requirement is designed in the sections named, all reviewed and approved (D-122 to D-194); every row reached "Designed" at the set consistency check (D-195), which filled the module sections from §4.
+Every functional requirement of the approved BRD set (186 FR ids in BRD v1.5, D-225) is assigned to at least one function in §4; user stories are covered through their requirements. Cross-module rules, integrations, the job and the system-wide NFRs are covered by flows and conventions. Status "Designed" means the requirement is designed in the sections named, all reviewed and approved (D-122 to D-194); every row reached "Designed" at the set consistency check (D-195), which filled the module sections from §4.
 
 | BRD requirement | Function id(s) / flow | Module document section | Status |
 | --- | --- | --- | --- |
@@ -981,6 +983,7 @@ Every functional requirement of the approved BRD set (175 FR ids) is assigned to
 | FR-EIMS-016 | EIMS0040 | PMS-HLD-Part02-M1-EIMS §3.2.4 | Designed |
 | FR-EIMS-017 | EIMS0040 | PMS-HLD-Part02-M1-EIMS §3.2.4 | Designed |
 | FR-EIMS-018 | EIMS0050 | PMS-HLD-Part02-M1-EIMS §3.2.5 | Designed |
+| FR-EIMS-019 | EIMS0040, UM0050; XF-09 | PMS-HLD-Part02-M1-EIMS §3.2.4; PMS-HLD-Part02-M5-SUP §4.1.5 | Designed (v1.2 trace, D-227) |
 | FR-EIMS-020 | EIMS0070 | PMS-HLD-Part02-M1-EIMS §3.2.7 | Designed |
 | FR-EIMS-021 | EIMS0080 | PMS-HLD-Part02-M1-EIMS §3.2.8 | Designed |
 | FR-EIMS-022 | EIMS0090 | PMS-HLD-Part02-M1-EIMS §3.2.9 | Designed |
@@ -1025,6 +1028,10 @@ Every functional requirement of the approved BRD set (175 FR ids) is assigned to
 | FR-AMS-030 | AMS0060 | PMS-HLD-Part02-M2-AMS §3.2.6 | Designed |
 | FR-AMS-031 | AMS0080 | PMS-HLD-Part02-M2-AMS §3.2.8 | Designed |
 | FR-AMS-032 | AMS0100 | PMS-HLD-Part02-M2-AMS §3.2.10 | Designed |
+| FR-AMS-033 | AMS0120 (INT-09) | PMS-HLD-Part02-M2-AMS §3.2.12 | Designed (v1.2 trace, D-227) |
+| FR-AMS-034 | AMS0120 (INT-11) | PMS-HLD-Part02-M2-AMS §3.2.12 | Designed (v1.2 trace, D-227) |
+| FR-AMS-035 | EIMS0180, AMS0050, AMS0060; XF-08 | PMS-HLD-Part02-M1-EIMS §3.2.18; PMS-HLD-Part02-M2-AMS §3.2.5, §3.2.6 | Designed (v1.2 trace, D-227) |
+| FR-AMS-036 | AMS0030 | PMS-HLD-Part02-M2-AMS §3.2.3 | Designed (v1.2, D-227) |
 | FR-LMS-001 | LMS0010 | PMS-HLD-Part02-M3-LMS §3.2.1 | Designed |
 | FR-LMS-002 | LMS0010 | PMS-HLD-Part02-M3-LMS §3.2.1 | Designed |
 | FR-LMS-003 | LMS0010 | PMS-HLD-Part02-M3-LMS §3.2.1 | Designed |
@@ -1050,6 +1057,9 @@ Every functional requirement of the approved BRD set (175 FR ids) is assigned to
 | FR-LMS-026 | LMS0040 | PMS-HLD-Part02-M3-LMS §3.2.4 | Designed |
 | FR-LMS-027 | LMS0040 | PMS-HLD-Part02-M3-LMS §3.2.4 | Designed |
 | FR-LMS-028 | LMS0040 | PMS-HLD-Part02-M3-LMS §3.2.4 | Designed |
+| FR-LMS-029 | LMS0080 (INT-09, INT-11) | PMS-HLD-Part02-M3-LMS §3.2.8 | Designed (v1.2, D-227) |
+| FR-LMS-030 | EIMS0180, LMS0040, LMS0050; XF-08 | PMS-HLD-Part02-M1-EIMS §3.2.18; PMS-HLD-Part02-M3-LMS §3.2.4, §3.2.5 | Designed (v1.2 trace, D-227) |
+| FR-LMS-031 | LMS0020 | PMS-HLD-Part02-M3-LMS §3.2.2 | Designed (v1.2, D-227) |
 | FR-SMS-001 | SMS0010 | PMS-HLD-Part02-M4-SMS §3.2.1 | Designed |
 | FR-SMS-002 | SMS0010 | PMS-HLD-Part02-M4-SMS §3.2.1 | Designed |
 | FR-SMS-003 | SMS0010 | PMS-HLD-Part02-M4-SMS §3.2.1 | Designed |
@@ -1081,6 +1091,8 @@ Every functional requirement of the approved BRD set (175 FR ids) is assigned to
 | FR-SMS-044 | SMS0100 | PMS-HLD-Part02-M4-SMS §3.2.10 | Designed |
 | FR-SMS-045 | SMS0100 | PMS-HLD-Part02-M4-SMS §3.2.10 | Designed |
 | FR-SMS-046 | SMS0110 | PMS-HLD-Part02-M4-SMS §3.2.11 | Designed |
+| FR-SMS-047 | SMS0110 (INT-11) | PMS-HLD-Part02-M4-SMS §3.2.11 | Designed (v1.2 trace, D-227) |
+| FR-SMS-048 | EIMS0180, SMS0040, SMS0050, SMS0060; XF-08 | PMS-HLD-Part02-M1-EIMS §3.2.18; PMS-HLD-Part02-M4-SMS §3.2.4 to §3.2.6 | Designed (v1.2 trace, D-227) |
 | FR-UM-001 | UM0010 | PMS-HLD-Part02-M5-SUP §4.1.1 | Designed |
 | FR-UM-002 | UM0010 | PMS-HLD-Part02-M5-SUP §4.1.1 | Designed |
 | FR-UM-003 | UM0040 | PMS-HLD-Part02-M5-SUP §4.1.4 | Designed |
@@ -1114,6 +1126,7 @@ Every functional requirement of the approved BRD set (175 FR ids) is assigned to
 | FR-AUTH-023 | AUTH0050 | PMS-HLD-Part02-M5-SUP §4.2.8 | Designed |
 | FR-AUTH-024 | SH0010 | This anchor §5.5, §6.5 | Designed |
 | FR-AUTH-030 | AUTH0060 | PMS-HLD-Part02-M5-SUP §4.2.9 | Designed |
+| FR-AUTH-025 | UM0050 (with EIMS0040); XF-09 | PMS-HLD-Part02-M5-SUP §4.1.5 | Designed (v1.2 trace, D-227) |
 | FR-ADM-101 | ADM0010 | PMS-HLD-Part02-M5-SUP §3.1.1 | Designed |
 | FR-ADM-102 | ADM0010 | PMS-HLD-Part02-M5-SUP §3.1.1 | Designed |
 | FR-ADM-103 | ADM0010 | PMS-HLD-Part02-M5-SUP §3.1.1 | Designed |
@@ -1155,7 +1168,7 @@ Every functional requirement of the approved BRD set (175 FR ids) is assigned to
 | INT-08 | UM0010 to UM0050; XF-01, XF-09 | This anchor §5.1, §5.9; PMS-HLD-Part02-M5-SUP §4.1.1, §4.1.2, §4.1.3, §4.1.4, §4.1.5 | Designed; OI-P02-01 closed (D-191) |
 | INT-09 | AMS0120, LMS0080; XF-07 | This anchor §5.7; PMS-HLD-Part02-M2-AMS §3.2.12; PMS-HLD-Part02-M3-LMS §3.2.8 | Designed |
 | INT-10 | AMS0050, AMS0080, SMS0110; XF-03 | This anchor §3.2, §5.3 (caller: AMS service, D-122); PMS-HLD-Part02-M2-AMS §3.2.5, §3.2.8; PMS-HLD-Part02-M4-SMS §3.2.11 | Designed |
-| INT-11 | EIMS0050, AMS0120, LMS0080, SMS0110; XF-10 | This anchor §5.10; PMS-HLD-Part02-M1-EIMS §3.2.5; PMS-HLD-Part02-M2-AMS §3.2.12; PMS-HLD-Part02-M3-LMS §3.2.8; PMS-HLD-Part02-M4-SMS §3.2.11 | Designed (D-213) |
+| INT-11 | EIMS0050, EIMS0040 (role change, D-223), AMS0120, LMS0080, SMS0110; XF-10 | This anchor §5.10; PMS-HLD-Part02-M1-EIMS §3.2.5; PMS-HLD-Part02-M2-AMS §3.2.12; PMS-HLD-Part02-M3-LMS §3.2.8; PMS-HLD-Part02-M4-SMS §3.2.11 | Designed (D-213) |
 | JOB-CMN-01 | SMS0100, AMS0100; XF-04 | This anchor §5.4, §7.3; PMS-HLD-Part02-M4-SMS §3.2.10; PMS-HLD-Part02-M2-AMS §3.2.10 | Designed |
 | NFR-01 to NFR-09 | §8 | This anchor §8 | Designed |
 

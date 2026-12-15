@@ -1,6 +1,6 @@
 # PMS – HLD Part02-M4: Salary Management System (SMS) Functional Design
 
-Document ID: PMS-HLD-Part02-M4-SMS-Functional-v1.1
+Document ID: PMS-HLD-Part02-M4-SMS-Functional-v1.2
 Module: Salary Management System (SMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -30,6 +30,7 @@ Date: December 2026
 | 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
 | 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Change for v1.1 (D-218): Administrator exception of D-214 (BR-SMS-14, VR-SMS-05) in SMS0050 and SMS0060 – data scope, API-SMS-05 justification, remarks, SMS-VAL-006, audit, scenarios SMS0050-S10, S11 and SMS0060-S09; §4.2, §4.5; §2.1 BRD reference updated to v1.1 (D-217) |
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-218); later changes only through change requests |
+| 1.2 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change for v1.2 (D-227): SMS0100 never voids an Accepted record, mismatch ACCEPTED_NOT_APPROVED (BR-SMS-11, D-223), scenario SMS0100-S13; SMS0040 Manager Approved record of an inactive owner final with the note "Owner inactive" (BR-SMS-15, D-225); voided-record notice on the home dashboard – SMS0010, SMS0120, API-SMS-11 (NOT-SMS-06, D-223), scenario SMS0120-S12; §2.1 BRD reference updated to v1.5 (D-225) |
 
 ### 1.2 Review and approval
 
@@ -79,7 +80,7 @@ Reading rules:
 
 | # | Document | Version |
 | --- | --- | --- |
-| 1 | PMS-BRD (anchor) – §4.3 roles and data scope, §5.3 dashboard and inbox, §6 BR-CMN (BR-CMN-13 rate, 15 reopen, 16 voided, 17 approved only), §7 INT-01 to INT-05, INT-07, INT-10, JOB-CMN-01; PMS-BRD-M4-SMS; PMS-BRD-M5-SUP (FR-UM-015, FR-ADM-101 to 117) | v1.1, approved baseline (D-217) |
+| 1 | PMS-BRD (anchor) – §4.3 roles and data scope, §5.3 dashboard and inbox, §6 BR-CMN (BR-CMN-13 rate, 15 reopen, 16 voided, 17 approved only), §7 INT-01 to INT-05, INT-07, INT-10, JOB-CMN-01; PMS-BRD-M4-SMS; PMS-BRD-M5-SUP (FR-UM-015, FR-ADM-101 to 117) | v1.5, approved baseline (D-225) |
 | 2 | UX Journey Index and UX Summaries SCR-SMS-01, SCR-SMS-02, SCR-SH-03, SCR-SH-04; mockups `docs/01-ux/mockups/html/scr-sms-0*.html` | v1.1 (D-105) |
 | 3 | Decision log / ADRs | D-01 to D-173; ADR-001 to ADR-006 (ADR-006 outbox, idempotent consumer and nightly reconciliation above all) |
 
@@ -294,7 +295,8 @@ The [View my salary] function lets users work with the following sections / acti
 1. The period (`from`, `to`, work dates in IST) defaults to the first day of the current month to today (FR-SMS-002, BR-CMN-18); From must be on or before To (VR-SMS-03). Show voided is off by default (D-25).
 2. Data fetched via [API-SMS-01 : GET /api/sms/v1/my-salary (Purpose : the caller's tiles and total for a period and one page of their salary records, with the current rate)].
 3. DB entity: [SALARY_RECORD]
-4. Tiles over the caller's records whose work date lies in the period (FR-SMS-001, RPT-SMS-05): Earned = sum of the amounts of Manager Approved and Accepted records; To review = count and sum of the amounts of Manager Approved records; Waiting for manager = count of Generated records; Disputed = count of Disputed records. Voided records never count (BR-SMS-09, BR-CMN-16). Tiles and the total ignore the toggle and the page.
+4. When the page opens, the frontend also sends [API-SMS-11 : POST /api/sms/v1/my-salary/voided-notices/seen (Purpose : mark the caller's voided-record notices as seen)], which sets `void_seen_at` on the caller's VOIDED records that have none; the home-dashboard notice (SMS0120) then ends (NOT-SMS-06, D-223). A failure is logged and does not affect the page.
+5. Tiles over the caller's records whose work date lies in the period (FR-SMS-001, RPT-SMS-05): Earned = sum of the amounts of Manager Approved and Accepted records; To review = count and sum of the amounts of Manager Approved records; Waiting for manager = count of Generated records; Disputed = count of Disputed records. Voided records never count (BR-SMS-09, BR-CMN-16). Tiles and the total ignore the toggle and the page.
 
 **Current rate line**
 
@@ -884,6 +886,7 @@ The [View team salary] function lets users work with the following sections / ac
 **Team totals in period**
 
 1. Returned with `view` = ALL for the same filters (team member, date range); one row per approvee with at least one non-voided record in the period, inactive reports included and marked (D-176): approved hours and earned amount (sums over Manager Approved and Accepted records) and open items (count of Generated and Disputed records) (FR-SMS-027, BR-SMS-09). Voided records never count, whatever the toggle (BR-CMN-16). The totals ignore the page.
+2. **Inactive owner (BR-SMS-15, D-225).** A Manager Approved record of an inactive owner is final: it keeps its status, counts in the team totals and the owner's earnings, and its row shows the note "Owner inactive" (from the active flag in the API-EIMS-25 response); the owner cannot sign in, so it is never accepted or disputed. No new status and no data change.
 
 ###### 3.2.4.5.2 Design notes
 
@@ -1956,14 +1959,14 @@ No API. Consumer of `ams.attendance.reopened` v1 on the SMS subscription (§4.3)
 
 ##### 3.2.10.1 Purpose, trigger and conditions
 
-A scheduled job in the SMS service makes sure every morning that each approved attendance has exactly one non-voided salary record: it creates missing records, voids records whose attendance is no longer Approved, logs every other mismatch and records the run for the Admin dashboard (XF-04, JOB-CMN-01; FR-SMS-043 to 045; KPI-04).
+A scheduled job in the SMS service makes sure every morning that each approved attendance has exactly one non-voided salary record: it creates missing records, voids records whose attendance is no longer Approved – never an Accepted record, which is final and only logged (BR-SMS-11, D-223) – logs every other mismatch and records the run for the Admin dashboard (XF-04, JOB-CMN-01; FR-SMS-043 to 045; KPI-04).
 
 | Item | Detail |
 | --- | --- |
 | Delivery phase | POC |
 | Trigger | Schedule, daily at 01:00 IST (D-24); the scheduler runs in every SMS instance, the one that takes the job lock runs the job |
 | Pre-conditions | No other run holds the JOB-CMN-01 lease in JOB_LOCK (sms) |
-| Post-conditions | Missing records created (Generated, current rate), stale records voided with the reconciliation reason, other mismatches logged unchanged; RECONCILIATION_RUN row with start, end, result and counts, RECONCILIATION_MISMATCH rows; processed event ids older than 90 days deleted; lease released |
+| Post-conditions | Missing records created (Generated, current rate), stale records voided with the reconciliation reason (never an Accepted record, which is logged as a mismatch instead), other mismatches logged unchanged; RECONCILIATION_RUN row with start, end, result and counts, RECONCILIATION_MISMATCH rows; processed event ids older than 90 days deleted; lease released |
 
 ##### 3.2.10.2 Actor & data scope
 
@@ -2020,7 +2023,7 @@ The [Nightly salary reconciliation] function covers these activities:
 
 **Void stale records**
 
-1. For a non-voided record whose attendance is not in the Approved list: one local transaction under the applied-version row lock: re-read the record; it is voided only if it was created before the run started and its applied version has not changed since the run started (D-179) – otherwise an event was applied during the run and the record is left for the next night. Void: status VOIDED, void reason "Voided by the nightly reconciliation: attendance no longer approved", void date = now, version + 1; audit with actor SYSTEM (FR-SMS-043, BR-SMS-10). The applied version is left unchanged, because the job has no newer version to store; a later approved event with a higher version still generates a new record.
+1. For a non-voided record whose attendance is not in the Approved list: if the record is Accepted, it is final and is never voided (BR-SMS-11, FR-SMS-043, FR-SMS-044, D-223) – it is logged in [RECONCILIATION_MISMATCH] with kind ACCEPTED_NOT_APPROVED and left unchanged. Otherwise one local transaction under the applied-version row lock: re-read the record; it is voided only if it was created before the run started and its applied version has not changed since the run started (D-179) – otherwise an event was applied during the run and the record is left for the next night. Void: status VOIDED, void reason "Voided by the nightly reconciliation: attendance no longer approved", void date = now, version + 1; audit with actor SYSTEM (FR-SMS-043, BR-SMS-10). The applied version is left unchanged, because the job has no newer version to store; a later approved event with a higher version still generates a new record.
 
 **Log other mismatches**
 
@@ -2116,7 +2119,7 @@ No API. Scheduled job JOB-CMN-01 (§4.4): daily 01:00 IST; lease 15 minutes rene
 | PROCESSED_EVENT | D | Delete rows older than 90 days (the only hard delete in sms, D-128) |
 | AUDIT_ENTRY | C | `created` and `status` → VOIDED with actor SYSTEM |
 
-Requirements for PMS-HLD-Part03-M4-SMS: JOB_LOCK (sms) row JOB-CMN-01 with the AMS layout; RECONCILIATION_RUN status codes RUNNING, SUCCEEDED, FAILED; mismatch kinds MORE_THAN_ONE_NON_VOIDED, HOURS_DIFFER, OWNER_OR_DATE_DIFFER, VERSION_DIFFERS; void reason and void date on the record; read by attendance id range over non-voided records (D-179).
+Requirements for PMS-HLD-Part03-M4-SMS: JOB_LOCK (sms) row JOB-CMN-01 with the AMS layout; RECONCILIATION_RUN status codes RUNNING, SUCCEEDED, FAILED; mismatch kinds MORE_THAN_ONE_NON_VOIDED, HOURS_DIFFER, OWNER_OR_DATE_DIFFER, VERSION_DIFFERS, ACCEPTED_NOT_APPROVED (D-223); void reason and void date on the record; read by attendance id range over non-voided records (D-179).
 
 ###### 3.2.10.5.7 Validation & error handling
 
@@ -2161,6 +2164,7 @@ Requirements for PMS-HLD-Part03-M4-SMS: JOB_LOCK (sms) row JOB-CMN-01 with the A
 | SMS0100-S10 | Clean-up | Positive | D-128 | Processed events 91 and 89 days old | The 91-day rows deleted, count logged | Integration |
 | SMS0100-S11 | Late approved event after a create | Edge | Anchor §6.2 | Job created the record with version 2; approved event version 2 arrives | `stale` in SMS0080; one record | Integration |
 | SMS0100-S12 | Run time | Performance | NFR-01 | 80,000 approved entries | Run under 5 minutes | Performance |
+| SMS0100-S13 | Accepted record, attendance no longer Approved | Edge | BR-SMS-11, FR-SMS-044, D-223 | Accepted record whose attendance is no longer in the Approved list | Mismatch ACCEPTED_NOT_APPROVED; record stays Accepted; run voided 0 | Integration |
 
 ##### 3.2.10.6 Notes, issues & assumptions
 
@@ -2317,6 +2321,7 @@ None – called by AMS.
 | --- | --- | --- | --- | --- | --- | --- |
 | API-SMS-07 | Get salary status | GET /api/sms/v1/salary-status | Salary status of up to 100 attendance ids for the caller's approvees (INT-10) | Query: `attendanceIds` (1 to 100, comma-separated) | items[]: attendanceId, salaryStatus (GENERATED, MANAGER_APPROVED, ACCEPTED, DISPUTED, NONE, NOT_IN_SCOPE), salaryRecordId, attendanceVersion | Manager, Admin (user token relayed by AMS) |
 | API-SMS-10 | Salary records waiting for a decision (INT-11) | GET /api/sms/v1/internal/waiting-decisions | Count and up to 50 non-voided records of the given employees in status GENERATED or DISPUTED | Query: `employeeIds` (1 to 50, comma-separated) | totalItems; items[] (up to 50, oldest first): employeeId, workDate, status | EIMS service token only |
+| API-SMS-11 | Mark voided-record notices seen | POST /api/sms/v1/my-salary/voided-notices/seen | Sets `void_seen_at` = now on the caller's VOIDED records that have none (NOT-SMS-06, D-223) | – | count | Employee, Manager (own records) |
 
 1. Server-side validation: 1 to 100 ids, well-formed, no duplicates (SMS-VAL-001).
 2. Read only, one query; no audit entry.
@@ -2437,7 +2442,8 @@ The [Supply SMS dashboard card, approval items and last reconciliation run] func
 2. DB entity: [SALARY_RECORD], [RECONCILIATION_RUN]
 3. Employee and Manager (RPT-SMS-01, 02): earnings this month – the sum of the amounts of the caller's Manager Approved and Accepted records with a work date in the current IST month up to today; Generated, Disputed and Voided excluded (FR-CMN-002, BR-SMS-09). To-do (NOT-SMS-02, 03, 05): one summary item when Manager Approved records wait – "<n> salary record(s) to review" with their amount, of any date, opening SCR-SMS-01 (FR-SMS-012: never accepted automatically, so it stays until acted on).
 4. Manager also (RPT-SMS-03): the waiting count – Generated and Disputed records of the approvees (API-EIMS-25).
-5. Admin (RPT-SMS-03, 04): the waiting count of the top-level employee's records and the last reconciliation run – start and end time, result, records created, voided and mismatches logged, from the newest closed RECONCILIATION_RUN row (FR-SMS-045, FR-CMN-007, NOT-SMS-07); no earnings tile or to-do, the Admin has no salary (D-24, D-58). A run still RUNNING is not shown; the tile shows the newest finished run.
+5. Employee and Manager, own records (NOT-SMS-06, D-223): a notice item "<n> salary record(s) voided – see My salary" while any of the caller's VOIDED records has no `void_seen_at`; it opens SCR-SMS-01 with Show voided on, and ends when SMS0010 marks the notices seen (API-SMS-11).
+6. Admin (RPT-SMS-03, 04): the waiting count of the top-level employee's records and the last reconciliation run – start and end time, result, records created, voided and mismatches logged, from the newest closed RECONCILIATION_RUN row (FR-SMS-045, FR-CMN-007, NOT-SMS-07); no earnings tile or to-do, the Admin has no salary (D-24, D-58). A run still RUNNING is not shown; the tile shows the newest finished run.
 
 **Approval items**
 
@@ -2561,6 +2567,7 @@ Only what is not already in the UX summaries:
 | SMS0120-S09 | Manager card with EIMS down | Failure | FR-CMN-008 | EIMS down, Manager | 503 SMS-SYS-002; only the Salary card shows Retry | API, E2E |
 | SMS0120-S10 | Employee calls approval items | Negative | BRD §4.2 | Employee session | 403 SMS-ACC-002 | API |
 | SMS0120-S11 | Manager change | Edge | XF-08, D-104 | Report moved to another manager with a Disputed record | Item appears for the new manager at once | API |
+| SMS0120-S12 | Voided-record notice | Positive | NOT-SMS-06, D-223 | Employee's record voided by a reopen; employee then opens My salary | Notice shown on the dashboard until My salary is opened; then gone | API, E2E |
 
 ##### 3.2.12.6 Notes, issues & assumptions
 
@@ -2600,6 +2607,7 @@ Roll-up of the per-function API tables (§3.2.n.5.5); the API id is the key. Bas
 | API-SMS-08 | Get SMS dashboard card (INT-07) | Role-shaped Salary card | GET /dashboard-card | – | Employee, Manager, Admin | Yes (read) | SMS0120 |
 | API-SMS-09 | Get salary approval items (INT-07) | Generated and Disputed records of the approvees for the inbox | GET /approval-items | page, size | Manager, Admin | Yes (read) | SMS0120 |
 | API-SMS-10 | Salary records waiting for a decision (INT-11) | Count and up to 50 GENERATED or DISPUTED, non-voided records of the given employees | GET /internal/waiting-decisions | employeeIds | EIMS service token | Yes (read) | SMS0110 |
+| API-SMS-11 | Mark voided-record notices seen | Sets `void_seen_at` on the caller's unseen VOIDED records | POST /my-salary/voided-notices/seen | – | Employee, Manager | Yes (idempotent) | SMS0010 |
 
 SMS0070 has no SMS API: the SMS frontend calls API-AMS-10 (D-177). Calls SMS makes: API-EIMS-24 and 25 (INT-04, relayed user token); API-EIMS-26 (INT-05, SMS service token – for generation and for the caller's own current rate, D-174); API-AMS-11 (reconciliation, service token, keyset pages of 100). Resilience defaults (timeouts, retries, circuit breaker) per Part01 §8.5.
 

@@ -1,6 +1,6 @@
 # PMS – HLD Part03-M5: Supporting Modules (SUP) Data Model
 
-Document ID: PMS-HLD-Part03-M5-SUP-Datamodel-v1.1
+Document ID: PMS-HLD-Part03-M5-SUP-Datamodel-v1.2
 Module: Supporting modules – User & access, Notification, Audit & activity log, Reference & master data, Document, Integration & messaging (need basis)
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -20,6 +20,7 @@ Date: December 2026
 | 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
 | 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Re-baselined with the HLD set for v1.1 (D-218): BRD reference updated to the approved baseline v1.1 (D-217); no design change |
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-218); later changes only through change requests |
+| 1.2 | 0.1 | 15-Dec-2026 | Rajesh Verma | Re-baselined with the HLD set for v1.2 (D-227): BRD reference updated to v1.5 (D-225); no design change |
 
 ### 1.2 Review and approval
 
@@ -57,7 +58,7 @@ Reading rules:
 
 | # | Document | Purpose |
 | --- | --- | --- |
-| 1 | PMS-BRD (anchor §4, §8.1) and PMS-BRD-M5-SUP v1.1 (§3 need basis, §8 audit and activity log FR-ADM-101 to 117, §11 data – user account, audit log entry, activity log entry, §12 NFRs) | Roles, supporting requirements, data requirements (approved baseline, D-217) |
+| 1 | PMS-BRD (anchor §4, §8.1) and PMS-BRD-M5-SUP v1.5 (§3 need basis, §8 audit and activity log FR-ADM-101 to 117, §11 data – user account, audit log entry, activity log entry, §12 NFRs) | Roles, supporting requirements, data requirements (approved baseline, D-217) |
 | 2 | PMS-HLD-Part03-Datamodel (anchor) v1.0 rev 0.12 | Ownership (§2.2), conventions and database users (§2.3), common audit entry (§2.5), entity index (§3.2), classification (§6), volumetrics (§7), schema management and seed (§8), open items (§9.1) |
 | 3 | PMS-HLD-Part02-M5-SUP-Functional v1.0 rev 0.10 | Supporting functions ADM0010 to ADM0060, UM0010 to UM0070, AUTH0010 to AUTH0060; requirements handed to this document (§6.3) |
 | 4 | PMS-HLD-Part01-Architecture-and-Design v1.0 rev 0.13 (§9 authentication and authorization, §10 logging, §12 data architecture, §13 seed data, §17 volumetrics) | Identity, audit and logging architecture; backups and sizing |

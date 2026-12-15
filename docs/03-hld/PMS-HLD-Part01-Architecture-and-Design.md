@@ -1,6 +1,6 @@
 # PMS – HLD Part01: Application Architecture & Design
 
-Document ID: PMS-HLD-Part01-Architecture-and-Design-v1.1
+Document ID: PMS-HLD-Part01-Architecture-and-Design-v1.2
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
@@ -27,6 +27,7 @@ Date: December 2026
 | 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
 | 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Change for v1.1 (D-218): §9.1 ROLE-ADM data scope includes the salary exception of D-214 (BR-SMS-14); §2.1 BRD reference updated to the approved baseline v1.1 (D-217) |
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-218); later changes only through change requests |
+| 1.2 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change for v1.2 (D-227): account lockout policy (D-223, D-224); NFR-02 availability Monday to Sunday (D-223); NFR-04 verification and NFR-10 retention rows (D-222, D-223, D-225); §2.1 BRD reference updated to v1.5 (D-225) |
 
 ### 1.2 Review and approval
 
@@ -50,7 +51,7 @@ The design is technology-neutral wherever the replatforming goal requires it (D-
 
 | # | Document | Version |
 | --- | --- | --- |
-| 1 | PMS-BRD (anchor), PMS-BRD-M1-EIMS, PMS-BRD-M2-AMS, PMS-BRD-M3-LMS, PMS-BRD-M4-SMS, PMS-BRD-M5-SUP | v1.1 – approved baseline (D-217) |
+| 1 | PMS-BRD (anchor), PMS-BRD-M1-EIMS, PMS-BRD-M2-AMS, PMS-BRD-M3-LMS, PMS-BRD-M4-SMS, PMS-BRD-M5-SUP | v1.5 – approved baseline (D-225) |
 | 2 | UX Journey Index and 17 UX Summaries (with HTML mockups) | v1.1 (D-105) |
 | 3 | Decision log / ADRs | D-01 to D-116; ADR-001 to ADR-006 |
 
@@ -1073,7 +1074,7 @@ No second sign-in factor in the POC (FR-AUTH-001, BRD M5-SUP §3.2, D-109). The 
 | Session idle timeout | 30 minutes (D-26), enforced by the identity-provider session and the gateway session (same setting); expiry message per FR-CMN-016; no warning (Future) |
 | Absolute session timeout | 10 hours (setting) – one working day |
 | Concurrent sessions | Allowed; each session times out on its own (FR-AUTH-021) |
-| Account lockout policy | 5 consecutive failures → locked 15 minutes; Admin password reset clears the lock and count; successful sign-in resets the count; unknown Employee Ids never locked and get the generic message (D-26, D-97, FR-AUTH-005) |
+| Account lockout policy | 5 consecutive failures (no time window) → locked 15 minutes; the count resets on a successful sign-in, when the lock ends and on an Admin password reset; attempts while locked are not counted; a locked account gets the generic message; disabled accounts are never counted or locked and disabling clears any lock; unknown Employee Ids never locked and get the generic message (D-26, D-97, D-223, D-224, FR-AUTH-005, BR-AUTH-01, BR-AUTH-05) |
 
 ### 9.7 Authorization model
 
@@ -1261,7 +1262,7 @@ flowchart LR
 | Reconciliation | Not finished by 01:30 IST, failed, or mismatches > 0 | Email | IT operations; product owner |
 | Database | Storage > 80 %; backup failed or missing for 24 h | Email | IT operations |
 | Sign-in security | Lockouts or refused requests above normal (threshold set after first month) | Email | Security / IT owner |
-| Availability (Prod, AWS simulation) | 99 % 08:00–20:00 IST Mon–Sat (NFR-02) | Monthly report | Product owner |
+| Availability (Prod, AWS simulation) | 99 % 08:00–20:00 IST Monday to Sunday – attendance and leave may be entered on any date (NFR-02, A-02, D-223) | Monthly report | Product owner |
 
 ### 10.8 Privacy and retention
 
@@ -1597,17 +1598,18 @@ mindmap
 | Seq | NFR id (BRD) | NFR | Realization | Verification |
 | --- | --- | --- | --- | --- |
 | 1 | NFR-01 | Performance | Stateless services, one database per service, asynchronous AMS → SMS hand-over, per-card dashboard loading, indexes per Part03 | Performance tests §14 (local indicative, AWS final) |
-| 2 | NFR-02 | Availability, backup, RPO / RTO | 2 replicas per stateless tier in Prod; daily backup with tested restore; failure isolation per module (§6.4, §12) | Restore test before go-live and monthly; availability measured in the AWS production simulation |
+| 2 | NFR-02 | Availability, backup, RPO / RTO | 2 replicas per stateless tier in Prod; daily backup with tested restore; failure isolation per module (§6.4, §12) | Restore test before go-live and monthly; availability measured in the AWS production simulation, 08:00–20:00 IST Monday to Sunday (D-223) |
 | 3 | NFR-03 | Security | Identity provider policy and lockout, generic messages, role and data scope on every request (§9) | Security testing; 0 access-control defects |
-| 4 | NFR-04 | Usability and accessibility | Shell layout for 1366 px, WCAG 2.1 AA from the mockups; latest Chrome and Edge | Automated accessibility checks in end-to-end tests; manual review |
+| 4 | NFR-04 | Usability and accessibility | Shell layout for 1366 px, WCAG 2.1 AA from the mockups; latest Chrome and Edge | Automated accessibility checks in end-to-end tests with no serious issues; a keyboard-only walk through every screen; manual review (D-225) |
 | 5 | NFR-05 | Auditability | Audit fields on every record; audit log per change; reconciliation run log | Audit completeness checks in system tests (KPI-03) |
 | 6 | NFR-06 | Data integrity | Soft delete, unique attendance per day, idempotent salary generation, rate copied at generation, version check against overwrites | Integration tests; reconciliation result 0 mismatches (KPI-04) |
 | 7 | NFR-07 | Scalability | Horizontal scale-out per service on the container platform | Load test at 2× (50 users) |
 | 8 | NFR-08 | Maintainability / configurability | Independent services and pipelines; technology-neutral design and contracts; settings per environment (D-97) | Architecture review against Part01a and standards |
 | 9 | NFR-09 | Logging and observability | Activity log with flow reference across calls, events and jobs; masking; 90-day retention (§10) | Log review in testing: 100 % flows traceable, 0 unmasked values |
-| 10 | NFR-EIMS-01 | Sensitive data shown only within scope, never in logs or test data | Data-scope queries; log allow-list; synthetic data | Log and test-data review |
-| 11 | NFR-EIMS-02 | Temporary password shown once | Returned once by the EIMS create / reset response, never stored by PMS | Security testing |
-| 12 | NFR-SUP-01 to 05 | Passwords never readable; role × screen checks; no Employee Id disclosure; no unmasked log values; audit and flow traceability | §9, §10, ADR-003 | Security testing and log review |
+| 10 | NFR-10 | Data retention | Business records and their audit entries kept for the life of the system, never purged (soft delete only, BR-CMN-06); activity log and identity-provider events 90 days; statutory period confirmed before live use (OI-13) – Part03 anchor §7 | Retention check in system tests: 100 % of business records and audit entries retrievable (D-222, D-223) |
+| 11 | NFR-EIMS-01 | Sensitive data shown only within scope, never in logs or test data | Data-scope queries; log allow-list; synthetic data | Log and test-data review |
+| 12 | NFR-EIMS-02 | Temporary password shown once | Returned once by the EIMS create / reset response, never stored by PMS | Security testing |
+| 13 | NFR-SUP-01 to 05 | Passwords never readable; role × screen checks; no Employee Id disclosure; no unmasked log values; audit and flow traceability | §9, §10, ADR-003 | Security testing and log review |
 
 ## 17. Volumetrics
 

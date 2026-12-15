@@ -1,6 +1,6 @@
 # PMS – HLD Part02-M2: Attendance Management System (AMS) Functional Design
 
-Document ID: PMS-HLD-Part02-M2-AMS-Functional-v1.1
+Document ID: PMS-HLD-Part02-M2-AMS-Functional-v1.2
 Module: Attendance Management System (AMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -30,6 +30,7 @@ Date: December 2026
 | 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
 | 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Re-baselined with the HLD set for v1.1 (D-218): BRD reference updated to the approved baseline v1.1 (D-217); no design change |
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-218); later changes only through change requests |
+| 1.2 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change for v1.2 (D-227): AMS0030 submit refused with the BRD message when LMS is unavailable (FR-AMS-036, D-225), scenario AMS0030-S13; §2.1 BRD reference updated to v1.5 (D-225) |
 
 ### 1.2 Review and approval
 
@@ -76,7 +77,7 @@ Reading rules:
 
 | # | Document | Version |
 | --- | --- | --- |
-| 1 | PMS-BRD (anchor) – §4.3 roles and data scope, §5.3 dashboard and inbox, §6 BR-CMN, §7 INT-01 to INT-04, INT-06, INT-07, INT-09, INT-10, JOB-CMN-01; PMS-BRD-M2-AMS; PMS-BRD-M5-SUP (FR-UM-015, FR-ADM-101 to 117) | v1.1, approved baseline (D-217) |
+| 1 | PMS-BRD (anchor) – §4.3 roles and data scope, §5.3 dashboard and inbox, §6 BR-CMN, §7 INT-01 to INT-04, INT-06, INT-07, INT-09, INT-10, JOB-CMN-01; PMS-BRD-M2-AMS; PMS-BRD-M5-SUP (FR-UM-015, FR-ADM-101 to 117) | v1.5, approved baseline (D-225) |
 | 2 | UX Journey Index and UX Summaries SCR-AMS-01 to 03, SCR-SH-03, SCR-SH-04; mockups `docs/01-ux/mockups/html/scr-ams-0*.html` | v1.1 (D-105) |
 | 3 | Decision log / ADRs | D-01 to D-147; ADR-001 to ADR-006 (ADR-001, ADR-004 and ADR-006 above all) |
 
@@ -845,7 +846,8 @@ As AMS0020 (AMS-VAL-002 to 006, 010; AMS-BUS-001; AMS-CON-001; AMS-ACC-001, 002;
 | VR-AMS-02 | UI, API | AMS-VAL-007 | 400 | "To time must be after From time" |
 | VR-AMS-06 (steps, minimum 0.25 h) | UI, API | AMS-VAL-008 | 400 | "Use times in 15-minute steps, e.g. 09:00 or 09:15; the minimum is 15 minutes." (D-213) |
 | BR-AMS-03 | UI, API | AMS-VAL-009 | 400 | "Over 12 hours – please confirm the times." |
-| – EIMS / LMS unavailable | API | AMS-SYS-002 / AMS-SYS-003 | 503 | "Attendance could not be saved. Please try again." with the reference |
+| – EIMS unavailable | API | AMS-SYS-002 | 503 | "Attendance could not be saved. Please try again." with the reference |
+| FR-AMS-036, VR-AMS-04 – LMS unavailable, leave check not possible, never skipped | API | AMS-SYS-003 | 503 | "Leave data unavailable – your entry was not submitted. Try again later." with the reference; the entry stays Draft or Rejected (D-225) |
 
 ###### 3.2.3.5.8 Security & data privacy
 
@@ -883,6 +885,7 @@ As AMS0020 (AMS-VAL-002 to 006, 010; AMS-BUS-001; AMS-CON-001; AMS-ACC-001, 002;
 | AMS0030-S10 | Top-level employee submits | Edge | BR-CMN-01 | No manager | Message names the administrator; item in the Admin's inbox | API |
 | AMS0030-S11 | EIMS unavailable | Failure | Part01 §8.5 | EIMS down | 503 AMS-SYS-002; nothing changed | API |
 | AMS0030-S12 | Evening peak | Performance | NFR-01, PT-02 | 30 users, 450 submits at 2× | Service p95 ≤ 500 ms | Performance |
+| AMS0030-S13 | LMS unavailable | Failure | FR-AMS-036, D-225 | LMS down | 503 AMS-SYS-003 with the BRD message; entry stays Draft; a later submit succeeds | API |
 
 ##### 3.2.3.6 Notes, issues & assumptions
 
@@ -2822,7 +2825,7 @@ Problem details per anchor §6.3; every VAL and BUS code names the BRD rule it e
 | AMS-ACC-002 | 403 | Route not allowed for the role, or internal API called by another client | "You don't have access to this page." / not allowed |
 | AMS-SYS-001 | 500 | Unexpected error | Generic message with "Reference: <flow reference>" |
 | AMS-SYS-002 | 503 | EIMS unavailable | As above, with Retry |
-| AMS-SYS-003 | 503 / item | LMS unavailable – leave check not possible, never skipped | "Attendance could not be saved. Please try again." / "Couldn't check leave – please try again." with the reference |
+| AMS-SYS-003 | 503 / item | LMS unavailable – leave check not possible, never skipped | "Attendance could not be saved. Please try again." (save) / "Leave data unavailable – your entry was not submitted. Try again later." (submit, FR-AMS-036, D-225) / "Couldn't check leave – please try again." with the reference |
 | AMS-SYS-004 | 503 | SMS unavailable – salary status not checked, reopen refused (XF-03) | Retry message with the reference |
 
 ## 5. Appendix

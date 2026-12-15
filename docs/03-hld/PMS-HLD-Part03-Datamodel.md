@@ -1,6 +1,6 @@
 # PMS – HLD Part03: Data Model (Anchor)
 
-Document ID: PMS-HLD-Part03-Datamodel-v1.1
+Document ID: PMS-HLD-Part03-Datamodel-v1.2
 Scope: data model anchor – conventions, ownership, index and cross-service view; entity definitions are in the module data model documents
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -27,6 +27,7 @@ Date: December 2026
 | 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
 | 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Re-baselined with the HLD set for v1.1 (D-218): BRD reference updated to the approved baseline v1.1 (D-217); no design change |
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-218); later changes only through change requests |
+| 1.2 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change for v1.2 (D-227): §7 retention of business records for the life of the system (NFR-10, D-222, D-223); §2.1 BRD reference updated to v1.5 (D-225) |
 
 ### 1.2 Review and approval
 
@@ -54,7 +55,7 @@ Reading rules:
 
 | # | Document | Version |
 | --- | --- | --- |
-| 1 | PMS-BRD (anchor §6 BR-CMN rules, §7 integrations, §8.1 volumetrics) and module BRDs PMS-BRD-M1-EIMS to M4-SMS (§6 status lifecycles, §9 data requirements, §13 volumetrics), PMS-BRD-M5-SUP (§8 audit and activity log, §11 data) | v1.1, approved baseline (D-217) |
+| 1 | PMS-BRD (anchor §6 BR-CMN rules, §7 integrations, §8.1 volumetrics) and module BRDs PMS-BRD-M1-EIMS to M4-SMS (§6 status lifecycles, §9 data requirements, §13 volumetrics), PMS-BRD-M5-SUP (§8 audit and activity log, §11 data) | v1.5, approved baseline (D-225) |
 | 2 | Decision log `docs/decisions/decision-log.md` and ADRs `docs/decisions/adr/` | D-01 to D-144; ADR-001 to ADR-006 |
 
 **Design documents**
@@ -294,6 +295,8 @@ Roll-up of the module documents, based on BRD anchor §8.1 and Part01 §17 (abou
 | RECONCILIATION_RUN | 0 | About 30 | About 1,100 | Kept like business records | None |
 | RECONCILIATION_MISMATCH | 0 | Expected near 0 (only after failures) | Small | Kept like business records | None |
 | EMPLOYEE_ID_COUNTER, JOB_LOCK | 1 row each (per job) | 0 | 1 row each | Kept | None |
+
+**Retention of business records (NFR-10, D-222, D-223).** Business records (employee, profile change request, attendance, leave, salary) and their audit entries are kept for the life of the system in the POC; none is purged or archived. The statutory retention period for payroll records is confirmed by the Finance Manager before live use (OI-13); any purge rule follows from that decision. The activity log and identity-provider security events are kept 90 days (Part01 §10.8).
 
 **Clean-up rules (ADR-006 follow-up, D-126 (2)):**
 

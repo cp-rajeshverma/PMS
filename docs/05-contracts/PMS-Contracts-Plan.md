@@ -23,12 +23,12 @@ Plan for the design artifact "API and event contracts" (PMS-HLD-Part01 §3.1 row
 | 2 | `openapi/eims-v1.yaml` | Part02-M1-EIMS §4.2 | API-EIMS-01 to 28 (including the operations under `/internal`) |
 | 3 | `openapi/ams-v1.yaml` | Part02-M2-AMS §4.2 | API-AMS-01 to 16 |
 | 4 | `openapi/lms-v1.yaml` | Part02-M3-LMS §4.2 | API-LMS-01 to 13 |
-| 5 | `openapi/sms-v1.yaml` | Part02-M4-SMS §4.2 | API-SMS-01 to 10 |
+| 5 | `openapi/sms-v1.yaml` | Part02-M4-SMS §4.2 | API-SMS-01 to 11 (API-SMS-11 added with HLD v1.2, D-227) |
 | 6 | `openapi/sup-v1.yaml` | Part02-M5-SUP §4.2 | API-UM-01 to 07 and API-AUTH-01 to 06 |
 | 7 | `events/ams.attendance.approved.v1.schema.json` | Part02-M2-AMS §3.2.9, §4.3 | Event INT-01 payload and common envelope |
 | 8 | `events/ams.attendance.reopened.v1.schema.json` | Part02-M2-AMS §3.2.9, §4.3 | Event INT-02 payload and common envelope |
 
-80 operations in total (28 + 16 + 13 + 10 + 13). One OpenAPI file per module and major version (STD-API-01, STD-API-08); the common components file is referenced by the five module files.
+81 operations in total (28 + 16 + 13 + 11 + 13; API-SMS-11 added with HLD v1.2, D-227). One OpenAPI file per module and major version (STD-API-01, STD-API-08); the common components file is referenced by the five module files.
 
 ## 4. Method
 

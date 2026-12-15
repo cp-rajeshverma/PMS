@@ -1,6 +1,6 @@
 # PMS – HLD Part02-M1: Employee Information Management System (EIMS) Functional Design
 
-Document ID: PMS-HLD-Part02-M1-EIMS-Functional-v1.1
+Document ID: PMS-HLD-Part02-M1-EIMS-Functional-v1.2
 Module: Employee Information Management System (EIMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -31,6 +31,7 @@ Date: December 2026
 | 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
 | 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Change for v1.1 (D-218): EIMS0180 / API-EIMS-25 list, for the Admin, employees whose manager is inactive, marked exception (D-214, BR-SMS-14), scenario EIMS0180-S06; §5.2 OI-P02M1-04 cites D-214; §2.1 BRD reference updated to v1.1 (D-217) |
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-218); later changes only through change requests |
+| 1.2 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change for v1.2 (D-227): EIMS0040 refuses Manager → Employee while decisions of inactive reports wait (INT-11, EIMS-BUS-009, D-223), scenarios EIMS0040-S10 and S11 (age rule without a date of birth); EIMS0180 / API-EIMS-25 exception also when the manager is no longer a Manager (D-223, D-224), scenario EIMS0180-S07; message "Account service unavailable – try again." for role change, deactivation and reset (BR-AUTH-06, D-225); §2.1 BRD reference updated to v1.5 (D-225) |
 
 ### 1.2 Review and approval
 
@@ -74,7 +75,7 @@ TB-1 and TB-4 are widened for the supporting functions in PMS-HLD-Part02-M5-SUP 
 
 | # | Document | Version |
 | --- | --- | --- |
-| 1 | PMS-BRD (anchor) – §4.3 roles and data scope, §5.3 dashboard and inbox, §6 BR-CMN, §7 INT-03 to INT-05, INT-07 to INT-09; PMS-BRD-M1-EIMS; PMS-BRD-M5-SUP (FR-UM-001 to 015, FR-AUTH, FR-ADM-101 to 117) | v1.1, approved baseline (D-217) |
+| 1 | PMS-BRD (anchor) – §4.3 roles and data scope, §5.3 dashboard and inbox, §6 BR-CMN, §7 INT-03 to INT-05, INT-07 to INT-09; PMS-BRD-M1-EIMS; PMS-BRD-M5-SUP (FR-UM-001 to 015, FR-AUTH, FR-ADM-101 to 117) | v1.5, approved baseline (D-225) |
 | 2 | UX Journey Index and UX Summaries SCR-EIMS-01 to 04, SCR-SH-03, SCR-SH-04; mockups `docs/01-ux/mockups/html/scr-eims-0*.html` | v1.1 (D-105) |
 | 3 | Decision log / ADRs | D-01 to D-139; ADR-001 to ADR-006 |
 
@@ -853,7 +854,7 @@ The [Edit Admin-owned fields] function lets the Admin work with the following se
 1. Date of joining, role (Employee, Manager), manager or "None – top-level", hourly wage rate.
 2. Saved via [API-EIMS-04 : PUT /api/eims/v1/employees/{employeeId}/admin-details (Purpose : change date of joining, role, manager and hourly wage rate in one save)].
 3. DB entities: [EMPLOYEE], [AUDIT_ENTRY]; AMS and LMS through INT-09; identity provider through UM0050.
-4. Rules: VR-EIMS-04, 06; VR-EIMS-05 with loop and top-level checks; BR-EIMS-05 and VR-EIMS-01 for a new date of joining; BR-EIMS-06 for Manager → Employee.
+4. Rules: VR-EIMS-04, 06; VR-EIMS-05 with loop and top-level checks; BR-EIMS-05 and VR-EIMS-01 for a new date of joining (when the profile holds no date of birth yet, the age rule is checked when the date of birth is entered or the profile is submitted, D-223); BR-EIMS-06 and BR-CMN-14 for Manager → Employee (design note 4).
 
 **Save**
 
@@ -865,7 +866,7 @@ The [Edit Admin-owned fields] function lets the Admin work with the following se
 1. **Processing order of one save (D-133).** (a) Load the employee; inactive → refused (EIMS-BUS-003). (b) Validate the fields (VAL). (c) If the date of joining changes: call AMS0120 and LMS0080 in parallel with the EIMS service token (INT-09, Part01 §9.9) and check VR-EIMS-01 against the date of birth when the profile already holds one; any record before the new date → refused with the blocking records (EIMS-BUS-001); a check that cannot be made → refused (EIMS-SYS-003, Part01 §8.2 row 10). These reads run before the transaction. (d) Open the local transaction, lock the employee row and compare the version (EIMS-CON-001). (e) Rules on the reporting line and role (below). (f) Update EMPLOYEE (version + 1) and write the audit entries. (g) If the role changes: call UM0050. (h) Commit.
 2. **Order of the identity-provider call and the commit for a role change (D-133, settles OI-P02-01 for the role change).** Same pattern as onboarding (D-132): UM0050 is called inside the EIMS transaction, after the employee update and before the commit. UM0050 sets the role to the given value and ends all the user's sessions (FR-UM-011, D-97, XF-09); it is called only when the role changes. If the identity provider fails, the transaction is rolled back and nothing changes (EIMS-SYS-002). If the commit fails after UM0050 succeeded, the identity provider holds the new role and the role copy the old one; the form still shows the old role, so the Admin selects the new role again, which is a change, calls UM0050 again (setting the same role is harmless) and brings the copy in step. The failed commit is in the activity log with the flow reference.
 3. **Reporting line (VR-EIMS-05, BR-CMN-01).** A new manager must be active, hold the Manager role (copy, D-131) and not be the employee; walking up from the new manager to the top-level employee must not reach the employee (no loop). "None – top-level" is allowed only if no other active employee is top-level. To keep two saves from building a loop or a second top-level employee together, the service locks, in Employee Id order, the employee's row and the rows on the new manager's chain before checking; the one-active-top-level database rule is the backstop (PMS-HLD-Part03-M1-EIMS-Datamodel, planned).
-4. **Role Manager → Employee (BR-EIMS-06, FR-EIMS-016).** Refused while any active employee has this Manager Id; the error lists those reports (EIMS-BUS-002). Employee → Manager has no condition.
+4. **Role Manager → Employee (BR-EIMS-06, FR-EIMS-016, D-223).** Refused while any active employee has this Manager Id; the error lists those reports (EIMS-BUS-002). Also refused, as for deactivation (EIMS0050 note 4), while decisions of former (inactive) direct reports still wait for the manager: before the transaction EIMS asks AMS, LMS and SMS in parallel (API-AMS-16, API-LMS-13, API-SMS-10, EIMS service token, INT-11) and counts the Submitted profiles and change requests of the inactive reports in eims; any waiting item refuses the save with EIMS-BUS-009 listing the items by module and employee; a call that fails refuses it with EIMS-SYS-003 (BR-CMN-14, FR-AMS-034, FR-LMS-029, FR-SMS-047). Employee → Manager has no condition.
 5. **Manager change (FR-EIMS-017, XF-08).** Only the Manager Id changes; nothing is copied to other modules. Waiting items carry no stored approver (D-123 (5)), so every module resolves the new approver at listing and decision time through EIMS0180 (INT-04); no identity-provider call.
 6. **Hourly wage rate (BR-CMN-13, FR-EIMS-013).** Only EMPLOYEE changes; SMS reads the current rate when it generates a record (EIMS0190, INT-05), so existing salary records keep their copied rate.
 7. **Date-of-joining check is check-then-act across databases.** An attendance or leave saved in AMS or LMS between the INT-09 check and the EIMS commit is not seen; this is OI-P02-02, decided before PMS-HLD-Part02-M2-AMS, and not decided here. The INT-09 answers are used only for this save and never cached (§3.1.1).
@@ -980,11 +981,13 @@ No in-memory copy of other services' data: the INT-09 answers are used for this 
 | VR-EIMS-01 (age on new date) | API | EIMS-VAL-011 | 400 | Under-18-on-joining-date message (FR-EIMS-015) |
 | BR-EIMS-05 | API | EIMS-BUS-001 | 422 | Change refused, naming the blocking attendance and leave dates (FR-EIMS-015) |
 | BR-EIMS-06 | API | EIMS-BUS-002 | 422 | Role change refused, listing the active reports (FR-EIMS-016) |
+| BR-EIMS-06, BR-CMN-14 – decision waiting on an inactive report (D-223) | API | EIMS-BUS-009 | 422 | Role change refused, listing the waiting items by module (message in §4.5) |
+| INT-11 – a check cannot be made | API | EIMS-SYS-003 | 503 | "Changes could not be saved. Please try again." with the reference |
 | D-133 – inactive read only | UI, API | EIMS-BUS-003 | 422 | Inactive employee cannot be changed |
 | FR-CMN-014 | API | EIMS-CON-001 | 409 | Refresh message |
 | Neutral refused response | API | EIMS-ACC-001 | 404 | "You don't have access to this page." (unknown Employee Id) |
 | BRD §4.2 – Admin only | Gateway, API | EIMS-ACC-002 | 403 | "You don't have access to this page." |
-| INT-08 – role not changed | API | EIMS-SYS-002 | 503 | "Changes could not be saved. Please try again." with the reference |
+| INT-08 – role not changed | API | EIMS-SYS-002 | 503 | "Account service unavailable – try again." with the reference; nothing changed (BR-AUTH-06, D-225) |
 | INT-09 – check not possible | API | EIMS-SYS-003 | 503 | As above, with the reference |
 
 ###### 3.2.4.5.8 Security & data privacy
@@ -1022,6 +1025,8 @@ No in-memory copy of other services' data: the INT-09 answers are used for this 
 | EIMS0040-S07 | Role change ends sessions | Positive | FR-UM-011, XF-09 | Employee signed in | 200; next action of the user opens sign-in; new menu after sign-in | E2E |
 | EIMS0040-S08 | Identity provider fails on a role change | Failure | D-133 | Identity provider down | 503 EIMS-SYS-002; role copy and other fields unchanged | API |
 | EIMS0040-S09 | Commit fails after the role was set | Failure | D-133 | Database fails at commit | Copy shows the old role; saving the new role again calls UM0050 again and brings the copy in step | API (integration) |
+| EIMS0040-S10 | Manager → Employee with an inactive report's leave waiting | Negative | BR-EIMS-06, BR-CMN-14, D-223 | No active reports; inactive report's Submitted leave waits for the manager | 422 EIMS-BUS-009 listing the leave; role unchanged | API, E2E |
+| EIMS0040-S11 | Joining date changed, no date of birth yet | Edge | VR-EIMS-01, D-223 | Draft profile without a date of birth | Change accepted; the age rule is checked when the date of birth is entered or the profile is submitted | API |
 | EIMS0040-S10 | Reporting loop | Negative | FR-EIMS-014, VR-EIMS-05 | A manages B | Setting B as A's manager → 400 EIMS-VAL-008 | API |
 | EIMS0040-S11 | Second top-level employee | Negative | VR-EIMS-05 | C is top-level | "None – top-level" for D → 400 EIMS-VAL-009 naming C | API |
 | EIMS0040-S12 | Manager change moves waiting items | Positive | FR-EIMS-017, XF-08 | B's leave waiting for M1 | After the change it is in M2's inbox, not in M1's | E2E |
@@ -1204,7 +1209,7 @@ Only what is not already in the UX summary:
 | FR-CMN-014 | API | EIMS-CON-001 | 409 | Refresh message |
 | Neutral refused response | API | EIMS-ACC-001 | 404 | "You don't have access to this page." |
 | BRD §4.2 – Admin only | Gateway, API | EIMS-ACC-002 | 403 | "You don't have access to this page." |
-| INT-08 – account not disabled | API | EIMS-SYS-002 | 503 | "Employee could not be deactivated. Please try again." with the reference |
+| INT-08 – account not disabled | API | EIMS-SYS-002 | 503 | "Account service unavailable – try again." with the reference; nothing changed (BR-AUTH-06, D-225) |
 
 ###### 3.2.5.5.8 Security & data privacy
 
@@ -1395,7 +1400,7 @@ Only what is not already in the UX summary:
 | BR-EIMS-07, D-134 – inactive | API | EIMS-BUS-003 | 422 | Inactive employee cannot be changed |
 | Neutral refused response | API | EIMS-ACC-001 | 404 | "You don't have access to this page." |
 | BRD §4.2 – Admin only | Gateway, API | EIMS-ACC-002 | 403 | "You don't have access to this page." |
-| INT-08 – reset failed | API | EIMS-SYS-002 | 503 | "Password could not be reset. Please try again." with the reference |
+| INT-08 – reset failed | API | EIMS-SYS-002 | 503 | "Account service unavailable – try again." with the reference; no temporary password issued (BR-AUTH-06, D-225) |
 
 ###### 3.2.6.5.8 Security & data privacy
 
@@ -3089,7 +3094,7 @@ No in-memory copy kept by EIMS.
 
 ##### 3.2.18.1 Purpose, trigger and conditions
 
-EIMS tells other modules who decides an employee's records now: the employee's manager, or the Admin for the top-level employee, never the employee (INT-04, BR-CMN-01, 08). As an exception (D-214, BR-SMS-14), the Admin's approvees also include employees whose manager is inactive, so that a salary record left without an active approver can be decided.
+EIMS tells other modules who decides an employee's records now: the employee's manager, or the Admin for the top-level employee, never the employee (INT-04, BR-CMN-01, 08). As an exception (D-214, BR-SMS-14), the Admin's approvees also include employees whose manager is inactive or no longer a Manager (D-223), so that a salary record left without an active approver can be decided.
 
 | Item | Detail |
 | --- | --- |
@@ -3104,7 +3109,7 @@ EIMS tells other modules who decides an employee's records now: the employee's m
 | --- | --- | --- |
 | Employee (relayed token) | Read | Approver of the own record; no approvees |
 | Manager (relayed token) | Read | Approver of own and direct reports' records; own approvees |
-| Admin (relayed token) | Read | Any employee's approver; own approvees (the top-level employee, and employees whose manager is inactive – exception, D-214) |
+| Admin (relayed token) | Read | Any employee's approver; own approvees (the top-level employee, and employees whose manager is inactive or no longer a Manager – exception, D-214, D-223) |
 | Service (service token) | Read | Approver of any employee |
 
 ##### 3.2.18.3 Requirement traceability
@@ -3143,7 +3148,7 @@ The [Resolve the approver of a record] function offers two reads:
 
 **Employees whose records the caller decides**
 
-1. Returns the Employee Ids, names and active flags the caller approves now: for a manager all employees whose Manager Id is the caller (active and inactive, BR-CMN-06); for the Admin the top-level employee(s) without a manager, active or inactive, plus – as an exception (D-214, BR-SMS-14) – employees whose manager is inactive, marked `exception: true`; for an Employee an empty list.
+1. Returns the Employee Ids, names and active flags the caller approves now: for a manager all employees whose Manager Id is the caller (active and inactive, BR-CMN-06); for the Admin the top-level employee(s) without a manager, active or inactive, plus – as an exception (D-214, BR-SMS-14) – employees whose manager is inactive or no longer holds the Manager role (role copy Employee, D-223, D-224), marked `exception: true`; for an Employee an empty list.
 2. [API-EIMS-25 : GET /api/eims/v1/my-approvees (Purpose : the employees whose records the caller decides now)]
 3. DB entity: [EMPLOYEE]
 4. The caller is never in its own list (BR-CMN-08): no employee is their own manager, and the Admin is not an employee.
@@ -3213,6 +3218,7 @@ Read only; safe to retry.
 | EIMS0180-S04 | Approvees include an inactive report | Edge | BR-CMN-06 | Report deactivated | Listed with isActive false | API |
 | EIMS0180-S05 | Admin approvees | Positive | D-58 | – | Only the employee(s) without a manager | API |
 | EIMS0180-S06 | Admin approvees – exception | Positive | BR-SMS-14, D-214 | Manager M1 inactive; inactive report B still has M1 as Manager Id | B listed for the Admin with exception true; not listed for any manager | API |
+| EIMS0180-S07 | Admin approvees – exception after a role change | Positive | BR-SMS-14, D-223, D-224 | Manager M1's role changed to Employee; B still has M1 as Manager Id; B's dispute raised after the change | B listed for the Admin with exception true; M1 (now Employee) gets an empty list | API |
 
 ##### 3.2.18.6 Notes, issues & assumptions
 
@@ -3620,11 +3626,12 @@ Problem details per anchor §6.3; every VAL and BUS code names the BRD rule it e
 | EIMS-BUS-006 | 422 | Change request without a changed value (D-72) | "No changes to submit." |
 | EIMS-BUS-007 | 422 | An open change request already exists (BR-EIMS-03) | Open-request message with a link to it |
 | EIMS-BUS-008 | 422 | Manager has decisions waiting for inactive team members, cannot be deactivated (BR-CMN-14, D-213) | "<Name> can't be deactivated yet. Decisions of former team members are still waiting: attendance <n>, leave <n>, salary <n>, profile <n>. Decide them first." with the items listed |
+| EIMS-BUS-009 | 422 | Manager has decisions waiting for inactive team members, role cannot change to Employee (BR-EIMS-06, BR-CMN-14, D-223) | "<Name>'s role can't be changed to Employee yet. Decisions of former team members are still waiting: attendance <n>, leave <n>, salary <n>, profile <n>. Decide them first." with the items listed |
 | EIMS-CON-001 | 409 | Changed by someone else – version mismatch (FR-CMN-014) | Refresh message |
 | EIMS-ACC-001 | 404 | Record not found or outside the data scope – neutral (FR-UM-015, D-99) | "You don't have access to this page." |
 | EIMS-ACC-002 | 403 | Route not allowed for the role or token type (FR-UM-015) | "You don't have access to this page." |
 | EIMS-SYS-001 | 500 | Unexpected error | Generic message with "Reference: <flow reference>" |
-| EIMS-SYS-002 | 503 | Identity provider refused or unavailable – account action not done (INT-08) | "… could not be saved / deactivated / reset. Please try again." with the reference |
+| EIMS-SYS-002 | 503 | Identity provider refused or unavailable – account action not done (INT-08) | "Employee could not be saved. Please try again." at onboarding; "Account service unavailable – try again." for a role change, deactivation or password reset (BR-AUTH-06, D-225); with the reference |
 | EIMS-SYS-003 | 503 | Check in AMS, LMS or SMS not possible – date of joining (INT-09) or waiting decisions (INT-11) | "Changes could not be saved. Please try again." or "Employee could not be deactivated. Please try again." with the reference |
 
 ## 5. Appendix

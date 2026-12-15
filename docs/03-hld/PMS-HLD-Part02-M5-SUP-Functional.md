@@ -1,6 +1,6 @@
 # PMS – HLD Part02-M5: Supporting Modules (SUP) Functional Design
 
-Document ID: PMS-HLD-Part02-M5-SUP-Functional-v1.1
+Document ID: PMS-HLD-Part02-M5-SUP-Functional-v1.2
 Module: Supporting modules – Admin functions and master data (ADM), User and access management (UM), Authentication and session (AUTH), Notification management (NM), Document management (DM)
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -25,6 +25,7 @@ Date: December 2026
 | 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
 | 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Change for v1.1 (D-218): ROLE-ADM and UM0060 Admin data scope include the salary exception of D-214 (BR-SMS-14), scenario UM0060-S06; §2.1 BRD reference updated to v1.1 (D-217) |
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-218); later changes only through change requests |
+| 1.2 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change for v1.2 (D-227): AUTH0010 – a locked account gets the generic message, count and lock rules, standing help text, disabled accounts never counted (BR-AUTH-01, 02, 05; D-223, D-224), scenarios AUTH0010-S07 to S09; UM0040 clears lock and count before disabling, scenarios UM0040-S04, S05; BR-AUTH-05, BR-AUTH-06 and FR-AUTH-025 coverage; JOB-SUP-01 met by the log-store retention (§5.4); §2.1 BRD reference updated to v1.5 (D-225) |
 
 ### 1.2 Review and approval
 
@@ -77,7 +78,7 @@ Reading rules:
 
 | # | Document | Version |
 | --- | --- | --- |
-| 1 | PMS-BRD (anchor) – §4 roles and data scope, BR-CMN-06, BR-CMN-07, BR-CMN-19, INT-08, NFR-03, NFR-05, NFR-09; PMS-BRD-M5-SUP – §3 need basis, §4 fixed business values, §5 FR-UM-001 to 015, §6 FR-AUTH-001 to 030, §8 FR-ADM-101 to 117, §10 rules, §11 data, §12 NFR-SUP-01 to 05; PMS-BRD-M1-EIMS (FR-EIMS-005, 010, 012, 016, 018, 040, 041) | v1.1, approved baseline (D-217) |
+| 1 | PMS-BRD (anchor) – §4 roles and data scope, BR-CMN-06, BR-CMN-07, BR-CMN-19, INT-08, NFR-03, NFR-05, NFR-09; PMS-BRD-M5-SUP – §3 need basis, §4 fixed business values, §5 FR-UM-001 to 015, §6 FR-AUTH-001 to 030, §8 FR-ADM-101 to 117, §10 rules, §11 data, §12 NFR-SUP-01 to 05; PMS-BRD-M1-EIMS (FR-EIMS-005, 010, 012, 016, 018, 040, 041) | v1.5, approved baseline (D-225) |
 | 2 | UX Journey Index and UX Summaries SCR-SH-00 (layout, user menu, no-access and system-error pages), SCR-SH-01 (sign in), SCR-SH-02 (set and change password); mockups `docs/01-ux/mockups/html/scr-sh-00*.html` to `scr-sh-02*.html` | v1.1 (D-105) |
 | 3 | Decision log / ADRs | D-01 to D-187; ADR-003 (identity provider issues tokens and holds passwords), ADR-004 (gateway holds the user tokens), ADR-005 (edge gateway with WAF) |
 
@@ -1067,6 +1068,9 @@ UM owns the user account, its one role and the role and data-scope checks (PMS-B
 | FR-UM-012 | Menu per role | Must | SH0010 (anchor), from the role claim | All |
 | FR-UM-013, 014 | Role and data scope on every request; scope follows the current Manager Id | Must | UM0060 | All |
 | FR-UM-015 | Neutral no-access page, attempt logged | Must | UM0070, ADM0060 | All |
+| BR-AUTH-05 | Disabled account: generic message, not counted, never locked; disabling clears the lock and the count | Must | AUTH0010, UM0040 | All; Admin |
+| BR-AUTH-06 | Admin account action (deactivation, password reset, role change) all-or-nothing when the identity provider cannot be reached | Must | UM0030, UM0040, UM0050 (with EIMS0040, EIMS0050, EIMS0060) | Admin |
+| FR-AUTH-025 | A role change ends all the user's sessions; new role from the next sign-in | Must | UM0050 (with EIMS0040), XF-09 | Admin |
 
 **Role catalogue**
 
@@ -1544,7 +1548,7 @@ The [Disable the account and end sessions on deactivation] function covers these
 
 **Find and disable the account**
 
-1. API-UM-01, then [API-UM-06 : PUT /idp-admin/users/{accountId}/enabled (Purpose : enable at take-over, disable at deactivation)] with enabled = false. A disabled account cannot sign in or refresh a token. The account is never deleted (FR-UM-003).
+1. API-UM-01, then API-UM-05 to clear any lock and set the failed count to zero (BR-AUTH-05, D-224), then [API-UM-06 : PUT /idp-admin/users/{accountId}/enabled (Purpose : enable at take-over, disable at deactivation)] with enabled = false. A disabled account cannot sign in or refresh a token. The account is never deleted (FR-UM-003).
 
 **End all sessions**
 
@@ -1607,6 +1611,8 @@ Calls API-UM-01, 06, 07.
 | UM0040-S01 | Signed-in user deactivated | Positive | FR-UM-007 | EMP0009 signed in | Next action opens sign-in; correct password shows the inactive message | End-to-end |
 | UM0040-S02 | User name kept | Positive | FR-UM-003 | EMP0009 deactivated, new onboarding | New account is not EMP0009; EMP0009 still exists, disabled | Integration |
 | UM0040-S03 | Repeat after a failed commit | Edge | D-134 | Account disabled, EIMS commit failed | Repeat succeeds; employee Inactive | Integration |
+| UM0040-S04 | Locked account deactivated | Edge | BR-AUTH-05 | EMP0009 locked at 10:00 after 5 failures | Deactivated at 10:05: lock and count cleared, account disabled; later attempts get the generic message and are not counted | Integration |
+| UM0040-S05 | Identity provider unreachable | Failure | BR-AUTH-06 | Identity provider down | Deactivation refused with "Account service unavailable – try again" and the reference; employee and account unchanged | API |
 
 ##### 4.1.4.6 Notes, issues & assumptions
 
@@ -2109,8 +2115,8 @@ The [Sign in] function covers these activities:
 **Check the credentials at the identity provider**
 
 1. The page (theme styled to SCR-SH-01) requires both fields and shows "Enter your Employee Id." or "Enter your password." without sending (FR-AUTH-002, VR-AUTH-03); the button shows "Signing in…" and is disabled while sending; Show / Hide on the password only (FR-AUTH-014). The user name is not case-sensitive (FR-AUTH-001).
-2. Order of checks (BR-AUTH-02): (a) locked → "Too many failed attempts. Your account is locked for 15 minutes." even with the correct password (FR-AUTH-005); (b) wrong password or unknown user name → "Employee Id or password is incorrect. Please try again.", password cleared, the failed count of an existing account raised, unknown names never locked (FR-AUTH-003, 005); (c) correct password of a disabled account → "Your account is inactive. Contact your PMS administrator." (FR-AUTH-004); (d) correct password → failed count 0; temporary password → Set password (AUTH0020); otherwise redirect to the callback with a code.
-3. The page shows "Forgot your password? Contact your PMS administrator." and offers no registration or reset link (FR-AUTH-007, FR-UM-002).
+2. Order of checks (BR-AUTH-02, D-223, D-224): (a) locked → the generic message "Employee Id or password is incorrect. Please try again." even with the correct password, so the response never shows that an account exists or is locked; an attempt while locked is not counted and does not extend the lock (FR-AUTH-005, BR-AUTH-01); (b) wrong password or unknown user name → the same generic message, password cleared; the failed count is raised only for an existing enabled account – never for a disabled account, which is never locked (BR-AUTH-05) – and unknown names are never locked (FR-AUTH-003, 005); (c) correct password of a disabled account → "Your account is inactive. Contact your PMS administrator." (FR-AUTH-004); (d) correct password → failed count 0; temporary password → Set password (AUTH0020); otherwise redirect to the callback with a code.
+3. The page shows "Forgot your password? Contact your PMS administrator." and offers no registration or reset link (FR-AUTH-007, FR-UM-002). It also shows the standing help text "After 5 failed attempts in a row your account is locked for 15 minutes. If you still cannot sign in, contact your PMS administrator." (FR-AUTH-005, D-223).
 
 **Create the session**
 
@@ -2120,7 +2126,8 @@ The [Sign in] function covers these activities:
 ###### 4.2.4.5.2 Design notes
 
 1. **Message order needs the extension (D-190).** Where the identity provider's standard sign-in step checks a disabled account before the password, or hides a temporary lock behind the generic message, the PMS identity-provider extension provides a sign-in step with the order (a) to (d) above. The extension is configuration and code of the identity provider only; PMS services are unchanged. It is listed for replatforming with the identity provider (Part01 §20).
-2. **Rate limit.** The edge limits requests per client address on the sign-in path, in addition to the lockout (Part01 §9.8).
+2. **Count and lock rules (BR-AUTH-01, D-223).** "In a row" means consecutive failed attempts with no successful sign-in between them, with no time window. The count goes back to zero on a successful sign-in, when the lock ends 15 minutes after it was set, and on an Admin password reset (UM0030, API-UM-05). The identity provider's brute-force settings are configured to match; where a setting cannot express a rule, the extension of note 1 applies it.
+3. **Rate limit.** The edge limits requests per client address on the sign-in path, in addition to the lockout (Part01 §9.8).
 
 ###### 4.2.4.5.3 Sequence & orchestration
 
@@ -2186,7 +2193,8 @@ API-AUTH-01, 02, 03 at the gateway; identity-provider sign-in step.
 | --- | --- | --- | --- | --- |
 | VR-AUTH-03 | Identity-provider page | – | – | "Enter your Employee Id." / "Enter your password." |
 | BR-AUTH-02 – wrong or unknown | Identity provider | – | – | "Employee Id or password is incorrect. Please try again." |
-| BR-AUTH-01 – locked | Identity provider | – | – | "Too many failed attempts. Your account is locked for 15 minutes." |
+| BR-AUTH-01 – locked | Identity provider | – | – | "Employee Id or password is incorrect. Please try again." (same as wrong or unknown, D-223) |
+| BR-AUTH-05 – disabled, wrong password | Identity provider | – | – | "Employee Id or password is incorrect. Please try again."; not counted, never locked |
 | BR-CMN-06 – inactive, correct password | Identity provider | – | – | "Your account is inactive. Contact your PMS administrator." |
 | FR-AUTH-008 – identity provider unreachable | Gateway | GW-SYS-001 | 503 | "PMS is unavailable right now. Please try again shortly." |
 
@@ -2214,10 +2222,13 @@ API-AUTH-01, 02, 03 at the gateway; identity-provider sign-in step.
 | --- | --- | --- | --- | --- | --- | --- |
 | AUTH0010-S01 | Sign in, any case | Positive | FR-AUTH-001 | EMP0007 with own password | "emp0007" signs in; dashboard | End-to-end |
 | AUTH0010-S02 | Same message | Negative | FR-AUTH-003 | EMP9999 unknown, EMP0007 wrong password | Same message for both | Security test |
-| AUTH0010-S03 | Lock | Negative | FR-AUTH-005 | 4 failures | 5th locks; correct password refused 15 minutes | Integration |
+| AUTH0010-S03 | Lock | Negative | FR-AUTH-005, BR-AUTH-01 | 4 failures | 5th locks; for 15 minutes the correct password gets the generic message; attempts while locked are not counted and do not extend the lock | Integration |
 | AUTH0010-S04 | Inactive | Negative | FR-AUTH-004 | EMP0009 disabled | Correct password: inactive message; wrong: generic message | Security test |
 | AUTH0010-S05 | Identity provider down | Failure | FR-AUTH-008 | Unreachable | Unavailable message; nothing counted | Integration |
 | AUTH0010-S06 | Unknown never locked | Edge | BR-AUTH-01 | 6 failures for EMP9999 | Generic message each time | Integration |
+| AUTH0010-S07 | Disabled account not counted | Edge | BR-AUTH-05 | EMP0009 disabled | 6 wrong passwords: generic message each time; account never locked; correct password: inactive message | Security test |
+| AUTH0010-S08 | Count resets on lock expiry | Edge | BR-AUTH-01 | EMP0007 locked at 10:00 | At 10:15 the lock has ended and the count is 0; one wrong password gives count 1, not a new lock | Integration |
+| AUTH0010-S09 | Standing help text | Positive | FR-AUTH-005 | Sign-in page opened | Help text on the lock shown under the form | End-to-end |
 
 ##### 4.2.4.6 Notes, issues & assumptions
 
@@ -2917,7 +2928,7 @@ Need-basis result: **Not applicable in the POC – Phase 2 (D-57).** No module s
 | 5 | NFR-09 | Logging and observability | Activity log with one flow reference | Entry, step and exit records; gateway-created reference carried on calls, events and jobs (ADM0030, ADM0040) | ADM0030 to ADM0060 |
 | 6 | NFR-SUP-01 | Security | No readable passwords anywhere | Passwords only on identity-provider pages and in transit to it; never stored, audited or logged by PMS; admin events without request bodies | UM0010, UM0030, AUTH0010 to AUTH0030, AUTH0060 |
 | 7 | NFR-SUP-02 | Security | Every role × screen and action checked, incl. direct links | Server decides (UM0070); deny-by-default route policy with a pipeline test; direct-link tests per role | UM0060, UM0070 |
-| 8 | NFR-SUP-03 | Security | No user-name enumeration; lockout | Same message for unknown and wrong; inactive only after the correct password; 5 failures → 15 minutes | AUTH0010 |
+| 8 | NFR-SUP-03 | Security | No user-name enumeration; lockout | Same message for unknown, wrong and locked; disabled accounts not counted; inactive only after the correct password; 5 failures → 15 minutes | AUTH0010 |
 | 9 | NFR-SUP-04 | Privacy | No unmasked personal data in logs | Allow-list logging and collector masking; log review in security testing | ADM0030 |
 | 10 | NFR-SUP-05 | Auditability | Every change found; every flow traceable | ADM0010, ADM0020, ADM0040 | ADM0010 to ADM0040 |
 
@@ -2951,7 +2962,8 @@ Roll-up of the APIs designed in this document; the API id is the key. Resilience
 
 | Seq | Job | Schedule | Purpose | Function |
 | --- | --- | --- | --- | --- |
-| – | None in PMS. Event expiry (90 days) is a setting of the identity provider; log retention a setting of the log store | – | – | AUTH0060, ADM0030 |
+| 1 | JOB-SUP-01 Activity-log purge (BRD, FR-ADM-116) | Daily 02:00 IST in the BRD; met by the log store's 90-day retention setting, which removes older entries every day – no PMS job | Remove activity-log entries older than 90 days in Production; audit entries not affected | ADM0030 |
+| – | Identity-provider event expiry (90 days, FR-AUTH-030) is a setting of the identity provider | – | – | AUTH0060 |
 
 ### 5.5 Configuration parameter inventory
 

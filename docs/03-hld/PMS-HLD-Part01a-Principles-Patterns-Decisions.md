@@ -1,6 +1,6 @@
 # PMS – HLD Part01a: Architecture Principles, Patterns & Decisions
 
-Document ID: PMS-HLD-Part01a-Principles-Patterns-Decisions-v1.1
+Document ID: PMS-HLD-Part01a-Principles-Patterns-Decisions-v1.2
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
@@ -22,6 +22,7 @@ Date: December 2026
 | 1.0 | 1.0 | 09-Dec-2026 | Rajesh Verma | Approved baseline v1.0 at the Stage 3 sign-off (D-216); later changes only through change requests |
 | 1.1 | 0.1 | 13-Dec-2026 | Rajesh Verma | Re-baselined with the HLD set for v1.1 (D-218): BRD reference updated to the approved baseline v1.1 (D-217); no design change |
 | 1.1 | 1.0 | 13-Dec-2026 | Rajesh Verma | Approved baseline v1.1 (D-218); later changes only through change requests |
+| 1.2 | 0.1 | 15-Dec-2026 | Rajesh Verma | Re-baselined with the HLD set for v1.2 (D-227); no design change |
 
 | Role | Name | Date | Decision |
 | --- | --- | --- | --- |
