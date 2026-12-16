@@ -1,6 +1,6 @@
 # PMS – HLD Part03-M4: Salary Management System (SMS) Data Model
 
-Document ID: PMS-HLD-Part03-M4-SMS-Datamodel-v1.3
+Document ID: PMS-HLD-Part03-M4-SMS-Datamodel-v1.4
 Module: Salary Management System (SMS) – SMS service, database `sms`
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -28,6 +28,7 @@ Date: December 2026
 | 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
 | 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: §3.1 note 4 – Accepted is final on every path (BR-SMS-11); classification row – Admin scope includes the BR-SMS-14 exception records |
 | 1.3 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-231); later changes only through change requests |
+| 1.4 | 0.1 | 16-Dec-2026 | Rajesh Verma | Change request (D-234), draft – the pre-build fixes of QR-015 (D-232, D-233): §3.5 ck_reconciliation_mismatch_kind allows the five kinds (QF-009); §3.7 audit entry for the Admin justification (QF-010); ck_salary_record_rate greater than 0 (QF-043) |
 
 ### 1.2 Review and approval
 
@@ -128,7 +129,7 @@ Not SMS entities: employee details, reporting line, approver and approvees (EIMS
 | ck_salary_record_employee_id | CHECK | employee_id | Matches `EMP` followed by 4 digits (as EIMS) |
 | ck_salary_record_status | CHECK | status | `GENERATED`, `MANAGER_APPROVED`, `ACCEPTED`, `DISPUTED`, `VOIDED` |
 | ck_salary_record_times | CHECK | from_time, to_time | Whole minutes 0, 15, 30 or 45 and no seconds; to_time > from_time (as AMS, VR-AMS-02, VR-AMS-06) |
-| ck_salary_record_rate | CHECK | day_wage_rate | ≥ 0 |
+| ck_salary_record_rate | CHECK | day_wage_rate | Greater than 0 (every generated record has a positive rate, BRD §8.1, VR-EIMS-06, D-225) |
 | ck_salary_record_attendance_version | CHECK | attendance_version | ≥ 1 |
 | ck_salary_record_decision | CHECK | status, approver_id, approved_at | `GENERATED` rows have neither; `MANAGER_APPROVED`, `ACCEPTED` and `DISPUTED` rows have both; `VOIDED` rows may have both or neither (voided from Generated) (D-123 (5)) |
 | ck_salary_record_accepted | CHECK | status, accepted_at | accepted_at filled when status is `ACCEPTED`; empty when `GENERATED`, `MANAGER_APPROVED` or `DISPUTED` |
@@ -273,7 +274,7 @@ No other index: about 365 rows a year; the last finished run is the newest row b
 | --- | --- | --- | --- |
 | pk_reconciliation_mismatch | PK | id | |
 | ix_reconciliation_mismatch_run_id | Index | run_id | The mismatches of one run |
-| ck_reconciliation_mismatch_kind | CHECK | kind | The four kinds |
+| ck_reconciliation_mismatch_kind | CHECK | kind | The five kinds: `MORE_THAN_ONE_NON_VOIDED`, `HOURS_DIFFER`, `OWNER_OR_DATE_DIFFER`, `VERSION_DIFFERS`, `ACCEPTED_NOT_APPROVED` (BR-SMS-11, D-223) |
 
 **Volumetrics & retention:** expected rare – mismatches arise only from data repair or a double event loss; a few rows a year. Kept with their run, never deleted.
 
@@ -314,6 +315,7 @@ AUDIT_ENTRY is defined in the anchor §2.5 and not repeated. SMS writes the entr
 | --- | --- | --- | --- | --- |
 | SALARY_RECORD | id | `created`, then one entry per initial value: attendance_id, employee_id, work_date, from_time, to_time, day_wage_rate, attendance_version, status | Generate (`ams.attendance.approved` – SMS0080; `JOB-CMN-01` – SMS0100) | Old value empty; changed_by the envelope actor or `SYSTEM` |
 | SALARY_RECORD | id | `status` | Approve (API-SMS-05), accept (API-SMS-02) | Old and new status |
+| SALARY_RECORD | id | `status`, `remarks` | Approve by the Admin as an exception for a record without an active approver (API-SMS-05 with `justification`, SMS0050; BR-SMS-14, VR-SMS-05, D-214) | Old and new status; the justification (up to 500 characters); changed_by the Admin user name |
 | SALARY_RECORD | id | `status`, dispute_remark | Dispute (API-SMS-03) | Old and new status; the new remark (the earlier one is in the previous entry) |
 | SALARY_RECORD | id | `status`, resolution_explanation | Keep as is (API-SMS-06) | Old and new status; the new explanation |
 | SALARY_RECORD | id | `status` with `remarks` | Void (`ams.attendance.reopened` – SMS0090; `JOB-CMN-01` – SMS0100) | Old status → VOIDED; the void reason; changed_by the envelope actor or `SYSTEM` |

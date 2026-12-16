@@ -1,6 +1,6 @@
 # PMS – HLD Part02-M2: Attendance Management System (AMS) Functional Design
 
-Document ID: PMS-HLD-Part02-M2-AMS-Functional-v1.3
+Document ID: PMS-HLD-Part02-M2-AMS-Functional-v1.4
 Module: Attendance Management System (AMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -34,6 +34,7 @@ Date: December 2026
 | 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
 | 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Re-baselined with the HLD set for v1.3 (D-229): BRD reference updated to v1.6; no design change |
 | 1.3 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-231); later changes only through change requests |
+| 1.4 | 0.1 | 16-Dec-2026 | Rajesh Verma | Change request (D-234), draft – the pre-build fixes of QR-015 (D-232, D-233): AMS0020 saves a draft on date rules only, no INT-06 call: diagram, text version, rules, errors, audit steps, threat review, scenarios S06, S07, S13 and traceability (QF-015); AMS0120 trigger and note for the role change Manager → Employee (QF-001) |
 
 ### 1.2 Review and approval
 
@@ -61,7 +62,7 @@ Reading rules:
 
 **Settled in this document (D-147).**
 
-- **Attendance / leave and date-of-joining checks across databases (OI-P02-02).** The save and submit checks stay as the anchor designs them (XF-06, INT-06; never skipped). In addition, the approval (AMS0060) re-checks each item before its transaction: leave on the work date through INT-06 (LMS0070) and the date of joining from the employee details that the approval reads from EIMS anyway (INT-03). LMS re-checks attendance through AMS0110 when leave is approved (LMS0050, PMS-HLD-Part02-M3-LMS). Only approved records count for salary (BR-CMN-17), so two submissions that passed each other's check at the same moment, or a backdated entry saved while the Admin moves the date of joining (XF-07), are refused at decision time and the approver rejects one. The window left – two conflicting records approved at the same instant – is accepted for the POC. No new entity, job or ADR.
+- **Attendance / leave and date-of-joining checks across databases (OI-P02-02).** The submit check stays as the anchor designs it (XF-06, INT-06; never skipped); a draft save makes no leave check (FR-AMS-011, D-234). In addition, the approval (AMS0060) re-checks each item before its transaction: leave on the work date through INT-06 (LMS0070) and the date of joining from the employee details that the approval reads from EIMS anyway (INT-03). LMS re-checks attendance through AMS0110 when leave is approved (LMS0050, PMS-HLD-Part02-M3-LMS). Only approved records count for salary (BR-CMN-17), so two submissions that passed each other's check at the same moment, or a backdated entry saved while the Admin moves the date of joining (XF-07), are refused at decision time and the approver rejects one. The window left – two conflicting records approved at the same instant – is accepted for the POC. No new entity, job or ADR.
 - **In-memory copies of employee and approver details (OI-P03-03).** AMS keeps no copy: every request that needs employee details, the approver or the approvees reads them from EIMS at that moment, with one batched call per request (API-EIMS-22 to 25, D-138). A manager change (XF-08) or a deactivation is therefore seen at once. LMS and SMS follow the same rule; a copy is reconsidered only if the load tests PT-02, PT-03 or PT-06 (Part01 §14) miss NFR-01, as a new decision.
 - **Event payloads.** `ams.attendance.approved` carries the from and to time with the hours (anchor §6.2), so OI-P03-02 can be decided in PMS-HLD-Part03-M4-SMS without a change to the AMS contract. Schemas in AMS0090.
 - **Dead-letter replay (OI-P01a-07).** Reference only: AMS0090 designs the publish side and the hand-off to the dead-letter queue of anchor §6.2; inspection and replay are set in docs/04-standards/PMS-STD-03-API-and-Integration.md (STD-API-25, 26, D-200).
@@ -122,7 +123,7 @@ AMS records the hours an employee worked, one entry per day, and is the only sou
 ```mermaid
 flowchart TD
   E0(["Employee or Manager: My attendance"]) --> F10["AMS0010 View my attendance<br/>(leave days from LMS0070)"]
-  F10 --> F20["AMS0020 Save draft<br/>(INT-06 check)"]
+  F10 --> F20["AMS0020 Save draft<br/>(date rules only)"]
   F10 --> F30["AMS0030 Submit or resubmit<br/>(INT-06 check)"]
   F20 --> DR["Draft"]
   DR --> F30
@@ -154,7 +155,7 @@ flowchart TD
 | Step | Function id | Actor | From state | Action / decision | To state / handover |
 | --- | --- | --- | --- | --- | --- |
 | 1 | AMS0010 | Employee, Manager (own) | – | View the month: calendar or list, tiles, missing weekdays, leave days | Read only; leave days read from LMS |
-| 2 | AMS0020 | Owner | – or Draft | Save a draft (date rules and the leave check) | Draft |
+| 2 | AMS0020 | Owner | – or Draft | Save a draft (date rules only; the leave check is made at submit, VR-AMS-04) | Draft |
 | 3 | AMS0030 | Owner | –, Draft or Rejected | Submit or resubmit (all rules and the leave check) | Submitted; item for the approver (AMS0130) |
 | 4 | AMS0040 | Owner | Draft or Rejected | Discard after confirmation | Inactive (status kept), date free (D-77) |
 | 5 | AMS0050 | Manager; Admin for the top-level employee | Submitted, decided | Pending and history views; "Salary disputed" marker from SMS (INT-10) | Read only |
@@ -221,7 +222,7 @@ Business statuses and transitions are defined in PMS-BRD-M2-AMS §6.1. Technical
 | Function id | System function | Type (screen / API / backend job) | UX screen | Delivery phase | Design status |
 | --- | --- | --- | --- | --- | --- |
 | AMS0010 | View my attendance – month calendar or list, tiles, missing weekdays, leave days (FR-AMS-001 to 008) | Screen | SCR-AMS-01 | POC | Approved |
-| AMS0020 | Save an attendance draft (FR-AMS-010, 011, 014, 015; INT-06) | Screen | SCR-AMS-02 | POC | Approved |
+| AMS0020 | Save an attendance draft (FR-AMS-010, 011, 014, 015; date rules only, no leave check) | Screen | SCR-AMS-02 | POC | Approved |
 | AMS0030 | Submit or resubmit attendance (FR-AMS-012 to 014, 016; INT-04, INT-06) | Screen | SCR-AMS-02 | POC | Approved |
 | AMS0040 | Discard a Draft or Rejected entry (FR-AMS-017) | Screen | SCR-AMS-01, SCR-AMS-02 | POC | Approved |
 | AMS0050 | View team attendance – pending and history, "Salary disputed" marker (FR-AMS-020, 021, 024, 026, 027; INT-10) | Screen | SCR-AMS-03 | POC | Approved |
@@ -312,7 +313,7 @@ The [View my attendance] function lets users work with the following sections / 
 1. **One month read (D-148).** One API returns everything SCR-AMS-01 needs for one month, so the calendar, list and tiles always agree and the page makes one call. The month is at most 31 days and about 23 entries, so no paging is needed (anchor §6.1 paging applies to open-ended lists).
 2. **Rules computed in the service.** Missing dates, tiles and leave flags are computed in AMS, not in the browser, because AMS0130 applies the same missing-day rule to the dashboard (to-do item "Attendance missing for <n> day(s)", NOT-AMS-01); both use one shared rule in the AMS service.
 3. **Calls per request (OI-P03-03, D-147).** Each call reads the caller's own details from EIMS (API-EIMS-22: date of joining, profile status) and the month's leave from LMS, in parallel, then the month's entries from the ams database; nothing is kept between requests.
-4. **Leave read (D-148).** One INT-06 API in LMS (LMS0070) serves every AMS need: a range of at most 31 days for one Employee Id, returning the dates with submitted or approved leave and their type and status; the save and submit check and the approval re-check call it with one date. It is an internal API with the AMS service token (anchor §6.1); AMS passes only the Employee Id from the caller's token, so a user can never read another employee's leave through AMS.
+4. **Leave read (D-148).** One INT-06 API in LMS (LMS0070) serves every AMS need: a range of at most 31 days for one Employee Id, returning the dates with submitted or approved leave and their type and status; the submit check and the approval re-check call it with one date. It is an internal API with the AMS service token (anchor §6.1); AMS passes only the Employee Id from the caller's token, so a user can never read another employee's leave through AMS.
 5. **Failure handling.** EIMS is needed for the joining month and profile status: if it cannot be read, the page fails with AMS-SYS-002 and Retry. LMS is optional for this view: its failure or timeout (Part01 §8.5) gives `leaveAvailable` = false, not an error.
 6. **Month range.** Months before the joining month or after the current month are refused (AMS-VAL-001); the response returns `firstMonth` and `lastMonth` so the frontend disables Prev and Next at the ends. "Today" is the IST date of the service clock, returned as `today` so the frontend highlights the same day the service used.
 
@@ -488,8 +489,8 @@ The employee opens an entry for a day, or starts a new one, and saves it as a dr
 | BRD business / validation rules | VR-AMS-01, 03, 04, 05, 06, 07; BR-AMS-05; BR-CMN-04, 05, 07, 09, 10, 18, 19 |
 | BRD NFRs | NFR-01, NFR-03, NFR-05, NFR-06 |
 | UX | UJ-AMS-01, UJ-AMS-02; SCR-AMS-02 |
-| Decisions | D-03, D-31, D-77, D-123, D-124, D-138, D-147, D-148, D-149 |
-| Related functions – depends on | AMS0010 (entry point); EIMS0170 (API-EIMS-22, own details); LMS0070 (INT-06 leave on the date); UM0060, ADM0010, ADM0030, ADM0040 |
+| Decisions | D-03, D-31, D-77, D-123, D-124, D-138, D-147, D-148, D-149, D-234 |
+| Related functions – depends on | AMS0010 (entry point, leave banner through LMS0070 at open only); EIMS0170 (API-EIMS-22, own details); UM0060, ADM0010, ADM0030, ADM0040 |
 | Related functions – used by | AMS0030 (submit), AMS0040 (discard); AMS0010 and AMS0130 (needs-action items) |
 
 ##### 3.2.2.4 Navigation & prototype reference
@@ -520,19 +521,19 @@ The [Save an attendance draft] function lets users work with the following secti
 1. Date (required) and, optionally, from and to time; hours shown live (BR-AMS-01).
 2. Saved via [API-AMS-03 : POST /api/ams/v1/attendance-entries (Purpose : create an own entry as Draft, or as Submitted when `submit` is true – AMS0030)] with `submit` = false.
 3. DB entities: [ATTENDANCE], [AUDIT_ENTRY]
-4. Rules (date rules only, FR-AMS-011): VR-AMS-07 date required; VR-AMS-05 profile Approved; VR-AMS-03 not in the future (IST) and not before the date of joining; VR-AMS-01 no other active entry on the date; VR-AMS-04 / BR-CMN-10 no submitted or approved leave on the date (D-149). Times, when given, must be valid times of day in 15-minute steps from 00:00 to 23:45 (VR-AMS-06 format); their order, the minimum and the 12-hour confirmation are checked only on submit.
+4. Rules (date rules only, FR-AMS-011): VR-AMS-07 date required; VR-AMS-05 profile Approved; VR-AMS-03 not in the future (IST) and not before the date of joining; VR-AMS-01 no other active entry on the date. There is no leave check at draft save: VR-AMS-04 / BR-CMN-10 are checked when the entry is submitted (AMS0030, FR-AMS-011, D-149 as amended by D-234). Times, when given, must be valid times of day in 15-minute steps from 00:00 to 23:45 (VR-AMS-06 format); their order, the minimum and the 12-hour confirmation are checked only on submit.
 
 **Save changes to a Draft or Rejected entry**
 
 1. From and to time can be changed; the date is read only once the entry exists (FR-AMS-015, BR-AMS-05) and is not part of the request.
 2. Saved via [API-AMS-04 : PUT /api/ams/v1/attendance-entries/{id} (Purpose : save the times of an own Draft or Rejected entry, status kept)].
 3. DB entities: [ATTENDANCE], [AUDIT_ENTRY]
-4. Rules: status Draft or Rejected (BR-AMS-02, BR-CMN-05); version; time format as above; no submitted or approved leave on the date (D-149) – an entry whose date has since got leave can only be discarded (AMS0040). A Rejected entry stays Rejected with its remarks until it is resubmitted (D-149).
+4. Rules: status Draft or Rejected (BR-AMS-02, BR-CMN-05); version; time format as above; no leave check (VR-AMS-04 / BR-CMN-10 are checked at submit, AMS0030). An entry whose date has since got leave opens with the leave banner and Discard (AMS0010, D-77) and cannot be submitted. A Rejected entry stays Rejected with its remarks until it is resubmitted (D-149).
 
 ###### 3.2.2.5.2 Design notes
 
 1. **Owner from the token.** The create request has no Employee Id; the entry belongs to the token's Employee Id. Get, save, submit and discard find the entry by id and owner together; any other id answers 404 AMS-ACC-001 (anchor §6.3, neutral).
-2. **Remote checks before the transaction.** The service reads the own employee details (API-EIMS-22: profile status, date of joining) and asks LMS for leave on the date (INT-06) before it opens the local transaction, in parallel where both are needed, so no database lock is held during a remote call. If EIMS or LMS cannot answer, the save is refused with AMS-SYS-002 or AMS-SYS-003 and a retry message – the checks are never skipped (Part01 §8.2 row 7). Check-then-act across the two databases is closed at approval (OI-P02-02, D-147).
+2. **Remote check before the transaction.** For a new entry the service reads the own employee details (API-EIMS-22: profile status, date of joining) before it opens the local transaction, so no database lock is held during a remote call. If EIMS cannot answer, the save is refused with AMS-SYS-002 and a retry message. LMS is not called at draft save (FR-AMS-011, D-234): a draft saves while LMS is down; the leave rule is checked at submit (AMS0030, XF-06, Part01 §8.2 row 7) and again at approval (OI-P02-02, D-147).
 3. **One active entry per date.** Checked in the service and backed by a database rule on the active entries of an employee and date (PMS-HLD-Part03-M2-AMS); two creates for the same date at the same moment give one entry and one AMS-VAL-005 carrying the existing entry's id for the "Open it" link (FR-AMS-014).
 4. **Rejected stays Rejected (D-149).** The BRD lifecycle has no Rejected → Draft transition (BRD §6.1); saving a Rejected entry keeps its status, remarks and decision fields until it is resubmitted, as EIMS (D-135).
 5. **Concurrency.** Save, submit and discard lock the entry row, then check status and version (AMS-BUS-001, AMS-CON-001); the update raises the version by 1 (anchor §6.1).
@@ -547,7 +548,6 @@ sequenceDiagram
   participant GW as API gateway
   participant A as AMS service
   participant E as EIMS
-  participant L as LMS
   participant DB as ams database
   U->>FE: Save draft (new entry or changes)
   FE->>GW: POST attendance-entries or PUT attendance-entries/id (CSRF token)
@@ -556,16 +556,13 @@ sequenceDiagram
   alt Field errors
     A-->>FE: 400 with one AMS-VAL code per field
   else Valid
-    par New entry only
+    opt New entry only
       A->>E: API-EIMS-22 own details (user token relayed)
       E-->>A: Profile status, date of joining
-    and Every save
-      A->>L: INT-06 leave on the date (service token)
-      L-->>A: Leave found or none
     end
-    alt EIMS or LMS not available
-      A-->>FE: 503 AMS-SYS-002 or AMS-SYS-003
-    else Profile not approved, date rule or leave on the date
+    alt EIMS not available
+      A-->>FE: 503 AMS-SYS-002
+    else Profile not approved or date rule fails
       A-->>FE: 400 AMS-VAL code
     else Checks pass
       A->>DB: Begin, insert Draft or lock row and check status and version
@@ -586,7 +583,6 @@ Cross-service steps (read only):
 | Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
 | --- | --- | --- | --- | --- |
 | 1 | Sync call, user token relayed (new entry) | AMS → EIMS | API-EIMS-22 (INT-03) | Read only; required |
-| 2 | Sync call, service token | AMS → LMS | INT-06 leave on the date (LMS0070) | Read only; required; local transaction after the check (XF-06); conflicts left by simultaneous submissions refused at approval (D-147) |
 
 **Text version of the diagram**
 
@@ -594,12 +590,11 @@ Cross-service steps (read only):
 | --- | --- | --- | --- |
 | 1 | User → frontend → gateway → AMS | Save draft: POST for a new entry, PUT with the version for an existing one | – |
 | 2 | AMS | Validate date and time format | Errors: 400 per field, nothing saved |
-| 3 | AMS → EIMS (new entry), in parallel with step 4 | Own details (API-EIMS-22) | Profile status, date of joining |
-| 4 | AMS → LMS | Leave on the date (INT-06) | Found or none |
-| 5 | AMS | Dependency, profile, date and leave checks | 503 AMS-SYS-002 / 003, or 400 AMS-VAL code |
-| 6 | AMS → database | Insert the Draft, or lock the row and check status and version | Entry on the date: 400 AMS-VAL-005; changed: 422 AMS-BUS-001 or 409 AMS-CON-001 |
-| 7 | AMS → database | Save times, version, audit; commit | – |
-| 8 | AMS → frontend → user | 201 / 200 with the new version | "Draft saved." |
+| 3 | AMS → EIMS (new entry) | Own details (API-EIMS-22) | Profile status, date of joining |
+| 4 | AMS | Dependency, profile and date checks (no leave check at draft save, D-234) | 503 AMS-SYS-002, or 400 AMS-VAL code |
+| 5 | AMS → database | Insert the Draft, or lock the row and check status and version | Entry on the date: 400 AMS-VAL-005; changed: 422 AMS-BUS-001 or 409 AMS-CON-001 |
+| 6 | AMS → database | Save times, version, audit; commit | – |
+| 7 | AMS → frontend → user | 201 / 200 with the new version | "Draft saved." |
 
 ###### 3.2.2.5.4 Frontend
 
@@ -636,14 +631,13 @@ Only what is not already in the UX summary:
 | VR-AMS-03 (future) | UI, API | AMS-VAL-003 | 400 | "Date cannot be in the future" |
 | VR-AMS-03 (before date of joining) | UI, API | AMS-VAL-004 | 400 | "The date can't be before your date of joining (<date>)." (D-213) |
 | VR-AMS-01 | API, DB | AMS-VAL-005 | 400 | "Attendance for this date already exists – Open it" (existing entry id in `errors[]`) |
-| VR-AMS-04, BR-CMN-10 | API | AMS-VAL-006 | 400 | "You have leave on <date>" |
 | VR-AMS-06 (format) | UI, API | AMS-VAL-008 | 400 | "Use times in 15-minute steps, e.g. 09:00 or 09:15; the minimum is 15 minutes." (D-213) |
 | VR-AMS-05, BR-CMN-09 | UI, API | AMS-VAL-010 | 400 | "Your profile must be approved before you can enter attendance." |
 | BR-AMS-02, BR-AMS-05, BR-CMN-05 – status no longer Draft or Rejected | API | AMS-BUS-001 | 422 | Action not possible in the current status; refresh |
 | FR-CMN-014 | API | AMS-CON-001 | 409 | Refresh message |
 | Not own or not found | API | AMS-ACC-001 | 404 | "You don't have access to this page." |
 | BRD §4.2 – Admin | Gateway, API | AMS-ACC-002 | 403 | "You don't have access to this page." |
-| – EIMS / LMS unavailable | API | AMS-SYS-002 / AMS-SYS-003 | 503 | "Attendance could not be saved. Please try again." with the reference |
+| – EIMS unavailable (new entry) | API | AMS-SYS-002 | 503 | "Attendance could not be saved. Please try again." with the reference |
 | – | API | AMS-SYS-001 | 500 | As above |
 
 ###### 3.2.2.5.8 Security & data privacy
@@ -657,7 +651,7 @@ Only what is not already in the UX summary:
 | Logging rule | Ids, dates, statuses and field names of validation results; never remarks |
 | Threat review – TB-1 browser → gateway | T: forged save – CSRF token (ADR-004). S: session theft – HttpOnly cookie, idle timeout |
 | Threat review – TB-2 gateway → AMS | E: saving another employee's entry – owner from the token, neutral 404 for any other id. T: lost update – version check under the row lock |
-| Threat review – TB-3 AMS → EIMS, LMS | S: AMS impersonated – relayed user token to EIMS, service token to LMS, network policies (Part01 §9.9). I: only the token's Employee Id and the date are sent to LMS |
+| Threat review – TB-3 AMS → EIMS | S: AMS impersonated – relayed user token to EIMS, network policies (Part01 §9.9). I: only the token's Employee Id is sent; draft save makes no call to LMS |
 | Threat review – TB-5 AMS → database | R: audit entries in the same transaction (Part03 anchor §2.5). T: a duplicate active entry – database rule on employee and date |
 
 ###### 3.2.2.5.9 Notifications, audit & activity log
@@ -665,7 +659,7 @@ Only what is not already in the UX summary:
 | Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
 | --- | --- | --- | --- |
 | Entry opened | None | `process` API-AMS-02; steps `loaded`, `leave-read` or `leave-unavailable` | None – read only |
-| Draft created or saved | None (C-05) | `process` API-AMS-03 or API-AMS-04; steps `validated`, `employee-read` (new entry), `leave-checked`, `version-checked` (existing entry), `saved` | ATTENDANCE `created` with initial values, or one entry per changed time; changed_by Employee Id |
+| Draft created or saved | None (C-05) | `process` API-AMS-03 or API-AMS-04; steps `validated`, `employee-read` (new entry), `version-checked` (existing entry), `saved` | ATTENDANCE `created` with initial values, or one entry per changed time; changed_by Employee Id |
 
 ###### 3.2.2.5.10 Scenarios
 
@@ -676,14 +670,14 @@ Only what is not already in the UX summary:
 | AMS0020-S03 | Before the date of joining | Negative | VR-AMS-03 | Joined 15-Oct | 12-Oct → 400 AMS-VAL-004 | API |
 | AMS0020-S04 | Second entry on a date | Negative | VR-AMS-01, FR-AMS-014 | Active entry on 12-Nov | 400 AMS-VAL-005 with the existing id; link opens it | API, E2E |
 | AMS0020-S05 | Date after a discarded entry | Positive | D-77 | Discarded entry on 12-Nov | New draft on 12-Nov accepted | API |
-| AMS0020-S06 | Leave on the date | Negative | VR-AMS-04, BR-CMN-10 | Approved leave on 12-Nov | 400 AMS-VAL-006 "You have leave on 12-Nov-2026" | API |
-| AMS0020-S07 | Save a Draft whose date now has leave | Negative | D-77, D-149 | Draft on 12-Nov, leave approved afterwards | PUT refused AMS-VAL-006; open shows `leaveOnDay`; only Discard offered | API, E2E |
+| AMS0020-S06 | Leave on the date | Positive | FR-AMS-011; VR-AMS-04 at submit | Approved leave on 12-Nov | 201 Draft saved (date rules only); AMS0030 refuses the submit with AMS-VAL-006 "You have leave on 12-Nov-2026" (AMS0030-S07) | API |
+| AMS0020-S07 | Save a Draft whose date now has leave | Positive | FR-AMS-011, D-77, D-234 | Draft on 12-Nov, leave approved afterwards | 200 saved; open shows `leaveOnDay` and Discard; the submit is refused (AMS0030) | API, E2E |
 | AMS0020-S08 | Save a Rejected entry | Positive | D-149 | Rejected with remarks | 200; status stays Rejected, remarks kept; version + 1 | API |
 | AMS0020-S09 | Save a Submitted entry | Negative | BR-AMS-02 | Submitted | 422 AMS-BUS-001 | API |
 | AMS0020-S10 | Stale version | Concurrency | FR-CMN-014 | Saved in another tab | 409 AMS-CON-001 | API |
 | AMS0020-S11 | Two creates for one date at once | Concurrency | VR-AMS-01 | Two tabs | One 201, one 400 AMS-VAL-005 (database rule) | API |
 | AMS0020-S12 | Another employee's entry id | Negative | FR-UM-015 | Entry of EMP0002 | 404 AMS-ACC-001; refused entry in the activity log | API |
-| AMS0020-S13 | LMS unavailable | Failure | Part01 §8.2 row 7 | LMS down | 503 AMS-SYS-003; nothing saved | API |
+| AMS0020-S13 | LMS unavailable | Positive | FR-AMS-011, D-234 | LMS down | 200 or 201 Draft saved; LMS not called | API |
 | AMS0020-S14 | Profile not approved | Negative | VR-AMS-05 | Profile Submitted | 400 AMS-VAL-010 | API |
 
 ##### 3.2.2.6 Notes, issues & assumptions
@@ -2362,12 +2356,12 @@ Read only; idempotent and safe; reads may be retried (Part01 §8.5).
 
 ##### 3.2.12.1 Purpose, trigger and conditions
 
-An internal API tells EIMS whether an employee has attendance before a proposed new date of joining, so the Admin's change is refused while such entries exist (FR-EIMS-015, INT-09, XF-07). A second internal API tells EIMS which entries of a list of employees are waiting for a decision, so that a manager is not deactivated while an inactive report's attendance has no approver (FR-EIMS-018, INT-11, D-213).
+An internal API tells EIMS whether an employee has attendance before a proposed new date of joining, so the Admin's change is refused while such entries exist (FR-EIMS-015, INT-09, XF-07). A second internal API tells EIMS which entries of a list of employees are waiting for a decision, so that a manager is not deactivated, or changed to the Employee role, while an inactive report's attendance has no approver (FR-EIMS-018, FR-AMS-034, INT-11, D-213, D-223).
 
 | Item | Detail |
 | --- | --- |
 | Delivery phase | POC |
-| Trigger | EIMS0040 when the Admin changes the date of joining, in parallel with LMS0080; EIMS0050 when the Admin deactivates a manager who has inactive reports, in parallel with LMS0080 and SMS0110 (INT-11) |
+| Trigger | EIMS0040 when the Admin changes the date of joining, in parallel with LMS0080; EIMS0050 when the Admin deactivates a manager who has inactive reports, and EIMS0040 when the Admin changes a manager's role to Employee and the manager has inactive reports, in parallel with LMS0080 and SMS0110 (INT-11) |
 | Pre-conditions | Called with the EIMS service token |
 | Post-conditions | None – read only |
 
@@ -2424,7 +2418,7 @@ The [Check attendance before a new date of joining] function covers two activiti
 1. **Any active entry (D-154).** INT-09 allows the change only when no attendance lies before the new date; keeping Drafts and Rejected entries in scope means no entry is left before the joining date.
 2. **Check-then-act.** An entry saved before the new date at the same moment as the change is refused at approval (AMS0060 re-check, D-147) and at submit (VR-AMS-03 against the current details, D-149).
 
-3. **Waiting entries (D-213).** EIMS0050 refuses to deactivate a manager while an inactive report has a Submitted entry, because after the deactivation nobody could decide it (OI-P02M1-03 closed). An inactive employee cannot submit, so the set can only shrink between the check and the commit.
+3. **Waiting entries (D-213).** EIMS0050 refuses to deactivate a manager, and EIMS0040 refuses to change the role to Employee (D-223), while an inactive report has a Submitted entry, because after the deactivation nobody could decide it (OI-P02M1-03 closed). An inactive employee cannot submit, so the set can only shrink between the check and the commit.
 
 ###### 3.2.12.5.3 Sequence & orchestration
 
@@ -2456,7 +2450,7 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-  participant E as EIMS (EIMS0050)
+  participant E as EIMS (EIMS0050, EIMS0040)
   participant A as AMS service
   participant DB as ams database
   E->>A: GET internal/waiting-decisions?employeeIds (EIMS service token, X-Flow-Ref)
@@ -2468,7 +2462,7 @@ sequenceDiagram
 
 | Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
 | --- | --- | --- | --- | --- |
-| 1 | Sync call, service token | EIMS → AMS | API-AMS-16 (INT-11) | Read only; EIMS refuses the deactivation when the call fails (EIMS-SYS-003) |
+| 1 | Sync call, service token | EIMS → AMS | API-AMS-16 (INT-11) | Read only; EIMS refuses the deactivation or role change when the call fails (EIMS-SYS-003) |
 
 **Text version of the diagram**
 
@@ -2829,7 +2823,7 @@ Problem details per anchor §6.3; every VAL and BUS code names the BRD rule it e
 | AMS-ACC-002 | 403 | Route not allowed for the role, or internal API called by another client | "You don't have access to this page." / not allowed |
 | AMS-SYS-001 | 500 | Unexpected error | Generic message with "Reference: <flow reference>" |
 | AMS-SYS-002 | 503 | EIMS unavailable | As above, with Retry |
-| AMS-SYS-003 | 503 / item | LMS unavailable – leave check not possible, never skipped | "Attendance could not be saved. Please try again." (save) / "Leave data unavailable – your entry was not submitted. Try again later." (submit, FR-AMS-036, D-225) / "Couldn't check leave – please try again." with the reference |
+| AMS-SYS-003 | 503 / item | LMS unavailable – leave check not possible at submit or approval, never skipped (a draft save makes no leave check) | "Leave data unavailable – your entry was not submitted. Try again later." (submit, FR-AMS-036, D-225) / "Couldn't check leave – please try again." with the reference |
 | AMS-SYS-004 | 503 | SMS unavailable – salary status not checked, reopen refused (XF-03) | Retry message with the reference |
 
 ## 5. Appendix

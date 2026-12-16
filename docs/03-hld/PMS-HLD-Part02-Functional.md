@@ -1,6 +1,6 @@
 # PMS – HLD Part02: Functional Design (Anchor)
 
-Document ID: PMS-HLD-Part02-Functional-v1.3
+Document ID: PMS-HLD-Part02-Functional-v1.4
 Scope: functional design anchor – module index, function index, cross-module flows, common design conventions and roll-up inventories; per-function designs are in the module documents
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -33,6 +33,7 @@ Date: December 2026
 | 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
 | 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: §3 SMS row Admin scope (BR-SMS-14); XF-03, XF-04, idempotent consumers and JOB-CMN-01: an Accepted salary record is never voided (BR-SMS-11); XF-04 Admin restart after two failed runs; XF-07 counts only Submitted and Approved leave (BR-LMS-11) |
 | 1.3 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-231); later changes only through change requests |
+| 1.4 | 0.1 | 16-Dec-2026 | Rajesh Verma | Change request (D-234), draft – the pre-build fixes of QR-015 (D-232, D-233): §6.5 dashboard rules for SH0020 – empty "Things to do" text and hidden approval card, XF-05 post-conditions (QF-007); §4 AMS0020, XF-06 and §9 BR-CMN-10 – draft save checks date rules only, leave check at submit (QF-015); §6.3 SMS-VAL range to 006 (QF-039); XF-03 reopen only while the owner is active (QF-056); XF-05 earnings count only Manager Approved and Accepted (QF-059) |
 
 ### 1.2 Review and approval
 
@@ -169,7 +170,7 @@ One function is one user action on a screen or one system process (D-122); ids `
 | EIMS0190 | Provide the current hourly wage rate (INT-05) | EIMS | API | – | POC | Approved | PMS-HLD-Part02-M1-EIMS §3.2.19 |
 | EIMS0200 | Supply EIMS dashboard tiles, to-do items and inbox items (INT-07) | EIMS | API | SCR-SH-03, SCR-SH-04 | POC | Approved | PMS-HLD-Part02-M1-EIMS §3.2.20 |
 | AMS0010 | View my attendance – month calendar or list, tiles, missing weekdays, leave days (FR-AMS-001 to 008) | AMS | Screen | SCR-AMS-01 | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.1 |
-| AMS0020 | Save an attendance draft (FR-AMS-010, 011, 014, 015; INT-06) | AMS | Screen | SCR-AMS-02 | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.2 |
+| AMS0020 | Save an attendance draft (FR-AMS-010, 011, 014, 015; date rules only, no leave check) | AMS | Screen | SCR-AMS-02 | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.2 |
 | AMS0030 | Submit or resubmit attendance (FR-AMS-012 to 014, 016; INT-04, INT-06) | AMS | Screen | SCR-AMS-02 | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.3 |
 | AMS0040 | Discard a Draft or Rejected entry (FR-AMS-017) | AMS | Screen | SCR-AMS-01, SCR-AMS-02 | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.4 |
 | AMS0050 | View team attendance – pending and history, "Salary disputed" marker (FR-AMS-020, 021, 024, 026, 027; INT-10) | AMS | Screen | SCR-AMS-03 | POC | Approved | PMS-HLD-Part02-M2-AMS §3.2.5 |
@@ -343,10 +344,10 @@ sequenceDiagram
 | Item | Detail |
 | --- | --- |
 | Business purpose | A disputed wage ends either confirmed (Keep as is) or corrected through the attendance, with no voided amount counted anywhere |
-| Trigger | Employee disputes a Manager Approved salary record; the approver chooses Keep as is or Reopen attendance (SCR-SMS-02, approvals inbox, or team attendance history) |
+| Trigger | Employee disputes a Manager Approved salary record; the approver chooses Keep as is or Reopen attendance (SCR-SMS-02, approvals inbox, or team attendance history); Reopen is possible only while the attendance owner is active – for an inactive owner the dispute is closed with Keep as is (BR-CMN-15, D-213) |
 | Modules involved | SMS, AMS, shell |
 | Requirement refs | FR-SMS-009, 010, 025, 026, 042, 046; FR-AMS-024, 025, 031; FR-CMN-012; BR-CMN-03, 15, 16; INT-02, INT-10; UJ-SMS-02, UJ-SMS-03, UJ-AMS-04, UJ-SYS-03; D-33 |
-| Pre-conditions / post-conditions | Pre: salary record Manager Approved. Post: Keep as is – record Manager Approved again with the explanation; Reopen – attendance Rejected (back to the employee), salary record Voided with the reopen remarks and date; a new salary record follows when the attendance is approved again (XF-02) |
+| Pre-conditions / post-conditions | Pre: salary record Manager Approved; for Reopen, the attendance owner is active. Post: Keep as is – record Manager Approved again with the explanation; Reopen – attendance Rejected (back to the employee), salary record Voided with the reopen remarks and date; a new salary record follows when the attendance is approved again (XF-02) |
 
 ```mermaid
 sequenceDiagram
@@ -371,6 +372,7 @@ sequenceDiagram
   else Reopen attendance
     M->>GW: Reopen (remarks, attendance version)
     GW->>A: Reopen
+    A->>A: Owner active? Inactive: AMS-BUS-005, nothing changes (BR-CMN-15)
     A->>S: Salary status (INT-10)
     S-->>A: Disputed
     A->>A: Rejected, version + 1, audit, outbox row (one transaction)
@@ -387,7 +389,7 @@ sequenceDiagram
 | 1 | SMS | SMS0030 | Sync API through the gateway | Dispute – API-SMS-03 (PMS-HLD-Part02-M4-SMS §3.2.3) | Local transaction, version check |
 | 2 | AMS, SMS | AMS0050, SMS0110 | Sync API (INT-10), user token relayed | Salary status – API-SMS-07 (PMS-HLD-Part02-M4-SMS §3.2.11) | Read only; status unknown shown with Retry, Reopen not offered |
 | 3a | SMS | SMS0060 | Sync API through the gateway | Keep as is – API-SMS-06 (PMS-HLD-Part02-M4-SMS §3.2.6) | Local transaction, version check |
-| 3b | AMS | AMS0080 (from SMS0070 or AMS0050) | Sync API through the gateway | Reopen – API-AMS-10 (PMS-HLD-Part02-M2-AMS §3.2.8) | Version check on the attendance |
+| 3b | AMS | AMS0080 (from SMS0070 or AMS0050) | Sync API through the gateway | Reopen – API-AMS-10 (PMS-HLD-Part02-M2-AMS §3.2.8) | Version check on the attendance; refused with AMS-BUS-005 when the owner is inactive (BR-CMN-15, D-213) |
 | 4 | SMS | SMS0110 | Sync API (INT-10), user token relayed | Salary status | Reopen refused unless the record is Disputed (server-side, D-122) |
 | 5 | AMS | AMS0080 | Internal | – | Local transaction: status, version, audit, outbox row |
 | 6 | AMS | AMS0090 | Event publish | attendance-reopened (INT-02, §7.2) | Transactional outbox |
@@ -448,7 +450,7 @@ sequenceDiagram
 | Trigger | User opens Home (SCR-SH-03) or Approvals (SCR-SH-04); the menu's pending count on every page (SCR-SH-00) |
 | Modules involved | Shell, EIMS, AMS, LMS, SMS |
 | Requirement refs | FR-CMN-001 to 016; BR-CMN-08, 12, 16; INT-07, INT-03, INT-04, INT-06; BRD §5.3; UJ-SH-03, UJ-SH-04; NFR-02; D-58 |
-| Pre-conditions / post-conditions | Pre: signed in. Post: each card shows its module's data or "Couldn't load" with Retry; inbox decisions are applied by the owning module |
+| Pre-conditions / post-conditions | Pre: signed in. Post: each card shows its module's data or "Couldn't load" with Retry; the empty "Things to do" text and the hidden approval card follow the rules of §6.5 (FR-CMN-003, FR-CMN-006); inbox decisions are applied by the owning module |
 
 ```mermaid
 sequenceDiagram
@@ -489,7 +491,7 @@ sequenceDiagram
 | 2 | EIMS | EIMS0200 | Sync API (INT-07), user session | EIMS card – API-EIMS-27, API-EIMS-28 (PMS-HLD-Part02-M1-EIMS §3.2.20) | Read only, role and scope applied in the query |
 | 3 | AMS | AMS0130 | Sync API (INT-07); calls EIMS0170, EIMS0180 and LMS0070 | AMS card – API-AMS-14, API-AMS-15 (PMS-HLD-Part02-M2-AMS §3.2.13) | Read only |
 | 4 | LMS | LMS0090 | Sync API (INT-07); calls EIMS0170, EIMS0180 | LMS card – API-LMS-11, API-LMS-12 (PMS-HLD-Part02-M3-LMS §3.2.9) | Read only |
-| 5 | SMS | SMS0120 | Sync API (INT-07); calls EIMS0170, EIMS0180 | SMS card – API-SMS-08, API-SMS-09 (PMS-HLD-Part02-M4-SMS §3.2.12) | Read only; Voided excluded from totals (BR-CMN-16) |
+| 5 | SMS | SMS0120 | Sync API (INT-07); calls EIMS0170, EIMS0180 | SMS card – API-SMS-08, API-SMS-09 (PMS-HLD-Part02-M4-SMS §3.2.12) | Read only; earnings count only Manager Approved and Accepted records, Voided excluded from every total (BR-CMN-16, D-225) |
 | 6 | Shell → module | SH0040 → EIMS0150 / 0160, AMS0060 / 0070, LMS0050 / 0060, SMS0050 / 0060, SMS0070 → AMS0080 | Sync API through the gateway, one request per module | Module approve / reject / keep / reopen APIs | Per item: local transaction and version check in the owning module |
 
 **Failure handling & compensation:** A module that is unavailable fails only its own card with Retry and the flow reference (FR-CMN-008); the menu count leaves that module out until it answers. In a bulk decision each item succeeds or fails on its own; failed items stay selected with their own error (FR-CMN-014). No cross-module transaction is needed.
@@ -501,7 +503,7 @@ sequenceDiagram
 | Item | Detail |
 | --- | --- |
 | Business purpose | No date carries both attendance and leave (BR-CMN-10) |
-| Trigger | Employee saves or submits attendance (SCR-AMS-02); employee submits a leave request (SCR-LMS-02) |
+| Trigger | Employee submits attendance (SCR-AMS-02) – a draft save checks date rules only, FR-AMS-011, D-234; employee submits a leave request (SCR-LMS-02) |
 | Modules involved | AMS, LMS |
 | Requirement refs | BR-CMN-10; FR-AMS-007, 011, 012, 014; FR-LMS-012 to 014; INT-06; D-77 |
 | Pre-conditions / post-conditions | Pre: profile approved (BR-CMN-09). Post: the record is saved or submitted only if the other module confirms no conflicting record |
@@ -511,10 +513,10 @@ sequenceDiagram
   actor U as Employee
   participant A as AMS
   participant L as LMS
-  U->>A: Save or submit attendance for a date
+  U->>A: Submit attendance for a date
   A->>L: Submitted or approved leave on the date? (INT-06)
   L-->>A: Yes / no
-  A-->>U: Saved / submitted, or "You have leave on <date>"
+  A-->>U: Submitted, or "You have leave on <date>"
   U->>L: Submit leave for a date range
   L->>A: Submitted or approved attendance on the dates? (INT-06)
   A-->>L: Dates found / none
@@ -525,12 +527,12 @@ sequenceDiagram
 
 | Step | Module | Function id | Interaction (sync API / event / job) | API / event | Consistency (local tx / outbox / saga / compensation) |
 | --- | --- | --- | --- | --- | --- |
-| 1 | AMS | AMS0020, AMS0030 | Sync API through the gateway | Save / submit attendance – API-AMS-03 to API-AMS-05 (PMS-HLD-Part02-M2-AMS §3.2.2, §3.2.3) | Local transaction after the check |
+| 1 | AMS | AMS0030 | Sync API through the gateway | Submit attendance – API-AMS-03 with `submit` = true, API-AMS-05 (PMS-HLD-Part02-M2-AMS §3.2.3) | Local transaction after the check |
 | 2 | LMS | LMS0070 | Sync API (INT-06), service token (Part01 §9.9) | Leave on date – API-LMS-09 (PMS-HLD-Part02-M3-LMS §3.2.7) | Read only |
 | 3 | LMS | LMS0020 | Sync API through the gateway | Submit leave – API-LMS-03, API-LMS-04 (PMS-HLD-Part02-M3-LMS §3.2.2) | Local transaction after the check |
 | 4 | AMS | AMS0110 | Sync API (INT-06), service token | Attendance on dates – API-AMS-12 (PMS-HLD-Part02-M2-AMS §3.2.11) | Read only |
 
-**Failure handling & compensation:** If the check cannot be made, the save or submit is refused with a retry message and the flow reference; the check is never skipped (Part01 §8.2 row 7). Two submissions for the same employee and date reaching AMS and LMS at the same moment can each pass the other's check; the conflict is refused when either record is approved, because the approval re-checks the other module (AMS0060 through LMS0070, LMS0050 through AMS0110) – OI-P02-02 settled (PMS-HLD-Part02-M2-AMS, D-147).
+**Failure handling & compensation:** If the check cannot be made, the submit is refused with a retry message and the flow reference; the check is never skipped (Part01 §8.2 row 7). A draft save makes no leave check, so it works while LMS is down (FR-AMS-011, D-234). Two submissions for the same employee and date reaching AMS and LMS at the same moment can each pass the other's check; the conflict is refused when either record is approved, because the approval re-checks the other module (AMS0060 through LMS0070, LMS0050 through AMS0110) – OI-P02-02 settled (PMS-HLD-Part02-M2-AMS, D-147).
 
 **Reconciliation:** None in the POC; the re-check at approval closes the gap (D-147).
 
@@ -760,7 +762,7 @@ Every error response uses problem details (RFC 9457) with three PMS fields:
 | EIMS | EIMS-VAL-001 to 015, EIMS-BUS-001 to 008, EIMS-CON-001, EIMS-ACC-001, 002, EIMS-SYS-001 to 003 | PMS-HLD-Part02-M1-EIMS §4.5 |
 | AMS | AMS-VAL-001 to 014, AMS-BUS-001 to 005, AMS-CON-001, AMS-ACC-001, 002, AMS-SYS-001 to 004 | PMS-HLD-Part02-M2-AMS §4.5 |
 | LMS | LMS-VAL-001 to 011, LMS-BUS-001 to 004, LMS-CON-001, LMS-ACC-001, 002, LMS-SYS-001 to 003 | PMS-HLD-Part02-M3-LMS §4.5 |
-| SMS | SMS-VAL-001 to 005, SMS-BUS-001, 002, SMS-CON-001, SMS-ACC-001, 002, SMS-SYS-001, 002 | PMS-HLD-Part02-M4-SMS §4.5 |
+| SMS | SMS-VAL-001 to 006, SMS-BUS-001, 002, SMS-CON-001, SMS-ACC-001, 002, SMS-SYS-001, 002 | PMS-HLD-Part02-M4-SMS §4.5 |
 | API gateway | GW-ACC-001 (401 no or ended session), GW-ACC-002 (403 CSRF token), GW-ACC-003 (429 rate limit), GW-VAL-001 (413 payload over 1 MB), GW-SYS-001 (503 service or identity provider unavailable), GW-SYS-002 (504 timeout); SUP has no UM-, AUTH- or ADM- codes – UM failures surface as EIMS-SYS-002, AUTH messages are identity-provider page texts (D-191) | PMS-HLD-Part02-M5-SUP §5.6 |
 | Shell | SH-… (client-side errors, e.g. a card that cannot load) | This anchor §6.5 |
 
@@ -816,6 +818,7 @@ Rules:
 | State handling | The module API is the source of truth; each page loads its own data and keeps no copy across pages; after a command the affected records are reloaded; bulk results are shown per item and failed items stay selected (FR-CMN-014) |
 | Errors and session | The shared API client sends the CSRF token, reads `X-Flow-Ref`, and maps responses: 401 → sign-in page with "Your session has expired. Please sign in again." (FR-CMN-016); 403 and 404 with an ACC code → no-access page; 400 / 422 → field or form messages; 409 → refresh message; 5xx → error panel with Retry and the reference |
 | Screen states | Empty, loading, validation error, system error, no access as in each UX summary §7; a dashboard card fails on its own (FR-CMN-008) |
+| Dashboard rules (SH0020, SCR-SH-03) | The shell builds the "Things to do" list from the to-do items that the module cards return (INT-07, one list, each item opening the screen where the user can act, FR-CMN-003). When every module card has answered and none returned a to-do item, the list shows "You're all caught up." (FR-CMN-003); a card that failed shows its own "Couldn't load" with Retry instead, and the empty text is not shown while any card is unanswered, because its items are unknown (FR-CMN-008). For a Manager the "Waiting for your approval" card shows the counts per module and a link to the approvals inbox; the shell hides the card when the sum of the counts that answered is 0 and no card failed (FR-CMN-006); the Employee view never shows it |
 | Formats on screen | Dates and times in IST, amounts with ₹ and 2 decimals, hours with 2 decimals, labels and messages exactly as in the BRD and UX summaries; English only |
 | Accessibility and browsers | WCAG 2.1 AA, contrast at least 4.5:1, keyboard operable, landmarks as SCR-SH-00 §8; latest Chrome and Edge on desktop (NFR-04) |
 
@@ -1152,7 +1155,7 @@ Every functional requirement of the approved BRD set (186 FR ids in BRD v1.6, D-
 | BR-CMN-07 | ADM0010 | This anchor §6.4; PMS-HLD-Part03 anchor §2.4, §2.5; PMS-HLD-Part02-M5-SUP §3.1.1 | Designed |
 | BR-CMN-08 | EIMS0180, UM0060; XF-02 | This anchor §5.2; PMS-HLD-Part02-M1-EIMS §3.2.18; PMS-HLD-Part02-M5-SUP §4.1.6 | Designed |
 | BR-CMN-09 | AMS0030, LMS0020, EIMS0170 | PMS-HLD-Part02-M2-AMS §3.2.3; PMS-HLD-Part02-M3-LMS §3.2.2; PMS-HLD-Part02-M1-EIMS §3.2.17 | Designed |
-| BR-CMN-10 | AMS0020, AMS0030, AMS0110, LMS0020, LMS0070; XF-06 | This anchor §5.6; PMS-HLD-Part02-M2-AMS §3.2.2, §3.2.3, §3.2.11 (OI-P02-02 settled, D-147); PMS-HLD-Part02-M3-LMS §3.2.2, §3.2.7 | Designed |
+| BR-CMN-10 | AMS0030, AMS0110, LMS0020, LMS0070; XF-06 | This anchor §5.6; PMS-HLD-Part02-M2-AMS §3.2.3, §3.2.11 (OI-P02-02 settled, D-147); PMS-HLD-Part02-M3-LMS §3.2.2, §3.2.7 | Designed |
 | BR-CMN-11 | EIMS0110 to EIMS0150, EIMS0170 | PMS-HLD-Part02-M1-EIMS §3.2.11, §3.2.12, §3.2.13, §3.2.14, §3.2.15, §3.2.17 | Designed |
 | BR-CMN-12 | SH0040, EIMS0150, AMS0060, LMS0050, SMS0050 | This anchor §6.1 (bulk actions); PMS-HLD-Part02-M1-EIMS §3.2.15; PMS-HLD-Part02-M2-AMS §3.2.6; PMS-HLD-Part02-M3-LMS §3.2.5; PMS-HLD-Part02-M4-SMS §3.2.5 | Designed |
 | BR-CMN-13 | EIMS0040, EIMS0190, SMS0080; XF-02 | This anchor §5.2; PMS-HLD-Part02-M1-EIMS §3.2.4, §3.2.19; PMS-HLD-Part02-M4-SMS §3.2.8 | Designed |

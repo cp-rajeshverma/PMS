@@ -1,6 +1,6 @@
 # PMS – HLD Part03-M5: Supporting Modules (SUP) Data Model
 
-Document ID: PMS-HLD-Part03-M5-SUP-Datamodel-v1.3
+Document ID: PMS-HLD-Part03-M5-SUP-Datamodel-v1.4
 Module: Supporting modules – User & access, Notification, Audit & activity log, Reference & master data, Document, Integration & messaging (need basis)
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -24,6 +24,7 @@ Date: December 2026
 | 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
 | 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Re-baselined with the HLD set for v1.3 (D-229): BRD reference updated to v1.6; no design change |
 | 1.3 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-231); later changes only through change requests |
+| 1.4 | 0.1 | 16-Dec-2026 | Rajesh Verma | Change request (D-234), draft – the pre-build fixes of QR-015 (D-232, D-233): §4.1 failed-attempt count and lock cleared on reset, disable and take-over (QF-018) |
 
 ### 1.2 Review and approval
 
@@ -93,7 +94,7 @@ Reading rules:
 | Role (one of EMPLOYEE, MANAGER, ADMIN) | On the account; issued as the token role claim | Identity provider (authority) | EIMS through INT-08 (UM0010, UM0050) | Internal | EIMS keeps a copy on EMPLOYEE for the directory and rules, never for access (D-131, D-141, D-189) |
 | Credential (own or temporary password) | On the account | Identity provider | User (AUTH0020, AUTH0030); EIMS (UM0010, UM0030 – temporary) | Secret – hashed only, never readable (ADR-003, NFR-SUP-01) | Temporary flag = change required at next sign-in; no expiry (FR-AUTH-013) |
 | Enabled state | On the account | Identity provider | EIMS (UM0010 take-over, UM0040) | Internal | Disabled = inactive employee (BR-CMN-06) |
-| Failed-attempt count and lock | On the account | Identity provider | Sign-in (AUTH0010); EIMS clears it (UM0030) | Internal | 5 failures → 15 minutes (BR-AUTH-01) |
+| Failed-attempt count and lock | On the account | Identity provider | Sign-in (AUTH0010) counts and locks; EIMS clears the count and the lock on a password reset (UM0030), before disabling the account on deactivation (UM0040) and when it takes over an existing account at onboarding (UM0010), so an enabled account always starts at 0 (BR-AUTH-05, D-132, D-187) | Internal | 5 failures → 15 minutes (BR-AUTH-01); attempts on a Disabled account are not counted (BR-AUTH-05) |
 | Identity-provider sessions | Session id (`sid` in tokens) | Identity provider | Sign-in, log out, limits, admin "end all sessions" | Secret (session secrets) | 30 minutes idle, 10 hours absolute (D-111) |
 | Security events (user and admin) | User name, session id, time | Identity provider | Recorded automatically (AUTH0060) | Internal – no passwords, admin events without request bodies | 90 days, also forwarded to the log store (D-190) |
 | Realm settings, clients, policies | – | Realm configuration as code (Part01 §9.2) | Pipeline at installation and release | Client secrets in the secret store | Deployment settings (PMS-HLD-Part02-M5-SUP §5.5) |

@@ -1,6 +1,6 @@
 # PMS – HLD Part02-M3: Leave Management System (LMS) Functional Design
 
-Document ID: PMS-HLD-Part02-M3-LMS-Functional-v1.3
+Document ID: PMS-HLD-Part02-M3-LMS-Functional-v1.4
 Module: Leave Management System (LMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -30,6 +30,7 @@ Date: December 2026
 | 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
 | 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: LMS0080 design note 1, sequence and text version – only Submitted and Approved requests count (BR-LMS-11, D-225) |
 | 1.3 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-231); later changes only through change requests |
+| 1.4 | 0.1 | 16-Dec-2026 | Rajesh Verma | Change request (D-234), draft – the pre-build fixes of QR-015 (D-232, D-233): LMS0020 one message for AMS unavailable at submit, the form keeps the entered values, scenario S09, frontend note 5 (QF-016); LMS0070 called on submit only (QF-015); LMS0080 trigger and note for the role change Manager → Employee (QF-001) |
 
 ### 1.2 Review and approval
 
@@ -489,7 +490,7 @@ The [Submit or resubmit a leave request] function lets users work with the follo
 ###### 3.2.2.5.2 Design notes
 
 1. **Create and submit action (D-164).** No draft (D-32): a new request is created Submitted in one transaction (API-LMS-03, 201), a Rejected one is resubmitted with the whole form through the action sub-resource (API-LMS-04), as AMS (D-149) and the anchor resource naming (§6.1). Cancel is LMS0030.
-2. **Remote reads before the transaction, in parallel.** Own employee details (API-EIMS-22: profile status, date of joining), the own approver for the success message (API-EIMS-24) and the attendance dates (API-AMS-12, LMS service token) for the request's range – split into consecutive windows of at most 366 days, called in parallel, when the range is longer (D-162). Any read failing refuses the submit: EIMS with 503 LMS-SYS-002, AMS with 503 LMS-SYS-003 and "Leave request could not be submitted. Please try again." (FR-LMS-014); the check is never skipped (XF-06, Part01 §8.2 row 7).
+2. **Remote reads before the transaction, in parallel.** Own employee details (API-EIMS-22: profile status, date of joining), the own approver for the success message (API-EIMS-24) and the attendance dates (API-AMS-12, LMS service token) for the request's range – split into consecutive windows of at most 366 days, called in parallel, when the range is longer (D-162). Any read failing refuses the submit: EIMS with 503 LMS-SYS-002 and "Leave request could not be submitted. Please try again." (FR-LMS-014), AMS with 503 LMS-SYS-003 and the single message of FR-LMS-031, "Attendance data unavailable – your request was not submitted. Try again later."; nothing is saved and the form keeps the entered values; the check is never skipped (XF-06, Part01 §8.2 row 7).
 3. **Attendance conflicts (D-164).** Every date returned by AMS is a conflict (AMS returns only active Submitted or Approved entries, D-77): the error is given at the date fields with the first date in the message "You already have attendance on <date>" (FR-LMS-014) and every conflicting date listed in `errors[]`.
 4. **Overlap with own leave, also when two submissions arrive at once (D-164).** The service checks VR-LMS-03 inside the transaction against the employee's active Submitted and Approved requests, excluding the request itself. As a backstop, PMS-HLD-Part03-M3-LMS adds a database rule that no two active Submitted or Approved requests of one employee have overlapping date ranges; a refusal by that rule – the second of two simultaneous submissions – is returned as the same overlap error (LMS-VAL-006). No lock table.
 5. **Waiting request without approver (D-123 (5)).** The approver is only shown, never stored on a waiting request; it is resolved from the current Manager Id whenever the request is listed or decided (XF-08).
@@ -564,6 +565,7 @@ Only what is not already in the UX summary:
 2. The to date defaults to the from date; the client checks VR-LMS-01 and VR-LMS-07 before sending, the service checks again.
 3. Field errors from `errors[]` are shown at the date fields; for an attendance conflict the message names the first date and the field hint lists the others.
 4. Submit is disabled while the request runs (FR-LMS-014); after success the app returns to SCR-LMS-01, which reloads and shows the message as a toast. Cancel on the form calls no API (FR-LMS-016).
+5. When the submit is refused with 503 (LMS-SYS-002 or LMS-SYS-003) the form stays open with the entered values kept, so the employee can submit again (FR-LMS-031).
 
 ###### 3.2.2.5.5 Backend
 
@@ -602,7 +604,7 @@ Database rule for PMS-HLD-Part03-M3-LMS (D-164): no two active Submitted or Appr
 | Not own or not found | API | LMS-ACC-001 | 404 | "You don't have access to this page." |
 | BRD §4.2 – Admin | Gateway / API | LMS-ACC-002 | 403 | "You don't have access to this page." |
 | EIMS unavailable | API | LMS-SYS-002 | 503 | "Leave request could not be submitted. Please try again." with the reference |
-| FR-LMS-031, VR-LMS-04 – AMS unavailable, attendance check not possible, never skipped | API | LMS-SYS-003 | 503 | "Attendance data unavailable – your request was not submitted. Try again later." with the reference; nothing saved, a Rejected request stays Rejected (D-225) |
+| FR-LMS-031, VR-LMS-04 – AMS unavailable, attendance check not possible, never skipped | API | LMS-SYS-003 | 503 | The only message for this case: "Attendance data unavailable – your request was not submitted. Try again later." with the reference; nothing saved, the form keeps the entered values, a Rejected request stays Rejected and can be submitted again (D-225) |
 | – | API | LMS-SYS-001 | 500 | Generic message with the reference |
 
 ###### 3.2.2.5.8 Security & data privacy
@@ -639,7 +641,7 @@ Database rule for PMS-HLD-Part03-M3-LMS (D-164): no two active Submitted or Appr
 | LMS0020-S06 | Attendance on a date | Negative | VR-LMS-04, FR-LMS-014 | Submitted attendance on Tue 10-Nov | Leave 09- to 11-Nov → 400 LMS-VAL-007 naming 10-Nov; nothing saved | API, E2E |
 | LMS0020-S07 | Draft attendance does not block | Edge | VR-LMS-04, D-77 | Draft attendance on 10-Nov | Leave 09- to 11-Nov submitted | API |
 | LMS0020-S08 | Long request | Edge | FR-LMS-011, D-162 | Range of 400 days | Two API-AMS-12 calls (366 + 34 days) in parallel; submitted when both return no dates | API |
-| LMS0020-S09 | AMS unavailable | Failure | XF-06, FR-LMS-014 | AMS down | 503 LMS-SYS-003; nothing saved; "Attendance data unavailable – your request was not submitted. Try again later." (FR-LMS-031, D-225) | API |
+| LMS0020-S09 | AMS unavailable | Failure | XF-06, FR-LMS-014, FR-LMS-031 | AMS down | 503 LMS-SYS-003; nothing saved; the form keeps the entered values; the single message "Attendance data unavailable – your request was not submitted. Try again later." (FR-LMS-031, D-225) | API, E2E |
 | LMS0020-S10 | EIMS unavailable | Failure | NFR-02 | EIMS down | 503 LMS-SYS-002; nothing saved | API |
 | LMS0020-S11 | Profile not approved | Negative | VR-LMS-06 | Profile Submitted | 400 LMS-VAL-008 | API |
 | LMS0020-S12 | Resubmit with new dates | Positive | FR-LMS-015, D-84 | Rejected Earned 22–26 Dec | Changed to 22–24 Dec: 200, SUBMITTED, own earlier dates not an overlap; Request Date kept, Submitted Date now; remarks cleared, kept in audit | API, E2E |
@@ -1425,7 +1427,7 @@ An internal API tells AMS which dates of a range carry submitted or approved lea
 | Item | Detail |
 | --- | --- |
 | Delivery phase | POC |
-| Trigger | AMS month view (AMS0010), save and submit check (AMS0020, AMS0030), approval re-check (AMS0060, D-147) and dashboard missing days (AMS0130) |
+| Trigger | AMS month view (AMS0010), submit check (AMS0030), approval re-check (AMS0060, D-147) and dashboard missing days (AMS0130) |
 | Pre-conditions | Called with the AMS service token |
 | Post-conditions | None – read only |
 
@@ -1446,7 +1448,7 @@ An internal API tells AMS which dates of a range carry submitted or approved lea
 | UX | SCR-AMS-01, SCR-AMS-02, SCR-SH-03 (through AMS) |
 | Decisions | D-77, D-124, D-147, D-148, D-155, D-167 |
 | Related functions – depends on | LMS0020, LMS0030, LMS0050, LMS0060 (set the statuses read); ADM0030, ADM0040 |
-| Related functions – used by | AMS0010, AMS0020, AMS0030, AMS0060, AMS0130 |
+| Related functions – used by | AMS0010, AMS0030, AMS0060, AMS0130 |
 
 ##### 3.2.7.4 Navigation & prototype reference
 
@@ -1492,7 +1494,7 @@ sequenceDiagram
 
 | Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
 | --- | --- | --- | --- | --- |
-| 1 | Sync call, service token | AMS → LMS | API-LMS-09 (INT-06) | Read only; AMS refuses its save or submit, or fails the approval item, when the call fails (never skipped); the month view and dashboard degrade (D-148, D-155) |
+| 1 | Sync call, service token | AMS → LMS | API-LMS-09 (INT-06) | Read only; AMS refuses its submit, or fails the approval item, when the call fails (never skipped); the month view and dashboard degrade (D-148, D-155) |
 
 **Text version of the diagram**
 
@@ -1566,12 +1568,12 @@ Read only; idempotent and safe; reads may be retried (Part01 §8.5); never route
 
 ##### 3.2.8.1 Purpose, trigger and conditions
 
-An internal API tells EIMS whether an employee has leave before a proposed new date of joining, so the date is moved only when no Submitted or Approved leave lies before it (D-71, BR-LMS-11, D-225, INT-09, XF-07). A second internal API tells EIMS which leave requests of a list of employees are waiting for a decision, so that a manager is not deactivated while an inactive report's request has no approver (FR-EIMS-018, INT-11, D-213).
+An internal API tells EIMS whether an employee has leave before a proposed new date of joining, so the date is moved only when no Submitted or Approved leave lies before it (D-71, BR-LMS-11, D-225, INT-09, XF-07). A second internal API tells EIMS which leave requests of a list of employees are waiting for a decision, so that a manager is not deactivated, or changed to the Employee role, while an inactive report's request has no approver (FR-EIMS-018, FR-LMS-029, INT-11, D-213, D-223).
 
 | Item | Detail |
 | --- | --- |
 | Delivery phase | POC |
-| Trigger | The Admin saves a new date of joining (EIMS0040); the Admin deactivates a manager who has inactive reports (EIMS0050, INT-11) |
+| Trigger | The Admin saves a new date of joining (EIMS0040); the Admin deactivates a manager who has inactive reports (EIMS0050, INT-11) or changes a manager's role to Employee (EIMS0040, INT-11) |
 | Pre-conditions | Called with the EIMS service token |
 | Post-conditions | None – read only |
 
@@ -1628,7 +1630,7 @@ The [Check leave before a new date of joining] function covers two activities:
 1. **Only Submitted and Approved count (BR-LMS-11, D-225).** Cancelled and Rejected requests do not block the move; this replaces the D-162 rule that a Rejected request counts.
 2. **Check-then-act.** A backdated request submitted while the Admin moves the date is refused at approval by the date-of-joining re-check of LMS0050 (D-162).
 
-3. **Waiting requests (D-213).** EIMS0050 refuses to deactivate a manager while an inactive report has a Submitted request, because after the deactivation nobody could decide it (OI-P02M1-03 closed). An inactive employee cannot submit or cancel, so the set can only shrink between the check and the commit.
+3. **Waiting requests (D-213).** EIMS0050 refuses to deactivate a manager, and EIMS0040 refuses to change the role to Employee (D-223), while an inactive report has a Submitted request, because after the deactivation nobody could decide it (OI-P02M1-03 closed). An inactive employee cannot submit or cancel, so the set can only shrink between the check and the commit.
 
 ###### 3.2.8.5.3 Sequence & orchestration
 
@@ -1660,7 +1662,7 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-  participant E as EIMS (EIMS0050)
+  participant E as EIMS (EIMS0050, EIMS0040)
   participant L as LMS service
   participant DB as lms database
   E->>L: GET internal/waiting-decisions?employeeIds (EIMS service token, X-Flow-Ref)
@@ -1672,7 +1674,7 @@ sequenceDiagram
 
 | Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
 | --- | --- | --- | --- | --- |
-| 1 | Sync call, service token | EIMS → LMS | API-LMS-13 (INT-11) | Read only; EIMS refuses the deactivation when the call fails (EIMS-SYS-003) |
+| 1 | Sync call, service token | EIMS → LMS | API-LMS-13 (INT-11) | Read only; EIMS refuses the deactivation or role change when the call fails (EIMS-SYS-003) |
 
 **Text version of the diagram**
 

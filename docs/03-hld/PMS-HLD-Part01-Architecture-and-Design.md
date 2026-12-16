@@ -1,6 +1,6 @@
 # PMS – HLD Part01: Application Architecture & Design
 
-Document ID: PMS-HLD-Part01-Architecture-and-Design-v1.3
+Document ID: PMS-HLD-Part01-Architecture-and-Design-v1.4
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
 Date: December 2026
@@ -31,6 +31,7 @@ Date: December 2026
 | 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
 | 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: §9.7 Admin data scope includes the salary exception (BR-SMS-14); §14.1, §14.4, §14.7 and §16.3 row 1 month-end peak target (NFR-01); §16.3 row 8 release check for NFR-08 with the shell exception (ADR-001) |
 | 1.3 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-231); later changes only through change requests |
+| 1.4 | 0.1 | 16-Dec-2026 | Rajesh Verma | Change request (D-234), draft – the pre-build fixes of QR-015 (D-232, D-233): §8.2 row 15 names the role change Manager → Employee with INT-11 (QF-001); §8.2 row 7 the INT-06 date check on submit only (QF-015); §9.2 password policy "not containing the Employee Id" (QF-017); §5.2 step 13 earnings count only Manager Approved and Accepted records (QF-059) |
 
 ### 1.2 Review and approval
 
@@ -472,7 +473,7 @@ flowchart TD
 | 10 | SMS (manager; Admin for top-level) | Salary record approved | Manager Approved → 11 |
 | 11 | SMS (employee) | Accept or dispute (one or several) | Accepted → 13; Disputed → 12 |
 | 12 | SMS, AMS (manager; Admin for top-level) | Keep as is, or reopen attendance (event INT-02 voids the salary record) | → 11, or → 7 |
-| 13 | SMS | Earnings for a period, voided records excluded | End |
+| 13 | SMS | Earnings for a period: only Manager Approved and Accepted records count; voided, Generated and Disputed records are excluded (FR-CMN-002, BR-CMN-16, D-225) | End |
 | Nightly | SMS job (JOB-CMN-01) with AMS query | Create missed records, void stale ones, log mismatches | Result on Admin dashboard (FR-SMS-045) |
 | Throughout | Shell | Dashboard and approvals inbox compose items from each module (INT-07) | Next action for each user |
 
@@ -868,7 +869,7 @@ The text version is the integration catalogue in §8.2.
 | 4 | AMS, LMS, SMS, shell | EIMS | Employee details (INT-03) | Sync | Remote procedure invocation (AP-EIP-03) | REST | JSON | User token relayed or service token (§9.9) | Via service-to-service call | Timeout, retry for reads, circuit breaker (§8.5); caller shows an error with the flow reference |
 | 5 | AMS, LMS, SMS, shell | EIMS | Approver resolution (INT-04) | Sync | As 4 | REST | JSON | As 4 | As 4 | As 4 |
 | 6 | SMS | EIMS | Current hourly wage rate (INT-05) | Sync | As 4 | REST | JSON | Service token | Called while generating a salary record, and for the caller's own current rate on My salary (SMS0010, D-174) | Event processing retried; not acknowledged until the rate is read |
-| 7 | AMS ↔ LMS | LMS ↔ AMS | Date check (INT-06) | Sync | As 4 | REST | JSON | As 4 | Called on save and submit | Save refused with a retry message if the check cannot be made (never skipped) |
+| 7 | AMS ↔ LMS | LMS ↔ AMS | Date check (INT-06) | Sync | As 4 | REST | JSON | As 4 | Called on submit (a draft save makes no leave check, FR-AMS-011, D-234) | Submit refused with a retry message if the check cannot be made (never skipped) |
 | 8 | Shell | EIMS, AMS, LMS, SMS | Dashboard tiles, to-dos, inbox items (INT-07) | Sync | API composition in the client (AP-MS-15) | REST via gateway | JSON | User session at the gateway | One call per module card | Each card fails on its own with Retry (FR-CMN-008) |
 | 9 | EIMS | Identity provider | User account create, role, reset, disable, end sessions (INT-08) | Sync | Remote procedure invocation (AP-EIP-03) | Identity provider admin REST API | JSON | Service account (client credentials) | EIMS calls the admin API | Failure refuses the Admin action with a reference; every identity-provider call runs inside the EIMS local transaction and the commit follows its success; a failed commit is repaired by repeating the action, the account being created or taken over by Employee Id (PMS-HLD-Part02-M1-EIMS, D-132 to D-134; PMS-HLD-Part02-M5-SUP, D-187, D-189) |
 | 10 | EIMS | AMS, LMS | Records before a new joining date (INT-09) | Sync | As 4 | REST | JSON | Service token | EIMS calls both before saving | Change refused if either check cannot be made |
@@ -876,7 +877,7 @@ The text version is the integration catalogue in §8.2.
 | 12 | Browser | Gateway → services | All user actions | Sync | API gateway (AP-MS-05), gateway routing (AP-CP-21) | HTTPS / REST | JSON (OpenAPI 3 contracts) | Session cookie → access token at gateway | Gateway routes by context /eims, /ams, /lms, /sms | Standard error body with the flow reference (Part02 anchor) |
 | 13 | Gateway | Identity provider | Sign-in, refresh, logout | Sync | Federated identity (AP-CP-17) | OIDC | – | Confidential client | Redirect and back-channel | Sign-in error page per FR-AUTH-008 |
 | 14 | All components | Log and monitoring | Activity log, metrics, traces | Async | Log aggregation (AP-MS-20), wire tap (AP-EIP-59) | OTLP | Structured JSON logs, metrics, spans | Cluster-internal | Collector | Collector buffers; PMS keeps running |
-| 15 | EIMS | AMS, LMS, SMS | Waiting decisions of inactive direct reports (INT-11) | Sync | As 4 | REST | JSON | Service token | EIMS calls all three in parallel before deactivating a manager (EIMS0050, XF-10) | Deactivation refused with the flow reference; nothing changes |
+| 15 | EIMS | AMS, LMS, SMS | Waiting decisions of inactive direct reports (INT-11), on deactivation and on a role change Manager → Employee | Sync | As 4 | REST | JSON | Service token | EIMS calls all three in parallel before deactivating a manager or changing a manager's role to Employee (EIMS0050, EIMS0040, XF-10) | Deactivation or role change refused with the flow reference; nothing changes |
 
 ### 8.3 Technical integration diagram
 
@@ -1005,7 +1006,7 @@ Architecture-level design of identity, access and API security. User-facing func
 | Item | Decision |
 | --- | --- |
 | Product / service | Keycloak (D-16), self-hosted in each environment; realm configuration kept as code in `platform/keycloak` and applied by the pipeline |
-| Realm / tenant design | One realm `pms` per environment; brute-force detection: temporary lock 15 minutes after 5 consecutive failures, no permanent lock (D-26, FR-AUTH-005); password policy length 8, upper case, lower case, digit, special character, not containing the user name, different from the current password (password history 1) (D-28, D-97, D-99); temporary password = credential marked temporary with the update-password required action (FR-AUTH-006); login theme styled to SCR-SH-01 and SCR-SH-02 with the BRD messages (FR-AUTH-002 to 008); registration, social login and "forgot password" disabled (FR-UM-002, FR-AUTH-007); events (login, login error, logout, update password, admin user events) enabled and forwarded to the log store (FR-AUTH-030) |
+| Realm / tenant design | One realm `pms` per environment; brute-force detection: temporary lock 15 minutes after 5 consecutive failures, no permanent lock (D-26, FR-AUTH-005); password policy length 8, upper case, lower case, digit, special character, not containing the user name (the Employee Id), different from the current password (password history 1) (D-28, D-97, D-99); temporary password = credential marked temporary with the update-password required action (FR-AUTH-006); login theme styled to SCR-SH-01 and SCR-SH-02 with the BRD messages (FR-AUTH-002 to 008); registration, social login and "forgot password" disabled (FR-UM-002, FR-AUTH-007); events (login, login error, logout, update password, admin user events) enabled and forwarded to the log store (FR-AUTH-030) |
 | User store (IdP-managed / federated / application) | IdP-managed; passwords stored and hashed only by the identity provider with its built-in algorithm (Argon2 in current releases; fixed in the security standard) – PMS holds no passwords (ADR-003) |
 | Clients (per frontend, per service) | `pms-gateway`: confidential, Authorization Code + PKCE, redirect only to the PMS host; `eims-svc`, `ams-svc`, `lms-svc`, `sms-svc`: confidential, client credentials only, with the realm roles their calls need; `eims-admin`: client credentials limited to user management (create, update role, reset credential, disable, end sessions) for INT-08; audience mappers add `eims`, `ams`, `lms`, `sms` to user tokens |
 | Environments (one realm per environment / shared) | One identity provider instance and realm per environment (Dev, QA, Prod namespaces; AWS production simulation); its database in the environment's PostgreSQL server (D-109) |

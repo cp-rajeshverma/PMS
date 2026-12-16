@@ -1,6 +1,6 @@
 # PMS – HLD Part02-M1: Employee Information Management System (EIMS) Functional Design
 
-Document ID: PMS-HLD-Part02-M1-EIMS-Functional-v1.3
+Document ID: PMS-HLD-Part02-M1-EIMS-Functional-v1.4
 Module: Employee Information Management System (EIMS)
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -35,6 +35,7 @@ Date: December 2026
 | 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
 | 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: EIMS0040 INT-09 sequence and scenario S03 – only Submitted and Approved leave count (BR-EIMS-05, BR-LMS-11) |
 | 1.3 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-231); later changes only through change requests |
+| 1.4 | 0.1 | 16-Dec-2026 | Rajesh Verma | Change request (D-234), draft – the pre-build fixes of QR-015 (D-232, D-233): §3.1.4 row for the open change request of a deactivated owner, EIMS0050 scenario S14 and traceability BR-EIMS-03 (QF-024); EIMS0050 confirmation reminder that the employee can no longer enter attendance, scenario S01 (QF-019); password policy wording "not containing the Employee Id" in EIMS0030 note 4 (QF-017) |
 
 ### 1.2 Review and approval
 
@@ -209,6 +210,7 @@ Business statuses and transitions are defined in PMS-BRD-M1-EIMS §6.1 (profile)
 | Request Draft / Submitted / Rejected → Withdrawn | EIMS0130 | None | `status` |
 | Request Submitted → Approved (values applied) / Rejected | EIMS0150 / EIMS0160 | None | Request `status`; on approval one EMPLOYEE entry per applied field |
 | Account Active → Inactive | EIMS0050 (with UM0040) | None | EMPLOYEE `is_active`; USER_ACCOUNT disabled |
+| Open change request of the deactivated owner: Draft or Rejected stays as it is; Submitted stays with the approver | EIMS0050 (with UM0040); no change of the request | None | None – the request keeps its status for history; the owner can no longer sign in, so EIMS0120 (submit) and EIMS0130 (withdraw) cannot be reached for it (BR-EIMS-03, BR-CMN-06, D-225); a Submitted request can still be decided (EIMS0150 / EIMS0160) |
 | Admin-owned field change (profile status unchanged) | EIMS0040 (role change with UM0050) | None | One EMPLOYEE entry per field; USER_ACCOUNT role |
 | Password reset | EIMS0060 (with UM0030) | None | USER_ACCOUNT password reset (no value) |
 
@@ -733,7 +735,7 @@ The [Generate Employee Id and temporary password] function covers two activities
 1. Generates a 12-character password with at least one upper-case letter, one lower-case letter, one digit and one special character, never containing the Employee Id, from a cryptographically secure random source (D-132). Look-alike characters (0, O, 1, l, I) are left out so the Admin can pass it on without errors.
 2. No API; returned to the caller, which passes it to the identity provider (UM0010 or UM0030) and returns it once to the Admin.
 3. DB entity: none – never stored in eims.
-4. Meets the D-28 password policy (minimum 8, character classes, not the user name), so the identity provider accepts it as a temporary credential.
+4. Meets the D-28 password policy (minimum 8, character classes, not containing the Employee Id), so the identity provider accepts it as a temporary credential.
 
 ###### 3.2.3.5.2 Design notes
 
@@ -1070,10 +1072,10 @@ The Admin deactivates an employee: the employee becomes Inactive, the account is
 | Source | References |
 | --- | --- |
 | BRD functional requirements | FR-EIMS-018; FR-UM-003, 005, 007; FR-AUTH-004, 022; INT-08, INT-11 |
-| BRD business / validation rules | BR-CMN-06, BR-CMN-14; BR-EIMS-07 |
+| BRD business / validation rules | BR-CMN-06, BR-CMN-14; BR-EIMS-03, BR-EIMS-07 |
 | BRD NFRs | NFR-03, NFR-05 |
 | UX | UJ-EIMS-07; SCR-EIMS-02 (Account section, confirmation dialog) |
-| Decisions | D-29, D-97, D-104, D-111, D-132, D-133, D-134, D-213 |
+| Decisions | D-29, D-97, D-104, D-111, D-132, D-133, D-134, D-213, D-225 |
 | Related functions – depends on | UM0040 (disable, end sessions), AUTH0040 (back-channel logout), AMS0120, LMS0080, SMS0110 (INT-11 waiting decisions), UM0060, ADM0010, ADM0030, ADM0040 |
 | Related functions – used by | XF-09 (anchor §5.9); EIMS0010 (Inactive badge, "Show inactive"); EIMS0170 and EIMS0180 (active flag for other modules) |
 
@@ -1093,7 +1095,7 @@ The [Deactivate an employee] function lets the Admin work with one activity:
 
 **Deactivate with confirmation**
 
-1. The confirmation dialog names the employee; on confirm the employee becomes Inactive and "<name> deactivated." is shown (FR-EIMS-018, UX summary §5).
+1. The confirmation dialog names the employee and reminds the Admin that the employee can no longer enter attendance after the deactivation; PMS does not check that the attendance up to the last working day is submitted – that is an Admin procedure (FR-EIMS-018, BR-CMN-06, D-225). On confirm the employee becomes Inactive and "<name> deactivated." is shown (UX summary §5).
 2. Saved via [API-EIMS-05 : POST /api/eims/v1/employees/{employeeId}/deactivate (Purpose : deactivate an employee, disable the account and end all sessions)].
 3. DB entities: [EMPLOYEE], [PROFILE_CHANGE_REQUEST], [AUDIT_ENTRY]; AMS, LMS and SMS through INT-11 (API-AMS-16, API-LMS-13, API-SMS-10); identity provider through UM0040.
 4. Rules: BR-CMN-14 (no active direct reports; the error lists them, EIMS-BUS-004; no decision waiting for this employee on an inactive report, EIMS-BUS-008, D-213); employee active (D-133).
@@ -1241,7 +1243,7 @@ Only what is not already in the UX summary:
 
 | Scenario id | Scenario | Type | Requirement ref | Pre-condition | Expected result | Test level |
 | --- | --- | --- | --- | --- | --- | --- |
-| EIMS0050-S01 | Deactivate an employee without reports | Positive | FR-EIMS-018, FR-UM-007 | EMP0009 signed in elsewhere | 200; Inactive; EMP0009's next action opens sign-in; sign-in with the correct password shows the inactive-account message | API, E2E |
+| EIMS0050-S01 | Deactivate an employee without reports | Positive | FR-EIMS-018, FR-UM-007 | EMP0009 signed in elsewhere; the confirmation dialog shows the attendance reminder | 200; Inactive; EMP0009's next action opens sign-in; sign-in with the correct password shows the inactive-account message | API, E2E |
 | EIMS0050-S02 | Manager with active reports | Negative | BR-CMN-14 | 2 active reports | 422 EIMS-BUS-004 listing both; nothing changed | API |
 | EIMS0050-S03 | Waiting items stay with the approver | Positive | BR-CMN-06, D-104 | Employee's leave waiting for M1 | After deactivation M1 can still approve it | E2E |
 | EIMS0050-S04 | Identity provider down | Failure | D-134 | – | 503 EIMS-SYS-002; employee still Active; account unchanged | API |
@@ -1254,6 +1256,7 @@ Only what is not already in the UX summary:
 | EIMS0050-S11 | Items decided, then deactivate | Positive | D-213 | The manager decided all waiting items | 200; Inactive | API, E2E |
 | EIMS0050-S12 | SMS not answering | Failure | D-213 | SMS down, inactive reports exist | 503 EIMS-SYS-003; employee still Active | API |
 | EIMS0050-S13 | No inactive reports | Positive | D-213 | Manager without inactive reports and without active reports | No INT-11 call; 200; Inactive | API |
+| EIMS0050-S14 | Owner with an open change request | Positive | BR-EIMS-03, BR-CMN-06, D-225 | EMP0007's change request is Rejected (or Draft) | After the deactivation the request keeps its status for history; EMP0007 cannot sign in, so cannot submit or withdraw it; a Submitted request can still be decided | API |
 
 ##### 3.2.5.6 Notes, issues & assumptions
 

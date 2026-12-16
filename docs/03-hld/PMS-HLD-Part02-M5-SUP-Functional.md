@@ -1,6 +1,6 @@
 # PMS – HLD Part02-M5: Supporting Modules (SUP) Functional Design
 
-Document ID: PMS-HLD-Part02-M5-SUP-Functional-v1.3
+Document ID: PMS-HLD-Part02-M5-SUP-Functional-v1.4
 Module: Supporting modules – Admin functions and master data (ADM), User and access management (UM), Authentication and session (AUTH), Notification management (NM), Document management (DM)
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -29,6 +29,7 @@ Date: December 2026
 | 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
 | 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Re-baselined with the HLD set for v1.3 (D-229): BRD reference updated to v1.6; no design change |
 | 1.3 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-231); later changes only through change requests |
+| 1.4 | 0.1 | 16-Dec-2026 | Rajesh Verma | Change request (D-234), draft – the pre-build fixes of QR-015 (D-232, D-233): Password policy "does not contain the Employee Id" in §4.2.3, AUTH0020 and §5.5, scenario AUTH0020-S03 (QF-017); AUTH0040 one expiry message for every ended session, scenario S06 (QF-045); Admin data scope of the SMS exception (QF-011) |
 
 ### 1.2 Review and approval
 
@@ -1759,7 +1760,7 @@ Every request – opening a screen, reading data, taking an action – is checke
 | --- | --- | --- |
 | Employee | Per the API roles | Own records (owner = token `preferred_username`) |
 | Manager | Per the API roles | Own records plus direct reports by the current Manager Id (INT-04, no skip-level, D-63) |
-| Admin | Per the API roles | All EIMS employee master data; in AMS, LMS and SMS only the top-level employee's records for review and decision (D-58); in SMS also, as an exception, records of employees whose manager is inactive (BR-SMS-14, D-214) |
+| Admin | Per the API roles | All EIMS employee master data; in AMS, LMS and SMS only the top-level employee's records for review and decision (D-58); in SMS also, as an exception, the records waiting for a decision (Generated or Disputed) of employees whose manager is inactive or no longer a Manager (BR-SMS-14, D-214, D-223) |
 | Service identities | Per the internal API | As Part01 §9.1 |
 
 ##### 4.1.6.3 Requirement traceability
@@ -2049,7 +2050,7 @@ As Part01 §9.1: employees including managers (user name = Employee Id), the one
 | Redirect / logout URLs | Redirect only to `/api/auth/v1/callback`; after log out to the sign-in start `/api/auth/v1/login`; back-channel logout to the gateway's internal endpoint, reachable inside the cluster only |
 | Token lifetimes (access / refresh / idle session) | Access 5 minutes; identity-provider session and refresh bound to 30 minutes idle and 10 hours absolute; refresh rotated on every use (D-111) |
 | Claims consumed | `sub`, `preferred_username`, one realm role, `aud`, `azp`, `sid`, `exp`, `iat`; display name for the header (Part01 §9.5) |
-| Password policy and lockout | Length 8, upper case, lower case, digit, special character, not the user name, differs from the current password (history 1); 5 failures → 15 minutes temporary lock, no permanent lock; registration, social sign-in and "forgot password" off (Part01 §9.2) |
+| Password policy and lockout | Length 8, upper case, lower case, digit, special character, does not contain the Employee Id (the user name is the Employee Id; VR-AUTH-01, FR-AUTH-012), differs from the current password (history 1); 5 failures → 15 minutes temporary lock, no permanent lock; registration, social sign-in and "forgot password" off (Part01 §9.2) |
 | Events | User and admin events on, admin event details without request bodies, expiry 90 days, forwarded to the log store (AUTH0060, D-190) |
 | Secrets location | Platform secret store per environment; never in code or configuration files (Part01 §9.10) |
 
@@ -2291,7 +2292,7 @@ The [Set password at first sign-in or after a reset] function covers these activ
 
 **Save and continue**
 
-1. The identity provider applies the policy (§4.2.3): length, character classes, not the user name, differs from the current (temporary) password; otherwise "The new password does not meet all the rules below." or "Passwords do not match." (VR-AUTH-01, 02).
+1. The identity provider applies the policy (§4.2.3): length, character classes, does not contain the Employee Id (the user name), differs from the current (temporary) password; otherwise "The new password does not meet all the rules below." or "Passwords do not match." (VR-AUTH-01, 02).
 2. On success the temporary flag is cleared, the sign-in completes, the gateway creates the session (API-AUTH-02) and the dashboard opens with "Password saved." (FR-AUTH-010). On a technical failure "Password could not be saved. Please try again." and the temporary password stays valid (FR-AUTH-015).
 
 ###### 4.2.5.5.2 Design notes
@@ -2353,7 +2354,7 @@ Identity-provider required action and password policy; API-AUTH-02 afterwards.
 | --- | --- | --- | --- | --- | --- | --- |
 | AUTH0020-S01 | First sign-in | Positive | FR-AUTH-010 | New employee | Set password, then dashboard with "Password saved."; temporary password refused next time | End-to-end |
 | AUTH0020-S02 | Direct address | Negative | FR-AUTH-006 | Opens the dashboard address | Set password shown again | End-to-end |
-| AUTH0020-S03 | Contains the Employee Id | Negative | FR-AUTH-012 | "Emp0007!x" for EMP0007 | Refused | Integration |
+| AUTH0020-S03 | Contains the Employee Id | Negative | FR-AUTH-012, VR-AUTH-01 | "Emp0007!x" for EMP0007 (contains the Employee Id, not equal to it) | Refused with "The new password does not meet all the rules below." | Integration |
 | AUTH0020-S04 | Old temporary password unused 10 days | Positive | FR-AUTH-013 | Issued 10 days ago | Set password opens | Integration |
 
 ##### 4.2.5.6 Notes, issues & assumptions
@@ -2522,7 +2523,7 @@ A session ends after 30 minutes without activity or 10 hours after sign-in, and 
 | Delivery phase | POC |
 | Trigger | Idle or absolute limit reached at the gateway; back-channel logout from the identity provider (API-AUTH-06) |
 | Pre-conditions | A gateway session exists |
-| Post-conditions | Gateway session dropped and its identity-provider session ended; next request 401 → sign-in page ("expired" message only for the time limits) |
+| Post-conditions | Gateway session dropped and its identity-provider session ended; next request 401 → sign-in page with the one message "Your session has expired. Please sign in again." for every ended session – time limit or Admin action (FR-AUTH-022, FR-CMN-016) |
 
 ##### 4.2.7.2 Actor & data scope
 
@@ -2570,12 +2571,12 @@ The [End the session after 30 minutes idle or at the absolute limit] function co
 
 **Next request after the end**
 
-1. The gateway answers 401 with GW-ACC-001; the shell navigates to API-AUTH-01 with `reason=expired` for a time limit, so the sign-in page shows "Your session has expired. Please sign in again."; unsaved entries are lost; no warning before the timeout (Future).
+1. The gateway answers 401 with GW-ACC-001; the shell navigates to API-AUTH-01 with `reason=expired` for every ended session (time limit, or sessions ended by the Admin's deactivation, reset or role change), so the sign-in page shows "Your session has expired. Please sign in again."; unsaved entries are lost; no warning before the timeout (Future).
 2. Sessions are held in gateway memory with session affinity at the edge (ADR-004, D-110 (6)); a gateway restart ends its sessions, and users sign in again (handed to PMS-HLD-Part03-M5-SUP).
 
 ###### 4.2.7.5.2 Design notes
 
-1. After a back-channel logout the user returns to sign-in; the BRD gives no message for this case, and the page shows the expiry message (FR-CMN-016 wording applies to every ended session).
+1. After a back-channel logout the user returns to sign-in; FR-AUTH-022 says only that the next action opens the sign-in page, so the page shows the one expiry message of FR-CMN-016 for every ended session; there is no second message for an Admin-triggered end.
 
 ###### 4.2.7.5.3 Sequence & orchestration
 
@@ -2656,7 +2657,8 @@ Gateway session limits; API-AUTH-06; logout call to the identity provider.
 | AUTH0040-S02 | Two browsers | Positive | FR-AUTH-021 | One idle, one active | Only the idle one ends | End-to-end |
 | AUTH0040-S03 | Relay | Positive | Part01 §9.3 | Session on instance 2, logout received by instance 1 | Session on instance 2 ended | Integration |
 | AUTH0040-S04 | Relay missed | Failure | D-111 | Instance 2 restarting during the logout | Session ends at its next refresh (≤ 5 minutes) | Integration |
-| AUTH0040-S05 | Absolute limit | Positive | D-111 | Active for 10 hours | Next request: sign-in | Integration |
+| AUTH0040-S05 | Absolute limit | Positive | D-111 | Active for 10 hours | Next request: sign-in with the expiry message | Integration |
+| AUTH0040-S06 | Ended by the Admin | Positive | FR-AUTH-022, FR-CMN-016 | EMP0007 signed in; the Admin resets the password | EMP0007's next action opens the sign-in page with "Your session has expired. Please sign in again." | End-to-end |
 
 ##### 4.2.7.6 Notes, issues & assumptions
 
@@ -2980,7 +2982,7 @@ Deployment settings per environment, changed by release or deployment only, neve
 | Access-token lifetime | 5 | minutes | Deployment setting | AUTH0040, UM0060 |
 | Failed sign-ins before lock | 5 | attempts in a row | Deployment setting | AUTH0010 |
 | Lock duration | 15 | minutes | Deployment setting | AUTH0010, UM0030 |
-| Password policy | 8 characters; upper, lower, digit, special; not the user name; history 1 | – | Deployment setting | AUTH0020, AUTH0030 |
+| Password policy | 8 characters; upper, lower, digit, special; does not contain the Employee Id (user name) – the identity provider rule must be "does not contain the user name", not "is not equal to the user name", checked when the realm is set up; history 1 | – | Deployment setting | AUTH0020, AUTH0030 |
 | PMS Administrator user name | `pmsadmin` | – | Deployment setting | UM0020 |
 | INT-08 timeouts | connect 1, response 5 | seconds | Deployment setting | UM0010 to UM0050 |
 | Identity-provider event expiry | 90 | days | Deployment setting | AUTH0060 |
