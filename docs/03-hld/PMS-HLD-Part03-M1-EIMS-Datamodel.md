@@ -1,6 +1,6 @@
 # PMS – HLD Part03-M1: Employee Information Management System (EIMS) Data Model
 
-Document ID: PMS-HLD-Part03-M1-EIMS-Datamodel-v1.3
+Document ID: PMS-HLD-Part03-M1-EIMS-Datamodel-v1.4
 Module: Employee Information Management System (EIMS) – EIMS service, database `eims`
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -28,6 +28,8 @@ Date: December 2026
 | 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
 | 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Re-baselined with the HLD set for v1.3 (D-229): BRD reference updated to v1.6; no design change |
 | 1.3 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-231); later changes only through change requests |
+| 1.4 | 0.1 | 16-Dec-2026 | Rajesh Verma | Re-baselined with the HLD set for v1.4 (D-234): no design change |
+| 1.4 | 1.0 | 16-Dec-2026 | Rajesh Verma | Approved baseline v1.4 (D-235); later changes only through change requests |
 
 ### 1.2 Review and approval
 

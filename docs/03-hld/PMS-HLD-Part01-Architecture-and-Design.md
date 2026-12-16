@@ -32,6 +32,7 @@ Date: December 2026
 | 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: §9.7 Admin data scope includes the salary exception (BR-SMS-14); §14.1, §14.4, §14.7 and §16.3 row 1 month-end peak target (NFR-01); §16.3 row 8 release check for NFR-08 with the shell exception (ADR-001) |
 | 1.3 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-231); later changes only through change requests |
 | 1.4 | 0.1 | 16-Dec-2026 | Rajesh Verma | Change request (D-234), draft – the pre-build fixes of QR-015 (D-232, D-233): §8.2 row 15 names the role change Manager → Employee with INT-11 (QF-001); §8.2 row 7 the INT-06 date check on submit only (QF-015); §9.2 password policy "not containing the Employee Id" (QF-017); §5.2 step 13 earnings count only Manager Approved and Accepted records (QF-059) |
+| 1.4 | 1.0 | 16-Dec-2026 | Rajesh Verma | Approved baseline v1.4 (D-235); later changes only through change requests |
 
 ### 1.2 Review and approval
 

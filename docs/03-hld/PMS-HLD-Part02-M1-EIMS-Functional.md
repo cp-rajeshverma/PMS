@@ -36,6 +36,7 @@ Date: December 2026
 | 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: EIMS0040 INT-09 sequence and scenario S03 – only Submitted and Approved leave count (BR-EIMS-05, BR-LMS-11) |
 | 1.3 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-231); later changes only through change requests |
 | 1.4 | 0.1 | 16-Dec-2026 | Rajesh Verma | Change request (D-234), draft – the pre-build fixes of QR-015 (D-232, D-233): §3.1.4 row for the open change request of a deactivated owner, EIMS0050 scenario S14 and traceability BR-EIMS-03 (QF-024); EIMS0050 confirmation reminder that the employee can no longer enter attendance, scenario S01 (QF-019); password policy wording "not containing the Employee Id" in EIMS0030 note 4 (QF-017) |
+| 1.4 | 1.0 | 16-Dec-2026 | Rajesh Verma | Approved baseline v1.4 (D-235); later changes only through change requests |
 
 ### 1.2 Review and approval
 

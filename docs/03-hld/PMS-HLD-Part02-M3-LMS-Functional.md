@@ -31,6 +31,7 @@ Date: December 2026
 | 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: LMS0080 design note 1, sequence and text version – only Submitted and Approved requests count (BR-LMS-11, D-225) |
 | 1.3 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-231); later changes only through change requests |
 | 1.4 | 0.1 | 16-Dec-2026 | Rajesh Verma | Change request (D-234), draft – the pre-build fixes of QR-015 (D-232, D-233): LMS0020 one message for AMS unavailable at submit, the form keeps the entered values, scenario S09, frontend note 5 (QF-016); LMS0070 called on submit only (QF-015); LMS0080 trigger and note for the role change Manager → Employee (QF-001) |
+| 1.4 | 1.0 | 16-Dec-2026 | Rajesh Verma | Approved baseline v1.4 (D-235); later changes only through change requests |
 
 ### 1.2 Review and approval
 

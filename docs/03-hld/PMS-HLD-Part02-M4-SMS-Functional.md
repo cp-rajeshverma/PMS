@@ -35,6 +35,7 @@ Date: December 2026
 | 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: §3.1.1, SMS0040 (scope, scenario S07) and SMS0120 include the BR-SMS-14 exception records in the Admin scope; SMS0090 never voids an Accepted record (§3.1.4 rows 2 and 10, step 2, post-conditions, error row, activity log, scenario S09; BR-SMS-11) |
 | 1.3 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-231); later changes only through change requests |
 | 1.4 | 0.1 | 16-Dec-2026 | Rajesh Verma | Change request (D-234), draft – the pre-build fixes of QR-015 (D-232, D-233): SMS0040, SMS0050, SMS0060 Admin exception scope narrowed to the records waiting for a decision (Generated or Disputed) as BR-SMS-14, scenario SMS0040-S07 (QF-011); SMS0120 voidedUnseenCount in API-SMS-08 and NOT-SMS-06 in the traceability (QF-012); SMS-VAL-006 added to §4.5 and the misplaced row removed from SMS0110 (QF-039); SMS0110 trigger for the role change (QF-001) |
+| 1.4 | 1.0 | 16-Dec-2026 | Rajesh Verma | Approved baseline v1.4 (D-235); later changes only through change requests |
 
 ### 1.2 Review and approval
 

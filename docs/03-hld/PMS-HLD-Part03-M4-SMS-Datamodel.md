@@ -29,6 +29,7 @@ Date: December 2026
 | 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: §3.1 note 4 – Accepted is final on every path (BR-SMS-11); classification row – Admin scope includes the BR-SMS-14 exception records |
 | 1.3 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-231); later changes only through change requests |
 | 1.4 | 0.1 | 16-Dec-2026 | Rajesh Verma | Change request (D-234), draft – the pre-build fixes of QR-015 (D-232, D-233): §3.5 ck_reconciliation_mismatch_kind allows the five kinds (QF-009); §3.7 audit entry for the Admin justification (QF-010); ck_salary_record_rate greater than 0 (QF-043) |
+| 1.4 | 1.0 | 16-Dec-2026 | Rajesh Verma | Approved baseline v1.4 (D-235); later changes only through change requests |
 
 ### 1.2 Review and approval
 

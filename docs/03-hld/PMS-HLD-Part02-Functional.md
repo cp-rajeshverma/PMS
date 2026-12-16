@@ -34,6 +34,7 @@ Date: December 2026
 | 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: §3 SMS row Admin scope (BR-SMS-14); XF-03, XF-04, idempotent consumers and JOB-CMN-01: an Accepted salary record is never voided (BR-SMS-11); XF-04 Admin restart after two failed runs; XF-07 counts only Submitted and Approved leave (BR-LMS-11) |
 | 1.3 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-231); later changes only through change requests |
 | 1.4 | 0.1 | 16-Dec-2026 | Rajesh Verma | Change request (D-234), draft – the pre-build fixes of QR-015 (D-232, D-233): §6.5 dashboard rules for SH0020 – empty "Things to do" text and hidden approval card, XF-05 post-conditions (QF-007); §4 AMS0020, XF-06 and §9 BR-CMN-10 – draft save checks date rules only, leave check at submit (QF-015); §6.3 SMS-VAL range to 006 (QF-039); XF-03 reopen only while the owner is active (QF-056); XF-05 earnings count only Manager Approved and Accepted (QF-059) |
+| 1.4 | 1.0 | 16-Dec-2026 | Rajesh Verma | Approved baseline v1.4 (D-235); later changes only through change requests |
 
 ### 1.2 Review and approval
 

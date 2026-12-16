@@ -1,6 +1,6 @@
 # PMS – HLD Part03: Data Model (Anchor)
 
-Document ID: PMS-HLD-Part03-Datamodel-v1.3
+Document ID: PMS-HLD-Part03-Datamodel-v1.4
 Scope: data model anchor – conventions, ownership, index and cross-service view; entity definitions are in the module data model documents
 Project: Payroll Management System (PMS) – proof of concept (POC), Stage 3 Solution Design
 Author: Rajesh Verma (Enterprise Architect)
@@ -31,6 +31,8 @@ Date: December 2026
 | 1.2 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.2 (D-227); later changes only through change requests |
 | 1.3 | 0.1 | 15-Dec-2026 | Rajesh Verma | Change request (D-229), draft: §5 reopened-event and reconciliation rows never void an Accepted record (BR-SMS-11); §6 SALARY_RECORD Admin scope includes the BR-SMS-14 exception records |
 | 1.3 | 1.0 | 15-Dec-2026 | Rajesh Verma | Approved baseline v1.3 (D-231); later changes only through change requests |
+| 1.4 | 0.1 | 16-Dec-2026 | Rajesh Verma | Re-baselined with the HLD set for v1.4 (D-234): no design change |
+| 1.4 | 1.0 | 16-Dec-2026 | Rajesh Verma | Approved baseline v1.4 (D-235); later changes only through change requests |
 
 ### 1.2 Review and approval
 
