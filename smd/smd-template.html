@@ -30,6 +30,9 @@ input[type=search]{width:240px}
 button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 10px}
 button:hover{border-color:var(--accent)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+/* v1.3 SIA lane */
+.lanebar{display:flex;gap:6px;align-items:center;margin:-6px 0 12px;font-size:13px}.lanebar .cur{font-weight:700;color:var(--accent)}.lanebar .sep2{color:var(--muted)}
+.chstrip{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.chk{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:12px;background:var(--panel);min-width:120px}.chk b{display:block}.chk .ob{font-size:11px;color:var(--muted)}
 .chip{border-radius:999px;padding:4px 12px;font-size:12.5px}
 .chip[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
 .banner{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn);border-radius:8px;padding:8px 12px;margin-bottom:12px;display:flex;gap:10px;align-items:center}
@@ -104,6 +107,7 @@ footer{color:var(--muted);font-size:12px;margin-top:24px}
   <a href="#/gaps" data-r="gaps">⚑ Reviews &amp; gaps</a>
   <a href="#/quality" data-r="quality">◎ Quality</a>
   <a href="#/metrics" data-r="metrics">▥ Delivery metrics</a>
+  <a href="#/sia" data-r="sia">⧉ SIA lane</a>
   <a href="#/decisions" data-r="decisions">✔ Decisions</a>
   <a href="#/risks" data-r="risks">△ Risks</a>
   <a href="#/activity" data-r="activity">↻ Activity</a>
@@ -114,6 +118,7 @@ footer{color:var(--muted);font-size:12px;margin-top:24px}
   <a href="#/about" data-r="about">ⓘ Data &amp; quality</a>
 </nav>
 <main>
+  <div class="lanebar noprint" id="lanebar" role="navigation" aria-label="Tools"><span class="cur" aria-current="page">SMD</span><span id="sialink" hidden><span class="sep2">|</span> <a id="siahref" href="#">SIA</a></span></div>
   <div id="detached" class="banner" hidden role="status"><span>Full artifact and code links work when this page is opened from <code>smd/web/</code> inside a checkout of the PMS repository. "Open on remote" links work from anywhere.</span><button id="hideb" aria-label="Dismiss">✕</button></div>
   <div class="top">
     <div class="crumb" id="crumb"></div>
@@ -259,6 +264,61 @@ function refreshList(){ const L = (M && M.refresh_due) || []; if (!L.length) ret
   return L.map(r => `<div class="item doing"><b>${esc(KIND[r.kind] || r.kind)}</b> ${esc(r.reason)}<small>Command: <code>${esc(r.command)}</code> <button class="cp" data-copy="${esc(r.command)}" title="Copy command" aria-label="Copy command ${esc(r.command)}">⧉</button> · ${r.kind.startsWith('quality') ? 'quality review instructions' : 'delivery metrics instructions'}</small></div>`).join(''); }
 function refreshBanner(){ const L = (M && M.refresh_due) || []; if (!L.length || RDHIDE) return '';
   return `<div class="banner" role="status"><span><b>Refresh due (${L.length}):</b> ${L.map(r => esc(r.reason.split('.')[0]) + ' <code>' + esc(r.command) + '</code> <button class="cp" data-copy="' + esc(r.command) + '" title="Copy command" aria-label="Copy command">⧉</button>').join('<br>')} <a href="#/metrics">Details →</a></span><button data-dismiss-rd="1" aria-label="Dismiss">Dismiss</button></div>`; }
+/* ---------- v1.3 SIA lane (read-only; never part of official status) ---------- */
+const SIA = D.sia || { present: false, runs: [], pending_reviews: [], packs: { nontech: {}, tech: {} }, stale_chunks: 0, events: 0 };
+const SRUNS = SIA.runs || [];
+const CHS = { 'Draft':['b-warn','✎'], 'In-review':['b-info','◔'], 'Validated':['b-ok','✓'], 'Rework':['b-bad','↺'], 'Needs-regeneration':['b-bad','⟳'] };
+const CHL = { 'In-review':'In review', 'Needs-regeneration':'Needs regeneration' };
+const chBadge = st => { const [c,i] = CHS[st] || ['b-none','•']; return `<span class="badge ${c}"><span aria-hidden="true">${i}</span>${esc(CHL[st] || st || '—')}</span>`; };
+const runChunks = r => (r.documents || []).flatMap(d => d.chunks || []);
+const allChunks = () => SRUNS.flatMap(runChunks);
+const vOf = list => `${list.filter(c => c.status === 'Validated').length}/${list.length}`;
+const pendByRole = list => { const m = {}; list.forEach(p => { m[p.role] = (m[p.role] || 0) + 1; }); return Object.entries(m).sort((a,b) => b[1]-a[1]); };
+const SIANOTE = 'SIA documents are drafts in a sandbox and are not counted in official status.';
+function siaCard(){
+  const ch = allChunks(), act = SRUNS.filter(r => r.status === 'Active').length, pr = pendByRole(SIA.pending_reviews || []);
+  const pk = SIA.packs || {}, nt = pk.nontech || {}, te = pk.tech || {};
+  return `<div class="card"><h2>SIA lane <span class="muted small">(not part of official status)</span></h2>
+   ${SRUNS.length ? `<dl class="kv"><dt>SIA runs</dt><dd>${SRUNS.length} · ${act} active</dd><dt>Review chunks</dt><dd>${vOf(ch)} validated</dd>
+   <dt>Pending reviews</dt><dd>${pr.length ? pr.map(([r,n]) => `${esc(r)}: ${n}`).join(' · ') : 'none'}</dd><dt>Needs regeneration</dt><dd>${SIA.stale_chunks || 0} chunk(s)</dd>
+   <dt>Pack items</dt><dd>non-tech ${nt.confirmed || 0} confirmed / ${nt.proposed || 0} proposed · tech ${te.confirmed || 0} confirmed / ${te.proposed || 0} proposed</dd></dl>`
+   : '<div class="empty">No SIA runs yet</div>'}
+   <div class="small muted" style="margin-top:6px">${SIANOTE} <a href="#/sia">SIA lane →</a></div></div>`;
+}
+function chStrip(d){ return `<div class="chstrip">${(d.chunks || []).map(c => `<div class="chk"><b>Chunk ${esc(c.id)} · ${esc(c.sections || '')}</b>${chBadge(c.status)}${c.rev ? ` <span class="small muted">rev ${esc(c.rev)}</span>` : ''}
+  ${(c.reviewers || []).length ? `<div class="ob">Reviewers: ${esc(c.reviewers.join(', '))}</div>` : ''}
+  ${c.status === 'Validated' && c.reviewed_by ? `<div class="ob">Validated${c.on_behalf_of ? ' on behalf of ' + esc(c.on_behalf_of) : ''} by ${esc(c.reviewed_by)} · ${fd(c.date)}</div>` : ''}
+  ${c.stale_reason ? `<div class="ob">Needs regeneration: ${esc(c.stale_reason)}</div>` : ''}</div>`).join('') || '<span class="muted small">No review chunks yet</span>'}</div>`; }
+function siaDocs(r){ return (r.documents || []).filter(d => modOK((ART[d.code] || {}).module) && qOK(d.code, d.type)).map(d => `<div class="card"><h3 style="margin-top:0">${esc(d.code)} <span class="muted small">${esc(d.type)}${d.revision ? ' · ' + esc(d.revision) : ''} · ${vOf(d.chunks || [])} chunks validated</span></h3>
+   ${chStrip(d)}
+   <div class="small">Sandbox draft: ${flink(d.path)}${d.master_path ? ` &nbsp;·&nbsp; <b>Shadow run</b> – master: ${flink(d.master_path)}` : ''}</div></div>`).join(''); }
+function vSia(arg){
+  if (arg && arg.startsWith('run/')) return vSiaRun(arg.slice(4));
+  const pk = SIA.packs || {}, row = (n, o) => `<tr><td>${n}</td><td>${o.confirmed || 0}</td><td>${o.proposed || 0}</td><td>${o.changed || 0}</td></tr>`;
+  const pr = pendByRole(SIA.pending_reviews || []);
+  return `<h1>SIA lane</h1><p class="sub">SIA runs, review chunks and pending reviews. ${SIANOTE} Nothing here changes a stage, gate, health, score or metric.</p>
+  ${SRUNS.length ? `<div class="card"><h2>SIA runs (${SRUNS.length})</h2><table class="sortable"><thead><tr><th>Run</th><th>Status</th><th>Started</th><th>Documents</th><th>Chunks validated</th><th>Coverage</th></tr></thead><tbody>
+   ${SRUNS.map(r => `<tr><td><a href="#/sia/run/${encodeURIComponent(r.id)}">${esc(r.id)}</a></td><td>${badge(r.status === 'Active' ? 'In Progress' : 'Completed').replace(/In Progress|Completed/, esc(r.status))}</td><td>${fd(r.started)}</td><td>${(r.documents || []).length}</td><td>${vOf(runChunks(r))}</td><td>${r.coverage ? `${r.coverage.covered}/${r.coverage.total} covered · ${r.coverage.orphans} orphan(s)` : '—'}</td></tr>`).join('')}</tbody></table></div>
+  ${SRUNS.map(r => `<h2>${esc(r.id)} <span class="muted small">${esc(r.status)}</span></h2>${siaDocs(r)}`).join('')}
+  <div class="grid g2"><div class="card"><h2>Pending reviews by role</h2>${pr.length ? `<table><tbody>${pr.map(([r,n]) => `<tr><td>${esc(r)}</td><td>${n}</td></tr>`).join('')}</tbody></table>
+   <h3>Waiting</h3>${(SIA.pending_reviews || []).map(p => `<div class="item doing">${esc(p.run)} · ${esc(p.document)} · chunk ${esc(p.chunk)}<small>${esc(p.role)}</small></div>`).join('')}` : '<div class="empty">No pending reviews</div>'}</div>
+   <div class="card"><h2>Requirement packs <span class="muted small">${esc(pk.revision || '')}</span></h2><table><thead><tr><th>Pack</th><th>Confirmed</th><th>Proposed</th><th>Changed</th></tr></thead><tbody>${row('Non-tech', pk.nontech || {})}${row('Tech', pk.tech || {})}</tbody></table>
+   <p class="small muted">Review chunks needing regeneration: ${SIA.stale_chunks || 0} · SIA events: ${SIA.events || 0}</p></div></div>`
+  : `<div class="card"><div class="empty">No SIA runs yet</div><p class="small muted">When SIA writes runs under <code>sia/runs/</code>, they appear here with their review chunks, pending reviews by role, requirement-pack counts and coverage.</p></div>`}`;
+}
+function vSiaRun(id){
+  const r = SRUNS.find(x => x.id === id); if (!r) return '<div class="empty">Unknown SIA run</div>';
+  const pend = (SIA.pending_reviews || []).filter(p => p.run === id), ev = D.activity.filter(a => a.type === 'sia-session' && (a.ref === id || String(a.summary).includes(id)));
+  return `<div class="card"><h1>${esc(r.id)}</h1><p class="sub">SIA run · ${esc(r.status)} · started ${fd(r.started)} · ${vOf(runChunks(r))} chunks validated${r.coverage ? ` · coverage ${r.coverage.covered}/${r.coverage.total}, ${r.coverage.orphans} orphan(s)` : ''}</p>
+   <div class="small muted">${SIANOTE} Run file: ${flink(r.path)}</div></div>
+  ${siaDocs(r)}
+  <div class="grid g2"><div class="card"><h2>Pending reviews (${pend.length})</h2>${pend.map(p => `<div class="item doing">${esc(p.document)} · chunk ${esc(p.chunk)}<small>${esc(p.role)}</small></div>`).join('') || '<div class="empty">None</div>'}</div>
+  <div class="card"><h2>Events (${ev.length})</h2>${ev.map(a => `<div class="item next">${esc(a.summary)}<small>${fd(a.date)} · ${esc(a.actor)}</small></div>`).join('') || '<div class="empty">No events recorded</div>'}</div></div>`;
+}
+function siaAddendum(n){ const v = D.artifacts.filter(a => a.stage === n && a.addendum); if (!v.length) return '';
+  return `<div class="card"><h2>Addendum <span class="muted small">listed only – does not change this stage's status, percent or gate</span></h2><table><tbody>${v.map(a => `<tr><td>${alink(a.code)}</td><td>${esc(a.name)}</td><td>${esc(a.type)}</td><td>${badge(a.status)}</td><td>${esc(a.version)}</td><td>${flink(a.path)}</td></tr>`).join('')}</tbody></table></div>`; }
+function siaAbout(){ const q = D.data_quality;
+  return `<div class="card"><h2>SIA lane</h2><dl class="kv"><dt>SIA runs read</dt><dd>${q.sia_runs_read ?? 0}</dd><dt>Review chunks read</dt><dd>${q.sia_chunks_read ?? 0}</dd><dt>Rule</dt><dd class="small">${SIANOTE} They appear only in the <a href="#/sia">SIA lane</a> and never change a stage, gate, health, score or metric.</dd></dl></div>`; }
 function mPanel(s){ if (!M || !s.metrics) return ''; const its = s.metrics.ids.map(id => MII[id]).filter(Boolean);
   const rows = its.map(it => { const na = mnaLabel(it); return `<tr><td><a href="#/metric/${encodeURIComponent(it.id)}">${esc(it.name)}</a></td><td>${mtarget(it)}</td><td>${na ? '—' : esc(mval(it.actual)) + (it.actual != null && typeof it.actual !== 'object' ? esc(mUnit(it.unit)) : '')}</td><td>${na ? `<span class="badge b-none">${esc(na)}</span>` : mbadge(it)}</td><td>${it.trend ? esc(it.trend) : ''}</td></tr>`; }).join('');
   return `<div class="card"><h2>Delivery metrics <span class="muted small">information only – no effect on health or this gate</span></h2>${M.latest_record ? '' : '<p class="small muted">Not measured yet – see <a href="#/metrics">Delivery metrics</a>.</p>'}
@@ -327,6 +387,7 @@ function vOverview(){
   <div class="card"><h2>Pipeline – current stage: <a href="#/stage/${cur.seq}">${esc(stageName(cur.seq))}</a> ${badge(cur.status)} <span class="muted small">${cur.percent}% complete</span></h2>
     <div class="strip" role="list">${strip}</div>
     <div class="small muted">Click a stage for its gate, steps, milestones and artifacts. Stages 0–3 are template-driven; stages 4–8 follow agile delivery once mockups, BRD and HLD are baselined.</div></div>
+  ${siaCard()}
   <div class="kpis">
     <div class="kpi"><div class="v">${doneSt}/${ST.length}</div><div class="l">Stages completed</div></div>
     <div class="kpi"><div class="v">${overall}%</div><div class="l">Overall lifecycle progress</div><div class="bar"><i style="width:${overall}%"></i></div></div>
@@ -406,6 +467,7 @@ function vStage(n){
    <div class="card"><h2>Steps</h2><table><thead><tr><th>#</th><th>Step</th><th>Role</th><th>Status</th><th>Date</th></tr></thead><tbody>${s.steps.map(t=>`<tr><td class="muted">${esc(t.id)}</td><td>${esc(t.name)} ${t.artifact?'· '+alink(t.artifact):''}</td><td>${esc(t.agent||'')}</td><td>${badge(t.status)}</td><td>${fd(t.date)}</td></tr>`).join('')}</tbody></table>
    ${s.milestones.length?`<h3>Milestones</h3><table><tbody>${s.milestones.map(m=>`<tr><td>${esc(m.name)}</td><td>${badge(m.status)}</td><td>${fd(m.actual)}</td></tr>`).join('')}</tbody></table>`:''}</div>
   </div>
+  ${siaAddendum(n)}
   ${stageQPanel(s)}
   ${mPanel(s)}
   <div class="card"><h2>Artifacts (${arts.length})</h2>${artTable(arts)}</div>
@@ -505,6 +567,7 @@ function vAbout(){
   <dt>Quality Review Score</dt><dd class="small">${esc((QC.formulas||{}).set||'')}</dd><dt>Gap Score</dt><dd class="small">${esc((QC.formulas||{}).gap||'')}</dd><dt>Bands</dt><dd class="small">${esc((QC.formulas||{}).bands||'')}</dd>
   <dt>Gate rule</dt><dd class="small">A score counts towards a gate only when Pass (or Conditional with recorded conditions) and confirmed by a person. Stages signed off before quality scoring show scores as information only.</dd></dl></div>
   ${metricsAbout()}
+  ${siaAbout()}
   <div class="card"><h2>How to refresh</h2><p>Run the update instructions in <code>smd/prompt/smd-update-prompt.md</code>. The refreshed page is written to <code>smd/web/PMS_SMD_Dashboard.html</code>. Source badges: <b>declared</b> = document control / decision log / front-matter; <b>git</b> = commit history; <b>config</b> = SMD configuration; <b>inferred</b> (dotted) = derived from content or file names.</p></div>`;
 }
 /* ---------- router ---------- */
@@ -526,6 +589,7 @@ function route(){
   else if (r==='score') { html=vScore(arg); crumb.push(['Quality','#/quality'],[arg]); }
   else if (r==='metrics') { html=vMetrics(arg); crumb.push(['Delivery metrics']); }
   else if (r==='metric') { html=vMetric(arg); crumb.push(['Delivery metrics','#/metrics'],[arg]); }
+  else if (r==='sia') { html=vSia(arg); crumb.push(['SIA lane', arg ? '#/sia' : null]); if (arg.startsWith('run/')) crumb.push([arg.slice(4)]); }
   else if (r==='about') { html=vAbout(); crumb.push(['Data & quality']); }
   else html=vOverview();
   $('#view').innerHTML = html;
@@ -547,6 +611,7 @@ function wireFilters(){
 }
 /* ---------- chrome ---------- */
 $('#appname').textContent = D.app.code + ' – ' + D.app.name;
+if (SIA.present && SIA.page) { $('#siahref').href = SIA.page; $('#sialink').hidden = false; }
 $('#navstages').innerHTML = ST.map(s=>`<a href="#/stage/${s.seq}" data-r="stage"><span aria-hidden="true">${s.status==='Completed'?'✓':s.status==='In Progress'?'◐':'○'}</span> ${s.seq}. ${esc(s.name)}</a>`).join('');
 $('#chips').innerHTML = ['ALL', ...D.app.modules].map(m=>`<button class="chip" aria-pressed="${m===MOD}" data-m="${m}">${m==='ALL'?'All modules':m+' – '+esc(D.app.module_names[m]||'')}</button>`).join('');
 $('#chips').addEventListener('click', e=>{ const b=e.target.closest('.chip'); if(!b) return; MOD=b.dataset.m; document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed', c.dataset.m===MOD)); route(); });

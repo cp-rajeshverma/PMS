@@ -6,6 +6,8 @@
 > **v1.1 (13 Dec 2026):** adds the **Quality Review Score** per document set and stage, and the **Gap Score** per pair of consecutive stages (rubrics in `smd/rubrics/`, internal records in `memory/quality/`): §3, §5, §6, §6b, §7, §8, §9. A dashboard generated with v1.0 is upgraded with the update prompt's `--quality-upgrade` run, not by regenerating. Customer-facing wording follows PR-03: the dashboard never says who or what produced a review.
 >
 > **v1.2 (16 Dec 2026):** adds **Delivery Metrics** (catalogue in `smd/metrics/`, records in `memory/metrics/`, produced by the separate metrics prompt `smd-metrics-prompt.md`): §1, §3, §5, §6, §6c, §7, §8, §9. SMD only reads the latest metrics record and reports when a metrics refresh or a quality re-review is due; it never computes a metric. A v1.1 dashboard is upgraded with the update prompt's `--metrics-upgrade` run.
+>
+> **v1.3 (16 Dec 2026):** adds the **SIA lane** (SDLC in Action, the producer that writes sandbox drafts under `sia/`): §3, §5, §6, §6d, §7, §8, §9. SMD only reads `sia/runs/*/run.yaml`, pack-file headers and `sia/events.log`; sandbox documents never count in official status. Adds the `Vision` artifact type as a Stage 0 addendum. A v1.2 dashboard is upgraded with the update prompt's `--sia-upgrade` run (decisions D1–D4, 16 Dec 2026).
 
 ---
 
@@ -66,6 +68,7 @@ D:\POC\PMS\smd\
  │    ├── execute-prompt-file-smd-quality-review-prompt.md
  │    ├── smd-metrics-prompt.md                   # v1.2: refreshes delivery metrics (run separately)
  │    ├── execute-prompt-file-smd-metrics-prompt.md
+ │    ├── smd-sia-upgrade-prompt.md               # v1.3: one-time SIA lane upgrade (applied 16 Dec 2026)
  │    └── SDLC-Pipe_Master_Prompt.md   # phase-2 dynamic app prompt; NOT used by SMD, ignore it
  ├── rubrics\                 # v1.1, ALREADY EXISTS: rule catalogues (RUB-*.yaml, GAP-*.yaml, README.md); SMD reads only
  ├── metrics\                 # v1.2, ALREADY EXISTS: MET-CATALOG.yaml + README.md; SMD reads only
@@ -90,7 +93,8 @@ D:\POC\PMS\smd\
 3. creates `smd/web/` if it is missing and writes `smd/web/PMS_SMD_Dashboard.html` (plus `.smd-anchor.png`),
 4. **checks every `path` in the data resolves to an existing file** relative to the repo root, and lists any broken links as warnings,
 5. **re-checks every quality score** in `quality_scores` against its rule scores and rubric (§6b): the rubric's weights sum to 100, every rubric rule is present (scored or `na`), the recomputed score matches the stored one within 0.1, and the band matches. Mismatches are printed as warnings and the **recomputed** value wins,
-5a. *(v1.2)* **re-checks every metric status** in `metrics.items` against `smd/metrics/MET-CATALOG.yaml`: the metric ID exists in the catalogue version the record names, and the `green` / `amber` condition applied to `actual` gives the stored status. It does **not** recompute `actual`. A mismatch is printed as a warning and the status is shown as "check – status mismatch", and
+5a. *(v1.2)* **re-checks every metric status** in `metrics.items` against `smd/metrics/MET-CATALOG.yaml`: the metric ID exists in the catalogue version the record names, and the `green` / `amber` condition applied to `actual` gives the stored status. It does **not** recompute `actual`. A mismatch is printed as a warning and the status is shown as "check – status mismatch",
+5b. *(v1.3)* **checks the SIA lane:** the `sia` block has the expected shape; every `sia.runs[].documents[].path` and `master_path` resolves to an existing file (warnings, not errors); and **no object in `artifacts`, `coverage`, `findings` or `quality_scores` has a path under `sia/runs/`** (build fails), and
 6. prints the file size.
 
 Nothing except generated viewable output goes into `smd/web/`. If more pages are ever added (e.g. a printable `status-report.html`), they also go in `web/` and must also be self-contained.
@@ -175,6 +179,19 @@ metrics:                         # v1.2 – Delivery Metrics (values come only f
   # cadence_days and affects_health are taken from the catalogue `defaults`
 ```
 
+**SIA lane (v1.3)** – add to `smd-config.yaml`, plus the mapping lines `{ glob: "docs/00-vision/*.md", stage: 0, type: Vision, addendum: true }` and `{ glob: "sia/runs/**", kind: sia-run, feed: sia }`:
+
+```yaml
+sia:                              # v1.3 – SIA lane (read-only)
+  dir: sia
+  runs_glob: sia/runs/*/run.yaml
+  packs_glob: sia/packs/*/*.yaml  # latest revision file per pack is current
+  events_log: sia/events.log
+  page: sia/index.html            # linked as ../../sia/index.html from smd/web/
+  exclude_from_official: ["sia/runs/**"]   # artifacts, coverage, findings, gap and quality scores, repo KPIs
+  stage0_addendum: [Vision]       # artifact types shown on a signed-off stage without changing it
+```
+
 **Expected current PMS state:**
 - Stage 0 **Completed** (templates finalized)
 - Stage 1 **Completed** (mockups designed)
@@ -195,6 +212,7 @@ For each field, use the first source available. Record which one was used in `so
 Rules:
 - **Agent memory and session logs:** **summarize only** into `activity` entries (date, agent, one-line summary, file path). Never embed raw log text, prompts, secrets, credentials, personal data or salary figures.
 - **Quality review records** (`memory/quality/QR-*.md`, CONVENTIONS §3a) → `quality_scores` entries, their findings into `findings` (with `review: QR-NNN`) and their coverage tables into `coverage`. **SMD never scores anything itself**; it reads, re-checks and displays. Never copy `reviewer_tool` into the data, and never link the record files (they sit under the excluded `memory/` folder).
+- *(v1.3)* **SIA lane** (`sia/runs/*/run.yaml`, pack headers, `sia/events.log`) → the `sia` block (§6d). Never counted in official blocks.
 - *(v1.2)* **Delivery metrics records** (`memory/metrics/MR-*.md`) → the `metrics` block (§6c). Read the **front-matter only**; never read the input CSVs, never run `smd/metrics.mjs`, never link the record files.
 - **Decision logs** → `decisions` entries (id, title, date, author, stage, one-to-three-line summary, path).
 - **Code:** derive story / coding-step progress from story files (BMAD story status sections), branches and commits that reference story IDs, and test folders. Do not embed code contents. **Do index every tracked code and artifact file** in `repo_files` (path, folder, type, size, last commit date and author, linked story / artifact IDs taken from commit messages and front-matter), so the page can link to every file. Exclude binaries, `node_modules`, build outputs, `.git` and anything git-ignored. Exclude secrets files (`.env*`, keys) completely, not even their names.
@@ -243,13 +261,25 @@ Definitions, statuses and the overall RAG rule are in `smd/metrics/README.md`. S
 7. **Never invent a metric.** No record → "Not measured yet"; `no-data`, `not-applicable` and `target-not-set` are shown as labelled grey or hatched cells, never as Red or 0.
 8. **Wording (PR-03):** "Delivery Metrics", "Metrics refresh due", "No data", "N/A", "stale" – never a tool, model or agent name.
 
+## 6d. SIA lane (v1.3)
+
+SIA (SDLC in Action) produces drafts; SMD only observes them. File formats: CONVENTIONS §11.
+
+1. **Runs.** Read every `sia/runs/*/run.yaml` → `sia.runs[]` (id, status, started, path, coverage, documents with their review chunks). Take the document `revision` from the `-r0.N` suffix of its path. Never read the sandbox documents themselves.
+2. **Packs.** For each pack in `sia/packs/<APP>/`, take the highest `-r0.N` file as current; count items by `status` (`confirmed`, `proposed`, `changed`; `Rejected` is not shown) from their keys only. Never copy statements.
+3. **Pending reviews.** One entry per chunk in `Draft`, `In-review` or `Rework`, per reviewer role still due → `sia.pending_reviews[]`. `stale_chunks` = chunks in `Needs-regeneration`.
+4. **Events.** Each line of `sia/events.log` → one `activity` entry with `type: sia-session` (summarised as in §6; PR-03 wording). `sia.events` = number of lines.
+5. **Separation.** Nothing under `sia/runs/**` goes into `artifacts`, `coverage`, `findings`, `quality_scores` or any KPI; `sia-run` repo files are listed in the Repository tree only. SIA data never changes a stage, gate, health, score or metric.
+6. **Vision.** A `Vision` document in `docs/` (mapping `docs/00-vision/*.md`) is an artifact with `type: Vision`, `stage: 0`, `addendum: true`: listed on Stage 0 as an addendum row, never in Stage 0's percent or gate. A Vision draft under `sia/runs/**` appears only in the SIA lane.
+7. **No `sia/` folder** → `sia.present: false`, empty lists, "No SIA runs yet"; the top-bar SIA link is hidden.
+
 ## 7. Data schema (`smd-data.json`)
 
 Keep this shape stable. It is designed so the future SDLC-Pipe app can import it.
 
 ```json
 {
-  "meta": { "smd_version": "1.2", "generated_at": "ISO-8601", "generated_by": "agent/session id",
+  "meta": { "smd_version": "1.3", "generated_at": "ISO-8601", "generated_by": "agent/session id",
             "repo_root": "D:\\POC\\PMS", "repo_commit": "sha|null", "previous_snapshot": "file|null",
             "repo_rel_prefix": "../../", "remote_base_url": "url|null" },
   "app": { "code": "PMS", "name": "Payroll Management System", "modules": ["EIMS","AMS","LMS","SMS"],
@@ -276,7 +306,8 @@ Keep this shape stable. It is designed so the future SDLC-Pipe app can import it
                    "module": "ALL|EIMS|AMS|LMS|SMS", "author": "", "reviewers": [], "version": "",
                    "status": "Planned|Draft|In Review|Rework|Approved|Superseded",
                    "planned": "", "completed": "", "last_updated": "", "path": "", "summary": "",
-                   "depends_on": [], "source": "", "quality_score": "QR-NNN|null" } ],
+                   "depends_on": [], "source": "", "quality_score": "QR-NNN|null",
+                   "addendum": false } ],                     // v1.3: type also "Vision" (Stage 0 addendum)
   "stories": [ { "id": "", "epic": "", "module": "", "title": "", "status": "",
                  "steps": { "drafted": "", "approved": "", "branch": "", "implemented": "", "unit_tests": "",
                             "dod": "", "code_review": "", "qa_review": "", "merged_ci": "", "done": "" } } ],
@@ -318,16 +349,25 @@ Keep this shape stable. It is designed so the future SDLC-Pipe app can import it
                "refresh_due": [ { "kind": "metrics-due|metrics-newly-applicable|quality-rereview-due|no-metrics-record",
                                   "reason": "", "command": "", "ids": [] } ] },
   "decisions": [ { "id": "", "title": "", "date": "", "author": "", "stage": 0, "summary": "", "path": "" } ],
-  "activity":  [ { "date": "", "actor": "", "kind": "human|agent", "type": "commit|session|review|quality-review|metrics-refresh|decision|status-change",
+  "activity":  [ { "date": "", "actor": "", "kind": "human|agent", "type": "commit|session|review|quality-review|metrics-refresh|sia-session|decision|status-change",
                    "summary": "", "ref": "" } ],
   "change_requests": [ { "id": "", "title": "", "requester": "", "modules": [], "type": "", "priority": "",
                          "status": "", "pipeline": "", "path": "" } ],
   "risks": [ { "id": "", "summary": "", "impact": "", "owner": "", "status": "" } ],
-  "repo_files": [ { "path": "services/lms/src/leave.controller.js", "folder": "services/lms/src", "kind": "code|test|config|artifact|doc|log|memory",
+  "repo_files": [ { "path": "services/lms/src/leave.controller.js", "folder": "services/lms/src", "kind": "code|test|config|artifact|doc|log|memory|sia-run",
                     "ext": ".js", "size": 0, "last_updated": "", "last_author": "", "links": ["STORY-LMS-03"] } ],
   "changes_since_last": [ { "entity": "", "id": "", "change": "", "from": "", "to": "" } ],
   "data_quality": { "artifacts_declared": 0, "artifacts_inferred": 0, "scores_recomputed": 0, "scores_mismatched": 0,
-                    "metric_status_checked": 0, "metric_status_mismatched": 0, "warnings": [] }
+                    "metric_status_checked": 0, "metric_status_mismatched": 0, "sia_runs_read": 0, "sia_chunks_read": 0, "warnings": [] },
+  "sia": { "present": true, "page": "../../sia/index.html",
+           "packs": { "nontech": { "confirmed": 0, "proposed": 0, "changed": 0 }, "tech": { "confirmed": 0, "proposed": 0, "changed": 0 }, "revision": "r0.1" },
+           "runs": [ { "id": "RUN-001", "status": "Active|Closed", "started": "", "path": "sia/runs/RUN-001/run.yaml",
+                       "coverage": { "total": 0, "covered": 0, "orphans": 0 },
+                       "documents": [ { "code": "", "type": "", "path": "", "master_path": "", "revision": "",
+                                        "chunks": [ { "id": "A", "sections": "", "status": "Draft|In-review|Validated|Rework|Needs-regeneration", "rev": 1,
+                                                      "reviewers": [], "reviewed_by": "", "on_behalf_of": "", "date": "", "stale_reason": "" } ] } ] } ],
+           "pending_reviews": [ { "run": "", "document": "", "chunk": "", "role": "" } ],
+           "stale_chunks": 0, "events": 0 }
 }
 ```
 
@@ -364,7 +404,10 @@ Keep this shape stable. It is designed so the future SDLC-Pipe app can import it
 7. **Activity (`#/activity`):** combined human and agent activity feed (commits, agent sessions, reviews, quality reviews, status changes), filterable by actor and type.
 8. **Change Requests (`#/crs`):** CR intake list and CR pipelines with their own mini strips. Show an empty state before go-live.
 9. **Trend (`#/trend`):** artifacts approved and stories done over time, from the snapshot history embedded in `meta` as a compact series.
-10. **About / Data quality (`#/about`):** sources, counts of declared vs inferred values, *(v1.1)* scores recomputed and mismatched, the scoring formulas (from the rubric README), *(v1.2)* metric statuses checked and mismatched, the metric status and RAG rules (from the metrics README), warnings, and how to refresh (dashboard, quality review and metrics prompts).
+9a. **SIA lane (`#/sia`, v1.3):** runs table (id, status, started, documents, chunks validated / total, coverage); per document a **chunk strip** (status icon and label, never colour alone) with reviewer roles and "validated on behalf of" marking; pending reviews by role; pack counts (non-tech and tech, confirmed / proposed / changed); the coverage line; and, for modules with a master BRD, a **shadow-run** row linking the sandbox file and the master file (relative links). Header note: "SIA documents are drafts in a sandbox and are not counted in official status". Empty state: "No SIA runs yet".
+9b. **SIA run (`#/sia/run/{id}`, v1.3):** the same for one run, with its `sia-session` lines from Activity.
+9c. **Top bar (v1.3):** on every page, `SMD` (current) and `SIA` (link to `sia.page`, same tab); the SIA link is hidden when `sia.present` is false. Left-nav entry **SIA lane**. Overview card **"SIA lane (not part of official status)"** under the pipeline strip (active runs, chunks validated / total, pending reviews by role, stale chunks, pack items confirmed / proposed) – no KPI tile, no health effect. Stage 0 page: a small **Addendum** row when a Vision document exists, never in the percent or gate.
+10. **About / Data quality (`#/about`):** *(v1.3)* SIA runs read, chunks read, and "SIA documents are drafts in a sandbox and are not counted in official status"; sources, counts of declared vs inferred values, *(v1.1)* scores recomputed and mismatched, the scoring formulas (from the rubric README), *(v1.2)* metric statuses checked and mismatched, the metric status and RAG rules (from the metrics README), warnings, and how to refresh (dashboard, quality review and metrics prompts).
 
 UX: a persistent left nav, a breadcrumb, a global search box (artifacts, stories, decisions), a module filter chip row (All / EIMS / AMS / LMS / SMS) that applies across screens (including the gap heatmap and `by_module` scores), and a light theme with a dark-mode toggle.
 
@@ -387,5 +430,9 @@ UX: a persistent left nav, a breadcrumb, a global search box (artifacts, stories
 - [ ] *(v1.2)* Every metric value on the page equals its MR record; `build.mjs` reports metric statuses checked and mismatched; no record or input file from `memory/metrics/` is linked.
 - [ ] *(v1.2)* `no-data`, `not-applicable` and `target-not-set` metrics are labelled grey or hatched, never Red or 0; with no MR record, `#/metrics` shows "Not measured yet" and a refresh-due entry.
 - [ ] *(v1.2)* With `affects_health: false`, no metric changes health or any gate; the refresh-due list shows ready-to-paste commands for metrics and stale quality scores.
+- [ ] *(v1.3)* The top bar shows `SMD | SIA`; the SIA link opens `../../sia/index.html` when `sia/` exists and is hidden otherwise.
+- [ ] *(v1.3)* With a sandbox run present, `#/sia` lists runs, chunk statuses, pending reviews by role, pack counts and coverage; with none, it shows "No SIA runs yet".
+- [ ] *(v1.3)* No number on the Overview (stages, artifacts approved, stories, findings, gap or quality scores, health) changes because of any file under `sia/`; no document under `sia/runs/` appears in the artifact register, coverage or findings; `build.mjs` fails if one does.
+- [ ] *(v1.3)* Stage 0 stays Completed with an unchanged gate when a Vision document is added (addendum row only).
 
 **PROMPT END**

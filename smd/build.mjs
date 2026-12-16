@@ -1,4 +1,4 @@
-// SMD build (v1.1) – injects smd-data.json and the token logs into smd-template.html → web/PMS_SMD_Dashboard.html (single dashboard, D-96)
+// SMD build (v1.3) – injects smd-data.json and the token logs into smd-template.html → web/PMS_SMD_Dashboard.html (single dashboard, D-96)
 // Zero dependencies (Node built-ins only). Usage: node smd/build.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -90,6 +90,35 @@ if (data.metrics && Array.isArray(data.metrics.items) && data.metrics.items.some
 }
 if (data.data_quality) { data.data_quality.metric_status_checked = mChecked; data.data_quality.metric_status_mismatched = mMismatched; }
 
+// 2d. SIA lane (v1.3, step 5b): shape, links (warnings) and separation from the official blocks (build fails)
+const swarn = [], sbroken = [], sleak = [];
+const SIA_RUNS = /(^|\/)sia\/runs\//;
+if (data.sia !== undefined) {
+  const S = data.sia;
+  const bad = (m) => swarn.push('shape: ' + m);
+  if (typeof S !== 'object' || S === null) bad('sia is not an object');
+  else {
+    if (typeof S.present !== 'boolean') bad('sia.present must be true/false');
+    if (!Array.isArray(S.runs)) bad('sia.runs must be a list');
+    if (!Array.isArray(S.pending_reviews)) bad('sia.pending_reviews must be a list');
+    if (!S.packs || !S.packs.nontech || !S.packs.tech) bad('sia.packs.nontech / sia.packs.tech missing');
+    if (typeof S.stale_chunks !== 'number' || typeof S.events !== 'number') bad('sia.stale_chunks / sia.events must be numbers');
+    for (const r of S.runs || []) {
+      if (!r.id || !Array.isArray(r.documents)) { bad(`run ${r.id || '?'}: id or documents missing`); continue; }
+      if (r.path && !fs.existsSync(path.join(ROOT, r.path))) sbroken.push(r.path);
+      for (const d of r.documents) {
+        if (!Array.isArray(d.chunks)) bad(`${r.id} ${d.code}: chunks missing`);
+        for (const p of [d.path, d.master_path]) if (p && !fs.existsSync(path.join(ROOT, p))) sbroken.push(p);
+      }
+    }
+  }
+}
+const scanLeak = (block, list) => (list || []).forEach(o => JSON.stringify(o, (k, v) => { if (typeof v === 'string' && SIA_RUNS.test(v) && /path|file|evidence|source|target|ref/i.test(k)) sleak.push(`${block}: ${v}`); return v; }));
+scanLeak('artifacts', data.artifacts); scanLeak('coverage', data.coverage); scanLeak('findings', data.findings); scanLeak('quality_scores', data.quality_scores);
+if (data.data_quality && data.sia) { data.data_quality.sia_runs_read = (data.sia.runs || []).length;
+  data.data_quality.sia_chunks_read = (data.sia.runs || []).reduce((t, r) => t + (r.documents || []).reduce((u, d) => u + (d.chunks || []).length, 0), 0); }
+if (sleak.length) { console.error('SIA error – sandbox paths found in official blocks (sia/runs/** is never official):'); sleak.forEach(x => console.error('  ' + x)); process.exit(1); }
+
 // 3. inject (escape "</script" and U+2028/2029 so the JSON cannot break out of its script tag)
 const json = JSON.stringify(data)
   .replace(/<\/(script)/gi, '<\\/$1')
@@ -155,6 +184,9 @@ if (tokens) console.log(`Token sections (internal – remove manually before sha
 console.log(`Linked paths checked: ${paths.size}; broken: ${broken.length}`);
 console.log(`Quality scores: ${(data.quality_rubrics || []).length} rubric(s), ${recomputed} score(s) recomputed, ${mismatched} mismatched`);
 console.log(`Delivery metrics: ${mChecked} status(es) checked, ${mMismatched} mismatched`);
+console.log(`SIA lane: ${data.sia ? (data.sia.present ? (data.sia.runs || []).length + ' run(s), ' + (data.data_quality.sia_chunks_read || 0) + ' chunk(s)' : 'no SIA runs yet') : 'not configured'}; broken SIA links: ${sbroken.length}; sandbox paths in official blocks: ${sleak.length}`);
+swarn.forEach(w => console.log('  SIA WARNING:', w));
+sbroken.forEach(p => console.log('  SIA BROKEN LINK:', p));
 mwarn.forEach(w => console.log('  METRICS WARNING:', w));
 qwarn.forEach(w => console.log('  QUALITY WARNING:', w));
 broken.forEach(p => console.log('  BROKEN LINK:', p));

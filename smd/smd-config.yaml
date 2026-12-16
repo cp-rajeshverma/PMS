@@ -40,6 +40,7 @@ pipelines:
 mapping:   # repo path glob -> stage / artifact type
   - { glob: "templates/**",                         stage: 0, type: Template }
   - { glob: "README.md",                            stage: 0, type: Governance }
+  - { glob: "docs/00-vision/*.md",                  stage: 0, type: Vision, addendum: true }   # v1.3 – Vision & Objective (Stage 0 addendum, D1); never from sia/runs/**
   - { glob: "docs/01-ux/ux-journey-index.md",       stage: 1, type: UXJourneyIndex }
   - { glob: "docs/01-ux/mockups/html/*.html",       stage: 1, type: Mockup }
   - { glob: "docs/01-ux/mockups/png/*.png",         stage: 1, type: Screenshot }   # mapped to screens by file-name prefix (a=AMS, e=EIMS, l=LMS, s=SMS, s-/sh=Shell)
@@ -64,6 +65,7 @@ mapping:   # repo path glob -> stage / artifact type
   - { glob: "platform/**",                          stage: 5, kind: code }
   - { glob: "infra/**",                             stage: 7, kind: config }
   - { glob: ".github/workflows/**",                 stage: 7, kind: config }
+  - { glob: "sia/runs/**",                          kind: sia-run, feed: sia }   # v1.3 – SIA sandbox: SIA lane only, never official (D4)
 
 exclude:   # never indexed or linked
   - ".git/**"
@@ -123,3 +125,12 @@ metrics:                         # v1.2 – Delivery Metrics (added 2026-12-16, 
   records_dir: memory/metrics     # internal records; front-matter read, never linked
   inputs_dir: memory/metrics/inputs   # checked by modification time only, never read by SMD
   # cadence_days and affects_health are taken from the catalogue `defaults`
+
+sia:                              # v1.3 – SIA lane (read-only; added 2026-12-16, --sia-upgrade)
+  dir: sia
+  runs_glob: sia/runs/*/run.yaml
+  packs_glob: sia/packs/*/*.yaml  # latest revision file per pack is current
+  events_log: sia/events.log
+  page: sia/index.html            # linked as ../../sia/index.html from smd/web/
+  exclude_from_official: ["sia/runs/**"]   # artifacts, coverage, findings, gap and quality scores, repo KPIs
+  stage0_addendum: [Vision]       # artifact types shown on a signed-off stage without changing it

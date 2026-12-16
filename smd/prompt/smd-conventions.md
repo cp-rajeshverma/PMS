@@ -10,7 +10,7 @@ Add this at the top of every key artifact (BRD, HLD, Brief, PRD, UX Spec, Archit
 ---
 smd:
   code: PMS-BRD-001            # <APP>-<TYPE>-<NNN>; delta artifacts in CRs: PMS-CR-2027-03-BRD
-  type: BRD                    # Template|Mockup|BRD|HLD|Brief|PRD|UXSpec|Architecture|Epic|Story|TestPlan|TestReport|ReleaseNote|Runbook|Other
+  type: BRD                    # Template|Vision|Mockup|BRD|HLD|Brief|PRD|UXSpec|Architecture|Epic|Story|TestPlan|TestReport|ReleaseNote|Runbook|Other
   stage: 2                     # stage number from smd-config.yaml
   step: null                   # e.g. PRD, Architecture (BMAD steps)
   module: ALL                  # ALL|EIMS|AMS|LMS|SMS
@@ -21,8 +21,12 @@ smd:
   planned: 2026-12-05
   completed: null              # set when Approved
   depends_on: [PMS-MOCKUP-001, PMS-TEMPLATE-BRD]
+  origin: sia                  # optional (v1.3): set only on documents written by an SIA run
+  run: RUN-001                 # optional (v1.3): the SIA run that wrote it (with origin: sia)
 ---
 ```
+
+`Vision` (Vision & Objective, v1.3) is a **Stage 0 addendum**: it is listed on the Stage 0 page but never changes Stage 0's status, percent or gate. A document with `origin: sia` is a sandbox draft (under `sia/runs/`) and is **never counted as an official artifact**; SMD shows it only in the SIA lane.
 
 For non-Markdown files (Word, PDF, Figma exports, images), add a **sidecar file** with the same name plus `.smd.yaml` next to it, e.g. `PMS_Mockups_v1.pdf.smd.yaml`, containing the same keys.
 
@@ -182,7 +186,7 @@ Also reference the story ID in branch names and commit messages, e.g. `feat(LMS-
 
 ## 8. Agent memory and session logs
 
-No format is required. SMD summarizes them into the activity feed and never embeds them. Agents writing session logs should start each one with a line in this form:
+No format is required. SMD summarizes them into the activity feed and never embeds them. SIA writes its events (`sia/events.log`) in the same line format, with `Agent: SIA-…` (v1.3). Agents writing session logs should start each one with a line in this form:
 
 `Session: <date> · Agent: <BMAD role> · Stage: <n> · Story/Artifact: <id> · Outcome: <one line>`
 
@@ -204,3 +208,32 @@ Readings: Claude app / Cowork – ask for the session's usage explanation; Claud
 ## 10. Rubrics — `smd/rubrics/`
 
 Rubrics are rule catalogues in YAML: `RUB-<SET>.yaml` for one document set, `GAP-<SRC>-<TGT>.yaml` for a pair. Each rule has an `id`, `criterion`, `weight` (weights sum to 100 per rubric), optional `critical: true` (knockout) and `anchors` for scores 0, 2 and 4. A change to a rule, weight or threshold bumps the rubric `version` and adds a line to the change log in `smd/rubrics/README.md`. Scores made under different rubric versions are marked and not trended as like-for-like.
+
+## 11. SIA runs (v1.3) — `sia/runs/RUN-nnn/run.yaml`
+
+SIA (the producer) writes draft documents into its own sandbox, `sia/runs/RUN-nnn/`, laid out like `docs/`. Each save is a new revision file (`…-r0.2.md`); nothing in `docs/` or `templates/` is changed. SMD (the observer) reads `run.yaml` and shows it in the **SIA lane** only; sandbox documents never count in official status, coverage, findings, gap or quality scores.
+
+`run.yaml` (written by SIA, read by SMD):
+
+```yaml
+run: RUN-001
+app: PMS
+status: Active                 # Active | Closed
+started: 2026-12-16
+documents:
+  - code: PMS-BRD-M3-LMS
+    type: BRD
+    path: sia/runs/RUN-001/docs/02-brd/PMS-BRD-M3-LMS-r0.2.md
+    master_path: docs/02-brd/PMS-BRD-M3-LMS.md     # read-only comparison target, may be null
+    chunks:
+      - { id: A, sections: "§1–§6", reviewers: [Product owner, Business analyst], status: Validated, rev: 1,
+          reviewed_by: Rajesh Verma, on_behalf_of: Product owner, date: 2026-12-16, sources: [NT-0008, UJ-LMS-01] }
+      - { id: C, sections: "§8–§9", status: Needs-regeneration, rev: 1, stale_reason: "NT-0007 changed" }
+coverage: { total: 6, covered: 6, orphans: 0 }
+```
+
+- Chunk status: `Draft | In-review | Validated | Rework | Needs-regeneration`. A **review chunk** is the unit of review defined by the document's prompt template; the document status rolls up from its chunks.
+- `reviewed_by` + `on_behalf_of` record who validated a chunk and for which role (POC rule: one person may validate on behalf of each role).
+- **Pack files** (`sia/packs/<APP>/nontech-pack-r0.N.yaml`, `tech-pack-r0.N.yaml`; the highest revision is current): SMD counts items by `status` (`Proposed | Confirmed | Changed | Rejected`) and never copies statements into `smd-data.json`.
+- **Events** (`sia/events.log`): one line per action in the §8 session-line format, with `Agent: SIA-…`; SMD shows them in Activity as `sia-session`.
+- Wording on the dashboard (PR-03): "SIA run", "review chunk", "validated on behalf of", "needs regeneration" – never a tool, model or agent name.

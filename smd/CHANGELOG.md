@@ -1,5 +1,14 @@
 # SMD changelog
 
+## 2026-12-16 23:40 IST – refresh (SIA lane added, dashboard v1.3; metrics set up; health Green)
+
+- Upgrade `--sia-upgrade` (v1.2 → v1.3, `smd/prompt/smd-sia-upgrade-prompt.md`, decisions D1–D4 of 16 Dec 2026): `SMD | SIA` top bar (SIA link hidden until `sia/` exists), left-nav entry **SIA lane**, Overview card "SIA lane (not part of official status)", SIA lane and SIA run screens (`#/sia`, `#/sia/run/{id}`), Stage 0 addendum row for a Vision document, About section. Config `sia` block, `Vision` artifact type (Stage 0 addendum) and `sia/runs/**` → `sia-run` mapping; CONVENTIONS §1 and new §11; generate and update prompts extended. The build now checks the SIA block and fails if a sandbox path appears in an official block. Token sections untouched.
+- Refreshed from commit `3b2422b` (5 commits since `606b0f0`: the previous refresh, its usage reading and rebuild, the delivery-metrics setup and the requirements baseline); clean working tree apart from this run.
+- SIA: no `sia/` folder yet – the lane shows "No SIA runs yet". No official figure changed.
+- Metrics: records folder and input files set up; requirements baseline recorded (BRD v1.6). Still no measurement – refresh due changed from `setup` to `refresh --period 2026-11-15..2026-12-16`; the five quality re-reviews stay due.
+- Quality: scores unchanged (15 recomputed, 3 mismatched as before). Health stays **Green**: no Critical or High finding open, nothing overdue.
+- Data: two activity entries, four changes recorded, one next action updated.
+
 ## 2026-12-16 16:34 IST – refresh (Delivery Metrics added, dashboard v1.2; catalogue 1.0 approved; health Green)
 
 - Upgrade `--metrics-upgrade` (v1.1 → v1.2): new **Delivery metrics** screen (`#/metrics`, per-stage tabs) and metric detail (`#/metric/{id}`), Delivery metrics panel on each stage, two Overview tiles (Delivery metrics, Refresh due), a dismissible refresh-due banner, About section, left-nav entry; the build now re-checks metric statuses against the catalogue. Token sections untouched.
