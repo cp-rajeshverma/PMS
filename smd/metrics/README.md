@@ -106,7 +106,7 @@ The template is generic. For PMS (a lightweight POC) the catalogue proposes:
 | MET-5-04 Lead Time | target open | **target to agree** (proposal ≤ 5 days) | Template gives no value |
 | "Unit Test Coverage & Build Pass Rate", "Test Execution & Pass Rate" | one row each | **split into a / b** | One number per metric |
 
-All **Amber bands** are proposals (the template gives targets only). Review them with the targets before the catalogue leaves `status: draft`.
+All **Amber bands** are proposals (the template gives targets only). Approved with the catalogue on 2026-12-16 (D-236).
 
 ## 6. Health and gates
 
@@ -150,5 +150,6 @@ Catalogue changes bump `version` and are noted in §9. A record names the catalo
 
 | Date | Version | Change |
 |---|---|---|
+| 2026-12-16 | 1.0 (approved) | Catalogue approved as drafted by the product owner (D-236): PMS tailoring (§5), Amber bands, 14-day cadence, information only. MET-5-04 Lead Time keeps no target until one is agreed |
 | 2026-12-16 | 1.0 (draft) | Calculator `smd/metrics.mjs` with tests added; `baseline.csv` input added; MET-X-03 / MET-1-01 sources set to `baseline`; MET-2-03 and MET-6-02 source lists corrected |
 | 2026-12-16 | 1.0 (draft) | Initial catalogue from the SDLC Delivery Assurance Metric Report template, mapped to PMS stages 0–8, with proposed PMS tailoring and Amber bands |

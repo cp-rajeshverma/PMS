@@ -1,7 +1,7 @@
 smd-metrics-catalog:
   id: MET-CATALOG
   version: "1.0"
-  status: draft                     # draft until Rajesh / BA / Architect agree it (README §8)
+  status: approved                  # approved 2026-12-16 by the product owner (D-236); Lead Time (MET-5-04) target still to agree
   source_template: "SDLC Delivery Assurance Metric Report (generic reference, mandatory / good-to-have)"
   owner: Delivery Assurance
   # SMD and the metrics session never write to this file. Changes go through the change log in README §9.

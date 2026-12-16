@@ -328,7 +328,13 @@ test('catalogue problems fail loudly', () => {
 });
 test('missing data file and unapproved catalogue are warnings, not failures', () => {
   const { root } = makeRepo(); fs.rmSync(path.join(root, 'smd/smd-data.json'));
+  const p = path.join(root, 'smd/metrics/MET-CATALOG.yaml');
+  fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/status: approved/, 'status: draft'));
   const out = run(root);
   assert.ok(out.warnings.some(w => /smd-data.json not found/.test(w)));
   assert.ok(out.warnings.some(w => /is "draft"/.test(w)));
+});
+test('an approved catalogue gives no draft warning', () => {
+  const { root } = makeRepo();
+  assert.ok(!run(root).warnings.some(w => /is "draft"/.test(w)));
 });
