@@ -21,7 +21,7 @@ Metrics that the quality records already measure are **reused, not re-measured**
 |---|---|
 | MET-2-01 Requirements Traceability Coverage | Gap Score component C of GAP-UX-BRD, GAP-BRD-HLD (later GAP-PRD-STORIES); actual = lowest pair |
 | MET-2-02 Design Review Blocker & Major Count | Open Critical / High findings of RUB-HLD, GAP-BRD-HLD and HLD review records |
-| MET-2-03 Backlog Refinement Readiness | Story front-matter `dor: true`; RUB-STORY once it exists |
+| MET-2-03 Backlog Refinement Readiness | Stories with `sprint` and `dor: true` in `smd-data.json` (from story front-matter), for the next 2 sprints in `sprints.csv`; RUB-STORY once it exists |
 | MET-X-03 / MET-1-01 Scope Creep, RSI | One requirement-ID diff (sign-off version vs current), two views |
 
 A reused value carries the QR record ID it came from. If that QR record is stale, the metric is shown as **stale** as well.
@@ -73,7 +73,7 @@ CSV, UTF-8, header row, ISO dates (`yyyy-mm-dd`), one row per event. `module` is
 
 Requirement baselines are read from git: the calculator compares the table rows that define an ID (`| FR-LMS-001 | … |`, also BR, VR, NFR) in `path` at `commit` with the working tree. Added, changed (row text differs) and deleted IDs feed MET-X-03 and MET-1-01.
 
-Sources that already exist are read directly: `smd/smd-data.json` (stages, milestones, risks, findings), `memory/quality/` (QR records), and the repo (requirement IDs by document version, story files, OpenAPI files).
+Sources that already exist are read directly: `smd/smd-data.json` (stages, milestones, risks, findings, stories, and the quality scores the SMD update has already recomputed), and the repo (OpenAPI files, HLD API tables).
 
 ### 4a. How the calculator reads the template (where the template is open to interpretation)
 
