@@ -1,5 +1,15 @@
 # SMD changelog
 
+## 2026-12-16 14:07 IST – refresh (BRD v1.6 and HLD v1.3 baselines; Gap Scores QR-014 and QR-015; Stage 3 closed on Conditional; health Green)
+
+- Refreshed from commit `5e96c28` (32 commits since `ce94cb2`: BRD set v1.5 (D-225), HLD set v1.2 (D-227), BRD v1.6 / HLD v1.3 baselines (D-231), two Gap Scores, closure decisions, internal housekeeping); clean working tree.
+- Artifacts: the six BRD documents are now v1.6 and the fourteen HLD documents v1.3 (approved baselines, D-231). Decisions D-225 to D-233 added; review RV-30 (impact of BRD v1.1 to v1.5 on the HLD) added; 22 files in the file index updated, 1 added.
+- Quality: Gap Score **QR-014** (BRD v1.5 → HLD v1.2) 80.1 Fail, stale. Gap Score **QR-015** (BRD v1.6 → HLD v1.3, gate-grade) recorded 83.3 Fail, confirmed, current – the only knockout is NFR-02 (availability target verified in the production simulation, not in the POC); the dashboard counts open findings only (D-228 (2)) and shows 92.0, still Fail. Stage 3 is information only (signed off 9 Dec 2026, D-216), so the gate decision and health are unchanged.
+- Closure: Stage 3 closed on Conditional by product-owner decision (D-232, D-233): NFR-02 and BR-AUTH-06 accepted as risks, the other 60 QR-015 findings deferred to change requests, conditions recorded. Risk R-09 added.
+- Findings: 117 added (QR-014: 55, QR-015: 62; ids shown as QR-014-QF-001 and QR-015-QF-001 because the QF numbers restart). QR-014: 20 Resolved, 35 Deferred-to-CR; QR-015: 60 Deferred-to-CR, 2 Accepted-risk; QR-006 findings QF-075 to QF-083 follow QR-015 (4 Resolved, 5 Deferred-to-CR); QR-008 and QR-013 record updates applied. Open Critical / High findings: none.
+- Health stays **Green**: no Critical or High finding open, nothing overdue.
+- Data: coverage BRD→HLD re-measured (310 ids, 303 covered, 7 partial, no orphan); nine activity entries and the commit list added; trend extended; next actions updated (17 HLD fixes before the build, QF-004 before the HLD→Architecture gap check, BRD wording at the next change, stale re-reviews); data-quality warnings updated (colliding finding ids, recomputed scores).
+
 ## 2026-12-13 23:45 IST – refresh (BRD set v1.4 approved; QR-013 confirmed; health Green)
 
 - Refreshed from commit `ce94cb2` (5 commits since `5b850fe`: the previous refresh, BRD set v1.4 approved (D-224), QR-013 confirmed and BRD findings resolved, internal housekeeping); clean working tree.
