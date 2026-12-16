@@ -4,6 +4,8 @@
 > The heavier, full-stack option (SDLC-Pipe v2) is kept separately as the phase-2 option.
 >
 > **v1.1 (13 Dec 2026):** adds the **Quality Review Score** per document set and stage, and the **Gap Score** per pair of consecutive stages (rubrics in `smd/rubrics/`, internal records in `memory/quality/`): §3, §5, §6, §6b, §7, §8, §9. A dashboard generated with v1.0 is upgraded with the update prompt's `--quality-upgrade` run, not by regenerating. Customer-facing wording follows PR-03: the dashboard never says who or what produced a review.
+>
+> **v1.2 (16 Dec 2026):** adds **Delivery Metrics** (catalogue in `smd/metrics/`, records in `memory/metrics/`, produced by the separate metrics prompt `smd-metrics-prompt.md`): §1, §3, §5, §6, §6c, §7, §8, §9. SMD only reads the latest metrics record and reports when a metrics refresh or a quality re-review is due; it never computes a metric. A v1.1 dashboard is upgraded with the update prompt's `--metrics-upgrade` run.
 
 ---
 
@@ -26,6 +28,7 @@ For any stakeholder, SMD must answer these questions within 10 seconds:
 4. Do the artifacts agree with each other? (reviews, gaps between consecutive stages, coverage, **gap scores**)
 5. How good is each stage's output? (**Quality Review Score** per document set and stage, against a published rubric)
 6. What changed since the last update?
+7. *(v1.2)* How is delivery performing against the agreed metrics, and is any refresh or re-review due?
 
 ## 2. Hard constraints
 
@@ -61,8 +64,12 @@ D:\POC\PMS\smd\
  │    ├── smd-conventions.md
  │    ├── smd-quality-review-prompt.md            # v1.1: scores a document set or a pair (run separately)
  │    ├── execute-prompt-file-smd-quality-review-prompt.md
+ │    ├── smd-metrics-prompt.md                   # v1.2: refreshes delivery metrics (run separately)
+ │    ├── execute-prompt-file-smd-metrics-prompt.md
  │    └── SDLC-Pipe_Master_Prompt.md   # phase-2 dynamic app prompt; NOT used by SMD, ignore it
  ├── rubrics\                 # v1.1, ALREADY EXISTS: rule catalogues (RUB-*.yaml, GAP-*.yaml, README.md); SMD reads only
+ ├── metrics\                 # v1.2, ALREADY EXISTS: MET-CATALOG.yaml + README.md; SMD reads only
+ ├── metrics.mjs              # v1.2: metric calculator, created and run by the metrics prompt only; SMD never runs it
  ├── web\                     # GENERATED static output: the only folder to view or attach
  │    ├── PMS_SMD_Dashboard.html   # template + data, single self-contained file
  │    └── .smd-anchor.png          # 1×1 marker used to detect "inside a checkout" (see §2a)
@@ -82,7 +89,8 @@ D:\POC\PMS\smd\
 2. escapes `</script` inside the JSON,
 3. creates `smd/web/` if it is missing and writes `smd/web/PMS_SMD_Dashboard.html` (plus `.smd-anchor.png`),
 4. **checks every `path` in the data resolves to an existing file** relative to the repo root, and lists any broken links as warnings,
-5. **re-checks every quality score** in `quality_scores` against its rule scores and rubric (§6b): the rubric's weights sum to 100, every rubric rule is present (scored or `na`), the recomputed score matches the stored one within 0.1, and the band matches. Mismatches are printed as warnings and the **recomputed** value wins, and
+5. **re-checks every quality score** in `quality_scores` against its rule scores and rubric (§6b): the rubric's weights sum to 100, every rubric rule is present (scored or `na`), the recomputed score matches the stored one within 0.1, and the band matches. Mismatches are printed as warnings and the **recomputed** value wins,
+5a. *(v1.2)* **re-checks every metric status** in `metrics.items` against `smd/metrics/MET-CATALOG.yaml`: the metric ID exists in the catalogue version the record names, and the `green` / `amber` condition applied to `actual` gives the stored status. It does **not** recompute `actual`. A mismatch is printed as a warning and the status is shown as "check – status mismatch", and
 6. prints the file size.
 
 Nothing except generated viewable output goes into `smd/web/`. If more pages are ever added (e.g. a printable `status-report.html`), they also go in `web/` and must also be self-contained.
@@ -157,6 +165,16 @@ quality:                         # v1.1 – Quality Review Score and Gap Score
 
 A set or pair whose rubric file does not exist yet is shown as "No rubric yet", never as a zero score.
 
+**Metrics settings (v1.2)** – add to `smd-config.yaml`:
+
+```yaml
+metrics:                         # v1.2 – Delivery Metrics (values come only from memory/metrics/ records)
+  catalog: smd/metrics/MET-CATALOG.yaml
+  records_dir: memory/metrics     # internal records; read front-matter only, never linked
+  inputs_dir: memory/metrics/inputs   # checked by modification time only, never read by SMD
+  # cadence_days and affects_health are taken from the catalogue `defaults`
+```
+
 **Expected current PMS state:**
 - Stage 0 **Completed** (templates finalized)
 - Stage 1 **Completed** (mockups designed)
@@ -177,6 +195,7 @@ For each field, use the first source available. Record which one was used in `so
 Rules:
 - **Agent memory and session logs:** **summarize only** into `activity` entries (date, agent, one-line summary, file path). Never embed raw log text, prompts, secrets, credentials, personal data or salary figures.
 - **Quality review records** (`memory/quality/QR-*.md`, CONVENTIONS §3a) → `quality_scores` entries, their findings into `findings` (with `review: QR-NNN`) and their coverage tables into `coverage`. **SMD never scores anything itself**; it reads, re-checks and displays. Never copy `reviewer_tool` into the data, and never link the record files (they sit under the excluded `memory/` folder).
+- *(v1.2)* **Delivery metrics records** (`memory/metrics/MR-*.md`) → the `metrics` block (§6c). Read the **front-matter only**; never read the input CSVs, never run `smd/metrics.mjs`, never link the record files.
 - **Decision logs** → `decisions` entries (id, title, date, author, stage, one-to-three-line summary, path).
 - **Code:** derive story / coding-step progress from story files (BMAD story status sections), branches and commits that reference story IDs, and test folders. Do not embed code contents. **Do index every tracked code and artifact file** in `repo_files` (path, folder, type, size, last commit date and author, linked story / artifact IDs taken from commit messages and front-matter), so the page can link to every file. Exclude binaries, `node_modules`, build outputs, `.git` and anything git-ignored. Exclude secrets files (`.env*`, keys) completely, not even their names.
 - Use relative paths from the repo root (e.g. `docs/brd/PMS_BRD.md`).
@@ -206,13 +225,31 @@ The scale, formulas and bands are defined once in `smd/rubrics/README.md`. SMD a
 7. **Never invent a score.** No record → "Not reviewed"; no rubric → "No rubric yet".
 8. **Wording (PR-03):** labels are "Quality Review Score", "Gap Score", "unconfirmed", "stale". Never "AI", a tool, model or agent name.
 
+## 6c. Delivery metrics (v1.2)
+
+Definitions, statuses and the overall RAG rule are in `smd/metrics/README.md`. SMD applies them as follows:
+
+1. **Load the catalogue** (`stage_map`, `defaults`, and per metric: id, name, stage, `pms_applicability`, `applicable_from_stage`, unit, direction, target, `green` / `amber`, `reuse`, `source`). Do not read the source files it names.
+2. **Load the latest full record** (`partial: false`) from `memory/metrics/`, then overlay newer partial records for the IDs they contain. Earlier records give each metric's `history` (trend sparkline). Values under a different catalogue version are marked, not trended as like-for-like.
+3. **Copy, don't compute.** `actual`, `status`, `trend`, `by_module`, `overall_rag`, `counts` and `actions` come from the record as they are. SMD never derives or adjusts a metric value.
+4. **Stale.** A metric is `stale` when a QR record it reused (`source_ref`) is now stale or has been superseded by a newer QR record, or when an input file named in the record's `inputs` has a modification time after the record date.
+5. **Refresh due** (`metrics.refresh_due[]`), from dates and versions only:
+   - `metrics-due` – today > last record's `period.to` + `cadence_days`, or any input file in `inputs_dir` is newer than the record date, or a QR record used by a reused metric is newer than the record;
+   - `metrics-newly-applicable` – the current stage has reached a metric's `applicable_from_stage` or `stage_map`, and no record has measured it; list the input files it needs (README §4);
+   - `quality-rereview-due` – every stale quality or gap score (from §6b), sets before pairs;
+   - `no-metrics-record` – the catalogue exists but no MR record does.
+   Each entry carries a reason and a ready-to-paste command (`refresh --period yyyy-mm-dd..yyyy-mm-dd`, `refresh MET-ID…`, `review RUB-…`, `gap GAP-… --gate`).
+6. **Health.** Metrics change app health only when the catalogue sets `affects_health: true`; then a Red **mandatory** metric of the current stage makes health at least **A**, named in the reason. Metrics never meet or fail a gate criterion.
+7. **Never invent a metric.** No record → "Not measured yet"; `no-data`, `not-applicable` and `target-not-set` are shown as labelled grey or hatched cells, never as Red or 0.
+8. **Wording (PR-03):** "Delivery Metrics", "Metrics refresh due", "No data", "N/A", "stale" – never a tool, model or agent name.
+
 ## 7. Data schema (`smd-data.json`)
 
 Keep this shape stable. It is designed so the future SDLC-Pipe app can import it.
 
 ```json
 {
-  "meta": { "smd_version": "1.1", "generated_at": "ISO-8601", "generated_by": "agent/session id",
+  "meta": { "smd_version": "1.2", "generated_at": "ISO-8601", "generated_by": "agent/session id",
             "repo_root": "D:\\POC\\PMS", "repo_commit": "sha|null", "previous_snapshot": "file|null",
             "repo_rel_prefix": "../../", "remote_base_url": "url|null" },
   "app": { "code": "PMS", "name": "Payroll Management System", "modules": ["EIMS","AMS","LMS","SMS"],
@@ -231,7 +268,8 @@ Keep this shape stable. It is designed so the future SDLC-Pipe app can import it
                        "status": "", "date": "", "artifact": "code|null" } ],
           "milestones": [ { "id": "", "name": "", "planned": "", "actual": "", "status": "" } ],
           "quality": { "score": 0, "band": "Pass|Conditional|Fail|Not reviewed", "knockouts": [], "set_scores": ["QR-003"],
-                       "gap_scores": ["QR-005"], "stale": false, "confirmed": false, "information_only": true }
+                       "gap_scores": ["QR-005"], "stale": false, "confirmed": false, "information_only": true },
+          "metrics": { "ids": ["MET-2-01"], "red": 0, "amber": 0, "no_data": 0 }
       } ]
   } ],
   "artifacts": [ { "code": "PMS-BRD-001", "name": "", "type": "", "pipeline": "", "stage": 2, "step": "",
@@ -262,8 +300,24 @@ Keep this shape stable. It is designed so the future SDLC-Pipe app can import it
                         "findings": ["QF-001"], "confirmed_by": "name, date|null", "stale": false,
                         "previous": "QR-NNN|null", "history": [ { "id": "QR-001", "date": "", "score": 64.0, "rubric_version": "1.0" } ],
                         "date": "" } ],
+  "metrics": { "catalog_version": "1.0", "catalog_status": "draft|approved", "affects_health": false, "cadence_days": 14,
+               "latest_record": "MR-NNN|null", "partials": ["MR-NNN"], "period": { "from": "", "to": "" },
+               "overall_rag": "Green|Amber|Red|null", "confirmed_by": "name, date|null",
+               "counts": { "green": 0, "amber": 0, "red": 0, "no_data": 0, "not_applicable": 0, "target_not_set": 0, "stale": 0 },
+               "mandatory_without_data": ["MET-X-02"],
+               "stage_map": { "X": [0,1,2,3,4,5,6,7,8], "1": [0,4], "2": [1,2,3,4], "3": [5], "4": [6], "5": [7], "6": [8] },
+               "items": [ { "id": "MET-X-01", "name": "", "stage": "X|1..6", "applicability": "mandatory|good-to-have|optional|not-applicable",
+                            "formula": "", "unit": "", "direction": "higher|lower|abs-lower", "target": 0,
+                            "actual": 0, "status": "Green|Amber|Red|no-data|not-applicable|target-not-set|stale|check",
+                            "reason": "", "trend": "↑|→|↓|null", "previous": 0, "by_module": { "EIMS": 0 },
+                            "source_ref": "QR-NNN|null", "record": "MR-NNN",
+                            "history": [ { "record": "MR-001", "to": "", "actual": 0, "status": "", "catalog_version": "1.0" } ] } ],
+               "actions": [ { "id": "MA-001", "metric": "", "stage": "", "root_cause": "", "corrective_action": "",
+                              "owner": "", "owner_role": "", "due": "", "status": "Open|In-progress|Closed", "record": "MR-NNN" } ],
+               "refresh_due": [ { "kind": "metrics-due|metrics-newly-applicable|quality-rereview-due|no-metrics-record",
+                                  "reason": "", "command": "", "ids": [] } ] },
   "decisions": [ { "id": "", "title": "", "date": "", "author": "", "stage": 0, "summary": "", "path": "" } ],
-  "activity":  [ { "date": "", "actor": "", "kind": "human|agent", "type": "commit|session|review|quality-review|decision|status-change",
+  "activity":  [ { "date": "", "actor": "", "kind": "human|agent", "type": "commit|session|review|quality-review|metrics-refresh|decision|status-change",
                    "summary": "", "ref": "" } ],
   "change_requests": [ { "id": "", "title": "", "requester": "", "modules": [], "type": "", "priority": "",
                          "status": "", "pipeline": "", "path": "" } ],
@@ -271,7 +325,8 @@ Keep this shape stable. It is designed so the future SDLC-Pipe app can import it
   "repo_files": [ { "path": "services/lms/src/leave.controller.js", "folder": "services/lms/src", "kind": "code|test|config|artifact|doc|log|memory",
                     "ext": ".js", "size": 0, "last_updated": "", "last_author": "", "links": ["STORY-LMS-03"] } ],
   "changes_since_last": [ { "entity": "", "id": "", "change": "", "from": "", "to": "" } ],
-  "data_quality": { "artifacts_declared": 0, "artifacts_inferred": 0, "scores_recomputed": 0, "scores_mismatched": 0, "warnings": [] }
+  "data_quality": { "artifacts_declared": 0, "artifacts_inferred": 0, "scores_recomputed": 0, "scores_mismatched": 0,
+                    "metric_status_checked": 0, "metric_status_mismatched": 0, "warnings": [] }
 }
 ```
 
@@ -280,11 +335,12 @@ Keep this shape stable. It is designed so the future SDLC-Pipe app can import it
 1. **Overview (`#/`)**
    - Header: app name, health badge with reason, current stage, go-live countdown, "Data as of" timestamp and commit.
    - **Pipeline strip:** stages 0–8 as clickable chevrons with status icon, dates and Manual/BMAD badge. The current stage is highlighted, and the "BMAD-ready" gate marker sits between stages 3 and 4. *(v1.1)* Each chevron carries a small **quality badge** (✔ / ◐ / ✖ with the score; "—" when not reviewed; a clock icon when stale), and the connector between two chevrons carries the **gap score** of that pair when one exists.
-   - KPI tiles: stages done / total, artifacts approved / total, stories done / total, open Critical/High findings, overdue items, *(v1.1)* **average Quality Review Score of completed stages**, **lowest Gap Score** (with the pair).
+   - KPI tiles: stages done / total, artifacts approved / total, stories done / total, open Critical/High findings, overdue items, *(v1.1)* **average Quality Review Score of completed stages**, **lowest Gap Score** (with the pair), *(v1.2)* **Delivery metrics** (overall RAG, with "Mandatory Red: n" and "No data: n"), **Refresh due** (count; links to the list).
+   - *(v1.2)* **Refresh-due banner** (dismissible) when `metrics.refresh_due` is not empty: one line per entry with its reason and a "Copy command" button.
    - **Done / Doing / Next** columns, with author and date on every item.
    - **What changed since last update** (from `changes_since_last`), including score changes.
    - Planned vs actual timeline (SVG Gantt-lite).
-2. **Stage detail (`#/stage/{seq}`):** gate checklist with evidence links (*v1.1:* quality criteria show score, band and "unconfirmed" until confirmed), a *(v1.1)* **Quality panel** (stage score, each set's score with a trend sparkline, the gate pair's gap score), steps (with BMAD agent role), milestones, artifact table (sortable and filterable by status, module, author), the findings that block the gate, and related decisions.
+2. **Stage detail (`#/stage/{seq}`):** gate checklist with evidence links (*v1.1:* quality criteria show score, band and "unconfirmed" until confirmed), a *(v1.1)* **Quality panel** (stage score, each set's score with a trend sparkline, the gate pair's gap score), a *(v1.2)* **Delivery metrics panel** (the metrics mapped to this stage by `stage_map`, with status, actual vs target and trend; "N/A until Stage n" for later ones), steps (with BMAD agent role), milestones, artifact table (sortable and filterable by status, module, author), the findings that block the gate, and related decisions.
 3. **Build matrix (`#/build`):** Story × 10 coding steps grid, grouped by epic and filterable by module, with roll-up percentages.
 4. **Artifacts (`#/artifacts`, `#/artifact/{code}`):** a searchable register. The detail page shows metadata, summary, version, *(v1.1)* the Quality Review Score of its set (score, band, stale / unconfirmed flags, link to the score detail), upstream/downstream chain (mini-flow), reviews, findings, and source badge, plus **"Open file"** (relative link), **"Open on remote"** (if available) and **"Copy path"**. Upstream and downstream items are also clickable file links.
 4a. **Repository / Code browser (`#/repo`, `#/repo/{folder}`):** a collapsible folder tree of `repo_files`, with a filter by kind (code / test / config / artifact / log / memory) and module. Every file is a clickable link that opens the actual file. Each row shows its last-updated date, author and linked stories / artifacts. Story pages and Build matrix cells list the files touched for that story, as links.
@@ -295,11 +351,19 @@ Keep this shape stable. It is designed so the future SDLC-Pipe app can import it
    - **Score trend:** per rubric, scores across review runs (SVG lines), with rubric-version changes marked.
    - Links to each rubric file (`smd/rubrics/`).
 5b. **Score detail (`#/score/{QR-id}`, v1.1):** header (documents and versions, rubric and version, date, runs and variance, confirmed by); a **rule table** (rule, criterion, weight, score 0–4, contribution, points lost, evidence, rationale, confidence, critical flag), sorted by points lost; for gaps, the four components with their weights, the coverage table (filter by status, module, declared / inferred) and orphans; the findings raised; and a "Recomputed by SMD" note when the stored score differed. No link to the record file (internal).
+5c. **Delivery Metrics (`#/metrics`, v1.2):**
+   - Header: reporting period, overall RAG, catalogue version and status (draft / approved), confirmed by (or "unconfirmed"), "information only" note while `affects_health` is false.
+   - **Executive table** (template stage X) and **one tab per template stage** (1–6): metric, priority, target, actual, status, trend, sparkline, note. Not-applicable stages collapse to one line "Not applicable until Stage n".
+   - **Mandatory metrics without data**, with the input file that would fix each.
+   - **Risks, deviations & corrective actions** table (`metrics.actions`), filterable by status and owner.
+   - **Refresh due** list with copy-command buttons.
+   - The module filter applies to `by_module` values.
+5d. **Metric detail (`#/metric/{id}`, v1.2):** name, formula, unit, direction, target and Amber band, PMS applicability (and tailoring note), current value and status, by-module values, history chart across records (catalogue-version changes marked), the QR score it reuses (link to `#/score/{QR-id}`), and its actions. No link to the record or input files (internal).
 6. **Decisions (`#/decisions`):** decision log timeline.
 7. **Activity (`#/activity`):** combined human and agent activity feed (commits, agent sessions, reviews, quality reviews, status changes), filterable by actor and type.
 8. **Change Requests (`#/crs`):** CR intake list and CR pipelines with their own mini strips. Show an empty state before go-live.
 9. **Trend (`#/trend`):** artifacts approved and stories done over time, from the snapshot history embedded in `meta` as a compact series.
-10. **About / Data quality (`#/about`):** sources, counts of declared vs inferred values, *(v1.1)* scores recomputed and mismatched, the scoring formulas (from the rubric README), warnings, and how to refresh.
+10. **About / Data quality (`#/about`):** sources, counts of declared vs inferred values, *(v1.1)* scores recomputed and mismatched, the scoring formulas (from the rubric README), *(v1.2)* metric statuses checked and mismatched, the metric status and RAG rules (from the metrics README), warnings, and how to refresh (dashboard, quality review and metrics prompts).
 
 UX: a persistent left nav, a breadcrumb, a global search box (artifacts, stories, decisions), a module filter chip row (All / EIMS / AMS / LMS / SMS) that applies across screens (including the gap heatmap and `by_module` scores), and a light theme with a dark-mode toggle.
 
@@ -319,5 +383,8 @@ UX: a persistent left nav, a breadcrumb, a global search box (artifacts, stories
 - [ ] *(v1.1)* Stale and unconfirmed scores are labelled, never mark a gate criterion as met, and never change the decision of a gate signed off before v1.1.
 - [ ] *(v1.1)* The gap heatmap shows every configured pair per module; pairs without a rubric or review are labelled, not shown as 0.
 - [ ] *(v1.1)* Outside the two internal token cards, no text names AI tools, models or agents, and no record from `memory/quality/` is linked (PR-03).
+- [ ] *(v1.2)* Every metric value on the page equals its MR record; `build.mjs` reports metric statuses checked and mismatched; no record or input file from `memory/metrics/` is linked.
+- [ ] *(v1.2)* `no-data`, `not-applicable` and `target-not-set` metrics are labelled grey or hatched, never Red or 0; with no MR record, `#/metrics` shows "Not measured yet" and a refresh-due entry.
+- [ ] *(v1.2)* With `affects_health: false`, no metric changes health or any gate; the refresh-due list shows ready-to-paste commands for metrics and stale quality scores.
 
 **PROMPT END**

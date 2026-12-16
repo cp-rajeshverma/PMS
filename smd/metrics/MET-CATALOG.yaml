@@ -1,0 +1,520 @@
+smd-metrics-catalog:
+  id: MET-CATALOG
+  version: "1.0"
+  status: draft                     # draft until Rajesh / BA / Architect agree it (README §8)
+  source_template: "SDLC Delivery Assurance Metric Report (generic reference, mandatory / good-to-have)"
+  owner: Delivery Assurance
+  # SMD and the metrics session never write to this file. Changes go through the change log in README §9.
+
+  defaults:
+    cadence_days: 14                # a refresh is "due" 14 days after the last record's period end (to agree)
+    affects_health: false           # v1: metrics are information only on the dashboard (README §6)
+    modules: [EIMS, AMS, LMS, SMS, SUP]
+
+  # Template stages → SMD pipeline stages (smd-config.yaml, PMS-TX-01)
+  stage_map:
+    X: { name: "Executive Program & Governance", smd_stages: [0, 1, 2, 3, 4, 5, 6, 7, 8] }
+    1: { name: "Initiation & Planning",          smd_stages: [0, 4] }
+    2: { name: "Requirements & Design",          smd_stages: [1, 2, 3, 4] }
+    3: { name: "Development & Build",            smd_stages: [5] }
+    4: { name: "Testing & QA (SIT / UAT)",       smd_stages: [6] }
+    5: { name: "Deployment & Release",           smd_stages: [7] }
+    6: { name: "Operations & Maintenance",       smd_stages: [8] }
+
+  # Input sources (formats in README §4). A missing or empty source gives "No data", never Red.
+  sources:
+    smd-data:   { path: smd/smd-data.json, note: "stages, milestones, risks, findings, CRs (read-only)" }
+    quality:    { path: memory/quality/, note: "QR records; latest confirmed or unconfirmed non-stale record per rubric" }
+    repo:       { path: ".", note: "requirement IDs by document version, story files, OpenAPI files" }
+    plan:       { path: memory/metrics/inputs/plan.csv }
+    effort:     { path: memory/metrics/inputs/effort.csv }
+    resources:  { path: memory/metrics/inputs/resources.csv }
+    sprints:    { path: memory/metrics/inputs/sprints.csv }
+    ci:         { path: memory/metrics/inputs/ci-runs.csv }
+    scans:      { path: memory/metrics/inputs/scans.csv }
+    prs:        { path: memory/metrics/inputs/pull-requests.csv }
+    tests:      { path: memory/metrics/inputs/test-runs.csv }
+    defects:    { path: memory/metrics/inputs/defects.csv }
+    nfr:        { path: memory/metrics/inputs/nfr-results.csv }
+    releases:   { path: memory/metrics/inputs/releases.csv }
+    migration:  { path: memory/metrics/inputs/migration-recon.csv }
+    incidents:  { path: memory/metrics/inputs/incidents.csv }
+    uptime:     { path: memory/metrics/inputs/uptime.csv }
+
+  # RAG fields: direction higher|lower; green / amber are inclusive conditions on `actual`;
+  # anything else is Red. amber: null means no Amber band (Green or Red only).
+  # pms_applicability: mandatory | good-to-have | optional | not-applicable  (PMS tailoring, proposed – README §5)
+  metrics:
+
+    # ── X. Executive Program & Governance (continuous) ─────────────────────────────
+    - id: MET-X-01
+      name: Schedule Performance Index (SPI)
+      stage: X
+      template_priority: mandatory
+      pms_applicability: mandatory
+      tailoring: "Effort-based EV: earned = planned weight of stages/steps/stories completed; PV = planned weight due by period end (plan.csv). No money."
+      formula: "EV ÷ PV"
+      unit: ratio
+      direction: higher
+      target: 0.95
+      green: ">= 0.95"
+      amber: ">= 0.85"
+      source: [plan, smd-data]
+
+    - id: MET-X-02
+      name: Cost Performance Index (CPI)
+      stage: X
+      template_priority: mandatory
+      pms_applicability: optional
+      tailoring: "POC tracks no cost. Measured as effort CPI (EV hours ÷ actual hours) only when effort.csv is kept; otherwise No data."
+      formula: "EV ÷ AC"
+      unit: ratio
+      direction: higher
+      target: 0.95
+      green: ">= 0.95"
+      amber: ">= 0.85"
+      source: [plan, effort]
+
+    - id: MET-X-03
+      name: Scope Creep Rate
+      stage: X
+      template_priority: mandatory
+      pms_applicability: mandatory
+      formula: "(requirement IDs or story points added after baseline) ÷ baseline count × 100"
+      baseline: "BRD IDs (FR/BR/VR/NFR) at BRD sign-off version; story points at Stage 4 exit"
+      unit: percent
+      direction: lower
+      target: 10
+      green: "<= 10"
+      amber: "<= 15"
+      source: [repo, smd-data]
+      by_module: true
+
+    - id: MET-X-04
+      name: Critical Blocker & Action Burn-Down Rate
+      stage: X
+      template_priority: mandatory
+      pms_applicability: mandatory
+      formula: "Critical/High findings and actions due in period closed by due date ÷ due in period × 100"
+      unit: percent
+      direction: higher
+      target: 100
+      green: ">= 100"
+      amber: ">= 90"
+      source: [smd-data, quality]
+      note: "Items without a due date are listed, not counted (they also appear as a data-quality warning)."
+
+    - id: MET-X-05
+      name: Milestone Hit Rate
+      stage: X
+      template_priority: good-to-have
+      pms_applicability: mandatory
+      tailoring: "Promoted to mandatory: stage and gate dates are the main schedule signal for PMS."
+      formula: "Milestones due in period met on or before planned date ÷ milestones due × 100"
+      unit: percent
+      direction: higher
+      target: 90
+      green: ">= 90"
+      amber: ">= 75"
+      source: [smd-data]
+
+    # ── 1. Initiation & Planning ──────────────────────────────────────────────────
+    - id: MET-1-01
+      name: Requirements Stability Index (RSI)
+      stage: 1
+      template_priority: mandatory
+      pms_applicability: mandatory
+      formula: "(1 − (added + changed + deleted IDs since sign-off) ÷ baseline IDs) × 100"
+      unit: percent
+      direction: higher
+      target: 85
+      green: ">= 85"
+      amber: ">= 75"
+      source: [repo]
+      by_module: true
+      overlap: "Shares the ID diff with MET-X-03 (one computation, two views)."
+
+    - id: MET-1-02
+      name: Dependency & Risk Exposure Score
+      stage: 1
+      template_priority: mandatory
+      pms_applicability: mandatory
+      formula: "Count of open risks/dependencies with impact High+ and no mitigation owner or past due"
+      unit: count
+      direction: lower
+      target: 0
+      green: "== 0"
+      amber: "== 1"
+      source: [smd-data]
+
+    - id: MET-1-03
+      name: Estimation Variance
+      stage: 1
+      template_priority: good-to-have
+      pms_applicability: good-to-have
+      applicable_from_stage: 4
+      formula: "(refined estimate − initial estimate) ÷ initial estimate × 100 (story points, Stage 4 exit vs Brief)"
+      unit: percent
+      direction: abs-lower
+      target: 15
+      green: "abs <= 15"
+      amber: "abs <= 25"
+      source: [sprints]
+
+    - id: MET-1-04
+      name: Resource Ramp-Up Rate
+      stage: 1
+      template_priority: good-to-have
+      pms_applicability: not-applicable
+      tailoring: "Small fixed POC team; revisit at go-live staffing."
+      formula: "Key roles onboarded ÷ planned × 100"
+      unit: percent
+      direction: higher
+      target: 90
+      green: ">= 90"
+      amber: ">= 75"
+      source: [resources]
+
+    # ── 2. Requirements & Design ──────────────────────────────────────────────────
+    - id: MET-2-01
+      name: Requirements Traceability Coverage
+      stage: 2
+      template_priority: mandatory
+      pms_applicability: mandatory
+      formula: "Gap Score coverage component C of each gate pair; actual = lowest pair"
+      unit: percent
+      direction: higher
+      target: 100
+      green: ">= 100"
+      amber: ">= 95"
+      source: [quality]
+      source_ref: ["GAP-UX-BRD.components.coverage", "GAP-BRD-HLD.components.coverage", "GAP-PRD-STORIES.components.coverage (Stage 4)"]
+      reuse: true
+      by_module: true
+
+    - id: MET-2-02
+      name: Design Review / HLD Blocker & Major Defect Count
+      stage: 2
+      template_priority: mandatory
+      pms_applicability: mandatory
+      formula: "Open findings on RUB-HLD, GAP-BRD-HLD and HLD review records: Critical (blocker) / High (major)"
+      unit: count-pair
+      direction: lower
+      target: "0 / any"
+      green: "critical == 0 and high <= 3"
+      amber: "critical == 0"
+      source: [quality, smd-data]
+      reuse: true
+
+    - id: MET-2-03
+      name: Backlog Refinement Readiness (DoR)
+      stage: 2
+      template_priority: mandatory
+      pms_applicability: mandatory
+      applicable_from_stage: 4
+      formula: "Stories in the next 2 sprints meeting DoR ÷ stories in those sprints × 100"
+      unit: percent
+      direction: higher
+      target: 100
+      green: ">= 100"
+      amber: ">= 80"
+      source: [repo, quality]
+      source_ref: ["story front-matter dor: true", "RUB-STORY (when it exists)"]
+
+    - id: MET-2-04
+      name: API & Integration Contract Readiness
+      stage: 2
+      template_priority: good-to-have
+      pms_applicability: good-to-have
+      applicable_from_stage: 4
+      formula: "API-<MOD>-nn and INT items with an approved OpenAPI / schema file ÷ API and INT items in HLD × 100"
+      unit: percent
+      direction: higher
+      target: 100
+      green: ">= 100"
+      amber: ">= 90"
+      source: [repo]
+      by_module: true
+
+    # ── 3. Development & Build ────────────────────────────────────────────────────
+    - id: MET-3-01
+      name: Sprint Velocity & Commitment Predictability
+      stage: 3
+      template_priority: mandatory
+      pms_applicability: mandatory
+      formula: "Completed points ÷ committed points × 100 (sprints closed in period)"
+      unit: percent
+      direction: higher
+      target: 85
+      green: ">= 85"
+      amber: ">= 70"
+      source: [sprints]
+
+    - id: MET-3-02a
+      name: Unit Test Coverage
+      stage: 3
+      template_priority: mandatory
+      pms_applicability: mandatory
+      tailoring: "Template row 'Unit Test Coverage & Build Pass Rate' split in two so each has one number."
+      formula: "Line coverage on main at period end"
+      unit: percent
+      direction: higher
+      target: 80
+      green: ">= 80"
+      amber: ">= 70"
+      source: [ci]
+      by_module: true
+
+    - id: MET-3-02b
+      name: Build Pass Rate (main)
+      stage: 3
+      template_priority: mandatory
+      pms_applicability: mandatory
+      formula: "Green CI runs on main ÷ CI runs on main in period × 100"
+      unit: percent
+      direction: higher
+      target: 100
+      green: ">= 100"
+      amber: ">= 90"
+      source: [ci]
+
+    - id: MET-3-03
+      name: Critical / High Security Vulnerabilities (SAST / SCA)
+      stage: 3
+      template_priority: mandatory
+      pms_applicability: mandatory
+      formula: "Unresolved Critical / High findings in the latest scan of main"
+      unit: count-pair
+      direction: lower
+      target: "0 / 0"
+      green: "critical == 0 and high == 0"
+      amber: "critical == 0 and high <= 2 and all_high_waived"
+      source: [scans]
+
+    - id: MET-3-04
+      name: Static Code Quality Gate Pass Rate
+      stage: 3
+      template_priority: good-to-have
+      pms_applicability: good-to-have
+      formula: "Quality-gate passes ÷ analyses in period × 100"
+      unit: percent
+      direction: higher
+      target: 100
+      green: ">= 100"
+      amber: ">= 90"
+      source: [scans]
+
+    - id: MET-3-05
+      name: Pull Request Review Cycle Time
+      stage: 3
+      template_priority: good-to-have
+      pms_applicability: good-to-have
+      formula: "Median hours from PR open to merge (merged in period)"
+      unit: hours
+      direction: lower
+      target: 24
+      green: "<= 24"
+      amber: "<= 48"
+      source: [prs]
+
+    # ── 4. Testing & QA (SIT / UAT) ───────────────────────────────────────────────
+    - id: MET-4-01a
+      name: Test Execution Rate (SIT / UAT)
+      stage: 4
+      template_priority: mandatory
+      pms_applicability: mandatory
+      formula: "Executed ÷ planned test cases × 100 (latest cycle)"
+      unit: percent
+      direction: higher
+      target: 100
+      green: ">= 100"
+      amber: ">= 90"
+      source: [tests]
+      by_module: true
+
+    - id: MET-4-01b
+      name: Test Pass Rate (SIT / UAT)
+      stage: 4
+      template_priority: mandatory
+      pms_applicability: mandatory
+      formula: "Passed ÷ executed × 100 (latest cycle)"
+      unit: percent
+      direction: higher
+      target: 95
+      green: ">= 95"
+      amber: ">= 90"
+      source: [tests]
+      by_module: true
+
+    - id: MET-4-02
+      name: Open Defect Count by Severity (Blocker / Critical / Major)
+      stage: 4
+      template_priority: mandatory
+      pms_applicability: mandatory
+      formula: "Open defects at period end by severity"
+      unit: count-triple
+      direction: lower
+      target: "0 / 0 / any"
+      green: "blocker == 0 and critical == 0 and major <= 5"
+      amber: "blocker == 0 and critical == 0"
+      source: [defects]
+      by_module: true
+
+    - id: MET-4-03
+      name: Defect Removal Efficiency (DRE)
+      stage: 4
+      template_priority: mandatory
+      pms_applicability: mandatory
+      formula: "Defects found before UAT ÷ (before UAT + in UAT + in production) × 100"
+      unit: percent
+      direction: higher
+      target: 90
+      green: ">= 90"
+      amber: ">= 80"
+      source: [defects]
+
+    - id: MET-4-04
+      name: NFR & Performance SLA Compliance
+      stage: 4
+      template_priority: mandatory
+      pms_applicability: mandatory
+      formula: "NFR checks passed ÷ NFR checks run × 100 (targets from HLD NFR approaches, GBH-R03)"
+      unit: percent
+      direction: higher
+      target: 100
+      green: ">= 100"
+      amber: ">= 95 and critical_nfr_failed == 0"
+      source: [nfr]
+
+    - id: MET-4-05
+      name: Defect Reopen Rate
+      stage: 4
+      template_priority: good-to-have
+      pms_applicability: good-to-have
+      formula: "Defects reopened ÷ defects closed in period × 100"
+      unit: percent
+      direction: lower
+      target: 5
+      green: "<= 5"
+      amber: "<= 10"
+      source: [defects]
+
+    - id: MET-4-06
+      name: Regression Automation Coverage
+      stage: 4
+      template_priority: good-to-have
+      pms_applicability: good-to-have
+      formula: "Automated regression cases ÷ regression cases × 100"
+      unit: percent
+      direction: higher
+      target: 75
+      green: ">= 75"
+      amber: ">= 60"
+      source: [tests]
+
+    # ── 5. Deployment & Release ───────────────────────────────────────────────────
+    - id: MET-5-01
+      name: Release Readiness Gate Compliance
+      stage: 5
+      template_priority: mandatory
+      pms_applicability: mandatory
+      formula: "Go/No-Go checklist sign-offs complete ÷ required × 100 (security, DR, runbook, alerts, rollback)"
+      unit: percent
+      direction: higher
+      target: 100
+      green: ">= 100"
+      amber: null
+      source: [releases, smd-data]
+
+    - id: MET-5-02
+      name: Cutover & Data Migration Reconciliation Rate
+      stage: 5
+      template_priority: mandatory
+      pms_applicability: optional
+      tailoring: "Mandatory only if PMS loads existing employee / attendance / leave data at go-live (to confirm)."
+      formula: "Entities with record count and checksum match ÷ entities migrated × 100"
+      unit: percent
+      direction: higher
+      target: 100
+      green: ">= 100"
+      amber: null
+      source: [migration]
+
+    - id: MET-5-03
+      name: Deployment Success Rate
+      stage: 5
+      template_priority: mandatory
+      pms_applicability: mandatory
+      formula: "Deployments without rollback ÷ deployments in period × 100"
+      unit: percent
+      direction: higher
+      target: 98
+      green: ">= 98"
+      amber: ">= 95"
+      source: [releases]
+
+    - id: MET-5-04
+      name: Lead Time for Changes
+      stage: 5
+      template_priority: good-to-have
+      pms_applicability: good-to-have
+      formula: "Median days from first commit to production for changes released in period"
+      unit: days
+      direction: lower
+      target: null                   # template leaves it open – to agree (proposal: 5 days)
+      green: null
+      amber: null
+      source: [prs, releases]
+
+    # ── 6. Operations & Maintenance (Hypercare / BAU) ─────────────────────────────
+    - id: MET-6-01
+      name: System Availability & SLA Uptime
+      stage: 6
+      template_priority: mandatory
+      pms_applicability: mandatory
+      formula: "(minutes in period − unplanned downtime) ÷ minutes in period × 100"
+      unit: percent
+      direction: higher
+      target: 99.9
+      green: ">= 99.9"
+      amber: ">= 99.5"
+      source: [uptime]
+
+    - id: MET-6-02
+      name: Defect Escape Rate (Sev 1 / Sev 2 in Prod)
+      stage: 6
+      template_priority: mandatory
+      pms_applicability: mandatory
+      formula: "Production defects raised in period: Sev 1 / Sev 2"
+      unit: count-pair
+      direction: lower
+      target: "0 / 2"
+      green: "sev1 == 0 and sev2 <= 2"
+      amber: "sev1 == 0 and sev2 <= 4"
+      source: [defects, incidents]
+
+    - id: MET-6-03
+      name: Mean Time to Recovery (MTTR)
+      stage: 6
+      template_priority: mandatory
+      pms_applicability: mandatory
+      formula: "Mean minutes from incident start to service restored (Sev 1–2 in period)"
+      unit: minutes
+      direction: lower
+      target: 60
+      green: "<= 60"
+      amber: "<= 120"
+      source: [incidents]
+
+    - id: MET-6-04
+      name: Change Failure Rate (CFR)
+      stage: 6
+      template_priority: good-to-have
+      pms_applicability: good-to-have
+      formula: "Production releases needing hotfix or rollback ÷ releases × 100"
+      unit: percent
+      direction: lower
+      target: 5
+      green: "<= 5"
+      amber: "<= 15"
+      source: [releases]

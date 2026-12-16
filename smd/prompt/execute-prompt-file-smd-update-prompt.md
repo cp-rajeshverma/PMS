@@ -34,4 +34,6 @@ Run after each approved outcome or gate.
 
 One-time (v1.1, quality scoring): for the first run after the v1.1 prompt files are committed, change the options line to `Options for this run: --quality-upgrade --commit.` Run the update again after each quality review (`execute-prompt-file-smd-quality-review-prompt.md`).
 
+One-time (v1.2, delivery metrics): for the first run after the v1.2 prompt files and `smd/metrics/` are committed, change the options line to `Options for this run: --metrics-upgrade --commit.` Run the update again after each metrics refresh (`execute-prompt-file-smd-metrics-prompt.md`). The **Refresh due** lines in its report are ready to paste into the metrics or quality execute prompts.
+
 Options: drop `--commit` to review the refreshed data before committing; add `--attach` to receive the regenerated dashboard HTML in the chat – use it when you want the dashboard to send to the customer, and remove the two internal token sections (between the `TK-START` and `TK-END` markers) before sharing.
