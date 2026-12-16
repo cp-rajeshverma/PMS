@@ -13,7 +13,7 @@ Command: <one command from the list below – if this placeholder is still here,
 before you start, and run only that one in this session>
 
 Valid commands (one per session):
-  setup                                   (once, before the first refresh)
+  setup                                   (once: checks the calculator and its tests, creates folders and header-only inputs)
   refresh                                 (all metrics; period = since last record → today)
   refresh --period yyyy-mm-dd..yyyy-mm-dd
   refresh --stage X,1,2                   (template stages from the catalogue stage_map)
@@ -25,7 +25,7 @@ Working rules:
 - Read-only for the catalogue (smd/metrics/), every input CSV, smd/smd-data.json, quality records
   and every project document; write only the MR record in memory/metrics/, the usage rows (PR-04)
   and, for setup, the files the prompt lists in §4.
-- Numbers come only from node smd/metrics.mjs. Never compute, estimate or back-fill a value yourself.
+- Numbers come only from node smd/metrics.mjs. Never compute, estimate or back-fill a value yourself, and never edit the calculator or its tests.
 - Do not open input files or quality records in full; open only the driver rows of Red/Amber metrics.
 - Never delete any file without first listing exactly which files and asking my consent.
 - If git leaves .lock or tmp_obj files: list them, ask once for delete permission on D:\POC\PMS,
@@ -34,7 +34,7 @@ Working rules:
 - Keep the report under 10 lines, as the prompt asks.
 ```
 
-**First time.** Run the SMD update once with `--metrics-upgrade --commit` (adds the Delivery Metrics screens). Then `setup` here, then a person agrees the catalogue (`smd/metrics/README.md` §8: targets, Amber bands, PMS applicability, ADR) and fills `memory/metrics/inputs/plan.csv`. Then `refresh`, then the SMD update (`execute-prompt-file-smd-update-prompt.md`).
+**First time.** Run the SMD update once with `--metrics-upgrade --commit` (adds the Delivery Metrics screens). Then `setup` here (it asks you for the BRD sign-off commit for `baseline.csv`), then a person agrees the catalogue (`smd/metrics/README.md` §8: targets, Amber bands, PMS applicability, ADR) and fills `memory/metrics/inputs/plan.csv`. Then `refresh`, then the SMD update (`execute-prompt-file-smd-update-prompt.md`).
 
 **Usual cycle.** SMD update → Report back says "Metrics: refresh --period …" → paste this block with that command → read the record → SMD update again to show it.
 

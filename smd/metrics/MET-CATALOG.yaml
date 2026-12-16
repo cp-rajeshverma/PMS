@@ -27,6 +27,7 @@ smd-metrics-catalog:
     quality:    { path: memory/quality/, note: "QR records; latest confirmed or unconfirmed non-stale record per rubric" }
     repo:       { path: ".", note: "requirement IDs by document version, story files, OpenAPI files" }
     plan:       { path: memory/metrics/inputs/plan.csv }
+    baseline:   { path: memory/metrics/inputs/baseline.csv, note: "set, commit, path – requirement baseline at BRD sign-off (git commit + folder)" }
     effort:     { path: memory/metrics/inputs/effort.csv }
     resources:  { path: memory/metrics/inputs/resources.csv }
     sprints:    { path: memory/metrics/inputs/sprints.csv }
@@ -87,7 +88,7 @@ smd-metrics-catalog:
       target: 10
       green: "<= 10"
       amber: "<= 15"
-      source: [repo, smd-data]
+      source: [baseline]
       by_module: true
 
     - id: MET-X-04
@@ -130,7 +131,7 @@ smd-metrics-catalog:
       target: 85
       green: ">= 85"
       amber: ">= 75"
-      source: [repo]
+      source: [baseline]
       by_module: true
       overlap: "Shares the ID diff with MET-X-03 (one computation, two views)."
 
@@ -218,8 +219,8 @@ smd-metrics-catalog:
       target: 100
       green: ">= 100"
       amber: ">= 80"
-      source: [repo, quality]
-      source_ref: ["story front-matter dor: true", "RUB-STORY (when it exists)"]
+      source: [smd-data, sprints]
+      source_ref: ["stories[].sprint and stories[].dor in smd-data.json (from story front-matter)", "sprints.csv for the next 2 sprints"]
 
     - id: MET-2-04
       name: API & Integration Contract Readiness
@@ -491,7 +492,7 @@ smd-metrics-catalog:
       target: "0 / 2"
       green: "sev1 == 0 and sev2 <= 2"
       amber: "sev1 == 0 and sev2 <= 4"
-      source: [defects, incidents]
+      source: [defects]
 
     - id: MET-6-03
       name: Mean Time to Recovery (MTTR)

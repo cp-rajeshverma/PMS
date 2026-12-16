@@ -69,7 +69,7 @@ D:\POC\PMS\smd\
  │    └── SDLC-Pipe_Master_Prompt.md   # phase-2 dynamic app prompt; NOT used by SMD, ignore it
  ├── rubrics\                 # v1.1, ALREADY EXISTS: rule catalogues (RUB-*.yaml, GAP-*.yaml, README.md); SMD reads only
  ├── metrics\                 # v1.2, ALREADY EXISTS: MET-CATALOG.yaml + README.md; SMD reads only
- ├── metrics.mjs              # v1.2: metric calculator, created and run by the metrics prompt only; SMD never runs it
+ ├── metrics.mjs              # v1.2: metric calculator (committed, with metrics.test.mjs); run by the metrics prompt only; SMD never runs it
  ├── web\                     # GENERATED static output: the only folder to view or attach
  │    ├── PMS_SMD_Dashboard.html   # template + data, single self-contained file
  │    └── .smd-anchor.png          # 1×1 marker used to detect "inside a checkout" (see §2a)

@@ -55,7 +55,8 @@ CSV, UTF-8, header row, ISO dates (`yyyy-mm-dd`), one row per event. `module` is
 
 | File | Columns | Kept by | Needed from |
 |---|---|---|---|
-| `plan.csv` | `item_id, kind (stage/step/milestone/story), stage, module, planned_start, planned_end, weight, actual_end` | PM | now |
+| `plan.csv` | `item_id, kind (stage/step/milestone/story), stage, module, planned_start, planned_end, weight, actual_end` (`weight` = planned effort in **hours**, so SPI and CPI use one unit) | PM | now |
+| `baseline.csv` | `set, commit, path` – one row per requirement set, e.g. `BRD, <sha of the BRD sign-off commit>, docs/02-brd` | PM / BA (once, at BRD sign-off) | now |
 | `effort.csv` | `date, stage, item_id, person_role, hours` | Team (optional) | now, if CPI is wanted |
 | `resources.csv` | `role, planned_date, onboarded_date` | PM | N/A for PMS |
 | `sprints.csv` | `sprint, start, end, committed_points, completed_points, initial_estimate, refined_estimate` | SM | Stage 4 |
@@ -70,7 +71,26 @@ CSV, UTF-8, header row, ISO dates (`yyyy-mm-dd`), one row per event. `module` is
 | `incidents.csv` | `incident_id, severity, start, restored, module` | Support | Stage 8 |
 | `uptime.csv` | `date, minutes_total, unplanned_downtime_min` | Support | Stage 8 |
 
+Requirement baselines are read from git: the calculator compares the table rows that define an ID (`| FR-LMS-001 | … |`, also BR, VR, NFR) in `path` at `commit` with the working tree. Added, changed (row text differs) and deleted IDs feed MET-X-03 and MET-1-01.
+
 Sources that already exist are read directly: `smd/smd-data.json` (stages, milestones, risks, findings), `memory/quality/` (QR records), and the repo (requirement IDs by document version, story files, OpenAPI files).
+
+### 4a. How the calculator reads the template (where the template is open to interpretation)
+
+| Metric | Calculator rule |
+|---|---|
+| MET-X-01 SPI | PV = weight of items with `planned_end` ≤ period end; EV = weight of items with `actual_end` ≤ period end |
+| MET-X-03 Scope creep | IDs added after the baseline ÷ IDs at baseline; story-point creep is added from Stage 4 |
+| MET-X-04 Burn-down | Critical/High findings and carried-forward actions with an **ISO** due date in the period; "closed" = status at refresh (closure dates are not recorded). Findings with free-text due dates are listed as a warning, not counted |
+| MET-1-02 Risk exposure | Open risks with High/Critical impact and no owner (smd-data has no mitigation field) |
+| MET-2-01 Traceability | Coverage component of the **latest** record of each gap rubric; actual = the lowest pair; stale when any of those records is stale |
+| MET-2-02 HLD findings | Open findings linked to RUB-HLD / GAP-BRD-HLD records, or whose source or target is an HLD document |
+| MET-4-01 Test execution / pass | The latest SIT/UAT run (one row per module per run date); regression (REG) rows are separate |
+| MET-4-05 Reopen rate | Defects closed in the period that were reopened ÷ defects closed in the period |
+| MET-5-03 / 5-04 / 6-04 | Production rows when `env` has `prod`, otherwise all rows |
+| MET-5-04 Lead time | Median days from first commit to the next production release after the PR merge |
+
+Quality values (MET-2-01, MET-2-02) are read from `smd/smd-data.json`, which the SMD update has already recomputed and re-checked. If a quality record is newer than that file, the calculator warns that the SMD update must run first.
 
 ## 5. PMS tailoring (proposed — confirm in an ADR)
 
@@ -130,4 +150,5 @@ Catalogue changes bump `version` and are noted in §9. A record names the catalo
 
 | Date | Version | Change |
 |---|---|---|
+| 2026-12-16 | 1.0 (draft) | Calculator `smd/metrics.mjs` with tests added; `baseline.csv` input added; MET-X-03 / MET-1-01 sources set to `baseline`; MET-2-03 and MET-6-02 source lists corrected |
 | 2026-12-16 | 1.0 (draft) | Initial catalogue from the SDLC Delivery Assurance Metric Report template, mapped to PMS stages 0–8, with proposed PMS tailoring and Amber bands |

@@ -94,7 +94,7 @@ Run once, only when I pass `--metrics-upgrade`:
 3. Extend `smd-data.json` to the v1.2 schema (generate prompt §7): add `metrics`, `stages[].metrics`, the `metrics-refresh` activity type and the two `data_quality` metric counters; set `meta.smd_version` to `"1.2"`. Existing data is kept as it is.
 4. Extend `smd-template.html` with the v1.2 screens and badges only (generate prompt §8: Overview Delivery metrics and Refresh due tiles, refresh-due banner, Stage Delivery metrics panel, `#/metrics`, `#/metric/{id}`, About additions, left-nav entry). Leave the token sections between `TK-START` / `TK-END` and every other screen unchanged.
 5. Extend `build.mjs` with the metric status re-check (generate prompt §3, step 5a).
-6. Then run the normal refresh (steps 1–7). With no MR record yet, `#/metrics` shows "Not measured yet" and **Report back** lists `Metrics: setup` (if `smd/metrics.mjs` does not exist) or `Metrics: refresh`, which is correct.
+6. Then run the normal refresh (steps 1–7). With no MR record yet, `#/metrics` shows "Not measured yet" and **Report back** lists `Metrics: setup` (if `memory/metrics/inputs/` does not exist) or `Metrics: refresh`, which is correct.
 
 Optional, only if I ask in this run: `--quality-upgrade` (§8), `--metrics-upgrade` (§9), `--with-template` (also apply the UI changes I describe to `smd-template.html`), `--attach` (send me the generated HTML as an attachment), or `--commit` (create a git commit `chore(smd): refresh dashboard YYYY-MM-DD`).
 
