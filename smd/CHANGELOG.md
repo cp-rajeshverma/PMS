@@ -1,5 +1,14 @@
 # SMD changelog
 
+## 2026-12-16 15:06 IST – refresh (HLD set v1.4 approved; 17 pre-build findings resolved; health Green)
+
+- Refreshed from commit `d63f47c` (4 commits since `5e96c28`: the previous refresh and its usage reading, the HLD v1.4 change request (D-234) and its baseline (D-235)); clean working tree.
+- Artifacts: the fourteen HLD documents are now v1.4 (approved baseline, D-235; nine changed, five re-baselined). Decisions D-234 and D-235 added.
+- Findings: the 17 pre-build findings of QR-015 (QF-001, 007, 009, 010, 011, 012, 015, 016, 017, 018, 019, 024, 039, 043, 045, 056, 059) are Resolved. QR-015 now has 17 Resolved, 2 Accepted-risk and 43 Deferred-to-CR; no Critical or High finding is open.
+- Quality: Gap Score QR-015 (BRD v1.6 -> HLD v1.3) stays 83.3 Fail as recorded (recomputed 92.0 from the findings), confirmed, and is now **stale** because the HLD moved to v1.4. Gate decisions unchanged (Stage 3 signed off 9 Dec 2026).
+- Health stays **Green**: no Critical or High finding open, nothing overdue.
+- Data: three activity entries; 15 files in the file index updated; trend extended; next actions updated (the 17 HLD fixes removed; the stale reviews and the HLD -> Architecture gap check follow).
+
 ## 2026-12-16 14:07 IST – refresh (BRD v1.6 and HLD v1.3 baselines; Gap Scores QR-014 and QR-015; Stage 3 closed on Conditional; health Green)
 
 - Refreshed from commit `5e96c28` (32 commits since `ce94cb2`: BRD set v1.5 (D-225), HLD set v1.2 (D-227), BRD v1.6 / HLD v1.3 baselines (D-231), two Gap Scores, closure decisions, internal housekeeping); clean working tree.
