@@ -103,6 +103,7 @@ footer{color:var(--muted);font-size:12px;margin-top:24px}
   <a href="#/repo" data-r="repo">🗀 Repository</a>
   <a href="#/gaps" data-r="gaps">⚑ Reviews &amp; gaps</a>
   <a href="#/quality" data-r="quality">◎ Quality</a>
+  <a href="#/metrics" data-r="metrics">▥ Delivery metrics</a>
   <a href="#/decisions" data-r="decisions">✔ Decisions</a>
   <a href="#/risks" data-r="risks">△ Risks</a>
   <a href="#/activity" data-r="activity">↻ Activity</a>
@@ -235,6 +236,73 @@ function vScore(id){
   <div class="card"><h2>Rules <span class="muted small">sorted by points lost</span></h2><table><thead><tr><th>Rule</th><th>Criterion</th><th>Weight</th><th>Score 0–4</th><th>Contribution</th><th>Lost</th><th>Evidence</th><th>Rationale</th><th>Confidence</th></tr></thead><tbody>${rules}</tbody></table>${comp}${cov}</div>
   <div class="card"><h2>Findings raised (${finds.length})</h2>${finds.length ? finds.map(f => `<div class="item doing">${sev(f.severity)} <a href="#/gaps/${f.id}">${esc(f.id)}</a> ${badge(f.status)} ${esc(f.summary)}</div>`).join('') : '<div class="empty">None</div>'}</div>`;
 }
+/* ---------- v1.2 Delivery Metrics (values are copied from the latest metrics record; SMD never computes one) ---------- */
+const M = D.metrics || null, MI = M ? M.items : [], MII = Object.fromEntries(MI.map(i => [i.id, i]));
+let RDHIDE = false;
+const MST = { Green:['b-ok','✔','Green'], Amber:['b-warn','◐','Amber'], Red:['b-bad','✖','Red'], 'no-data':['b-none','∅','No data'], 'not-applicable':['b-none','·','N/A'],
+  'target-not-set':['b-none','◌','Target not set'], stale:['b-warn','🕒','Stale'], 'not-measured':['b-none','—','Not measured yet'] };
+const mst = it => it.status_check === 'mismatch' ? ['b-warn','!','check – status mismatch'] : MST[it.status || 'not-measured'] || ['b-none','•', it.status];
+const mbadge = it => { const c = mst(it); return `<span class="badge ${c[0]}" title="${esc(it.reason || '')}"><span aria-hidden="true">${c[1]}</span>${esc(c[2])}</span>`; };
+const mUnit = u => u === 'percent' ? '%' : (u && u !== 'ratio' && u !== 'count' ? ' ' + u : '');
+const mval = v => v == null ? '—' : typeof v === 'object' ? Object.values(v).join(' / ') : String(v);
+const mtarget = it => it.target == null ? '<span class="muted">not set</span>' : `${esc(it.direction === 'lower' ? '≤' : it.direction === 'abs-lower' ? '±' : '≥')} ${esc(it.target)}${esc(mUnit(it.unit))}`;
+const mnaLabel = it => { const n = it.applicable_from_stage; return n != null && P.current_stage < n ? `N/A until Stage ${n}` : null; };
+const tplFrom = t => Math.min(...(((M && M.stage_map) || {})[t] || [0]));
+function mspark(hist){ const v = (hist || []).map(h => h.actual).filter(x => typeof x === 'number'); if (v.length < 2) return ''; const w = 80, h = 20, lo = Math.min(...v), hi = Math.max(...v), r = hi - lo || 1;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-label="trend"><polyline fill="none" stroke="var(--accent)" stroke-width="1.5" points="${v.map((x,i) => (i*(w/(v.length-1))).toFixed(1)+','+(h-2-(x-lo)/r*(h-4)).toFixed(1)).join(' ')}"/></svg>`; }
+const RAG = { Green:'ok', Amber:'warn', Red:'bad' };
+function mrow(it, full){ const na = mnaLabel(it);
+  return `<tr><td><a href="#/metric/${encodeURIComponent(it.id)}">${esc(it.name)}</a> <span class="muted small">${esc(it.id)}</span></td><td class="small">${esc(it.applicability)}</td><td>${mtarget(it)}</td><td>${na ? '<span class="muted">—</span>' : esc(mval(it.actual)) + (it.actual != null && typeof it.actual !== 'object' ? esc(mUnit(it.unit)) : '')}</td><td>${na ? `<span class="badge b-none">${esc(na)}</span>` : mbadge(it)}</td><td>${it.trend ? esc(it.trend) : ''}</td><td>${mspark(it.history)}</td>${full ? `<td class="small">${esc(na ? '' : it.reason || '')}</td>` : ''}</tr>`; }
+function mtable(list){ return list.length ? `<table class="sortable"><thead><tr><th>Metric</th><th>Priority</th><th>Target</th><th>Actual</th><th>Status</th><th>Trend</th><th></th><th>Note</th></tr></thead><tbody>${list.map(i => mrow(i, true)).join('')}</tbody></table>` : '<div class="empty">No metric in this stage.</div>'; }
+function refreshList(){ const L = (M && M.refresh_due) || []; if (!L.length) return '<div class="empty">Nothing is due.</div>';
+  const KIND = { 'metrics-due':'Metrics refresh due', 'metrics-newly-applicable':'Metrics newly applicable', 'quality-rereview-due':'Quality re-review due', 'no-metrics-record':'Metrics setup' };
+  return L.map(r => `<div class="item doing"><b>${esc(KIND[r.kind] || r.kind)}</b> ${esc(r.reason)}<small>Command: <code>${esc(r.command)}</code> <button class="cp" data-copy="${esc(r.command)}" title="Copy command" aria-label="Copy command ${esc(r.command)}">⧉</button> · ${r.kind.startsWith('quality') ? 'quality review instructions' : 'delivery metrics instructions'}</small></div>`).join(''); }
+function refreshBanner(){ const L = (M && M.refresh_due) || []; if (!L.length || RDHIDE) return '';
+  return `<div class="banner" role="status"><span><b>Refresh due (${L.length}):</b> ${L.map(r => esc(r.reason.split('.')[0]) + ' <code>' + esc(r.command) + '</code> <button class="cp" data-copy="' + esc(r.command) + '" title="Copy command" aria-label="Copy command">⧉</button>').join('<br>')} <a href="#/metrics">Details →</a></span><button data-dismiss-rd="1" aria-label="Dismiss">Dismiss</button></div>`; }
+function mPanel(s){ if (!M || !s.metrics) return ''; const its = s.metrics.ids.map(id => MII[id]).filter(Boolean);
+  const rows = its.map(it => { const na = mnaLabel(it); return `<tr><td><a href="#/metric/${encodeURIComponent(it.id)}">${esc(it.name)}</a></td><td>${mtarget(it)}</td><td>${na ? '—' : esc(mval(it.actual)) + (it.actual != null && typeof it.actual !== 'object' ? esc(mUnit(it.unit)) : '')}</td><td>${na ? `<span class="badge b-none">${esc(na)}</span>` : mbadge(it)}</td><td>${it.trend ? esc(it.trend) : ''}</td></tr>`; }).join('');
+  return `<div class="card"><h2>Delivery metrics <span class="muted small">information only – no effect on health or this gate</span></h2>${M.latest_record ? '' : '<p class="small muted">Not measured yet – see <a href="#/metrics">Delivery metrics</a>.</p>'}
+   ${its.length ? `<table><thead><tr><th>Metric</th><th>Target</th><th>Actual</th><th>Status</th><th>Trend</th></tr></thead><tbody>${rows}</tbody></table>` : '<div class="empty">No metric is mapped to this stage.</div>'}
+   <div class="small muted" style="margin-top:6px"><a href="#/metrics">All delivery metrics →</a></div></div>`; }
+function vMetrics(tab){
+  if (!M) return '<div class="empty">This dashboard version has no delivery metrics.</div>';
+  const tabs = ['X','1','2','3','4','5','6'], cur = tabs.includes(tab) ? tab : 'X', names = M.stage_names || {};
+  const tname = t => t === 'X' ? 'Executive' : t + '. ' + (names[t] || '');
+  const head = !M.latest_record
+    ? `<div class="card"><h2>Not measured yet</h2><p>No delivery metrics measurement has been recorded. Nothing is shown as 0 or Red until a metric has been measured.</p><p class="small muted">Catalogue ${esc(M.catalog_version)} (${esc(M.catalog_status)}) · ${MI.filter(i => i.applicability !== 'not-applicable').length} metrics apply to PMS · refresh every ${M.cadence_days} days.</p></div>`
+    : `<div class="card"><h2>Overall <span class="badge ${RAG[M.overall_rag] ? 'b-' + RAG[M.overall_rag] : 'b-none'}">${esc(M.overall_rag || '—')}</span> <span class="muted small">period ${fd(M.period && M.period.from)} – ${fd(M.period && M.period.to)}${M.confirmed_by ? ' · confirmed by ' + esc(M.confirmed_by) : ' · unconfirmed'}</span></h2>
+       <p class="small">Green ${M.counts.green} · Amber ${M.counts.amber} · Red ${M.counts.red} · No data ${M.counts.no_data} · N/A ${M.counts.not_applicable} · Target not set ${M.counts.target_not_set} · Stale ${M.counts.stale}</p>
+       <p class="small muted">Red if any mandatory metric is Red; Amber if a mandatory metric is Amber or two or more good-to-have metrics are Red. Information only.</p></div>`;
+  const tabbar = `<div class="chips" role="tablist" aria-label="Metric stage">${tabs.map(t => `<a class="chip" role="tab" aria-selected="${t === cur}" style="${t === cur ? 'background:var(--accent);color:#fff;border-color:var(--accent)' : ''}" href="#/metrics/${t}">${esc(tname(t))}</a>`).join('')}</div>`;
+  const list = MI.filter(i => i.stage === cur && i.applicability !== 'not-applicable'), nas = MI.filter(i => i.stage === cur && i.applicability === 'not-applicable');
+  const notYet = cur !== 'X' && P.current_stage < tplFrom(cur);
+  const body = notYet ? `<div class="card"><h2>${esc(tname(cur))}</h2><p class="muted">Not applicable until Stage ${tplFrom(cur)}.</p></div>`
+    : `<div class="card"><h2>${esc(tname(cur))}</h2>${mtable(list)}${nas.length ? `<p class="small muted">Not applicable to PMS: ${nas.map(i => esc(i.name)).join(', ')}.</p>` : ''}</div>`;
+  const mand = (M.mandatory_without_data || []).map(id => MII[id]).filter(Boolean);
+  const mandCard = M.latest_record ? `<div class="card"><h2>Mandatory metrics without data (${mand.length})</h2>${mand.length ? mand.map(i => `<div class="item doing"><a href="#/metric/${encodeURIComponent(i.id)}">${esc(i.name)}</a><small>${esc(i.reason || '')}</small></div>`).join('') : '<div class="empty">None.</div>'}</div>` : '';
+  const acts = M.actions || [], owners = [...new Set(acts.map(a => a.owner).filter(Boolean))], sts = [...new Set(acts.map(a => a.status).filter(Boolean))];
+  const actCard = `<div class="card"><h2>Risks, deviations &amp; corrective actions (${acts.length})</h2>${acts.length ? `<div style="margin-bottom:8px"><select id="mfs" aria-label="Status"><option value="">All statuses</option>${sts.map(x => `<option>${esc(x)}</option>`).join('')}</select> <select id="mfo" aria-label="Owner"><option value="">All owners</option>${owners.map(x => `<option>${esc(x)}</option>`).join('')}</select></div>
+     <table class="sortable"><thead><tr><th>Id</th><th>Metric</th><th>Root cause</th><th>Corrective action</th><th>Owner</th><th>Due</th><th>Status</th></tr></thead><tbody>${acts.map(a => `<tr data-ma="1" data-ms="${esc(a.status)}" data-mo="${esc(a.owner)}"><td>${esc(a.id)}</td><td>${MII[a.metric] ? `<a href="#/metric/${encodeURIComponent(a.metric)}">${esc(a.metric)}</a>` : esc(a.metric)}</td><td class="small">${esc(a.root_cause)}</td><td class="small">${esc(a.corrective_action)}</td><td>${esc(a.owner)}${a.owner_role ? ' <span class="muted small">' + esc(a.owner_role) + '</span>' : ''}</td><td>${fd(a.due)}</td><td>${esc(a.status)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">No action recorded.</div>'}</div>`;
+  return `<h1>Delivery metrics</h1><p class="sub">Delivery assurance metrics by lifecycle stage, measured on their own schedule. They are information only and do not change application health or any gate decision. "No data", "N/A" and "Target not set" are never shown as 0 or Red.</p>
+  ${head}${tabbar}${body}${mandCard}${actCard}<div class="card"><h2>Refresh due (${((M.refresh_due) || []).length})</h2>${refreshList()}</div>`;
+}
+function vMetric(id){
+  const it = MII[id]; if (!it) return `<div class="empty">No metric with id ${esc(id)}.</div>`; const na = mnaLabel(it);
+  const src = it.source_ref && QSI[it.source_ref] ? `<a href="#/score/${encodeURIComponent(it.source_ref)}">${esc(it.source_ref)}</a>` : (it.reuse ? '<span class="muted">reuses a quality score (none linked yet)</span>' : '—');
+  const bm = it.by_module && typeof it.by_module === 'object' ? `<h3>By module</h3><table><tbody>${Object.entries(it.by_module).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(mval(v))}</td></tr>`).join('')}</tbody></table>` : '';
+  const hist = (it.history || []).length ? `<h3>History</h3>${mspark(it.history)}<table><thead><tr><th>Period to</th><th>Actual</th><th>Status</th><th>Catalogue</th></tr></thead><tbody>${it.history.map(h => `<tr><td>${fd(h.to)}</td><td>${esc(mval(h.actual))}</td><td>${esc(h.status)}</td><td>${esc(h.catalog_version)}${h.catalog_version !== M.catalog_version ? ' <span class="muted small">(earlier catalogue version – not like-for-like)</span>' : ''}</td></tr>`).join('')}</tbody></table>` : '<p class="small muted">No history yet.</p>';
+  const acts = (M.actions || []).filter(a => a.metric === id);
+  return `<div class="card"><h1>${esc(it.name)} <span class="muted small">${esc(it.id)}</span></h1><p class="sub">Stage ${esc(M.stage_names && M.stage_names[it.stage] ? it.stage + ' – ' + M.stage_names[it.stage] : it.stage)} · ${esc(it.applicability)}${it.template_priority && it.template_priority !== it.applicability ? ' (reference: ' + esc(it.template_priority) + ')' : ''}</p>
+   <p>${na ? `<span class="badge b-none">${esc(na)}</span>` : mbadge(it)} ${it.trend ? esc(it.trend) : ''} <b>${esc(mval(it.actual))}${it.actual != null && typeof it.actual !== 'object' ? esc(mUnit(it.unit)) : ''}</b></p>
+   <dl class="kv"><dt>Formula</dt><dd>${esc(it.formula)}</dd><dt>Unit / direction</dt><dd>${esc(it.unit)} · ${esc(it.direction)}</dd><dt>Target</dt><dd>${mtarget(it)}</dd><dt>Green when</dt><dd><code>${esc(it.green || '—')}</code></dd><dt>Amber when</dt><dd><code>${esc(it.amber || 'no Amber band')}</code></dd>
+   <dt>PMS tailoring</dt><dd class="small">${esc(it.tailoring || 'As in the reference report.')}</dd><dt>Reused score</dt><dd>${src}</dd>${it.reason ? `<dt>Note</dt><dd class="small">${esc(it.reason)}</dd>` : ''}</dl>${bm}${hist}</div>
+  <div class="card"><h2>Actions (${acts.length})</h2>${acts.length ? acts.map(a => `<div class="item doing"><b>${esc(a.id)}</b> ${esc(a.status)} – ${esc(a.corrective_action)}<small>${esc(a.owner)} · due ${fd(a.due)}</small></div>`).join('') : '<div class="empty">None.</div>'}</div>`;
+}
+function metricsAbout(){ if (!M) return ''; const q = D.data_quality;
+  return `<div class="card"><h2>Delivery metrics</h2><dl class="kv"><dt>Catalogue</dt><dd>${esc(M.catalog_version)} (${esc(M.catalog_status)}) · ${MI.length} metrics · <a href="#/metrics">Delivery metrics</a></dd><dt>Latest measurement</dt><dd>${M.latest_record ? fd(M.period && M.period.to) : 'none yet'}</dd>
+  <dt>Statuses</dt><dd>${q.metric_status_checked ?? 0} checked · ${q.metric_status_mismatched ?? 0} mismatched</dd><dt>Status rule</dt><dd class="small">Green when the target condition is met; Amber within the Amber band; otherwise Red. No data, N/A and Target not set are shown as such, never as 0 or Red.</dd>
+  <dt>Overall</dt><dd class="small">Red if any mandatory metric is Red; Amber if a mandatory metric is Amber or two or more good-to-have metrics are Red; otherwise Green. Information only – no effect on application health or gates.</dd>
+  <dt>Refresh</dt><dd class="small">Delivery metrics are refreshed on their own (every ${M.cadence_days} days or when inputs change); quality reviews have their own instructions. This dashboard only reports what is due.</dd></dl></div>`; }
 function vOverview(){
   const cur = ST[P.current_stage];
   const arts = D.artifacts.filter(a => modOK(a.module));
@@ -255,6 +323,7 @@ function vOverview(){
     <div><span class="health H-${D.app.health}" title="${esc(D.app.health_reason)}">● Health: ${({G:'Green',A:'Amber',R:'Red'})[D.app.health]}</span></div>
     <div style="flex-basis:100%" class="small muted">${esc(D.app.health_reason)}</div>
   </div>
+  ${refreshBanner()}
   <div class="card"><h2>Pipeline – current stage: <a href="#/stage/${cur.seq}">${esc(stageName(cur.seq))}</a> ${badge(cur.status)} <span class="muted small">${cur.percent}% complete</span></h2>
     <div class="strip" role="list">${strip}</div>
     <div class="small muted">Click a stage for its gate, steps, milestones and artifacts. Stages 0–3 are template-driven; stages 4–8 follow agile delivery once mockups, BRD and HLD are baselined.</div></div>
@@ -267,6 +336,8 @@ function vOverview(){
     <div class="kpi"><div class="v">${D.decisions.filter(d=>d.id.startsWith('D-')).length}</div><div class="l"><a href="#/decisions">Decisions recorded</a></div></div>
     <div class="kpi"><div class="v">${qAvgDone() ?? '—'}</div><div class="l"><a href="#/quality">Avg Quality Review Score – completed stages</a>${qAvgDone() == null ? '<div class="small">not reviewed yet</div>' : ''}</div></div>
     <div class="kpi"><div class="v">${gapMin() ? fmtS(gapMin().s.score) : '—'}</div><div class="l"><a href="#/quality">Lowest Gap Score</a><div class="small">${gapMin() ? esc(gapMin().p.pair) : 'no gap score yet'}</div></div></div>
+    ${M ? `<div class="kpi"><div class="v" style="${M.overall_rag ? 'color:var(--' + RAG[M.overall_rag] + ')' : ''}">${M.overall_rag ? esc(M.overall_rag) : '—'}</div><div class="l"><a href="#/metrics">Delivery metrics</a><div class="small">${M.latest_record ? `Mandatory Red: ${MI.filter(i => i.applicability === 'mandatory' && i.status === 'Red').length} · No data: ${M.counts.no_data}` : 'not measured yet'}</div></div></div>
+    <div class="kpi"><div class="v">${(M.refresh_due || []).length}</div><div class="l"><a href="#/metrics">Refresh due</a><div class="small">metrics and quality re-reviews</div></div></div>` : ''}
     <div class="kpi"><div class="v" style="font-size:16px;padding:5px 0">${golive}</div><div class="l">To go-live</div></div>
   </div>
   <div class="cols3">
@@ -336,6 +407,7 @@ function vStage(n){
    ${s.milestones.length?`<h3>Milestones</h3><table><tbody>${s.milestones.map(m=>`<tr><td>${esc(m.name)}</td><td>${badge(m.status)}</td><td>${fd(m.actual)}</td></tr>`).join('')}</tbody></table>`:''}</div>
   </div>
   ${stageQPanel(s)}
+  ${mPanel(s)}
   <div class="card"><h2>Artifacts (${arts.length})</h2>${artTable(arts)}</div>
   ${decs.length?`<div class="card"><h2>Decisions in this stage (${decs.length})</h2>${decTable(decs)}</div>`:''}`;
 }
@@ -432,6 +504,7 @@ function vAbout(){
   <div class="card"><h2>Quality scoring</h2><dl class="kv"><dt>Rubrics</dt><dd>${(D.quality_rubrics||[]).length} loaded (<a href="#/quality">Quality</a>)</dd><dt>Scores</dt><dd>${QSC.length} · ${q.scores_recomputed ?? 0} recomputed · ${q.scores_mismatched ?? 0} mismatched</dd>
   <dt>Quality Review Score</dt><dd class="small">${esc((QC.formulas||{}).set||'')}</dd><dt>Gap Score</dt><dd class="small">${esc((QC.formulas||{}).gap||'')}</dd><dt>Bands</dt><dd class="small">${esc((QC.formulas||{}).bands||'')}</dd>
   <dt>Gate rule</dt><dd class="small">A score counts towards a gate only when Pass (or Conditional with recorded conditions) and confirmed by a person. Stages signed off before quality scoring show scores as information only.</dd></dl></div>
+  ${metricsAbout()}
   <div class="card"><h2>How to refresh</h2><p>Run the update instructions in <code>smd/prompt/smd-update-prompt.md</code>. The refreshed page is written to <code>smd/web/PMS_SMD_Dashboard.html</code>. Source badges: <b>declared</b> = document control / decision log / front-matter; <b>git</b> = commit history; <b>config</b> = SMD configuration; <b>inferred</b> (dotted) = derived from content or file names.</p></div>`;
 }
 /* ---------- router ---------- */
@@ -451,11 +524,13 @@ function route(){
   else if (r==='trend') { html=vTrend(); crumb.push(['Trend']); }
   else if (r==='quality') { html=vQuality(); crumb.push(['Quality']); }
   else if (r==='score') { html=vScore(arg); crumb.push(['Quality','#/quality'],[arg]); }
+  else if (r==='metrics') { html=vMetrics(arg); crumb.push(['Delivery metrics']); }
+  else if (r==='metric') { html=vMetric(arg); crumb.push(['Delivery metrics','#/metrics'],[arg]); }
   else if (r==='about') { html=vAbout(); crumb.push(['Data & quality']); }
   else html=vOverview();
   $('#view').innerHTML = html;
   $('#crumb').innerHTML = `${esc(D.app.code)} › ` + crumb.map((c,i)=>i<crumb.length-1&&c[1]?`<a href="${c[1]}">${esc(c[0])}</a>`:`<b>${esc(c[0])}</b>`).join(' › ');
-  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#/'+h || (a.dataset.r && a.dataset.r===r && r!=='stage') || (r==='' && a.dataset.r==='')));
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#/'+h || (a.dataset.r && (a.dataset.r===r || (a.dataset.r==='metrics' && r==='metric')) && r!=='stage') || (r==='' && a.dataset.r==='')));
   document.querySelectorAll('table.sortable').forEach(sortable);
   wireFilters();
   if (!/^(gaps|decisions)\//.test(h)) window.scrollTo(0,0);
@@ -468,6 +543,7 @@ function wireFilters(){
   bind('#kf',0,'.tree .f',(el,v)=>el.dataset.k===v);
   bind('#vf',0,'tr[data-s]',(el,v)=>el.dataset.s===v);
   bind('#af',0,'.ev',(el,v)=>el.dataset.t===v);
+  const ms=$('#mfs'), mo=$('#mfo'); if (ms && mo) { const f=()=>document.querySelectorAll('tr[data-ma]').forEach(tr=>{ tr.style.display=(!ms.value||tr.dataset.ms===ms.value)&&(!mo.value||tr.dataset.mo===mo.value)?'':'none'; }); ms.onchange=f; mo.onchange=f; }
 }
 /* ---------- chrome ---------- */
 $('#appname').textContent = D.app.code + ' – ' + D.app.name;
@@ -475,7 +551,7 @@ $('#navstages').innerHTML = ST.map(s=>`<a href="#/stage/${s.seq}" data-r="stage"
 $('#chips').innerHTML = ['ALL', ...D.app.modules].map(m=>`<button class="chip" aria-pressed="${m===MOD}" data-m="${m}">${m==='ALL'?'All modules':m+' – '+esc(D.app.module_names[m]||'')}</button>`).join('');
 $('#chips').addEventListener('click', e=>{ const b=e.target.closest('.chip'); if(!b) return; MOD=b.dataset.m; document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed', c.dataset.m===MOD)); route(); });
 $('#q').addEventListener('input', e=>{ Q=e.target.value.trim().toLowerCase(); if(Q && !/^#\/(artifacts|repo|decisions|activity|gaps)/.test(location.hash)) location.hash='#/artifacts'; else route(); });
-document.addEventListener('click', e=>{ const b=e.target.closest('[data-copy]'); if(!b) return; const t=b.dataset.copy; const done=()=>{ b.textContent='✓'; setTimeout(()=>b.textContent='⧉',1200); };
+document.addEventListener('click', e=>{ if (e.target.closest('[data-dismiss-rd]')) { RDHIDE=true; route(); return; } const b=e.target.closest('[data-copy]'); if(!b) return; const t=b.dataset.copy; const done=()=>{ b.textContent='✓'; setTimeout(()=>b.textContent='⧉',1200); };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, ()=>prompt('Copy path:', t)); else prompt('Copy path:', t); });
 let theme='light'; try { theme = localStorage.getItem('smd-theme') || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); } catch(e) {}
 const setTheme=t=>{ document.documentElement.dataset.theme=t; try{ localStorage.setItem('smd-theme',t); }catch(e){} };

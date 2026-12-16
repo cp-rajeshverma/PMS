@@ -117,3 +117,9 @@ quality:                         # v1.1 – Quality Review Score and Gap Score (
     - { pair: PRD→Stories,      rubric: GAP-PRD-STORIES, gate: 4 }
     - { pair: Stories→Tests,    rubric: GAP-STORIES-TESTS, gate: 6 }
   signed_off_before_v1_1: [0, 1, 2, 3]   # scores shown as information; they do not reopen these gates
+
+metrics:                         # v1.2 – Delivery Metrics (added 2026-12-16, --metrics-upgrade; values come only from memory/metrics/ records)
+  catalog: smd/metrics/MET-CATALOG.yaml
+  records_dir: memory/metrics     # internal records; front-matter read, never linked
+  inputs_dir: memory/metrics/inputs   # checked by modification time only, never read by SMD
+  # cadence_days and affects_health are taken from the catalogue `defaults`

@@ -1,12 +1,12 @@
 {
  "meta": {
-  "smd_version": "1.1",
-  "generated_at": "2026-12-16T15:06+05:30",
+  "smd_version": "1.2",
+  "generated_at": "2026-12-16T16:34+05:30",
   "generated_by": "SMD update run",
   "repo_root": "D:\\POC\\PMS",
-  "repo_commit": "d63f47c",
-  "working_tree_note": "Refreshed at d63f47c (4 commits since 5e96c28: the previous refresh and its usage reading, the HLD v1.4 change request (D-234) and the baseline (D-235)); clean working tree apart from this run.",
-  "previous_snapshot": "snapshots/2026-12-16_1407.json",
+  "repo_commit": "606b0f0",
+  "working_tree_note": "Refreshed at 606b0f0 (6 commits since d63f47c: the previous refresh and its usage reading, and four delivery-metrics commits ending with the approval D-236); clean working tree apart from this run.",
+  "previous_snapshot": "snapshots/2026-12-16_1506.json",
   "repo_rel_prefix": "../../",
   "remote_base_url": "https://github.com/cp-rajeshverma/PMS/blob/main/",
   "audience": "customer-facing (rule PR-03 applied)",
@@ -139,8 +139,8 @@
    },
    {
     "date": "2026-12-16",
-    "decisions": 241,
-    "commits": 402,
+    "decisions": 242,
+    "commits": 407,
     "artifacts_done": 72
    }
   ],
@@ -415,6 +415,21 @@
        }
       ],
       "pairs": []
+     },
+     "metrics": {
+      "ids": [
+       "MET-X-01",
+       "MET-X-02",
+       "MET-X-03",
+       "MET-X-04",
+       "MET-X-05",
+       "MET-1-01",
+       "MET-1-02",
+       "MET-1-04"
+      ],
+      "red": 0,
+      "amber": 0,
+      "no_data": 0
      }
     },
     {
@@ -562,6 +577,20 @@
        }
       ],
       "pairs": []
+     },
+     "metrics": {
+      "ids": [
+       "MET-X-01",
+       "MET-X-02",
+       "MET-X-03",
+       "MET-X-04",
+       "MET-X-05",
+       "MET-2-01",
+       "MET-2-02"
+      ],
+      "red": 0,
+      "amber": 0,
+      "no_data": 0
      }
     },
     {
@@ -809,6 +838,20 @@
         "id": "QR-005"
        }
       ]
+     },
+     "metrics": {
+      "ids": [
+       "MET-X-01",
+       "MET-X-02",
+       "MET-X-03",
+       "MET-X-04",
+       "MET-X-05",
+       "MET-2-01",
+       "MET-2-02"
+      ],
+      "red": 0,
+      "amber": 0,
+      "no_data": 0
      }
     },
     {
@@ -1087,7 +1130,7 @@
       }
      ],
      "quality": {
-      "score": 80.0,
+      "score": 80,
       "band": "Fail",
       "knockouts": [
        "nfr_coverage < 100"
@@ -1117,6 +1160,20 @@
         "id": "QR-015"
        }
       ]
+     },
+     "metrics": {
+      "ids": [
+       "MET-X-01",
+       "MET-X-02",
+       "MET-X-03",
+       "MET-X-04",
+       "MET-X-05",
+       "MET-2-01",
+       "MET-2-02"
+      ],
+      "red": 0,
+      "amber": 0,
+      "no_data": 0
      }
     },
     {
@@ -1286,6 +1343,26 @@
         "status": "Not reviewed (rubric draft)"
        }
       ]
+     },
+     "metrics": {
+      "ids": [
+       "MET-X-01",
+       "MET-X-02",
+       "MET-X-03",
+       "MET-X-04",
+       "MET-X-05",
+       "MET-1-01",
+       "MET-1-02",
+       "MET-1-03",
+       "MET-1-04",
+       "MET-2-01",
+       "MET-2-02",
+       "MET-2-03",
+       "MET-2-04"
+      ],
+      "red": 0,
+      "amber": 0,
+      "no_data": 0
      }
     },
     {
@@ -1421,6 +1498,24 @@
       "information_only": false,
       "sets": [],
       "pairs": []
+     },
+     "metrics": {
+      "ids": [
+       "MET-X-01",
+       "MET-X-02",
+       "MET-X-03",
+       "MET-X-04",
+       "MET-X-05",
+       "MET-3-01",
+       "MET-3-02a",
+       "MET-3-02b",
+       "MET-3-03",
+       "MET-3-04",
+       "MET-3-05"
+      ],
+      "red": 0,
+      "amber": 0,
+      "no_data": 0
      }
     },
     {
@@ -1522,6 +1617,25 @@
         "status": "No rubric yet"
        }
       ]
+     },
+     "metrics": {
+      "ids": [
+       "MET-X-01",
+       "MET-X-02",
+       "MET-X-03",
+       "MET-X-04",
+       "MET-X-05",
+       "MET-4-01a",
+       "MET-4-01b",
+       "MET-4-02",
+       "MET-4-03",
+       "MET-4-04",
+       "MET-4-05",
+       "MET-4-06"
+      ],
+      "red": 0,
+      "amber": 0,
+      "no_data": 0
      }
     },
     {
@@ -1597,6 +1711,22 @@
       "information_only": false,
       "sets": [],
       "pairs": []
+     },
+     "metrics": {
+      "ids": [
+       "MET-X-01",
+       "MET-X-02",
+       "MET-X-03",
+       "MET-X-04",
+       "MET-X-05",
+       "MET-5-01",
+       "MET-5-02",
+       "MET-5-03",
+       "MET-5-04"
+      ],
+      "red": 0,
+      "amber": 0,
+      "no_data": 0
      }
     },
     {
@@ -1670,6 +1800,22 @@
       "information_only": false,
       "sets": [],
       "pairs": []
+     },
+     "metrics": {
+      "ids": [
+       "MET-X-01",
+       "MET-X-02",
+       "MET-X-03",
+       "MET-X-04",
+       "MET-X-05",
+       "MET-6-01",
+       "MET-6-02",
+       "MET-6-03",
+       "MET-6-04"
+      ],
+      "red": 0,
+      "amber": 0,
+      "no_data": 0
      }
     }
    ]
@@ -12527,6 +12673,17 @@
    "stage": 3,
    "summary": "The change request D-234 is approved by the product owner; all fourteen HLD documents are baselined at v1.4 (five unchanged documents re-baselined); later changes only through change requests. The 17 pre-build findings of QR-015 are set to Resolved; two findings stay Accepted-risk and 43 Deferred-to-CR (QF-004 before the HLD→Architecture gap check). The BRD wording of NFR-02, BR-AUTH-06 and FR-AMS-007 waits for the next BRD change.",
    "path": "docs/decisions/decision-log.md"
+  },
+  {
+   "id": "D-236",
+   "title": "Delivery metrics adopted (catalogue 1.0)",
+   "date": "2026-12-16",
+   "author": "Rajesh Verma",
+   "area": "Process",
+   "stage": 4,
+   "summary": "The delivery metrics catalogue (34 metrics in the stage structure of the reference metric report) is approved with the PMS tailoring: schedule index on planned effort, cost index optional, milestone hit rate mandatory, resource ramp-up not applicable, cutover and migration reconciliation optional. Metrics are refreshed on their own, on demand, with every value calculated by a tested script; the dashboard refresh only reports what is due. Metrics are information only: they do not change application health or any gate decision. The target of Lead Time for Changes stays open until agreed.",
+   "path": "docs/decisions/decision-log.md",
+   "status": "Approved"
   }
  ],
  "activity": [
@@ -14817,6 +14974,46 @@
    "type": "decision",
    "summary": "HLD set v1.4 approved as baseline (D-235).",
    "ref": "D-235"
+  },
+  {
+   "date": "2026-12-16",
+   "actor": "Rajesh Verma",
+   "kind": "human",
+   "type": "commit",
+   "summary": "Delivery metrics: catalogue, refresh instructions and dashboard instructions drafted (v1.2)",
+   "ref": "2231404"
+  },
+  {
+   "date": "2026-12-16",
+   "actor": "Rajesh Verma",
+   "kind": "human",
+   "type": "commit",
+   "summary": "Delivery metrics: calculator with tests, baseline input file and runbook",
+   "ref": "d412031"
+  },
+  {
+   "date": "2026-12-16",
+   "actor": "Rajesh Verma",
+   "kind": "human",
+   "type": "commit",
+   "summary": "Delivery metrics: README wording",
+   "ref": "8cbf84d"
+  },
+  {
+   "date": "2026-12-16",
+   "actor": "Rajesh Verma",
+   "kind": "human",
+   "type": "commit",
+   "summary": "Delivery metrics catalogue 1.0 approved (D-236)",
+   "ref": "606b0f0"
+  },
+  {
+   "date": "2026-12-16",
+   "actor": "Rajesh Verma",
+   "kind": "human",
+   "type": "decision",
+   "summary": "Delivery metrics adopted (D-236): catalogue 1.0, separate refresh, information only.",
+   "ref": "D-236"
   }
  ],
  "change_requests": [],
@@ -14904,6 +15101,12 @@
   }
  ],
  "next_actions": [
+  {
+   "item": "Set up Delivery Metrics: run the setup command, name the BRD sign-off commit for the requirements baseline, and fill the plan file; then take the first measurement",
+   "owner": "Product owner",
+   "when": "Next",
+   "ref": "#/metrics"
+  },
   {
    "item": "Start Stage 4 Agile Planning; plan the stages and dates (currently TBD)",
    "owner": "Product owner",
@@ -16648,242 +16851,32 @@
  ],
  "changes_since_last": [
   {
-   "entity": "artifact",
-   "id": "PMS-HLD-Part01-Architecture-and-Design",
-   "change": "Version",
-   "from": "v1.3",
-   "to": "v1.4"
-  },
-  {
-   "entity": "artifact",
-   "id": "PMS-HLD-Part01a-Principles-Patterns-Decisions",
-   "change": "Version",
-   "from": "v1.3",
-   "to": "v1.4"
-  },
-  {
-   "entity": "artifact",
-   "id": "PMS-HLD-Part02-Functional",
-   "change": "Version",
-   "from": "v1.3",
-   "to": "v1.4"
-  },
-  {
-   "entity": "artifact",
-   "id": "PMS-HLD-Part02-M1-EIMS-Functional",
-   "change": "Version",
-   "from": "v1.3",
-   "to": "v1.4"
-  },
-  {
-   "entity": "artifact",
-   "id": "PMS-HLD-Part02-M2-AMS-Functional",
-   "change": "Version",
-   "from": "v1.3",
-   "to": "v1.4"
-  },
-  {
-   "entity": "artifact",
-   "id": "PMS-HLD-Part02-M3-LMS-Functional",
-   "change": "Version",
-   "from": "v1.3",
-   "to": "v1.4"
-  },
-  {
-   "entity": "artifact",
-   "id": "PMS-HLD-Part02-M5-SUP-Functional",
-   "change": "Version",
-   "from": "v1.3",
-   "to": "v1.4"
-  },
-  {
-   "entity": "artifact",
-   "id": "PMS-HLD-Part03-Datamodel",
-   "change": "Version",
-   "from": "v1.3",
-   "to": "v1.4"
-  },
-  {
-   "entity": "artifact",
-   "id": "PMS-HLD-Part03-M1-EIMS-Datamodel",
-   "change": "Version",
-   "from": "v1.3",
-   "to": "v1.4"
-  },
-  {
-   "entity": "artifact",
-   "id": "PMS-HLD-Part03-M2-AMS-Datamodel",
-   "change": "Version",
-   "from": "v1.3",
-   "to": "v1.4"
-  },
-  {
-   "entity": "artifact",
-   "id": "PMS-HLD-Part03-M3-LMS-Datamodel",
-   "change": "Version",
-   "from": "v1.3",
-   "to": "v1.4"
-  },
-  {
-   "entity": "artifact",
-   "id": "PMS-HLD-Part02-M4-SMS-Functional",
-   "change": "Version",
-   "from": "v1.3",
-   "to": "v1.4"
-  },
-  {
-   "entity": "artifact",
-   "id": "PMS-HLD-Part03-M4-SMS-Datamodel",
-   "change": "Version",
-   "from": "v1.3",
-   "to": "v1.4"
-  },
-  {
-   "entity": "artifact",
-   "id": "PMS-HLD-Part03-M5-SUP-Datamodel",
-   "change": "Version",
-   "from": "v1.3",
-   "to": "v1.4"
-  },
-  {
    "entity": "decision",
-   "id": "D-234",
+   "id": "D-236",
    "change": "Added",
-   "from": "–",
-   "to": "Change request HLD v1.4 – the 17 pre-build fixes of QR-015"
+   "from": null,
+   "to": "Delivery metrics adopted (catalogue 1.0)"
   },
   {
-   "entity": "decision",
-   "id": "D-235",
+   "entity": "dashboard",
+   "id": "metrics",
+   "change": "New section",
+   "from": null,
+   "to": "Delivery metrics (catalogue 1.0, 34 metrics): screen, stage panel, overview tiles and refresh-due list. No measurement yet."
+  },
+  {
+   "entity": "dashboard",
+   "id": "smd_version",
+   "change": "Version",
+   "from": "1.1",
+   "to": "1.2"
+  },
+  {
+   "entity": "refresh_due",
+   "id": "metrics",
    "change": "Added",
-   "from": "–",
-   "to": "HLD set v1.4 approved baseline"
-  },
-  {
-   "entity": "finding",
-   "id": "QR-015-QF-001",
-   "change": "Status (QR-015)",
-   "from": "Deferred-to-CR",
-   "to": "Resolved"
-  },
-  {
-   "entity": "finding",
-   "id": "QR-015-QF-007",
-   "change": "Status (QR-015)",
-   "from": "Deferred-to-CR",
-   "to": "Resolved"
-  },
-  {
-   "entity": "finding",
-   "id": "QR-015-QF-009",
-   "change": "Status (QR-015)",
-   "from": "Deferred-to-CR",
-   "to": "Resolved"
-  },
-  {
-   "entity": "finding",
-   "id": "QR-015-QF-010",
-   "change": "Status (QR-015)",
-   "from": "Deferred-to-CR",
-   "to": "Resolved"
-  },
-  {
-   "entity": "finding",
-   "id": "QR-015-QF-011",
-   "change": "Status (QR-015)",
-   "from": "Deferred-to-CR",
-   "to": "Resolved"
-  },
-  {
-   "entity": "finding",
-   "id": "QR-015-QF-012",
-   "change": "Status (QR-015)",
-   "from": "Deferred-to-CR",
-   "to": "Resolved"
-  },
-  {
-   "entity": "finding",
-   "id": "QR-015-QF-015",
-   "change": "Status (QR-015)",
-   "from": "Deferred-to-CR",
-   "to": "Resolved"
-  },
-  {
-   "entity": "finding",
-   "id": "QR-015-QF-016",
-   "change": "Status (QR-015)",
-   "from": "Deferred-to-CR",
-   "to": "Resolved"
-  },
-  {
-   "entity": "finding",
-   "id": "QR-015-QF-017",
-   "change": "Status (QR-015)",
-   "from": "Deferred-to-CR",
-   "to": "Resolved"
-  },
-  {
-   "entity": "finding",
-   "id": "QR-015-QF-018",
-   "change": "Status (QR-015)",
-   "from": "Deferred-to-CR",
-   "to": "Resolved"
-  },
-  {
-   "entity": "finding",
-   "id": "QR-015-QF-019",
-   "change": "Status (QR-015)",
-   "from": "Deferred-to-CR",
-   "to": "Resolved"
-  },
-  {
-   "entity": "finding",
-   "id": "QR-015-QF-024",
-   "change": "Status (QR-015)",
-   "from": "Deferred-to-CR",
-   "to": "Resolved"
-  },
-  {
-   "entity": "finding",
-   "id": "QR-015-QF-039",
-   "change": "Status (QR-015)",
-   "from": "Deferred-to-CR",
-   "to": "Resolved"
-  },
-  {
-   "entity": "finding",
-   "id": "QR-015-QF-043",
-   "change": "Status (QR-015)",
-   "from": "Deferred-to-CR",
-   "to": "Resolved"
-  },
-  {
-   "entity": "finding",
-   "id": "QR-015-QF-045",
-   "change": "Status (QR-015)",
-   "from": "Deferred-to-CR",
-   "to": "Resolved"
-  },
-  {
-   "entity": "finding",
-   "id": "QR-015-QF-056",
-   "change": "Status (QR-015)",
-   "from": "Deferred-to-CR",
-   "to": "Resolved"
-  },
-  {
-   "entity": "finding",
-   "id": "QR-015-QF-059",
-   "change": "Status (QR-015)",
-   "from": "Deferred-to-CR",
-   "to": "Resolved"
-  },
-  {
-   "entity": "quality",
-   "id": "QR-015",
-   "change": "Now stale",
-   "from": "current",
-   "to": "stale (reviewed HLD v1.3; the set is now v1.4)"
+   "from": null,
+   "to": "Delivery metrics setup; re-reviews due: QR-001, QR-013, QR-004, QR-005, QR-015"
   }
  ],
  "data_quality": {
@@ -16927,7 +16920,9 @@
    "Score recomputation: QR-006 (recorded 92.0) now 93.3 and QR-014 (recorded 80.1) now 91.0 because their findings are recorded Resolved or Deferred-to-CR above (counted as open findings only, D-228 (2)); both are stale and kept for history. QR-015 (recorded 83.3) recomputes to 92.0, Fail by the NFR-02 knockout."
   ],
   "scores_recomputed": 0,
-  "scores_mismatched": 0
+  "scores_mismatched": 0,
+  "metric_status_checked": 0,
+  "metric_status_mismatched": 0
  },
  "quality_rubrics": [
   {
@@ -17997,8 +17992,8 @@
      "score": 4,
      "na": false,
      "weight": 15,
-     "contribution": 15.0,
-     "lost": 0.0,
+     "contribution": 15,
+     "lost": 0,
      "evidence": "templates/01-ux (2), 02-brd (anchor, module, sup), 03-hld (Part01, Part01a, Part02 anchor/module/sup, Part03 anchor/module/sup), 04-standards (1)",
      "rationale": "All 14 planned document types have a template",
      "confidence": "High"
@@ -18041,8 +18036,8 @@
      "score": 4,
      "na": false,
      "weight": 15,
-     "contribution": 15.0,
-     "lost": 0.0,
+     "contribution": 15,
+     "lost": 0,
      "evidence": "BRD module §15, BRD SUP §13, BRD anchor §11 roll-up; Part02 module §3.2.1.3 Requirement traceability; Part02 anchor §9 Requirement coverage; UX summary 'User journeys' field and §6 rule table",
      "rationale": "Structured traceability tables at UX, BRD and HLD layers",
      "confidence": "High"
@@ -18052,8 +18047,8 @@
      "score": 4,
      "na": false,
      "weight": 10,
-     "contribution": 10.0,
-     "lost": 0.0,
+     "contribution": 10,
+     "lost": 0,
      "evidence": "BRD anchor §8, module §13, SUP §8 and §12; Part02 module §3.2.1.5.8 and §3.2.1.5.9, §4.1; Part03 module §3.1 Data classification; Part01 §9, §10.8, §16",
      "rationale": "NFR, security, privacy, audit and notification prompts are present wherever they apply",
      "confidence": "Medium"
@@ -18063,8 +18058,8 @@
      "score": 2,
      "na": false,
      "weight": 10,
-     "contribution": 5.0,
-     "lost": 5.0,
+     "contribution": 5,
+     "lost": 5,
      "evidence": "Status lists: Part02 module guidance (Draft/In review/Approved/Deferred), Part02 SUP (+Moved), Part03 anchor/module/SUP (Draft/In review/Approved/Removed/Moved), UX summary (Draft); text-version table rule stated in Part02 anchor, Part03 anchor/module/SUP and Part01 §5.1, §5.2, §2.2 only",
      "rationale": "The anchor + module + SUP pattern is consistent for BRD, Part02 and Part03, but the status vocabulary differs by template family and the text-version rule is missing from the BRD, UX, Part02 module and Part02 SUP templates, which all contain diagrams",
      "confidence": "High"
@@ -18317,16 +18312,16 @@
     }
    ],
    "runs": [
-    85.0
+    85
    ],
    "variance": null,
-   "score": 85.0,
-   "stored_score": 85.0,
+   "score": 85,
+   "stored_score": 85,
    "band": "Pass",
    "knockouts": [],
    "components": null,
    "by_module": {
-    "EIMS": 90.0,
+    "EIMS": 90,
     "AMS": 96.3,
     "LMS": 97.5,
     "SMS": 96.3,
@@ -18338,8 +18333,8 @@
      "score": 3,
      "na": false,
      "weight": 20,
-     "contribution": 15.0,
-     "lost": 5.0,
+     "contribution": 15,
+     "lost": 5,
      "evidence": "UX journey index: 30 journeys (UJ-SH-01..05, UJ-EIMS-01..09, UJ-AMS-01..04, UJ-LMS-01..04, UJ-SMS-01..04, UJ-SYS-01..04) over 17 screens; SCR-SH-02 'User journeys' row",
      "rationale": "Shell and every module have screens and role tasks have journeys; changing one's own password from the user menu is a role task with a screen (SCR-SH-02) but no UJ id. Torn between 3 and 4; took 3",
      "confidence": "High"
@@ -18349,8 +18344,8 @@
      "score": 4,
      "na": false,
      "weight": 15,
-     "contribution": 15.0,
-     "lost": 0.0,
+     "contribution": 15,
+     "lost": 0,
      "evidence": "Journey index 'Screen catalogue' (17 rows, each with mockup and summary file); 17 files in ux-summary/ and 17 in mockups/html/; every journey row lists its screens (backend jobs: 'Visible to users as')",
      "rationale": "Complete for every screen and journey",
      "confidence": "High"
@@ -18382,8 +18377,8 @@
      "score": 4,
      "na": false,
      "weight": 10,
-     "contribution": 10.0,
-     "lost": 0.0,
+     "contribution": 10,
+     "lost": 0,
      "evidence": "§5 Actions (messages) and §7 Screen states in all summaries; SCR-SH-00 §7 (no access, session expired, system error with reference); rejected banners in SCR-EIMS-03, SCR-AMS-02, SCR-LMS-02",
      "rationale": "Empty, loading, validation, system error, read-only, rejected / corrected, no-access and confirmation messages covered on every key screen",
      "confidence": "High"
@@ -18393,8 +18388,8 @@
      "score": 4,
      "na": false,
      "weight": 10,
-     "contribution": 10.0,
-     "lost": 0.0,
+     "contribution": 10,
+     "lost": 0,
      "evidence": "SCR-AMS-01 §2 (leave days, 'Leave on this day – discard'), SCR-LMS-02 §6 (attendance clash), SCR-AMS-03 §5 (approval → salary record), SCR-SMS-02 §5 (reopen attendance), SCR-AMS-03 / SCR-LMS-03 History ('Inactive'), SCR-SH-04",
      "rationale": "Leave–attendance, attendance–salary, approved leave earns no wage, deactivated employees and the approvals inbox are explicit on the screens concerned",
      "confidence": "High"
@@ -18415,8 +18410,8 @@
      "score": 4,
      "na": false,
      "weight": 5,
-     "contribution": 5.0,
-     "lost": 0.0,
+     "contribution": 5,
+     "lost": 0,
      "evidence": "§8 Accessibility in all 17 summaries; aria- and role attributes in every mockup (e.g. SCR-SH-04 mockup: 16 aria, 10 role); status shown as text badges",
      "rationale": "Labelled fields, contrast target, status not by colour alone and keyboard use applied consistently",
      "confidence": "High"
@@ -18481,18 +18476,18 @@
     }
    ],
    "runs": [
-    75.0
+    75
    ],
    "variance": null,
-   "score": 75.0,
-   "stored_score": 75.0,
+   "score": 75,
+   "stored_score": 75,
    "band": "Pass",
    "knockouts": [],
    "components": null,
    "by_module": {
-    "EIMS": 80.0,
+    "EIMS": 80,
     "AMS": 88.8,
-    "LMS": 85.0,
+    "LMS": 85,
     "SMS": 88.8,
     "SUP": 78.8
    },
@@ -18535,8 +18530,8 @@
      "score": 3,
      "na": false,
      "weight": 20,
-     "contribution": 15.0,
-     "lost": 5.0,
+     "contribution": 15,
+     "lost": 5,
      "evidence": "Anchor §6 BR-CMN-04/06/10/14/15; M2-AMS §8 VR-AMS-01..07; M3-LMS §8 VR-LMS-02/03, BR-LMS-01/08, FR-LMS-001 year-boundary example; M4-SMS §8 BR-SMS-01..13; M5-SUP §10 BR-AUTH-01..04",
      "rationale": "Rules precise and testable with Given/When/Then examples; all five named edge cases covered. Gaps: deactivation has no effective date or last working day, and approved future leave of a deactivated employee is not addressed",
      "confidence": "High"
@@ -18590,8 +18585,8 @@
      "score": 4,
      "na": false,
      "weight": 5,
-     "contribution": 5.0,
-     "lost": 0.0,
+     "contribution": 5,
+     "lost": 0,
      "evidence": "Module §15 traceability matrices (every FR-EIMS/AMS/LMS/SMS id traced to journey, screen and rules); M5-SUP §13; anchor §11; anchor §12 OI-01..12 and module §16 all closed with owners and decision references",
      "rationale": "Complete matrix; every open item closed or owned",
      "confidence": "High"
@@ -18726,19 +18721,19 @@
     }
    ],
    "runs": [
-    80.0
+    80
    ],
    "variance": null,
-   "score": 80.0,
-   "stored_score": 80.0,
+   "score": 80,
+   "stored_score": 80,
    "band": "Pass",
    "knockouts": [],
    "components": null,
    "by_module": {
-    "EIMS": 80.0,
+    "EIMS": 80,
     "AMS": 87.5,
     "LMS": 83.8,
-    "SMS": 80.0,
+    "SMS": 80,
     "SUP": 86.3
    },
    "rules": [
@@ -18758,8 +18753,8 @@
      "score": 4,
      "na": false,
      "weight": 15,
-     "contribution": 15.0,
-     "lost": 0.0,
+     "contribution": 15,
+     "lost": 0,
      "evidence": "Function indexes: EIMS0010–0200 (20), AMS0010–0130 (13), LMS0010–0090 (9), SMS0010–0120 (12), SUP ADM/UM/AUTH (19) – all Approved, each chapter with every template sub-section present and non-empty; Part02 anchor §4 index matches; NM/DM Deferred stubs in SUP §4.3–§4.4",
      "rationale": "Every function indexed, Approved and fully specified; thin sub-sections are justified by function type",
      "confidence": "High"
@@ -18824,8 +18819,8 @@
      "score": 4,
      "na": false,
      "weight": 5,
-     "contribution": 5.0,
-     "lost": 0.0,
+     "contribution": 5,
+     "lost": 0,
      "evidence": "Part01 §7.1–§7.4 deployment, §15 environments and CI/CD gates, §10.1–§10.8 logging, correlation, KPIs, alerts with thresholds and owners, §12 backup (RPO/RTO, restore tests)",
      "rationale": "Complete for POC scale",
      "confidence": "High"
@@ -19059,9 +19054,9 @@
    "knockouts": [],
    "components": {
     "coverage": 97.9,
-    "orphans": 100.0,
+    "orphans": 100,
     "consistency": 67.5,
-    "findings": 88.0
+    "findings": 88
    },
    "by_module": {
     "EIMS": 91.5,
@@ -19076,8 +19071,8 @@
      "score": 2,
      "na": false,
      "weight": 30,
-     "contribution": 15.0,
-     "lost": 15.0,
+     "contribution": 15,
+     "lost": 15,
      "evidence": "Sample SCR-EIMS-01..04, SCR-AMS-01..03, SCR-LMS-01..03, SCR-SMS-01/02, SCR-SH-00..04 §4 vs BRD §9: SCR-SMS-01 dispute remark source vs M4-SMS §9.1 Dispute Remark; SCR-EIMS-02 role 'not an Employee column' vs M1-EIMS §9.1 role copy; SCR-LMS-02 'Leave.date' vs M3-LMS Request Date; SCR-AMS-03 'updatedDate' vs M2-AMS Submitted Date; SCR-SH-04 remarks source",
      "rationale": "Required flags and formats agree almost everywhere, but data-source mismatches occur in four of five modules, including key screens (salary dispute, admin form). Torn between 2 and 3; took 2",
      "confidence": "High"
@@ -19109,8 +19104,8 @@
      "score": 3,
      "na": false,
      "weight": 20,
-     "contribution": 15.0,
-     "lost": 5.0,
+     "contribution": 15,
+     "lost": 5,
      "evidence": "UX roles vs M1–M4 §4.2 matrices for SCR-EIMS-01..04, SCR-AMS-01..03, SCR-LMS-01..03, SCR-SMS-01/02, SCR-SH-03/04; journey-index catalogue 'All'; M5-SUP has no role × screen matrix for SCR-SH-00/01/02",
      "rationale": "Module matrices agree with the UX summaries; shell screens only partly specified and the catalogue wording conflicts with the Admin exclusion",
      "confidence": "Medium"
@@ -19964,26 +19959,26 @@
    ],
    "runs": [
     94.5,
-    92.0
+    92
    ],
    "variance": "low",
-   "score": 92.0,
-   "stored_score": 92.0,
+   "score": 92,
+   "stored_score": 92,
    "band": "Pass",
    "knockouts": [],
    "components": {
     "coverage": 99.3,
-    "orphans": 100.0,
+    "orphans": 100,
     "consistency": 78.75,
-    "findings": 91.0,
-    "nfr_coverage": 100.0
+    "findings": 91,
+    "nfr_coverage": 100
    },
    "by_module": {
     "EIMS": 96.5,
     "AMS": 99.6,
     "LMS": 98.1,
     "SMS": 94.2,
-    "SUP": 92.0
+    "SUP": 92
    },
    "rules": [
     {
@@ -20013,8 +20008,8 @@
      "score": 3,
      "na": false,
      "weight": 20,
-     "contribution": 15.0,
-     "lost": 5.0,
+     "contribution": 15,
+     "lost": 5,
      "evidence": "Part02 anchor §8 NFR-01..09; module §4.1 (EIMS incl. NFR-EIMS-01/02; SUP §5.1 NFR-SUP-01..05); Part01 §14.1 SLA table and §16.3 verification; LMS0050-S14",
      "rationale": "All 16 NFRs have a design approach, most with measurable targets via Part01; NFR-07 verified only at 2x, NFR-08 without target, NFR-SUP-05 approach a list of ids, one LMS scenario conflicts with NFR-01",
      "confidence": "Medium"
@@ -20024,8 +20019,8 @@
      "score": 4,
      "na": false,
      "weight": 15,
-     "contribution": 15.0,
-     "lost": 0.0,
+     "contribution": 15,
+     "lost": 0,
      "evidence": "EIMS, AMS, LMS, SMS §3.1.4 transition tables vs BRD M1 §6.1–§6.3, M2 §6.1, M3 §6.1, M4 §6.1",
      "rationale": "States, codes and transitions identical in every module, each with its enforcing function",
      "confidence": "High"
@@ -23326,11 +23321,11 @@
    "knockouts": [],
    "components": null,
    "by_module": {
-    "EIMS": 90.0,
+    "EIMS": 90,
     "AMS": 86.3,
     "LMS": 92.5,
     "SMS": 78.8,
-    "SUP": 85.0
+    "SUP": 85
    },
    "rules": [
     {
@@ -23338,8 +23333,8 @@
      "score": 3,
      "na": false,
      "weight": 20,
-     "contribution": 15.0,
-     "lost": 5.0,
+     "contribution": 15,
+     "lost": 5,
      "evidence": "UX journey index: 30 journeys (UJ-SH-01..05, UJ-EIMS-01..09, UJ-AMS-01..04, UJ-LMS-01..04, UJ-SMS-01..04, UJ-SYS-01..04) over 17 screens; SCR-SH-02 'User journeys' row; SCR-SH-04 and SCR-SMS-02 v1.2 'Roles' (BR-SMS-14, D-214)",
      "rationale": "Shell and every module have screens and nearly every role task has a journey; changing one's own password and the Admin deciding a salary record left without an active approver (new in v1.2) have screens but no UJ id. Torn between 3 and 4; took 3",
      "confidence": "High"
@@ -23349,8 +23344,8 @@
      "score": 4,
      "na": false,
      "weight": 15,
-     "contribution": 15.0,
-     "lost": 0.0,
+     "contribution": 15,
+     "lost": 0,
      "evidence": "Journey index 'Screen catalogue' (17 rows with mockup and summary file); 17 files in ux-summary/ and 17 in mockups/html/; every journey row lists its screens; backend jobs carry 'Visible to users as'",
      "rationale": "Complete for every screen and journey",
      "confidence": "High"
@@ -23393,8 +23388,8 @@
      "score": 4,
      "na": false,
      "weight": 10,
-     "contribution": 10.0,
-     "lost": 0.0,
+     "contribution": 10,
+     "lost": 0,
      "evidence": "SCR-AMS-01 §2 (leave days, 'Leave on this day – discard'); SCR-LMS-02 §6 (attendance clash); SCR-AMS-03 §5 (approval → salary record); SCR-SMS-02 §5 (reopen attendance → Voided); SCR-AMS-03 / SCR-LMS-03 / SCR-SMS-02 'Inactive' reports; SCR-EIMS-02 §5 deactivation; SCR-SH-04",
      "rationale": "Leave–attendance, attendance–salary, deactivated employees and the approvals inbox are explicit on the screens concerned",
      "confidence": "High"
@@ -23404,8 +23399,8 @@
      "score": 2,
      "na": false,
      "weight": 10,
-     "contribution": 5.0,
-     "lost": 5.0,
+     "contribution": 5,
+     "lost": 5,
      "evidence": "SCR-SH-04 and SCR-SMS-02 summaries v1.2 ('Roles', §6 BR-SMS-14) vs their mockups (mock-id 'v1.1', no exception row or flag); reopen dialogs in the SCR-SH-04, SCR-AMS-03 and SCR-SMS-02 mockups (remarks pre-filled, no blank check) vs summaries §4 'Y, not blank'; SCR-SH-02 §6 policy vs mockup checklist (5 rules); SCR-EIMS-02 §4 'None – top-level' rule vs mockup option list; SCR-EIMS-04 §8 'Previously approved' vs §2 and mockup 'Approved profile'",
      "rationale": "Most screens match, but the two v1.2 summaries describe behaviour their mockups do not show, and several smaller label and validation mismatches remain. Torn between 2 and 3; took 2",
      "confidence": "High"
@@ -23438,7 +23433,7 @@
     {
      "id": "QR-002",
      "date": "2026-12-13",
-     "score": 85.0,
+     "score": 85,
      "rubric_version": "1.0"
     }
    ],
@@ -23686,8 +23681,8 @@
      "score": 3,
      "na": false,
      "weight": 20,
-     "contribution": 15.0,
-     "lost": 5.0,
+     "contribution": 15,
+     "lost": 5,
      "evidence": "Journey index v1.4: 31 journeys (UJ-SH-01..06, UJ-EIMS-01..09, UJ-AMS-01..04, UJ-LMS-01..04, UJ-SMS-01..04, UJ-SYS-01..04) over 17 screens; UJ-EIMS-06 'Change manager or hourly wage rate'; SCR-EIMS-02 §4 Role (BR-EIMS-06)",
      "rationale": "Shell and every module have screens, and nearly every role task has a journey with its screens (change password now UJ-SH-06; Admin exception in UJ-SMS-01/03). Changing an employee's role (Employee / Manager) is possible on SCR-EIMS-02 but no journey names it. Torn between 3 and 4; took 3",
      "confidence": "High"
@@ -23697,8 +23692,8 @@
      "score": 4,
      "na": false,
      "weight": 15,
-     "contribution": 15.0,
-     "lost": 0.0,
+     "contribution": 15,
+     "lost": 0,
      "evidence": "Journey index 'Screen catalogue' (17 rows, mockup and summary file each); 17 files in ux-summary/ and 17 in mockups/html/, each with its SCR id; every journey row lists its screens; backend jobs carry 'Visible to users as'",
      "rationale": "Complete for every screen and journey",
      "confidence": "High"
@@ -23741,8 +23736,8 @@
      "score": 4,
      "na": false,
      "weight": 10,
-     "contribution": 10.0,
-     "lost": 0.0,
+     "contribution": 10,
+     "lost": 0,
      "evidence": "SCR-AMS-01 §2 ('Leave on this day – discard'); SCR-AMS-02 §2 leave-day banner; SCR-LMS-02 §6 attendance clash; SCR-AMS-03 §5 (approval → salary record); SCR-SMS-02 §5 reopen → Voided; SCR-LMS-03 §6 BR-CMN-17; 'Inactive' reports and 'No active approver' flag (SCR-SH-04, SCR-SMS-02); SCR-SH-01 inactive message",
      "rationale": "Leave–attendance, attendance and leave into salary, deactivated employees and the approvals inbox are explicit on the screens concerned, in both summaries and mockups",
      "confidence": "High"
@@ -23789,7 +23784,7 @@
     {
      "id": "QR-002",
      "date": "2026-12-13",
-     "score": 85.0,
+     "score": 85,
      "rubric_version": "1.0"
     },
     {
@@ -24043,8 +24038,8 @@
      "score": 3,
      "na": false,
      "weight": 20,
-     "contribution": 15.0,
-     "lost": 5.0,
+     "contribution": 15,
+     "lost": 5,
      "evidence": "Journey index v1.5: 31 journeys (UJ-SH-01..06, UJ-EIMS-01..09, UJ-AMS-01..04, UJ-LMS-01..04, UJ-SMS-01..04, UJ-SYS-01..04) over 17 screens; UJ-AMS-02 outcome 'Submitted again'; SCR-AMS-02 §5 Discard (BR-AMS-04, D-77)",
      "rationale": "Shell and every module have screens and every main role task has a journey with its screens, including role change (UJ-EIMS-06) and the Admin read-only view (UJ-EIMS-09). Discarding a Draft or Rejected attendance is an employee task on SCR-AMS-02 that no journey names. Torn between 3 and 4; took 3",
      "confidence": "High"
@@ -24054,8 +24049,8 @@
      "score": 4,
      "na": false,
      "weight": 15,
-     "contribution": 15.0,
-     "lost": 0.0,
+     "contribution": 15,
+     "lost": 0,
      "evidence": "Journey index 'Screen catalogue' (17 rows with mockup and summary file); 17 summaries each with Screen Id, Document ID PMS-UX-SCR-*, version 1.5, revision 1.0; 17 mockups each with its SCR id in the mock-id; every journey row lists its screens; backend jobs carry 'Visible to users as'",
      "rationale": "Complete for every screen and journey; document control now uniform across the set",
      "confidence": "High"
@@ -24098,8 +24093,8 @@
      "score": 4,
      "na": false,
      "weight": 10,
-     "contribution": 10.0,
-     "lost": 0.0,
+     "contribution": 10,
+     "lost": 0,
      "evidence": "SCR-AMS-01 §2 'Leave on this day – discard'; SCR-AMS-02 §2 leave-day banner; SCR-LMS-02 §6 attendance clash; SCR-AMS-03 §5 approval → salary record; SCR-SMS-02 §5 reopen → Voided; SCR-LMS-03 §6 BR-CMN-17; SCR-EIMS-02 §7 deactivation blocks; 'Inactive' reports and 'No active approver' flag (SCR-SH-04, SCR-SMS-02)",
      "rationale": "Leave–attendance, attendance and leave into salary, deactivated employees and the approvals inbox are explicit on the screens concerned, in summaries and mockups",
      "confidence": "High"
@@ -24145,7 +24140,7 @@
     {
      "id": "QR-002",
      "date": "2026-12-13",
-     "score": 85.0,
+     "score": 85,
      "rubric_version": "1.0"
     },
     {
@@ -24210,18 +24205,18 @@
     }
    ],
    "runs": [
-    80.0
+    80
    ],
    "variance": null,
-   "score": 80.0,
-   "stored_score": 80.0,
+   "score": 80,
+   "stored_score": 80,
    "band": "Pass",
    "knockouts": [],
    "components": null,
    "by_module": {
-    "EIMS": 95.0,
-    "AMS": 95.0,
-    "LMS": 95.0,
+    "EIMS": 95,
+    "AMS": 95,
+    "LMS": 95,
     "SMS": 86.3,
     "SUP": 88.8
    },
@@ -24253,8 +24248,8 @@
      "score": 4,
      "na": false,
      "weight": 15,
-     "contribution": 15.0,
-     "lost": 0.0,
+     "contribution": 15,
+     "lost": 0,
      "evidence": "Anchor §5.1 13-step process with hand-over column, §5.2 journey index (31 journeys), §5.3 FR-CMN-001..016, §7 INT-01..INT-11, JOB-CMN-01; module §5 journey → screen → §7 sections; M5-SUP §13 incl. UJ-SH-06",
      "rationale": "All 31 UX journeys and 17 UX screens appear in the BRD set and every one is mapped to functional requirements (checked against the UX Journey Index); cross-module hand-overs stated in each module §3.3 and anchor §7",
      "confidence": "High"
@@ -24264,8 +24259,8 @@
      "score": 3,
      "na": false,
      "weight": 20,
-     "contribution": 15.0,
-     "lost": 5.0,
+     "contribution": 15,
+     "lost": 5,
      "evidence": "Anchor §6 BR-CMN-04/06/10/14/15; FR-CMN-004 (missing days up to yesterday); M1-EIMS VR-EIMS-01..10, BR-EIMS-05, FR-EIMS-014/015; M2-AMS VR-AMS-01..07, BR-AMS-01..06; M3-LMS VR-LMS-03 (own earlier dates on resubmit), BR-LMS-08 and FR-LMS-001 year-boundary example; M4-SMS BR-SMS-01..14, FR-SMS-040/041",
      "rationale": "Rules precise and testable with Given/When/Then examples, and all five named edge cases are covered (date boundaries, overlaps, deactivated employees, corrections after rejection, salary generation incl. rounding half up and idempotent generation). The BR-SMS-14 Admin exception is not carried into the shared approvals inbox rule FR-CMN-010, so where the Admin decides such a record is not testable from the rules (QF-110). Torn between 3 and 4, took 3",
      "confidence": "Medium"
@@ -24330,8 +24325,8 @@
      "score": 4,
      "na": false,
      "weight": 5,
-     "contribution": 5.0,
-     "lost": 0.0,
+     "contribution": 5,
+     "lost": 0,
      "evidence": "§1.1 revision history and §1.2 review and approval in all six documents (v1.1 baseline approved D-217, 13-Dec-2026; reference updates D-219, D-220); Document IDs PMS-BRD-v1.1 … PMS-BRD-M5-SUP-v1.1; section structure against templates/02-brd (anchor, module, SUP); author Rajesh Verma",
      "rationale": "Every document follows its template, carries Document ID, a complete revision history with decision references, a review and approval table with the v1.1 re-approval, and the PR-03 authorship; authorship rule PR-03 met",
      "confidence": "High"
@@ -24349,7 +24344,7 @@
     {
      "id": "QR-003",
      "date": "2026-12-13",
-     "score": 75.0,
+     "score": 75,
      "rubric_version": "1.0"
     }
    ],
@@ -24402,20 +24397,20 @@
     }
    ],
    "runs": [
-    80.0
+    80
    ],
    "variance": null,
-   "score": 80.0,
-   "stored_score": 80.0,
+   "score": 80,
+   "stored_score": 80,
    "band": "Pass",
    "knockouts": [],
    "components": null,
    "by_module": {
     "EIMS": 83.8,
     "AMS": 81.3,
-    "LMS": 85.0,
-    "SMS": 85.0,
-    "SUP": 80.0
+    "LMS": 85,
+    "SMS": 85,
+    "SUP": 80
    },
    "rules": [
     {
@@ -24423,8 +24418,8 @@
      "score": 4,
      "na": false,
      "weight": 10,
-     "contribution": 10.0,
-     "lost": 0.0,
+     "contribution": 10,
+     "lost": 0,
      "evidence": "PMS-BRD §2.5 ID conventions; FR-CMN-001–016, BR-CMN-01–19, NFR-01–10, INT-01–11; FR-EIMS-001–041, FR-AMS-001–032, FR-LMS-001–028, FR-SMS-001–046, FR-UM/AUTH/ADM; VR/BR per module",
      "rationale": "No duplicates in any document; FR gaps follow the block numbering declared in anchor §2.5 and FR-CMN-009 is declared unassigned; §11 roll-up counts match the module documents",
      "confidence": "High"
@@ -24434,8 +24429,8 @@
      "score": 4,
      "na": false,
      "weight": 10,
-     "contribution": 10.0,
-     "lost": 0.0,
+     "contribution": 10,
+     "lost": 0,
      "evidence": "Each module §3.2 (in scope / Phase 2 / out of scope with reasons) and §14 A-, C-, DEP- items; SUP §3.2 and §3.4; anchor §3.3 and §9 A-01–05, C-01–07, DEP-01–06",
      "rationale": "All five scope elements explicit in every module; EIMS and AMS assumptions are thin (one each) but present",
      "confidence": "High"
@@ -24456,8 +24451,8 @@
      "score": 3,
      "na": false,
      "weight": 20,
-     "contribution": 15.0,
-     "lost": 5.0,
+     "contribution": 15,
+     "lost": 5,
      "evidence": "Anchor BR-CMN-01–19; EIMS VR/BR-01–10; AMS VR-01–07, BR-01–06; LMS VR-01–07, BR-01–09; SMS VR-01–05, BR-01–14; SUP VR-AUTH, BR-AUTH/UM/ADM",
      "rationale": "Date-range, overlap, correction-after-rejection and salary-generation edge cases precise with worked examples; deactivated-employee cases incomplete in AMS, LMS and SMS, and two rule contradictions (BR-SMS-14 vs FR-SMS-028; FR-AUTH-005 vs BR-AUTH-02). Not 2: only one of the five named edge-case families is partial",
      "confidence": "Medium"
@@ -24567,13 +24562,13 @@
     {
      "id": "QR-003",
      "date": "2026-12-13",
-     "score": 75.0,
+     "score": 75,
      "rubric_version": "1.0"
     },
     {
      "id": "QR-010",
      "date": "2026-12-13",
-     "score": 80.0,
+     "score": 80,
      "rubric_version": "1.0"
     }
    ],
@@ -24637,8 +24632,8 @@
    "by_module": {
     "EIMS": 87.5,
     "AMS": 83.8,
-    "LMS": 90.0,
-    "SMS": 85.0,
+    "LMS": 90,
+    "SMS": 85,
     "SUP": 87.5
    },
    "rules": [
@@ -24647,8 +24642,8 @@
      "score": 4,
      "na": false,
      "weight": 10,
-     "contribution": 10.0,
-     "lost": 0.0,
+     "contribution": 10,
+     "lost": 0,
      "evidence": "PMS-BRD §2.5 ID conventions; FR-CMN-001–016 (009 unassigned, stated), BR-CMN-01–20, NFR-01–10, INT-01–11, JOB-CMN-01, OI-01–13; FR-EIMS-001–041 (43), FR-AMS-001–034 (35), FR-LMS-001–029 (26), FR-SMS-001–046 (31), FR-UM/AUTH/ADM (46); VR/BR per module",
      "rationale": "No duplicate definitions in any document; numbering gaps follow the documented block-of-ten rule; §13/§11 counts match the tables",
      "confidence": "High"
@@ -24680,8 +24675,8 @@
      "score": 3,
      "na": false,
      "weight": 20,
-     "contribution": 15.0,
-     "lost": 5.0,
+     "contribution": 15,
+     "lost": 5,
      "evidence": "Anchor BR-CMN-01–20, §6.1 deactivation / role-change table, §6.2 worked examples (BR-CMN-10, FR-CMN-004); §8.1 edge-case tables: EIMS 9, AMS 11, LMS 11, SMS 12; SUP §10.1",
      "rationale": "Rules precise and testable with Given/When/Then edge cases across all rubric themes; held at 3: manager change while attendance waits untested in AMS, BR-SMS-14 vs INT-11 not reconciled, disabled-plus-locked account case open in SUP, anchor reconciliation wording inconsistent",
      "confidence": "Medium"
@@ -24778,19 +24773,19 @@
     {
      "id": "QR-003",
      "date": "2026-12-13",
-     "score": 75.0,
+     "score": 75,
      "rubric_version": "1.0"
     },
     {
      "id": "QR-010",
      "date": "2026-12-13",
-     "score": 80.0,
+     "score": 80,
      "rubric_version": "1.0"
     },
     {
      "id": "QR-011",
      "date": "2026-12-13",
-     "score": 80.0,
+     "score": 80,
      "rubric_version": "1.0"
     }
    ],
@@ -24852,10 +24847,10 @@
    "knockouts": [],
    "components": null,
    "by_module": {
-    "EIMS": 95.0,
+    "EIMS": 95,
     "AMS": 91.3,
     "LMS": 91.3,
-    "SMS": 89.0,
+    "SMS": 89,
     "SUP": 98.8
    },
    "rules": [
@@ -24864,8 +24859,8 @@
      "score": 4,
      "na": false,
      "weight": 10,
-     "contribution": 10.0,
-     "lost": 0.0,
+     "contribution": 10,
+     "lost": 0,
      "evidence": "Anchor §2.5; FR-CMN-001–016 (009 unassigned, stated), BR-CMN-01–20, NFR-01–10, INT-01–11, OI-01–14; FR-EIMS 33, FR-AMS 30 (001–035), FR-LMS 27 (001–030), FR-SMS 32 (001–047), FR-UM/AUTH/ADM 46; BR/VR per module; NFR-EIMS-01–03, NFR-SUP-01–05",
      "rationale": "No duplicate definitions within or across the six documents; numbering gaps are section blocks or stated as unassigned",
      "confidence": "High"
@@ -24897,8 +24892,8 @@
      "score": 3,
      "na": false,
      "weight": 20,
-     "contribution": 15.0,
-     "lost": 5.0,
+     "contribution": 15,
+     "lost": 5,
      "evidence": "Anchor BR-CMN-01–20, §6.1 deactivation / role-change table, §6.2 worked examples; §8.1 edge-case tables in EIMS, AMS, LMS, SMS (15 cases); SUP §10.1 (11 cases)",
      "rationale": "Rules precise and testable with Given/When/Then edge cases for all five named categories; gaps: Rejected leave blocks a joining-date change with no way to clear it (BR-LMS-11 vs BR-LMS-05), missing or zero wage rate at generation, earnings definition differs (FR-CMN-002 vs BR-CMN-16), submit when the attendance–leave check cannot run",
      "confidence": "Medium"
@@ -25000,19 +24995,19 @@
     {
      "id": "QR-003",
      "date": "2026-12-13",
-     "score": 75.0,
+     "score": 75,
      "rubric_version": "1.0"
     },
     {
      "id": "QR-010",
      "date": "2026-12-13",
-     "score": 80.0,
+     "score": 80,
      "rubric_version": "1.0"
     },
     {
      "id": "QR-011",
      "date": "2026-12-13",
-     "score": 80.0,
+     "score": 80,
      "rubric_version": "1.0"
     },
     {
@@ -25168,9 +25163,9 @@
    "components": {
     "coverage": 96.69,
     "orphans": 98.75,
-    "consistency": 75.0,
+    "consistency": 75,
     "findings": 27.5,
-    "nfr_coverage": 90.0
+    "nfr_coverage": 90
    },
    "by_module": {
     "EIMS": 90.4,
@@ -25207,8 +25202,8 @@
      "score": 3,
      "na": false,
      "weight": 20,
-     "contribution": 15.0,
-     "lost": 5.0,
+     "contribution": 15,
+     "lost": 5,
      "evidence": "BRD anchor §8 NFR-01 to NFR-10 vs Part01 §16.3 rows 1–13, §14.1, §4.3 (AP-WA-04 exception), ADR-001, AR-08; module Part02 §4.1 / SUP §5.1 NFR summaries; LMS0050-S14",
      "rationale": "Every NFR has a design approach; 8 of 10 system NFRs carry measurable targets matching the BRD. NFR-01 lacks the v1.5 month-end p95 criterion; NFR-08's '0 exceptions' measure conflicts with the accepted shell-redeploy exception and is verified by architecture review only. Module NFR detail: NFR-EIMS-03 missing from the EIMS summary, LMS bulk-approve target 2 s against 500 ms, SUP §5.1 approaches without targets, NFR-10 not referenced in module summaries. Mostly measurable: 3.",
      "confidence": "high"
@@ -25300,7 +25295,7 @@
     {
      "id": "QR-006",
      "date": "2026-12-13",
-     "score": 92.0,
+     "score": 92,
      "rubric_version": "1.0"
     }
    ],
@@ -28209,9 +28204,9 @@
    ],
    "components": {
     "coverage": 98.87,
-    "orphans": 100.0,
-    "consistency": 75.0,
-    "findings": 42.0,
+    "orphans": 100,
+    "consistency": 75,
+    "findings": 42,
     "nfr_coverage": 94.4
    },
    "by_module": {
@@ -28250,8 +28245,8 @@
      "score": 3,
      "na": false,
      "weight": 20,
-     "contribution": 15.0,
-     "lost": 5.0,
+     "contribution": 15,
+     "lost": 5,
      "evidence": "Part01 §14.1 (NFR-01 figures restated), §16.3 rows 1–13, §19 AR-01 (NFR-02), §10.8 (NFR-10), Part02 anchor §8/§9 (NFR-01 to 09 only), Part02-M3/M4 §4.1 (no NFR-10 row), Part02-M5 §5.1 (NFR-SUP without targets). All 18 NFRs tabled by S7.",
      "rationale": "All 18 NFRs have an approach and most a measurable target. Gaps: NFR-02 target not met in Production, NFR-10 absent from anchor and module NFR summaries, NFR-EIMS-03 uncited, module NFR zero targets not restated. Torn between 2 and 3: approaches without targets are the exception, not the rule → 3.",
      "confidence": "High"
@@ -28350,7 +28345,7 @@
     {
      "id": "QR-006",
      "date": "2026-12-13",
-     "score": 92.0,
+     "score": 92,
      "rubric_version": "1.0"
     },
     {
@@ -31436,5 +31431,971 @@
    ],
    "orphans": []
   }
- ]
+ ],
+ "metrics": {
+  "catalog_version": "1.0",
+  "catalog_status": "approved",
+  "affects_health": false,
+  "cadence_days": 14,
+  "latest_record": null,
+  "partials": [],
+  "period": null,
+  "overall_rag": null,
+  "confirmed_by": null,
+  "counts": {
+   "green": 0,
+   "amber": 0,
+   "red": 0,
+   "no_data": 0,
+   "not_applicable": 1,
+   "target_not_set": 0,
+   "stale": 0
+  },
+  "mandatory_without_data": [],
+  "stage_map": {
+   "1": [
+    0,
+    4
+   ],
+   "2": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "3": [
+    5
+   ],
+   "4": [
+    6
+   ],
+   "5": [
+    7
+   ],
+   "6": [
+    8
+   ],
+   "X": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "stage_names": {
+   "1": "Initiation & Planning",
+   "2": "Requirements & Design",
+   "3": "Development & Build",
+   "4": "Testing & QA (SIT / UAT)",
+   "5": "Deployment & Release",
+   "6": "Operations & Maintenance",
+   "X": "Executive Program & Governance"
+  },
+  "items": [
+   {
+    "id": "MET-X-01",
+    "name": "Schedule Performance Index (SPI)",
+    "stage": "X",
+    "applicability": "mandatory",
+    "template_priority": "mandatory",
+    "applicable_from_stage": null,
+    "formula": "EV ÷ PV",
+    "unit": "ratio",
+    "direction": "higher",
+    "target": 0.95,
+    "green": ">= 0.95",
+    "amber": ">= 0.85",
+    "tailoring": "Effort-based EV: earned = planned weight of stages/steps/stories completed; PV = planned weight due by period end (plan.csv). No money.",
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-X-02",
+    "name": "Cost Performance Index (CPI)",
+    "stage": "X",
+    "applicability": "optional",
+    "template_priority": "mandatory",
+    "applicable_from_stage": null,
+    "formula": "EV ÷ AC",
+    "unit": "ratio",
+    "direction": "higher",
+    "target": 0.95,
+    "green": ">= 0.95",
+    "amber": ">= 0.85",
+    "tailoring": "POC tracks no cost. Measured as effort CPI (EV hours ÷ actual hours) only when effort.csv is kept; otherwise No data.",
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-X-03",
+    "name": "Scope Creep Rate",
+    "stage": "X",
+    "applicability": "mandatory",
+    "template_priority": "mandatory",
+    "applicable_from_stage": null,
+    "formula": "(requirement IDs or story points added after baseline) ÷ baseline count × 100",
+    "unit": "percent",
+    "direction": "lower",
+    "target": 10,
+    "green": "<= 10",
+    "amber": "<= 15",
+    "tailoring": null,
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-X-04",
+    "name": "Critical Blocker & Action Burn-Down Rate",
+    "stage": "X",
+    "applicability": "mandatory",
+    "template_priority": "mandatory",
+    "applicable_from_stage": null,
+    "formula": "Critical/High findings and actions due in period closed by due date ÷ due in period × 100",
+    "unit": "percent",
+    "direction": "higher",
+    "target": 100,
+    "green": ">= 100",
+    "amber": ">= 90",
+    "tailoring": null,
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-X-05",
+    "name": "Milestone Hit Rate",
+    "stage": "X",
+    "applicability": "mandatory",
+    "template_priority": "good-to-have",
+    "applicable_from_stage": null,
+    "formula": "Milestones due in period met on or before planned date ÷ milestones due × 100",
+    "unit": "percent",
+    "direction": "higher",
+    "target": 90,
+    "green": ">= 90",
+    "amber": ">= 75",
+    "tailoring": "Promoted to mandatory: stage and gate dates are the main schedule signal for PMS.",
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-1-01",
+    "name": "Requirements Stability Index (RSI)",
+    "stage": "1",
+    "applicability": "mandatory",
+    "template_priority": "mandatory",
+    "applicable_from_stage": null,
+    "formula": "(1 − (added + changed + deleted IDs since sign-off) ÷ baseline IDs) × 100",
+    "unit": "percent",
+    "direction": "higher",
+    "target": 85,
+    "green": ">= 85",
+    "amber": ">= 75",
+    "tailoring": null,
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-1-02",
+    "name": "Dependency & Risk Exposure Score",
+    "stage": "1",
+    "applicability": "mandatory",
+    "template_priority": "mandatory",
+    "applicable_from_stage": null,
+    "formula": "Count of open risks/dependencies with impact High+ and no mitigation owner or past due",
+    "unit": "count",
+    "direction": "lower",
+    "target": 0,
+    "green": "== 0",
+    "amber": "== 1",
+    "tailoring": null,
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-1-03",
+    "name": "Estimation Variance",
+    "stage": "1",
+    "applicability": "good-to-have",
+    "template_priority": "good-to-have",
+    "applicable_from_stage": 4,
+    "formula": "(refined estimate − initial estimate) ÷ initial estimate × 100 (story points, Stage 4 exit vs Brief)",
+    "unit": "percent",
+    "direction": "abs-lower",
+    "target": 15,
+    "green": "abs <= 15",
+    "amber": "abs <= 25",
+    "tailoring": null,
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-1-04",
+    "name": "Resource Ramp-Up Rate",
+    "stage": "1",
+    "applicability": "not-applicable",
+    "template_priority": "good-to-have",
+    "applicable_from_stage": null,
+    "formula": "Key roles onboarded ÷ planned × 100",
+    "unit": "percent",
+    "direction": "higher",
+    "target": 90,
+    "green": ">= 90",
+    "amber": ">= 75",
+    "tailoring": "Small fixed POC team; revisit at go-live staffing.",
+    "reuse": false,
+    "actual": null,
+    "status": "not-applicable",
+    "reason": "Small fixed POC team; revisit at go-live staffing.",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-2-01",
+    "name": "Requirements Traceability Coverage",
+    "stage": "2",
+    "applicability": "mandatory",
+    "template_priority": "mandatory",
+    "applicable_from_stage": null,
+    "formula": "Gap Score coverage component C of each gate pair; actual = lowest pair",
+    "unit": "percent",
+    "direction": "higher",
+    "target": 100,
+    "green": ">= 100",
+    "amber": ">= 95",
+    "tailoring": null,
+    "reuse": true,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-2-02",
+    "name": "Design Review / HLD Blocker & Major Defect Count",
+    "stage": "2",
+    "applicability": "mandatory",
+    "template_priority": "mandatory",
+    "applicable_from_stage": null,
+    "formula": "Open findings on RUB-HLD, GAP-BRD-HLD and HLD review records: Critical (blocker) / High (major)",
+    "unit": "count-pair",
+    "direction": "lower",
+    "target": "0 / any",
+    "green": "critical == 0 and high <= 3",
+    "amber": "critical == 0",
+    "tailoring": null,
+    "reuse": true,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-2-03",
+    "name": "Backlog Refinement Readiness (DoR)",
+    "stage": "2",
+    "applicability": "mandatory",
+    "template_priority": "mandatory",
+    "applicable_from_stage": 4,
+    "formula": "Stories in the next 2 sprints meeting DoR ÷ stories in those sprints × 100",
+    "unit": "percent",
+    "direction": "higher",
+    "target": 100,
+    "green": ">= 100",
+    "amber": ">= 80",
+    "tailoring": null,
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-2-04",
+    "name": "API & Integration Contract Readiness",
+    "stage": "2",
+    "applicability": "good-to-have",
+    "template_priority": "good-to-have",
+    "applicable_from_stage": 4,
+    "formula": "API-<MOD>-nn and INT items with an approved OpenAPI / schema file ÷ API and INT items in HLD × 100",
+    "unit": "percent",
+    "direction": "higher",
+    "target": 100,
+    "green": ">= 100",
+    "amber": ">= 90",
+    "tailoring": null,
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-3-01",
+    "name": "Sprint Velocity & Commitment Predictability",
+    "stage": "3",
+    "applicability": "mandatory",
+    "template_priority": "mandatory",
+    "applicable_from_stage": null,
+    "formula": "Completed points ÷ committed points × 100 (sprints closed in period)",
+    "unit": "percent",
+    "direction": "higher",
+    "target": 85,
+    "green": ">= 85",
+    "amber": ">= 70",
+    "tailoring": null,
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-3-02a",
+    "name": "Unit Test Coverage",
+    "stage": "3",
+    "applicability": "mandatory",
+    "template_priority": "mandatory",
+    "applicable_from_stage": null,
+    "formula": "Line coverage on main at period end",
+    "unit": "percent",
+    "direction": "higher",
+    "target": 80,
+    "green": ">= 80",
+    "amber": ">= 70",
+    "tailoring": "Template row 'Unit Test Coverage & Build Pass Rate' split in two so each has one number.",
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-3-02b",
+    "name": "Build Pass Rate (main)",
+    "stage": "3",
+    "applicability": "mandatory",
+    "template_priority": "mandatory",
+    "applicable_from_stage": null,
+    "formula": "Green CI runs on main ÷ CI runs on main in period × 100",
+    "unit": "percent",
+    "direction": "higher",
+    "target": 100,
+    "green": ">= 100",
+    "amber": ">= 90",
+    "tailoring": null,
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-3-03",
+    "name": "Critical / High Security Vulnerabilities (SAST / SCA)",
+    "stage": "3",
+    "applicability": "mandatory",
+    "template_priority": "mandatory",
+    "applicable_from_stage": null,
+    "formula": "Unresolved Critical / High findings in the latest scan of main",
+    "unit": "count-pair",
+    "direction": "lower",
+    "target": "0 / 0",
+    "green": "critical == 0 and high == 0",
+    "amber": "critical == 0 and high <= 2 and all_high_waived",
+    "tailoring": null,
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-3-04",
+    "name": "Static Code Quality Gate Pass Rate",
+    "stage": "3",
+    "applicability": "good-to-have",
+    "template_priority": "good-to-have",
+    "applicable_from_stage": null,
+    "formula": "Quality-gate passes ÷ analyses in period × 100",
+    "unit": "percent",
+    "direction": "higher",
+    "target": 100,
+    "green": ">= 100",
+    "amber": ">= 90",
+    "tailoring": null,
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-3-05",
+    "name": "Pull Request Review Cycle Time",
+    "stage": "3",
+    "applicability": "good-to-have",
+    "template_priority": "good-to-have",
+    "applicable_from_stage": null,
+    "formula": "Median hours from PR open to merge (merged in period)",
+    "unit": "hours",
+    "direction": "lower",
+    "target": 24,
+    "green": "<= 24",
+    "amber": "<= 48",
+    "tailoring": null,
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-4-01a",
+    "name": "Test Execution Rate (SIT / UAT)",
+    "stage": "4",
+    "applicability": "mandatory",
+    "template_priority": "mandatory",
+    "applicable_from_stage": null,
+    "formula": "Executed ÷ planned test cases × 100 (latest cycle)",
+    "unit": "percent",
+    "direction": "higher",
+    "target": 100,
+    "green": ">= 100",
+    "amber": ">= 90",
+    "tailoring": null,
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-4-01b",
+    "name": "Test Pass Rate (SIT / UAT)",
+    "stage": "4",
+    "applicability": "mandatory",
+    "template_priority": "mandatory",
+    "applicable_from_stage": null,
+    "formula": "Passed ÷ executed × 100 (latest cycle)",
+    "unit": "percent",
+    "direction": "higher",
+    "target": 95,
+    "green": ">= 95",
+    "amber": ">= 90",
+    "tailoring": null,
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-4-02",
+    "name": "Open Defect Count by Severity (Blocker / Critical / Major)",
+    "stage": "4",
+    "applicability": "mandatory",
+    "template_priority": "mandatory",
+    "applicable_from_stage": null,
+    "formula": "Open defects at period end by severity",
+    "unit": "count-triple",
+    "direction": "lower",
+    "target": "0 / 0 / any",
+    "green": "blocker == 0 and critical == 0 and major <= 5",
+    "amber": "blocker == 0 and critical == 0",
+    "tailoring": null,
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-4-03",
+    "name": "Defect Removal Efficiency (DRE)",
+    "stage": "4",
+    "applicability": "mandatory",
+    "template_priority": "mandatory",
+    "applicable_from_stage": null,
+    "formula": "Defects found before UAT ÷ (before UAT + in UAT + in production) × 100",
+    "unit": "percent",
+    "direction": "higher",
+    "target": 90,
+    "green": ">= 90",
+    "amber": ">= 80",
+    "tailoring": null,
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-4-04",
+    "name": "NFR & Performance SLA Compliance",
+    "stage": "4",
+    "applicability": "mandatory",
+    "template_priority": "mandatory",
+    "applicable_from_stage": null,
+    "formula": "NFR checks passed ÷ NFR checks run × 100 (targets from HLD NFR approaches, GBH-R03)",
+    "unit": "percent",
+    "direction": "higher",
+    "target": 100,
+    "green": ">= 100",
+    "amber": ">= 95 and critical_nfr_failed == 0",
+    "tailoring": null,
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-4-05",
+    "name": "Defect Reopen Rate",
+    "stage": "4",
+    "applicability": "good-to-have",
+    "template_priority": "good-to-have",
+    "applicable_from_stage": null,
+    "formula": "Defects reopened ÷ defects closed in period × 100",
+    "unit": "percent",
+    "direction": "lower",
+    "target": 5,
+    "green": "<= 5",
+    "amber": "<= 10",
+    "tailoring": null,
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-4-06",
+    "name": "Regression Automation Coverage",
+    "stage": "4",
+    "applicability": "good-to-have",
+    "template_priority": "good-to-have",
+    "applicable_from_stage": null,
+    "formula": "Automated regression cases ÷ regression cases × 100",
+    "unit": "percent",
+    "direction": "higher",
+    "target": 75,
+    "green": ">= 75",
+    "amber": ">= 60",
+    "tailoring": null,
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-5-01",
+    "name": "Release Readiness Gate Compliance",
+    "stage": "5",
+    "applicability": "mandatory",
+    "template_priority": "mandatory",
+    "applicable_from_stage": null,
+    "formula": "Go/No-Go checklist sign-offs complete ÷ required × 100 (security, DR, runbook, alerts, rollback)",
+    "unit": "percent",
+    "direction": "higher",
+    "target": 100,
+    "green": ">= 100",
+    "amber": null,
+    "tailoring": null,
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-5-02",
+    "name": "Cutover & Data Migration Reconciliation Rate",
+    "stage": "5",
+    "applicability": "optional",
+    "template_priority": "mandatory",
+    "applicable_from_stage": null,
+    "formula": "Entities with record count and checksum match ÷ entities migrated × 100",
+    "unit": "percent",
+    "direction": "higher",
+    "target": 100,
+    "green": ">= 100",
+    "amber": null,
+    "tailoring": "Mandatory only if PMS loads existing employee / attendance / leave data at go-live (to confirm).",
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-5-03",
+    "name": "Deployment Success Rate",
+    "stage": "5",
+    "applicability": "mandatory",
+    "template_priority": "mandatory",
+    "applicable_from_stage": null,
+    "formula": "Deployments without rollback ÷ deployments in period × 100",
+    "unit": "percent",
+    "direction": "higher",
+    "target": 98,
+    "green": ">= 98",
+    "amber": ">= 95",
+    "tailoring": null,
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-5-04",
+    "name": "Lead Time for Changes",
+    "stage": "5",
+    "applicability": "good-to-have",
+    "template_priority": "good-to-have",
+    "applicable_from_stage": null,
+    "formula": "Median days from first commit to production for changes released in period",
+    "unit": "days",
+    "direction": "lower",
+    "target": null,
+    "green": null,
+    "amber": null,
+    "tailoring": null,
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-6-01",
+    "name": "System Availability & SLA Uptime",
+    "stage": "6",
+    "applicability": "mandatory",
+    "template_priority": "mandatory",
+    "applicable_from_stage": null,
+    "formula": "(minutes in period − unplanned downtime) ÷ minutes in period × 100",
+    "unit": "percent",
+    "direction": "higher",
+    "target": 99.9,
+    "green": ">= 99.9",
+    "amber": ">= 99.5",
+    "tailoring": null,
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-6-02",
+    "name": "Defect Escape Rate (Sev 1 / Sev 2 in Prod)",
+    "stage": "6",
+    "applicability": "mandatory",
+    "template_priority": "mandatory",
+    "applicable_from_stage": null,
+    "formula": "Production defects raised in period: Sev 1 / Sev 2",
+    "unit": "count-pair",
+    "direction": "lower",
+    "target": "0 / 2",
+    "green": "sev1 == 0 and sev2 <= 2",
+    "amber": "sev1 == 0 and sev2 <= 4",
+    "tailoring": null,
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-6-03",
+    "name": "Mean Time to Recovery (MTTR)",
+    "stage": "6",
+    "applicability": "mandatory",
+    "template_priority": "mandatory",
+    "applicable_from_stage": null,
+    "formula": "Mean minutes from incident start to service restored (Sev 1–2 in period)",
+    "unit": "minutes",
+    "direction": "lower",
+    "target": 60,
+    "green": "<= 60",
+    "amber": "<= 120",
+    "tailoring": null,
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   },
+   {
+    "id": "MET-6-04",
+    "name": "Change Failure Rate (CFR)",
+    "stage": "6",
+    "applicability": "good-to-have",
+    "template_priority": "good-to-have",
+    "applicable_from_stage": null,
+    "formula": "Production releases needing hotfix or rollback ÷ releases × 100",
+    "unit": "percent",
+    "direction": "lower",
+    "target": 5,
+    "green": "<= 5",
+    "amber": "<= 15",
+    "tailoring": null,
+    "reuse": false,
+    "actual": null,
+    "status": null,
+    "reason": "Not measured yet",
+    "trend": null,
+    "previous": null,
+    "by_module": null,
+    "source_ref": null,
+    "record": null,
+    "history": []
+   }
+  ],
+  "actions": [],
+  "refresh_due": [
+   {
+    "kind": "no-metrics-record",
+    "reason": "The delivery metrics catalogue is approved (1.0) but no metrics record exists yet. Set up the records folder and input files, then take the first measurement.",
+    "command": "setup",
+    "ids": []
+   },
+   {
+    "kind": "quality-rereview-due",
+    "reason": "Quality Review Score QR-001 (RUB-TEMPLATE) is stale – re-review.",
+    "command": "review RUB-TEMPLATE",
+    "ids": [
+     "QR-001"
+    ]
+   },
+   {
+    "kind": "quality-rereview-due",
+    "reason": "Quality Review Score QR-013 (RUB-BRD) is stale – re-review.",
+    "command": "review RUB-BRD",
+    "ids": [
+     "QR-013"
+    ]
+   },
+   {
+    "kind": "quality-rereview-due",
+    "reason": "Quality Review Score QR-004 (RUB-HLD) is stale – re-review.",
+    "command": "review RUB-HLD",
+    "ids": [
+     "QR-004"
+    ]
+   },
+   {
+    "kind": "quality-rereview-due",
+    "reason": "Gap Score QR-005 (UX→BRD) is stale – re-review after the sets.",
+    "command": "gap GAP-UX-BRD --gate",
+    "ids": [
+     "QR-005"
+    ]
+   },
+   {
+    "kind": "quality-rereview-due",
+    "reason": "Gap Score QR-015 (BRD→HLD) is stale – re-review after the sets.",
+    "command": "gap GAP-BRD-HLD --gate",
+    "ids": [
+     "QR-015"
+    ]
+   }
+  ]
+ }
 }

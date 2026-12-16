@@ -1,5 +1,15 @@
 # SMD changelog
 
+## 2026-12-16 16:34 IST – refresh (Delivery Metrics added, dashboard v1.2; catalogue 1.0 approved; health Green)
+
+- Upgrade `--metrics-upgrade` (v1.1 → v1.2): new **Delivery metrics** screen (`#/metrics`, per-stage tabs) and metric detail (`#/metric/{id}`), Delivery metrics panel on each stage, two Overview tiles (Delivery metrics, Refresh due), a dismissible refresh-due banner, About section, left-nav entry; the build now re-checks metric statuses against the catalogue. Token sections untouched.
+- Refreshed from commit `606b0f0` (6 commits since `d63f47c`: the previous refresh and its usage reading, and four delivery-metrics commits ending with the approval D-236); clean working tree apart from this run.
+- Decisions: D-236 added (delivery metrics catalogue 1.0 approved; information only; refreshed on its own).
+- Metrics: no measurement recorded yet – the screen shows "Not measured yet"; 33 of 34 metrics apply to PMS, one is N/A. Nothing is shown as 0 or Red.
+- Refresh due (6): Delivery metrics setup; quality re-reviews for RUB-TEMPLATE, RUB-BRD, RUB-HLD (sets), then GAP-UX-BRD and GAP-BRD-HLD (pairs).
+- Quality: scores unchanged (15 recomputed, 3 mismatched as before; recomputed values used). Health stays **Green**: no Critical or High finding open, nothing overdue.
+- Data: five activity entries, four changes recorded, one next action added (set up Delivery Metrics).
+
 ## 2026-12-16 15:06 IST – refresh (HLD set v1.4 approved; 17 pre-build findings resolved; health Green)
 
 - Refreshed from commit `d63f47c` (4 commits since `5e96c28`: the previous refresh and its usage reading, the HLD v1.4 change request (D-234) and its baseline (D-235)); clean working tree.

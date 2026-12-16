@@ -75,6 +75,21 @@ for (const s of data.quality_scores || []) {
 }
 data.data_quality.scores_recomputed = recomputed; data.data_quality.scores_mismatched = mismatched;
 
+// 2c. re-check every metric status against the catalogue conditions (v1.2, step 5a); actual is never recomputed
+const mwarn = []; let mChecked = 0, mMismatched = 0;
+const CAT_PATH = path.join(ROOT, 'smd/metrics/MET-CATALOG.yaml');
+if (data.metrics && Array.isArray(data.metrics.items) && data.metrics.items.some(x => x.status) && fs.existsSync(CAT_PATH)) {
+  const { loadCatalog, statusOf } = await import('./metrics.mjs');
+  const CAT = Object.fromEntries(loadCatalog(fs.readFileSync(CAT_PATH, 'utf8')).metrics.map(m => [m.id, m]));
+  for (const it of data.metrics.items) {
+    if (!['Green', 'Amber', 'Red'].includes(it.status) || it.actual == null) continue;
+    const m = CAT[it.id]; if (!m) { mwarn.push(`${it.id}: not found in the catalogue – status shown as recorded`); continue; }
+    let exp; try { exp = statusOf(m, it.actual); } catch { continue; }   // conditions that need drivers are checked by the calculator, not here
+    mChecked++; if (exp !== it.status) { mMismatched++; it.status_check = 'mismatch'; mwarn.push(`${it.id}: recorded ${it.status}, catalogue condition gives ${exp} – shown as "check – status mismatch"`); }
+  }
+}
+if (data.data_quality) { data.data_quality.metric_status_checked = mChecked; data.data_quality.metric_status_mismatched = mMismatched; }
+
 // 3. inject (escape "</script" and U+2028/2029 so the JSON cannot break out of its script tag)
 const json = JSON.stringify(data)
   .replace(/<\/(script)/gi, '<\\/$1')
@@ -139,6 +154,8 @@ console.log(`SMD build OK → ${path.relative(ROOT, OUT)} (${kb} KB)`);
 if (tokens) console.log(`Token sections (internal – remove manually before sharing with the customer): ${tokens.measured_rows} measured, ${tokens.unrecorded_rows} not recorded outcome row(s); ${tokens.sessions.length} session(s) with readings`);
 console.log(`Linked paths checked: ${paths.size}; broken: ${broken.length}`);
 console.log(`Quality scores: ${(data.quality_rubrics || []).length} rubric(s), ${recomputed} score(s) recomputed, ${mismatched} mismatched`);
+console.log(`Delivery metrics: ${mChecked} status(es) checked, ${mMismatched} mismatched`);
+mwarn.forEach(w => console.log('  METRICS WARNING:', w));
 qwarn.forEach(w => console.log('  QUALITY WARNING:', w));
 broken.forEach(p => console.log('  BROKEN LINK:', p));
 if (fs.statSync(OUT).size > 2 * 1024 * 1024) console.log('WARNING: output exceeds 2 MB');
