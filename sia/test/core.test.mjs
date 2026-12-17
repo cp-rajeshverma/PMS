@@ -186,4 +186,85 @@ t('front-matter is stripped when the answer carries its own', () => {
   assert.equal(C.stripFrontMatter('# Title'), '# Title');
 });
 
+const TR = `Sure
+\`\`\`sia-translation
+expectations:
+  - exp: EXP-001
+    playback: "Here's what I understood: managers approve leave from their phone."
+    items:
+      - temp_id: N1
+        pack: NT
+        statement: A manager can approve or reject a leave request from a mobile phone.
+        persona: [PER-02]
+        feature: FEAT-04
+        module: LMS
+        targets: ["BRD module §7", "UX journey"]
+        assumed: false
+        note: ""
+      - temp_id: T1
+        pack: T
+        statement: The approval screen must work on mobile browsers.
+        persona: [PER-02]
+        feature: FEAT-04
+        module: LMS
+        targets: ["HLD Part01 §6"]
+        assumed: false
+        note: ""
+    changes:
+      - existing: NT-0001
+        relation: refines
+        proposal: A manager can approve a leave request within one tap.
+  - exp: EXP-099
+    playback: "ignored"
+    items: []
+questions:
+  - id: Q1
+    about: EXP-001
+    question: Should HR see the request too?
+    recommended: Yes, read only.
+\`\`\`
+`;
+const PFX = { NT: 'NT-', T: 'T-' };
+t('translator answer is read, cleaned, and unknown expectations are skipped', () => {
+  const r = C.parseAnswer(TR, 'sia-translation'); assert.ok(r.ok);
+  const x = C.readTranslation(r.data, ['EXP-001']);
+  assert.ok(x.ok); assert.equal(x.expectations.length, 1); assert.deepEqual(x.skipped, ['EXP-099']);
+  const e = x.expectations[0]; assert.equal(e.items.length, 2); assert.equal(e.items[0].pack, 'NT'); assert.deepEqual(e.items[0].targets, ['BRD module §7', 'UX journey']);
+  assert.equal(e.changes[0].existing, 'NT-0001'); assert.equal(e.questions[0].recommended, 'Yes, read only.');
+  assert.equal(C.readTranslation({ expectations: [] }, ['EXP-001']).ok, false);
+});
+t('confirming assigns NT-/T- ids, records who and the role, and keeps old items', () => {
+  const packs = { NT: { items: [{ id: 'NT-0001', status: 'Confirmed', statement: 'Old', persona: [], targets: [] }] }, T: { items: [] } };
+  const e = C.readTranslation(C.parseAnswer(TR, 'sia-translation').data, ['EXP-001']).expectations[0];
+  const r = C.confirmItems(packs, e, 'Rajesh Verma', 'Product owner', '2026-12-17', PFX, 4);
+  assert.deepEqual(r.ids, ['NT-0002', 'T-0001']); assert.deepEqual(r.touched.sort(), ['NT', 'T']);
+  assert.equal(packs.NT.items[1].confirmed_by, 'Rajesh Verma (for Product owner)'); assert.equal(packs.NT.items.length, 2);
+});
+t('accepting a change marks the old item Changed and links both ways', () => {
+  const packs = { NT: { items: [{ id: 'NT-0001', status: 'Confirmed', statement: 'Old', persona: ['PER-02'], feature: 'FEAT-04', module: 'LMS', targets: ['BRD module §7'] }] }, T: { items: [] } };
+  const r = C.acceptChange(packs, { existing: 'NT-0001', proposal: 'New' }, { exp: 'EXP-002' }, 'RV', 'Product owner', '2026-12-17', PFX, 4);
+  assert.ok(r.ok); assert.equal(packs.NT.items[0].status, 'Changed'); assert.equal(packs.NT.items[0].superseded_by, 'NT-0002');
+  assert.equal(packs.NT.items[1].supersedes, 'NT-0001'); assert.equal(packs.NT.items[1].module, 'LMS');
+  assert.equal(C.acceptChange(packs, { existing: 'NT-0001', proposal: 'Again' }, { exp: 'EXP-003' }, 'RV', 'PO', 'd', PFX, 4).ok, false);
+  assert.equal(C.acceptChange(packs, { existing: 'NT-0042', proposal: 'x' }, { exp: 'EXP-003' }, 'RV', 'PO', 'd', PFX, 4).ok, false);
+});
+t('a pack file round-trips and counts by status', () => {
+  const packs = { NT: { items: [{ id: 'NT-0001', status: 'Confirmed', statement: 'A: with colon, and "quotes"', exp: 'EXP-001', persona: ['PER-02'], feature: 'FEAT-04', module: 'LMS', targets: ['BRD module §7', 'UX journey'], assumed: false, note: '', confirmed_by: 'RV (for Product owner)', confirmed: '2026-12-17' },
+    { id: 'NT-0002', status: 'Changed', statement: 'x', persona: [], targets: [] }] } };
+  const back = C.readPack(C.packFile('NT', packs, '0.2', 'PMS', '2026-12-17'), 'NT');
+  assert.equal(back.rev, '0.2'); assert.equal(back.items[0].statement, 'A: with colon, and "quotes"'); assert.deepEqual(back.items[0].targets, ['BRD module §7', 'UX journey']); assert.equal(back.items[0].assumed, false);
+  assert.deepEqual(C.packCounts(back), { confirmed: 1, proposed: 0, changed: 1 });
+});
+t('changed items send the review chunks that used them back for regeneration', () => {
+  const run = { run: 'RUN-001', documents: [{ code: 'D', chunks: [{ id: 'A', status: 'Validated', uses: ['NT-0001'] }, { id: 'B', status: 'Draft', uses: ['NT-0009'] }, { id: 'C', status: 'Draft' }] }] };
+  const r = C.markStale(run, ['NT-0001'], 'Requirement NT-0001 changed');
+  assert.equal(r.count, 1); assert.equal(r.run.documents[0].chunks[0].status, 'Needs-regeneration'); assert.equal(r.run.documents[0].chunks[1].status, 'Draft');
+});
+t('prompt inputs: context summary, pack index and expectation list', () => {
+  const c = C.contextSummary({ personas: [{ id: 'PER-01', name: 'Employee', goals: 'Apply leave' }], features: [{ id: 'FEAT-01', name: 'Leave', personas: 'PER-01', priority: 'Must' }], volumes: [{ type: 'Users', normal: '300', peak: '' }], tech_givens: [{ id: 'TG-01', statement: 'Must run on Azure' }] });
+  assert.match(c.PERSONAS, /PER-01: Employee – Apply leave/); assert.match(c.VOLUMES_SUMMARY, /Users: normal 300/); assert.equal(C.contextSummary({}).FEATURES, '(none)');
+  assert.equal(C.packIndex({ NT: { items: [] }, T: { items: [] } }), '(none yet)');
+  assert.match(C.expectationsText([{ exp: 'EXP-001', by: 'Asha', text: 'Managers\napprove', clarifications: ['Q: x A: y'] }]), /EXP-001 \| raised by Asha \| "Managers approve"\n  Clarifications: Q: x A: y/);
+});
+
 console.log(`\n${n} tests passed`);

@@ -289,7 +289,78 @@ function checkVolumes(doc, rows) {
   return bad;
 }
 
-const api = { mdTables, mdSections, missingSections, stripFrontMatter, sectionRows, visionContext, volumeTables, checkVolumes, toYaml, parseYaml, fill, extractPrompt, extractFence, parseAnswer, projection, nextId, nextRevision, latestRevisionFile, eventLine, frontMatter, today };
+/* ---------- screen 2: expectations, translator answer, requirement packs ---------- */
+const idList = v => Array.isArray(v) ? v.map(String) : (v == null || v === '' ? [] : String(v).split(/[,;]\s*/));
+function contextSummary(c) {
+  c = c || {};
+  const per = (c.personas || []).map(p => `${p.id}: ${p.name}${p.goals ? ' – ' + p.goals : ''}`).join('\n') || '(no Vision context yet)';
+  const fe = (c.features || []).map(f => `${f.id}: ${f.name} – ${f.personas || '?'} – ${f.priority || '?'}`).join('\n') || '(none)';
+  const vo = (c.volumes || []).filter(v => v.normal !== '' && v.normal != null || v.peak !== '' && v.peak != null).map(v => `${v.type}: normal ${v.normal || '?'}, busiest ${v.peak || '?'}${v.period ? ' (' + v.period + ')' : ''}`).join('; ') || '(none given)';
+  const tg = (c.tech_givens || []).map(t => `${t.id}: ${t.statement}`).join('\n') || '(none)';
+  return { PERSONAS: per, FEATURES: fe, VOLUMES_SUMMARY: vo, TECH_GIVENS: tg };
+}
+function packIndex(packs) {
+  const out = [];
+  for (const k of ['NT', 'T']) for (const it of ((packs && packs[k] && packs[k].items) || [])) if (it.status !== 'Rejected') out.push(`${it.id} [${it.status}] ${it.statement}`);
+  return out.length ? out.join('\n') : '(none yet)';
+}
+function expectationsText(list) {
+  return list.map(e => `${e.exp} | raised by ${e.by || 'unknown'} | "${String(e.text).replace(/\s+/g, ' ').trim()}"` +
+    ((e.clarifications || []).length ? '\n  Clarifications: ' + e.clarifications.map(c => String(c).replace(/\s+/g, ' ').trim()).join(' | ') : '')).join('\n') || '(none)';
+}
+/* Validate and clean a parsed sia-translation block. Expectations not in `asked` are ignored. */
+function readTranslation(data, asked) {
+  if (!data || !Array.isArray(data.expectations) || !data.expectations.length) return { ok: false, error: 'The answer has no expectations list. Ask the assistant to follow the output contract.' };
+  const skipped = [], out = [], qs = (Array.isArray(data.questions) ? data.questions : []).slice(0, 4).map((q, i) => ({ id: q.id || 'Q' + (i + 1), about: q.about || '', question: String(q.question || ''), recommended: q.recommended == null ? '' : String(q.recommended) })).filter(q => q.question);
+  for (const e of data.expectations) {
+    if (!e || !asked.includes(e.exp)) { skipped.push(e && e.exp || '?'); continue; }
+    const items = (Array.isArray(e.items) ? e.items : []).filter(i => i && i.statement && /^(NT|T)$/i.test(String(i.pack))).map((i, k) => ({
+      temp_id: i.temp_id || 'X' + (k + 1), pack: String(i.pack).toUpperCase(), statement: String(i.statement).trim(), persona: idList(i.persona), feature: i.feature == null || i.feature === '' ? 'new' : String(i.feature),
+      module: i.module == null ? '' : String(i.module), targets: idList(i.targets), assumed: i.assumed === true || i.assumed === 'true', note: i.note == null ? '' : String(i.note) }));
+    const changes = (Array.isArray(e.changes) ? e.changes : []).filter(c => c && c.existing && c.proposal).map(c => ({ existing: String(c.existing), relation: ['same', 'refines', 'contradicts'].includes(c.relation) ? c.relation : 'refines', proposal: String(c.proposal).trim() }));
+    out.push({ exp: e.exp, playback: String(e.playback || '').trim(), items, changes, questions: qs.filter(q => q.about === e.exp) });
+  }
+  const loose = qs.filter(q => !out.some(o => o.exp === q.about));
+  const missing = asked.filter(x => !out.some(o => o.exp === x));
+  return { ok: true, expectations: out, skipped, missing, loose };
+}
+function packFile(kind, packs, rev, app, date) { return toYaml({ pack: kind === 'NT' ? 'nontech' : 'tech', app, revision: rev, saved: date, items: packs[kind].items }); }
+function readPack(text, kind) {
+  const y = (text && parseYaml(text)) || {};
+  return { items: Array.isArray(y.items) ? y.items.map(i => ({ ...i, persona: idList(i.persona), targets: idList(i.targets) })) : [], rev: y.revision == null ? null : String(y.revision), kind };
+}
+/* Confirm the items of one expectation: final ids, Confirmed, who and for which role. Returns changed pack kinds. */
+function confirmItems(packs, entry, who, role, date, prefixes, width) {
+  const touched = new Set(), ids = [];
+  for (const it of entry.items) {
+    const pk = packs[it.pack]; const id = nextId(prefixes[it.pack], pk.items.map(x => x.id), width);
+    pk.items.push({ id, status: 'Confirmed', statement: it.statement, exp: entry.exp, persona: it.persona, feature: it.feature, module: it.module, targets: it.targets, assumed: it.assumed, note: it.note, confirmed_by: `${who} (for ${role})`, confirmed: date });
+    touched.add(it.pack); ids.push(id);
+  }
+  return { touched: [...touched], ids };
+}
+/* Accept a change proposal: the old item becomes Changed, the new one supersedes it. */
+function acceptChange(packs, change, entry, who, role, date, prefixes, width) {
+  const kind = /^T-/.test(change.existing) ? 'T' : 'NT', pk = packs[kind], old = pk.items.find(x => x.id === change.existing);
+  if (!old) return { ok: false, error: `${change.existing} is not in the current pack.` };
+  if (old.status === 'Changed') return { ok: false, error: `${change.existing} has already been changed.` };
+  const id = nextId(prefixes[kind], pk.items.map(x => x.id), width);
+  old.status = 'Changed'; old.superseded_by = id;
+  pk.items.push({ id, status: 'Confirmed', statement: change.proposal, exp: entry.exp, persona: old.persona, feature: old.feature, module: old.module, targets: old.targets, assumed: false, note: '', confirmed_by: `${who} (for ${role})`, confirmed: date, supersedes: old.id });
+  return { ok: true, kind, id, old: old.id };
+}
+/* Mark every review chunk that used a changed item as needing regeneration (run.yaml chunk.uses lists item ids). */
+function markStale(run, changedIds, reason) {
+  let n = 0;
+  const documents = (run.documents || []).map(d => ({ ...d, chunks: (d.chunks || []).map(c => {
+    if (!(Array.isArray(c.uses) && c.uses.some(u => changedIds.includes(u)))) return c;
+    n++; return { ...c, status: 'Needs-regeneration', stale_reason: reason };
+  }) }));
+  return { run: { ...run, documents }, count: n };
+}
+function packCounts(p) { const c = { confirmed: 0, proposed: 0, changed: 0 }; for (const i of (p && p.items) || []) { const k = String(i.status).toLowerCase(); if (k in c) c[k]++; } return c; }
+
+const api = { contextSummary, packIndex, expectationsText, readTranslation, packFile, readPack, confirmItems, acceptChange, markStale, packCounts, mdTables, mdSections, missingSections, stripFrontMatter, sectionRows, visionContext, volumeTables, checkVolumes, toYaml, parseYaml, fill, extractPrompt, extractFence, parseAnswer, projection, nextId, nextRevision, latestRevisionFile, eventLine, frontMatter, today };
 root.SIA = api;
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
