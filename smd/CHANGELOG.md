@@ -1,5 +1,12 @@
 # SMD changelog
 
+## 2026-12-17 17:30 IST – refresh (SIA folder created; SIA link live; health Green)
+
+- Refreshed from commit `a5278b9` (3 commits since `3b2422b`: the SIA lane upgrade, its usage reading and the SIA foundation); clean working tree apart from this run.
+- SIA: the `sia/` folder now exists (page, settings, events log), so the `SMD | SIA` link in the top bar is shown and opens `../../sia/index.html`. No runs yet: 0 chunks, 0 pending reviews. One SIA event added to Activity.
+- Config: mapping lines added for `sia/events.log` (Activity only, never linked) and `sia/**` (repository index only, never an artifact). Six SIA files indexed.
+- No official figure changed: stages, gates, artifacts, coverage, findings, scores and health (Green) are as before.
+
 ## 2026-12-16 23:40 IST – refresh (SIA lane added, dashboard v1.3; metrics set up; health Green)
 
 - Upgrade `--sia-upgrade` (v1.2 → v1.3, `smd/prompt/smd-sia-upgrade-prompt.md`, decisions D1–D4 of 16 Dec 2026): `SMD | SIA` top bar (SIA link hidden until `sia/` exists), left-nav entry **SIA lane**, Overview card "SIA lane (not part of official status)", SIA lane and SIA run screens (`#/sia`, `#/sia/run/{id}`), Stage 0 addendum row for a Vision document, About section. Config `sia` block, `Vision` artifact type (Stage 0 addendum) and `sia/runs/**` → `sia-run` mapping; CONVENTIONS §1 and new §11; generate and update prompts extended. The build now checks the SIA block and fails if a sandbox path appears in an official block. Token sections untouched.

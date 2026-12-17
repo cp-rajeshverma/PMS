@@ -1,12 +1,12 @@
 {
  "meta": {
   "smd_version": "1.3",
-  "generated_at": "2026-12-16T23:40+05:30",
+  "generated_at": "2026-12-17T17:30+05:30",
   "generated_by": "SMD update run",
   "repo_root": "D:\\POC\\PMS",
-  "repo_commit": "3b2422b",
-  "working_tree_note": "Refreshed at 3b2422b (5 commits since 606b0f0: the previous refresh, its usage reading and dashboard rebuild, the delivery-metrics setup and the requirements baseline); SIA lane added (v1.3); clean working tree apart from this run.",
-  "previous_snapshot": "snapshots/2026-12-16_1634.json",
+  "repo_commit": "a5278b9",
+  "working_tree_note": "Refreshed at a5278b9 (3 commits since 3b2422b: the SIA lane upgrade, its usage reading and the SIA foundation); clean working tree apart from this run.",
+  "previous_snapshot": "snapshots/2026-12-16_2340.json",
   "repo_rel_prefix": "../../",
   "remote_base_url": "https://github.com/cp-rajeshverma/PMS/blob/main/",
   "audience": "customer-facing (rule PR-03 applied)",
@@ -141,6 +141,12 @@
     "date": "2026-12-16",
     "decisions": 242,
     "commits": 412,
+    "artifacts_done": 72
+   },
+   {
+    "date": "2026-12-17",
+    "decisions": 242,
+    "commits": 415,
     "artifacts_done": 72
    }
   ],
@@ -15030,6 +15036,22 @@
    "type": "commit",
    "summary": "Delivery metrics: requirements baseline set to the BRD v1.6 baseline (D-231)",
    "ref": "3b2422b"
+  },
+  {
+   "date": "2026-12-17",
+   "actor": "SIA",
+   "kind": "agent",
+   "type": "sia-session",
+   "summary": "SIA folder, page shell and settings created (first slice, foundation).",
+   "ref": "SIA-foundation"
+  },
+  {
+   "date": "2026-12-17",
+   "actor": "Rajesh Verma",
+   "kind": "human",
+   "type": "commit",
+   "summary": "SIA foundation for the first slice: folder, page shell, runs, events log",
+   "ref": "a5278b9"
   }
  ],
  "change_requests": [],
@@ -16863,36 +16885,101 @@
    "last_author": "cp-rajeshverma",
    "module": "ALL",
    "links": []
+  },
+  {
+   "path": "sia/README.md",
+   "folder": "sia",
+   "kind": "doc",
+   "ext": ".md",
+   "size": 2240,
+   "created": "2026-12-17",
+   "last_updated": "2026-12-17",
+   "last_author": "cp-rajeshverma",
+   "module": "ALL",
+   "links": []
+  },
+  {
+   "path": "sia/index.html",
+   "folder": "sia",
+   "kind": "code",
+   "ext": ".html",
+   "size": 4025,
+   "created": "2026-12-17",
+   "last_updated": "2026-12-17",
+   "last_author": "cp-rajeshverma",
+   "module": "ALL",
+   "links": []
+  },
+  {
+   "path": "sia/js/app.js",
+   "folder": "sia/js",
+   "kind": "code",
+   "ext": ".js",
+   "size": 13305,
+   "created": "2026-12-17",
+   "last_updated": "2026-12-17",
+   "last_author": "cp-rajeshverma",
+   "module": "ALL",
+   "links": []
+  },
+  {
+   "path": "sia/js/core.js",
+   "folder": "sia/js",
+   "kind": "code",
+   "ext": ".js",
+   "size": 11634,
+   "created": "2026-12-17",
+   "last_updated": "2026-12-17",
+   "last_author": "cp-rajeshverma",
+   "module": "ALL",
+   "links": []
+  },
+  {
+   "path": "sia/sia-config.yaml",
+   "folder": "sia",
+   "kind": "config",
+   "ext": ".yaml",
+   "size": 1091,
+   "created": "2026-12-17",
+   "last_updated": "2026-12-17",
+   "last_author": "cp-rajeshverma",
+   "module": "ALL",
+   "links": []
+  },
+  {
+   "path": "sia/test/core.test.mjs",
+   "folder": "sia/test",
+   "kind": "test",
+   "ext": ".mjs",
+   "size": 6338,
+   "created": "2026-12-17",
+   "last_updated": "2026-12-17",
+   "last_author": "cp-rajeshverma",
+   "module": "ALL",
+   "links": []
   }
  ],
  "changes_since_last": [
   {
-   "entity": "dashboard",
+   "entity": "sia",
+   "id": "lane",
+   "change": "SIA folder created",
+   "from": "No sia folder",
+   "to": "sia/ with page, settings and events log; the SMD | SIA link in the top bar now opens it. No runs yet."
+  },
+  {
+   "entity": "repo_files",
    "id": "sia",
-   "change": "New section",
+   "change": "Added",
    "from": null,
-   "to": "SIA lane added (not part of official status): SMD | SIA top bar, left-nav entry, Overview card, SIA lane and SIA run screens, Stage 0 addendum row. No SIA runs yet."
+   "to": "6 files indexed (page, scripts, settings, README, test); not artifacts"
   },
   {
-   "entity": "dashboard",
-   "id": "smd_version",
-   "change": "Version",
-   "from": "1.2",
-   "to": "1.3"
-  },
-  {
-   "entity": "metrics",
-   "id": "setup",
-   "change": "Done",
-   "from": "Not set up",
-   "to": "Records folder and input files set up; requirements baseline BRD v1.6 recorded"
-  },
-  {
-   "entity": "refresh_due",
-   "id": "metrics",
-   "change": "Changed",
-   "from": "Delivery metrics setup",
-   "to": "First measurement: refresh --period 2026-11-15..2026-12-16"
+   "entity": "activity",
+   "id": "sia-session",
+   "change": "Added",
+   "from": null,
+   "to": "1 SIA event"
   }
  ],
  "data_quality": {
@@ -32417,7 +32504,7 @@
   ]
  },
  "sia": {
-  "present": false,
+  "present": true,
   "page": "../../sia/index.html",
   "packs": {
    "nontech": {
@@ -32435,6 +32522,6 @@
   "runs": [],
   "pending_reviews": [],
   "stale_chunks": 0,
-  "events": 0
+  "events": 1
  }
 }
