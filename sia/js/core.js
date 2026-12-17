@@ -360,7 +360,168 @@ function markStale(run, changedIds, reason) {
 }
 function packCounts(p) { const c = { confirmed: 0, proposed: 0, changed: 0 }; for (const i of (p && p.items) || []) { const k = String(i.status).toLowerCase(); if (k in c) c[k]++; } return c; }
 
-const api = { contextSummary, packIndex, expectationsText, readTranslation, packFile, readPack, confirmItems, acceptChange, markStale, packCounts, mdTables, mdSections, missingSections, stripFrontMatter, sectionRows, visionContext, volumeTables, checkVolumes, toYaml, parseYaml, fill, extractPrompt, extractFence, parseAnswer, projection, nextId, nextRevision, latestRevisionFile, eventLine, frontMatter, today };
+/* ---------- screen 3: journeys and screens ---------- */
+const cell = v => String(v == null ? '' : v).replace(/\r?\n/g, ' ').replace(/\|/g, '/').trim();
+function nonTechForModule(pack, mod) { return ((pack && pack.items) || []).filter(i => i.status === 'Confirmed' && (!i.module || i.module === mod || i.module === 'ALL')); }
+function nonTechText(items, clar) {
+  const t = items.map(i => `${i.id} | ${i.statement} | ${(i.persona || []).join(', ') || 'unknown'} | ${i.feature || 'new'}`).join('\n') || '(none)';
+  return clar && clar.length ? t + '\n\nCLARIFICATIONS from the product owner (these answer earlier questions):\n' + clar.map(c => '- ' + String(c).replace(/\s+/g, ' ').trim()).join('\n') : t;
+}
+function existingIndexText(md) {
+  const out = [];
+  for (const l of String(md || '').replace(/\r/g, '').split('\n')) {
+    const m = /^\|\s*((?:UJ|SCR)-[A-Z0-9]+-\d+)\s*\|\s*([^|]+?)\s*\|/.exec(l);
+    if (m) out.push(`${m[1]} ${m[2]}`);
+  }
+  return out.length ? out.join('\n') : '(none)';
+}
+const ID_UJ = /^UJ-[A-Z0-9]+-\d+$/, ID_SCR = /^SCR-[A-Z0-9]+-\d+$/;
+/* Validate a parsed sia-journeys block against the confirmed items offered to the assistant. */
+function readJourneys(data, items) {
+  if (!data || !Array.isArray(data.journeys) || !data.journeys.length) return { ok: false, error: 'The answer has no journeys list. Ask the assistant to follow the output contract.' };
+  const known = new Set(items.map(i => i.id)), ids = v => idList(v).filter(Boolean);
+  const journeys = data.journeys.filter(j => j && j.id && j.name).map(j => ({ id: String(j.id), name: String(j.name), module: String(j.module || ''), actor: String(j.actor || ''), trigger: String(j.trigger || ''), screens: ids(j.screens), outcome: String(j.outcome || ''), covers: ids(j.covers) }));
+  const screens = (Array.isArray(data.screens) ? data.screens : []).filter(x => x && x.id && x.name).map(x => ({ id: String(x.id), name: String(x.name), roles: ids(x.roles), purpose: String(x.purpose || ''),
+    fields: (Array.isArray(x.fields) ? x.fields : []).filter(Boolean).map(f => ({ f: String(f.f || ''), ctl: String(f.ctl || ''), req: f.req === true || f.req === 'true' || f.req === 'Y', src: String(f.src || '') })),
+    actions: (Array.isArray(x.actions) ? x.actions : []).filter(Boolean).map(a => ({ a: String(a.a || ''), who: String(a.who || ''), res: String(a.res || ''), st: String(a.st || ''), msg: String(a.msg || '') })),
+    rules: (Array.isArray(x.rules) ? x.rules : []).map(String), covers: ids(x.covers) }));
+  const questions = (Array.isArray(data.questions) ? data.questions : []).slice(0, 4).map((q, i) => ({ id: q.id || 'Q' + (i + 1), about: String(q.about || ''), question: String(q.question || ''), recommended: q.recommended == null ? '' : String(q.recommended) })).filter(q => q.question);
+  const issues = { badIds: [], unknownCovers: [], noCovers: [], missingScreens: [], orphanScreens: [], duplicates: [] };
+  const seen = new Set();
+  for (const j of journeys) { if (!ID_UJ.test(j.id)) issues.badIds.push(j.id); if (seen.has(j.id)) issues.duplicates.push(j.id); seen.add(j.id); }
+  for (const x of screens) { if (!ID_SCR.test(x.id)) issues.badIds.push(x.id); if (seen.has(x.id)) issues.duplicates.push(x.id); seen.add(x.id); }
+  const scrIds = new Set(screens.map(x => x.id)), used = new Set();
+  for (const e of [...journeys, ...screens]) {
+    if (!e.covers.length) issues.noCovers.push(e.id);
+    for (const c of e.covers) if (!known.has(c)) issues.unknownCovers.push(`${e.id}: ${c}`);
+  }
+  for (const j of journeys) for (const sc of j.screens) { used.add(sc); if (!scrIds.has(sc)) issues.missingScreens.push(`${j.id}: ${sc}`); }
+  for (const x of screens) if (!used.has(x.id)) issues.orphanScreens.push(x.id);
+  const covered = new Set([...journeys, ...screens].flatMap(e => e.covers));
+  const uncovered = items.filter(i => !covered.has(i.id)).map(i => i.id);
+  const blocking = issues.badIds.length + issues.unknownCovers.length + issues.noCovers.length + issues.duplicates.length + issues.missingScreens.length;
+  return { ok: true, journeys, screens, questions, issues, uncovered, blocking };
+}
+function journeyIndexMd(o) {
+  const J = o.journeys, X = o.screens, sc = j => j.screens.length ? j.screens.join(' → ') : 'n/a (backend)';
+  return `# ${o.prj} – UX Journey Index (${o.module})
+
+| Field | Value |
+| --- | --- |
+| Version | ${o.rev} |
+| Status | Draft |
+| Owner | ${cell(o.author)} |
+| Last updated | ${o.date} |
+
+Every user journey for ${o.module}, including journeys run by backend scheduled jobs, with the screens that make up each.
+
+## Journeys
+
+| Journey Id | Journey name | Module | Actor (role or system job) | Trigger | Screens (in order) | Outcome |
+| --- | --- | --- | --- | --- | --- | --- |
+${J.map(j => `| ${j.id} | ${cell(j.name)} | ${cell(j.module || o.module)} | ${cell(j.actor)} | ${cell(j.trigger)} | ${sc(j)} | ${cell(j.outcome)} |`).join('\n')}
+
+## Screen catalogue
+
+| Screen Id | Screen name | Module | Roles | Mockup file | UX summary file |
+| --- | --- | --- | --- | --- | --- |
+${X.map(x => `| ${x.id} | ${cell(x.name)} | ${o.module} | ${cell(x.roles.join(', '))} | (not yet produced) | ${o.summaryFile} |`).join('\n') || '| | | | | | |'}
+
+## Navigation map
+
+${J.filter(j => j.screens.length).map(j => `- ${j.id} ${cell(j.name)}: ${j.screens.join(' → ')}`).join('\n') || '(no screens)'}
+
+## Traceability to confirmed requirements
+
+| Id | Covers |
+| --- | --- |
+${[...J, ...X].map(e => `| ${e.id} | ${e.covers.join(', ')} |`).join('\n')}
+
+## Sign-off
+
+| Role | Name | Date | Decision |
+| --- | --- | --- | --- |
+| Product owner | | | |
+| Business stakeholder | | | |
+`;
+}
+function uxSummariesMd(o) {
+  const per = x => {
+    const js = o.journeys.filter(j => j.screens.includes(x.id)), nav = [];
+    for (const j of js) { const k = j.screens.indexOf(x.id); nav.push(`| ${k > 0 ? j.screens[k - 1] : 'Menu or link'} | ${k < j.screens.length - 1 ? j.screens[k + 1] : '(end of journey)'} | Step in ${j.id} |`); }
+    const qs = o.questions.filter(q => q.about === x.id);
+    return `# UX Summary – ${x.id} ${cell(x.name)}
+
+| Field | Value |
+| --- | --- |
+| Screen Id | ${x.id} |
+| Module | ${o.module} |
+| Roles | ${cell(x.roles.join(', '))} |
+| User journeys | ${js.map(j => j.id).join(', ') || '—'} |
+| Mockup | (not yet produced) |
+| Version / status | ${o.rev} / Draft |
+| Last updated | ${o.date} |
+
+## 1. Purpose
+
+${cell(x.purpose) || 'To be completed in review.'}
+
+## 2. Description
+
+To be completed in review.
+
+## 3. Navigation
+
+| From (entry point) | To (exit point) | Condition |
+| --- | --- | --- |
+${nav.join('\n') || '| | | |'}
+
+## 4. Fields
+
+| Field | Type / control | Required | Validation | Data source (entity.attribute) | Editable by |
+| --- | --- | --- | --- | --- | --- |
+${x.fields.map(f => `| ${cell(f.f)} | ${cell(f.ctl)} | ${f.req ? 'Y' : 'N'} | — | ${cell(f.src)} | — |`).join('\n') || '| | | | | | |'}
+
+## 5. Actions
+
+| Action | Who | Result | Status change | Message shown |
+| --- | --- | --- | --- | --- |
+${x.actions.map(a => `| ${cell(a.a)} | ${cell(a.who)} | ${cell(a.res)} | ${cell(a.st)} | ${cell(a.msg)} |`).join('\n') || '| | | | | |'}
+
+## 6. Business rules applied
+
+| Rule Id | Summary |
+| --- | --- |
+${x.rules.map((r, k) => `| R${k + 1} | ${cell(r)} |`).join('\n') || '| | |'}
+
+## 7. Screen states
+
+| State | Behaviour |
+| --- | --- |
+| Empty | To be completed in review |
+| Loading | To be completed in review |
+| Validation error | To be completed in review |
+| System error | To be completed in review |
+| Read-only (e.g. approved) | To be completed in review |
+
+## 8. Accessibility
+
+To be completed in review.
+
+## 9. Open questions
+
+| Id | Question | Owner | Status |
+| --- | --- | --- | --- |
+${qs.map(q => `| ${cell(q.id)} | ${cell(q.question)} (suggested: ${cell(q.recommended)}) | Product owner | Open |`).join('\n') || '| | | | |'}
+
+Requirements covered: ${x.covers.join(', ')}
+`;
+  };
+  return `# ${o.prj} – UX summaries (${o.module})\n\nOne summary per screen. Version ${o.rev}, draft, ${o.date}.\n\n` + o.screens.map(per).join('\n---\n\n');
+}
+function journeyLinks(journeys, screens) { const m = {}; for (const e of [...journeys, ...screens]) m[e.id] = e.covers.slice(); return m; }
+
+const api = { nonTechForModule, nonTechText, existingIndexText, readJourneys, journeyIndexMd, uxSummariesMd, journeyLinks, contextSummary, packIndex, expectationsText, readTranslation, packFile, readPack, confirmItems, acceptChange, markStale, packCounts, mdTables, mdSections, missingSections, stripFrontMatter, sectionRows, visionContext, volumeTables, checkVolumes, toYaml, parseYaml, fill, extractPrompt, extractFence, parseAnswer, projection, nextId, nextRevision, latestRevisionFile, eventLine, frontMatter, today };
 root.SIA = api;
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

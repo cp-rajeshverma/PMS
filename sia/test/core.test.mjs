@@ -267,4 +267,75 @@ t('prompt inputs: context summary, pack index and expectation list', () => {
   assert.match(C.expectationsText([{ exp: 'EXP-001', by: 'Asha', text: 'Managers\napprove', clarifications: ['Q: x A: y'] }]), /EXP-001 \| raised by Asha \| "Managers approve"\n  Clarifications: Q: x A: y/);
 });
 
+const JR = `\`\`\`sia-journeys
+journeys:
+  - id: UJ-LMS-01
+    name: Decide a leave request
+    module: LMS
+    actor: Manager
+    trigger: A request is waiting
+    screens: [SCR-LMS-01, SCR-LMS-02]
+    outcome: Request approved or rejected
+    covers: [NT-0001, NT-0002]
+  - id: UJ-SYS-01
+    name: Nightly balance update
+    module: LMS
+    actor: System (scheduled job)
+    trigger: Every night
+    screens: []
+    outcome: Balances updated
+    covers: [NT-0001]
+screens:
+  - id: SCR-LMS-01
+    name: Pending requests
+    roles: [Manager]
+    purpose: Shows the requests waiting for a decision.
+    fields:
+      - { f: Employee, ctl: Text, req: false, src: Employee.name }
+    actions: []
+    rules: []
+    covers: [NT-0001]
+  - id: SCR-LMS-02
+    name: Decide request
+    roles: [Manager]
+    purpose: Lets a manager approve or reject.
+    fields: []
+    actions:
+      - { a: Approve, who: Manager, res: Request approved, st: "Submitted → Approved", msg: "Leave approved." }
+    rules:
+      - A rejection needs a reason | really.
+    covers: [NT-0001, NT-0002]
+questions:
+  - id: Q1
+    about: SCR-LMS-02
+    question: Who is told after a decision?
+    recommended: The employee.
+\`\`\``;
+const ITEMS = [{ id: 'NT-0001', statement: 'A manager can approve a leave request.', persona: ['PER-02'], feature: 'FEAT-04' }, { id: 'NT-0002', statement: 'A manager can reject a leave request.', persona: ['PER-02'], feature: 'FEAT-04' }, { id: 'NT-0003', statement: 'Balances are shown.', persona: [], feature: 'FEAT-05' }];
+t('journeys answer is checked against confirmed requirements and coverage', () => {
+  const r = C.readJourneys(C.parseAnswer(JR, 'sia-journeys').data, ITEMS);
+  assert.ok(r.ok); assert.equal(r.journeys.length, 2); assert.equal(r.screens.length, 2); assert.equal(r.blocking, 0); assert.deepEqual(r.uncovered, ['NT-0003']); assert.deepEqual(r.issues.orphanScreens, []);
+  const bad = C.readJourneys({ journeys: [{ id: 'J1', name: 'x', screens: ['SCR-X-09'], covers: ['NT-9999'] }, { id: 'UJ-A-01', name: 'y', screens: [], covers: [] }], screens: [{ id: 'SCR-A-01', name: 'z', covers: ['NT-0001'] }] }, ITEMS);
+  assert.ok(bad.blocking >= 4); assert.deepEqual(bad.issues.badIds, ['J1']); assert.deepEqual(bad.issues.unknownCovers, ['J1: NT-9999']); assert.deepEqual(bad.issues.noCovers, ['UJ-A-01']); assert.deepEqual(bad.issues.orphanScreens, ['SCR-A-01']);
+  assert.equal(C.readJourneys({ journeys: [] }, ITEMS).ok, false);
+});
+t('only confirmed items of the module are offered; existing index lines are listed', () => {
+  const pack = { items: [{ id: 'NT-0001', status: 'Confirmed', module: 'LMS' }, { id: 'NT-0002', status: 'Changed', module: 'LMS' }, { id: 'NT-0003', status: 'Confirmed', module: 'AMS' }, { id: 'NT-0004', status: 'Confirmed', module: 'ALL' }] };
+  assert.deepEqual(C.nonTechForModule(pack, 'LMS').map(i => i.id), ['NT-0001', 'NT-0004']);
+  assert.match(C.nonTechText(ITEMS.slice(0, 1), ['Q: x A: y']), /NT-0001 \| A manager can approve a leave request\. \| PER-02 \| FEAT-04\n\nCLARIFICATIONS[^\n]*\n- Q: x A: y/);
+  assert.equal(C.existingIndexText('| UJ-<MOD>-01 | <e.g. x> |\n| UJ-LMS-01 | Apply for leave | Employee |\n| SCR-LMS-02 | Apply | LMS |'), 'UJ-LMS-01 Apply for leave\nSCR-LMS-02 Apply');
+});
+t('journey index and UX summaries are assembled from the structured answer', () => {
+  const r = C.readJourneys(C.parseAnswer(JR, 'sia-journeys').data, ITEMS), o = { prj: 'PMS', module: 'LMS', author: 'Rajesh Verma', date: '2026-12-17', rev: '0.1', summaryFile: 'PMS-UXS-LMS-r0.1.md', journeys: r.journeys, screens: r.screens, questions: r.questions };
+  const idx = C.journeyIndexMd(o);
+  assert.match(idx, /\| UJ-LMS-01 \| Decide a leave request \| LMS \| Manager \| A request is waiting \| SCR-LMS-01 → SCR-LMS-02 \| Request approved or rejected \|/);
+  assert.match(idx, /\| UJ-SYS-01 \| .* \| n\/a \(backend\) \|/); assert.match(idx, /\| SCR-LMS-02 \| Decide request \| LMS \| Manager \| \(not yet produced\) \| PMS-UXS-LMS-r0\.1\.md \|/);
+  assert.match(idx, /\| UJ-LMS-01 \| NT-0001, NT-0002 \|/);
+  const ux = C.uxSummariesMd(o);
+  assert.match(ux, /# UX Summary – SCR-LMS-02 Decide request/); assert.match(ux, /\| Approve \| Manager \| Request approved \| Submitted → Approved \| Leave approved\. \|/);
+  assert.match(ux, /\| R1 \| A rejection needs a reason \/ really\. \|/); assert.match(ux, /\| SCR-LMS-01 \| \(end of journey\) \| Step in UJ-LMS-01 \|/); assert.match(ux, /Who is told after a decision\? \(suggested: The employee\.\)/);
+  assert.ok(!/\bAI\b|assistant|prompt/i.test(idx + ux));
+  assert.deepEqual(C.journeyLinks(r.journeys, r.screens)['SCR-LMS-02'], ['NT-0001', 'NT-0002']);
+});
+
 console.log(`\n${n} tests passed`);

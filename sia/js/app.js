@@ -54,7 +54,7 @@ const STEPS = [
 const STAGE_NAMES = { S0: 'Initiation & Governance', S1: 'Discovery & UX', S2: 'Business Requirements', S3: 'Solution Design (HLD)', S4: 'Agile Planning', S5: 'Build', S6: 'Testing', S7: 'Release & Deployment', S8: 'Go-Live & Hypercare' };
 const NAV = [
   { stage: 'S0', items: [{ id: 'vision', n: 1, title: 'Vision canvas', type: 'Vision', subs: [['canvas', 'Questions'], ['build', 'Review and build']] }] },
-  { stage: 'S1', items: [{ id: 'expectations', n: 2, title: 'Expectations', subs: [['list', 'Expectations'], ['playback', 'Playback'], ['packs', 'Requirement packs']] }, { id: 'journeys', n: 3, title: 'Journeys' }] },
+  { stage: 'S1', items: [{ id: 'expectations', n: 2, title: 'Expectations', subs: [['list', 'Expectations'], ['playback', 'Playback'], ['packs', 'Requirement packs']] }, { id: 'journeys', n: 3, title: 'Journeys', type: 'Other', subs: [['inputs', 'Inputs'], ['prompt', 'Prompt and answer'], ['draft', 'Draft and save']] }] },
   { stage: 'S2', items: [{ id: 'factory', n: 4, title: 'Artifact factory', type: 'BRD' }] }
 ];
 const REVIEW = { id: 'review', n: 5, title: 'Section review' };
