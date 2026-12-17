@@ -1,0 +1,9 @@
+saved: 2026-12-17
+author: Rajesh Verma
+expectations:
+  - exp: EXP-001
+    by: Rajesh Verma
+    text: Manager should be able to approve leave
+    status: Draft
+    clarifications: []
+    ids: []

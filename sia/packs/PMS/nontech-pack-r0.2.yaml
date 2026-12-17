@@ -1,0 +1,29 @@
+pack: nontech
+app: PMS
+revision: "0.2"
+saved: 2026-12-17
+items:
+  - id: NT-0001
+    status: Confirmed
+    statement: A manager can approve a leave request.
+    exp: EXP-001
+    persona: [PER-02]
+    feature: FEAT-04
+    module: LMS
+    targets: [BRD module §7, UX journey]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-17
+  - id: NT-0002
+    status: Confirmed
+    statement: A manager can reject a leave request.
+    exp: EXP-002
+    persona: [PER-02]
+    feature: FEAT-04
+    module: LMS
+    targets: [BRD module §7, UX journey]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-17

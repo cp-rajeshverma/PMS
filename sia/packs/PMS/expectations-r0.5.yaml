@@ -1,0 +1,15 @@
+saved: 2026-12-17
+author: Rajesh Verma
+expectations:
+  - exp: EXP-001
+    by: Rajesh Verma
+    text: Manager should be able to approve leave
+    status: Confirmed
+    clarifications: []
+    ids: [NT-0001]
+  - exp: EXP-002
+    by: Rajesh Verma
+    text: Manager should be able to reject leave
+    status: Confirmed
+    clarifications: []
+    ids: [NT-0002]
