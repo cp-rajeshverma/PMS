@@ -2,5 +2,15 @@ run: RUN-002
 app: PMS
 status: Active
 started: 2026-12-17
-documents: []
+documents:
+  - code: PMS-VISION-001
+    type: Vision
+    path: sia/runs/RUN-002/docs/00-vision/PMS-VISION-001-r0.1.md
+    master_path: null
+    chunks:
+      - { id: A, sections: §1–§4, reviewers: [Sponsor, Product owner], status: Draft, rev: 1 }
+      - { id: B, sections: §5–§7, reviewers: [Sponsor, Product owner], status: Draft, rev: 1 }
+      - { id: C, sections: §8–§9, reviewers: [Product owner], status: Draft, rev: 1 }
+      - { id: D, sections: §10, reviewers: [Product owner, Enterprise architect], status: Draft, rev: 1 }
+      - { id: E, sections: §11–§16, reviewers: [Product owner, Enterprise architect], status: Draft, rev: 1 }
 coverage: { total: 0, covered: 0, orphans: 0 }

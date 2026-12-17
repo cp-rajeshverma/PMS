@@ -1,5 +1,10 @@
 # SMD changelog
 
+## 2026-12-17 19:00 IST – refresh (SIA runs with Vision drafts; screen 2 added; no official figure changed)
+
+- Refreshed from commit `03c9169`. SIA lane: 2 sandbox runs, 10 review chunks, 18 reviews pending; requirement packs: none yet.
+- SIA data is read from `sia/runs/*/run.yaml`, the latest `nontech-pack` and `tech-pack` files and `sia/events.log` only; it is not counted in stages, gates, artifacts, coverage, findings, scores or health.
+
 ## 2026-12-17 18:15 IST – refresh (first SIA runs shown; no official figure changed)
 
 - Refreshed from commit `6fc23d0`. SIA lane now shows 2 sandbox runs (RUN-001, RUN-002), both active, no documents yet; 3 SIA events. SIA screen 1 (vision canvas) is in the repository index.

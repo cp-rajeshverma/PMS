@@ -1,10 +1,10 @@
 {
   "meta": {
     "smd_version": "1.3",
-    "generated_at": "2026-12-17T18:15+05:30",
+    "generated_at": "2026-12-17T19:00+05:30",
     "generated_by": "SMD update run",
     "repo_root": "D:\\POC\\PMS",
-    "repo_commit": "6fc23d0",
+    "repo_commit": "03c9169",
     "working_tree_note": "Refreshed at a5278b9 (3 commits since 3b2422b: the SIA lane upgrade, its usage reading and the SIA foundation); clean working tree apart from this run.",
     "previous_snapshot": "snapshots/2026-12-16_2340.json",
     "repo_rel_prefix": "../../",
@@ -12698,8 +12698,64 @@
       "actor": "Rajesh Verma",
       "kind": "human",
       "type": "commit",
-      "summary": "SIA screen 1: vision canvas (questions, volumes, prompts, sandbox draft)",
-      "ref": "6fc23d0"
+      "summary": "SIA screen 2: expectations and translator (playback, requirement packs, change impact)",
+      "ref": "03c9169"
+    },
+    {
+      "date": "2026-12-17",
+      "actor": "SIA",
+      "kind": "agent",
+      "type": "sia-session",
+      "summary": "Vision draft 0.3 saved in RUN-001 (5 review chunks, context vision-context-r0.4.yaml).",
+      "ref": "PMS-VISION-001"
+    },
+    {
+      "date": "2026-12-17",
+      "actor": "SIA",
+      "kind": "agent",
+      "type": "sia-session",
+      "summary": "Vision canvas answers saved (vision-answers-r0.3.yaml).",
+      "ref": "vision-answers"
+    },
+    {
+      "date": "2026-12-17",
+      "actor": "SIA",
+      "kind": "agent",
+      "type": "sia-session",
+      "summary": "Vision draft 0.2 saved in RUN-001 (5 review chunks, context vision-context-r0.3.yaml).",
+      "ref": "PMS-VISION-001"
+    },
+    {
+      "date": "2026-12-17",
+      "actor": "SIA",
+      "kind": "agent",
+      "type": "sia-session",
+      "summary": "Vision canvas answers saved (vision-answers-r0.2.yaml).",
+      "ref": "vision-answers"
+    },
+    {
+      "date": "2026-12-17",
+      "actor": "SIA",
+      "kind": "agent",
+      "type": "sia-session",
+      "summary": "Vision canvas answers saved (vision-answers-r0.1.yaml).",
+      "ref": "vision-answers"
+    },
+    {
+      "date": "2026-12-17",
+      "actor": "SIA",
+      "kind": "agent",
+      "type": "sia-session",
+      "summary": "Vision draft 0.1 saved in RUN-001 (5 review chunks, context vision-context-r0.2.yaml).",
+      "ref": "PMS-VISION-001"
+    },
+    {
+      "date": "2026-12-17",
+      "actor": "SIA",
+      "kind": "agent",
+      "type": "sia-session",
+      "summary": "Vision draft 0.1 saved in RUN-002 (5 review chunks, context vision-context-r0.1.yaml).",
+      "ref": "PMS-VISION-001"
     },
     {
       "date": "2026-12-17",
@@ -12724,6 +12780,14 @@
       "type": "sia-session",
       "summary": "SIA folder, page shell and settings created (first slice, foundation).",
       "ref": "SIA-foundation"
+    },
+    {
+      "date": "2026-12-17",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "commit",
+      "summary": "SIA screen 1: vision canvas (questions, volumes, prompts, sandbox draft)",
+      "ref": "6fc23d0"
     },
     {
       "date": "2026-11-15",
@@ -16923,83 +16987,11 @@
       "links": []
     },
     {
-      "path": "sia/index.html",
-      "folder": "sia",
-      "kind": "code",
-      "ext": ".html",
-      "size": 4025,
-      "created": "2026-12-17",
-      "last_updated": "2026-12-17",
-      "last_author": "cp-rajeshverma",
-      "module": "ALL",
-      "links": []
-    },
-    {
-      "path": "sia/js/app.js",
-      "folder": "sia/js",
-      "kind": "code",
-      "ext": ".js",
-      "size": 13305,
-      "created": "2026-12-17",
-      "last_updated": "2026-12-17",
-      "last_author": "cp-rajeshverma",
-      "module": "ALL",
-      "links": []
-    },
-    {
-      "path": "sia/js/core.js",
-      "folder": "sia/js",
-      "kind": "code",
-      "ext": ".js",
-      "size": 11634,
-      "created": "2026-12-17",
-      "last_updated": "2026-12-17",
-      "last_author": "cp-rajeshverma",
-      "module": "ALL",
-      "links": []
-    },
-    {
-      "path": "sia/sia-config.yaml",
-      "folder": "sia",
-      "kind": "config",
-      "ext": ".yaml",
-      "size": 1091,
-      "created": "2026-12-17",
-      "last_updated": "2026-12-17",
-      "last_author": "cp-rajeshverma",
-      "module": "ALL",
-      "links": []
-    },
-    {
-      "path": "sia/test/core.test.mjs",
-      "folder": "sia/test",
-      "kind": "test",
-      "ext": ".mjs",
-      "size": 6338,
-      "created": "2026-12-17",
-      "last_updated": "2026-12-17",
-      "last_author": "cp-rajeshverma",
-      "module": "ALL",
-      "links": []
-    },
-    {
-      "path": "sia/README.md",
-      "folder": "sia",
-      "kind": "doc",
-      "ext": ".md",
-      "size": 2240,
-      "created": "2026-12-17",
-      "last_updated": "2026-12-17",
-      "last_author": "cp-rajeshverma",
-      "module": "ALL",
-      "links": []
-    },
-    {
       "path": "sia/events.log",
       "folder": "sia",
       "kind": "doc",
       "ext": ".log",
-      "size": 412,
+      "size": 1614,
       "created": "2026-12-17",
       "last_updated": "2026-12-17",
       "last_author": "cp-rajeshverma",
@@ -17011,7 +17003,7 @@
       "folder": "sia",
       "kind": "code",
       "ext": ".html",
-      "size": 4631,
+      "size": 4806,
       "created": "2026-12-17",
       "last_updated": "2026-12-17",
       "last_author": "cp-rajeshverma",
@@ -17035,7 +17027,19 @@
       "folder": "sia/js",
       "kind": "code",
       "ext": ".js",
-      "size": 16000,
+      "size": 22422,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/js/translator.js",
+      "folder": "sia/js",
+      "kind": "code",
+      "ext": ".js",
+      "size": 19049,
       "created": "2026-12-17",
       "last_updated": "2026-12-17",
       "last_author": "cp-rajeshverma",
@@ -17048,6 +17052,18 @@
       "kind": "code",
       "ext": ".js",
       "size": 18825,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/prompt/sia-translator-prompt.md",
+      "folder": "sia/prompt",
+      "kind": "doc",
+      "ext": ".md",
+      "size": 5590,
       "created": "2026-12-17",
       "last_updated": "2026-12-17",
       "last_author": "cp-rajeshverma",
@@ -17079,11 +17095,35 @@
       "links": []
     },
     {
+      "path": "sia/runs/RUN-001/run.yaml",
+      "folder": "sia/runs/RUN-001",
+      "kind": "sia-run",
+      "ext": ".yaml",
+      "size": 765,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/runs/RUN-002/run.yaml",
+      "folder": "sia/runs/RUN-002",
+      "kind": "sia-run",
+      "ext": ".yaml",
+      "size": 765,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
       "path": "sia/sia-config.yaml",
       "folder": "sia",
       "kind": "config",
       "ext": ".yaml",
-      "size": 1085,
+      "size": 1121,
       "created": "2026-12-17",
       "last_updated": "2026-12-17",
       "last_author": "cp-rajeshverma",
@@ -17107,7 +17147,7 @@
       "folder": "sia/test",
       "kind": "test",
       "ext": ".mjs",
-      "size": 9745,
+      "size": 15303,
       "created": "2026-12-17",
       "last_updated": "2026-12-17",
       "last_author": "cp-rajeshverma",
@@ -17115,11 +17155,11 @@
       "links": []
     },
     {
-      "path": "sia/runs/RUN-001/run.yaml",
-      "folder": "sia/runs/RUN-001",
-      "kind": "sia-run",
+      "path": "sia/packs/PMS/vision-answers-r0.1.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "config",
       "ext": ".yaml",
-      "size": 118,
+      "size": 2228,
       "created": "2026-12-17",
       "last_updated": "2026-12-17",
       "last_author": "cp-rajeshverma",
@@ -17127,11 +17167,119 @@
       "links": []
     },
     {
-      "path": "sia/runs/RUN-002/run.yaml",
-      "folder": "sia/runs/RUN-002",
-      "kind": "sia-run",
+      "path": "sia/packs/PMS/vision-answers-r0.2.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "config",
       "ext": ".yaml",
-      "size": 118,
+      "size": 2228,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/vision-answers-r0.3.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "config",
+      "ext": ".yaml",
+      "size": 2151,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/vision-context-r0.1.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "config",
+      "ext": ".yaml",
+      "size": 3683,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/vision-context-r0.2.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "config",
+      "ext": ".yaml",
+      "size": 3683,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/vision-context-r0.3.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "config",
+      "ext": ".yaml",
+      "size": 130,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/vision-context-r0.4.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "config",
+      "ext": ".yaml",
+      "size": 3679,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/runs/RUN-001/docs/00-vision/PMS-VISION-001-r0.1.md",
+      "folder": "sia/runs/RUN-001/docs/00-vision",
+      "kind": "sia-run",
+      "ext": ".md",
+      "size": 14760,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/runs/RUN-001/docs/00-vision/PMS-VISION-001-r0.2.md",
+      "folder": "sia/runs/RUN-001/docs/00-vision",
+      "kind": "sia-run",
+      "ext": ".md",
+      "size": 4504,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/runs/RUN-001/docs/00-vision/PMS-VISION-001-r0.3.md",
+      "folder": "sia/runs/RUN-001/docs/00-vision",
+      "kind": "sia-run",
+      "ext": ".md",
+      "size": 14642,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/runs/RUN-002/docs/00-vision/PMS-VISION-001-r0.1.md",
+      "folder": "sia/runs/RUN-002/docs/00-vision",
+      "kind": "sia-run",
+      "ext": ".md",
+      "size": 14760,
       "created": "2026-12-17",
       "last_updated": "2026-12-17",
       "last_author": "cp-rajeshverma",
@@ -17143,16 +17291,16 @@
     {
       "entity": "sia",
       "id": "lane",
-      "change": "Runs read",
-      "from": "No runs",
-      "to": "2 SIA runs (RUN-001, RUN-002), both active, no documents yet. SIA screen 1 (vision canvas) added."
+      "change": "Runs, review chunks and packs read",
+      "from": "2 runs, no documents",
+      "to": "2 runs, 10 review chunks (18 reviews pending), packs: none yet. SIA screen 2 (expectations and translator) added."
     },
     {
       "entity": "repo_files",
       "id": "sia",
-      "change": "Added",
-      "from": "6 files",
-      "to": "13 SIA files indexed"
+      "change": "Updated",
+      "from": "6 files indexed",
+      "to": "26 SIA files indexed"
     }
   ],
   "data_quality": {
@@ -17200,7 +17348,7 @@
     "metric_status_checked": 0,
     "metric_status_mismatched": 0,
     "sia_runs_read": 2,
-    "sia_chunks_read": 0
+    "sia_chunks_read": 10
   },
   "quality_rubrics": [
     {
@@ -32703,7 +32851,66 @@
           "covered": 0,
           "orphans": 0
         },
-        "documents": []
+        "documents": [
+          {
+            "code": "PMS-VISION-001",
+            "type": "Vision",
+            "path": "sia/runs/RUN-001/docs/00-vision/PMS-VISION-001-r0.3.md",
+            "revision": "0.3",
+            "master_path": null,
+            "chunks": [
+              {
+                "id": "A",
+                "sections": "§1–§4",
+                "reviewers": [
+                  "Sponsor",
+                  "Product owner"
+                ],
+                "status": "Draft",
+                "rev": "3"
+              },
+              {
+                "id": "B",
+                "sections": "§5–§7",
+                "reviewers": [
+                  "Sponsor",
+                  "Product owner"
+                ],
+                "status": "Draft",
+                "rev": "3"
+              },
+              {
+                "id": "C",
+                "sections": "§8–§9",
+                "reviewers": [
+                  "Product owner"
+                ],
+                "status": "Draft",
+                "rev": "3"
+              },
+              {
+                "id": "D",
+                "sections": "§10",
+                "reviewers": [
+                  "Product owner",
+                  "Enterprise architect"
+                ],
+                "status": "Draft",
+                "rev": "3"
+              },
+              {
+                "id": "E",
+                "sections": "§11–§16",
+                "reviewers": [
+                  "Product owner",
+                  "Enterprise architect"
+                ],
+                "status": "Draft",
+                "rev": "3"
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "RUN-002",
@@ -32715,11 +32922,179 @@
           "covered": 0,
           "orphans": 0
         },
-        "documents": []
+        "documents": [
+          {
+            "code": "PMS-VISION-001",
+            "type": "Vision",
+            "path": "sia/runs/RUN-002/docs/00-vision/PMS-VISION-001-r0.1.md",
+            "revision": "0.1",
+            "master_path": null,
+            "chunks": [
+              {
+                "id": "A",
+                "sections": "§1–§4",
+                "reviewers": [
+                  "Sponsor",
+                  "Product owner"
+                ],
+                "status": "Draft",
+                "rev": "1"
+              },
+              {
+                "id": "B",
+                "sections": "§5–§7",
+                "reviewers": [
+                  "Sponsor",
+                  "Product owner"
+                ],
+                "status": "Draft",
+                "rev": "1"
+              },
+              {
+                "id": "C",
+                "sections": "§8–§9",
+                "reviewers": [
+                  "Product owner"
+                ],
+                "status": "Draft",
+                "rev": "1"
+              },
+              {
+                "id": "D",
+                "sections": "§10",
+                "reviewers": [
+                  "Product owner",
+                  "Enterprise architect"
+                ],
+                "status": "Draft",
+                "rev": "1"
+              },
+              {
+                "id": "E",
+                "sections": "§11–§16",
+                "reviewers": [
+                  "Product owner",
+                  "Enterprise architect"
+                ],
+                "status": "Draft",
+                "rev": "1"
+              }
+            ]
+          }
+        ]
       }
     ],
-    "pending_reviews": [],
+    "pending_reviews": [
+      {
+        "run": "RUN-001",
+        "document": "PMS-VISION-001",
+        "chunk": "A",
+        "role": "Sponsor"
+      },
+      {
+        "run": "RUN-001",
+        "document": "PMS-VISION-001",
+        "chunk": "A",
+        "role": "Product owner"
+      },
+      {
+        "run": "RUN-001",
+        "document": "PMS-VISION-001",
+        "chunk": "B",
+        "role": "Sponsor"
+      },
+      {
+        "run": "RUN-001",
+        "document": "PMS-VISION-001",
+        "chunk": "B",
+        "role": "Product owner"
+      },
+      {
+        "run": "RUN-001",
+        "document": "PMS-VISION-001",
+        "chunk": "C",
+        "role": "Product owner"
+      },
+      {
+        "run": "RUN-001",
+        "document": "PMS-VISION-001",
+        "chunk": "D",
+        "role": "Product owner"
+      },
+      {
+        "run": "RUN-001",
+        "document": "PMS-VISION-001",
+        "chunk": "D",
+        "role": "Enterprise architect"
+      },
+      {
+        "run": "RUN-001",
+        "document": "PMS-VISION-001",
+        "chunk": "E",
+        "role": "Product owner"
+      },
+      {
+        "run": "RUN-001",
+        "document": "PMS-VISION-001",
+        "chunk": "E",
+        "role": "Enterprise architect"
+      },
+      {
+        "run": "RUN-002",
+        "document": "PMS-VISION-001",
+        "chunk": "A",
+        "role": "Sponsor"
+      },
+      {
+        "run": "RUN-002",
+        "document": "PMS-VISION-001",
+        "chunk": "A",
+        "role": "Product owner"
+      },
+      {
+        "run": "RUN-002",
+        "document": "PMS-VISION-001",
+        "chunk": "B",
+        "role": "Sponsor"
+      },
+      {
+        "run": "RUN-002",
+        "document": "PMS-VISION-001",
+        "chunk": "B",
+        "role": "Product owner"
+      },
+      {
+        "run": "RUN-002",
+        "document": "PMS-VISION-001",
+        "chunk": "C",
+        "role": "Product owner"
+      },
+      {
+        "run": "RUN-002",
+        "document": "PMS-VISION-001",
+        "chunk": "D",
+        "role": "Product owner"
+      },
+      {
+        "run": "RUN-002",
+        "document": "PMS-VISION-001",
+        "chunk": "D",
+        "role": "Enterprise architect"
+      },
+      {
+        "run": "RUN-002",
+        "document": "PMS-VISION-001",
+        "chunk": "E",
+        "role": "Product owner"
+      },
+      {
+        "run": "RUN-002",
+        "document": "PMS-VISION-001",
+        "chunk": "E",
+        "role": "Enterprise architect"
+      }
+    ],
     "stale_chunks": 0,
-    "events": 3
+    "events": 10
   }
 }

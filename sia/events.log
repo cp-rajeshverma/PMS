@@ -1,3 +1,10 @@
 Session: 2026-12-17 · Agent: SIA-Setup · Stage: X · Story/Artifact: SIA-foundation · Outcome: SIA folder, page shell and settings created (first slice, foundation)
 Session: 2026-12-17 · Agent: SIA-Setup · Stage: X · Story/Artifact: RUN-001 · Outcome: SIA run started in the sandbox
 Session: 2026-12-17 · Agent: SIA-Setup · Stage: X · Story/Artifact: RUN-002 · Outcome: SIA run started in the sandbox
+Session: 2026-12-17 · Agent: SIA-Vision · Stage: 0 · Story/Artifact: PMS-VISION-001 · Outcome: Vision draft 0.1 saved in RUN-002 (5 review chunks, context vision-context-r0.1.yaml)
+Session: 2026-12-17 · Agent: SIA-Vision · Stage: 0 · Story/Artifact: PMS-VISION-001 · Outcome: Vision draft 0.1 saved in RUN-001 (5 review chunks, context vision-context-r0.2.yaml)
+Session: 2026-12-17 · Agent: SIA-Vision · Stage: 0 · Story/Artifact: vision-answers · Outcome: Vision canvas answers saved (vision-answers-r0.1.yaml)
+Session: 2026-12-17 · Agent: SIA-Vision · Stage: 0 · Story/Artifact: vision-answers · Outcome: Vision canvas answers saved (vision-answers-r0.2.yaml)
+Session: 2026-12-17 · Agent: SIA-Vision · Stage: 0 · Story/Artifact: PMS-VISION-001 · Outcome: Vision draft 0.2 saved in RUN-001 (5 review chunks, context vision-context-r0.3.yaml)
+Session: 2026-12-17 · Agent: SIA-Vision · Stage: 0 · Story/Artifact: vision-answers · Outcome: Vision canvas answers saved (vision-answers-r0.3.yaml)
+Session: 2026-12-17 · Agent: SIA-Vision · Stage: 0 · Story/Artifact: PMS-VISION-001 · Outcome: Vision draft 0.3 saved in RUN-001 (5 review chunks, context vision-context-r0.4.yaml)

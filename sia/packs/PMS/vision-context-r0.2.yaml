@@ -1,0 +1,88 @@
+source: sia/runs/RUN-001/docs/00-vision/PMS-VISION-001-r0.1.md
+run: RUN-001
+personas:
+  - id: PER-01
+    name: Employee
+    who: "Staff across Noida and Pune offices (300 today, growing to 500 this year)"
+    goals: "Create profile, mark attendance, apply for leave, receive salary slips"
+    pain_points: Manual processes; salary errors every month-end
+    comfort: Medium
+    frequency: "Daily (attendance), weekly (leave), monthly (payslips)"
+    devices: Mostly mobile
+  - id: PER-02
+    name: Manager
+    who: People managers overseeing teams (30 today)
+    goals: "Approve employee leave requests, including from phone"
+    pain_points: Manual leave registers and delayed approvals
+    comfort: Medium (assumed)
+    frequency: Weekly / as leave requests arrive
+    devices: Mobile / phone
+  - id: PER-03
+    name: HR Admin
+    who: Human resources and payroll administrators (3 today)
+    goals: "Manage attendance, run payroll in 1 day, ensure tax deductions and privacy compliance"
+    pain_points: Keeping attendance in Excel; month-end salary errors; 4-day payroll cycle
+    comfort: High
+    frequency: Daily / intensive at month-end
+    devices: Laptop
+features:
+  - id: FEAT-01
+    name: Employee profile creation
+    description: Employees create and maintain their own profile information
+    personas: "PER-01, PER-03"
+    objectives: OBJ-01
+    priority: Must
+    phase: POC
+  - id: FEAT-02
+    name: Attendance recording
+    description: "Employees record their daily attendance, replacing Excel tracking"
+    personas: "PER-01, PER-03"
+    objectives: OBJ-01
+    priority: Must
+    phase: POC
+  - id: FEAT-03
+    name: Leave application
+    description: Employees submit leave requests digitally
+    personas: PER-01
+    objectives: OBJ-02
+    priority: Must
+    phase: POC
+  - id: FEAT-04
+    name: Leave approval from phone
+    description: Managers review and approve leave requests directly from their mobile phone
+    personas: PER-02
+    objectives: OBJ-02
+    priority: Must
+    phase: POC
+  - id: FEAT-05
+    name: Leave balance report
+    description: View remaining leave balances without manual registers
+    personas: "PER-01, PER-02, PER-03"
+    objectives: OBJ-02
+    priority: Could
+    phase: Phase 2
+  - id: FEAT-06
+    name: Payroll processing and salary slips
+    description: HR runs monthly payroll (including salary tax deductions) and employees receive their salary slips
+    personas: "PER-01, PER-03"
+    objectives: OBJ-01
+    priority: Must
+    phase: POC
+  - id: FEAT-07
+    name: Salary generation email notification
+    description: Automated email sent to notify employees when salary has been generated
+    personas: "PER-01, PER-03"
+    objectives: OBJ-03
+    priority: Must
+    phase: POC
+volumes:
+  - { id: VOL-01, type: Registered users, who: "", normal: "100", peak: "", period: "", source: user }
+  - { id: VOL-02, type: Concurrent users, who: "", normal: "50", peak: "", period: "", source: user }
+  - { id: VOL-03, type: Customer base served, who: "", normal: "", peak: "", period: "", source: user }
+  - { id: VOL-04, type: Products / services count, who: "", normal: "", peak: "", period: "", source: user }
+  - { id: VOL-05, type: Transactions per day, who: "", normal: "1000", peak: "", period: "", source: user }
+  - { id: VOL-06, type: Transactions per week, who: "", normal: "10000", peak: "", period: "", source: user }
+  - { id: VOL-07, type: Transactions per month, who: "", normal: "30000", peak: "", period: "", source: user }
+tech_givens:
+  - { id: TG-01, statement: "\"Must run on Azure\"", area: cloud, hld_ref: "" }
+  - { id: TG-02, statement: "\"must use our company login\"", area: security, hld_ref: "" }
