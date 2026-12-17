@@ -1,0 +1,35 @@
+saved: 2026-12-17
+author: Rajesh Verma
+growth_pct: 15
+answers:
+  Q01: "An app where our employees will create their profile, record attendance, apply for leave and get their salary slips."
+  Q02: HR keeps attendance in Excel; salary errors happen every month-end.
+  Q03: We are growing from 300 to 500 employees this year.
+  Q04: Human resources and payroll for an IT services company.
+  Q05: India – Noida and Pune offices.
+  Q06: Indian labour law for leave; salary tax deductions; employee data must stay private.
+  Q07: Not applicable
+  Q08: Not applicable
+  Q09: |-
+    Salary processed in 1 day instead of 4; zero manual leave registers.
+    Salary generation notification via email
+  Q10: "Employee – marks attendance, applies leave; Manager – approves leave; HR admin – runs payroll."
+  Q11: "Employees – medium, mostly mobile; HR admin – high, laptop."
+  Q12: Apply leave (must); approve leave from phone (must); leave balance report (nice to have).
+  Q13: "300 employees, 30 managers, 3 HR admins."
+  Q14: "About 200, between 9 and 10 am on the last working day of the month."
+  Q15: Not applicable.
+  Q16: "300 attendance entries a day; 60 leave requests a week; 300 payslips a month, all on the last day."
+  Q17: ""
+  Q18: Pilot by March; no new hardware.
+  Q19: Must run on Azure; must use our company login.
+  Q20: Performance appraisal; travel claims.
+volumes:
+  - { id: VOL-01, type: Registered users, who: "", normal: "100", peak: "", period: "", source: user }
+  - { id: VOL-02, type: Concurrent users, who: "", normal: "50", peak: "", period: "", source: user }
+  - { id: VOL-03, type: Customer base served, who: "", normal: "", peak: "", period: "", source: user }
+  - { id: VOL-04, type: Products / services count, who: "", normal: "", peak: "", period: "", source: user }
+  - { id: VOL-05, type: Transactions per day, who: "", normal: "1000", peak: "", period: "", source: user }
+  - { id: VOL-06, type: Transactions per week, who: "", normal: "10000", peak: "", period: "", source: user }
+  - { id: VOL-07, type: Transactions per month, who: "", normal: "30000", peak: "", period: "", source: user }
+gap_answers: {}

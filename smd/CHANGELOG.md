@@ -1,5 +1,10 @@
 # SMD changelog
 
+## 2026-12-17 23:15 IST – refresh (SIA: journeys screen, runs and packs; no official figure changed)
+
+- Refreshed from commit `535cd3b`. SIA lane: 2 sandbox runs, 4 sandbox documents, 12 review chunks (22 reviews pending, 0 needing regeneration); requirement packs: non-tech r0.2; 15 events.
+- SIA data is read from `sia/runs/*/run.yaml`, the latest `nontech-pack` and `tech-pack` files and `sia/events.log` only; it is not counted in stages, gates, artifacts, coverage, findings, scores or health.
+
 ## 2026-12-17 19:00 IST – refresh (SIA runs with Vision drafts; screen 2 added; no official figure changed)
 
 - Refreshed from commit `03c9169`. SIA lane: 2 sandbox runs, 10 review chunks, 18 reviews pending; requirement packs: none yet.

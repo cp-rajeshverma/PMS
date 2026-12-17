@@ -13,4 +13,28 @@ documents:
       - { id: C, sections: §8–§9, reviewers: [Product owner], status: Draft, rev: 3 }
       - { id: D, sections: §10, reviewers: [Product owner, Enterprise architect], status: Draft, rev: 3 }
       - { id: E, sections: §11–§16, reviewers: [Product owner, Enterprise architect], status: Draft, rev: 3 }
+  - code: PMS-UXJ-LMS
+    type: Other
+    path: sia/runs/RUN-001/docs/01-ux/PMS-UXJ-LMS-r0.2.md
+    master_path: null
+    chunks:
+      - id: A
+        sections: "Journey index (1 journeys, 1 screens)"
+        reviewers: [Product owner, Business stakeholder]
+        status: Draft
+        rev: 2
+        uses: [NT-0001, NT-0002]
+    links: { UJ-LMS-01: [NT-0001, NT-0002], SCR-LMS-01: [NT-0001, NT-0002] }
+  - code: PMS-UXS-LMS
+    type: Other
+    path: sia/runs/RUN-001/docs/01-ux/PMS-UXS-LMS-r0.2.md
+    master_path: null
+    chunks:
+      - id: A
+        sections: UX summaries (1 screens)
+        reviewers: [Product owner, Business stakeholder]
+        status: Draft
+        rev: 2
+        uses: [NT-0001, NT-0002]
+    links: { UJ-LMS-01: [NT-0001, NT-0002], SCR-LMS-01: [NT-0001, NT-0002] }
 coverage: { total: 0, covered: 0, orphans: 0 }

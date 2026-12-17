@@ -1,10 +1,10 @@
 {
   "meta": {
     "smd_version": "1.3",
-    "generated_at": "2026-12-17T19:00+05:30",
+    "generated_at": "2026-12-17T23:15+05:30",
     "generated_by": "SMD update run",
     "repo_root": "D:\\POC\\PMS",
-    "repo_commit": "03c9169",
+    "repo_commit": "535cd3b",
     "working_tree_note": "Refreshed at a5278b9 (3 commits since 3b2422b: the SIA lane upgrade, its usage reading and the SIA foundation); clean working tree apart from this run.",
     "previous_snapshot": "snapshots/2026-12-16_2340.json",
     "repo_rel_prefix": "../../",
@@ -12698,8 +12698,72 @@
       "actor": "Rajesh Verma",
       "kind": "human",
       "type": "commit",
-      "summary": "SIA screen 2: expectations and translator (playback, requirement packs, change impact)",
-      "ref": "03c9169"
+      "summary": "SIA: screen 3 journeys (coverage check, journey index and UX summaries, change links)",
+      "ref": "535cd3b"
+    },
+    {
+      "date": "2026-12-17",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "commit",
+      "summary": "SIA: Runs and Events as their own pages; Setup holds folders only",
+      "ref": "776045c"
+    },
+    {
+      "date": "2026-12-17",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "commit",
+      "summary": "SIA: left navigation by SDLC stage, sub-navigation, global active run",
+      "ref": "3f64fb3"
+    },
+    {
+      "date": "2026-12-17",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "commit",
+      "summary": "SIA: save first expectations and requirement packs from the screen 2 trial run",
+      "ref": "dd16a4b"
+    },
+    {
+      "date": "2026-12-17",
+      "actor": "SIA",
+      "kind": "agent",
+      "type": "sia-session",
+      "summary": "Journey draft saved in RUN-001 (PMS-UXJ-LMS-r0.2.md, PMS-UXS-LMS-r0.2.md; 1 journeys, 1 screens, 0 requirement(s) not covered, 4 question(s)).",
+      "ref": "PMS-UXJ-LMS"
+    },
+    {
+      "date": "2026-12-17",
+      "actor": "SIA",
+      "kind": "agent",
+      "type": "sia-session",
+      "summary": "Journey draft saved in RUN-001 (PMS-UXJ-LMS-r0.1.md, PMS-UXS-LMS-r0.1.md; 1 journeys, 1 screens, 0 requirement(s) not covered, 4 question(s)).",
+      "ref": "PMS-UXJ-LMS"
+    },
+    {
+      "date": "2026-12-17",
+      "actor": "SIA",
+      "kind": "agent",
+      "type": "sia-session",
+      "summary": "Vision canvas answers saved (vision-answers-r0.4.yaml).",
+      "ref": "vision-answers"
+    },
+    {
+      "date": "2026-12-17",
+      "actor": "SIA",
+      "kind": "agent",
+      "type": "sia-session",
+      "summary": "1 requirement(s) confirmed from EXP-002 (NT-0002) by Rajesh Verma for Product owner; nontech-pack-r0.2.yaml.",
+      "ref": "EXP-002"
+    },
+    {
+      "date": "2026-12-17",
+      "actor": "SIA",
+      "kind": "agent",
+      "type": "sia-session",
+      "summary": "1 requirement(s) confirmed from EXP-001 (NT-0001) by Rajesh Verma for Product owner; nontech-pack-r0.1.yaml.",
+      "ref": "EXP-001"
     },
     {
       "date": "2026-12-17",
@@ -12780,6 +12844,14 @@
       "type": "sia-session",
       "summary": "SIA folder, page shell and settings created (first slice, foundation).",
       "ref": "SIA-foundation"
+    },
+    {
+      "date": "2026-12-17",
+      "actor": "Rajesh Verma",
+      "kind": "human",
+      "type": "commit",
+      "summary": "SIA screen 2: expectations and translator (playback, requirement packs, change impact)",
+      "ref": "03c9169"
     },
     {
       "date": "2026-12-17",
@@ -16991,7 +17063,7 @@
       "folder": "sia",
       "kind": "doc",
       "ext": ".log",
-      "size": 1614,
+      "size": 2656,
       "created": "2026-12-17",
       "last_updated": "2026-12-17",
       "last_author": "cp-rajeshverma",
@@ -17003,7 +17075,7 @@
       "folder": "sia",
       "kind": "code",
       "ext": ".html",
-      "size": 4806,
+      "size": 6499,
       "created": "2026-12-17",
       "last_updated": "2026-12-17",
       "last_author": "cp-rajeshverma",
@@ -17015,7 +17087,7 @@
       "folder": "sia/js",
       "kind": "code",
       "ext": ".js",
-      "size": 13673,
+      "size": 20595,
       "created": "2026-12-17",
       "last_updated": "2026-12-17",
       "last_author": "cp-rajeshverma",
@@ -17027,7 +17099,19 @@
       "folder": "sia/js",
       "kind": "code",
       "ext": ".js",
-      "size": 22422,
+      "size": 30725,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/js/journeys.js",
+      "folder": "sia/js",
+      "kind": "code",
+      "ext": ".js",
+      "size": 17017,
       "created": "2026-12-17",
       "last_updated": "2026-12-17",
       "last_author": "cp-rajeshverma",
@@ -17039,7 +17123,7 @@
       "folder": "sia/js",
       "kind": "code",
       "ext": ".js",
-      "size": 19049,
+      "size": 19480,
       "created": "2026-12-17",
       "last_updated": "2026-12-17",
       "last_author": "cp-rajeshverma",
@@ -17051,7 +17135,7 @@
       "folder": "sia/js",
       "kind": "code",
       "ext": ".js",
-      "size": 18825,
+      "size": 18611,
       "created": "2026-12-17",
       "last_updated": "2026-12-17",
       "last_author": "cp-rajeshverma",
@@ -17059,23 +17143,11 @@
       "links": []
     },
     {
-      "path": "sia/prompt/sia-translator-prompt.md",
-      "folder": "sia/prompt",
-      "kind": "doc",
-      "ext": ".md",
-      "size": 5590,
-      "created": "2026-12-17",
-      "last_updated": "2026-12-17",
-      "last_author": "cp-rajeshverma",
-      "module": "ALL",
-      "links": []
-    },
-    {
-      "path": "sia/prompt/sia-vision-canvas-questions.yaml",
-      "folder": "sia/prompt",
+      "path": "sia/packs/PMS/expectations-r0.1.yaml",
+      "folder": "sia/packs/PMS",
       "kind": "config",
       "ext": ".yaml",
-      "size": 5381,
+      "size": 56,
       "created": "2026-12-17",
       "last_updated": "2026-12-17",
       "last_author": "cp-rajeshverma",
@@ -17083,47 +17155,11 @@
       "links": []
     },
     {
-      "path": "sia/prompt/sia-vision-prompt.md",
-      "folder": "sia/prompt",
-      "kind": "doc",
-      "ext": ".md",
-      "size": 4736,
-      "created": "2026-12-17",
-      "last_updated": "2026-12-17",
-      "last_author": "cp-rajeshverma",
-      "module": "ALL",
-      "links": []
-    },
-    {
-      "path": "sia/runs/RUN-001/run.yaml",
-      "folder": "sia/runs/RUN-001",
-      "kind": "sia-run",
-      "ext": ".yaml",
-      "size": 765,
-      "created": "2026-12-17",
-      "last_updated": "2026-12-17",
-      "last_author": "cp-rajeshverma",
-      "module": "ALL",
-      "links": []
-    },
-    {
-      "path": "sia/runs/RUN-002/run.yaml",
-      "folder": "sia/runs/RUN-002",
-      "kind": "sia-run",
-      "ext": ".yaml",
-      "size": 765,
-      "created": "2026-12-17",
-      "last_updated": "2026-12-17",
-      "last_author": "cp-rajeshverma",
-      "module": "ALL",
-      "links": []
-    },
-    {
-      "path": "sia/sia-config.yaml",
-      "folder": "sia",
+      "path": "sia/packs/PMS/expectations-r0.2.yaml",
+      "folder": "sia/packs/PMS",
       "kind": "config",
       "ext": ".yaml",
-      "size": 1121,
+      "size": 56,
       "created": "2026-12-17",
       "last_updated": "2026-12-17",
       "last_author": "cp-rajeshverma",
@@ -17131,11 +17167,11 @@
       "links": []
     },
     {
-      "path": "sia/templates/vision-objective-template.md",
-      "folder": "sia/templates",
-      "kind": "doc",
-      "ext": ".md",
-      "size": 6686,
+      "path": "sia/packs/PMS/expectations-r0.3.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "config",
+      "ext": ".yaml",
+      "size": 194,
       "created": "2026-12-17",
       "last_updated": "2026-12-17",
       "last_author": "cp-rajeshverma",
@@ -17143,11 +17179,47 @@
       "links": []
     },
     {
-      "path": "sia/test/core.test.mjs",
-      "folder": "sia/test",
-      "kind": "test",
-      "ext": ".mjs",
-      "size": 15303,
+      "path": "sia/packs/PMS/expectations-r0.4.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "config",
+      "ext": ".yaml",
+      "size": 345,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/expectations-r0.5.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "config",
+      "ext": ".yaml",
+      "size": 356,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/nontech-pack-r0.1.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "config",
+      "ext": ".yaml",
+      "size": 383,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/nontech-pack-r0.2.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "config",
+      "ext": ".yaml",
+      "size": 701,
       "created": "2026-12-17",
       "last_updated": "2026-12-17",
       "last_author": "cp-rajeshverma",
@@ -17239,6 +17311,54 @@
       "links": []
     },
     {
+      "path": "sia/prompt/sia-journey-prompt.md",
+      "folder": "sia/prompt",
+      "kind": "doc",
+      "ext": ".md",
+      "size": 5267,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/prompt/sia-translator-prompt.md",
+      "folder": "sia/prompt",
+      "kind": "doc",
+      "ext": ".md",
+      "size": 5590,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/prompt/sia-vision-canvas-questions.yaml",
+      "folder": "sia/prompt",
+      "kind": "config",
+      "ext": ".yaml",
+      "size": 5381,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/prompt/sia-vision-prompt.md",
+      "folder": "sia/prompt",
+      "kind": "doc",
+      "ext": ".md",
+      "size": 4736,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
       "path": "sia/runs/RUN-001/docs/00-vision/PMS-VISION-001-r0.1.md",
       "folder": "sia/runs/RUN-001/docs/00-vision",
       "kind": "sia-run",
@@ -17275,11 +17395,191 @@
       "links": []
     },
     {
+      "path": "sia/runs/RUN-001/run.yaml",
+      "folder": "sia/runs/RUN-001",
+      "kind": "sia-run",
+      "ext": ".yaml",
+      "size": 1562,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
       "path": "sia/runs/RUN-002/docs/00-vision/PMS-VISION-001-r0.1.md",
       "folder": "sia/runs/RUN-002/docs/00-vision",
       "kind": "sia-run",
       "ext": ".md",
       "size": 14760,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/runs/RUN-002/run.yaml",
+      "folder": "sia/runs/RUN-002",
+      "kind": "sia-run",
+      "ext": ".yaml",
+      "size": 765,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/sia-config.yaml",
+      "folder": "sia",
+      "kind": "config",
+      "ext": ".yaml",
+      "size": 1121,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/templates/ux-journey-index-template.md",
+      "folder": "sia/templates",
+      "kind": "doc",
+      "ext": ".md",
+      "size": 1212,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/templates/ux-summary-template.md",
+      "folder": "sia/templates",
+      "kind": "doc",
+      "ext": ".md",
+      "size": 1515,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/templates/vision-objective-template.md",
+      "folder": "sia/templates",
+      "kind": "doc",
+      "ext": ".md",
+      "size": 6686,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/test/core.test.mjs",
+      "folder": "sia/test",
+      "kind": "test",
+      "ext": ".mjs",
+      "size": 19969,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/journeys-lms-r0.1.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "config",
+      "ext": ".yaml",
+      "size": 2297,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/journeys-lms-r0.2.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "config",
+      "ext": ".yaml",
+      "size": 2297,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/vision-answers-r0.4.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "config",
+      "ext": ".yaml",
+      "size": 2151,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/vision-answers-r0.5.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "config",
+      "ext": ".yaml",
+      "size": 2151,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/runs/RUN-001/docs/01-ux/PMS-UXJ-LMS-r0.1.md",
+      "folder": "sia/runs/RUN-001/docs/01-ux",
+      "kind": "sia-run",
+      "ext": ".md",
+      "size": 1479,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/runs/RUN-001/docs/01-ux/PMS-UXJ-LMS-r0.2.md",
+      "folder": "sia/runs/RUN-001/docs/01-ux",
+      "kind": "sia-run",
+      "ext": ".md",
+      "size": 1479,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/runs/RUN-001/docs/01-ux/PMS-UXS-LMS-r0.1.md",
+      "folder": "sia/runs/RUN-001/docs/01-ux",
+      "kind": "sia-run",
+      "ext": ".md",
+      "size": 2899,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/runs/RUN-001/docs/01-ux/PMS-UXS-LMS-r0.2.md",
+      "folder": "sia/runs/RUN-001/docs/01-ux",
+      "kind": "sia-run",
+      "ext": ".md",
+      "size": 2899,
       "created": "2026-12-17",
       "last_updated": "2026-12-17",
       "last_author": "cp-rajeshverma",
@@ -17291,16 +17591,16 @@
     {
       "entity": "sia",
       "id": "lane",
-      "change": "Runs, review chunks and packs read",
-      "from": "2 runs, no documents",
-      "to": "2 runs, 10 review chunks (18 reviews pending), packs: none yet. SIA screen 2 (expectations and translator) added."
+      "change": "Runs, documents and packs read",
+      "from": "2 runs, 10 review chunks, no packs",
+      "to": "2 runs, 4 sandbox documents, 12 review chunks (22 reviews pending, 0 needing regeneration); packs: non-tech r0.2; 15 events."
     },
     {
       "entity": "repo_files",
       "id": "sia",
       "change": "Updated",
-      "from": "6 files indexed",
-      "to": "26 SIA files indexed"
+      "from": "indexed earlier",
+      "to": "45 SIA files indexed"
     }
   ],
   "data_quality": {
@@ -17348,7 +17648,7 @@
     "metric_status_checked": 0,
     "metric_status_mismatched": 0,
     "sia_runs_read": 2,
-    "sia_chunks_read": 10
+    "sia_chunks_read": 12
   },
   "quality_rubrics": [
     {
@@ -32829,7 +33129,7 @@
     "page": "../../sia/index.html",
     "packs": {
       "nontech": {
-        "confirmed": 0,
+        "confirmed": 2,
         "proposed": 0,
         "changed": 0
       },
@@ -32838,7 +33138,7 @@
         "proposed": 0,
         "changed": 0
       },
-      "revision": null
+      "revision": "non-tech r0.2"
     },
     "runs": [
       {
@@ -32907,6 +33207,44 @@
                 ],
                 "status": "Draft",
                 "rev": "3"
+              }
+            ]
+          },
+          {
+            "code": "PMS-UXJ-LMS",
+            "type": "Other",
+            "path": "sia/runs/RUN-001/docs/01-ux/PMS-UXJ-LMS-r0.2.md",
+            "revision": "0.2",
+            "master_path": null,
+            "chunks": [
+              {
+                "id": "A",
+                "sections": "Journey index (1 journeys, 1 screens)",
+                "reviewers": [
+                  "Product owner",
+                  "Business stakeholder"
+                ],
+                "status": "Draft",
+                "rev": "2"
+              }
+            ]
+          },
+          {
+            "code": "PMS-UXS-LMS",
+            "type": "Other",
+            "path": "sia/runs/RUN-001/docs/01-ux/PMS-UXS-LMS-r0.2.md",
+            "revision": "0.2",
+            "master_path": null,
+            "chunks": [
+              {
+                "id": "A",
+                "sections": "UX summaries (1 screens)",
+                "reviewers": [
+                  "Product owner",
+                  "Business stakeholder"
+                ],
+                "status": "Draft",
+                "rev": "2"
               }
             ]
           }
@@ -33040,6 +33378,30 @@
         "role": "Enterprise architect"
       },
       {
+        "run": "RUN-001",
+        "document": "PMS-UXJ-LMS",
+        "chunk": "A",
+        "role": "Product owner"
+      },
+      {
+        "run": "RUN-001",
+        "document": "PMS-UXJ-LMS",
+        "chunk": "A",
+        "role": "Business stakeholder"
+      },
+      {
+        "run": "RUN-001",
+        "document": "PMS-UXS-LMS",
+        "chunk": "A",
+        "role": "Product owner"
+      },
+      {
+        "run": "RUN-001",
+        "document": "PMS-UXS-LMS",
+        "chunk": "A",
+        "role": "Business stakeholder"
+      },
+      {
         "run": "RUN-002",
         "document": "PMS-VISION-001",
         "chunk": "A",
@@ -33095,6 +33457,6 @@
       }
     ],
     "stale_chunks": 0,
-    "events": 10
+    "events": 15
   }
 }

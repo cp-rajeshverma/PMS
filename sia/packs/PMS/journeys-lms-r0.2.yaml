@@ -1,0 +1,50 @@
+saved: 2026-12-17
+run: RUN-001
+module: LMS
+requirements_used: [NT-0001, NT-0002]
+uncovered: []
+journeys:
+  - id: UJ-LMS-01
+    name: Approve or reject a leave request
+    module: LMS
+    actor: Manager
+    trigger: Manager wants to review a leave request submitted by an employee
+    screens: [SCR-LMS-01]
+    outcome: Leave request is approved or rejected
+    covers: [NT-0001, NT-0002]
+screens:
+  - id: SCR-LMS-01
+    name: Review leave request
+    roles: [Manager]
+    purpose: "Lets a manager view a pending leave request and either approve or reject it, including from a mobile phone."
+    fields: []
+    actions:
+      - a: Approve
+        who: Manager
+        res: Leave request is approved
+        st: Pending → Approved
+        msg: The leave request has been approved.
+      - a: Reject
+        who: Manager
+        res: Leave request is rejected
+        st: Pending → Rejected
+        msg: The leave request has been rejected.
+    rules: [Only a Manager can approve or reject a leave request., The screen must support use on a mobile phone.]
+    covers: [NT-0001, NT-0002]
+questions:
+  - id: Q1
+    about: SCR-LMS-01
+    question: "Which leave request details (such as employee name, leave type, start date, end date, and reason) should the manager see on this screen before approving or rejecting?"
+    recommended: "Show the employee's name, leave type, from/to dates, number of days, and the reason provided by the employee."
+  - id: Q2
+    about: SCR-LMS-01
+    question: "When rejecting a leave request, should the manager be asked to enter a comment or reason?"
+    recommended: "Yes, provide a text box for the manager to enter a reason when rejecting a leave request."
+  - id: Q3
+    about: UJ-LMS-01
+    question: Should managers start from a list screen showing all pending leave requests from their team before opening an individual request?
+    recommended: "Yes, add a Pending Leave Requests list screen (SCR-LMS-01) that opens the Review Leave Request screen when a request is tapped."
+  - id: Q4
+    about: SCR-LMS-01
+    question: Should the system notify the employee once their leave request is approved or rejected?
+    recommended: "Yes, send a notification (such as email or an in-app message) to the employee when the manager approves or rejects the request."
