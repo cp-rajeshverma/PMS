@@ -1,5 +1,10 @@
 # SMD changelog
 
+## 2026-12-17 18:15 IST – refresh (first SIA runs shown; no official figure changed)
+
+- Refreshed from commit `6fc23d0`. SIA lane now shows 2 sandbox runs (RUN-001, RUN-002), both active, no documents yet; 3 SIA events. SIA screen 1 (vision canvas) is in the repository index.
+- SIA data is read from `sia/runs/*/run.yaml` and `sia/events.log` only; it is not counted in stages, gates, artifacts, coverage, findings, scores or health.
+
 ## 2026-12-17 17:30 IST – refresh (SIA folder created; SIA link live; health Green)
 
 - Refreshed from commit `a5278b9` (3 commits since `3b2422b`: the SIA lane upgrade, its usage reading and the SIA foundation); clean working tree apart from this run.
