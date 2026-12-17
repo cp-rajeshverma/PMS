@@ -71,15 +71,20 @@ function renderNav() {
     return `<a class="nv ${on ? 'on' : ''}" href="#/${it.id}/${it.subs ? it.subs[0][0] : ''}"><span class="n">${it.n}</span>${esc(it.title)}${has(it.type) ? '<span class="dot ok">draft</span>' : ''}${it.id === 'review' && pendingCount() ? `<span class="dot warn">${pendingCount()}</span>` : ''}</a>${subs}`;
   };
   const shown = new Set(NAV.map(g => g.stage));
-  $('#nav').innerHTML = `<a class="nv ${r === '' || r === 'run' ? 'on' : ''}" href="#/"><span class="n">⌂</span>Setup</a>
-    <div class="runbox"><label class="small muted">Active run<select id="runsel" ${act.length ? '' : 'disabled'}>${act.length ? act.map(x => `<option ${x.id === state.runId ? 'selected' : ''}>${esc(x.id)}</option>`).join('') : '<option>No active run</option>'}</select></label></div>
+  const wk = (id, href, ico, label, on, extra, subs) => `<a class="nv ${on ? 'on' : ''}" href="${href}"><span class="n">${ico}</span>${label}${extra || ''}</a>${on && subs ? `<div class="sub2">${subs}</div>` : ''}`;
+  const rr = r === 'runs' || r === 'run';
+  $('#nav').innerHTML = `<div class="grp" style="margin-top:2px">Workspace</div>
+    ${wk('setup', '#/', '⌂', 'Setup', r === '' || r === 'setup')}
+    ${wk('runs', '#/runs', '▷', 'Runs', rr, `<span class="dot">${state.runs.length}</span>`, `<a href="#/runs" class="${a === '' ? 'on' : ''}">All runs</a>${state.runId ? `<a href="#/runs/${esc(state.runId)}" class="${a === state.runId ? 'on' : ''}">${esc(state.runId)} (active)</a>` : ''}`)}
+    ${wk('events', '#/events', '≡', 'Events', r === 'events')}
+    <div class="runbox" style="margin-top:10px"><label class="small muted">Active run<select id="runsel" ${act.length ? '' : 'disabled'}>${act.length ? act.map(x => `<option ${x.id === state.runId ? 'selected' : ''}>${esc(x.id)}</option>`).join('') : '<option>No active run</option>'}</select></label></div>
     ${NAV.map(g => `<div class="grp">${esc(g.stage)} · ${esc(stageName(g.stage))}</div>${g.items.map(item).join('')}`).join('')}
     <div class="grp">All stages</div>${item(REVIEW)}
     <details class="later"><summary>Later stages</summary>${Object.keys(STAGE_NAMES).filter(s => !shown.has(s)).map(s => `<div>${esc(s)} · ${esc(stageName(s))}</div>`).join('')}</details>`;
   const crumb = $('#crumb'), g = NAV.find(x => x.items.some(i => i.id === r)), it = g && g.items.find(i => i.id === r);
-  crumb.textContent = it ? `${g.stage} · ${stageName(g.stage)} › ${it.n}. ${it.title}` : r === 'review' ? 'All stages › 5. Section review' : '';
+  crumb.textContent = r === 'runs' || r === 'run' ? 'Workspace › Runs' : r === 'events' ? 'Workspace › Events' : it ? `${g.stage} · ${stageName(g.stage)} › ${it.n}. ${it.title}` : r === 'review' ? 'All stages › 5. Section review' : '';
 }
-document.addEventListener('change', e => { if (e.target.id === 'runsel') { state.runId = e.target.value; try { sessionStorage.setItem('sia-run', state.runId); } catch (x) { /* optional */ } render(); } });
+document.addEventListener('change', e => { if (e.target.id === 'evagent') { EF.agent = e.target.value; render(); } else if (e.target.id === 'evrun') { EF.activeOnly = e.target.checked; render(); } else if (e.target.id === 'runsel') { state.runId = e.target.value; try { sessionStorage.setItem('sia-run', state.runId); } catch (x) { /* optional */ } render(); } });
 
 async function connect(k) {
   try {
@@ -147,23 +152,35 @@ function connectCard() {
 }
 function runsCard() {
   const ready = state.sia && state.cfg;
-  return `<div class="card"><h2>2. SIA runs <span class="muted small">sandbox, never part of official status</span></h2>
-    ${state.runs.length ? `<table><thead><tr><th>Run</th><th>Status</th><th>Started</th><th>Documents</th><th>Chunks validated</th></tr></thead><tbody>${state.runs.map(r => `<tr><td><a href="#/run/${esc(r.id)}">${esc(r.id)}</a></td><td>${esc(r.status)}</td><td>${esc(r.started || '—')}</td><td>${(r.documents || []).length}</td><td>${counts(r)}</td></tr>`).join('')}</tbody></table>`
+  return `<div class="card"><h2>All runs <span class="muted small">sandbox, never part of official status</span></h2>
+    ${state.runs.length ? `<table><thead><tr><th>Run</th><th>Status</th><th>Started</th><th>Documents</th><th>Chunks validated</th></tr></thead><tbody>${state.runs.map(r => `<tr><td><a href="#/runs/${esc(r.id)}">${esc(r.id)}</a>${r.id === state.runId ? ' <span class="badge b-ok">active</span>' : ''}</td><td>${esc(r.status)}</td><td>${esc(r.started || '—')}</td><td>${(r.documents || []).length}</td><td>${counts(r)}</td></tr>`).join('')}</tbody></table>`
       : `<p class="muted">${ready ? 'No run yet. A run is one sandbox workspace; start one to begin.' : 'Connect the sia folder to see runs.'}</p>`}
     <div class="pad"><button class="primary" data-a="new-run" ${ready && !state.busy ? '' : 'disabled'}>Start a new run</button></div></div>`;
 }
-function eventsCard() {
-  const e = state.events.slice(-8).reverse();
-  return `<div class="card"><h2>Recent SIA events</h2>${e.length ? e.map(l => `<div class="ev small">${esc(l)}</div>`).join('') : '<p class="muted">Nothing yet. Each action SIA takes is written to <code>events.log</code>.</p>'}</div>`;
+const EF = { agent: '', activeOnly: false };
+function eventsPage() {
+  const agentOf = l => (/Agent: SIA-([^ ]+)/.exec(l) || [])[1] || '';
+  const agents = [...new Set(state.events.map(agentOf).filter(Boolean))].sort();
+  const e = state.events.filter(l => (!EF.agent || agentOf(l) === EF.agent) && (!EF.activeOnly || (state.runId && l.includes(state.runId)))).slice().reverse();
+  return `<h1>Events</h1><p class="sub">Everything SIA has done, newest first. It is the same file (<code>events.log</code>) that SMD reads for its activity list.</p>
+    <div class="card"><div class="act2"><label class="small muted">Step <select id="evagent"><option value="">All steps</option>${agents.map(a => `<option ${a === EF.agent ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select></label>
+      <label class="small muted"><input type="checkbox" id="evrun" ${EF.activeOnly ? 'checked' : ''} ${state.runId ? '' : 'disabled'}> Only lines that mention ${esc(state.runId || 'the active run')}</label>
+      <span class="small muted">${e.length} of ${state.events.length} line(s)</span></div>
+      <div class="pad">${e.length ? e.map(l => `<div class="ev small">${esc(l)}</div>`).join('') : '<p class="muted">Nothing to show. Each action SIA takes is written to <code>events.log</code>.</p>'}</div></div>`;
 }
-function vHome() { return `<h1>SDLC in Action</h1><p class="sub">Describe what you want in everyday words. SIA turns it into requirements and drafts each document section by section, for the right person to check. Drafts stay in a sandbox until they are promoted. Pick a step in the left panel.</p>` + connectCard() + runsCard() + eventsCard(); }
+function vHome() {
+  const act = state.runs.filter(r => r.status === 'Active').length, ok = state.repo && state.sia && state.cfg;
+  return `<h1>Setup</h1><p class="sub">Connect your folders once. SIA turns what you describe in everyday words into requirements and drafts each document section by section, for the right person to check. Drafts stay in a sandbox until they are promoted.</p>` + connectCard() +
+    `<div class="card"><h2>Status</h2>${ok ? `<p>Both folders are connected. <a href="#/runs">${state.runs.length} run(s), ${act} active</a> · <a href="#/events">${state.events.length} event(s)</a>.</p>` : '<p class="muted">Connect both folders to start. The PMS repository is read only; everything SIA creates is saved in the sia folder.</p>'}</div>`;
+}
+function vRuns(id) { return id ? vRun(id) : `<h1>Runs</h1><p class="sub">A run is one sandbox workspace. Open a run to make it the active one.</p>` + runsCard(); }
 function vRun(id) {
   const r = state.runs.find(x => x.id === id);
-  if (!r) return `<div class="card"><p class="muted">Run ${esc(id)} not found. <a href="#/">Back</a></p></div>`;
+  if (!r) return `<div class="card"><p class="muted">Run ${esc(id)} not found. <a href="#/runs">All runs</a></p></div>`;
   const docs = (r.documents || []).map(d => `<div class="card"><h3>${esc(d.code)} <span class="muted small">${esc(d.type)}${d.master_path ? ' · shadow run of ' + esc(d.master_path) : ''}</span></h3>
     <div class="small muted">${esc(d.path)}</div>
     <div class="chunks">${(d.chunks || []).map(c => `<div class="chunk"><b>Chunk ${esc(c.id)} · ${esc(c.sections)}</b>${badge(c.status)}<div class="small muted">${esc((c.reviewers || []).join(', '))}</div>${c.status === 'Validated' ? `<div class="small">Validated on behalf of ${esc(c.on_behalf_of || '—')} by ${esc(c.reviewed_by || '—')}</div>` : ''}${c.stale_reason ? `<div class="small">Needs regeneration: ${esc(c.stale_reason)}</div>` : ''}</div>`).join('') || '<span class="muted small">No review chunks yet</span>'}</div></div>`).join('');
-  return `<div class="card"><h2>${esc(r.id)} <span class="muted small">${esc(r.status)} · started ${esc(r.started || '—')} · ${counts(r)} chunks validated</span></h2>${r.error ? `<div class="err">${esc(r.error)}</div>` : ''}<p class="small muted">Sandbox draft. These documents are not counted in official status.</p></div>${docs || '<div class="card"><p class="muted">No documents in this run yet.</p></div>'}<p><a href="#/">← Back</a></p>`;
+  return `<div class="card"><h2>${esc(r.id)} <span class="muted small">${esc(r.status)} · started ${esc(r.started || '—')} · ${counts(r)} chunks validated</span></h2>${r.error ? `<div class="err">${esc(r.error)}</div>` : ''}<p class="small muted">Sandbox draft. These documents are not counted in official status.</p></div>${docs || '<div class="card"><p class="muted">No documents in this run yet.</p></div>'}<p><a href="#/runs">← All runs</a></p>`;
 }
 function vStub(id) {
   const s = STEPS.find(x => x.id === id);
@@ -177,7 +194,8 @@ function render() {
   const [r, a] = location.hash.replace(/^#\/?/, '').split('/');
   const v = $('#view'); renderNav();
   if (S.views[r]) { v.innerHTML = ''; S.views[r](v, a, ctx); return; }
-  v.innerHTML = r === 'run' ? vRun(a) : STEPS.some(s => s.id === r) ? vStub(r) : vHome();
+  if ((r === 'runs' || r === 'run') && a && state.runs.some(x => x.id === a && x.status === 'Active') && state.runId !== a) { state.runId = a; try { sessionStorage.setItem('sia-run', a); } catch (x) { /* optional */ } renderNav(); }
+  v.innerHTML = r === 'runs' || r === 'run' ? vRuns(a) : r === 'events' ? eventsPage() : STEPS.some(s => s.id === r) ? vStub(r) : vHome();
 }
 
 document.addEventListener('click', e => {

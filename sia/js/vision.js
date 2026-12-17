@@ -46,7 +46,7 @@ async function load(ctx) {
 
 function runPicker(ctx) {
   V.runId = ctx.state.runId || '';
-  if (!V.runId) return `<div class="err">There is no active run yet. <a href="#/">Start one in Setup</a> before saving a draft. You can still answer the questions.</div>`;
+  if (!V.runId) return `<div class="err">There is no active run yet. <a href="#/runs">Start one under Runs</a> before saving a draft. You can still answer the questions.</div>`;
   return `<div class="small muted">Saving into <b>${esc(V.runId)}</b> (change the active run in the left panel).</div>`;
 }
 
