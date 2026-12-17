@@ -1,0 +1,158 @@
+/* SIA page – folder access, runs, events. Needs Chrome or Edge (File System Access API).
+   Safety rules, enforced here:
+   - the PMS repository folder is opened READ-ONLY (the page has no write function for it);
+   - SIA writes only inside the sia folder, and never overwrites a file: every save is a new revision file;
+   - the one exception is runs/RUN-nnn/run.yaml, the index of a run, which is rewritten as its status changes. */
+(function () {
+'use strict';
+const S = window.SIA;
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ---------- file layer ---------- */
+const split = p => { const a = p.split('/').filter(Boolean); return [a.slice(0, -1), a[a.length - 1]]; };
+async function dir(h, parts, create) { let d = h; for (const p of (Array.isArray(parts) ? parts : parts.split('/').filter(Boolean))) d = await d.getDirectoryHandle(p, { create: !!create }); return d; }
+async function readText(h, path) { const [d, n] = split(path); return (await (await (await dir(h, d)).getFileHandle(n)).getFile()).text(); }
+async function exists(h, path) { try { const [d, n] = split(path); await (await dir(h, d)).getFileHandle(n); return true; } catch (e) { return false; } }
+async function list(h, path) { const d = await dir(h, path || ''); const out = []; for await (const [name, e] of d.entries()) out.push({ name, kind: e.kind }); return out.sort((a, b) => a.name.localeCompare(b.name)); }
+async function put(h, path, text, create) { const [d, n] = split(path); const fh = await (await dir(h, d, true)).getFileHandle(n, { create: true }); const w = await fh.createWritable(); await w.write(text); await w.close(); }
+/* Append-only save: refuses to replace an existing file. */
+async function writeNew(h, path, text) {
+  if (await exists(h, path)) throw new Error('Refused: ' + path + ' already exists. SIA never overwrites a file; save a new revision instead.');
+  await put(h, path, text);
+}
+/* The only rewritable file: the run index. */
+async function writeRunFile(h, runId, obj) {
+  if (!/^RUN-\d{3}$/.test(runId)) throw new Error('Bad run id ' + runId);
+  await put(h, `runs/${runId}/run.yaml`, S.toYaml(obj));
+}
+async function appendLine(h, path, line) {
+  const fh = await h.getFileHandle(path, { create: true }); const f = await fh.getFile();
+  const needNl = f.size > 0 && !(await f.slice(f.size - 1).text()).endsWith('\n');
+  const w = await fh.createWritable({ keepExistingData: true }); await w.seek(f.size); await w.write((needNl ? '\n' : '') + line + '\n'); await w.close();
+}
+window.SIA_FS = { dir, readText, exists, list, writeNew, writeRunFile, appendLine };
+
+/* ---------- remembered folders ---------- */
+function idb() { return new Promise((res, rej) => { const r = indexedDB.open('sia', 1); r.onupgradeneeded = () => r.result.createObjectStore('handles'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+async function idbGet(k) { try { const db = await idb(); return await new Promise((res, rej) => { const q = db.transaction('handles').objectStore('handles').get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); } catch (e) { return null; } }
+async function idbPut(k, v) { try { const db = await idb(); await new Promise((res, rej) => { const q = db.transaction('handles', 'readwrite').objectStore('handles').put(v, k); q.onsuccess = res; q.onerror = () => rej(q.error); }); } catch (e) { /* remembering is optional */ } }
+const MODE = { repo: 'read', sia: 'readwrite' };
+async function allowed(h, k, ask) { try { if ((await h.queryPermission({ mode: MODE[k] })) === 'granted') return true; return ask && (await h.requestPermission({ mode: MODE[k] })) === 'granted'; } catch (e) { return false; } }
+
+/* ---------- state ---------- */
+const state = { repo: null, sia: null, saved: {}, cfg: null, repoInfo: null, runs: [], events: [], err: '', busy: false };
+const STEPS = [
+  { n: 1, id: 'vision', title: 'Vision canvas', who: 'Sponsor, product owner', out: 'Vision & Objective (Stage 0 addendum)', type: 'Vision' },
+  { n: 2, id: 'expectations', title: 'Expectations and translator', who: 'Any stakeholder', out: 'Non-tech and tech requirement packs' },
+  { n: 3, id: 'journeys', title: 'Journeys', who: 'Product owner, business stakeholder', out: 'UX journey index and UX summaries' },
+  { n: 4, id: 'factory', title: 'Artifact factory', who: 'Business analyst', out: 'Module BRD, one review chunk at a time', type: 'BRD' },
+  { n: 5, id: 'review', title: 'Section review', who: 'Reviewer by role', out: 'Validated review chunks, on behalf of each role' }
+];
+
+async function connect(k) {
+  try {
+    const h = await window.showDirectoryPicker({ id: k === 'repo' ? 'pms-repo' : 'pms-sia', mode: MODE[k] });
+    if (k === 'repo') { const names = (await list(h, '')).map(x => x.name); if (!names.includes('docs') || !names.includes('templates')) throw new Error('This folder has no docs and templates folders. Choose the PMS repository folder (for example D:\\POC\\PMS).'); }
+    else if (!(await exists(h, 'sia-config.yaml'))) throw new Error('This folder has no sia-config.yaml. Choose the sia folder inside the PMS repository.');
+    state[k] = h; await idbPut(k, h); state.err = '';
+  } catch (e) { if (e.name !== 'AbortError') state.err = e.message; }
+  await refresh();
+}
+async function reconnect(k) { if (state.saved[k] && await allowed(state.saved[k], k, true)) { state[k] = state.saved[k]; state.err = ''; } await refresh(); }
+
+async function refresh() {
+  state.cfg = null; state.repoInfo = null; state.runs = []; state.events = [];
+  try {
+    if (state.repo) {
+      const tpl = await list(state.repo, 'templates').catch(() => []);
+      state.repoInfo = { templates: tpl.filter(x => x.kind === 'directory').map(x => x.name) };
+    }
+    if (state.sia) {
+      state.cfg = S.parseYaml(await readText(state.sia, 'sia-config.yaml'));
+      for (const d of (await list(state.sia, 'runs').catch(() => [])).filter(x => x.kind === 'directory' && /^RUN-\d{3}$/.test(x.name))) {
+        try { state.runs.push(Object.assign({ id: d.name }, S.parseYaml(await readText(state.sia, `runs/${d.name}/run.yaml`)))); }
+        catch (e) { state.runs.push({ id: d.name, status: 'Unreadable', documents: [], error: e.message }); }
+      }
+      state.events = (await readText(state.sia, 'events.log').catch(() => '')).split('\n').filter(Boolean);
+    }
+  } catch (e) { state.err = e.message; }
+  render();
+}
+
+async function newRun() {
+  if (state.busy || !state.sia || !state.cfg) return; state.busy = true;
+  try {
+    const id = S.nextId('RUN-', state.runs.map(r => r.id), 3);
+    await writeNew(state.sia, `runs/${id}/run.yaml`, S.toYaml({ run: id, app: state.cfg.app, status: 'Active', started: S.today(), documents: [], coverage: { total: 0, covered: 0, orphans: 0 } }));
+    await appendLine(state.sia, 'events.log', S.eventLine({ agent: 'Setup', stage: 'X', artifact: id, outcome: 'SIA run started in the sandbox' }));
+    state.err = '';
+  } catch (e) { state.err = e.message; }
+  state.busy = false; await refresh();
+}
+
+/* ---------- views ---------- */
+const chunkStatus = { Draft: ['warn', '✎', 'Draft'], 'In-review': ['info', '◔', 'In review'], Validated: ['ok', '✓', 'Validated'], Rework: ['bad', '↺', 'Rework'], 'Needs-regeneration': ['bad', '⟳', 'Needs regeneration'] };
+const badge = s => { const [c, i, l] = chunkStatus[s] || ['none', '•', s || '—']; return `<span class="badge b-${c}"><span aria-hidden="true">${i}</span> ${esc(l)}</span>`; };
+const counts = r => { const c = (r.documents || []).flatMap(d => d.chunks || []); return `${c.filter(x => x.status === 'Validated').length}/${c.length}`; };
+
+function connectCard() {
+  const row = (k, title, why, extra) => {
+    const ok = !!state[k], saved = state.saved[k];
+    return `<div class="row"><div><b>${title}</b><div class="small muted">${why}</div></div>
+      <div class="act">${ok ? `<span class="badge b-ok">✓ Connected: ${esc(state[k].name)}</span>` : saved ? `<button data-a="re-${k}">Reconnect "${esc(saved.name)}"</button>` : ''}
+      <button class="${ok ? '' : 'primary'}" data-a="pick-${k}">${ok ? 'Change folder' : 'Choose folder'}</button></div></div>${extra || ''}`;
+  };
+  const repoNote = state.repoInfo ? `<div class="small muted pad">Templates found: ${state.repoInfo.templates.map(esc).join(', ') || 'none'}</div>` : '';
+  return `<div class="card"><h2>1. Connect your folders</h2>
+    ${row('repo', 'PMS repository (read only)', 'SIA reads docs and templates from here. The browser will not let this page change anything in it.', repoNote)}
+    ${row('sia', 'sia folder (read and write)', 'Everything SIA creates is saved here, in sandbox runs. Choose the <code>sia</code> folder inside the repository.')}
+    ${state.err ? `<div class="err" role="alert">${esc(state.err)}</div>` : ''}</div>`;
+}
+function runsCard() {
+  const ready = state.sia && state.cfg;
+  return `<div class="card"><h2>2. SIA runs <span class="muted small">sandbox, never part of official status</span></h2>
+    ${state.runs.length ? `<table><thead><tr><th>Run</th><th>Status</th><th>Started</th><th>Documents</th><th>Chunks validated</th></tr></thead><tbody>${state.runs.map(r => `<tr><td><a href="#/run/${esc(r.id)}">${esc(r.id)}</a></td><td>${esc(r.status)}</td><td>${esc(r.started || '—')}</td><td>${(r.documents || []).length}</td><td>${counts(r)}</td></tr>`).join('')}</tbody></table>`
+      : `<p class="muted">${ready ? 'No run yet. A run is one sandbox workspace; start one to begin.' : 'Connect the sia folder to see runs.'}</p>`}
+    <div class="pad"><button class="primary" data-a="new-run" ${ready && !state.busy ? '' : 'disabled'}>Start a new run</button></div></div>`;
+}
+function stepsCard() {
+  const has = t => t && state.runs.some(r => (r.documents || []).some(d => d.type === t));
+  return `<div class="card"><h2>3. The five steps <span class="muted small">first slice: LMS shadow run, manual mode</span></h2><ol class="steps">${STEPS.map(s => `<li><a href="#/${s.id}"><b>${s.n}. ${s.title}</b></a> ${has(s.type) ? '<span class="badge b-warn">In progress</span>' : '<span class="badge b-none">Not started</span>'}<div class="small muted">${s.who} → ${s.out}</div></li>`).join('')}</ol></div>`;
+}
+function eventsCard() {
+  const e = state.events.slice(-8).reverse();
+  return `<div class="card"><h2>Recent SIA events</h2>${e.length ? e.map(l => `<div class="ev small">${esc(l)}</div>`).join('') : '<p class="muted">Nothing yet. Each action SIA takes is written to <code>events.log</code>.</p>'}</div>`;
+}
+function vHome() { return connectCard() + runsCard() + stepsCard() + eventsCard(); }
+function vRun(id) {
+  const r = state.runs.find(x => x.id === id);
+  if (!r) return `<div class="card"><p class="muted">Run ${esc(id)} not found. <a href="#/">Back</a></p></div>`;
+  const docs = (r.documents || []).map(d => `<div class="card"><h3>${esc(d.code)} <span class="muted small">${esc(d.type)}${d.master_path ? ' · shadow run of ' + esc(d.master_path) : ''}</span></h3>
+    <div class="small muted">${esc(d.path)}</div>
+    <div class="chunks">${(d.chunks || []).map(c => `<div class="chunk"><b>Chunk ${esc(c.id)} · ${esc(c.sections)}</b>${badge(c.status)}<div class="small muted">${esc((c.reviewers || []).join(', '))}</div>${c.status === 'Validated' ? `<div class="small">Validated on behalf of ${esc(c.on_behalf_of || '—')} by ${esc(c.reviewed_by || '—')}</div>` : ''}${c.stale_reason ? `<div class="small">Needs regeneration: ${esc(c.stale_reason)}</div>` : ''}</div>`).join('') || '<span class="muted small">No review chunks yet</span>'}</div></div>`).join('');
+  return `<div class="card"><h2>${esc(r.id)} <span class="muted small">${esc(r.status)} · started ${esc(r.started || '—')} · ${counts(r)} chunks validated</span></h2>${r.error ? `<div class="err">${esc(r.error)}</div>` : ''}<p class="small muted">Sandbox draft. These documents are not counted in official status.</p></div>${docs || '<div class="card"><p class="muted">No documents in this run yet.</p></div>'}<p><a href="#/">← Back</a></p>`;
+}
+function vStub(id) {
+  const s = STEPS.find(x => x.id === id);
+  return `<div class="card"><h2>${s.n}. ${s.title}</h2><p>${s.who} → ${s.out}.</p><p class="muted">This screen is built in the next stage of the first slice.</p><p><a href="#/">← Back</a></p></div>`;
+}
+function render() {
+  const [r, a] = location.hash.replace(/^#\/?/, '').split('/');
+  $('#view').innerHTML = r === 'run' ? vRun(a) : STEPS.some(s => s.id === r) ? vStub(r) : vHome();
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a;
+  if (a === 'pick-repo') connect('repo'); else if (a === 'pick-sia') connect('sia');
+  else if (a === 're-repo') reconnect('repo'); else if (a === 're-sia') reconnect('sia');
+  else if (a === 'new-run') newRun();
+});
+window.addEventListener('hashchange', render);
+
+(async function boot() {
+  if (!window.showDirectoryPicker) { $('#unsupported').hidden = false; $('#view').innerHTML = ''; return; }
+  for (const k of ['repo', 'sia']) { const h = await idbGet(k); if (h) { state.saved[k] = h; if (await allowed(h, k, false)) state[k] = h; } }
+  await refresh();
+})();
+})();

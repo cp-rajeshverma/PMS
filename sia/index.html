@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIA – SDLC in Action</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--ink:#1d2330;--muted:#667085;--line:#e3e6ec;--accent:#2457c5;--accent-soft:#e8effc;--ok:#157f3b;--warn:#a15c00;--bad:#b42318;--info:#3b4bb0}
+@media (prefers-color-scheme:dark){:root{--bg:#12151b;--panel:#1b1f27;--ink:#e8eaf0;--muted:#98a2b3;--line:#2c323d;--accent:#7aa2f7;--accent-soft:#222c44;--ok:#4cc27a;--warn:#e0a040;--bad:#f0746a;--info:#8f9cf0}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.bar{display:flex;gap:10px;align-items:center;padding:10px 24px;background:var(--panel);border-bottom:1px solid var(--line);font-size:14px}
+.bar .cur{font-weight:700;color:var(--accent)}.bar .sep{color:var(--muted)}.bar .brand{margin-left:auto;color:var(--muted);font-size:12px}
+main{max-width:980px;margin:0 auto;padding:20px 24px 48px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 16px}.muted{color:var(--muted)}.small{font-size:12px}.pad{padding-top:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 14px}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}.act{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+button{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button:disabled{opacity:.5;cursor:not-allowed}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--muted);font-weight:600}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;border:1px solid var(--line);white-space:nowrap}
+.b-ok{color:var(--ok);border-color:var(--ok)}.b-warn{color:var(--warn);border-color:var(--warn)}.b-bad{color:var(--bad);border-color:var(--bad)}.b-info{color:var(--info);border-color:var(--info)}.b-none{color:var(--muted)}
+.err{margin-top:10px;padding:8px 12px;border:1px solid var(--bad);border-radius:8px;color:var(--bad);background:var(--panel)}
+.banner{margin:16px 24px;padding:12px 16px;border:1px solid var(--warn);border-radius:8px;color:var(--warn);background:var(--panel)}
+.steps{margin:0;padding-left:20px}.steps li{margin:0 0 10px}
+.chunks{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.chunk{border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-width:150px}.chunk b{display:block}
+.ev{padding:3px 0;border-top:1px solid var(--line);font-family:ui-monospace,Consolas,monospace}.ev:first-of-type{border-top:0}
+code{background:var(--accent-soft);padding:0 4px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="bar" role="navigation" aria-label="Tools">
+  <a href="../smd/web/PMS_SMD_Dashboard.html" id="smdlink">SMD</a><span class="sep">|</span><span class="cur" aria-current="page">SIA</span>
+  <span class="brand">SDLC in Action · PMS</span>
+</div>
+<div id="unsupported" class="banner" hidden role="alert">This page needs Chrome or Edge on a computer: it uses the browser's folder access, which other browsers do not offer. Please open it in Chrome or Edge.</div>
+<main>
+  <h1>SDLC in Action</h1>
+  <p class="sub">Describe what you want in everyday words. SIA turns it into requirements and drafts each document section by section, for the right person to check. Drafts stay in a sandbox until they are promoted.</p>
+  <div id="view"></div>
+</main>
+<script src="js/core.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# SIA configuration - first slice (POC)
+# Read by sia/index.html. SMD never reads this file.
+app: PMS
+prj: PMS
+project_name: Payroll Management System (PMS)
+author: Rajesh Verma
+growth_default_pct: 15
+projection_years: 5
+paths:
+  repo_read_only: [docs, templates]
+  sandbox: sia
+  runs: runs
+  packs: packs/PMS
+  events_log: events.log
+# Reviewer roles come from each template's section 1.2; this list is the set the page offers.
+roles: [Sponsor, Product owner, Business analyst, Business stakeholder, Module SME, Enterprise architect, Architect, Dev lead, DBA]
+# POC rule: one person validates on behalf of each role. Every action is recorded as person + role.
+review_on_behalf_of:
+  person: Rajesh Verma
+# Manual mode: SIA builds the prompt, you run it in any assistant and paste the answer back.
+llm_profiles:
+  - id: manual
+    mode: manual
+default_profile: manual
+# Pack item ids (decision SIA-OI-04): NT-nnnn for non-tech, T-nnnn for tech.
+pack_ids: { nontech: "NT-", tech: "T-", width: 4 }
+# Browser standard for the POC (decision SIA-OI-05): Chrome or Edge.
+browsers: [Chrome, Edge]
