@@ -137,9 +137,15 @@ function vStub(id) {
   const s = STEPS.find(x => x.id === id);
   return `<div class="card"><h2>${s.n}. ${s.title}</h2><p>${s.who} → ${s.out}.</p><p class="muted">This screen is built in the next stage of the first slice.</p><p><a href="#/">← Back</a></p></div>`;
 }
+/* Screens register themselves in SIA.views (js/vision.js, ...). A screen gets its container, the route argument and the shared context. */
+S.views = S.views || {};
+const ctx = { state, fs: window.SIA_FS, esc, badge, refresh: () => refresh(), render: () => render() };
+S.ctx = ctx;
 function render() {
   const [r, a] = location.hash.replace(/^#\/?/, '').split('/');
-  $('#view').innerHTML = r === 'run' ? vRun(a) : STEPS.some(s => s.id === r) ? vStub(r) : vHome();
+  const v = $('#view');
+  if (S.views[r]) { v.innerHTML = ''; S.views[r](v, a, ctx); return; }
+  v.innerHTML = r === 'run' ? vRun(a) : STEPS.some(s => s.id === r) ? vStub(r) : vHome();
 }
 
 document.addEventListener('click', e => {

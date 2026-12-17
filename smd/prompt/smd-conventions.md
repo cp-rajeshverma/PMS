@@ -234,6 +234,6 @@ coverage: { total: 6, covered: 6, orphans: 0 }
 
 - Chunk status: `Draft | In-review | Validated | Rework | Needs-regeneration`. A **review chunk** is the unit of review defined by the document's prompt template; the document status rolls up from its chunks.
 - `reviewed_by` + `on_behalf_of` record who validated a chunk and for which role (POC rule: one person may validate on behalf of each role).
-- **Pack files** (`sia/packs/<APP>/nontech-pack-r0.N.yaml`, `tech-pack-r0.N.yaml`; the highest revision is current): SMD counts items by `status` (`Proposed | Confirmed | Changed | Rejected`) and never copies statements into `smd-data.json`.
+- **Pack files** (`sia/packs/<APP>/nontech-pack-r0.N.yaml`, `tech-pack-r0.N.yaml`; the highest revision is current): SMD counts items by `status` (`Proposed | Confirmed | Changed | Rejected`) and never copies statements into `smd-data.json`. Only the `nontech-pack` and `tech-pack` files are packs; other files in `packs/<APP>/` (`vision-answers-…`, `vision-context-…`, `expectations-…`) are SIA inputs and are never counted.
 - **Events** (`sia/events.log`): one line per action in the §8 session-line format, with `Agent: SIA-…`; SMD shows them in Activity as `sia-session`.
 - Wording on the dashboard (PR-03): "SIA run", "review chunk", "validated on behalf of", "needs regeneration" – never a tool, model or agent name.

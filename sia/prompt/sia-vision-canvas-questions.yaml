@@ -1,0 +1,137 @@
+# SIA – Vision canvas question set
+# Used by the SIA page to run the vision canvas without an LLM.
+# One question at a time, plain language, with an example and (where useful) a default.
+# Answers are stored in sia/packs/<APP>/vision-answers.yaml and fed to sia-vision-prompt.md.
+# "maps_to" = section of SIA/templates/vision-objective-template.md.
+
+version: 0.1
+growth_default_pct: 15
+projection_years: 5
+
+steps:
+  - id: S1
+    title: Your idea
+    questions:
+      - id: Q01
+        ask: In one or two sentences, what do you want to build?
+        example: An app where our employees record attendance, apply for leave and get their salary slips.
+        maps_to: "§3"
+        required: true
+      - id: Q02
+        ask: How is this work done today, and what goes wrong?
+        example: HR keeps attendance in Excel; salary errors happen every month-end.
+        maps_to: "§4.2"
+        required: true
+      - id: Q03
+        ask: Why do you want it now?
+        example: We are growing from 300 to 500 employees this year.
+        maps_to: "§4.3"
+
+  - id: S2
+    title: Your business
+    questions:
+      - id: Q04
+        ask: What kind of business or area is this for?
+        example: Human resources and payroll for an IT services company.
+        maps_to: "§4.1"
+        required: true
+      - id: Q05
+        ask: Which countries or regions will it serve?
+        example: India – Noida and Pune offices.
+        maps_to: "§4.1"
+      - id: Q06
+        ask: Are there laws or rules it must follow? Describe them in your own words.
+        example: Indian labour law for leave; salary tax deductions; employee data must stay private.
+        maps_to: "§4.1"
+      - id: Q07
+        ask: Do you sell or offer products or services through this application?
+        example: "No – it is for internal use only."
+        maps_to: "§6"
+        allow_not_applicable: true
+      - id: Q08
+        ask: Who are your customers or market, and who else offers something similar?
+        example: "Not applicable – internal tool."
+        maps_to: "§7"
+        allow_not_applicable: true
+
+  - id: S3
+    title: What you want to achieve
+    questions:
+      - id: Q09
+        ask: What should be better once this is live? Give up to five goals, with a number if you can.
+        example: Salary processed in 1 day instead of 4; zero manual leave registers.
+        maps_to: "§5"
+        required: true
+        repeatable: true
+
+  - id: S4
+    title: Who will use it
+    questions:
+      - id: Q10
+        ask: Who will use the application? List each kind of user and what they mainly do.
+        example: Employee – marks attendance, applies leave; Manager – approves leave; HR admin – runs payroll.
+        maps_to: "§8.1"
+        required: true
+        repeatable: true
+      - id: Q11
+        ask: For each user, how comfortable are they with technology, and which device will they use?
+        example: Employees – medium, mostly mobile; HR admin – high, laptop.
+        maps_to: "§8.1"
+
+  - id: S5
+    title: What it must do
+    questions:
+      - id: Q12
+        ask: List the main things the application must do. Mark the ones you cannot live without.
+        example: Apply leave (must); approve leave from phone (must); leave balance report (nice to have).
+        maps_to: "§9"
+        required: true
+        repeatable: true
+
+  - id: S6
+    title: How big
+    note: Give numbers for the first year. Rough figures are fine. Growth is 15% a year unless you say otherwise.
+    questions:
+      - id: Q13
+        ask: How many people will use it in the first year, by kind of user?
+        example: 300 employees, 30 managers, 3 HR admins.
+        maps_to: "§10.1 VOL-01"
+        required: true
+        numeric: true
+      - id: Q14
+        ask: At the busiest moment, how many people will use it at the same time? When is that?
+        example: About 200, between 9 and 10 am on the last working day of the month.
+        maps_to: "§10.1 VOL-02"
+        numeric: true
+      - id: Q15
+        ask: How many customers does the business serve, and how many products or services do you offer?
+        example: "Not applicable."
+        maps_to: "§10.1 VOL-03, VOL-04"
+        allow_not_applicable: true
+        numeric: true
+      - id: Q16
+        ask: Roughly how many actions happen per day, week and month (normal and busiest)? For example leave requests, attendance entries, payslips.
+        example: 300 attendance entries a day; 60 leave requests a week; 300 payslips a month, all on the last day.
+        maps_to: "§10.1 VOL-05 to VOL-07"
+        numeric: true
+      - id: Q17
+        ask: Do you expect growth different from 15% a year, or any big jump (acquisition, new office)?
+        default: 15% per year, no jumps
+        maps_to: "§10.2, §10.3"
+
+  - id: S7
+    title: Limits and givens
+    questions:
+      - id: Q18
+        ask: Any budget, deadline or organisational limits?
+        example: Pilot by March; no new hardware.
+        maps_to: "§12.1"
+      - id: Q19
+        ask: Any technology you must or must not use? Skip this if you don't know.
+        example: Must run on Azure; must use our company login.
+        maps_to: "§12.2 (tech pack)"
+        tech: true
+      - id: Q20
+        ask: What is clearly not part of this first version?
+        example: Performance appraisal; travel claims.
+        maps_to: "§13"

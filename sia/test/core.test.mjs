@@ -105,4 +105,85 @@ t('front-matter matches the SMD conventions, with origin and run', () => {
   assert.equal(back.smd.origin, 'sia'); assert.equal(back.smd.version, 1);
 });
 
+const DOC = `# PMS – Vision & Objective
+
+## 1. Document control
+
+### 1.1 Version / revision history
+
+| Version | Revision | Date | Author | Change remark |
+| --- | --- | --- | --- | --- |
+| 1.0 | 0.1 | 17-Dec-2026 | Rajesh Verma | Draft from vision canvas |
+
+## 8. Users of the application (personas)
+
+### 8.1 Persona catalogue
+
+| Id | Persona | Who they are | Main goals | Pain points today | Comfort | How often | Device(s) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| PER-01 | Employee | Staff | Apply leave | Paper forms | medium | daily | Mobile |
+| PER-02 | | | | | | | |
+
+### 8.2 Persona × key feature map
+
+| Feature id | Feature | PER-01 |
+| --- | --- | --- |
+
+## 9. Key features
+
+| Id | Feature | Plain words | Persona | Objective | Priority | Phase |
+| --- | --- | --- | --- | --- | --- | --- |
+| FEAT-01 | Apply for leave | Ask for time off | PER-01 | OBJ-01 | Must | POC |
+
+## 10. Volumes and growth
+
+### 10.1 Baseline volumes (Year 1)
+
+| Id | Volume type | Persona | Year 1 – normal | Year 1 – peak | Peak period | Source |
+| --- | --- | --- | --- | --- | --- | --- |
+| VOL-01 | Registered users | Employee | 300 | 300 | | user |
+| VOL-02 | Concurrent users | Employee | 40 | 200 | month-end | user |
+
+### 10.2 Five-year projection
+
+| Id | Volume type | Year 1 |
+| --- | --- | --- |
+| VOL-01 | Registered users | 300 |
+
+## 12. Constraints and givens
+
+### 12.2 Technical givens
+
+| Id | Statement | Area | HLD |
+| --- | --- | --- | --- |
+| TG-01 | Must run on Azure | cloud | |
+`;
+t('markdown tables and sections', () => {
+  const s = C.mdSections(DOC);
+  assert.ok(s['8'] && s['8.1'] && s['10.1'] && s['12.2']);
+  assert.match(s['8'].text, /8\.2 Persona/); assert.doesNotMatch(s['8.1'].text, /## 9\./);
+  assert.deepEqual(C.missingSections(DOC), [2, 3, 4, 5, 6, 7, 11, 13, 14, 15, 16]);
+  assert.equal(C.mdTables(s['9'].text)[0].rows.length, 1);
+});
+t('vision context is read from §8.1, §9, §10.1 and §12.2; empty template rows are dropped', () => {
+  const c = C.visionContext(DOC);
+  assert.deepEqual(c.personas.map(p => p.id), ['PER-01']); assert.equal(c.personas[0].devices, 'Mobile');
+  assert.equal(c.features[0].name, 'Apply for leave'); assert.equal(c.volumes.length, 2); assert.equal(c.tech_givens[0].statement, 'Must run on Azure');
+});
+t('volume tables are computed, empty cells stay empty', () => {
+  const md = C.volumeTables([{ id: 'VOL-01', type: 'Registered users', who: 'Employee', normal: 300, peak: 300, period: '', source: 'user' }, { id: 'VOL-03', type: 'Customer base', who: '', normal: '', peak: '', period: '', source: 'user' }], 15, 5);
+  assert.match(md, /\| VOL-01 \| Registered users \| 300 \| 345 \| 397 \| 456 \| 525 \| 525 \|/);
+  assert.match(md, /\| VOL-03 \| Customer base \|(\s*\|){6}\s*$/m);
+  assert.match(md, /Growth rate used: 15% per year/);
+});
+t('volume check finds numbers that were changed or dropped', () => {
+  const rows = [{ id: 'VOL-01', normal: 300, peak: 300 }, { id: 'VOL-02', normal: 40, peak: 200 }, { id: 'VOL-03', normal: 5, peak: '' }];
+  assert.deepEqual(C.checkVolumes(DOC, rows), ['VOL-03']);
+  assert.deepEqual(C.checkVolumes(DOC, [{ id: 'VOL-02', normal: 41, peak: 200 }]), ['VOL-02']);
+});
+t('front-matter is stripped when the answer carries its own', () => {
+  assert.equal(C.stripFrontMatter('---\nsmd:\n  code: X\n---\n# Title\n'), '# Title\n');
+  assert.equal(C.stripFrontMatter('# Title'), '# Title');
+});
+
 console.log(`\n${n} tests passed`);

@@ -219,7 +219,77 @@ function frontMatter(m) {
   return '---\n' + y + '---\n';
 }
 
-const api = { toYaml, parseYaml, fill, extractPrompt, extractFence, parseAnswer, projection, nextId, nextRevision, latestRevisionFile, eventLine, frontMatter, today };
+/* ---------- markdown helpers (Vision document) ---------- */
+function mdTables(text) {
+  const out = []; let cur = null;
+  const cells = l => l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+  for (const l of String(text).replace(/\r/g, '').split('\n')) {
+    if (/^\s*\|/.test(l)) {
+      const c = cells(l);
+      if (!cur) cur = { header: c, rows: [], sep: false };
+      else if (!cur.sep && c.every(x => /^:?-{3,}:?$/.test(x))) cur.sep = true;
+      else cur.rows.push(c);
+    } else if (cur) { out.push(cur); cur = null; }
+  }
+  if (cur) out.push(cur);
+  return out.filter(t => t.sep);
+}
+/* Sections keyed by number: "8" (## 8.) and "8.1" (### 8.1). Text of a ## section includes its subsections. */
+function mdSections(doc) {
+  const lines = String(doc).replace(/\r/g, '').split('\n'), heads = [];
+  lines.forEach((l, i) => { const m = /^(#{2,3})\s+(\d+(?:\.\d+)?)\.?\s/.exec(l); if (m) heads.push({ lvl: m[1].length, num: m[2], i }); });
+  const out = {};
+  heads.forEach((h, k) => {
+    let end = lines.length;
+    for (let j = k + 1; j < heads.length; j++) if (heads[j].lvl <= h.lvl) { end = heads[j].i; break; }
+    out[h.num] = { lvl: h.lvl, text: lines.slice(h.i, end).join('\n') };
+  });
+  return out;
+}
+const missingSections = (doc, count) => { const s = mdSections(doc), m = []; for (let n = 1; n <= (count || 16); n++) if (!s[String(n)]) m.push(n); return m; };
+const stripFrontMatter = t => String(t).replace(/^\s*---\n[\s\S]*?\n---\n/, '');
+/* Rows of the first table in section `num`, with the second column filled in (empty template rows are dropped). */
+function sectionRows(doc, num, keys) {
+  const s = mdSections(doc)[num]; if (!s) return [];
+  const t = mdTables(s.text)[0]; if (!t) return [];
+  return t.rows.filter(r => r[1]).map(r => Object.fromEntries(keys.map((k, i) => [k, r[i] || ''])));
+}
+function visionContext(doc) {
+  return {
+    personas: sectionRows(doc, '8.1', ['id', 'name', 'who', 'goals', 'pain_points', 'comfort', 'frequency', 'devices']),
+    features: sectionRows(doc, '9', ['id', 'name', 'description', 'personas', 'objectives', 'priority', 'phase']),
+    volumes: sectionRows(doc, '10.1', ['id', 'type', 'who', 'normal', 'peak', 'period', 'source']),
+    tech_givens: sectionRows(doc, '12.2', ['id', 'statement', 'area', 'hld_ref'])
+  };
+}
+/* Volume tables for §10.1 and §10.2, computed here and copied unchanged into the draft. Empty cells stay empty. */
+function volumeTables(rows, growthPct, years) {
+  const n = years || 5, num = v => (v === '' || v === null || v === undefined || isNaN(Number(v)) ? null : Number(v));
+  const t1 = ['| Id | Volume type | Persona / product (if applicable) | Year 1 – normal | Year 1 – peak | Peak period / reason | Source (user / assumed) |', '| --- | --- | --- | --- | --- | --- | --- |'];
+  const t2 = ['| Id | Volume type | ' + Array.from({ length: n }, (_, i) => 'Year ' + (i + 1)).join(' | ') + ' | Year ' + n + ' peak |', '| --- | --- | ' + Array.from({ length: n + 1 }, () => '---').join(' | ') + ' |'];
+  for (const r of rows) {
+    t1.push(`| ${r.id} | ${r.type || ''} | ${r.who || ''} | ${r.normal ?? ''} | ${r.peak ?? ''} | ${r.period || ''} | ${r.source || 'user'} |`);
+    const a = num(r.normal), p = num(r.peak);
+    const y = a === null ? Array(n).fill('') : projection(a, growthPct, n);
+    const yp = p === null ? '' : projection(p, growthPct, n)[n - 1];
+    t2.push(`| ${r.id} | ${r.type || ''} | ${y.join(' | ')} | ${yp} |`);
+  }
+  return `### 10.1 Baseline volumes (Year 1)\n\n${t1.join('\n')}\n\n### 10.2 Five-year projection\n\nGrowth rate used: ${growthPct}% per year.\n\n${t2.join('\n')}`;
+}
+/* Every number the user gave must appear in the draft's §10.1 row for that volume. Returns the ids that do not. */
+function checkVolumes(doc, rows) {
+  const sec = mdSections(doc)['10.1']; if (!sec) return rows.map(r => r.id);
+  const t = mdTables(sec.text)[0]; const bad = [];
+  for (const r of rows) {
+    const want = [r.normal, r.peak].filter(v => v !== '' && v !== null && v !== undefined).map(String);
+    if (!want.length) continue;
+    const row = t && t.rows.find(x => x[0] === r.id);
+    if (!row || !want.every((v, i) => row.slice(3, 5).map(String).includes(v))) bad.push(r.id);
+  }
+  return bad;
+}
+
+const api = { mdTables, mdSections, missingSections, stripFrontMatter, sectionRows, visionContext, volumeTables, checkVolumes, toYaml, parseYaml, fill, extractPrompt, extractFence, parseAnswer, projection, nextId, nextRevision, latestRevisionFile, eventLine, frontMatter, today };
 root.SIA = api;
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

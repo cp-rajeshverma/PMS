@@ -2,7 +2,7 @@
 # Read by sia/index.html. SMD never reads this file.
 app: PMS
 prj: PMS
-project_name: Payroll Management System (PMS)
+project_name: Payroll Management System
 author: Rajesh Verma
 growth_default_pct: 15
 projection_years: 5
