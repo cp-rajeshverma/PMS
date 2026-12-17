@@ -45,10 +45,9 @@ async function load(ctx) {
 }
 
 function runPicker(ctx) {
-  const runs = ctx.state.runs.filter(r => r.status === 'Active');
-  if (!runs.length) return `<div class="err">There is no active run yet. <a href="#/">Start one on the home page</a> before saving a draft. You can still answer the questions.</div>`;
-  if (!runs.some(r => r.id === V.runId)) V.runId = runs[runs.length - 1].id;
-  return `<div class="small muted">Saving into run <select data-v="run">${runs.map(r => `<option ${r.id === V.runId ? 'selected' : ''}>${esc(r.id)}</option>`).join('')}</select></div>`;
+  V.runId = ctx.state.runId || '';
+  if (!V.runId) return `<div class="err">There is no active run yet. <a href="#/">Start one in Setup</a> before saving a draft. You can still answer the questions.</div>`;
+  return `<div class="small muted">Saving into <b>${esc(V.runId)}</b> (change the active run in the left panel).</div>`;
 }
 
 /* ---------- canvas ---------- */
@@ -153,20 +152,22 @@ function buildView(ctx) {
 }
 
 function view(el, arg, ctx) {
-  if (!ctx.state.sia || !ctx.state.cfg) { el.innerHTML = `<div class="card"><h2>1. Vision canvas</h2><p class="muted">Connect the sia folder on the <a href="#/">home page</a> first.</p></div>`; return; }
+  if (!ctx.state.sia || !ctx.state.cfg) { el.innerHTML = `<div class="card"><h2>1. Vision canvas</h2><p class="muted">Connect the sia folder in <a href="#/">Setup</a> first.</p></div>`; return; }
+  if (arg === 'canvas' || arg === 'build') V.phase = arg;
+  const setPhase = p => { V.phase = p; S.go('vision/' + p); };
   const draw = () => {
-    el.innerHTML = `<p><a href="#/">← Home</a></p><h1>1. Vision canvas</h1><p class="sub">Answer in your own words. No technical knowledge needed.</p>${V.notice ? `<div class="small muted pad">${esc(V.notice)}</div>` : ''}${runPicker(ctx)}${V.phase === 'canvas' ? canvasView(ctx) : buildView(ctx)}`;
+    el.innerHTML = `<h1>1. Vision canvas</h1><p class="sub">Answer in your own words. No technical knowledge needed.</p>${V.notice ? `<div class="small muted pad">${esc(V.notice)}</div>` : ''}${runPicker(ctx)}${V.phase === 'canvas' ? canvasView(ctx) : buildView(ctx)}`;
   };
   const guard = async fn => { V.error = ''; try { await fn(); } catch (e) { V.error = e.message; } draw(); };
   const go = () => { if (!V.loaded) return load(ctx).then(() => { if (V.fileErr) el.innerHTML = `<div class="card"><div class="err">${esc(V.fileErr)}</div></div>`; else draw(); }); draw(); };
   el.onclick = e => {
     const b = e.target.closest('[data-v]'); if (!b || b.tagName === 'SELECT' || b.tagName === 'TEXTAREA' || b.tagName === 'INPUT') return;
     const a = b.dataset.v, k = +b.dataset.k;
-    if (a === 'goto') { e.preventDefault(); const n = seq().findIndex(x => x.q.id === b.dataset.q); V.i = Math.max(0, n); V.phase = 'canvas'; return draw(); }
-    if (a === 'next') { if (V.i >= seq().length - 1) V.phase = 'build'; else V.i++; return draw(); }
+    if (a === 'goto') { e.preventDefault(); const n = seq().findIndex(x => x.q.id === b.dataset.q); V.i = Math.max(0, n); return setPhase('canvas'); }
+    if (a === 'next') { if (V.i >= seq().length - 1) return setPhase('build'); V.i++; return draw(); }
     if (a === 'back') { V.i = Math.max(0, V.i - 1); return draw(); }
-    if (a === 'review') { V.phase = 'build'; return draw(); }
-    if (a === 'edit') { V.phase = 'canvas'; return draw(); }
+    if (a === 'review') return setPhase('build');
+    if (a === 'edit') return setPhase('canvas');
     if (a === 'na') { V.answers[seq()[V.i].q.id] = 'Not applicable'; V.i = Math.min(V.i + 1, seq().length - 1); return draw(); }
     if (a === 'addrow') { V.vol.push({ id: S.nextId('VOL-', V.vol.map(r => r.id), 2), type: '', who: '', normal: '', peak: '', period: '', source: 'user' }); return draw(); }
     if (a === 'delrow') { V.vol.splice(k, 1); return draw(); }
@@ -187,7 +188,6 @@ function view(el, arg, ctx) {
     else if (a === 'paste') { V.paste = t.value; const r = el.querySelector('[data-v=read]'); if (r) r.disabled = !t.value.trim(); }
     else if (a === 'gap') V.gapQs[+t.dataset.k].answer = t.value;
   };
-  el.onchange = e => { if (e.target.dataset.v === 'run') V.runId = e.target.value; };
   go();
 }
 S.views = S.views || {};

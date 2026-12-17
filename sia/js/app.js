@@ -41,7 +41,7 @@ const MODE = { repo: 'read', sia: 'readwrite' };
 async function allowed(h, k, ask) { try { if ((await h.queryPermission({ mode: MODE[k] })) === 'granted') return true; return ask && (await h.requestPermission({ mode: MODE[k] })) === 'granted'; } catch (e) { return false; } }
 
 /* ---------- state ---------- */
-const state = { repo: null, sia: null, saved: {}, cfg: null, repoInfo: null, runs: [], events: [], err: '', busy: false };
+const state = { repo: null, sia: null, saved: {}, cfg: null, repoInfo: null, runs: [], events: [], err: '', busy: false, runId: '', stages: null };
 const STEPS = [
   { n: 1, id: 'vision', title: 'Vision canvas', who: 'Sponsor, product owner', out: 'Vision & Objective (Stage 0 addendum)', type: 'Vision' },
   { n: 2, id: 'expectations', title: 'Expectations and translator', who: 'Any stakeholder', out: 'Non-tech and tech requirement packs' },
@@ -49,6 +49,37 @@ const STEPS = [
   { n: 4, id: 'factory', title: 'Artifact factory', who: 'Business analyst', out: 'Module BRD, one review chunk at a time', type: 'BRD' },
   { n: 5, id: 'review', title: 'Section review', who: 'Reviewer by role', out: 'Validated review chunks, on behalf of each role' }
 ];
+
+/* Left navigation: steps grouped by SDLC stage. Stage names are read from SMD (smd/smd-data.json) when the repository is connected, so both tools agree. */
+const STAGE_NAMES = { S0: 'Initiation & Governance', S1: 'Discovery & UX', S2: 'Business Requirements', S3: 'Solution Design (HLD)', S4: 'Agile Planning', S5: 'Build', S6: 'Testing', S7: 'Release & Deployment', S8: 'Go-Live & Hypercare' };
+const NAV = [
+  { stage: 'S0', items: [{ id: 'vision', n: 1, title: 'Vision canvas', type: 'Vision', subs: [['canvas', 'Questions'], ['build', 'Review and build']] }] },
+  { stage: 'S1', items: [{ id: 'expectations', n: 2, title: 'Expectations', subs: [['list', 'Expectations'], ['playback', 'Playback'], ['packs', 'Requirement packs']] }, { id: 'journeys', n: 3, title: 'Journeys' }] },
+  { stage: 'S2', items: [{ id: 'factory', n: 4, title: 'Artifact factory', type: 'BRD' }] }
+];
+const REVIEW = { id: 'review', n: 5, title: 'Section review' };
+const stageName = s => (state.stages && state.stages[s]) || STAGE_NAMES[s] || s;
+const activeRun = () => state.runs.find(r => r.id === state.runId) || null;
+const pendingCount = () => { const r = activeRun(); return r ? (r.documents || []).flatMap(d => d.chunks || []).filter(c => ['Draft', 'In-review', 'Rework'].includes(c.status)).length : 0; };
+S.go = path => { const h = '#/' + path; if (location.hash === h) render(); else location.hash = h; };
+function routeInfo() { const [r, a] = location.hash.replace(/^#\/?/, '').split('/'); return { r: r || '', a: a || '' }; }
+function renderNav() {
+  const { r, a } = routeInfo(), run = activeRun(), act = state.runs.filter(x => x.status === 'Active');
+  const has = t => t && run && (run.documents || []).some(d => d.type === t);
+  const item = it => {
+    const on = r === it.id, subs = on && it.subs ? `<div class="sub2">${it.subs.map(([k, l]) => `<a href="#/${it.id}/${k}" class="${(a || it.subs[0][0]) === k ? 'on' : ''}">${esc(l)}</a>`).join('')}</div>` : '';
+    return `<a class="nv ${on ? 'on' : ''}" href="#/${it.id}/${it.subs ? it.subs[0][0] : ''}"><span class="n">${it.n}</span>${esc(it.title)}${has(it.type) ? '<span class="dot ok">draft</span>' : ''}${it.id === 'review' && pendingCount() ? `<span class="dot warn">${pendingCount()}</span>` : ''}</a>${subs}`;
+  };
+  const shown = new Set(NAV.map(g => g.stage));
+  $('#nav').innerHTML = `<a class="nv ${r === '' || r === 'run' ? 'on' : ''}" href="#/"><span class="n">⌂</span>Setup</a>
+    <div class="runbox"><label class="small muted">Active run<select id="runsel" ${act.length ? '' : 'disabled'}>${act.length ? act.map(x => `<option ${x.id === state.runId ? 'selected' : ''}>${esc(x.id)}</option>`).join('') : '<option>No active run</option>'}</select></label></div>
+    ${NAV.map(g => `<div class="grp">${esc(g.stage)} · ${esc(stageName(g.stage))}</div>${g.items.map(item).join('')}`).join('')}
+    <div class="grp">All stages</div>${item(REVIEW)}
+    <details class="later"><summary>Later stages</summary>${Object.keys(STAGE_NAMES).filter(s => !shown.has(s)).map(s => `<div>${esc(s)} · ${esc(stageName(s))}</div>`).join('')}</details>`;
+  const crumb = $('#crumb'), g = NAV.find(x => x.items.some(i => i.id === r)), it = g && g.items.find(i => i.id === r);
+  crumb.textContent = it ? `${g.stage} · ${stageName(g.stage)} › ${it.n}. ${it.title}` : r === 'review' ? 'All stages › 5. Section review' : '';
+}
+document.addEventListener('change', e => { if (e.target.id === 'runsel') { state.runId = e.target.value; try { sessionStorage.setItem('sia-run', state.runId); } catch (x) { /* optional */ } render(); } });
 
 async function connect(k) {
   try {
@@ -75,6 +106,11 @@ async function refresh() {
         catch (e) { state.runs.push({ id: d.name, status: 'Unreadable', documents: [], error: e.message }); }
       }
       state.events = (await readText(state.sia, 'events.log').catch(() => '')).split('\n').filter(Boolean);
+      const act = state.runs.filter(x => x.status === 'Active');
+      if (!act.some(x => x.id === state.runId)) { let p = ''; try { p = sessionStorage.getItem('sia-run') || ''; } catch (x) { /* optional */ } state.runId = act.some(x => x.id === p) ? p : (act.length ? act[act.length - 1].id : ''); }
+    }
+    if (state.repo) {
+      try { const d = JSON.parse(await readText(state.repo, 'smd/smd-data.json')), st = (d.pipelines && d.pipelines[0] && d.pipelines[0].stages) || []; if (st.length) state.stages = Object.fromEntries(st.map(x => [x.id, x.name])); } catch (x) { /* SMD data is optional */ }
     }
   } catch (e) { state.err = e.message; }
   render();
@@ -116,15 +152,11 @@ function runsCard() {
       : `<p class="muted">${ready ? 'No run yet. A run is one sandbox workspace; start one to begin.' : 'Connect the sia folder to see runs.'}</p>`}
     <div class="pad"><button class="primary" data-a="new-run" ${ready && !state.busy ? '' : 'disabled'}>Start a new run</button></div></div>`;
 }
-function stepsCard() {
-  const has = t => t && state.runs.some(r => (r.documents || []).some(d => d.type === t));
-  return `<div class="card"><h2>3. The five steps <span class="muted small">first slice: LMS shadow run, manual mode</span></h2><ol class="steps">${STEPS.map(s => `<li><a href="#/${s.id}"><b>${s.n}. ${s.title}</b></a> ${has(s.type) ? '<span class="badge b-warn">In progress</span>' : '<span class="badge b-none">Not started</span>'}<div class="small muted">${s.who} → ${s.out}</div></li>`).join('')}</ol></div>`;
-}
 function eventsCard() {
   const e = state.events.slice(-8).reverse();
   return `<div class="card"><h2>Recent SIA events</h2>${e.length ? e.map(l => `<div class="ev small">${esc(l)}</div>`).join('') : '<p class="muted">Nothing yet. Each action SIA takes is written to <code>events.log</code>.</p>'}</div>`;
 }
-function vHome() { return connectCard() + runsCard() + stepsCard() + eventsCard(); }
+function vHome() { return `<h1>SDLC in Action</h1><p class="sub">Describe what you want in everyday words. SIA turns it into requirements and drafts each document section by section, for the right person to check. Drafts stay in a sandbox until they are promoted. Pick a step in the left panel.</p>` + connectCard() + runsCard() + eventsCard(); }
 function vRun(id) {
   const r = state.runs.find(x => x.id === id);
   if (!r) return `<div class="card"><p class="muted">Run ${esc(id)} not found. <a href="#/">Back</a></p></div>`;
@@ -143,7 +175,7 @@ const ctx = { state, fs: window.SIA_FS, esc, badge, refresh: () => refresh(), re
 S.ctx = ctx;
 function render() {
   const [r, a] = location.hash.replace(/^#\/?/, '').split('/');
-  const v = $('#view');
+  const v = $('#view'); renderNav();
   if (S.views[r]) { v.innerHTML = ''; S.views[r](v, a, ctx); return; }
   v.innerHTML = r === 'run' ? vRun(a) : STEPS.some(s => s.id === r) ? vStub(r) : vHome();
 }

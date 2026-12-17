@@ -11,7 +11,17 @@
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .bar{display:flex;gap:10px;align-items:center;padding:10px 24px;background:var(--panel);border-bottom:1px solid var(--line);font-size:14px}
 .bar .cur{font-weight:700;color:var(--accent)}.bar .sep{color:var(--muted)}.bar .brand{margin-left:auto;color:var(--muted);font-size:12px}
-main{max-width:980px;margin:0 auto;padding:20px 24px 48px}
+.shell{display:grid;grid-template-columns:264px minmax(0,1fr);align-items:start;min-height:calc(100vh - 45px)}
+.side{position:sticky;top:0;align-self:start;height:calc(100vh - 45px);overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:14px 10px 24px;font-size:13px}
+.side .runbox{padding:0 6px 10px;border-bottom:1px solid var(--line);margin-bottom:8px}.side .runbox select{width:100%;margin-top:2px}
+.side .grp{margin:14px 6px 4px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.side a.nv{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;color:var(--ink);text-decoration:none}.side a.nv:hover{background:var(--accent-soft)}
+.side a.nv.on{background:var(--accent-soft);color:var(--accent);font-weight:600}.side a.nv .n{display:inline-block;min-width:18px;color:var(--muted);font-weight:400}
+.side a.nv .dot{margin-left:auto;font-size:11px;padding:0 6px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}.side a.nv .dot.ok{color:var(--ok);border-color:var(--ok)}.side a.nv .dot.warn{color:var(--warn);border-color:var(--warn)}
+.side .sub2{margin:0 0 4px 26px;border-left:1px solid var(--line)}.side .sub2 a{display:block;padding:3px 10px;color:var(--muted);text-decoration:none;border-radius:6px}.side .sub2 a:hover{color:var(--ink)}.side .sub2 a.on{color:var(--accent);font-weight:600}
+.side .later{margin:6px 6px 0;color:var(--muted)}.side .later summary{cursor:pointer;font-size:12px}.side .later div{padding:2px 4px;font-size:12px;opacity:.7}
+main{min-width:0;padding:20px 28px 48px;max-width:1040px}.crumb{font-size:12px;color:var(--muted);margin:0 0 6px}
+@media (max-width:820px){.shell{grid-template-columns:1fr}.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}}
 h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:0 0 4px}
 .sub{color:var(--muted);margin:0 0 16px}.muted{color:var(--muted)}.small{font-size:12px}.pad{padding-top:10px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 14px}
@@ -38,11 +48,13 @@ textarea{width:100%;resize:vertical}.vol input{width:100%;min-width:60px}.vol td
   <span class="brand">SDLC in Action · PMS</span>
 </div>
 <div id="unsupported" class="banner" hidden role="alert">This page needs Chrome or Edge on a computer: it uses the browser's folder access, which other browsers do not offer. Please open it in Chrome or Edge.</div>
-<main>
-  <h1>SDLC in Action</h1>
-  <p class="sub">Describe what you want in everyday words. SIA turns it into requirements and drafts each document section by section, for the right person to check. Drafts stay in a sandbox until they are promoted.</p>
-  <div id="view"></div>
-</main>
+<div class="shell">
+  <nav id="nav" class="side" aria-label="SIA steps"></nav>
+  <main>
+    <div id="crumb" class="crumb"></div>
+    <div id="view"></div>
+  </main>
+</div>
 <script src="js/core.js"></script>
 <script src="js/app.js"></script>
 <script src="js/vision.js"></script>

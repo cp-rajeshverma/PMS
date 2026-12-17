@@ -141,15 +141,18 @@ function playCard(tr) {
     <div class="pad"><textarea data-x="fix" data-e="${esc(tr.exp)}" rows="2" placeholder="Not quite? Say what to correct." aria-label="Correction">${esc(X.fix[tr.exp] || '')}</textarea><div class="pad"><button data-x="correct" data-e="${esc(tr.exp)}">Correct and ask again</button></div></div></div>`;
 }
 function view(el, arg, ctx) {
-  if (!ctx.state.sia || !ctx.state.cfg) { el.innerHTML = `<div class="card"><h2>2. Expectations and translator</h2><p class="muted">Connect the sia folder on the <a href="#/">home page</a> first.</p></div>`; return; }
+  if (!ctx.state.sia || !ctx.state.cfg) { el.innerHTML = `<div class="card"><h2>2. Expectations and translator</h2><p class="muted">Connect the sia folder in <a href="#/">Setup</a> first.</p></div>`; return; }
+  const sec = ['list', 'playback', 'packs'].includes(arg) ? arg : 'list';
   const draw = () => {
     const roles = ctx.state.cfg.roles || ['Product owner'];
     const trs = Object.values(X.tr).filter(t => (X.exps.find(e => e.exp === t.exp) || {}).status === 'Translated');
-    el.innerHTML = `<p><a href="#/">← Home</a></p><h1>2. Expectations and translator</h1><p class="sub">Say what you expect in your own words. You get a playback to confirm before anything becomes a requirement.</p>
+    el.innerHTML = `<h1>2. Expectations and translator</h1><p class="sub">Say what you expect in your own words. You get a playback to confirm before anything becomes a requirement.</p>
       ${X.context ? `<div class="small muted pad">Using the Vision context ${esc(X.ctxFile)}: ${X.context.personas ? X.context.personas.length : 0} persona(s), ${X.context.features ? X.context.features.length : 0} feature(s).</div>` : '<div class="err">No Vision context yet. Finish <a href="#/vision">screen 1</a> and save a draft first, or carry on; personas and features will then show as unknown.</div>'}
       ${X.notice ? `<div class="small muted pad" role="status">${esc(X.notice)}</div>` : ''}${X.error ? `<div class="err" role="alert">${esc(X.error)}</div>` : ''}
-      <div class="small muted pad">Confirming as <input data-x="who" value="${esc(X.who)}" style="width:12em"> for the role <select data-x="role">${roles.map(r => `<option ${r === X.role ? 'selected' : ''}>${esc(r)}</option>`).join('')}</select></div>
-      ${listCard()}${promptCard()}${X.loose.length ? `<div class="card"><h3>Other questions</h3>${X.loose.map(q => `<div class="small">${esc(q.question)} <span class="muted">(suggested: ${esc(q.recommended)})</span></div>`).join('')}</div>` : ''}${trs.map(playCard).join('')}${packCard()}`;
+      ${sec === 'packs' ? '' : `<div class="small muted pad">Confirming as <input data-x="who" value="${esc(X.who)}" style="width:12em"> for the role <select data-x="role">${roles.map(r => `<option ${r === X.role ? 'selected' : ''}>${esc(r)}</option>`).join('')}</select></div>`}
+      ${sec === 'list' ? listCard() + promptCard() + (X.loose.length ? `<div class="card"><h3>Other questions</h3>${X.loose.map(q => `<div class="small">${esc(q.question)} <span class="muted">(suggested: ${esc(q.recommended)})</span></div>`).join('')}</div>` : '') : ''}
+      ${sec === 'playback' ? (trs.length ? trs.map(playCard).join('') : '<div class="card"><p class="muted">Nothing to confirm yet. Add an expectation, build the prompt and paste the answer back in <a href="#/expectations/list">Expectations</a>.</p></div>') : ''}
+      ${sec === 'packs' ? packCard() : ''}`;
   };
   const guard = async fn => { X.error = ''; try { await fn(); } catch (e) { X.error = e.message; } draw(); };
   el.onclick = e => {
@@ -160,12 +163,12 @@ function view(el, arg, ctx) {
     if (a === 'save') return guard(async () => { X.notice = 'Saved as ' + await saveExps(ctx) + '.'; await ctx.refresh(); });
     if (a === 'build') return guard(async () => { buildPrompt(ctx); });
     if (a === 'copy') { const t = document.getElementById('pr'); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(X.prompt) : Promise.reject()).catch(() => document.execCommand('copy')).finally(() => { const m = document.getElementById('cpmsg'); if (m) m.textContent = 'Copied.'; }); return; }
-    if (a === 'read') { readAnswer(); return draw(); }
+    if (a === 'read') { readAnswer(); return X.error ? draw() : S.go('expectations/playback'); }
     if (a === 'confirm') return guard(() => confirm(ctx, id));
     if (a === 'accept') return guard(() => change(ctx, id, k, true));
     if (a === 'dismiss') return guard(() => change(ctx, id, k, false));
-    if (a === 'correct') { const t = (X.fix[id] || '').trim(); if (!t) { X.error = 'Write the correction first.'; return draw(); } reask(id, ['Correction: ' + t]); delete X.fix[id]; return draw(); }
-    if (a === 'answers') { const tr = X.tr[id], add = tr.questions.map((q, i) => { const v = (X.answers[id + i] == null ? q.recommended : X.answers[id + i]).trim(); return v ? `Q: ${q.question} A: ${v}` : ''; }).filter(Boolean); reask(id, add); return draw(); }
+    if (a === 'correct') { const t = (X.fix[id] || '').trim(); if (!t) { X.error = 'Write the correction first.'; return draw(); } reask(id, ['Correction: ' + t]); delete X.fix[id]; return S.go('expectations/list'); }
+    if (a === 'answers') { const tr = X.tr[id], add = tr.questions.map((q, i) => { const v = (X.answers[id + i] == null ? q.recommended : X.answers[id + i]).trim(); return v ? `Q: ${q.question} A: ${v}` : ''; }).filter(Boolean); reask(id, add); return S.go('expectations/list'); }
   };
   el.oninput = e => {
     const t = e.target, a = t.dataset.x; if (!a) return;
