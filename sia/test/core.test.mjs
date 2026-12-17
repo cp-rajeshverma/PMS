@@ -387,5 +387,24 @@ t('anchor extract and shadow counts use headings and ids only', () => {
   const n = C.docCounts('## 1. A\n### 1.1 B\n## 7. C\nFR-LMS-001 FR-LMS-002 FR-LMS-001 BR-LMS-001 SCR-LMS-02 SCR-LMS-02', 'LMS');
   assert.deepEqual(n, { sections: 2, subsections: 1, ids: { FR: 2, BR: 1, SCR: 1 }, screens: ['SCR-LMS-02'] });
 });
+t('review: validate per role, send back needs a comment, blocked states', () => {
+  const run = { documents: [{ code: 'D', path: 'sia/runs/RUN-001/docs/02-brd/D-r0.1.md', chunks: [
+    { id: 'A', reviewers: ['PO', 'BA'], status: 'Draft', rev: 1 }, { id: 'B', reviewers: ['BA'], status: 'Draft', rev: 1, coverage: 'Fail' },
+    { id: 'C', reviewers: ['BA'], status: 'Needs-regeneration', rev: 1, stale_reason: 'NT-1 changed' }, { id: 'N', reviewers: ['BA'], status: 'Not started', rev: null } ] }] };
+  const a = { doc: 'D', by: 'Rajesh Verma', date: '2026-12-18' };
+  const r1 = C.applyReview(run, { ...a, chunk: 'A', role: 'PO', decision: 'validate' }); assert.equal(r1.status, 'In-review'); assert.deepEqual(r1.left, ['BA']); assert.equal(r1.stage, 2);
+  assert.ok(C.applyReview(r1.run, { ...a, chunk: 'A', role: 'PO', decision: 'validate' }).error);
+  const r2 = C.applyReview(r1.run, { ...a, chunk: 'A', role: 'BA', decision: 'validate' }); assert.equal(r2.status, 'Validated'); assert.equal(r2.run.documents[0].chunks[0].on_behalf_of, 'PO, BA');
+  assert.ok(C.applyReview(r2.run, { ...a, chunk: 'A', role: 'BA', decision: 'validate' }).error);
+  assert.match(C.applyReview(run, { ...a, chunk: 'B', role: 'BA', decision: 'validate' }).error, /Coverage/);
+  assert.match(C.applyReview(run, { ...a, chunk: 'C', role: 'BA', decision: 'validate' }).error, /regeneration/);
+  assert.ok(C.applyReview(run, { ...a, chunk: 'N', role: 'BA', decision: 'validate' }).error);
+  assert.ok(C.applyReview(run, { ...a, chunk: 'A', role: 'Sponsor', decision: 'validate' }).error);
+  assert.ok(C.applyReview(run, { ...a, by: ' ', chunk: 'A', role: 'PO', decision: 'validate' }).error);
+  assert.ok(C.applyReview(run, { ...a, chunk: 'A', role: 'PO', decision: 'send-back' }).error);
+  const sb = C.applyReview(r1.run, { ...a, chunk: 'A', role: 'BA', decision: 'send-back', comment: 'Fix §3' }); assert.equal(sb.status, 'Rework'); assert.equal(sb.run.documents[0].chunks[0].reviews.length, 1);
+  assert.ok(C.applyReview(sb.run, { ...a, chunk: 'A', role: 'PO', decision: 'validate' }).error);
+  assert.equal(run.documents[0].chunks[0].status, 'Draft');
+});
 
 console.log(`\n${n} tests passed`);

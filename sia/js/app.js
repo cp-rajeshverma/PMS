@@ -133,7 +133,7 @@ async function newRun() {
 }
 
 /* ---------- views ---------- */
-const chunkStatus = { Draft: ['warn', '✎', 'Draft'], 'In-review': ['info', '◔', 'In review'], Validated: ['ok', '✓', 'Validated'], Rework: ['bad', '↺', 'Rework'], 'Needs-regeneration': ['bad', '⟳', 'Needs regeneration'] };
+const chunkStatus = { Draft: ['warn', '✎', 'Draft'], 'In-review': ['info', '◔', 'In review'], Validated: ['ok', '✓', 'Validated'], Rework: ['bad', '↺', 'Rework'], 'Not started': ['none', '○', 'Not started'], 'Needs-regeneration': ['bad', '⟳', 'Needs regeneration'] };
 const badge = s => { const [c, i, l] = chunkStatus[s] || ['none', '•', s || '—']; return `<span class="badge b-${c}"><span aria-hidden="true">${i}</span> ${esc(l)}</span>`; };
 const counts = r => { const c = (r.documents || []).flatMap(d => d.chunks || []); return `${c.filter(x => x.status === 'Validated').length}/${c.length}`; };
 

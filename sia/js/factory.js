@@ -198,7 +198,7 @@ function view(el, arg, ctx) {
   el.onchange = e => { const t = e.target, a = t.dataset.f;
     if (a === 'module') { F.mod = t.value; F.clar = []; F.prompt = ''; F.res = null; F.saved = null; shadow.text = ''; reload(); }
     else if (a === 'shadow') F.shadow = t.checked; else if (a === 'over') { F.over[sec] = t.checked; draw(); } };
-  if (!F.loaded || ['inputs', 'coverage', 'shadow'].includes(sec) || F.runId !== ctx.state.runId) reload(); else draw();
+  if (!F.loaded || ['inputs', 'coverage', 'shadow'].includes(sec) || F.runId !== ctx.state.runId || !(F.chunk === sec && (F.prompt || F.res))) reload(); else draw();
 }
 S.views = S.views || {};
 S.views.factory = view;

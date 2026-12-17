@@ -587,7 +587,43 @@ function docCounts(md, mod) {
   return { sections: Object.keys(mdSections(t)).filter(k => !k.includes('.')).length, subsections: Object.keys(mdSections(t)).filter(k => k.includes('.')).length, ids, screens: scr };
 }
 
-const api = { BRD_CHUNKS, checkChunk, splitChunks, mergeChunks, chunkOpen, readChunk, coverageReport, extractTopSections, docCounts, nonTechForModule, nonTechText, existingIndexText, readJourneys, journeyIndexMd, uxSummariesMd, journeyLinks, contextSummary, packIndex, expectationsText, readTranslation, packFile, readPack, confirmItems, acceptChange, markStale, packCounts, mdTables, mdSections, missingSections, stripFrontMatter, sectionRows, visionContext, volumeTables, checkVolumes, toYaml, parseYaml, fill, extractPrompt, extractFence, parseAnswer, projection, nextId, nextRevision, latestRevisionFile, eventLine, frontMatter, today };
+
+/* ---------- Screen 5: section review (validate or send back, on behalf of a role) ---------- */
+function reviewStage(path) { const m = /\/docs\/(\d\d)-/.exec(String(path)); return m ? Number(m[1]) : 'X'; }
+function pendingRoles(chunk) {
+  const done = new Set((chunk.reviews || []).filter(r => r.decision === 'Validated').map(r => r.role));
+  return (chunk.reviewers || []).filter(r => !done.has(r));
+}
+function applyReview(run, a) {
+  const doc = (run.documents || []).find(d => d.code === a.doc); if (!doc) return { error: 'Document not found: ' + a.doc };
+  const c = (doc.chunks || []).find(x => x.id === a.chunk); if (!c) return { error: 'Chunk not found: ' + a.chunk };
+  const by = String(a.by || '').trim(), role = a.role, date = a.date || today();
+  if (!by) return { error: 'Enter your name; every review is recorded as person and role.' };
+  if (!(c.reviewers || []).includes(role)) return { error: 'Role ' + role + ' is not a reviewer of this chunk.' };
+  if (c.status === 'Not started') return { error: 'This chunk has not been drafted yet.' };
+  if (c.status === 'Needs-regeneration') return { error: 'This chunk needs regeneration (' + (c.stale_reason || 'a requirement it used has changed') + '). Draft it again in the factory first.' };
+  if (c.status === 'Rework') return { error: 'This chunk was sent back. Draft a new revision first.' };
+  if (c.status === 'Validated') return { error: 'This chunk is already validated.' };
+  const entry = { role, decision: '', by, date, rev: c.rev, ...(a.comment && String(a.comment).trim() ? { comment: String(a.comment).trim() } : {}) };
+  let nc;
+  if (a.decision === 'send-back') {
+    if (!entry.comment) return { error: 'Say what must change before sending a chunk back.' };
+    entry.decision = 'Sent back';
+    nc = { ...c, status: 'Rework', reviews: [entry] };
+  } else if (a.decision === 'validate') {
+    if (c.coverage === 'Fail') return { error: 'Coverage does not pass for this chunk, so it cannot be validated. Name the missing requirements in a new revision.' };
+    if ((c.reviews || []).some(r => r.role === role && r.decision === 'Validated')) return { error: 'This role has already validated the chunk.' };
+    entry.decision = 'Validated';
+    const reviews = [...(c.reviews || []).filter(r => r.decision === 'Validated'), entry];
+    const left = (c.reviewers || []).filter(r => !reviews.some(x => x.role === r));
+    nc = { ...c, reviews, status: left.length ? 'In-review' : 'Validated' };
+    if (!left.length) { nc.reviewed_by = by; nc.on_behalf_of = (c.reviewers || []).join(', '); }
+  } else return { error: 'Unknown decision.' };
+  const documents = run.documents.map(d => d === doc ? { ...d, chunks: d.chunks.map(x => x === c ? nc : x) } : d);
+  return { run: { ...run, documents }, status: nc.status, entry, stage: reviewStage(doc.path), left: pendingRoles(nc) };
+}
+
+const api = { reviewStage, pendingRoles, applyReview, BRD_CHUNKS, checkChunk, splitChunks, mergeChunks, chunkOpen, readChunk, coverageReport, extractTopSections, docCounts, nonTechForModule, nonTechText, existingIndexText, readJourneys, journeyIndexMd, uxSummariesMd, journeyLinks, contextSummary, packIndex, expectationsText, readTranslation, packFile, readPack, confirmItems, acceptChange, markStale, packCounts, mdTables, mdSections, missingSections, stripFrontMatter, sectionRows, visionContext, volumeTables, checkVolumes, toYaml, parseYaml, fill, extractPrompt, extractFence, parseAnswer, projection, nextId, nextRevision, latestRevisionFile, eventLine, frontMatter, today };
 root.SIA = api;
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
