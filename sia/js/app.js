@@ -55,7 +55,7 @@ const STAGE_NAMES = { S0: 'Initiation & Governance', S1: 'Discovery & UX', S2: '
 const NAV = [
   { stage: 'S0', items: [{ id: 'vision', n: 1, title: 'Vision canvas', type: 'Vision', subs: [['canvas', 'Questions'], ['build', 'Review and build']] }] },
   { stage: 'S1', items: [{ id: 'expectations', n: 2, title: 'Expectations', subs: [['list', 'Expectations'], ['playback', 'Playback'], ['packs', 'Requirement packs']] }, { id: 'journeys', n: 3, title: 'Journeys', type: 'Other', subs: [['inputs', 'Inputs'], ['prompt', 'Prompt and answer'], ['draft', 'Draft and save']] }] },
-  { stage: 'S2', items: [{ id: 'factory', n: 4, title: 'Artifact factory', type: 'BRD' }] }
+  { stage: 'S2', items: [{ id: 'factory', n: 4, title: 'Artifact factory', type: 'BRD', subs: [['inputs', 'Module and inputs'], ['A', 'Chunk A · §1–§6'], ['B', 'Chunk B · §7'], ['C', 'Chunk C · §8–§9'], ['D', 'Chunk D · §10–§17'], ['coverage', 'Coverage'], ['shadow', 'Shadow run']] }] }
 ];
 const REVIEW = { id: 'review', n: 5, title: 'Section review' };
 const stageName = s => (state.stages && state.stages[s]) || STAGE_NAMES[s] || s;

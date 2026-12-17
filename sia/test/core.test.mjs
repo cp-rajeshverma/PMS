@@ -338,4 +338,54 @@ t('journey index and UX summaries are assembled from the structured answer', () 
   assert.deepEqual(C.journeyLinks(r.journeys, r.screens)['SCR-LMS-02'], ['NT-0001', 'NT-0002']);
 });
 
+const CH = `\`\`\`sia-chunk
+chunk: B
+revision: "0.1"
+document: |
+  ## 7. Functional requirements
+
+  | Id | Requirement | Source |
+  | --- | --- | --- |
+  | FR-LMS-001 | A manager can approve a leave request. | NT-0001 |
+  | FR-LMS-002 | A manager can reject a leave request. | NT-0002 |
+
+  ### 7.1 SCR-LMS-01 – Pending requests
+sources:
+  - { id: FR-LMS-001, section: "§7.1", pack: [NT-0001], journey: [UJ-LMS-01], screen: [SCR-LMS-01] }
+  - { id: FR-LMS-002, section: "§7.1", pack: [NT-0002], journey: [UJ-LMS-01], screen: [SCR-LMS-01] }
+open_items:
+  - { id: OI-01, question: Who is told after a decision?, owner: Product owner }
+questions:
+  - { id: Q1, section: "§7", question: Should HR see requests too?, recommended: Yes }
+\`\`\``;
+t('a BRD chunk answer is read with its sections, sources and questions', () => {
+  const def = C.BRD_CHUNKS[1], items = [{ id: 'NT-0001' }, { id: 'NT-0002' }, { id: 'NT-0003' }];
+  const r = C.readChunk(C.parseAnswer(CH, 'sia-chunk').data, { def, mod: 'LMS', items, others: [] });
+  assert.ok(r.ok); assert.equal(r.sources.length, 2); assert.equal(r.blocking, 0); assert.deepEqual(r.sec, { missing: [], extra: [] }); assert.match(r.text, /^## 7\. Functional requirements/); assert.equal(r.questions.length, 1); assert.equal(r.open_items[0].id, 'OI-01');
+  const w = C.readChunk(C.parseAnswer(CH, 'sia-chunk').data, { def: C.BRD_CHUNKS[2], mod: 'LMS', items, others: [] }); assert.equal(w.ok, false);
+  const wrong = C.readChunk({ ...C.parseAnswer(CH, 'sia-chunk').data, chunk: 'C' }, { def, mod: 'LMS', items, others: [] }); assert.equal(wrong.ok, false);
+});
+t('chunk problems are found: missing or extra sections, unknown pack ids, no pack id, repeated ids', () => {
+  const base = { document: '## 6. Status\n\ntext FR-LMS-001 FR-LMS-001', sources: [{ id: 'FR-LMS-001', pack: ['NT-9'] }, { id: 'FR-LMS-001', pack: [] }, { id: 'XX', pack: ['NT-0001'] }] };
+  const r = C.readChunk(base, { def: C.BRD_CHUNKS[1], mod: 'LMS', items: [{ id: 'NT-0001' }], others: ['FR-LMS-001'] });
+  assert.deepEqual(r.sec, { missing: ['7'], extra: ['6'] }); assert.deepEqual(r.issues.unknownPack, ['FR-LMS-001: NT-9']); assert.deepEqual(r.issues.duplicates, ['FR-LMS-001']); assert.ok(r.issues.crossDup.length >= 1); assert.deepEqual(r.issues.noPack, ['FR-LMS-001']); assert.deepEqual(r.issues.badIds, ['XX']); assert.deepEqual(r.issues.notInText, ['XX']); assert.ok(r.blocking > 4);
+});
+t('chunks merge in section order and split back out; a regenerated chunk replaces only itself', () => {
+  const m = C.mergeChunks({ B: { rev: '0.2', text: '## 7. X\n\nb' }, A: { rev: '0.1', text: '## 1. Doc\n\na' } });
+  assert.ok(m.indexOf('sia-chunk A') < m.indexOf('sia-chunk B')); const s = C.splitChunks(m); assert.deepEqual(Object.keys(s), ['A', 'B']); assert.equal(s.B.rev, '0.2'); assert.equal(s.A.text, '## 1. Doc\n\na');
+  const m2 = C.mergeChunks({ ...s, B: { rev: '0.3', text: '## 7. Y' } }); assert.equal(C.splitChunks(m2).A.text, '## 1. Doc\n\na'); assert.equal(C.splitChunks(m2).B.rev, '0.3');
+});
+t('coverage: every confirmed item is named, every entry names a confirmed item', () => {
+  const items = [{ id: 'NT-0001' }, { id: 'NT-0002' }];
+  const r = C.coverageReport(items, { B: { sources: [{ id: 'FR-LMS-001', pack: ['NT-0001'] }, { id: 'BR-LMS-001', pack: ['NT-0099'] }] } });
+  assert.deepEqual(r.uncovered, ['NT-0002']); assert.deepEqual(r.unlinked, ['BR-LMS-001']); assert.equal(r.pass, false);
+  assert.equal(C.coverageReport(items, { B: { sources: [{ id: 'FR-LMS-001', pack: ['NT-0001', 'NT-0002'] }] } }).pass, true); assert.equal(C.coverageReport(items, {}).pass, false);
+});
+t('anchor extract and shadow counts use headings and ids only', () => {
+  const md = '# T\n\n## 2. Introduction\n\n### Glossary\n\ng\n\n## 4. Stakeholders and roles\n\nr\n\n## 5. Other\n\no\n\n## 6. Cross-module business rules\n\nx\n';
+  const e = C.extractTopSections(md, ['4', '6'], /glossary/i); assert.match(e, /## 4\. Stakeholders/); assert.match(e, /## 6\. Cross-module/); assert.ok(!/## 5\./.test(e));
+  const n = C.docCounts('## 1. A\n### 1.1 B\n## 7. C\nFR-LMS-001 FR-LMS-002 FR-LMS-001 BR-LMS-001 SCR-LMS-02 SCR-LMS-02', 'LMS');
+  assert.deepEqual(n, { sections: 2, subsections: 1, ids: { FR: 2, BR: 1, SCR: 1 }, screens: ['SCR-LMS-02'] });
+});
+
 console.log(`\n${n} tests passed`);

@@ -5,6 +5,7 @@ prj: PMS
 project_name: Payroll Management System
 author: Rajesh Verma
 modules: [EIMS, AMS, LMS, SMS, SUP]
+module_numbers: { EIMS: 1, AMS: 2, LMS: 3, SMS: 4, SUP: 5 }   # PMS-BRD-M<n>-<MOD>
 growth_default_pct: 15
 projection_years: 5
 paths:

@@ -267,7 +267,7 @@ function refreshBanner(){ const L = (M && M.refresh_due) || []; if (!L.length ||
 /* ---------- v1.3 SIA lane (read-only; never part of official status) ---------- */
 const SIA = D.sia || { present: false, runs: [], pending_reviews: [], packs: { nontech: {}, tech: {} }, stale_chunks: 0, events: 0 };
 const SRUNS = SIA.runs || [];
-const CHS = { 'Draft':['b-warn','✎'], 'In-review':['b-info','◔'], 'Validated':['b-ok','✓'], 'Rework':['b-bad','↺'], 'Needs-regeneration':['b-bad','⟳'] };
+const CHS = { 'Not started':['b-none','○'], 'Draft':['b-warn','✎'], 'In-review':['b-info','◔'], 'Validated':['b-ok','✓'], 'Rework':['b-bad','↺'], 'Needs-regeneration':['b-bad','⟳'] };
 const CHL = { 'In-review':'In review', 'Needs-regeneration':'Needs regeneration' };
 const chBadge = st => { const [c,i] = CHS[st] || ['b-none','•']; return `<span class="badge ${c}"><span aria-hidden="true">${i}</span>${esc(CHL[st] || st || '—')}</span>`; };
 const runChunks = r => (r.documents || []).flatMap(d => d.chunks || []);

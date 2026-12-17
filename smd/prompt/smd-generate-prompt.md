@@ -364,7 +364,7 @@ Keep this shape stable. It is designed so the future SDLC-Pipe app can import it
            "runs": [ { "id": "RUN-001", "status": "Active|Closed", "started": "", "path": "sia/runs/RUN-001/run.yaml",
                        "coverage": { "total": 0, "covered": 0, "orphans": 0 },
                        "documents": [ { "code": "", "type": "", "path": "", "master_path": "", "revision": "",
-                                        "chunks": [ { "id": "A", "sections": "", "status": "Draft|In-review|Validated|Rework|Needs-regeneration", "rev": 1,
+                                        "chunks": [ { "id": "A", "sections": "", "status": "Not started|Draft|In-review|Validated|Rework|Needs-regeneration", "rev": 1,
                                                       "reviewers": [], "reviewed_by": "", "on_behalf_of": "", "date": "", "stale_reason": "" } ] } ] } ],
            "pending_reviews": [ { "run": "", "document": "", "chunk": "", "role": "" } ],
            "stale_chunks": 0, "events": 0 }

@@ -521,7 +521,73 @@ Requirements covered: ${x.covers.join(', ')}
 }
 function journeyLinks(journeys, screens) { const m = {}; for (const e of [...journeys, ...screens]) m[e.id] = e.covers.slice(); return m; }
 
-const api = { nonTechForModule, nonTechText, existingIndexText, readJourneys, journeyIndexMd, uxSummariesMd, journeyLinks, contextSummary, packIndex, expectationsText, readTranslation, packFile, readPack, confirmItems, acceptChange, markStale, packCounts, mdTables, mdSections, missingSections, stripFrontMatter, sectionRows, visionContext, volumeTables, checkVolumes, toYaml, parseYaml, fill, extractPrompt, extractFence, parseAnswer, projection, nextId, nextRevision, latestRevisionFile, eventLine, frontMatter, today };
+/* ---------- screen 4: module BRD, one review chunk at a time ---------- */
+const BRD_CHUNKS = [
+  { id: 'A', sections: '§1–§6', nums: ['1', '2', '3', '4', '5', '6'], reviewers: ['Product owner', 'Business analyst'] },
+  { id: 'B', sections: '§7', nums: ['7'], reviewers: ['Business analyst', 'Module SME'] },
+  { id: 'C', sections: '§8–§9', nums: ['8', '9'], reviewers: ['Business analyst', 'Module SME'] },
+  { id: 'D', sections: '§10–§17', nums: ['10', '11', '12', '13', '14', '15', '16', '17'], reviewers: ['Business analyst', 'Product owner'] }
+];
+const sectionNums = doc => Object.keys(mdSections(doc)).filter(k => !k.includes('.'));
+/* Which sections of the chunk are missing, and which sections of other chunks crept in. */
+function checkChunk(def, text) {
+  const have = sectionNums(text);
+  return { missing: def.nums.filter(n => !have.includes(n)), extra: have.filter(n => !def.nums.includes(n)) };
+}
+const chunkOpen = (id, rev) => `<!-- sia-chunk ${id} rev ${rev} -->`, chunkClose = id => `<!-- /sia-chunk ${id} -->`;
+function splitChunks(text) {
+  const out = {}, re = /<!-- sia-chunk ([A-Z]) rev ([\d.]+) -->\n([\s\S]*?)\n<!-- \/sia-chunk \1 -->/g; let m;
+  while ((m = re.exec(String(text).replace(/\r/g, '')))) out[m[1]] = { rev: m[2], text: m[3] };
+  return out;
+}
+function mergeChunks(chunks) {
+  return BRD_CHUNKS.filter(d => chunks[d.id]).map(d => `${chunkOpen(d.id, chunks[d.id].rev)}\n${String(chunks[d.id].text).replace(/\s+$/, '')}\n${chunkClose(d.id)}`).join('\n\n') + '\n';
+}
+const SRC_ID = mod => new RegExp('^[A-Z]{2,5}-' + esc(mod) + '-\\d+$');
+/* Validate a parsed sia-chunk block. ctx: { def, mod, items (confirmed), others (source ids already used in other chunks) } */
+function readChunk(data, c) {
+  if (!data || typeof data.document !== 'string' || !data.document.trim()) return { ok: false, error: 'The answer has no document text. Ask the assistant to follow the output contract.' };
+  if (data.chunk && String(data.chunk) !== c.def.id) return { ok: false, error: `The answer is for chunk ${data.chunk}, but you asked for chunk ${c.def.id}.` };
+  const known = new Set(c.items.map(i => i.id)), others = new Set(c.others || []);
+  const sources = (Array.isArray(data.sources) ? data.sources : []).filter(x => x && x.id).map(x => ({ id: String(x.id), section: x.section == null ? '' : String(x.section), pack: idList(x.pack), journey: idList(x.journey), screen: idList(x.screen) }));
+  const mine = new Set(), issues = { badIds: [], duplicates: [], unknownPack: [], noPack: [], notInText: [], crossDup: [] };
+  for (const x of sources) {
+    if (!SRC_ID(c.mod).test(x.id)) issues.badIds.push(x.id);
+    if (mine.has(x.id)) issues.duplicates.push(x.id); mine.add(x.id);
+    if (others.has(x.id)) issues.crossDup.push(x.id);
+    if (!x.pack.length) issues.noPack.push(x.id);
+    for (const p of x.pack) if (!known.has(p)) issues.unknownPack.push(`${x.id}: ${p}`);
+    if (!data.document.includes(x.id)) issues.notInText.push(x.id);
+  }
+  const sec = checkChunk(c.def, data.document);
+  const open_items = (Array.isArray(data.open_items) ? data.open_items : []).filter(o => o && (o.id || o.question)).map(o => ({ id: String(o.id || ''), question: String(o.question || ''), owner: String(o.owner || '') }));
+  const questions = (Array.isArray(data.questions) ? data.questions : []).slice(0, 4).map((q, i) => ({ id: q.id || 'Q' + (i + 1), section: String(q.section || ''), question: String(q.question || ''), recommended: q.recommended == null ? '' : String(q.recommended) })).filter(q => q.question);
+  const blocking = sec.missing.length + sec.extra.length + issues.duplicates.length + issues.crossDup.length + issues.unknownPack.length + issues.noPack.length;
+  return { ok: true, text: data.document.replace(/\s+$/, ''), sources, open_items, questions, sec, issues, blocking, tool: /\b(AI|A\.I\.|LLM|ChatGPT|Claude|GPT|assistant|prompt|language model)\b/i.test(data.document) };
+}
+/* Every confirmed item must be named by at least one source entry; every entry must name a confirmed item. */
+function coverageReport(items, chunks) {
+  const all = Object.values(chunks).flatMap(c => c.sources || []), by = {};
+  for (const x of all) for (const p of x.pack) (by[p] = by[p] || []).push(x.id);
+  const known = new Set(items.map(i => i.id));
+  const unlinked = all.filter(x => !x.pack.some(p => known.has(p))).map(x => x.id);
+  const uncovered = items.filter(i => !by[i.id]).map(i => i.id);
+  return { by, uncovered, unlinked, entries: all.length, pass: !uncovered.length && !unlinked.length && all.length > 0 };
+}
+function extractTopSections(md, nums, titleRe) {
+  const parts = String(md || '').replace(/\r/g, '').split(/^(?=## )/m).filter(p => /^## /.test(p));
+  return parts.filter(p => { const m = /^## (\d+)\.?\s+(.*)/.exec(p); return m && (nums.includes(m[1]) || (titleRe && titleRe.test(m[2]))); }).map(p => p.trim()).join('\n\n');
+}
+/* Counts used by the shadow run: sections and ids by prefix. Never returns text. */
+function docCounts(md, mod) {
+  const t = String(md || ''), ids = {};
+  const re = new RegExp('\\b([A-Z]{2,5})-' + esc(mod) + '-\\d+\\b', 'g'); const seen = new Set(); let m;
+  while ((m = re.exec(t))) { if (!seen.has(m[0])) { seen.add(m[0]); ids[m[1]] = (ids[m[1]] || 0) + 1; } }
+  const scr = [...new Set(t.match(/\bSCR-[A-Z0-9]+-\d+\b/g) || [])].sort();
+  return { sections: Object.keys(mdSections(t)).filter(k => !k.includes('.')).length, subsections: Object.keys(mdSections(t)).filter(k => k.includes('.')).length, ids, screens: scr };
+}
+
+const api = { BRD_CHUNKS, checkChunk, splitChunks, mergeChunks, chunkOpen, readChunk, coverageReport, extractTopSections, docCounts, nonTechForModule, nonTechText, existingIndexText, readJourneys, journeyIndexMd, uxSummariesMd, journeyLinks, contextSummary, packIndex, expectationsText, readTranslation, packFile, readPack, confirmItems, acceptChange, markStale, packCounts, mdTables, mdSections, missingSections, stripFrontMatter, sectionRows, visionContext, volumeTables, checkVolumes, toYaml, parseYaml, fill, extractPrompt, extractFence, parseAnswer, projection, nextId, nextRevision, latestRevisionFile, eventLine, frontMatter, today };
 root.SIA = api;
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
