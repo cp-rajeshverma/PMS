@@ -1,0 +1,64 @@
+saved: 2026-12-17
+run: RUN-001
+document: PMS-BRD-M3-LMS
+revision: "0.2"
+clarifications: []
+chunks:
+  A:
+    rev: "0.1"
+    sources:
+      - { id: PER-02, section: §4.1, pack: [NT-0001, NT-0002], journey: [UJ-LMS-01], screen: [SCR-LMS-01] }
+      - { id: SCR-LMS-01, section: §4.2, pack: [NT-0001, NT-0002], journey: [UJ-LMS-01], screen: [SCR-LMS-01] }
+      - { id: UJ-LMS-01, section: §5, pack: [NT-0001, NT-0002], journey: [UJ-LMS-01], screen: [SCR-LMS-01] }
+      - { id: APPROVED, section: §6.1, pack: [NT-0001], journey: [UJ-LMS-01], screen: [SCR-LMS-01] }
+      - { id: REJECTED, section: §6.1, pack: [NT-0002], journey: [UJ-LMS-01], screen: [SCR-LMS-01] }
+    open_items:
+      - id: OI-01
+        question: Which leave request details should the manager see on SCR-LMS-01 before approving or rejecting?
+        owner: Product owner
+      - id: OI-02
+        question: "When rejecting a leave request, should the manager be asked to enter a comment or reason?"
+        owner: Product owner
+      - id: OI-03
+        question: Should the system notify the employee once their leave request is approved or rejected?
+        owner: Product owner
+      - id: OI-04
+        question: Should the LMS module hand over approved leave records to other modules (such as attendance or payroll)?
+        owner: Product owner
+    questions:
+      - id: Q1
+        section: §3.3
+        question: Should approved or rejected leave requests be handed over to the Attendance (AMS) or Salary (SMS) modules?
+        recommended: "Yes, hand over approved leave records to AMS and SMS so month-end attendance and payroll reflect approved leave automatically."
+      - id: Q2
+        section: §4.2
+        question: Should HR Admins (PER-03) have read-only access to SCR-LMS-01 to view leave approval statuses?
+        recommended: "Yes, give HR Admins read-only access to view leave requests across the organisation."
+      - id: Q3
+        section: §6.1
+        question: "Can an employee cancel a leave request while it is Pending, or can a manager change a decision after it is Approved or Rejected?"
+        recommended: "Keep Approved and Rejected as final for the pilot, and confirm whether withdrawal is needed in a later phase."
+  B:
+    rev: "0.2"
+    sources:
+      - { id: FR-LMS-001, section: §7.1, pack: [NT-0001], journey: [UJ-LMS-01], screen: [SCR-LMS-01] }
+      - { id: FR-LMS-002, section: §7.1, pack: [NT-0002], journey: [UJ-LMS-01], screen: [SCR-LMS-01] }
+    open_items:
+      - id: OI-01
+        question: "Which leave request details (such as employee name, leave type, start date, end date, and reason) should the manager see on SCR-LMS-01 before approving or rejecting?"
+        owner: Product owner
+      - id: OI-02
+        question: "When rejecting a leave request, should the manager be asked to enter a comment or reason?"
+        owner: Product owner
+      - id: OI-03
+        question: Should the system notify the employee once their leave request is approved or rejected?
+        owner: Product owner
+    questions:
+      - id: Q1
+        section: §7.1
+        question: Should rejecting a leave request require the manager to enter a reason before the status changes to Rejected?
+        recommended: "Yes, add a required reason field when rejecting so the employee understands why the request was declined."
+      - id: Q2
+        section: §7.1
+        question: Which fields should be displayed on SCR-LMS-01 so the manager has enough context to approve or reject a request?
+        recommended: "Show the employee name, leave type, from/to dates, number of days, and the employee's reason."

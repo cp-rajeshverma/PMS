@@ -13,3 +13,6 @@ Session: 2026-12-17 · Agent: SIA-Translator · Stage: X · Story/Artifact: EXP-
 Session: 2026-12-17 · Agent: SIA-Vision · Stage: 0 · Story/Artifact: vision-answers · Outcome: Vision canvas answers saved (vision-answers-r0.4.yaml)
 Session: 2026-12-17 · Agent: SIA-Journeys · Stage: 1 · Story/Artifact: PMS-UXJ-LMS · Outcome: Journey draft saved in RUN-001 (PMS-UXJ-LMS-r0.1.md, PMS-UXS-LMS-r0.1.md; 1 journeys, 1 screens, 0 requirement(s) not covered, 4 question(s))
 Session: 2026-12-17 · Agent: SIA-Journeys · Stage: 1 · Story/Artifact: PMS-UXJ-LMS · Outcome: Journey draft saved in RUN-001 (PMS-UXJ-LMS-r0.2.md, PMS-UXS-LMS-r0.2.md; 1 journeys, 1 screens, 0 requirement(s) not covered, 4 question(s))
+Session: 2026-12-17 · Agent: SIA-Factory · Stage: 2 · Story/Artifact: PMS-BRD-M3-LMS · Outcome: Chunk A (§1–§6) saved in RUN-001 (PMS-BRD-M3-LMS-r0.1.md; 5 source links, 4 open item(s), 3 question(s))
+Session: 2026-12-17 · Agent: SIA-Factory · Stage: 2 · Story/Artifact: PMS-BRD-M3-LMS · Outcome: Chunk B (§7) saved in RUN-001 (PMS-BRD-M3-LMS-r0.2.md; 2 source links, 3 open item(s), 2 question(s); coverage passes)
+Session: 2026-12-17 · Agent: SIA-Factory · Stage: 2 · Story/Artifact: PMS-BRD-M3-LMS · Outcome: Chunk C (§8–§9) saved in RUN-001 (PMS-BRD-M3-LMS-r0.3.md; 3 source links, 2 open item(s), 2 question(s))
