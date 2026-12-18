@@ -300,6 +300,7 @@ function shadowView(ctx) {
     <div class="small pad">Screens referenced only in the approved BRD: ${list(onlyM)}.</div><div class="small">Screens referenced only in the SIA draft: ${list(onlyD)}.</div></div>`;
 }
 
+S.factoryKind = () => F.kind;
 function view(el, arg, ctx) {
   if (!ctx.state.sia || !ctx.state.cfg) { el.innerHTML = `<div class="card"><h2>4. Artifact factory</h2><p class="muted">Connect the sia folder in <a href="#/">Setup</a> first.</p></div>`; return; }
   const isH = ['hld', 'F-A', 'F-B', 'F-C'].includes(arg), isB = ['inputs', 'A', 'B', 'C', 'D'].includes(arg);

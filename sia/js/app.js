@@ -55,19 +55,23 @@ const STAGE_NAMES = { S0: 'Initiation & Governance', S1: 'Discovery & UX', S2: '
 const NAV = [
   { stage: 'S0', items: [{ id: 'vision', n: 1, title: 'Vision canvas', type: 'Vision', subs: [['canvas', 'Questions'], ['build', 'Review and build']] }] },
   { stage: 'S1', items: [{ id: 'expectations', n: 2, title: 'Expectations', subs: [['list', 'Expectations'], ['playback', 'Playback'], ['packs', 'Requirement packs']] }, { id: 'journeys', n: 3, title: 'Journeys', type: 'Other', subs: [['inputs', 'Inputs'], ['prompt', 'Prompt and answer'], ['draft', 'Draft and save']] }] },
-  { stage: 'S2', items: [{ id: 'factory', n: 4, title: 'Artifact factory', type: 'BRD', subs: [['inputs', 'Module and inputs'], ['A', 'Chunk A · §1–§6'], ['B', 'Chunk B · §7'], ['C', 'Chunk C · §8–§9'], ['D', 'Chunk D · §10–§17'], ['hld', 'HLD Part02 · inputs'], ['F-A', 'HLD chunk F-A · §1–§2, §3.1'], ['F-B', 'HLD chunk F-B · §3.2'], ['F-C', 'HLD chunk F-C · §4–§5'], ['coverage', 'Coverage'], ['shadow', 'Shadow run']] }] }
+  { stage: 'S2', items: [{ id: 'factory', kind: 'brd', n: 4, title: 'Artifact factory', type: 'BRD', subs: [['inputs', 'Module and inputs'], ['A', 'Chunk A · §1–§6'], ['B', 'Chunk B · §7'], ['C', 'Chunk C · §8–§9'], ['D', 'Chunk D · §10–§17'], ['coverage', 'Coverage'], ['shadow', 'Shadow run']] }] },
+  { stage: 'S3', items: [{ id: 'factory', kind: 'hld2', n: 4, title: 'Artifact factory', type: 'HLD', subs: [['hld', 'Module and inputs'], ['F-A', 'Chunk F-A · §1–§2, §3.1'], ['F-B', 'Chunk F-B · §3.2'], ['F-C', 'Chunk F-C · §4–§5'], ['coverage', 'Coverage']] }] }
 ];
 const REVIEW = { id: 'review', n: 5, title: 'Section review' };
 const stageName = s => (state.stages && state.stages[s]) || STAGE_NAMES[s] || s;
 const activeRun = () => state.runs.find(r => r.id === state.runId) || null;
 const pendingCount = () => { const r = activeRun(); return r ? (r.documents || []).flatMap(d => d.chunks || []).filter(c => ['Draft', 'In-review', 'Rework'].includes(c.status)).length : 0; };
 S.go = path => { const h = '#/' + path; if (location.hash === h) render(); else location.hash = h; };
+const HLD_SUBS = ['hld', 'F-A', 'F-B', 'F-C'], BRD_SUBS = ['inputs', 'A', 'B', 'C', 'D'];
+const factoryKind = a => HLD_SUBS.includes(a) ? 'hld2' : BRD_SUBS.includes(a) || a === 'shadow' ? 'brd' : (S.factoryKind ? S.factoryKind() : 'brd');
+const isItemOn = (it, r, a) => r === it.id && (!it.kind || factoryKind(a) === it.kind);
 function routeInfo() { const [r, a] = location.hash.replace(/^#\/?/, '').split('/'); return { r: r || '', a: a || '' }; }
 function renderNav() {
   const { r, a } = routeInfo(), run = activeRun(), act = state.runs.filter(x => x.status === 'Active');
   const has = t => t && run && (run.documents || []).some(d => d.type === t);
   const item = it => {
-    const on = r === it.id, subs = on && it.subs ? `<div class="sub2">${it.subs.map(([k, l]) => `<a href="#/${it.id}/${k}" class="${(a || it.subs[0][0]) === k ? 'on' : ''}">${esc(l)}</a>`).join('')}</div>` : '';
+    const on = isItemOn(it, r, a), subs = on && it.subs ? `<div class="sub2">${it.subs.map(([k, l]) => `<a href="#/${it.id}/${k}" class="${(a || it.subs[0][0]) === k ? 'on' : ''}">${esc(l)}</a>`).join('')}</div>` : '';
     return `<a class="nv ${on ? 'on' : ''}" href="#/${it.id}/${it.subs ? it.subs[0][0] : ''}"><span class="n">${it.n}</span>${esc(it.title)}${has(it.type) ? '<span class="dot ok">draft</span>' : ''}${it.id === 'review' && pendingCount() ? `<span class="dot warn">${pendingCount()}</span>` : ''}</a>${subs}`;
   };
   const shown = new Set(NAV.map(g => g.stage));
@@ -81,7 +85,7 @@ function renderNav() {
     ${NAV.map(g => `<div class="grp">${esc(g.stage)} · ${esc(stageName(g.stage))}</div>${g.items.map(item).join('')}`).join('')}
     <div class="grp">All stages</div>${item(REVIEW)}
     <details class="later"><summary>Later stages</summary>${Object.keys(STAGE_NAMES).filter(s => !shown.has(s)).map(s => `<div>${esc(s)} · ${esc(stageName(s))}</div>`).join('')}</details>`;
-  const crumb = $('#crumb'), g = NAV.find(x => x.items.some(i => i.id === r)), it = g && g.items.find(i => i.id === r);
+  const crumb = $('#crumb'), g = NAV.find(x => x.items.some(i => isItemOn(i, r, a))), it = g && g.items.find(i => isItemOn(i, r, a));
   crumb.textContent = r === 'runs' || r === 'run' ? 'Workspace › Runs' : r === 'events' ? 'Workspace › Events' : it ? `${g.stage} · ${stageName(g.stage)} › ${it.n}. ${it.title}` : r === 'review' ? 'All stages › 5. Section review' : '';
 }
 document.addEventListener('change', e => { if (e.target.id === 'evagent') { EF.agent = e.target.value; render(); } else if (e.target.id === 'evrun') { EF.activeOnly = e.target.checked; render(); } else if (e.target.id === 'runsel') { state.runId = e.target.value; try { sessionStorage.setItem('sia-run', state.runId); } catch (x) { /* optional */ } render(); } });
