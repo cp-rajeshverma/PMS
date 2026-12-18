@@ -31,7 +31,7 @@ async function load(ctx) {
     V.files = { canvas: S.parseYaml(c), template: t, prompt: S.extractPrompt(p) };
     V.growth = V.files.canvas.growth_default_pct || 15;
     const names = (await fs.list(state.sia, 'packs/PMS').catch(() => [])).map(x => x.name);
-    const latest = S.latestRevisionFile(names, 'vision-answers', '.yaml');
+    const latest = S.latestRevisionFile(names, '01-vision-answers', '.yaml');
     if (latest) {
       const y = S.parseYaml(await fs.readText(state.sia, 'packs/PMS/' + latest)) || {};
       V.answers = Object.fromEntries(Object.entries(y.answers || {}).map(([k, v]) => [k, v == null ? '' : String(v)]));
@@ -103,7 +103,7 @@ function readAnswer() {
   }
 }
 async function saveAnswers(ctx) {
-  const { state, fs } = ctx, names = (await fs.list(state.sia, 'packs/PMS').catch(() => [])).map(x => x.name), rev = S.nextRevision(names, 'vision-answers', '.yaml');
+  const { state, fs } = ctx, names = (await fs.list(state.sia, 'packs/PMS').catch(() => [])).map(x => x.name), rev = S.nextRevision(names, '01-vision-answers', '.yaml');
   await fs.writeNew(state.sia, 'packs/PMS/' + rev.file, S.toYaml({ saved: S.today(), author: state.cfg.author, growth_pct: V.growth, answers: Object.fromEntries(allQs().map(q => [q.id, V.answers[q.id] || ''])), volumes: V.vol, gap_answers: V.gaps }));
   await fs.appendLine(state.sia, 'events.log', S.eventLine({ agent: 'Vision', stage: 0, artifact: 'vision-answers', outcome: `Vision canvas answers saved (${rev.file})` }));
   return rev.file;
@@ -119,7 +119,7 @@ async function saveDraft(ctx) {
   let d = docs.find(x => x.code === code); if (!d) { d = { code, type: 'Vision', path: '', master_path: null, chunks: [] }; docs.push(d); }
   d.path = `sia/${dirPath}/${rev.file}`; d.chunks = CHUNKS.map(c => ({ id: c.id, sections: c.sections, reviewers: c.reviewers, status: 'Draft', rev: rev.n }));
   await fs.writeRunFile(state.sia, run.id, { ...rest, run: run.id, documents: docs });
-  const pn = (await fs.list(state.sia, 'packs/PMS').catch(() => [])).map(x => x.name), pr = S.nextRevision(pn, 'vision-context', '.yaml');
+  const pn = (await fs.list(state.sia, 'packs/PMS').catch(() => [])).map(x => x.name), pr = S.nextRevision(pn, '01-vision-context', '.yaml');
   await fs.writeNew(state.sia, 'packs/PMS/' + pr.file, S.toYaml({ source: d.path, run: run.id, ...S.visionContext(V.doc.text) }));
   await fs.appendLine(state.sia, 'events.log', S.eventLine({ agent: 'Vision', stage: 0, artifact: code, outcome: `Vision draft ${rev.rev} saved in ${run.id} (${CHUNKS.length} review chunks, context ${pr.file})` }));
   return { file: d.path, rev: rev.rev, context: pr.file };

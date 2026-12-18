@@ -1,7 +1,7 @@
 # SIA – Vision canvas question set
 # Used by the SIA page to run the vision canvas without an LLM.
 # One question at a time, plain language, with an example and (where useful) a default.
-# Answers are stored in sia/packs/<APP>/vision-answers.yaml and fed to sia-vision-prompt.md.
+# Answers are stored in sia/packs/<APP>/01-vision-answers-r0.N.yaml and fed to sia-vision-prompt.md.
 # "maps_to" = section of SIA/templates/vision-objective-template.md.
 
 version: 0.1

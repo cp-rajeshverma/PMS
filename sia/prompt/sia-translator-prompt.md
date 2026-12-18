@@ -8,7 +8,7 @@
 
 | Field | Value |
 | --- | --- |
-| Produces | Proposed entries for `sia/packs/<APP>/nontech-pack.yaml` and `tech-pack.yaml`; playback text |
+| Produces | Proposed entries for `sia/packs/<APP>/02-nontech-pack-r0.N.yaml` and `02-tech-pack-r0.N.yaml`; playback text |
 | Reads | Expectation batch, vision context (personas, features, modules, volumes), current packs (ids and statements only) |
 | Status | Draft v0.1 |
 

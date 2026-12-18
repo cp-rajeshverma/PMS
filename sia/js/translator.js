@@ -2,7 +2,7 @@
 (function () {
 'use strict';
 const S = window.SIA;
-const PACKS = { NT: { base: 'nontech-pack', label: 'Non-tech pack' }, T: { base: 'tech-pack', label: 'Tech pack' } };
+const PACKS = { NT: { base: '02-nontech-pack', label: 'Non-tech pack' }, T: { base: '02-tech-pack', label: 'Tech pack' } };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const X = { loaded: false, fileErr: '', tpl: '', context: null, ctxFile: '', packs: { NT: { items: [], rev: null }, T: { items: [], rev: null } }, exps: [], tr: {},
@@ -18,13 +18,13 @@ async function load(ctx) {
   try {
     X.tpl = S.extractPrompt(await fs.readText(state.sia, 'prompt/sia-translator-prompt.md'));
     const n = await names(ctx, 'packs/PMS');
-    const cf = S.latestRevisionFile(n, 'vision-context', '.yaml'); X.ctxFile = cf || '';
+    const cf = S.latestRevisionFile(n, '01-vision-context', '.yaml'); X.ctxFile = cf || '';
     X.context = cf ? S.parseYaml(await fs.readText(state.sia, 'packs/PMS/' + cf)) : null;
     for (const k of ['NT', 'T']) {
       const f = S.latestRevisionFile(n, PACKS[k].base, '.yaml');
       X.packs[k] = f ? S.readPack(await fs.readText(state.sia, 'packs/PMS/' + f), k) : { items: [], rev: null, kind: k };
     }
-    const ef = S.latestRevisionFile(n, 'expectations', '.yaml');
+    const ef = S.latestRevisionFile(n, '02-expectations', '.yaml');
     if (ef) { const y = S.parseYaml(await fs.readText(state.sia, 'packs/PMS/' + ef)) || {}; X.exps = (Array.isArray(y.expectations) ? y.expectations : []).map(e => ({ exp: e.exp, by: e.by || '', text: String(e.text || ''), status: e.status || 'Draft', clarifications: Array.isArray(e.clarifications) ? e.clarifications.map(String) : [], ids: Array.isArray(e.ids) ? e.ids : [] })); X.notice = `Your earlier expectations (${ef}) were loaded.`; }
     X.who = X.who || (cfg.review_on_behalf_of && cfg.review_on_behalf_of.person) || cfg.author || ''; X.by = X.by || cfg.author || '';
     X.loaded = true; X.fileErr = '';
@@ -32,7 +32,7 @@ async function load(ctx) {
 }
 
 async function saveExps(ctx) {
-  const { state, fs } = ctx, rev = S.nextRevision(await names(ctx, 'packs/PMS'), 'expectations', '.yaml');
+  const { state, fs } = ctx, rev = S.nextRevision(await names(ctx, 'packs/PMS'), '02-expectations', '.yaml');
   const list = X.exps.map(e => ({ exp: e.exp, by: e.by, text: e.text, status: e.status === 'Translated' ? 'Draft' : e.status, clarifications: e.clarifications, ids: e.ids }));
   await fs.writeNew(state.sia, 'packs/PMS/' + rev.file, S.toYaml({ saved: S.today(), author: state.cfg.author, expectations: list }));
   return rev.file;

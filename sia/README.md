@@ -28,7 +28,7 @@ sia/
 └── events.log            one line per action (smd-conventions §8 format)
 ```
 
-## File naming in packs/<APP>/ (proposed, not yet in force)
+## File naming in packs/<APP>/
 
 Files in `packs/<APP>/` are named so that a plain alphabetical listing reads in the order the work happens:
 
@@ -44,7 +44,7 @@ Example listing: `01-vision-answers-r0.5.yaml`, `01-vision-context-r0.4.yaml`, `
 
 Run documents are not affected: they already carry their document code (`PMS-BRD-M3-LMS-r0.3.md`) and live under `runs/RUN-nnn/docs/<stage>/`.
 
-Status: this section is the proposed rule. It comes into force when the page, the tests and the SMD refresh read the new names and the existing files are renamed once (a one-time migration; SIA's no-replace rule applies to saves, not to this rename).
+Status: in force from 18 Dec 2026. The page, the tests and the SMD refresh read these names, and the existing files were renamed once with `git mv` (a one-time migration; SIA's no-replace rule applies to saves, not to this rename). SMD recognises packs by the `02-nontech-pack-` and `02-tech-pack-` names.
 
 ## Safety rules
 

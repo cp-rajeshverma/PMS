@@ -22,8 +22,8 @@ async function loadBase(ctx) {
     F.tpl = S.extractPrompt(await fs.readText(state.sia, 'prompt/sia-brd-module-factory-prompt.md'));
     F.tplBrd = await fs.readText(state.sia, 'templates/brd-module-template.md');
     const n = await names(ctx, 'packs/PMS'), rd = async (base) => { const f = S.latestRevisionFile(n, base, '.yaml'); return f ? { f, y: S.parseYaml(await fs.readText(state.sia, 'packs/PMS/' + f)) } : null; };
-    const vc = await rd('vision-context'), va = await rd('vision-answers'); F.ctx = vc ? vc.y : null; F.growth = va && va.y && va.y.growth_pct != null ? va.y.growth_pct : (cfg.growth_default_pct || 15);
-    const nt = S.latestRevisionFile(n, 'nontech-pack', '.yaml'), tp = S.latestRevisionFile(n, 'tech-pack', '.yaml');
+    const vc = await rd('01-vision-context'), va = await rd('01-vision-answers'); F.ctx = vc ? vc.y : null; F.growth = va && va.y && va.y.growth_pct != null ? va.y.growth_pct : (cfg.growth_default_pct || 15);
+    const nt = S.latestRevisionFile(n, '02-nontech-pack', '.yaml'), tp = S.latestRevisionFile(n, '02-tech-pack', '.yaml');
     F.ntPack = nt ? S.readPack(await fs.readText(state.sia, 'packs/PMS/' + nt), 'NT') : { items: [] }; F.tPack = tp ? S.readPack(await fs.readText(state.sia, 'packs/PMS/' + tp), 'T') : { items: [] };
     if (!F.mod) { const cnt = {}; for (const i of F.ntPack.items.filter(x => x.status === 'Confirmed')) cnt[i.module || ''] = (cnt[i.module || ''] || 0) + 1; F.mod = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0] || (cfg.modules || [])[0] || 'LMS'; }
     F.runId = state.runId; F.chunks = {}; F.side = {}; F.ux = { idx: '', sum: '', idxFile: '', sumFile: '' }; F.docRev = 0; F.runDoc = null;

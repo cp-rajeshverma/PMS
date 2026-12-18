@@ -19,9 +19,9 @@ async function load(ctx) {
     J.tplIdx = await fs.readText(state.sia, 'templates/ux-journey-index-template.md');
     J.tplUx = await fs.readText(state.sia, 'templates/ux-summary-template.md');
     const n = await names(ctx, 'packs/PMS');
-    const cf = S.latestRevisionFile(n, 'vision-context', '.yaml'); J.ctxFile = cf || '';
+    const cf = S.latestRevisionFile(n, '01-vision-context', '.yaml'); J.ctxFile = cf || '';
     J.context = cf ? S.parseYaml(await fs.readText(state.sia, 'packs/PMS/' + cf)) : null;
-    const pf = S.latestRevisionFile(n, 'nontech-pack', '.yaml');
+    const pf = S.latestRevisionFile(n, '02-nontech-pack', '.yaml');
     J.pack = pf ? S.readPack(await fs.readText(state.sia, 'packs/PMS/' + pf), 'NT') : { items: [], rev: null };
     J.existing = state.repo ? S.existingIndexText(await fs.readText(state.repo, 'docs/01-ux/ux-journey-index.md').catch(() => '')) : '(none)';
     if (!J.module) { const cnt = {}; for (const i of J.pack.items.filter(x => x.status === 'Confirmed')) cnt[i.module || ''] = (cnt[i.module || ''] || 0) + 1; J.module = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0] || (cfg.modules || [])[0] || 'LMS'; }
@@ -66,7 +66,7 @@ async function save(ctx) {
   };
   put(cIdx, rIdx.file, rIdx, `Journey index (${R.journeys.length} journeys, ${R.screens.length} screens)`); put(cUx, rUx.file, rUx, `UX summaries (${R.screens.length} screens)`);
   await fs.writeRunFile(state.sia, run.id, { ...rest, run: run.id, documents: docs });
-  const pn = await names(ctx, 'packs/PMS'), pr = S.nextRevision(pn, 'journeys-' + mod.toLowerCase(), '.yaml');
+  const pn = await names(ctx, 'packs/PMS'), pr = S.nextRevision(pn, '03-journeys-' + mod.toLowerCase(), '.yaml');
   await fs.writeNew(state.sia, 'packs/PMS/' + pr.file, S.toYaml({ saved: S.today(), run: run.id, module: mod, requirements_used: items().map(i => i.id), uncovered: R.uncovered, journeys: R.journeys, screens: R.screens, questions: R.questions }));
   await fs.appendLine(state.sia, 'events.log', S.eventLine({ agent: 'Journeys', stage: 1, artifact: cIdx, outcome: `Journey draft saved in ${run.id} (${rIdx.file}, ${rUx.file}; ${R.journeys.length} journeys, ${R.screens.length} screens, ${R.uncovered.length} requirement(s) not covered, ${R.questions.length} question(s))` }));
   J.saved = { idx: `sia/${dir}/${rIdx.file}`, ux: `sia/${dir}/${rUx.file}`, run: run.id };
