@@ -14,7 +14,9 @@ const items = () => S.nonTechForModule(F.ntPack, F.mod);
 const techItems = () => (F.tPack.items || []).filter(i => i.status === 'Confirmed' && (!i.module || i.module === F.mod || i.module === 'ALL'));
 const stat = id => { const c = F.runDoc && (F.runDoc.chunks || []).find(x => x.id === id); return c ? c.status : 'Not started'; };
 const hasText = id => !!F.chunks[id];
-const sideChunks = except => Object.fromEntries(Object.entries(F.side).filter(([k]) => k !== except));
+/* Sources of the other chunks that are still current: a chunk waiting for regeneration names requirements that have since changed, so it is left out. */
+const liveSide = () => Object.fromEntries(Object.entries(F.side).filter(([k]) => stat(k) !== 'Needs-regeneration'));
+const sideChunks = except => Object.fromEntries(Object.entries(liveSide()).filter(([k]) => k !== except));
 
 async function loadBase(ctx) {
   const { state, fs } = ctx, cfg = state.cfg;
@@ -79,13 +81,14 @@ async function save(ctx, id) {
   await fs.writeNew(state.sia, `${dir}/${rev.file}`, fm + '\n' + S.mergeChunks(chunks));
   const side = { ...F.side, [id]: { rev: rev.rev, sources: R.sources, open_items: R.open_items, questions: R.questions } };
   await fs.writeNew(state.sia, `${dir}/${c}-sources-r0.${rev.n}.yaml`, S.toYaml({ saved: S.today(), run: run.id, document: c, revision: rev.rev, clarifications: F.clar, chunks: side }));
-  const cov = S.coverageReport(items(), Object.fromEntries(Object.entries(side).map(([k, v]) => [k, { sources: v.sources || [] }])));
+  const cov = S.coverageReport(items(), Object.fromEntries(Object.entries(side).filter(([k]) => k === id || stat(k) !== 'Needs-regeneration').map(([k, v]) => [k, { sources: v.sources || [] }])));
   const { id: _i, error: _e, ...rest } = run, docs = (rest.documents || []).slice();
   let d = docs.find(x => x.code === c); if (!d) { d = { code: c, type: 'BRD', path: '', master_path: null, chunks: [] }; docs.push(d); }
   d.path = `sia/${dir}/${rev.file}`; d.master_path = F.shadow && F.masterOk ? F.masterPath : null;
   const old = Object.fromEntries((d.chunks || []).map(x => [x.id, x]));
   d.chunks = CH.map(df => {
-    if (df.id !== id) return old[df.id] || { id: df.id, sections: df.sections, reviewers: df.reviewers, status: 'Not started', rev: null };
+    /* Coverage is judged over the whole document, so chunk B's flag is refreshed whenever any chunk is saved. */
+    if (df.id !== id) return df.id === 'B' && old.B && old.B.status !== 'Not started' ? { ...old.B, coverage: cov.pass ? 'Pass' : 'Fail' } : old[df.id] || { id: df.id, sections: df.sections, reviewers: df.reviewers, status: 'Not started', rev: null };
     const uses = [...new Set(R.sources.flatMap(x => x.pack))].sort(), links = Object.fromEntries(R.sources.map(x => [x.id, x.pack]));
     return { id: id, sections: df.sections, reviewers: df.reviewers, status: 'Draft', rev: rev.n, uses, links, ...(id === 'B' ? { coverage: cov.pass ? 'Pass' : 'Fail' } : {}) };
   });
@@ -153,7 +156,7 @@ function chunkView(ctx, id) {
   return head + prompt + res + saved + cur;
 }
 function coverageView() {
-  const its = items(), cov = S.coverageReport(its, Object.fromEntries(Object.entries(F.side).map(([k, v]) => [k, { sources: v.sources || [] }]))), byId = Object.fromEntries(its.map(i => [i.id, i]));
+  const its = items(), cov = S.coverageReport(its, Object.fromEntries(Object.entries(liveSide()).map(([k, v]) => [k, { sources: v.sources || [] }]))), byId = Object.fromEntries(its.map(i => [i.id, i]));
   if (!Object.keys(F.side).length) return `<div class="card"><p class="muted">No chunk has been saved yet, so there is nothing to check. Start with <a href="#/factory/A">chunk A</a>.</p></div>`;
   return `<div class="card"><h3>Coverage ${cov.pass ? '<span class="badge b-ok">passes</span>' : '<span class="badge b-bad">does not pass yet</span>'}</h3>
     <p class="small muted">Each confirmed business requirement for ${esc(F.mod)} must be named by at least one requirement, rule or attribute, and each of those must name a confirmed requirement. Chunk B cannot be validated while this fails. Saved chunks: ${Object.keys(F.side).sort().join(', ')}.</p>
