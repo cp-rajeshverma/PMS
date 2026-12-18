@@ -1,12 +1,12 @@
 {
   "meta": {
     "smd_version": "1.3",
-    "generated_at": "2026-12-18T14:51+05:30",
+    "generated_at": "2026-12-18T15:17+05:30",
     "generated_by": "SMD update run",
     "repo_root": "D:\\POC\\PMS",
-    "repo_commit": "156aca4",
-    "working_tree_note": "Refreshed from commit 156aca4; SIA files only (no official figure changed).",
-    "previous_snapshot": "snapshots/2026-12-18_1437.json",
+    "repo_commit": "6635e8a",
+    "working_tree_note": "Refreshed from commit 6635e8a; SIA files only (no official figure changed).",
+    "previous_snapshot": "snapshots/2026-12-18_1451.json",
     "repo_rel_prefix": "../../",
     "remote_base_url": "https://github.com/cp-rajeshverma/PMS/blob/main/",
     "audience": "customer-facing (rule PR-03 applied)",
@@ -12698,6 +12698,14 @@
       "actor": "cp-rajeshverma",
       "kind": "human",
       "type": "commit",
+      "summary": "SIA: 28 draft LMS expectations (r0.6) for the shadow run, drawn from the approved LMS BRD",
+      "ref": "6635e8a"
+    },
+    {
+      "date": "2026-12-18",
+      "actor": "cp-rajeshverma",
+      "kind": "human",
+      "type": "commit",
       "summary": "SIA: chunk D may cite ids from earlier chunks (traceability matrix); prompt clarifies sources are definitions only",
       "ref": "156aca4"
     },
@@ -17119,7 +17127,7 @@
       "folder": "sia",
       "kind": "doc",
       "ext": ".log",
-      "size": 6005,
+      "size": 12273,
       "created": "2026-12-17",
       "last_updated": "2026-12-18",
       "last_author": "cp-rajeshverma",
@@ -17403,6 +17411,18 @@
       "links": []
     },
     {
+      "path": "sia/packs/PMS/02-expectations-r0.6.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 8611,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
       "path": "sia/packs/PMS/02-nontech-pack-r0.1.yaml",
       "folder": "sia/packs/PMS",
       "kind": "doc",
@@ -17655,6 +17675,18 @@
       "links": []
     },
     {
+      "path": "sia/runs/RUN-001/docs/02-brd/PMS-BRD-M3-LMS-r0.4.md",
+      "folder": "sia/runs/RUN-001/docs/02-brd",
+      "kind": "doc",
+      "ext": ".md",
+      "size": 10045,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
       "path": "sia/runs/RUN-001/docs/02-brd/PMS-BRD-M3-LMS-sources-r0.1.yaml",
       "folder": "sia/runs/RUN-001/docs/02-brd",
       "kind": "doc",
@@ -17691,11 +17723,23 @@
       "links": []
     },
     {
+      "path": "sia/runs/RUN-001/docs/02-brd/PMS-BRD-M3-LMS-sources-r0.4.yaml",
+      "folder": "sia/runs/RUN-001/docs/02-brd",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 6946,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
       "path": "sia/runs/RUN-001/run.yaml",
       "folder": "sia/runs/RUN-001",
       "kind": "sia-run",
       "ext": ".yaml",
-      "size": 5561,
+      "size": 6003,
       "created": "2026-12-17",
       "last_updated": "2026-12-18",
       "last_author": "cp-rajeshverma",
@@ -17816,15 +17860,15 @@
       "entity": "sia",
       "id": "lane",
       "change": "Runs, documents and packs read",
-      "from": "2 runs, 5 sandbox documents, 16 review chunks (16 reviews pending); packs: non-tech r0.2; 30 events",
-      "to": "2 runs, 5 sandbox documents, 16 review chunks (18 reviews pending, 0 needing regeneration); packs: non-tech r0.2; 31 events."
+      "from": "2 runs, 5 sandbox documents, 16 review chunks (18 reviews pending); packs: non-tech r0.2; 31 events",
+      "to": "2 runs, 5 sandbox documents, 16 review chunks (11 reviews pending, 6 needing regeneration); packs: non-tech r0.30, tech r0.1; 60 events."
     },
     {
       "entity": "repo_files",
       "id": "sia",
       "change": "Updated",
       "from": "indexed earlier",
-      "to": "59 SIA files indexed"
+      "to": "62 SIA files indexed"
     }
   ],
   "data_quality": {
@@ -33353,16 +33397,16 @@
     "page": "../../sia/index.html",
     "packs": {
       "nontech": {
-        "confirmed": 2,
+        "confirmed": 50,
         "proposed": 0,
         "changed": 0
       },
       "tech": {
-        "confirmed": 0,
+        "confirmed": 1,
         "proposed": 0,
         "changed": 0
       },
-      "revision": "non-tech r0.2"
+      "revision": "non-tech r0.30, tech r0.1"
     },
     "runs": [
       {
@@ -33448,7 +33492,7 @@
                   "Product owner",
                   "Business stakeholder"
                 ],
-                "status": "In-review",
+                "status": "Needs-regeneration",
                 "rev": "2"
               }
             ]
@@ -33467,7 +33511,7 @@
                   "Product owner",
                   "Business stakeholder"
                 ],
-                "status": "In-review",
+                "status": "Needs-regeneration",
                 "rev": "2"
               }
             ]
@@ -33486,7 +33530,7 @@
                   "Product owner",
                   "Business analyst"
                 ],
-                "status": "In-review",
+                "status": "Needs-regeneration",
                 "rev": "1"
               },
               {
@@ -33496,7 +33540,7 @@
                   "Business analyst",
                   "Module SME"
                 ],
-                "status": "In-review",
+                "status": "Needs-regeneration",
                 "rev": "2"
               },
               {
@@ -33506,7 +33550,7 @@
                   "Business analyst",
                   "Module SME"
                 ],
-                "status": "In-review",
+                "status": "Needs-regeneration",
                 "rev": "3"
               },
               {
@@ -33516,7 +33560,7 @@
                   "Business analyst",
                   "Product owner"
                 ],
-                "status": "Draft",
+                "status": "Needs-regeneration",
                 "rev": "4"
               }
             ]
@@ -33609,48 +33653,6 @@
         "role": "Enterprise architect"
       },
       {
-        "run": "RUN-001",
-        "document": "PMS-UXJ-LMS",
-        "chunk": "A",
-        "role": "Business stakeholder"
-      },
-      {
-        "run": "RUN-001",
-        "document": "PMS-UXS-LMS",
-        "chunk": "A",
-        "role": "Business stakeholder"
-      },
-      {
-        "run": "RUN-001",
-        "document": "PMS-BRD-M3-LMS",
-        "chunk": "A",
-        "role": "Business analyst"
-      },
-      {
-        "run": "RUN-001",
-        "document": "PMS-BRD-M3-LMS",
-        "chunk": "B",
-        "role": "Module SME"
-      },
-      {
-        "run": "RUN-001",
-        "document": "PMS-BRD-M3-LMS",
-        "chunk": "C",
-        "role": "Module SME"
-      },
-      {
-        "run": "RUN-001",
-        "document": "PMS-BRD-M3-LMS",
-        "chunk": "D",
-        "role": "Business analyst"
-      },
-      {
-        "run": "RUN-001",
-        "document": "PMS-BRD-M3-LMS",
-        "chunk": "D",
-        "role": "Product owner"
-      },
-      {
         "run": "RUN-002",
         "document": "PMS-VISION-001",
         "chunk": "A",
@@ -33705,7 +33707,7 @@
         "role": "Enterprise architect"
       }
     ],
-    "stale_chunks": 0,
-    "events": 31
+    "stale_chunks": 6,
+    "events": 60
   }
 }

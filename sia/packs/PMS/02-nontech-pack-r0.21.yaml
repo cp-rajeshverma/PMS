@@ -1,0 +1,453 @@
+pack: nontech
+app: PMS
+revision: "0.21"
+saved: 2026-12-18
+items:
+  - id: NT-0001
+    status: Changed
+    statement: A manager can approve a leave request.
+    exp: EXP-001
+    persona: [PER-02]
+    feature: FEAT-04
+    module: LMS
+    targets: [BRD module §7, UX journey]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-17
+    superseded_by: NT-0029
+  - id: NT-0002
+    status: Changed
+    statement: A manager can reject a leave request.
+    exp: EXP-002
+    persona: [PER-02]
+    feature: FEAT-04
+    module: LMS
+    targets: [BRD module §7, UX journey]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-17
+    superseded_by: NT-0030
+  - id: NT-0003
+    status: Confirmed
+    statement: "An employee can request Casual, Sick, or Earned leave by selecting the leave type, first day, and last day."
+    exp: EXP-003
+    persona: [PER-01]
+    feature: FEAT-03
+    module: LMS
+    targets: [BRD module §7, BRD module §9, UX journey]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0004
+    status: Confirmed
+    statement: "The system must count leave in full calendar days only, including weekends and both the first and last day."
+    exp: EXP-004
+    persona: [PER-01]
+    feature: FEAT-03
+    module: LMS
+    targets: [BRD module §8]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0005
+    status: Confirmed
+    statement: An employee can see the total number of leave days calculated while entering the dates.
+    exp: EXP-004
+    persona: [PER-01]
+    feature: FEAT-03
+    module: LMS
+    targets: [BRD module §7, UX journey]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0006
+    status: Confirmed
+    statement: An employee can request leave for past dates or any future date with no limit on request duration.
+    exp: EXP-005
+    persona: [PER-01]
+    feature: FEAT-03
+    module: LMS
+    targets: [BRD module §8]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0007
+    status: Confirmed
+    statement: The system must reject a leave request whose start date is before the employee's date of joining.
+    exp: EXP-005
+    persona: [PER-01]
+    feature: FEAT-03
+    module: LMS
+    targets: [BRD module §8]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0008
+    status: Confirmed
+    statement: The system must prevent an employee from requesting leave on dates that overlap with their existing waiting or approved leave.
+    exp: EXP-006
+    persona: [PER-01]
+    feature: FEAT-03
+    module: LMS
+    targets: [BRD module §8]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0009
+    status: Confirmed
+    statement: The system must prevent an employee from requesting leave on dates that overlap with their submitted or approved attendance.
+    exp: EXP-006
+    persona: [PER-01]
+    feature: FEAT-03
+    module: LMS
+    targets: [BRD module §8]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0010
+    status: Confirmed
+    statement: The system must display which specific dates clash when a leave request overlaps existing leave or attendance.
+    exp: EXP-006
+    persona: [PER-01]
+    feature: FEAT-03
+    module: LMS
+    targets: [BRD module §7, BRD module §8]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0011
+    status: Confirmed
+    statement: An employee can submit a leave request directly to their manager with no draft state and no reason field.
+    exp: EXP-007
+    persona: [PER-01]
+    feature: FEAT-03
+    module: LMS
+    targets: [BRD module §6, BRD module §7, UX journey]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0012
+    status: Confirmed
+    statement: The system must display a confirmation naming the employee's approver after a leave request is submitted.
+    exp: EXP-007
+    persona: [PER-01]
+    feature: FEAT-03
+    module: LMS
+    targets: [BRD module §7, UX journey]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0013
+    status: Confirmed
+    statement: "The system must prevent an employee from requesting leave until their employee profile is approved, and display a message explaining why."
+    exp: EXP-008
+    persona: [PER-01]
+    feature: FEAT-03
+    module: LMS
+    targets: [BRD module §8]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0014
+    status: Confirmed
+    statement: "An employee can view a list of all their leave requests sorted newest first, showing dates, leave type, number of days, request date, status, and manager's remarks."
+    exp: EXP-009
+    persona: [PER-01]
+    feature: FEAT-03
+    module: LMS
+    targets: [BRD module §7, UX journey]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0015
+    status: Confirmed
+    statement: An employee can filter their leave request list by status and by leave type.
+    exp: EXP-009
+    persona: [PER-01]
+    feature: FEAT-03
+    module: LMS
+    targets: [BRD module §7, UX journey]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0016
+    status: Confirmed
+    statement: The system must display cancelled leave requests in a dimmed visual style in the employee's list.
+    exp: EXP-009
+    persona: [PER-01]
+    feature: FEAT-03
+    module: LMS
+    targets: [UX journey]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0017
+    status: Confirmed
+    statement: "An employee can view a summary at the top of their leave page showing approved days per leave type for the current year, with each day counted in the year in which it falls."
+    exp: EXP-010
+    persona: [PER-01]
+    feature: FEAT-05
+    module: LMS
+    targets: [BRD module §12, UX journey]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0018
+    status: Confirmed
+    statement: An employee can view the count of their waiting leave requests and the name of the approver at the top of their leave page.
+    exp: EXP-010
+    persona: [PER-01]
+    feature: FEAT-03
+    module: LMS
+    targets: [BRD module §12, UX journey]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0019
+    status: Confirmed
+    statement: The system must display a note on the employee's leave page stating that leave balances are not tracked and days are calendar days.
+    exp: EXP-011
+    persona: [PER-01]
+    feature: FEAT-03
+    module: LMS
+    targets: [UX journey]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0020
+    status: Confirmed
+    statement: An employee can cancel a waiting leave request after confirming a prompt explaining the action cannot be undone.
+    exp: EXP-012
+    persona: [PER-01]
+    feature: FEAT-03
+    module: LMS
+    targets: [BRD module §6, BRD module §7, UX journey]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0021
+    status: Confirmed
+    statement: "The system must prevent an employee from cancelling a leave request once a manager has decided it, and ask the employee to refresh if the decision happened just before cancellation."
+    exp: EXP-012
+    persona: [PER-01]
+    feature: FEAT-03
+    module: LMS
+    targets: [BRD module §6, BRD module §8]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0022
+    status: Confirmed
+    statement: "An employee can view who rejected a leave request, when it was rejected, and the rejection remarks."
+    exp: EXP-013
+    persona: [PER-01]
+    feature: FEAT-03
+    module: LMS
+    targets: [BRD module §7, BRD module §9, UX journey]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0023
+    status: Confirmed
+    statement: "An employee can edit the leave type or dates of a rejected request and resubmit it at any time, preserving the original request date and recording the new submission date."
+    exp: EXP-013
+    persona: [PER-01]
+    feature: FEAT-03
+    module: LMS
+    targets: [BRD module §6, BRD module §7, BRD module §9]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0024
+    status: Confirmed
+    statement: The system must prevent an employee from cancelling a rejected leave request.
+    exp: EXP-013
+    persona: [PER-01]
+    feature: FEAT-03
+    module: LMS
+    targets: [BRD module §6, BRD module §8]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0025
+    status: Confirmed
+    statement: The system must lock approved leave requests so they cannot be changed or cancelled.
+    exp: EXP-014
+    persona: [PER-01]
+    feature: FEAT-03
+    module: LMS
+    targets: [BRD module §6, BRD module §8]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0026
+    status: Confirmed
+    statement: The system must retain rejected and cancelled leave requests permanently in the employee's list without deleting them.
+    exp: EXP-014
+    persona: [PER-01]
+    feature: FEAT-03
+    module: LMS
+    targets: [BRD module §8, BRD module §9]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0027
+    status: Confirmed
+    statement: "A manager can view waiting leave requests from their team showing employee, leave type, dates, number of days, and submission date."
+    exp: EXP-015
+    persona: [PER-02]
+    feature: FEAT-04
+    module: LMS
+    targets: [BRD module §7, UX journey]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0028
+    status: Confirmed
+    statement: "A manager can see which other active team members are away on overlapping dates for each waiting leave request, excluding inactive employees."
+    exp: EXP-015
+    persona: [PER-02]
+    feature: FEAT-04
+    module: LMS
+    targets: [BRD module §7, BRD module §8, UX journey]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0029
+    status: Confirmed
+    statement: "A manager can approve a single leave request or multiple selected leave requests together, with each becoming approved and locked."
+    exp: EXP-016
+    persona: [PER-02]
+    feature: FEAT-04
+    module: LMS
+    targets: [BRD module §7, UX journey]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+    supersedes: NT-0001
+  - id: NT-0030
+    status: Confirmed
+    statement: A manager can reject a leave request one at a time and must provide remarks of up to 500 characters.
+    exp: EXP-017
+    persona: [PER-02]
+    feature: FEAT-04
+    module: LMS
+    targets: [BRD module §7, UX journey]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+    supersedes: NT-0002
+  - id: NT-0031
+    status: Confirmed
+    statement: The system must restrict a manager to viewing and deciding leave requests only for their direct reports and never for themselves.
+    exp: EXP-018
+    persona: [PER-02]
+    feature: FEAT-04
+    module: LMS
+    targets: [BRD module §8]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0032
+    status: Confirmed
+    statement: The Admin can decide leave requests for the top-level employee who has no manager.
+    exp: EXP-018
+    persona: [PER-03]
+    feature: FEAT-04
+    module: LMS
+    targets: [BRD module §7, BRD module §8]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0033
+    status: Confirmed
+    statement: "A manager can view a history of decided leave requests showing the decision, decider, decision date, and remarks, including inactive team members marked as inactive."
+    exp: EXP-019
+    persona: [PER-02]
+    feature: FEAT-04
+    module: LMS
+    targets: [BRD module §7, BRD module §12, UX journey]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0034
+    status: Confirmed
+    statement: "A manager can filter the leave decision history by team member, leave type, and date range."
+    exp: EXP-019
+    persona: [PER-02]
+    feature: FEAT-04
+    module: LMS
+    targets: [BRD module §7, BRD module §12, UX journey]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0035
+    status: Confirmed
+    statement: The system must remove a request cancelled by the employee and show a clear message if a manager attempts to act on it while the page is open.
+    exp: EXP-020
+    persona: [PER-02]
+    feature: FEAT-04
+    module: LMS
+    targets: [BRD module §7, BRD module §8]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0036
+    status: Confirmed
+    statement: The system must allow valid requests to succeed during a group approval while keeping failed requests selected with their individual error messages.
+    exp: EXP-020
+    persona: [PER-02]
+    feature: FEAT-04
+    module: LMS
+    targets: [BRD module §7, BRD module §8]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0037
+    status: Confirmed
+    statement: The system must display a message stating all requests have been decided when no waiting leave requests exist for the approver.
+    exp: EXP-021
+    persona: [PER-02]
+    feature: FEAT-04
+    module: LMS
+    targets: [UX journey]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18

@@ -1,0 +1,65 @@
+pack: nontech
+app: PMS
+revision: "0.4"
+saved: 2026-12-18
+items:
+  - id: NT-0001
+    status: Confirmed
+    statement: A manager can approve a leave request.
+    exp: EXP-001
+    persona: [PER-02]
+    feature: FEAT-04
+    module: LMS
+    targets: [BRD module §7, UX journey]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-17
+  - id: NT-0002
+    status: Confirmed
+    statement: A manager can reject a leave request.
+    exp: EXP-002
+    persona: [PER-02]
+    feature: FEAT-04
+    module: LMS
+    targets: [BRD module §7, UX journey]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-17
+  - id: NT-0003
+    status: Confirmed
+    statement: "An employee can request Casual, Sick, or Earned leave by selecting the leave type, first day, and last day."
+    exp: EXP-003
+    persona: [PER-01]
+    feature: FEAT-03
+    module: LMS
+    targets: [BRD module §7, BRD module §9, UX journey]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0004
+    status: Confirmed
+    statement: "The system must count leave in full calendar days only, including weekends and both the first and last day."
+    exp: EXP-004
+    persona: [PER-01]
+    feature: FEAT-03
+    module: LMS
+    targets: [BRD module §8]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
+  - id: NT-0005
+    status: Confirmed
+    statement: An employee can see the total number of leave days calculated while entering the dates.
+    exp: EXP-004
+    persona: [PER-01]
+    feature: FEAT-03
+    module: LMS
+    targets: [BRD module §7, UX journey]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18

@@ -1,0 +1,183 @@
+saved: 2026-12-18
+author: Rajesh Verma
+expectations:
+  - exp: EXP-001
+    by: Rajesh Verma
+    text: Manager should be able to approve leave
+    status: Confirmed
+    clarifications: []
+    ids: [NT-0001]
+  - exp: EXP-002
+    by: Rajesh Verma
+    text: Manager should be able to reject leave
+    status: Confirmed
+    clarifications: []
+    ids: [NT-0002]
+  - exp: EXP-003
+    by: Rajesh Verma
+    text: "As an employee, I want to request leave of three kinds (Casual, Sick or Earned) for a range of dates, choosing the type and the first and last day."
+    status: Confirmed
+    clarifications: []
+    ids: [NT-0003]
+  - exp: EXP-004
+    by: Rajesh Verma
+    text: "Leave is taken in full days only. Every calendar day counts, weekends included, and the first and last day are both counted. While I type the dates I want to see how many days I am asking for."
+    status: Confirmed
+    clarifications: []
+    ids: [NT-0004, NT-0005]
+  - exp: EXP-005
+    by: Rajesh Verma
+    text: "I should be able to ask for leave in the past, for example sick leave after I was already back, and for any future date, with no limit on how long a request can be. A request cannot start before my date of joining."
+    status: Confirmed
+    clarifications: []
+    ids: [NT-0006, NT-0007]
+  - exp: EXP-006
+    by: Rajesh Verma
+    text: "I must not be able to ask for dates that overlap my other waiting or approved leave, or dates on which I already submitted or had approved attendance. The message should tell me which dates clash."
+    status: Confirmed
+    clarifications: []
+    ids: [NT-0008, NT-0009, NT-0010]
+  - exp: EXP-007
+    by: Rajesh Verma
+    text: I submit the request directly to my manager. There is no draft and no reason to write. After submitting I see a confirmation naming my approver.
+    status: Confirmed
+    clarifications: []
+    ids: [NT-0011, NT-0012]
+  - exp: EXP-008
+    by: Rajesh Verma
+    text: "Until my employee profile is approved I should not be able to request leave, and I should be told why."
+    status: Confirmed
+    clarifications: []
+    ids: [NT-0013]
+  - exp: EXP-009
+    by: Rajesh Verma
+    text: "As an employee, I want a list of all my leave requests with dates, type, number of days, the day I asked, the status and my manager's remarks, newest first. I want to filter it by status and by type. Cancelled requests should look dimmed."
+    status: Confirmed
+    clarifications: []
+    ids: [NT-0014, NT-0015, NT-0016]
+  - exp: EXP-010
+    by: Rajesh Verma
+    text: "At the top of my leave page I want to see how many days of each type I have had approved this year, and how many requests are waiting, with the name of the person who has to decide. A day counts in the year in which it falls."
+    status: Confirmed
+    clarifications: []
+    ids: [NT-0017, NT-0018]
+  - exp: EXP-011
+    by: Rajesh Verma
+    text: "I want a note on my leave page saying that leave balances are not tracked and that days are calendar days, so nobody expects an entitlement check."
+    status: Confirmed
+    clarifications: []
+    ids: [NT-0019]
+  - exp: EXP-012
+    by: Rajesh Verma
+    text: "As an employee, I want to cancel a request while it is still waiting for a decision, after a confirmation that explains it cannot be undone. Once my manager has decided, I should not be able to cancel. If the manager decided a moment before, I should be told to refresh."
+    status: Confirmed
+    clarifications: []
+    ids: [NT-0020, NT-0021]
+  - exp: EXP-013
+    by: Rajesh Verma
+    text: "When my manager rejects a request I want to see who rejected it, when, and why. I want to correct the type or the dates and send it again at any time. The original request date stays and the new submission date is recorded. A rejected request cannot be cancelled; it just stays rejected if I do nothing."
+    status: Confirmed
+    clarifications: []
+    ids: [NT-0022, NT-0023, NT-0024]
+  - exp: EXP-014
+    by: Rajesh Verma
+    text: "Approved leave is final: I cannot change or cancel it. Rejected and cancelled requests are never deleted and stay in my list."
+    status: Confirmed
+    clarifications: []
+    ids: [NT-0025, NT-0026]
+  - exp: EXP-015
+    by: Rajesh Verma
+    text: "As a manager, I want to see my team's waiting leave requests with the employee, type, dates, number of days and when it was submitted, and for each one who else in my team is away on those dates, so I can plan cover. People who are no longer active are not listed as away."
+    status: Confirmed
+    clarifications: []
+    ids: [NT-0027, NT-0028]
+  - exp: EXP-016
+    by: Rajesh Verma
+    text: "As a manager, I want to approve one request or several selected requests together; each becomes approved and locked."
+    status: Draft
+    clarifications: []
+    ids: []
+  - exp: EXP-017
+    by: Rajesh Verma
+    text: "As a manager, I want to reject a request, one at a time, and I must give remarks of up to 500 characters so the employee knows what to fix."
+    status: Draft
+    clarifications: []
+    ids: []
+  - exp: EXP-018
+    by: Rajesh Verma
+    text: "A manager sees and decides only their own direct reports' leave and never their own. For the top-level employee, who has no manager, the Admin decides."
+    status: Confirmed
+    clarifications: []
+    ids: [NT-0031, NT-0032]
+  - exp: EXP-019
+    by: Rajesh Verma
+    text: "As a manager, I want a history of decided requests showing the decision, who decided, when and the remarks. I want to filter by team member, leave type and date range. Team members who have since become inactive still appear, marked as inactive."
+    status: Draft
+    clarifications: []
+    ids: []
+  - exp: EXP-020
+    by: Rajesh Verma
+    text: "If an employee cancels a request while I have the page open, the request should disappear with a clear message when I act on it. In a group approval, the ones that failed stay selected with their own message and the rest go through."
+    status: Draft
+    clarifications: []
+    ids: []
+  - exp: EXP-021
+    by: Rajesh Verma
+    text: When nothing is waiting for me I should see a short message saying all requests have been decided.
+    status: Draft
+    clarifications: []
+    ids: []
+  - exp: EXP-022
+    by: Rajesh Verma
+    text: "Notifications stay inside the system. My manager is told when I submit or resubmit a request. I am told when it is rejected, with the remarks, and when it is approved. My manager is told if I cancel. I also see my waiting requests with the approver's name on my dashboard."
+    status: Draft
+    clarifications: []
+    ids: []
+  - exp: EXP-023
+    by: Rajesh Verma
+    text: "On the dashboard, employees and managers see the leave days approved this month and a list of things to do, such as rejected requests to fix and requests waiting. Managers and the Admin also see how many leave requests wait for their approval."
+    status: Draft
+    clarifications: []
+    ids: []
+  - exp: EXP-024
+    by: Rajesh Verma
+    text: "If an employee is deactivated, their waiting leave stays with the approver, who can still approve or reject it. Approved leave stays as it is and has no effect on wages."
+    status: Draft
+    clarifications: []
+    ids: []
+  - exp: EXP-025
+    by: Rajesh Verma
+    text: "When the Admin changes an employee's date of joining, the change must be refused if that employee has waiting or approved leave before the new date. Rejected and cancelled leave do not block it."
+    status: Draft
+    clarifications: []
+    ids: []
+  - exp: EXP-026
+    by: Rajesh Verma
+    text: "When the Admin changes an employee's manager, the employee's waiting leave must move to the new manager, and the former manager can no longer decide it."
+    status: Draft
+    clarifications: []
+    ids: []
+  - exp: EXP-027
+    by: Rajesh Verma
+    text: "The Admin must not be able to deactivate a manager, or change a manager's role to Employee, while leave of that manager's inactive team members is still waiting for a decision. The waiting requests should be shown so they can be decided first."
+    status: Draft
+    clarifications: []
+    ids: []
+  - exp: EXP-028
+    by: Rajesh Verma
+    text: "If the check against attendance cannot be done when I submit leave, my request must not be submitted. I should see a message to try again later, keep the dates I entered, and a rejected request should stay rejected."
+    status: Draft
+    clarifications: []
+    ids: []
+  - exp: EXP-029
+    by: Rajesh Verma
+    text: Approved leave earns no wage and nothing about leave is passed to salary.
+    status: Draft
+    clarifications: []
+    ids: []
+  - exp: EXP-030
+    by: Rajesh Verma
+    text: "The leave pages should respond quickly for about 25 people using them at the same time, be available from 8 am to 8 pm every day, work in current Chrome and Edge on a 1366 px screen, and not rely on colour alone to show status."
+    status: Draft
+    clarifications: []
+    ids: []

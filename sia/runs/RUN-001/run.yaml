@@ -89,7 +89,7 @@ documents:
       - id: A
         sections: "Journey index (1 journeys, 1 screens)"
         reviewers: [Product owner, Business stakeholder]
-        status: In-review
+        status: Needs-regeneration
         rev: 2
         uses: [NT-0001, NT-0002]
         reviews:
@@ -99,6 +99,7 @@ documents:
             date: 2026-12-18
             rev: 2
             comment: Reviewed and good to go
+        stale_reason: Requirement NT-0002 changed (now NT-0030)
     links: { UJ-LMS-01: [NT-0001, NT-0002], SCR-LMS-01: [NT-0001, NT-0002] }
   - code: PMS-UXS-LMS
     type: Other
@@ -108,7 +109,7 @@ documents:
       - id: A
         sections: UX summaries (1 screens)
         reviewers: [Product owner, Business stakeholder]
-        status: In-review
+        status: Needs-regeneration
         rev: 2
         uses: [NT-0001, NT-0002]
         reviews:
@@ -118,6 +119,7 @@ documents:
             date: 2026-12-18
             rev: 2
             comment: Reviewed and good to go
+        stale_reason: Requirement NT-0002 changed (now NT-0030)
     links: { UJ-LMS-01: [NT-0001, NT-0002], SCR-LMS-01: [NT-0001, NT-0002] }
   - code: PMS-BRD-M3-LMS
     type: BRD
@@ -127,7 +129,7 @@ documents:
       - id: A
         sections: §1–§6
         reviewers: [Product owner, Business analyst]
-        status: In-review
+        status: Needs-regeneration
         rev: 1
         uses: [NT-0001, NT-0002]
         links:
@@ -143,10 +145,11 @@ documents:
             date: 2026-12-18
             rev: 1
             comment: Reviewed and good to go
+        stale_reason: Requirement NT-0002 changed (now NT-0030)
       - id: B
         sections: §7
         reviewers: [Business analyst, Module SME]
-        status: In-review
+        status: Needs-regeneration
         rev: 2
         uses: [NT-0001, NT-0002]
         links: { FR-LMS-001: [NT-0001], FR-LMS-002: [NT-0002] }
@@ -158,10 +161,11 @@ documents:
             date: 2026-12-18
             rev: 2
             comment: Reviewed and good to go
+        stale_reason: Requirement NT-0002 changed (now NT-0030)
       - id: C
         sections: §8–§9
         reviewers: [Business analyst, Module SME]
-        status: In-review
+        status: Needs-regeneration
         rev: 3
         uses: [NT-0001, NT-0002]
         links: { BR-LMS-001: [NT-0001, NT-0002], BR-LMS-002: [NT-0001, NT-0002], LeaveRequest.status: [NT-0001, NT-0002] }
@@ -172,11 +176,13 @@ documents:
             date: 2026-12-18
             rev: 3
             comment: Reviewed and good to go
+        stale_reason: Requirement NT-0002 changed (now NT-0030)
       - id: D
         sections: §10–§17
         reviewers: [Business analyst, Product owner]
-        status: Draft
+        status: Needs-regeneration
         rev: 4
         uses: [NT-0001, NT-0002]
         links: { NFR-LMS-01: [NT-0001, NT-0002], FR-LMS-001: [NT-0001], FR-LMS-002: [NT-0002] }
+        stale_reason: Requirement NT-0002 changed (now NT-0030)
 coverage: { total: 2, covered: 2, orphans: 0 }

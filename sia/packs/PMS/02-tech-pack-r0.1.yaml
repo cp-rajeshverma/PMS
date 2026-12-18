@@ -1,0 +1,17 @@
+pack: tech
+app: PMS
+revision: "0.1"
+saved: 2026-12-18
+items:
+  - id: T-0001
+    status: Confirmed
+    statement: The leave pages must support current Chrome and Edge browsers at a 1366 px screen width.
+    exp: EXP-030
+    persona: [PER-01, PER-02]
+    feature: FEAT-03
+    module: LMS
+    targets: [HLD Part01 §6, Standards]
+    assumed: false
+    note: ""
+    confirmed_by: Rajesh Verma (for Product owner)
+    confirmed: 2026-12-18
