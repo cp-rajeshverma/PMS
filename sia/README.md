@@ -28,6 +28,24 @@ sia/
 └── events.log            one line per action (smd-conventions §8 format)
 ```
 
+## File naming in packs/<APP>/ (proposed, not yet in force)
+
+Files in `packs/<APP>/` are named so that a plain alphabetical listing reads in the order the work happens:
+
+    <NN>-<kind>[-<MOD>]-r0.<N>.yaml
+
+- `<NN>` is the two-digit number of the SIA screen that writes the file (the same number shown in the left navigation): `01` Vision canvas, `02` Expectations, `03` Journeys, `04` Artifact factory, `05` Section review.
+- `<kind>` says what the file holds, in lower case with hyphens: `vision-answers`, `vision-context`, `expectations`, `nontech-pack`, `tech-pack`, `journeys`.
+- `-<MOD>` is added only when the file belongs to one module (for example `03-journeys-lms-r0.2.yaml`).
+- `r0.<N>` is the revision, as everywhere else in SIA. A file is never replaced; a change is a new revision.
+- Within a screen the kinds sort alphabetically; within a kind the revisions sort by number (past `r0.9`, `r0.10` lists before `r0.2`; read the revision, not the list order).
+
+Example listing: `01-vision-answers-r0.5.yaml`, `01-vision-context-r0.4.yaml`, `02-expectations-r0.5.yaml`, `02-nontech-pack-r0.2.yaml`, `03-journeys-lms-r0.2.yaml`.
+
+Run documents are not affected: they already carry their document code (`PMS-BRD-M3-LMS-r0.3.md`) and live under `runs/RUN-nnn/docs/<stage>/`.
+
+Status: this section is the proposed rule. It comes into force when the page, the tests and the SMD refresh read the new names and the existing files are renamed once (a one-time migration; SIA's no-replace rule applies to saves, not to this rename).
+
 ## Safety rules
 
 - The repository folder is opened read only; the page has no way to write to it.
