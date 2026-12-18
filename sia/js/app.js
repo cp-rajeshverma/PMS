@@ -46,7 +46,7 @@ const STEPS = [
   { n: 1, id: 'vision', title: 'Vision canvas', who: 'Sponsor, product owner', out: 'Vision & Objective (Stage 0 addendum)', type: 'Vision' },
   { n: 2, id: 'expectations', title: 'Expectations and translator', who: 'Any stakeholder', out: 'Non-tech and tech requirement packs' },
   { n: 3, id: 'journeys', title: 'Journeys', who: 'Product owner, business stakeholder', out: 'UX journey index and UX summaries' },
-  { n: 4, id: 'factory', title: 'Artifact factory', who: 'Business analyst', out: 'Module BRD, one review chunk at a time', type: 'BRD' },
+  { n: 4, id: 'factory', title: 'Artifact factory', who: 'Business analyst', out: 'Module BRD and module HLD (Part02), one review chunk at a time', type: 'BRD' },
   { n: 5, id: 'review', title: 'Section review', who: 'Reviewer by role', out: 'Validated review chunks, on behalf of each role' }
 ];
 
@@ -55,7 +55,7 @@ const STAGE_NAMES = { S0: 'Initiation & Governance', S1: 'Discovery & UX', S2: '
 const NAV = [
   { stage: 'S0', items: [{ id: 'vision', n: 1, title: 'Vision canvas', type: 'Vision', subs: [['canvas', 'Questions'], ['build', 'Review and build']] }] },
   { stage: 'S1', items: [{ id: 'expectations', n: 2, title: 'Expectations', subs: [['list', 'Expectations'], ['playback', 'Playback'], ['packs', 'Requirement packs']] }, { id: 'journeys', n: 3, title: 'Journeys', type: 'Other', subs: [['inputs', 'Inputs'], ['prompt', 'Prompt and answer'], ['draft', 'Draft and save']] }] },
-  { stage: 'S2', items: [{ id: 'factory', n: 4, title: 'Artifact factory', type: 'BRD', subs: [['inputs', 'Module and inputs'], ['A', 'Chunk A · §1–§6'], ['B', 'Chunk B · §7'], ['C', 'Chunk C · §8–§9'], ['D', 'Chunk D · §10–§17'], ['coverage', 'Coverage'], ['shadow', 'Shadow run']] }] }
+  { stage: 'S2', items: [{ id: 'factory', n: 4, title: 'Artifact factory', type: 'BRD', subs: [['inputs', 'Module and inputs'], ['A', 'Chunk A · §1–§6'], ['B', 'Chunk B · §7'], ['C', 'Chunk C · §8–§9'], ['D', 'Chunk D · §10–§17'], ['hld', 'HLD Part02 · inputs'], ['F-A', 'HLD chunk F-A · §1–§2, §3.1'], ['F-B', 'HLD chunk F-B · §3.2'], ['F-C', 'HLD chunk F-C · §4–§5'], ['coverage', 'Coverage'], ['shadow', 'Shadow run']] }] }
 ];
 const REVIEW = { id: 'review', n: 5, title: 'Section review' };
 const stageName = s => (state.stages && state.stages[s]) || STAGE_NAMES[s] || s;

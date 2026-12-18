@@ -4,6 +4,7 @@ app: PMS
 prj: PMS
 project_name: Payroll Management System
 author: Rajesh Verma
+author_title: Enterprise Architect          # shown in HLD prompts as "Rajesh Verma (Enterprise Architect)"
 modules: [EIMS, AMS, LMS, SMS, SUP]
 module_numbers: { EIMS: 1, AMS: 2, LMS: 3, SMS: 4, SUP: 5 }   # PMS-BRD-M<n>-<MOD>
 growth_default_pct: 15

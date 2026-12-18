@@ -536,12 +536,12 @@ function checkChunk(def, text) {
 }
 const chunkOpen = (id, rev) => `<!-- sia-chunk ${id} rev ${rev} -->`, chunkClose = id => `<!-- /sia-chunk ${id} -->`;
 function splitChunks(text) {
-  const out = {}, re = /<!-- sia-chunk ([A-Z]) rev ([\d.]+) -->\n([\s\S]*?)\n<!-- \/sia-chunk \1 -->/g; let m;
+  const out = {}, re = /<!-- sia-chunk ([A-Z](?:-[A-Z])?) rev ([\d.]+) -->\n([\s\S]*?)\n<!-- \/sia-chunk \1 -->/g; let m;
   while ((m = re.exec(String(text).replace(/\r/g, '')))) out[m[1]] = { rev: m[2], text: m[3] };
   return out;
 }
-function mergeChunks(chunks) {
-  return BRD_CHUNKS.filter(d => chunks[d.id]).map(d => `${chunkOpen(d.id, chunks[d.id].rev)}\n${String(chunks[d.id].text).replace(/\s+$/, '')}\n${chunkClose(d.id)}`).join('\n\n') + '\n';
+function mergeChunks(chunks, defs) {
+  return (defs || BRD_CHUNKS).filter(d => chunks[d.id]).map(d => `${chunkOpen(d.id, chunks[d.id].rev)}\n${String(chunks[d.id].text).replace(/\s+$/, '')}\n${chunkClose(d.id)}`).join('\n\n') + '\n';
 }
 /* PR-03: customer-facing text must not name an AI tool or a prompt. Returns up to 5 short snippets around each hit (empty when clean). */
 const TOOL_RE = /\b(?:AI|A\.I\.|LLM|ChatGPT|Claude|GPT-?\d?|Copilot|Gemini|language model)\b|\b(?:the|this|your)\s+(?:prompt|assistant)\b/gi;
@@ -596,6 +596,108 @@ function docCounts(md, mod) {
 }
 
 
+/* ---------- screen 4 (HLD): module HLD Part02 Functional, one review chunk at a time; chunk F-B grows one function per run ---------- */
+const HLD2_CHUNKS = [
+  { id: 'F-A', sections: '§1–§2 and §3.1', nums: ['1', '2', '3.1'], reviewers: ['Enterprise architect', 'Architect'] },
+  { id: 'F-B', sections: '§3.2 (one function per run)', nums: ['3.2'], reviewers: ['Architect', 'Dev lead'] },
+  { id: 'F-C', sections: '§4–§5', nums: ['4', '5'], reviewers: ['Architect', 'Dev lead'] }
+];
+const HLD_KINDS = ['function', 'api', 'job', 'event', 'entity'];
+const hldIdRe = (kind, mod) => ({
+  function: new RegExp('^' + esc(mod) + '\\d{4}$'), api: new RegExp('^API-' + esc(mod) + '-\\d{2,}$'), job: new RegExp('^JOB-' + esc(mod) + '-\\d{2,}$'),
+  event: /^[a-z][a-z0-9]*\.[a-z0-9-]+\.[a-z0-9-]+$/, entity: /^[A-Z][A-Z0-9_]+$/ }[kind]);
+/* Every id the BRD defines for the module (FR, BR, VR, NFR, NOT, JOB, DEP, WDG, RPT, CON …). */
+function brdIdSet(md, mod) { return new Set(String(md || '').match(new RegExp('\\b[A-Z]{2,5}-' + esc(mod) + '-\\d+\\b', 'g')) || []); }
+/* What the design must cover: functional requirements, rules and NFRs. */
+const brdRequirementIds = (md, mod) => [...brdIdSet(md, mod)].filter(i => /^(FR|BR|VR|NFR)-/.test(i)).sort();
+/* The volumes table of the BRD, copied as markdown (never recalculated). */
+function volumeTableFromBrd(md) {
+  const lines = String(md || '').replace(/\r/g, '').split('\n'), i = lines.findIndex(l => /^\|\s*Volume type\s*\|/i.test(l)); if (i < 0) return '';
+  let j = i; while (j < lines.length && /^\s*\|/.test(lines[j])) j++; return lines.slice(i, j).join('\n');
+}
+/* Functions of the system function index (§3.1.5) in order: [{ id, name, n }] where n is the chapter number §3.2.n. */
+function functionIndex(faText, mod) {
+  const t = String(faText || '').replace(/\r/g, ''), at = t.search(/^#{3,4}\s+3\.1\.5\b/m); if (at < 0) return [];
+  const out = [], seen = new Set(), re = new RegExp('^\\|\\s*(' + esc(mod) + '\\d{4})\\s*\\|\\s*([^|]+?)\\s*\\|', 'gm'); let m; const body = t.slice(at);
+  while ((m = re.exec(body))) if (!seen.has(m[1])) { seen.add(m[1]); out.push({ id: m[1], name: m[2], n: out.length + 1 }); }
+  return out;
+}
+/* Function chapters inside chunk F-B: "#### 3.2.n LMS00n0 – name". */
+function splitFunctions(text) {
+  const lines = String(text || '').replace(/\r/g, '').split('\n'), heads = [];
+  lines.forEach((l, i) => { const m = /^#### 3\.2\.(\d+)\s+([A-Z]{2,5}\d{4})\s+–/.exec(l); if (m) heads.push({ i, n: +m[1], id: m[2] }); });
+  return { intro: lines.slice(0, heads.length ? heads[0].i : lines.length).join('\n').trim(),
+    funcs: heads.map((h, k) => ({ n: h.n, id: h.id, text: lines.slice(h.i, k + 1 < heads.length ? heads[k + 1].i : lines.length).join('\n').trim() })) };
+}
+/* Add one function chapter to the F-B text of the earlier runs; a chapter with the same function id is replaced (rework). */
+function addFunction(prevText, newText) {
+  const p = splitFunctions(prevText), n = splitFunctions(newText), map = new Map(p.funcs.map(f => [f.id, f]));
+  for (const f of n.funcs) map.set(f.id, f);
+  return [p.intro || n.intro, ...[...map.values()].sort((a, b) => a.n - b.n).map(f => f.text)].filter(Boolean).join('\n\n');
+}
+/* Section check for an HLD chunk. F-B needs the §3.2 heading only on its first run, and at least one function chapter. */
+function checkHldChunk(def, text, hasPrev) {
+  const have = Object.keys(mdSections(text)), under = k => def.nums.some(n => k === n || k.startsWith(n + '.')) || (def.id !== 'F-C' && k === '3');
+  const missing = def.id === 'F-B' ? [] : def.nums.filter(n => !have.includes(n)), extra = have.filter(k => !under(k));
+  if (def.id === 'F-B') { if (!hasPrev && !have.includes('3.2')) missing.push('3.2'); if (!splitFunctions(text).funcs.length) missing.push('3.2.n (a function chapter "#### 3.2.n <id> – <name>")'); }
+  return { missing, extra };
+}
+/* Validate a parsed sia-chunk block for the HLD. c: { def, mod, brd (Set of ids the BRD defines), others (ids defined in other chunks, as [{id, kind}]), prevText } */
+function readHldChunk(data, c) {
+  if (!data || typeof data.document !== 'string' || !data.document.trim()) return { ok: false, error: 'The answer has no document text. Ask the assistant to follow the output contract.' };
+  if (data.chunk && String(data.chunk) !== c.def.id) return { ok: false, error: `The answer is for chunk ${data.chunk}, but you asked for chunk ${c.def.id}.` };
+  if (data.part && String(data.part) !== 'Part02') return { ok: false, error: `The answer is for ${data.part}, but this is Part02.` };
+  const others = new Map((c.others || []).map(o => [o.id, o.kind]));
+  const sources = (Array.isArray(data.sources) ? data.sources : []).filter(x => x && x.id).map(x => ({ id: String(x.id), kind: String(x.kind || ''), section: x.section == null ? '' : String(x.section), brd: idList(x.brd), ux: idList(x.ux), pack: idList(x.pack), ...(x.cross_cutting ? { cross_cutting: true } : {}) }));
+  const mine = new Set(), issues = { badKind: [], badIds: [], duplicates: [], crossDup: [], crossRef: [], unknownBrd: [], noTrace: [], notInText: [] };
+  for (const x of sources) {
+    if (!HLD_KINDS.includes(x.kind)) issues.badKind.push(x.id); else if (!hldIdRe(x.kind, c.mod).test(x.id)) issues.badIds.push(x.id);
+    if (mine.has(x.id)) issues.duplicates.push(x.id); mine.add(x.id);
+    /* A function is defined in the index (F-A) and again by its chapter (F-B); an entity is drawn in F-A. Those are references, not second definitions. */
+    if (others.has(x.id)) ((x.kind === 'function' || x.kind === 'entity') ? issues.crossRef : issues.crossDup).push(x.id);
+    for (const b of x.brd) if (!c.brd.has(b)) issues.unknownBrd.push(`${x.id}: ${b}`);
+    if (!x.brd.length && !x.cross_cutting) issues.noTrace.push(x.id);
+    if (!c.data_ok && !String(data.document).includes(x.id)) issues.notInText.push(x.id);
+  }
+  const sec = checkHldChunk(c.def, data.document, !!c.prevText);
+  const open_items = (Array.isArray(data.open_items) ? data.open_items : []).filter(o => o && (o.id || o.question)).map(o => ({ id: String(o.id || ''), question: String(o.question || ''), owner: String(o.owner || '') }));
+  const questions = (Array.isArray(data.questions) ? data.questions : []).slice(0, 4).map((q, i) => ({ id: q.id || 'Q' + (i + 1), section: String(q.section || ''), question: String(q.question || ''), recommended: q.recommended == null ? '' : String(q.recommended) })).filter(q => q.question);
+  const anchor_changes = (Array.isArray(data.anchor_changes) ? data.anchor_changes : []).filter(a => a && a.change).map(a => ({ document: String(a.document || ''), change: String(a.change), reason: String(a.reason || '') }));
+  const blocking = sec.missing.length + sec.extra.length + issues.badKind.length + issues.duplicates.length + issues.crossDup.length + issues.unknownBrd.length + issues.noTrace.length;
+  return { ok: true, text: data.document.replace(/\s+$/, ''), sources, open_items, questions, anchor_changes, sec, issues, blocking, tool: toolHits(data.document) };
+}
+/* Coverage of the BRD requirements by the HLD: every FR, BR, VR and NFR must be named by at least one entry; a function, API or job that names no BRD id must be marked cross-cutting. */
+function hldCoverage(required, chunks) {
+  const all = Object.values(chunks).flatMap(c => c.sources || []), by = {};
+  for (const x of all) for (const b of (x.brd || [])) (by[b] = by[b] || []).push(x.id);
+  const uncovered = required.filter(r => !by[r]), orphans = all.filter(x => ['function', 'api', 'job'].includes(x.kind) && !(x.brd || []).length && !x.cross_cutting).map(x => x.id);
+  return { by, uncovered, orphans, entries: all.length, total: required.length, covered: required.length - uncovered.length, pass: !uncovered.length && !orphans.length && all.length > 0 };
+}
+/* Merge the F-B sidecar entry of this run into the earlier ones (earlier functions stay; a re-run of a function replaces its own entries). */
+function mergeHldSide(prev, R, rev) {
+  prev = prev || {}; const ids = new Set(R.sources.map(x => x.id)), keep = (prev.sources || []).filter(x => !ids.has(x.id));
+  const oi = new Set((R.open_items || []).map(o => o.id)), ch = new Set((R.anchor_changes || []).map(a => a.change));
+  return { rev, sources: [...keep, ...R.sources], open_items: [...(prev.open_items || []).filter(o => !oi.has(o.id)), ...R.open_items],
+    ...((prev.closed_items || []).length ? { closed_items: prev.closed_items } : {}), questions: R.questions, anchor_changes: [...(prev.anchor_changes || []).filter(a => !ch.has(a.change)), ...R.anchor_changes] };
+}
+/* One more row in the revision table of §1.1, written after the last row of that table. */
+function addRevisionRow(text, o) {
+  const lines = String(text).split('\n'), h = lines.findIndex(l => /^###\s+1\.1\b/.test(l)); if (h < 0) return text;
+  let i = h + 1; while (i < lines.length && !/^\s*\|/.test(lines[i])) i++; while (i < lines.length && /^\s*\|/.test(lines[i])) i++;
+  lines.splice(i, 0, `| ${o.version} | ${o.rev} | ${o.date} | ${o.author} | ${o.remark} |`); return lines.join('\n');
+}
+const LONG_MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const docDate = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso); return m ? `${m[3]}-${LONG_MONTH[+m[2] - 1]}-${m[1]}` : iso; };
+/* The open items still open and the ones closed so far, from the sidecar chunks, for the next prompt. */
+function carryText(side) {
+  const open = [], closed = [], seenC = new Set();
+  for (const c of Object.values(side || {})) { for (const o of c.closed_items || []) { closed.push(o); seenC.add(o.id); } }
+  for (const c of Object.values(side || {})) for (const o of c.open_items || []) if (!seenC.has(o.id)) open.push(o);
+  return (open.length ? 'OPEN ITEMS (still open; carry forward, do not decide):\n' + open.map(o => `- ${o.id}: ${o.question} (${o.owner})`).join('\n') : 'OPEN ITEMS: none') +
+    (closed.length ? '\n\nCLOSED ITEMS (decided by the owner; the design follows these):\n' + closed.map(o => `- ${o.id}: ${o.decision}`).join('\n') : '');
+}
+
+
 /* ---------- Screen 5: section review (validate or send back, on behalf of a role) ---------- */
 function reviewStage(path) { const m = /\/docs\/(\d\d)-/.exec(String(path)); return m ? Number(m[1]) : 'X'; }
 function pendingRoles(chunk) {
@@ -631,7 +733,7 @@ function applyReview(run, a) {
   return { run: { ...run, documents }, status: nc.status, entry, stage: reviewStage(doc.path), left: pendingRoles(nc) };
 }
 
-const api = { toolHits, reviewStage, pendingRoles, applyReview, BRD_CHUNKS, checkChunk, splitChunks, mergeChunks, chunkOpen, readChunk, coverageReport, extractTopSections, docCounts, nonTechForModule, nonTechText, existingIndexText, readJourneys, journeyIndexMd, uxSummariesMd, journeyLinks, contextSummary, packIndex, expectationsText, readTranslation, packFile, readPack, confirmItems, acceptChange, markStale, packCounts, mdTables, mdSections, missingSections, stripFrontMatter, sectionRows, visionContext, volumeTables, checkVolumes, toYaml, parseYaml, fill, extractPrompt, extractFence, parseAnswer, projection, nextId, nextRevision, latestRevisionFile, eventLine, frontMatter, today };
+const api = { HLD2_CHUNKS, HLD_KINDS, brdIdSet, brdRequirementIds, volumeTableFromBrd, functionIndex, splitFunctions, addFunction, checkHldChunk, readHldChunk, hldCoverage, mergeHldSide, addRevisionRow, docDate, carryText, toolHits, reviewStage, pendingRoles, applyReview, BRD_CHUNKS, checkChunk, splitChunks, mergeChunks, chunkOpen, readChunk, coverageReport, extractTopSections, docCounts, nonTechForModule, nonTechText, existingIndexText, readJourneys, journeyIndexMd, uxSummariesMd, journeyLinks, contextSummary, packIndex, expectationsText, readTranslation, packFile, readPack, confirmItems, acceptChange, markStale, packCounts, mdTables, mdSections, missingSections, stripFrontMatter, sectionRows, visionContext, volumeTables, checkVolumes, toYaml, parseYaml, fill, extractPrompt, extractFence, parseAnswer, projection, nextId, nextRevision, latestRevisionFile, eventLine, frontMatter, today };
 root.SIA = api;
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

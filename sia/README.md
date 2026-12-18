@@ -13,6 +13,7 @@ Concept: `SIA/sia-concept-note.md` in the project workspace (v0.1). Decisions ta
    2. **Expectations** (S1): plain-language expectations become confirmed requirement packs.
    3. **Journeys** (S1): journeys, screens and UX summaries, checked against the requirement ids.
    4. **Artifact factory** (S2): the module BRD, one review chunk at a time (A §1–§6, B §7, C §8–§9, D §10–§17), with a coverage check, and an optional read-only shadow run against the approved BRD (counts only).
+      The same screen also handles the module HLD, Part02 Functional (switch with the BRD / HLD buttons): chunk F-A (§1–§2, §3.1), F-B (§3.2, **one function per run**, each run adds or replaces one function chapter) and F-C (§4–§5). It fills the HLD prompt placeholders, reads back the `sia-chunk` block, adds a revision row to §1.1, saves a new `-r0.N` document and sidecar, and checks BRD coverage against the module BRD draft (the F-C chunk carries the coverage flag). An HLD draft written by hand is registered with **Register it as Draft**; nothing is marked validated. Part03 Datamodel is not covered yet.
    5. **Section review** (all stages): validate or send back each chunk on behalf of a reviewer role. Chunk B cannot be validated while coverage fails; a chunk that needs regeneration cannot be validated.
 
 In manual mode each step builds a prompt, you run it in your assistant of choice and paste the answer back.
@@ -29,7 +30,7 @@ sia/
 ├── js/vision.js          screen 1  Vision canvas
 ├── js/translator.js      screen 2  Expectations and translator
 ├── js/journeys.js        screen 3  Journeys
-├── js/factory.js         screen 4  Artifact factory (module BRD, chunk by chunk)
+├── js/factory.js         screen 4  Artifact factory (module BRD and HLD Part02, chunk by chunk)
 ├── js/review.js          screen 5  Section review
 ├── test/core.test.mjs    node sia/test/core.test.mjs
 ├── sia-config.yaml       settings

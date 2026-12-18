@@ -420,4 +420,111 @@ t('tool words: names of tools are flagged with context, ordinary words are not',
   assert.equal(C.toolHits('Leave is recorded. Please contact the manager.'), false);
 });
 
+/* ---------- HLD Part02 in the artifact factory ---------- */
+const FA = `## 1. Document control
+
+### 1.1 Version / revision history
+
+| Version | Revision | Date | Author | Change remark |
+| --- | --- | --- | --- | --- |
+| 1.0 | 0.1 | 18-Dec-2026 | Rajesh Verma | first |
+
+### 1.2 Review and approval
+
+| Role | Name |
+| --- | --- |
+
+## 2. Introduction
+
+### 2.1 Reference documents
+
+## 3. Module
+
+### 3.1 Preread
+
+#### 3.1.5 System function index
+
+| Function id | System function | Type |
+| --- | --- | --- |
+| LMS0010 | View leave summary | Screen |
+| LMS0020 | Cancel a waiting leave request | Screen |
+| LMS0030 | Submit | Screen |
+
+Text mentioning | LMS0099 | not in the index table.`;
+const F1 = `### 3.2 Leave system functions\n\nIntro text.\n\n#### 3.2.1 LMS0010 – View leave summary (Module: LMS, Draft)\n\nBody one.`;
+const F2 = `#### 3.2.2 LMS0020 – Cancel a waiting leave request (Module: LMS, Draft)\n\nBody two.`;
+t('HLD chunk ids like F-A are split and merged in order', () => {
+  const doc = C.mergeChunks({ 'F-B': { rev: '0.2', text: F1 }, 'F-A': { rev: '0.1', text: FA } }, C.HLD2_CHUNKS);
+  assert.ok(doc.indexOf('sia-chunk F-A rev 0.1') < doc.indexOf('sia-chunk F-B rev 0.2'));
+  const back = C.splitChunks(doc);
+  assert.deepEqual(Object.keys(back), ['F-A', 'F-B']); assert.equal(back['F-B'].rev, '0.2'); assert.equal(back['F-A'].text, FA);
+  assert.deepEqual(Object.keys(C.splitChunks(C.mergeChunks({ A: { rev: '0.1', text: '## 1. x' } }))), ['A']);
+});
+t('function index is read from §3.1.5 only, in order', () => {
+  assert.deepEqual(C.functionIndex(FA, 'LMS').map(f => f.id + ':' + f.n), ['LMS0010:1', 'LMS0020:2', 'LMS0030:3']);
+  assert.deepEqual(C.functionIndex('no index here', 'LMS'), []);
+});
+t('F-B grows one function per run and a redo replaces the chapter', () => {
+  assert.deepEqual(C.splitFunctions(F1).funcs.map(f => f.id), ['LMS0010']);
+  const two = C.addFunction(F1, F2); assert.deepEqual(C.splitFunctions(two).funcs.map(f => f.id), ['LMS0010', 'LMS0020']); assert.ok(two.startsWith('### 3.2 Leave'));
+  const redo = C.addFunction(two, F2.replace('Body two', 'Body two again')); const f = C.splitFunctions(redo).funcs;
+  assert.equal(f.length, 2); assert.ok(f[1].text.includes('again')); assert.ok(redo.includes('Intro text.'));
+  assert.ok(C.addFunction('', F1).includes('### 3.2'));
+});
+t('HLD section check: F-A needs §1, §2, §3.1 and rejects §3.2; F-B needs a function chapter', () => {
+  const [A, B, Cc] = C.HLD2_CHUNKS;
+  assert.deepEqual(C.checkHldChunk(A, FA, false), { missing: [], extra: [] });
+  assert.deepEqual(C.checkHldChunk(A, FA + '\n\n### 3.2 Functions', false).extra, ['3.2']);
+  assert.deepEqual(C.checkHldChunk(A, '## 1. x\n\n## 2. y', false).missing, ['3.1']);
+  assert.deepEqual(C.checkHldChunk(B, F1, false), { missing: [], extra: [] });
+  assert.deepEqual(C.checkHldChunk(B, F2, true), { missing: [], extra: [] });
+  assert.equal(C.checkHldChunk(B, F2, false).missing[0], '3.2');
+  assert.equal(C.checkHldChunk(B, '### 3.2 Functions\n\nnothing', false).missing.length, 1);
+  assert.deepEqual(C.checkHldChunk(Cc, '## 4. NFR\n\n### 4.1 NFR summary\n\n## 5. Appendix', false), { missing: [], extra: [] });
+});
+const BRDTXT = `## 7\n| FR-LMS-001 | x |\n| FR-LMS-002 | y |\nBR-LMS-001 NFR-LMS-01 NOT-LMS-01 JOB-LMS-01 DEP-LMS-01 US-LMS-001\n\n## 13. NFR\n\n| Volume type | Year 1 | Growth % per year | Peak |\n| --- | --- | --- | --- |\n| Registered users (VOL-01) | 100 | 15% | |\n\nafter`;
+t('BRD ids and the volumes table are read from the BRD draft', () => {
+  assert.deepEqual(C.brdRequirementIds(BRDTXT, 'LMS'), ['BR-LMS-001', 'FR-LMS-001', 'FR-LMS-002', 'NFR-LMS-01']);
+  assert.ok(C.brdIdSet(BRDTXT, 'LMS').has('NOT-LMS-01')); assert.ok(!C.brdIdSet(BRDTXT, 'AMS').has('FR-LMS-001'));
+  assert.equal(C.volumeTableFromBrd(BRDTXT).split('\n').length, 3); assert.equal(C.volumeTableFromBrd('none'), '');
+});
+const ans = o => ({ part: 'Part02', chunk: 'F-B', document: F2, sources: [{ id: 'LMS0020', kind: 'function', section: '§3.2.2', brd: ['FR-LMS-001'], ux: ['SCR-LMS-01'], pack: ['T-0001'] }, { id: 'API-LMS-03', kind: 'api', section: '§3.2.2.5.5', brd: ['FR-LMS-001'] }], open_items: [], questions: [], anchor_changes: [{ document: 'Part02 anchor', change: 'add x', reason: 'y' }], ...o });
+const rc = o => ({ def: C.HLD2_CHUNKS[1], mod: 'LMS', brd: C.brdIdSet(BRDTXT, 'LMS'), others: [{ id: 'LMS0010', kind: 'function' }, { id: 'API-LMS-01', kind: 'api' }], prevText: F1, ...o });
+t('an HLD answer that follows the contract is accepted', () => {
+  const r = C.readHldChunk(ans({ document: F2 + '\nAPI-LMS-03' }), rc());
+  assert.ok(r.ok); assert.equal(r.blocking, 0); assert.equal(r.sources.length, 2); assert.equal(r.anchor_changes.length, 1); assert.equal(r.sources[1].ux.length, 0);
+});
+t('HLD answers are blocked for unknown BRD ids, missing trace, wrong kind, clashing API ids and wrong chunk or part', () => {
+  const r = C.readHldChunk(ans({ sources: [
+    { id: 'LMS0020', kind: 'function', brd: ['FR-LMS-999'] }, { id: 'API-LMS-01', kind: 'api', brd: ['FR-LMS-001'] }, { id: 'API-LMS-04', kind: 'api', brd: [] }, { id: 'X', kind: 'widget', brd: ['FR-LMS-001'] }, { id: 'API-LMS-05', kind: 'api', brd: [], cross_cutting: true }] }), rc());
+  assert.deepEqual(r.issues.unknownBrd, ['LMS0020: FR-LMS-999']); assert.deepEqual(r.issues.crossDup, ['API-LMS-01']); assert.deepEqual(r.issues.noTrace, ['API-LMS-04']); assert.deepEqual(r.issues.badKind, ['X']);
+  assert.ok(r.blocking >= 4);
+  assert.ok(!C.readHldChunk(ans({ chunk: 'F-A' }), rc()).ok); assert.ok(!C.readHldChunk(ans({ part: 'Part03' }), rc()).ok); assert.ok(!C.readHldChunk(ans({ document: '' }), rc()).ok);
+});
+t('a function already in the index is a reference, not a clash; sections are checked', () => {
+  const r = C.readHldChunk(ans({ document: F1, sources: [{ id: 'LMS0010', kind: 'function', brd: ['FR-LMS-001'] }] }), rc({ prevText: '' }));
+  assert.deepEqual(r.issues.crossRef, ['LMS0010']); assert.equal(r.blocking, 0);
+  const x = C.readHldChunk(ans({ document: '## 4. NFR\n\n' + F2 }), rc()); assert.deepEqual(x.sec.extra, ['4']); assert.ok(x.blocking > 0);
+});
+t('HLD coverage counts BRD ids named by any entry and flags entries without a BRD id', () => {
+  const req = ['FR-LMS-001', 'FR-LMS-002', 'BR-LMS-001'];
+  const c = C.hldCoverage(req, { 'F-A': { sources: [{ id: 'LMS0010', kind: 'function', brd: ['FR-LMS-001', 'BR-LMS-001'] }] }, 'F-B': { sources: [{ id: 'API-LMS-01', kind: 'api', brd: [] }, { id: 'LMS0100', kind: 'function', brd: [], cross_cutting: true }, { id: 'EV', kind: 'event', brd: [] }] } });
+  assert.deepEqual(c.uncovered, ['FR-LMS-002']); assert.deepEqual(c.orphans, ['API-LMS-01']); assert.equal(c.covered, 2); assert.equal(c.pass, false);
+  assert.equal(C.hldCoverage(req, { x: { sources: [{ id: 'L', kind: 'function', brd: req }] } }).pass, true);
+});
+t('the F-B sidecar entry accumulates across runs and keeps closed items', () => {
+  const prev = { rev: '0.2', sources: [{ id: 'LMS0010', kind: 'function' }, { id: 'API-LMS-01', kind: 'api' }], open_items: [{ id: 'OI-D10', question: 'q', owner: 'o' }], closed_items: [{ id: 'OI-D11', decision: 'd' }], anchor_changes: [{ document: 'd', change: 'c1', reason: 'r' }] };
+  const m = C.mergeHldSide(prev, { sources: [{ id: 'LMS0020', kind: 'function' }, { id: 'LMS0010', kind: 'function', section: 'new' }], open_items: [{ id: 'OI-D12', question: 'q', owner: 'o' }], questions: [], anchor_changes: [{ document: 'd', change: 'c2', reason: 'r' }] }, '0.3');
+  assert.deepEqual(m.sources.map(x => x.id), ['API-LMS-01', 'LMS0020', 'LMS0010']); assert.equal(m.rev, '0.3');
+  assert.deepEqual(m.open_items.map(o => o.id), ['OI-D10', 'OI-D12']); assert.equal(m.closed_items.length, 1); assert.equal(m.anchor_changes.length, 2);
+  assert.equal(C.mergeHldSide(null, { sources: [], open_items: [], questions: [], anchor_changes: [] }, '0.1').closed_items, undefined);
+});
+t('every revision adds one row to the §1.1 table; carry text lists open and closed items', () => {
+  const out = C.addRevisionRow(FA, { version: '1.0', rev: '0.2', date: C.docDate('2026-12-18'), author: 'Rajesh Verma', remark: 'F-B' });
+  const rows = out.split('\n').filter(l => /^\| 1\.0 \|/.test(l)); assert.equal(rows.length, 2); assert.equal(rows[1], '| 1.0 | 0.2 | 18-Dec-2026 | Rajesh Verma | F-B |');
+  assert.ok(out.indexOf(rows[1]) < out.indexOf('### 1.2')); assert.equal(C.addRevisionRow('no heading', { version: '1', rev: '1', date: 'd', author: 'a', remark: 'r' }), 'no heading');
+  const t2 = C.carryText({ 'F-B': { open_items: [{ id: 'OI-D01', question: 'q1', owner: 'EA' }, { id: 'OI-D10', question: 'q2', owner: 'DBA' }], closed_items: [{ id: 'OI-D10', decision: 'done' }] } });
+  assert.ok(/OPEN ITEMS[\s\S]*OI-D01/.test(t2) && !/- OI-D10: q2/.test(t2) && /CLOSED ITEMS[\s\S]*OI-D10: done/.test(t2));
+});
+
 console.log(`\n${n} tests passed`);
