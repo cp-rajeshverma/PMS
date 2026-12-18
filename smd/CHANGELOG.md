@@ -1,5 +1,10 @@
 # SMD changelog
 
+## 2026-12-18 14:37 IST – refresh (SIA: BRD module drafts; no official figure changed)
+
+- Refreshed from commit `37d7d91`. SIA lane: 2 runs, 5 sandbox documents, 16 review chunks (16 reviews pending, 0 needing regeneration); packs: non-tech r0.2; 30 events.
+- SIA data is read from `sia/runs/*/run.yaml`, the latest `nontech-pack` and `tech-pack` files and `sia/events.log` only; it is not counted in stages, gates, artifacts, coverage, findings, scores or health.
+
 ## 2026-12-18 14:23 IST – refresh (SIA: BRD module drafts; no official figure changed)
 
 - Refreshed from commit `7513573`. SIA lane: 2 runs, 5 sandbox documents, 16 review chunks (16 reviews pending, 0 needing regeneration); packs: non-tech r0.2; 30 events.

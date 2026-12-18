@@ -8,7 +8,14 @@ Concept: `SIA/sia-concept-note.md` in the project workspace (v0.1). Decisions ta
 
 1. Open `sia/index.html` in **Chrome or Edge**.
 2. Choose the PMS repository folder (read only) and the `sia` folder (read and write). The browser asks for permission; SIA remembers the folders for next time.
-3. Start a run. Work through the five steps.
+3. Start a run (Runs page). Work through the steps in the left panel, in order:
+   1. **Vision canvas** (S0): answers become a Vision draft and a context pack.
+   2. **Expectations** (S1): plain-language expectations become confirmed requirement packs.
+   3. **Journeys** (S1): journeys, screens and UX summaries, checked against the requirement ids.
+   4. **Artifact factory** (S2): the module BRD, one review chunk at a time (A §1–§6, B §7, C §8–§9, D §10–§17), with a coverage check, and an optional read-only shadow run against the approved BRD (counts only).
+   5. **Section review** (all stages): validate or send back each chunk on behalf of a reviewer role. Chunk B cannot be validated while coverage fails; a chunk that needs regeneration cannot be validated.
+
+In manual mode each step builds a prompt, you run it in your assistant of choice and paste the answer back.
 
 If the folder pickers do not open when the page is opened as a file, serve the folder instead: run `python -m http.server 8080` inside `sia/` and open `http://localhost:8080`.
 
@@ -17,8 +24,13 @@ If the folder pickers do not open when the page is opened as a file, serve the f
 ```
 sia/
 ├── index.html            the page
-├── js/core.js            pure functions (YAML, prompts, ids, revisions); tested
-├── js/app.js             folder access, runs, events
+├── js/core.js            pure functions (YAML, prompts, ids, revisions, coverage, review rules); tested
+├── js/app.js             folder access, runs, events, left navigation
+├── js/vision.js          screen 1  Vision canvas
+├── js/translator.js      screen 2  Expectations and translator
+├── js/journeys.js        screen 3  Journeys
+├── js/factory.js         screen 4  Artifact factory (module BRD, chunk by chunk)
+├── js/review.js          screen 5  Section review
 ├── test/core.test.mjs    node sia/test/core.test.mjs
 ├── sia-config.yaml       settings
 ├── templates/            SIA-only templates
