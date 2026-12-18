@@ -1,12 +1,12 @@
 {
   "meta": {
     "smd_version": "1.3",
-    "generated_at": "2026-12-18T14:37+05:30",
+    "generated_at": "2026-12-18T14:51+05:30",
     "generated_by": "SMD update run",
     "repo_root": "D:\\POC\\PMS",
-    "repo_commit": "37d7d91",
-    "working_tree_note": "Refreshed from commit 37d7d91; SIA files only (no official figure changed).",
-    "previous_snapshot": "snapshots/2026-12-18_1423.json",
+    "repo_commit": "156aca4",
+    "working_tree_note": "Refreshed from commit 156aca4; SIA files only (no official figure changed).",
+    "previous_snapshot": "snapshots/2026-12-18_1437.json",
     "repo_rel_prefix": "../../",
     "remote_base_url": "https://github.com/cp-rajeshverma/PMS/blob/main/",
     "audience": "customer-facing (rule PR-03 applied)",
@@ -12698,6 +12698,22 @@
       "actor": "cp-rajeshverma",
       "kind": "human",
       "type": "commit",
+      "summary": "SIA: chunk D may cite ids from earlier chunks (traceability matrix); prompt clarifies sources are definitions only",
+      "ref": "156aca4"
+    },
+    {
+      "date": "2026-12-18",
+      "actor": "cp-rajeshverma",
+      "kind": "human",
+      "type": "commit",
+      "summary": "SIA: README for screens 1-5; save SIA-lane refresh script as smd/refresh-sia.mjs; usage row; SMD refresh",
+      "ref": "6e9ad80"
+    },
+    {
+      "date": "2026-12-18",
+      "actor": "cp-rajeshverma",
+      "kind": "human",
+      "type": "commit",
       "summary": "SIA: step-number prefix for pack files (01-, 02-, 03-); page, SMD conventions and README updated; 18 files renamed with git mv",
       "ref": "7513573"
     },
@@ -17103,7 +17119,7 @@
       "folder": "sia",
       "kind": "doc",
       "ext": ".log",
-      "size": 5794,
+      "size": 6005,
       "created": "2026-12-17",
       "last_updated": "2026-12-18",
       "last_author": "cp-rajeshverma",
@@ -17139,9 +17155,9 @@
       "folder": "sia/js",
       "kind": "code",
       "ext": ".js",
-      "size": 39253,
+      "size": 39448,
       "created": "2026-12-17",
-      "last_updated": "2026-12-17",
+      "last_updated": "2026-12-18",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": []
@@ -17151,7 +17167,7 @@
       "folder": "sia/js",
       "kind": "code",
       "ext": ".js",
-      "size": 25803,
+      "size": 25946,
       "created": "2026-12-17",
       "last_updated": "2026-12-18",
       "last_author": "cp-rajeshverma",
@@ -17451,9 +17467,9 @@
       "folder": "sia/prompt",
       "kind": "doc",
       "ext": ".md",
-      "size": 5562,
+      "size": 5675,
       "created": "2026-12-17",
-      "last_updated": "2026-12-17",
+      "last_updated": "2026-12-18",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": []
@@ -17679,7 +17695,7 @@
       "folder": "sia/runs/RUN-001",
       "kind": "sia-run",
       "ext": ".yaml",
-      "size": 5417,
+      "size": 5561,
       "created": "2026-12-17",
       "last_updated": "2026-12-18",
       "last_author": "cp-rajeshverma",
@@ -17787,9 +17803,9 @@
       "folder": "sia/test",
       "kind": "test",
       "ext": ".mjs",
-      "size": 26385,
+      "size": 27311,
       "created": "2026-12-17",
-      "last_updated": "2026-12-17",
+      "last_updated": "2026-12-18",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": []
@@ -17801,7 +17817,7 @@
       "id": "lane",
       "change": "Runs, documents and packs read",
       "from": "2 runs, 5 sandbox documents, 16 review chunks (16 reviews pending); packs: non-tech r0.2; 30 events",
-      "to": "2 runs, 5 sandbox documents, 16 review chunks (16 reviews pending, 0 needing regeneration); packs: non-tech r0.2; 30 events."
+      "to": "2 runs, 5 sandbox documents, 16 review chunks (18 reviews pending, 0 needing regeneration); packs: non-tech r0.2; 31 events."
     },
     {
       "entity": "repo_files",
@@ -33459,8 +33475,8 @@
           {
             "code": "PMS-BRD-M3-LMS",
             "type": "BRD",
-            "path": "sia/runs/RUN-001/docs/02-brd/PMS-BRD-M3-LMS-r0.3.md",
-            "revision": "0.3",
+            "path": "sia/runs/RUN-001/docs/02-brd/PMS-BRD-M3-LMS-r0.4.md",
+            "revision": "0.4",
             "master_path": null,
             "chunks": [
               {
@@ -33500,8 +33516,8 @@
                   "Business analyst",
                   "Product owner"
                 ],
-                "status": "Not started",
-                "rev": null
+                "status": "Draft",
+                "rev": "4"
               }
             ]
           }
@@ -33623,6 +33639,18 @@
         "role": "Module SME"
       },
       {
+        "run": "RUN-001",
+        "document": "PMS-BRD-M3-LMS",
+        "chunk": "D",
+        "role": "Business analyst"
+      },
+      {
+        "run": "RUN-001",
+        "document": "PMS-BRD-M3-LMS",
+        "chunk": "D",
+        "role": "Product owner"
+      },
+      {
         "run": "RUN-002",
         "document": "PMS-VISION-001",
         "chunk": "A",
@@ -33678,6 +33706,6 @@
       }
     ],
     "stale_chunks": 0,
-    "events": 30
+    "events": 31
   }
 }

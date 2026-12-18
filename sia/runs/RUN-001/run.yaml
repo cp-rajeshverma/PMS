@@ -121,7 +121,7 @@ documents:
     links: { UJ-LMS-01: [NT-0001, NT-0002], SCR-LMS-01: [NT-0001, NT-0002] }
   - code: PMS-BRD-M3-LMS
     type: BRD
-    path: sia/runs/RUN-001/docs/02-brd/PMS-BRD-M3-LMS-r0.3.md
+    path: sia/runs/RUN-001/docs/02-brd/PMS-BRD-M3-LMS-r0.4.md
     master_path: null
     chunks:
       - id: A
@@ -172,5 +172,11 @@ documents:
             date: 2026-12-18
             rev: 3
             comment: Reviewed and good to go
-      - { id: D, sections: §10–§17, reviewers: [Business analyst, Product owner], status: Not started, rev: null }
+      - id: D
+        sections: §10–§17
+        reviewers: [Business analyst, Product owner]
+        status: Draft
+        rev: 4
+        uses: [NT-0001, NT-0002]
+        links: { NFR-LMS-01: [NT-0001, NT-0002], FR-LMS-001: [NT-0001], FR-LMS-002: [NT-0002] }
 coverage: { total: 2, covered: 2, orphans: 0 }
