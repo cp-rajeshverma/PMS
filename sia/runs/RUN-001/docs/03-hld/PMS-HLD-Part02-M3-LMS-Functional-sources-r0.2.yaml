@@ -46,13 +46,14 @@ chunks:
       - { id: LMS0010, kind: function, section: "§3.2.1", brd: [FR-LMS-001, FR-LMS-002, FR-LMS-003, FR-LMS-004, FR-LMS-005, FR-LMS-006, FR-LMS-009, FR-LMS-012, BR-LMS-008, BR-LMS-009, BR-LMS-010, BR-LMS-012, BR-LMS-022, WDG-LMS-01, WDG-LMS-02, NFR-LMS-01, NFR-LMS-02, NFR-LMS-03], ux: [UJ-LMS-01, SCR-LMS-01], pack: [T-0001] }
       - { id: API-LMS-01, kind: api, section: "§3.2.1.5.5", brd: [FR-LMS-001, FR-LMS-002, FR-LMS-003, FR-LMS-009, FR-LMS-012, BR-LMS-008, BR-LMS-012], ux: [UJ-LMS-01, SCR-LMS-01], pack: [] }
       - { id: API-LMS-02, kind: api, section: "§3.2.1.5.5", brd: [FR-LMS-004, FR-LMS-005, BR-LMS-010, WDG-LMS-01, WDG-LMS-02], ux: [UJ-LMS-01, SCR-LMS-01], pack: [] }
-    open_items:
-      - { id: OI-D10, question: "LMS0010 reads approver and decider names from EIMS on every call and stores only ids. Confirm this, say how the HR Admin is named (the decider can be an Admin user name, not an Employee Id), whether EIMS can return several names in one call, and that the page fails rather than shows rows without a name when EIMS is unavailable. (Relates to OI-D08.)", owner: DBA }
-      - { id: OI-D11, question: "The summary counts approved days of the current year per leave type. Does it include approved days later in the year, or only days up to today? The design counts all approved days that fall in the current IST calendar year.", owner: Business analyst }
-      - { id: OI-D12, question: "The BRD lists all requests newest first; the Part02 anchor requires server-side paging. Confirm paging for the list, and that newest first means the request date.", owner: Business analyst }
-      - { id: OI-D13, question: "Does the response-time target to be decided for the leave pages (OI-D03) cover My Leave including the EIMS lookups of names? No number is written in the design.", owner: Product owner }
-      - { id: OI-D14, question: "For SCR-LMS-01 the mockup, UX description, screen states, accessibility notes, the wording of the balance note, the empty-list text and the message for a wrong filter value are not produced yet. The design records the structure only and invents no wording. (Relates to OI-D06.)", owner: Product owner }
-      - { id: OI-D15, question: "BRD section 4.2 gives SCR-LMS-01 to the Employee role only, but a Manager or HR Admin may also have own leave (BR-LMS-013, FR-LMS-033). Which roles may use LMS0010 and LMS0030? The design allows the Employee role only.", owner: Business analyst }
+    open_items: []
+    closed_items:                         # raised in F-B, reviewed and closed 2026-12-18 by Rajesh Verma (for Product owner); decision = the answer the design assumed
+      - { id: OI-D10, decision: "Names of approver and decider are read from EIMS on every call, ids only stored; one lookup per distinct decider; an HR Admin decider is shown by the name EIMS returns; the call fails with LMS-SYS-001 when EIMS is unavailable, never rows without a name. Stored or derived attributes stay with OI-D08." }
+      - { id: OI-D11, decision: "The summary counts all approved days that fall in the current IST calendar year, including days later in the year." }
+      - { id: OI-D12, decision: "Server-side paging (default 25, maximum 100); newest first is the request date, creation time as tie-break." }
+      - { id: OI-D13, decision: "No separate target; the target decided under OI-D03 applies to My Leave including the EIMS lookups. OI-D03 stays open." }
+      - { id: OI-D14, decision: "Folded into OI-D06; mockup, screen states and all wording come with the completed UX summary." }
+      - { id: OI-D15, decision: "LMS0010 and LMS0030 for the Employee role only (BRD section 4.2); own leave of Manager or HR Admin is not designed and needs a BRD change first." }
     questions: []
     anchor_changes:
       - { document: Part02 anchor, change: "§6.5 status badge list names Draft, Submitted, Approved, Rejected, Cancelled, Leave; add Waiting for the LMS status.", reason: "LMS0010 shows the BRD status Waiting as a text badge" }

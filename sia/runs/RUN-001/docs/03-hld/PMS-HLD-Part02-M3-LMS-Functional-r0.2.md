@@ -32,7 +32,7 @@ Date: December 2026
 | Version | Revision | Date | Author | Change remark |
 | --- | --- | --- | --- | --- |
 | 1.0 | 0.1 | 18-Dec-2026 | Rajesh Verma | Design based on the module BRD draft revision 0.8; review chunk F-A: §1–§2 and §3.1 |
-| 1.0 | 0.2 | 18-Dec-2026 | Rajesh Verma | Review chunk F-B: §3.2 and §3.2.1 (LMS0010) added; F-A text unchanged; new design open items OI-D10 to OI-D15 |
+| 1.0 | 0.2 | 18-Dec-2026 | Rajesh Verma | Review chunk F-B: §3.2 and §3.2.1 (LMS0010) added; F-A text unchanged; design open items OI-D10 to OI-D15 raised and closed after review (decisions in §3.2.1.6) |
 
 ### 1.2 Review and approval
 
@@ -218,8 +218,8 @@ Per role × screen access matrix (module BRD §4.2, SCR-LMS-01):
 | Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
 | --- | --- | --- |
 | Employee (PER-01) | Read-write on SCR-LMS-01; this function only reads, the changes are LMS0020, LMS0030 and LMS0040 | Own leave requests only |
-| Manager (PER-02) | None | Not applicable (see open item OI-D15) |
-| HR Admin (PER-03) | None | Not applicable (see open item OI-D15) |
+| Manager (PER-02) | None | Not applicable (OI-D15 closed, §3.2.1.6) |
+| HR Admin (PER-03) | None | Not applicable (OI-D15 closed, §3.2.1.6) |
 
 ##### 3.2.1.3 Requirement traceability
 
@@ -241,7 +241,7 @@ The row actions Cancel and Edit & resubmit belong to LMS0020 (FR-LMS-007, FR-LMS
 
 **Navigation:** Menu item for My Leave (SCR-LMS-01), registered by the LMS package under `/lms` (Part02 anchor §6.5). The UX index gives "Menu or link" and no menu label. Exits: Apply for leave and Edit & resubmit open SCR-LMS-02; Cancel stays on the page (UX summary SCR-LMS-01 §3, §5).
 
-**Prototype:** not yet produced (UX Journey Index, screen catalogue; open item OI-D06). UX summary: `sia/runs/RUN-001/docs/01-ux/PMS-UXS-LMS-r0.3.md`, SCR-LMS-01. Its description (§2), screen states (§7) and accessibility (§8) are still "to be completed in review" (open item OI-D14).
+**Prototype:** not yet produced (UX Journey Index, screen catalogue; open item OI-D06). UX summary: `sia/runs/RUN-001/docs/01-ux/PMS-UXS-LMS-r0.3.md`, SCR-LMS-01. Its description (§2), screen states (§7) and accessibility (§8) are still "to be completed in review" (OI-D14 closed, folded into OI-D06).
 
 ##### 3.2.1.5 Solution approach
 
@@ -263,7 +263,7 @@ The View leave summary and request history function lets the Employee work with 
 
 **Balance note**
 
-1. A fixed text on the page stating that leave balances are not tracked and that days are calendar days (FR-LMS-006, BR-LMS-009). No API call. The exact wording is not given in the BRD or the UX summary (open item OI-D14).
+1. A fixed text on the page stating that leave balances are not tracked and that days are calendar days (FR-LMS-006, BR-LMS-009). No API call. The exact wording is not given in the BRD or the UX summary (OI-D14 closed, folded into OI-D06).
 
 **Filters**
 
@@ -282,13 +282,13 @@ The View leave summary and request history function lets the Employee work with 
 
 1. **Two read APIs, called together.** The summary ignores filters and paging, the list follows them, so they are separate calls that the page starts at the same time. If one fails, the other part of the page still shows and the failed part shows the error panel with Retry and the flow reference (Part02 anchor §6.5).
 2. **Scope from the session.** The employee is taken from the signed-in user's token (Employee Id), never from a request parameter, so no call can ask for another employee's requests. There is no record id in these two calls, so the neutral 404 of the anchor does not arise; a role that may not use the route gets 403.
-3. **Summary is computed when read.** For every approved request of the employee, the days that fall inside the current calendar year (IST date at the time of the call) are counted, per leave type; a request across New Year counts each day in its own year (BR-LMS-010, BR-LMS-002). The count is inclusive of the first and last day. Nothing is stored for the summary. Whether approved days later in the year are included is open item OI-D11.
-4. **Names are read, not copied (D-147).** LMS stores only the identifier of the decider (with the decision, Part03 anchor §2.4); the approver of waiting requests is not stored at all and is resolved from the current manager (Part02 anchor §5.8, BR-LMS-013). The summary resolves the approver once for the employee (INT-04) and only when the waiting count is above 0. The list resolves the name of each distinct decider on the page (INT-03). After a manager change in EIMS the summary shows the new approver at once (BR-LMS-020). Whether EIMS can return several names in one call is not given in the inputs; the design assumes one call per distinct decider (open item OI-D10).
+3. **Summary is computed when read.** For every approved request of the employee, the days that fall inside the current calendar year (IST date at the time of the call) are counted, per leave type; a request across New Year counts each day in its own year (BR-LMS-010, BR-LMS-002). The count is inclusive of the first and last day. Nothing is stored for the summary. All approved days that fall in the year are counted, including days later in the year (OI-D11 closed).
+4. **Names are read, not copied (D-147).** LMS stores only the identifier of the decider (with the decision, Part03 anchor §2.4); the approver of waiting requests is not stored at all and is resolved from the current manager (Part02 anchor §5.8, BR-LMS-013). The summary resolves the approver once for the employee (INT-04) and only when the waiting count is above 0. The list resolves the name of each distinct decider on the page (INT-03). After a manager change in EIMS the summary shows the new approver at once (BR-LMS-020). Whether EIMS can return several names in one call is not given in the inputs; the design uses one call per distinct decider (OI-D10 closed).
 5. **No fallback when EIMS cannot be reached.** The call fails with 503 and the flow reference rather than showing a missing or an old name (Part02 anchor §5.8, Part01 §8.5). Reads of EIMS are retried up to 2 times (Part02 anchor §6.1). When the summary has no waiting request, or the page of the list has no decided request, EIMS is not called, so those pages work while EIMS is down.
-6. **Paging and order.** Lists are paged on the server (Part02 anchor §6.1: `page` from 1, `size` default 25, maximum 100); the response is `{ items, page, size, totalItems }`. Order is creation time, newest first, with the record id as final tie-break so pages never overlap. This is the request date (BR-LMS-008) with the time of day added to separate requests of the same day. The BRD speaks of "all" requests; paging is a design addition (open item OI-D12).
+6. **Paging and order.** Lists are paged on the server (Part02 anchor §6.1: `page` from 1, `size` default 25, maximum 100); the response is `{ items, page, size, totalItems }`. Order is creation time, newest first, with the record id as final tie-break so pages never overlap. This is the request date (BR-LMS-008) with the time of day added to separate requests of the same day. The BRD speaks of "all" requests; paging is a design addition, confirmed (OI-D12 closed).
 7. **Record version.** Every returned request carries its `version` (Part02 anchor §6.1), which LMS0020 and LMS0040 send back with their commands.
 8. **Stored or derived attributes.** The API returns the BRD attributes type, startDate, endDate, days, requestDate, status, managerRemarks, decidedBy and decidedAt. Which of `days` and `requestDate` are columns and which are derived is decided in the data model (open item OI-D08, not decided here); LMS0010 works with either. The formatted date range and the employee and approver names are not stored attributes of the request (D-147).
-9. **Non-functional approach.** One summary query and one page query per load, plus EIMS lookups only when needed, keep the work of a call bounded (NFR-LMS-01). The BRD gives no response-time target for the leave pages and this design writes none (BRD open item OI-04, design open items OI-D03 and OI-D13). The sizing figures are those of §3.1.1 (open item OI-D04). The page is available when LMS is; for the names it also needs EIMS during the hours of NFR-LMS-02 (8 am to 8 pm daily). The browser baseline is T-0001.
+9. **Non-functional approach.** One summary query and one page query per load, plus EIMS lookups only when needed, keep the work of a call bounded (NFR-LMS-01). The BRD gives no response-time target for the leave pages and this design writes none (BRD open item OI-04 and design open item OI-D03, both still open; OI-D13 closed: the target decided under OI-D03 applies to this page, EIMS lookups included). The sizing figures are those of §3.1.1 (open item OI-D04). The page is available when LMS is; for the names it also needs EIMS during the hours of NFR-LMS-02 (8 am to 8 pm daily). The browser baseline is T-0001.
 
 ###### 3.2.1.5.3 Sequence & orchestration
 
@@ -340,7 +340,7 @@ No transaction spans the two services; nothing is written.
 2. State: the page keeps no copy across pages. It loads both APIs on opening and after every command of LMS0020, LMS0030 and LMS0040, and when a filter or the page changes. The filter values are the codes the API accepts; the labels are those of the UX summary.
 3. Row actions follow the status only: Cancel for `WAITING`, Edit & resubmit for `REJECTED`, none for `APPROVED` and `CANCELLED` (FR-LMS-010, FR-LMS-011; behaviour in LMS0020 and LMS0040). The Apply for leave action is always available.
 4. The page is designed for 1366 px wide screens in current Chrome and Edge (T-0001, NFR-04 of the anchor).
-5. Screen texts for the empty list, the loading and error states and the balance note are not in the UX summary yet; the design uses the general states of the anchor §6.5 until they are (open item OI-D14).
+5. Screen texts for the empty list, the loading and error states and the balance note are not in the UX summary yet; the design uses the general states of the anchor §6.5 until they are (OI-D14 closed, folded into OI-D06).
 
 ###### 3.2.1.5.5 Backend
 
@@ -369,7 +369,7 @@ The employee's requests are found by the employee reference of the request, whic
 
 | Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
 | --- | --- | --- | --- | --- |
-| BR-LMS-001 (leave type values), BRD §6.1 (status values) | UI (dropdown values), API | LMS-VAL-001 | 400 | No BRD or UX message exists. The dropdowns cannot produce a wrong value, so only a changed request reaches it; the problem details title carries a neutral text (open item OI-D14) |
+| BR-LMS-001 (leave type values), BRD §6.1 (status values) | UI (dropdown values), API | LMS-VAL-001 | 400 | No BRD or UX message exists. The dropdowns cannot produce a wrong value, so only a changed request reaches it; the problem details title carries a neutral text (OI-D14 closed, folded into OI-D06) |
 | None in the BRD; paging convention of Part02 anchor §6.1 | API | LMS-VAL-002 | 400 | As above, for `page` or `size` outside the allowed range |
 | BRD §4.2 (role × screen matrix) | API | LMS-ACC-002 | 403 | "You don't have access to this page." |
 | BR-LMS-013 (own scope) | API, DB | LMS-ACC-001 | 404 | Not reachable by these two calls (no record id); reserved for the calls with an id in later functions |
@@ -406,11 +406,11 @@ The error codes follow the scheme of Part02 anchor §6.3 and are allocated in th
 | LMS0010-S06 | Approved request across New Year | edge | BR-LMS-010, BR-LMS-002 | Approved request from 30 Dec to 3 Jan, viewed in the first year | Only the days falling in the current year are counted, both endpoints included | unit, API |
 | LMS0010-S07 | Waiting count and approver | positive | FR-LMS-005 | Two waiting requests; manager known in EIMS | Count 2 and the manager's name | API, E2E |
 | LMS0010-S08 | Manager changed in EIMS | edge | BR-LMS-020, D-147 | Waiting request; Admin has assigned a new manager | Next load shows the name of the new manager, no change needed in LMS | API |
-| LMS0010-S09 | Top-level employee | edge | BR-LMS-013 | Employee has no manager | Approver name returned is the one EIMS gives for the HR Admin (open item OI-D10 for the name) | API |
+| LMS0010-S09 | Top-level employee | edge | BR-LMS-013 | Employee has no manager | Approver name returned is the one EIMS gives for the HR Admin (for an Admin, the name as EIMS returns it; OI-D10 closed) | API |
 | LMS0010-S10 | Rejected request details | positive | FR-LMS-009 | A rejected request | Decider name, decision date and remarks shown on the row | API, E2E |
 | LMS0010-S11 | Rejected and cancelled stay | positive | FR-LMS-012, BR-LMS-012 | Rejected and cancelled requests exist | They remain in the list on every load; no delete is offered | API, E2E |
 | LMS0010-S12 | Balance note shown | positive | FR-LMS-006, BR-LMS-009 | Any load | The note about balances and calendar days is visible | E2E |
-| LMS0010-S13 | No requests | edge | FR-LMS-001 | Employee has never requested leave | Empty list and zero summary; no EIMS call; text per open item OI-D14 | API, E2E |
+| LMS0010-S13 | No requests | edge | FR-LMS-001 | Employee has never requested leave | Empty list and zero summary; no EIMS call; text per the UX summary once completed (OI-D14 closed, folded into OI-D06) | API, E2E |
 | LMS0010-S14 | Invalid filter or paging value | negative | BR-LMS-001 | Request with status `DRAFT`, or `size` above the maximum | 400 with LMS-VAL-001 or LMS-VAL-002 | API |
 | LMS0010-S15 | Role not allowed | negative | BRD §4.2 | A Manager-role user calls the API | 403 with LMS-ACC-002 | API |
 | LMS0010-S16 | Another employee's data | negative | BR-LMS-013 | Caller tries any parameter to see another employee | No such parameter exists; only own requests are returned | API |
@@ -419,14 +419,14 @@ The error codes follow the scheme of Part02 anchor §6.3 and are allocated in th
 
 ##### 3.2.1.6 Notes, issues & assumptions
 
-New design open items from this function (they carry forward without a decision; F-A items OI-D01 to OI-D09 stay open):
+Design open items OI-D10 to OI-D15 raised by this function were reviewed and closed on 18-Dec-2026 with the decisions below. Each was closed by Rajesh Verma, for the Product owner, by adopting the answer the design already assumed. The design text above follows them. OI-D01 to OI-D09 stay open.
 
-1. Issue OI-D10 (relates to OI-D08; owner DBA): The list and summary read approver and decider names from EIMS on every call and store only ids. Confirm this, say how the HR Admin is named (the decider can be an Admin user name, not an Employee Id, Part03 anchor §2.3), and whether EIMS can return several names in one call. Also confirm that the page fails, rather than shows rows without a name, when EIMS is unavailable.
-2. Question OI-D11 (owner Business analyst): The summary counts approved days of the current year per type. Does it include approved days later in the year, or only days up to today? The design counts all approved days that fall in the current IST calendar year.
-3. Question OI-D12 (owner Business analyst): The BRD lists "all" requests newest first; the anchor requires server-side paging. Confirm paging, and that "newest first" is the request date.
-4. Question OI-D13 (relates to OI-D03; owner Product owner): Does the response-time target decided for the leave pages cover My Leave including the EIMS lookups of names? No number is written in this design.
-5. Issue OI-D14 (relates to OI-D06; owner Product owner): For SCR-LMS-01 the mockup, the UX description, screen states, accessibility notes, the wording of the balance note and the empty-list text are not produced yet. The design records the structure and uses the general states of the anchor; no wording is invented.
-6. Question OI-D15 (owner Business analyst): BRD §4.2 gives SCR-LMS-01 to the Employee role only, but a Manager or HR Admin may also have own leave (BR-LMS-013 "never their own", own metrics in FR-LMS-033). Which roles may use LMS0010 and LMS0030? The design allows the Employee role only.
+1. OI-D10 (relates to OI-D08) – Closed. Approver and decider names are read from EIMS on every call and only ids are stored. The names are looked up with one call per distinct decider (no batch read assumed). A decider who is the HR Admin is shown by the name EIMS returns. When EIMS cannot be reached the call fails with LMS-SYS-001; rows are never shown without a name. The stored or derived choice for the other attributes stays with OI-D08.
+2. OI-D11 – Closed. The summary counts all approved days that fall in the current IST calendar year, including approved days later in the year.
+3. OI-D12 – Closed. The list is paged on the server (default 25, maximum 100) and "newest first" is the request date, with the creation time as tie-break.
+4. OI-D13 (relates to OI-D03) – Closed. No separate target for LMS0010: the response-time target decided under OI-D03 applies to My Leave including the EIMS lookups. OI-D03 itself stays open and no number is written.
+5. OI-D14 (relates to OI-D06) – Closed, folded into OI-D06. The design keeps the structure and general states of the anchor; mockup, screen states, accessibility notes and all wording (balance note, empty list, wrong-filter title) come with the completed UX summary and are tracked under OI-D06.
+6. OI-D15 – Closed. LMS0010 and LMS0030 are for the Employee role only, as BRD §4.2 states. Own leave of a Manager or HR Admin is not designed; if the owner wants it, it needs a BRD change first.
 7. Assumption: BRD open items OI-01 (cancel dialog) and OI-04 (response time) are carried forward as they stand; they affect LMS0020 and the NFR approach, not the data of this function (see OI-D09, OI-D03).
 8. Assumption: the leave-type and status codes in the API are the upper-case codes of the BRD (Part02 anchor §6.1); the labels are those of the UX summary.
 <!-- /sia-chunk F-B -->
