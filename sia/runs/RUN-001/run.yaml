@@ -60,7 +60,7 @@ documents:
       - id: D
         sections: §10
         reviewers: [Product owner, Enterprise architect]
-        status: In-review
+        status: Validated
         rev: 3
         reviews:
           - role: Product owner
@@ -69,10 +69,13 @@ documents:
             date: 2026-12-18
             rev: 3
             comment: Reviewed and good to go
+          - { role: Enterprise architect, decision: Validated, by: Rajesh Verma, date: 2026-12-18, rev: 3 }
+        reviewed_by: Rajesh Verma
+        on_behalf_of: "Product owner, Enterprise architect"
       - id: E
         sections: §11–§16
         reviewers: [Product owner, Enterprise architect]
-        status: In-review
+        status: Validated
         rev: 3
         reviews:
           - role: Product owner
@@ -81,6 +84,9 @@ documents:
             date: 2026-12-18
             rev: 3
             comment: Reviewed and good to go - section E
+          - { role: Enterprise architect, decision: Validated, by: Rajesh Verma, date: 2026-12-18, rev: 3 }
+        reviewed_by: Rajesh Verma
+        on_behalf_of: "Product owner, Enterprise architect"
   - code: PMS-UXJ-LMS
     type: Other
     path: sia/runs/RUN-001/docs/01-ux/PMS-UXJ-LMS-r0.3.md
@@ -89,9 +95,14 @@ documents:
       - id: A
         sections: "Journey index (8 journeys, 5 screens)"
         reviewers: [Product owner, Business stakeholder]
-        status: Draft
+        status: Validated
         rev: 3
         uses: [NT-0003, NT-0004, NT-0005, NT-0006, NT-0007, NT-0008, NT-0009, NT-0010, NT-0011, NT-0012, NT-0013, NT-0014, NT-0015, NT-0016, NT-0017, NT-0018, NT-0019, NT-0020, NT-0021, NT-0022, NT-0023, NT-0024, NT-0025, NT-0026, NT-0027, NT-0028, NT-0029, NT-0030, NT-0031, NT-0032, NT-0033, NT-0034, NT-0035, NT-0036, NT-0037, NT-0038, NT-0039, NT-0040, NT-0041, NT-0042, NT-0043, NT-0044, NT-0046, NT-0048, NT-0050, NT-0051, NT-0052]
+        reviews:
+          - { role: Product owner, decision: Validated, by: Rajesh Verma, date: 2026-12-18, rev: 3 }
+          - { role: Business stakeholder, decision: Validated, by: Rajesh Verma, date: 2026-12-18, rev: 3 }
+        reviewed_by: Rajesh Verma
+        on_behalf_of: "Product owner, Business stakeholder"
     links:
       UJ-LMS-01: [NT-0014, NT-0015, NT-0016, NT-0017, NT-0018, NT-0019, NT-0022, NT-0026, NT-0050, NT-0051, NT-0052]
       UJ-LMS-02: [NT-0003, NT-0004, NT-0005, NT-0006, NT-0007, NT-0008, NT-0009, NT-0010, NT-0011, NT-0012, NT-0013, NT-0038, NT-0048, NT-0050, NT-0051, NT-0052]
@@ -114,9 +125,14 @@ documents:
       - id: A
         sections: UX summaries (5 screens)
         reviewers: [Product owner, Business stakeholder]
-        status: Draft
+        status: Validated
         rev: 3
         uses: [NT-0003, NT-0004, NT-0005, NT-0006, NT-0007, NT-0008, NT-0009, NT-0010, NT-0011, NT-0012, NT-0013, NT-0014, NT-0015, NT-0016, NT-0017, NT-0018, NT-0019, NT-0020, NT-0021, NT-0022, NT-0023, NT-0024, NT-0025, NT-0026, NT-0027, NT-0028, NT-0029, NT-0030, NT-0031, NT-0032, NT-0033, NT-0034, NT-0035, NT-0036, NT-0037, NT-0038, NT-0039, NT-0040, NT-0041, NT-0042, NT-0043, NT-0044, NT-0046, NT-0048, NT-0050, NT-0051, NT-0052]
+        reviews:
+          - { role: Product owner, decision: Validated, by: Rajesh Verma, date: 2026-12-18, rev: 3 }
+          - { role: Business stakeholder, decision: Validated, by: Rajesh Verma, date: 2026-12-18, rev: 3 }
+        reviewed_by: Rajesh Verma
+        on_behalf_of: "Product owner, Business stakeholder"
     links:
       UJ-LMS-01: [NT-0014, NT-0015, NT-0016, NT-0017, NT-0018, NT-0019, NT-0022, NT-0026, NT-0050, NT-0051, NT-0052]
       UJ-LMS-02: [NT-0003, NT-0004, NT-0005, NT-0006, NT-0007, NT-0008, NT-0009, NT-0010, NT-0011, NT-0012, NT-0013, NT-0038, NT-0048, NT-0050, NT-0051, NT-0052]
@@ -139,7 +155,7 @@ documents:
       - id: A
         sections: §1–§6
         reviewers: [Product owner, Business analyst]
-        status: Draft
+        status: Validated
         rev: 8
         uses: [NT-0003, NT-0011, NT-0014, NT-0020, NT-0022, NT-0023, NT-0025, NT-0026, NT-0027, NT-0029, NT-0030, NT-0031, NT-0032, NT-0033, NT-0040, NT-0042, NT-0043, NT-0044, NT-0046]
         links:
@@ -150,10 +166,15 @@ documents:
           APPROVED: [NT-0025, NT-0029]
           REJECTED: [NT-0022, NT-0030]
           CANCELLED: [NT-0020, NT-0026]
+        reviews:
+          - { role: Product owner, decision: Validated, by: Rajesh Verma, date: 2026-12-18, rev: 8 }
+          - { role: Business analyst, decision: Validated, by: Rajesh Verma, date: 2026-12-18, rev: 8 }
+        reviewed_by: Rajesh Verma
+        on_behalf_of: "Product owner, Business analyst"
       - id: B
         sections: §7
         reviewers: [Business analyst, Module SME]
-        status: Draft
+        status: Validated
         rev: 5
         uses: [NT-0003, NT-0004, NT-0005, NT-0006, NT-0007, NT-0008, NT-0009, NT-0010, NT-0011, NT-0012, NT-0013, NT-0014, NT-0015, NT-0016, NT-0017, NT-0018, NT-0019, NT-0020, NT-0021, NT-0022, NT-0023, NT-0024, NT-0025, NT-0026, NT-0027, NT-0028, NT-0029, NT-0030, NT-0031, NT-0032, NT-0033, NT-0034, NT-0035, NT-0036, NT-0037, NT-0038, NT-0039, NT-0040, NT-0041, NT-0042, NT-0043, NT-0046, NT-0048]
         links:
@@ -192,10 +213,15 @@ documents:
           FR-LMS-033: [NT-0041]
           FR-LMS-034: [NT-0042]
         coverage: Pass
+        reviews:
+          - { role: Business analyst, decision: Validated, by: Rajesh Verma, date: 2026-12-18, rev: 5 }
+          - { role: Module SME, decision: Validated, by: Rajesh Verma, date: 2026-12-18, rev: 5 }
+        reviewed_by: Rajesh Verma
+        on_behalf_of: "Business analyst, Module SME"
       - id: C
         sections: §8–§9
         reviewers: [Business analyst, Module SME]
-        status: Draft
+        status: Validated
         rev: 6
         uses: [NT-0003, NT-0004, NT-0005, NT-0006, NT-0007, NT-0008, NT-0009, NT-0010, NT-0012, NT-0013, NT-0014, NT-0015, NT-0016, NT-0017, NT-0018, NT-0019, NT-0020, NT-0021, NT-0022, NT-0023, NT-0024, NT-0025, NT-0026, NT-0027, NT-0028, NT-0029, NT-0030, NT-0031, NT-0032, NT-0033, NT-0034, NT-0035, NT-0036, NT-0037, NT-0040, NT-0041, NT-0043, NT-0044, NT-0046, NT-0048, NT-0052]
         links:
@@ -236,10 +262,15 @@ documents:
           LeaveRequest.decidedBy: [NT-0022, NT-0033]
           LeaveRequest.decidedAt: [NT-0022, NT-0033]
           LeaveRequest.overlappingTeam: [NT-0028]
+        reviews:
+          - { role: Business analyst, decision: Validated, by: Rajesh Verma, date: 2026-12-18, rev: 6 }
+          - { role: Module SME, decision: Validated, by: Rajesh Verma, date: 2026-12-18, rev: 6 }
+        reviewed_by: Rajesh Verma
+        on_behalf_of: "Business analyst, Module SME"
       - id: D
         sections: §10–§17
         reviewers: [Business analyst, Product owner]
-        status: Draft
+        status: Validated
         rev: 7
         uses: [NT-0009, NT-0010, NT-0038, NT-0039, NT-0046, NT-0048, NT-0050, NT-0051, NT-0052]
         links:
@@ -253,4 +284,9 @@ documents:
           NFR-LMS-01: [NT-0050]
           NFR-LMS-02: [NT-0051]
           NFR-LMS-03: [NT-0052]
+        reviews:
+          - { role: Business analyst, decision: Validated, by: Rajesh Verma, date: 2026-12-18, rev: 7 }
+          - { role: Product owner, decision: Validated, by: Rajesh Verma, date: 2026-12-18, rev: 7 }
+        reviewed_by: Rajesh Verma
+        on_behalf_of: "Business analyst, Product owner"
 coverage: { total: 47, covered: 47, orphans: 0 }
