@@ -1,12 +1,12 @@
 {
   "meta": {
     "smd_version": "1.3",
-    "generated_at": "2026-12-18T15:17+05:30",
+    "generated_at": "2026-12-18T15:51+05:30",
     "generated_by": "SMD update run",
     "repo_root": "D:\\POC\\PMS",
-    "repo_commit": "6635e8a",
-    "working_tree_note": "Refreshed from commit 6635e8a; SIA files only (no official figure changed).",
-    "previous_snapshot": "snapshots/2026-12-18_1451.json",
+    "repo_commit": "4fd2562",
+    "working_tree_note": "Refreshed from commit 4fd2562; SIA files only (no official figure changed).",
+    "previous_snapshot": "snapshots/2026-12-18_1517.json",
     "repo_rel_prefix": "../../",
     "remote_base_url": "https://github.com/cp-rajeshverma/PMS/blob/main/",
     "audience": "customer-facing (rule PR-03 applied)",
@@ -12698,6 +12698,30 @@
       "actor": "cp-rajeshverma",
       "kind": "human",
       "type": "commit",
+      "summary": "SIA: coverage ignores chunks waiting for regeneration; chunk B coverage flag refreshed on every chunk save",
+      "ref": "4fd2562"
+    },
+    {
+      "date": "2026-12-18",
+      "actor": "cp-rajeshverma",
+      "kind": "human",
+      "type": "commit",
+      "summary": "SIA: chunk id check ignores chunks waiting for regeneration; tool-word check shows context and is narrower",
+      "ref": "2407969"
+    },
+    {
+      "date": "2026-12-18",
+      "actor": "cp-rajeshverma",
+      "kind": "human",
+      "type": "commit",
+      "summary": "SIA: 30 LMS expectations translated and confirmed (nontech r0.30, tech r0.1); SMD refresh",
+      "ref": "55a5462"
+    },
+    {
+      "date": "2026-12-18",
+      "actor": "cp-rajeshverma",
+      "kind": "human",
+      "type": "commit",
       "summary": "SIA: 28 draft LMS expectations (r0.6) for the shadow run, drawn from the approved LMS BRD",
       "ref": "6635e8a"
     },
@@ -17127,7 +17151,7 @@
       "folder": "sia",
       "kind": "doc",
       "ext": ".log",
-      "size": 12273,
+      "size": 13155,
       "created": "2026-12-17",
       "last_updated": "2026-12-18",
       "last_author": "cp-rajeshverma",
@@ -17163,7 +17187,7 @@
       "folder": "sia/js",
       "kind": "code",
       "ext": ".js",
-      "size": 39448,
+      "size": 39950,
       "created": "2026-12-17",
       "last_updated": "2026-12-18",
       "last_author": "cp-rajeshverma",
@@ -17175,7 +17199,7 @@
       "folder": "sia/js",
       "kind": "code",
       "ext": ".js",
-      "size": 25946,
+      "size": 26944,
       "created": "2026-12-17",
       "last_updated": "2026-12-18",
       "last_author": "cp-rajeshverma",
@@ -17187,7 +17211,7 @@
       "folder": "sia/js",
       "kind": "code",
       "ext": ".js",
-      "size": 17026,
+      "size": 16983,
       "created": "2026-12-17",
       "last_updated": "2026-12-18",
       "last_author": "cp-rajeshverma",
@@ -17223,7 +17247,7 @@
       "folder": "sia/js",
       "kind": "code",
       "ext": ".js",
-      "size": 18620,
+      "size": 18579,
       "created": "2026-12-17",
       "last_updated": "2026-12-18",
       "last_author": "cp-rajeshverma",
@@ -17363,6 +17387,126 @@
       "links": []
     },
     {
+      "path": "sia/packs/PMS/02-expectations-r0.10.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 8685,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-expectations-r0.11.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 8705,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-expectations-r0.12.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 8716,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-expectations-r0.13.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 8745,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-expectations-r0.14.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 8765,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-expectations-r0.15.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 8776,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-expectations-r0.16.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 8796,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-expectations-r0.17.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 8825,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-expectations-r0.18.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 8845,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-expectations-r0.19.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 8865,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
       "path": "sia/packs/PMS/02-expectations-r0.2.yaml",
       "folder": "sia/packs/PMS",
       "kind": "doc",
@@ -17375,11 +17519,167 @@
       "links": []
     },
     {
+      "path": "sia/packs/PMS/02-expectations-r0.20.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 8885,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-expectations-r0.21.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 8905,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-expectations-r0.22.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 8925,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-expectations-r0.23.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 8936,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-expectations-r0.24.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 8965,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-expectations-r0.25.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 8985,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-expectations-r0.26.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 9005,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-expectations-r0.27.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 9016,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-expectations-r0.28.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 9027,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-expectations-r0.29.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 9038,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
       "path": "sia/packs/PMS/02-expectations-r0.3.yaml",
       "folder": "sia/packs/PMS",
       "kind": "doc",
       "ext": ".yaml",
       "size": 194,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-expectations-r0.30.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 9049,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-expectations-r0.31.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 9060,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-expectations-r0.32.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 9097,
       "created": "2026-12-18",
       "last_updated": "2026-12-18",
       "last_author": "cp-rajeshverma",
@@ -17423,6 +17723,42 @@
       "links": []
     },
     {
+      "path": "sia/packs/PMS/02-expectations-r0.7.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 8616,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-expectations-r0.8.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 8636,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-expectations-r0.9.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 8656,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
       "path": "sia/packs/PMS/02-nontech-pack-r0.1.yaml",
       "folder": "sia/packs/PMS",
       "kind": "doc",
@@ -17435,11 +17771,359 @@
       "links": []
     },
     {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.10.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 6994,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.11.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 7390,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.12.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 8267,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.13.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 9501,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.14.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 10273,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.15.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 11127,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.16.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 11589,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.17.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 12019,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.18.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 12784,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.19.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 13640,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
       "path": "sia/packs/PMS/02-nontech-pack-r0.2.yaml",
       "folder": "sia/packs/PMS",
       "kind": "doc",
       "ext": ".yaml",
       "size": 701,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.20.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 14500,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.21.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 14892,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.22.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 16112,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.23.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 17031,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.24.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 17805,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.25.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 18243,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.26.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 18703,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.27.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 19192,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.28.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 19668,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.29.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 20050,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.3.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 1107,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.30.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 21090,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.4.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 1853,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.5.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 2586,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.6.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 3769,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.7.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 4557,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.8.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 4965,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-nontech-pack-r0.9.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 6131,
+      "created": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/packs/PMS/02-tech-pack-r0.1.yaml",
+      "folder": "sia/packs/PMS",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 436,
       "created": "2026-12-18",
       "last_updated": "2026-12-18",
       "last_author": "cp-rajeshverma",
@@ -17739,7 +18423,7 @@
       "folder": "sia/runs/RUN-001",
       "kind": "sia-run",
       "ext": ".yaml",
-      "size": 6003,
+      "size": 12199,
       "created": "2026-12-17",
       "last_updated": "2026-12-18",
       "last_author": "cp-rajeshverma",
@@ -17847,7 +18531,7 @@
       "folder": "sia/test",
       "kind": "test",
       "ext": ".mjs",
-      "size": 27311,
+      "size": 27762,
       "created": "2026-12-17",
       "last_updated": "2026-12-18",
       "last_author": "cp-rajeshverma",
@@ -17860,15 +18544,15 @@
       "entity": "sia",
       "id": "lane",
       "change": "Runs, documents and packs read",
-      "from": "2 runs, 5 sandbox documents, 16 review chunks (18 reviews pending); packs: non-tech r0.2; 31 events",
-      "to": "2 runs, 5 sandbox documents, 16 review chunks (11 reviews pending, 6 needing regeneration); packs: non-tech r0.30, tech r0.1; 60 events."
+      "from": "2 runs, 5 sandbox documents, 16 review chunks (11 reviews pending); packs: non-tech r0.30, tech r0.1; 60 events",
+      "to": "2 runs, 5 sandbox documents, 16 review chunks (21 reviews pending, 1 needing regeneration); packs: non-tech r0.30, tech r0.1; 64 events."
     },
     {
       "entity": "repo_files",
       "id": "sia",
       "change": "Updated",
       "from": "indexed earlier",
-      "to": "62 SIA files indexed"
+      "to": "117 SIA files indexed"
     }
   ],
   "data_quality": {
@@ -33415,9 +34099,9 @@
         "started": "2026-12-17",
         "path": "sia/runs/RUN-001/run.yaml",
         "coverage": {
-          "total": 2,
-          "covered": 2,
-          "orphans": 0
+          "total": 47,
+          "covered": 47,
+          "orphans": 5
         },
         "documents": [
           {
@@ -33481,46 +34165,46 @@
           {
             "code": "PMS-UXJ-LMS",
             "type": "Other",
-            "path": "sia/runs/RUN-001/docs/01-ux/PMS-UXJ-LMS-r0.2.md",
-            "revision": "0.2",
+            "path": "sia/runs/RUN-001/docs/01-ux/PMS-UXJ-LMS-r0.3.md",
+            "revision": "0.3",
             "master_path": null,
             "chunks": [
               {
                 "id": "A",
-                "sections": "Journey index (1 journeys, 1 screens)",
+                "sections": "Journey index (8 journeys, 5 screens)",
                 "reviewers": [
                   "Product owner",
                   "Business stakeholder"
                 ],
-                "status": "Needs-regeneration",
-                "rev": "2"
+                "status": "Draft",
+                "rev": "3"
               }
             ]
           },
           {
             "code": "PMS-UXS-LMS",
             "type": "Other",
-            "path": "sia/runs/RUN-001/docs/01-ux/PMS-UXS-LMS-r0.2.md",
-            "revision": "0.2",
+            "path": "sia/runs/RUN-001/docs/01-ux/PMS-UXS-LMS-r0.3.md",
+            "revision": "0.3",
             "master_path": null,
             "chunks": [
               {
                 "id": "A",
-                "sections": "UX summaries (1 screens)",
+                "sections": "UX summaries (5 screens)",
                 "reviewers": [
                   "Product owner",
                   "Business stakeholder"
                 ],
-                "status": "Needs-regeneration",
-                "rev": "2"
+                "status": "Draft",
+                "rev": "3"
               }
             ]
           },
           {
             "code": "PMS-BRD-M3-LMS",
             "type": "BRD",
-            "path": "sia/runs/RUN-001/docs/02-brd/PMS-BRD-M3-LMS-r0.4.md",
-            "revision": "0.4",
+            "path": "sia/runs/RUN-001/docs/02-brd/PMS-BRD-M3-LMS-r0.7.md",
+            "revision": "0.7",
             "master_path": null,
             "chunks": [
               {
@@ -33540,8 +34224,8 @@
                   "Business analyst",
                   "Module SME"
                 ],
-                "status": "Needs-regeneration",
-                "rev": "2"
+                "status": "Draft",
+                "rev": "5"
               },
               {
                 "id": "C",
@@ -33550,8 +34234,8 @@
                   "Business analyst",
                   "Module SME"
                 ],
-                "status": "Needs-regeneration",
-                "rev": "3"
+                "status": "Draft",
+                "rev": "6"
               },
               {
                 "id": "D",
@@ -33560,8 +34244,8 @@
                   "Business analyst",
                   "Product owner"
                 ],
-                "status": "Needs-regeneration",
-                "rev": "4"
+                "status": "Draft",
+                "rev": "7"
               }
             ]
           }
@@ -33653,6 +34337,66 @@
         "role": "Enterprise architect"
       },
       {
+        "run": "RUN-001",
+        "document": "PMS-UXJ-LMS",
+        "chunk": "A",
+        "role": "Product owner"
+      },
+      {
+        "run": "RUN-001",
+        "document": "PMS-UXJ-LMS",
+        "chunk": "A",
+        "role": "Business stakeholder"
+      },
+      {
+        "run": "RUN-001",
+        "document": "PMS-UXS-LMS",
+        "chunk": "A",
+        "role": "Product owner"
+      },
+      {
+        "run": "RUN-001",
+        "document": "PMS-UXS-LMS",
+        "chunk": "A",
+        "role": "Business stakeholder"
+      },
+      {
+        "run": "RUN-001",
+        "document": "PMS-BRD-M3-LMS",
+        "chunk": "B",
+        "role": "Business analyst"
+      },
+      {
+        "run": "RUN-001",
+        "document": "PMS-BRD-M3-LMS",
+        "chunk": "B",
+        "role": "Module SME"
+      },
+      {
+        "run": "RUN-001",
+        "document": "PMS-BRD-M3-LMS",
+        "chunk": "C",
+        "role": "Business analyst"
+      },
+      {
+        "run": "RUN-001",
+        "document": "PMS-BRD-M3-LMS",
+        "chunk": "C",
+        "role": "Module SME"
+      },
+      {
+        "run": "RUN-001",
+        "document": "PMS-BRD-M3-LMS",
+        "chunk": "D",
+        "role": "Business analyst"
+      },
+      {
+        "run": "RUN-001",
+        "document": "PMS-BRD-M3-LMS",
+        "chunk": "D",
+        "role": "Product owner"
+      },
+      {
         "run": "RUN-002",
         "document": "PMS-VISION-001",
         "chunk": "A",
@@ -33707,7 +34451,7 @@
         "role": "Enterprise architect"
       }
     ],
-    "stale_chunks": 6,
-    "events": 60
+    "stale_chunks": 1,
+    "events": 64
   }
 }

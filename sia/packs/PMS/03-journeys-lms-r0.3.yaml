@@ -1,0 +1,192 @@
+saved: 2026-12-18
+run: RUN-001
+module: LMS
+requirements_used: [NT-0003, NT-0004, NT-0005, NT-0006, NT-0007, NT-0008, NT-0009, NT-0010, NT-0011, NT-0012, NT-0013, NT-0014, NT-0015, NT-0016, NT-0017, NT-0018, NT-0019, NT-0020, NT-0021, NT-0022, NT-0023, NT-0024, NT-0025, NT-0026, NT-0027, NT-0028, NT-0029, NT-0030, NT-0031, NT-0032, NT-0033, NT-0034, NT-0035, NT-0036, NT-0037, NT-0038, NT-0039, NT-0040, NT-0041, NT-0042, NT-0043, NT-0044, NT-0046, NT-0048, NT-0050, NT-0051, NT-0052]
+uncovered: []
+journeys:
+  - id: UJ-LMS-01
+    name: View leave summary and request history
+    module: LMS
+    actor: Employee
+    trigger: Employee opens their leave page
+    screens: [SCR-LMS-01]
+    outcome: "Employee sees approved days by type, waiting requests with approver name, balance note, and filtered list of all leave requests"
+    covers: [NT-0014, NT-0015, NT-0016, NT-0017, NT-0018, NT-0019, NT-0022, NT-0026, NT-0050, NT-0051, NT-0052]
+  - id: UJ-LMS-02
+    name: Apply for leave
+    module: LMS
+    actor: Employee
+    trigger: Employee needs time off
+    screens: [SCR-LMS-01, SCR-LMS-02]
+    outcome: Leave request is submitted directly to the approver and an in-app notification is sent
+    covers: [NT-0003, NT-0004, NT-0005, NT-0006, NT-0007, NT-0008, NT-0009, NT-0010, NT-0011, NT-0012, NT-0013, NT-0038, NT-0048, NT-0050, NT-0051, NT-0052]
+  - id: UJ-LMS-03
+    name: Cancel a waiting leave request
+    module: LMS
+    actor: Employee
+    trigger: Employee no longer needs a waiting leave request
+    screens: [SCR-LMS-01]
+    outcome: "Waiting leave request is cancelled, stays permanently in the list dimmed, and the manager is notified in-app"
+    covers: [NT-0020, NT-0021, NT-0024, NT-0025, NT-0026, NT-0038]
+  - id: UJ-LMS-04
+    name: Edit and resubmit a rejected leave request
+    module: LMS
+    actor: Employee
+    trigger: Employee wants to fix and resubmit a rejected leave request
+    screens: [SCR-LMS-01, SCR-LMS-02]
+    outcome: Updated request is resubmitted directly to the manager with original request date preserved and new submission date recorded
+    covers: [NT-0003, NT-0004, NT-0005, NT-0006, NT-0007, NT-0008, NT-0009, NT-0010, NT-0012, NT-0022, NT-0023, NT-0038, NT-0048]
+  - id: UJ-LMS-05
+    name: Review and decide team leave requests
+    module: LMS
+    actor: Manager
+    trigger: Manager opens the pending leave approvals page
+    screens: [SCR-LMS-03]
+    outcome: "Selected requests are approved and locked, or a single request is rejected with remarks, and employees receive in-app notifications"
+    covers: [NT-0027, NT-0028, NT-0029, NT-0030, NT-0031, NT-0035, NT-0036, NT-0037, NT-0039, NT-0043, NT-0046, NT-0050, NT-0051, NT-0052]
+  - id: UJ-LMS-06
+    name: View leave decision history
+    module: LMS
+    actor: Manager
+    trigger: Manager wants to review past leave decisions for their team
+    screens: [SCR-LMS-04]
+    outcome: Manager sees filtered history of decided requests including inactive team members marked as inactive
+    covers: [NT-0031, NT-0033, NT-0034, NT-0050, NT-0051, NT-0052]
+  - id: UJ-LMS-07
+    name: Decide top-level employee leave requests
+    module: LMS
+    actor: HR Admin
+    trigger: Top-level employee with no manager submits a leave request
+    screens: [SCR-LMS-03]
+    outcome: Request is approved and locked or rejected with remarks by Admin
+    covers: [NT-0032, NT-0039, NT-0042, NT-0044]
+  - id: UJ-LMS-08
+    name: View leave summary and to-dos on dashboard
+    module: LMS
+    actor: Employee
+    trigger: User opens the dashboard
+    screens: [SCR-LMS-05]
+    outcome: "User sees monthly approved leave days, waiting requests with approver name, to-do items, and (for approvers) count of pending approvals"
+    covers: [NT-0040, NT-0041, NT-0042, NT-0050, NT-0051, NT-0052]
+screens:
+  - id: SCR-LMS-01
+    name: My Leave
+    roles: [Employee]
+    purpose: "Shows the employee's yearly approved leave summary, waiting request count with approver name, balance disclaimer note, and filterable history of all leave requests with actions to apply, cancel waiting requests, or edit rejected requests."
+    fields:
+      - { f: Status filter, ctl: Dropdown, req: false, src: LeaveRequest.status }
+      - { f: Leave type filter, ctl: Dropdown, req: false, src: LeaveRequest.type }
+      - { f: Approved days this year by type, ctl: Read-only summary, req: false, src: LeaveRequest.days }
+      - { f: Waiting requests count, ctl: Read-only summary, req: false, src: LeaveRequest.status }
+      - { f: Approver name, ctl: Read-only text, req: false, src: LeaveRequest.approverName }
+      - { f: Dates, ctl: Read-only date range, req: false, src: LeaveRequest.dateRange }
+      - { f: Leave type, ctl: Read-only text, req: false, src: LeaveRequest.type }
+      - { f: Number of days, ctl: Read-only number, req: false, src: LeaveRequest.days }
+      - { f: Request date, ctl: Read-only date, req: false, src: LeaveRequest.requestDate }
+      - { f: Status, ctl: Read-only badge, req: false, src: LeaveRequest.status }
+      - { f: Manager remarks, ctl: Read-only text, req: false, src: LeaveRequest.managerRemarks }
+      - { f: Rejected by, ctl: Read-only text, req: false, src: LeaveRequest.decidedBy }
+      - { f: Rejected date, ctl: Read-only date, req: false, src: LeaveRequest.decidedAt }
+    actions:
+      - { a: Apply for leave, who: Employee, res: Opens SCR-LMS-02 to submit a new leave request, st: n/a, msg: n/a }
+      - a: Cancel
+        who: Employee
+        res: Cancels a waiting leave request after confirming it cannot be undone and sends an in-app notification to the manager
+        st: Waiting → Cancelled
+        msg: Your leave request has been cancelled. This action cannot be undone.
+      - a: Edit & resubmit
+        who: Employee
+        res: Opens SCR-LMS-02 pre-filled with the rejected request
+        st: Rejected → Editing
+        msg: n/a
+    rules: [Requests are sorted newest first and cancelled requests are displayed in a dimmed visual style., Display a note stating that leave balances are not tracked and days are calendar days., Approved days count in the calendar year in which each day falls., "An employee cannot cancel a rejected or approved request; if a manager decided a waiting request moments before cancellation, ask the employee to refresh.", Rejected and cancelled requests are retained permanently and never deleted., Status must not rely on colour alone., Leave pages must respond quickly for about 25 concurrent users and be available from 8 am to 8 pm every day.]
+    covers: [NT-0014, NT-0015, NT-0016, NT-0017, NT-0018, NT-0019, NT-0020, NT-0021, NT-0022, NT-0024, NT-0025, NT-0026, NT-0038, NT-0050, NT-0051, NT-0052]
+  - id: SCR-LMS-02
+    name: Apply / Resubmit Leave
+    roles: [Employee]
+    purpose: Lets an employee submit a new leave request or edit and resubmit a rejected request directly to their approver with live calendar-day calculation.
+    fields:
+      - { f: Leave type, ctl: Dropdown, req: true, src: LeaveRequest.type }
+      - { f: First day, ctl: Date picker, req: true, src: LeaveRequest.startDate }
+      - { f: Last day, ctl: Date picker, req: true, src: LeaveRequest.endDate }
+      - { f: Total days, ctl: Read-only calculated number, req: false, src: LeaveRequest.days }
+    actions:
+      - a: Submit
+        who: Employee
+        res: Submits the request directly to the manager (no draft
+        st: ""
+        msg: "Your leave request has been submitted to [Approver Name]."
+    rules: ["Leave types are Casual, Sick, and Earned.", "Leave is counted in full calendar days only, including weekends and both the first and last day.", "Past dates and any future date are allowed with no limit on duration, but the start date cannot be before the employee's date of joining.", "Dates cannot overlap existing waiting or approved leave, or submitted or approved attendance; clash messages must list the specific conflicting dates.", "Employees cannot request leave until their employee profile is approved, and must be told why.", "If the attendance overlap check cannot be completed, block submission, show a try-again-later message, keep entered dates, and leave any rejected request rejected.", "When resubmitting a rejected request, preserve the original request date and record the new submission date."]
+    covers: [NT-0003, NT-0004, NT-0005, NT-0006, NT-0007, NT-0008, NT-0009, NT-0010, NT-0011, NT-0012, NT-0013, NT-0023, NT-0038, NT-0048, NT-0050, NT-0051, NT-0052]
+  - id: SCR-LMS-03
+    name: Team Leave Approvals
+    roles: [Manager, HR Admin]
+    purpose: "Lets a manager (or HR Admin for the top-level employee) review waiting leave requests, see who else in the team is away on overlapping dates, approve one or multiple selected requests, or reject one request with remarks."
+    fields:
+      - { f: Select request, ctl: Checkbox, req: false, src: LeaveRequest.id }
+      - { f: Employee, ctl: Read-only text, req: false, src: LeaveRequest.employeeName }
+      - { f: Leave type, ctl: Read-only text, req: false, src: LeaveRequest.type }
+      - { f: Dates, ctl: Read-only date range, req: false, src: LeaveRequest.dateRange }
+      - { f: Number of days, ctl: Read-only number, req: false, src: LeaveRequest.days }
+      - { f: Submission date, ctl: Read-only date, req: false, src: LeaveRequest.submittedAt }
+      - { f: Overlapping team members away, ctl: Read-only list, req: false, src: LeaveRequest.overlappingTeam }
+      - { f: Rejection remarks, ctl: Textarea (max 500 chars), req: false, src: LeaveRequest.managerRemarks }
+    actions:
+      - a: Approve selected
+        who: Manager
+        res: Approves one or several selected requests together
+        st: ""
+        msg: Selected leave request(s) approved.
+      - a: Reject
+        who: Manager
+        res: Rejects one request with required remarks up to 500 characters and sends an in-app notification to the employee with the remarks
+        st: Waiting → Rejected
+        msg: Leave request rejected.
+    rules: [Managers can view and decide only their direct reports' leave and never their own; HR Admin decides for the top-level employee who has no manager., Overlapping team members away exclude inactive employees., Waiting leave of a deactivated employee stays with the approver and can still be approved or rejected., "If a request is cancelled while the page is open, remove it and show a clear message when acted on.", "During group approval, valid requests succeed while failed requests stay selected with their individual error messages.", "When no waiting requests exist, display a message stating all requests have been decided.", Status must not rely on colour alone.]
+    covers: [NT-0027, NT-0028, NT-0029, NT-0030, NT-0031, NT-0032, NT-0035, NT-0036, NT-0037, NT-0039, NT-0043, NT-0046, NT-0050, NT-0051, NT-0052]
+  - id: SCR-LMS-04
+    name: Leave Decision History
+    roles: [Manager]
+    purpose: "Lets a manager view and filter the history of decided leave requests for their team, including inactive team members marked as inactive."
+    fields:
+      - { f: Team member filter, ctl: Dropdown, req: false, src: LeaveRequest.employeeName }
+      - { f: Leave type filter, ctl: Dropdown, req: false, src: LeaveRequest.type }
+      - { f: Date range filter, ctl: Date range picker, req: false, src: LeaveRequest.dateRange }
+      - { f: Decision, ctl: Read-only badge, req: false, src: LeaveRequest.status }
+      - { f: Decider, ctl: Read-only text, req: false, src: LeaveRequest.decidedBy }
+      - { f: Decision date, ctl: Read-only date, req: false, src: LeaveRequest.decidedAt }
+      - { f: Remarks, ctl: Read-only text, req: false, src: LeaveRequest.managerRemarks }
+    actions:
+      - { a: Apply filters, who: Manager, res: Updates the decision history list, st: n/a, msg: n/a }
+    rules: [Managers see only their direct reports' decided requests., "Inactive team members still appear in the history, marked as inactive.", Status must not rely on colour alone.]
+    covers: [NT-0031, NT-0033, NT-0034, NT-0050, NT-0051, NT-0052]
+  - id: SCR-LMS-05
+    name: Leave Dashboard Widgets
+    roles: [Employee, Manager, HR Admin]
+    purpose: "Displays leave summary widgets on the dashboard including approved leave days this month, waiting requests with approver name, to-do list items, and pending approval counts for approvers."
+    fields:
+      - { f: Leave days approved this month, ctl: Read-only metric, req: false, src: LeaveRequest.days }
+      - { f: Waiting requests with approver name, ctl: Read-only list, req: false, src: LeaveRequest.approverName }
+      - { f: To-do list, ctl: Read-only list, req: false, src: LeaveRequest.status }
+      - { f: Waiting approvals count, ctl: Read-only metric, req: false, src: LeaveRequest.status }
+    actions:
+      - a: Open item
+        who: Employee
+        res: Navigates to the relevant leave screen (SCR-LMS-01 or SCR-LMS-03)
+        st: n/a
+        msg: n/a
+    rules: [Employees and managers see approved leave days this month and their to-do list (such as rejected requests to fix and waiting requests)., Managers and HR Admin see the count of leave requests waiting for their approval., Status must not rely on colour alone.]
+    covers: [NT-0040, NT-0041, NT-0042, NT-0050, NT-0051, NT-0052]
+questions:
+  - id: Q1
+    about: SCR-LMS-01
+    question: Should the Cancel confirmation on SCR-LMS-01 be a pop-up dialog with 'Confirm Cancel' and 'Keep Request' buttons?
+    recommended: "Yes, use a confirmation dialog that clearly explains cancellation cannot be undone before changing the status to Cancelled."
+  - id: Q2
+    about: SCR-LMS-03
+    question: "When a manager clicks Reject on a single request, should the remarks box appear inside a pop-up dialog or inline on the row?"
+    recommended: Use a pop-up dialog with a required 500-character remarks box so managers cannot accidentally reject without entering a reason.
+  - id: Q3
+    about: SCR-LMS-04
+    question: Should HR Admin also have access to Leave Decision History (SCR-LMS-04) to view decisions made for the top-level employee?
+    recommended: "Yes, grant HR Admin access to SCR-LMS-04 for the top-level employee's leave decisions."
