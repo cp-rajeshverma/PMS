@@ -1,12 +1,12 @@
 {
   "meta": {
     "smd_version": "1.3",
-    "generated_at": "2026-12-17T23:48+05:30",
+    "generated_at": "2026-12-18T14:02+05:30",
     "generated_by": "SMD update run",
     "repo_root": "D:\\POC\\PMS",
-    "repo_commit": "755632e",
-    "working_tree_note": "Refreshed from commit 755632e; SIA files only (no official figure changed).",
-    "previous_snapshot": "snapshots/2026-12-17_2315.json",
+    "repo_commit": "58b8523",
+    "working_tree_note": "Refreshed from commit 58b8523; SIA files only (no official figure changed).",
+    "previous_snapshot": "snapshots/2026-12-17_2348.json",
     "repo_rel_prefix": "../../",
     "remote_base_url": "https://github.com/cp-rajeshverma/PMS/blob/main/",
     "audience": "customer-facing (rule PR-03 applied)",
@@ -12698,6 +12698,14 @@
       "actor": "cp-rajeshverma",
       "kind": "human",
       "type": "commit",
+      "summary": "SIA: screen 5 section review (validate or send back on behalf of a role; coverage and regeneration blocks)",
+      "ref": "58b8523"
+    },
+    {
+      "date": "2026-12-17",
+      "actor": "cp-rajeshverma",
+      "kind": "human",
+      "type": "commit",
       "summary": "SIA: RUN-001 BRD M3-LMS chunks A-C saved (sandbox draft)",
       "ref": "755632e"
     },
@@ -17079,7 +17087,7 @@
       "folder": "sia",
       "kind": "doc",
       "ext": ".log",
-      "size": 3294,
+      "size": 5794,
       "created": "2026-12-17",
       "last_updated": "2026-12-17",
       "last_author": "cp-rajeshverma",
@@ -17091,7 +17099,7 @@
       "folder": "sia",
       "kind": "code",
       "ext": ".html",
-      "size": 6537,
+      "size": 6574,
       "created": "2026-12-17",
       "last_updated": "2026-12-17",
       "last_author": "cp-rajeshverma",
@@ -17103,7 +17111,7 @@
       "folder": "sia/js",
       "kind": "code",
       "ext": ".js",
-      "size": 20808,
+      "size": 20855,
       "created": "2026-12-17",
       "last_updated": "2026-12-17",
       "last_author": "cp-rajeshverma",
@@ -17115,7 +17123,7 @@
       "folder": "sia/js",
       "kind": "code",
       "ext": ".js",
-      "size": 36358,
+      "size": 39253,
       "created": "2026-12-17",
       "last_updated": "2026-12-17",
       "last_author": "cp-rajeshverma",
@@ -17127,7 +17135,7 @@
       "folder": "sia/js",
       "kind": "code",
       "ext": ".js",
-      "size": 25746,
+      "size": 25791,
       "created": "2026-12-17",
       "last_updated": "2026-12-17",
       "last_author": "cp-rajeshverma",
@@ -17140,6 +17148,18 @@
       "kind": "code",
       "ext": ".js",
       "size": 17017,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/js/review.js",
+      "folder": "sia/js",
+      "kind": "code",
+      "ext": ".js",
+      "size": 8769,
       "created": "2026-12-17",
       "last_updated": "2026-12-17",
       "last_author": "cp-rajeshverma",
@@ -17643,7 +17663,7 @@
       "folder": "sia/runs/RUN-001",
       "kind": "sia-run",
       "ext": ".yaml",
-      "size": 2702,
+      "size": 5417,
       "created": "2026-12-17",
       "last_updated": "2026-12-17",
       "last_author": "cp-rajeshverma",
@@ -17751,7 +17771,7 @@
       "folder": "sia/test",
       "kind": "test",
       "ext": ".mjs",
-      "size": 24244,
+      "size": 26385,
       "created": "2026-12-17",
       "last_updated": "2026-12-17",
       "last_author": "cp-rajeshverma",
@@ -17764,15 +17784,15 @@
       "entity": "sia",
       "id": "lane",
       "change": "Runs, documents and packs read",
-      "from": "2 runs, 4 sandbox documents, 12 review chunks (22 reviews pending); packs: non-tech r0.2; 15 events",
-      "to": "2 runs, 5 sandbox documents, 16 review chunks (28 reviews pending, 0 needing regeneration); packs: non-tech r0.2; 18 events."
+      "from": "2 runs, 5 sandbox documents, 16 review chunks (28 reviews pending); packs: non-tech r0.2; 18 events",
+      "to": "2 runs, 5 sandbox documents, 16 review chunks (16 reviews pending, 0 needing regeneration); packs: non-tech r0.2; 30 events."
     },
     {
       "entity": "repo_files",
       "id": "sia",
       "change": "Updated",
       "from": "indexed earlier",
-      "to": "58 SIA files indexed"
+      "to": "59 SIA files indexed"
     }
   ],
   "data_quality": {
@@ -33338,7 +33358,7 @@
                   "Sponsor",
                   "Product owner"
                 ],
-                "status": "Draft",
+                "status": "Validated",
                 "rev": "3"
               },
               {
@@ -33348,7 +33368,7 @@
                   "Sponsor",
                   "Product owner"
                 ],
-                "status": "Draft",
+                "status": "Validated",
                 "rev": "3"
               },
               {
@@ -33357,7 +33377,7 @@
                 "reviewers": [
                   "Product owner"
                 ],
-                "status": "Draft",
+                "status": "Validated",
                 "rev": "3"
               },
               {
@@ -33367,7 +33387,7 @@
                   "Product owner",
                   "Enterprise architect"
                 ],
-                "status": "Draft",
+                "status": "In-review",
                 "rev": "3"
               },
               {
@@ -33377,7 +33397,7 @@
                   "Product owner",
                   "Enterprise architect"
                 ],
-                "status": "Draft",
+                "status": "In-review",
                 "rev": "3"
               }
             ]
@@ -33396,7 +33416,7 @@
                   "Product owner",
                   "Business stakeholder"
                 ],
-                "status": "Draft",
+                "status": "In-review",
                 "rev": "2"
               }
             ]
@@ -33415,7 +33435,7 @@
                   "Product owner",
                   "Business stakeholder"
                 ],
-                "status": "Draft",
+                "status": "In-review",
                 "rev": "2"
               }
             ]
@@ -33434,7 +33454,7 @@
                   "Product owner",
                   "Business analyst"
                 ],
-                "status": "Draft",
+                "status": "In-review",
                 "rev": "1"
               },
               {
@@ -33444,7 +33464,7 @@
                   "Business analyst",
                   "Module SME"
                 ],
-                "status": "Draft",
+                "status": "In-review",
                 "rev": "2"
               },
               {
@@ -33454,7 +33474,7 @@
                   "Business analyst",
                   "Module SME"
                 ],
-                "status": "Draft",
+                "status": "In-review",
                 "rev": "3"
               },
               {
@@ -33547,50 +33567,8 @@
       {
         "run": "RUN-001",
         "document": "PMS-VISION-001",
-        "chunk": "A",
-        "role": "Sponsor"
-      },
-      {
-        "run": "RUN-001",
-        "document": "PMS-VISION-001",
-        "chunk": "A",
-        "role": "Product owner"
-      },
-      {
-        "run": "RUN-001",
-        "document": "PMS-VISION-001",
-        "chunk": "B",
-        "role": "Sponsor"
-      },
-      {
-        "run": "RUN-001",
-        "document": "PMS-VISION-001",
-        "chunk": "B",
-        "role": "Product owner"
-      },
-      {
-        "run": "RUN-001",
-        "document": "PMS-VISION-001",
-        "chunk": "C",
-        "role": "Product owner"
-      },
-      {
-        "run": "RUN-001",
-        "document": "PMS-VISION-001",
-        "chunk": "D",
-        "role": "Product owner"
-      },
-      {
-        "run": "RUN-001",
-        "document": "PMS-VISION-001",
         "chunk": "D",
         "role": "Enterprise architect"
-      },
-      {
-        "run": "RUN-001",
-        "document": "PMS-VISION-001",
-        "chunk": "E",
-        "role": "Product owner"
       },
       {
         "run": "RUN-001",
@@ -33602,19 +33580,7 @@
         "run": "RUN-001",
         "document": "PMS-UXJ-LMS",
         "chunk": "A",
-        "role": "Product owner"
-      },
-      {
-        "run": "RUN-001",
-        "document": "PMS-UXJ-LMS",
-        "chunk": "A",
         "role": "Business stakeholder"
-      },
-      {
-        "run": "RUN-001",
-        "document": "PMS-UXS-LMS",
-        "chunk": "A",
-        "role": "Product owner"
       },
       {
         "run": "RUN-001",
@@ -33626,18 +33592,6 @@
         "run": "RUN-001",
         "document": "PMS-BRD-M3-LMS",
         "chunk": "A",
-        "role": "Product owner"
-      },
-      {
-        "run": "RUN-001",
-        "document": "PMS-BRD-M3-LMS",
-        "chunk": "A",
-        "role": "Business analyst"
-      },
-      {
-        "run": "RUN-001",
-        "document": "PMS-BRD-M3-LMS",
-        "chunk": "B",
         "role": "Business analyst"
       },
       {
@@ -33645,12 +33599,6 @@
         "document": "PMS-BRD-M3-LMS",
         "chunk": "B",
         "role": "Module SME"
-      },
-      {
-        "run": "RUN-001",
-        "document": "PMS-BRD-M3-LMS",
-        "chunk": "C",
-        "role": "Business analyst"
       },
       {
         "run": "RUN-001",
@@ -33714,6 +33662,6 @@
       }
     ],
     "stale_chunks": 0,
-    "events": 18
+    "events": 30
   }
 }

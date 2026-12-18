@@ -8,11 +8,79 @@ documents:
     path: sia/runs/RUN-001/docs/00-vision/PMS-VISION-001-r0.3.md
     master_path: null
     chunks:
-      - { id: A, sections: §1–§4, reviewers: [Sponsor, Product owner], status: Draft, rev: 3 }
-      - { id: B, sections: §5–§7, reviewers: [Sponsor, Product owner], status: Draft, rev: 3 }
-      - { id: C, sections: §8–§9, reviewers: [Product owner], status: Draft, rev: 3 }
-      - { id: D, sections: §10, reviewers: [Product owner, Enterprise architect], status: Draft, rev: 3 }
-      - { id: E, sections: §11–§16, reviewers: [Product owner, Enterprise architect], status: Draft, rev: 3 }
+      - id: A
+        sections: §1–§4
+        reviewers: [Sponsor, Product owner]
+        status: Validated
+        rev: 3
+        reviews:
+          - role: Product owner
+            decision: Validated
+            by: Rajesh Verma
+            date: 2026-12-18
+            rev: 3
+            comment: Reviewed and good to go
+          - role: Sponsor
+            decision: Validated
+            by: Rajesh Verma
+            date: 2026-12-18
+            rev: 3
+            comment: Reviewed and good to go
+        reviewed_by: Rajesh Verma
+        on_behalf_of: "Sponsor, Product owner"
+      - id: B
+        sections: §5–§7
+        reviewers: [Sponsor, Product owner]
+        status: Validated
+        rev: 3
+        reviews:
+          - role: Sponsor
+            decision: Validated
+            by: Rajesh Verma
+            date: 2026-12-18
+            rev: 3
+            comment: Reviewed and good to go
+          - role: Product owner
+            decision: Validated
+            by: Rajesh Verma
+            date: 2026-12-18
+            rev: 3
+            comment: Reviewed and good to go
+        reviewed_by: Rajesh Verma
+        on_behalf_of: "Sponsor, Product owner"
+      - id: C
+        sections: §8–§9
+        reviewers: [Product owner]
+        status: Validated
+        rev: 3
+        reviews:
+          - { role: Product owner, decision: Validated, by: Rajesh Verma, date: 2026-12-18, rev: 3 }
+        reviewed_by: Rajesh Verma
+        on_behalf_of: Product owner
+      - id: D
+        sections: §10
+        reviewers: [Product owner, Enterprise architect]
+        status: In-review
+        rev: 3
+        reviews:
+          - role: Product owner
+            decision: Validated
+            by: Rajesh Verma
+            date: 2026-12-18
+            rev: 3
+            comment: Reviewed and good to go
+      - id: E
+        sections: §11–§16
+        reviewers: [Product owner, Enterprise architect]
+        status: In-review
+        rev: 3
+        reviews:
+          - role: Product owner
+            decision: Validated
+            by: Rajesh Verma
+            date: 2026-12-18
+            rev: 3
+            comment: Reviewed and good to go - section E
   - code: PMS-UXJ-LMS
     type: Other
     path: sia/runs/RUN-001/docs/01-ux/PMS-UXJ-LMS-r0.2.md
@@ -21,9 +89,16 @@ documents:
       - id: A
         sections: "Journey index (1 journeys, 1 screens)"
         reviewers: [Product owner, Business stakeholder]
-        status: Draft
+        status: In-review
         rev: 2
         uses: [NT-0001, NT-0002]
+        reviews:
+          - role: Product owner
+            decision: Validated
+            by: Rajesh Verma
+            date: 2026-12-18
+            rev: 2
+            comment: Reviewed and good to go
     links: { UJ-LMS-01: [NT-0001, NT-0002], SCR-LMS-01: [NT-0001, NT-0002] }
   - code: PMS-UXS-LMS
     type: Other
@@ -33,9 +108,16 @@ documents:
       - id: A
         sections: UX summaries (1 screens)
         reviewers: [Product owner, Business stakeholder]
-        status: Draft
+        status: In-review
         rev: 2
         uses: [NT-0001, NT-0002]
+        reviews:
+          - role: Product owner
+            decision: Validated
+            by: Rajesh Verma
+            date: 2026-12-18
+            rev: 2
+            comment: Reviewed and good to go
     links: { UJ-LMS-01: [NT-0001, NT-0002], SCR-LMS-01: [NT-0001, NT-0002] }
   - code: PMS-BRD-M3-LMS
     type: BRD
@@ -45,7 +127,7 @@ documents:
       - id: A
         sections: §1–§6
         reviewers: [Product owner, Business analyst]
-        status: Draft
+        status: In-review
         rev: 1
         uses: [NT-0001, NT-0002]
         links:
@@ -54,20 +136,41 @@ documents:
           UJ-LMS-01: [NT-0001, NT-0002]
           APPROVED: [NT-0001]
           REJECTED: [NT-0002]
+        reviews:
+          - role: Product owner
+            decision: Validated
+            by: Rajesh Verma
+            date: 2026-12-18
+            rev: 1
+            comment: Reviewed and good to go
       - id: B
         sections: §7
         reviewers: [Business analyst, Module SME]
-        status: Draft
+        status: In-review
         rev: 2
         uses: [NT-0001, NT-0002]
         links: { FR-LMS-001: [NT-0001], FR-LMS-002: [NT-0002] }
         coverage: Pass
+        reviews:
+          - role: Business analyst
+            decision: Validated
+            by: Rajesh Verma
+            date: 2026-12-18
+            rev: 2
+            comment: Reviewed and good to go
       - id: C
         sections: §8–§9
         reviewers: [Business analyst, Module SME]
-        status: Draft
+        status: In-review
         rev: 3
         uses: [NT-0001, NT-0002]
         links: { BR-LMS-001: [NT-0001, NT-0002], BR-LMS-002: [NT-0001, NT-0002], LeaveRequest.status: [NT-0001, NT-0002] }
+        reviews:
+          - role: Business analyst
+            decision: Validated
+            by: Rajesh Verma
+            date: 2026-12-18
+            rev: 3
+            comment: Reviewed and good to go
       - { id: D, sections: §10–§17, reviewers: [Business analyst, Product owner], status: Not started, rev: null }
 coverage: { total: 2, covered: 2, orphans: 0 }
