@@ -34,9 +34,9 @@ sia/
 ├── test/core.test.mjs    node sia/test/core.test.mjs
 ├── sia-config.yaml       settings
 ├── templates/            SIA-only templates
-├── prompt/               prompt files and the vision canvas questions
+├── prompt/               prompt files, the vision canvas questions and the shadow review prompt
 ├── packs/PMS/            requirement packs (new revision file per change)
-├── runs/RUN-nnn/         sandbox outputs, laid out like docs/, plus run.yaml
+├── runs/RUN-nnn/         sandbox outputs, laid out like docs/, plus run.yaml and reviews/ (shadow review records)
 └── events.log            one line per action (smd-conventions §8 format)
 ```
 

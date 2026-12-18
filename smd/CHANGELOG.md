@@ -1,5 +1,10 @@
 # SMD changelog
 
+## 2026-12-18 19:41 IST – refresh (SIA: LMS BRD chunks A–D validated; no official figure changed)
+
+- Refreshed from commit `2907ce5`. SIA lane: 2 runs, 5 sandbox documents, 16 review chunks (9 reviews pending, 0 needing regeneration); packs: non-tech r0.30, tech r0.1; 79 events.
+- SIA data is read from `sia/runs/*/run.yaml`, the latest `02-nontech-pack` and `02-tech-pack` files and `sia/events.log` only; it is not counted in stages, gates, artifacts, coverage, findings, scores or health.
+
 ## 2026-12-18 16:30 IST – top bar order (no data or figure changed)
 
 - The top bar now reads `SIA | SMD` (SIA produces, SMD observes) on both pages. Only the order changed; the SIA link still appears only when the `sia/` folder exists and opens `../../sia/index.html`.
