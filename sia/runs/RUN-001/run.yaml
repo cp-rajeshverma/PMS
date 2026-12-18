@@ -133,29 +133,23 @@ documents:
       SCR-LMS-05: [NT-0040, NT-0041, NT-0042, NT-0050, NT-0051, NT-0052]
   - code: PMS-BRD-M3-LMS
     type: BRD
-    path: sia/runs/RUN-001/docs/02-brd/PMS-BRD-M3-LMS-r0.7.md
+    path: sia/runs/RUN-001/docs/02-brd/PMS-BRD-M3-LMS-r0.8.md
     master_path: null
     chunks:
       - id: A
         sections: §1–§6
         reviewers: [Product owner, Business analyst]
-        status: Needs-regeneration
-        rev: 1
-        uses: [NT-0001, NT-0002]
+        status: Draft
+        rev: 8
+        uses: [NT-0003, NT-0011, NT-0014, NT-0020, NT-0022, NT-0023, NT-0025, NT-0026, NT-0027, NT-0029, NT-0030, NT-0031, NT-0032, NT-0033, NT-0040, NT-0042, NT-0043, NT-0044, NT-0046]
         links:
-          PER-02: [NT-0001, NT-0002]
-          SCR-LMS-01: [NT-0001, NT-0002]
-          UJ-LMS-01: [NT-0001, NT-0002]
-          APPROVED: [NT-0001]
-          REJECTED: [NT-0002]
-        reviews:
-          - role: Product owner
-            decision: Validated
-            by: Rajesh Verma
-            date: 2026-12-18
-            rev: 1
-            comment: Reviewed and good to go
-        stale_reason: Requirement NT-0002 changed (now NT-0030)
+          PER-01: [NT-0003, NT-0014, NT-0020, NT-0023, NT-0040]
+          PER-02: [NT-0027, NT-0029, NT-0030, NT-0031, NT-0033]
+          PER-03: [NT-0032, NT-0042, NT-0043, NT-0044, NT-0046]
+          WAITING: [NT-0011, NT-0023]
+          APPROVED: [NT-0025, NT-0029]
+          REJECTED: [NT-0022, NT-0030]
+          CANCELLED: [NT-0020, NT-0026]
       - id: B
         sections: §7
         reviewers: [Business analyst, Module SME]
@@ -197,7 +191,7 @@ documents:
           FR-LMS-032: [NT-0040]
           FR-LMS-033: [NT-0041]
           FR-LMS-034: [NT-0042]
-        coverage: Fail
+        coverage: Pass
       - id: C
         sections: §8–§9
         reviewers: [Business analyst, Module SME]
@@ -259,4 +253,4 @@ documents:
           NFR-LMS-01: [NT-0050]
           NFR-LMS-02: [NT-0051]
           NFR-LMS-03: [NT-0052]
-coverage: { total: 47, covered: 47, orphans: 5 }
+coverage: { total: 47, covered: 47, orphans: 0 }
