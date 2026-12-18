@@ -430,7 +430,7 @@ UX: a persistent left nav, a breadcrumb, a global search box (artifacts, stories
 - [ ] *(v1.2)* Every metric value on the page equals its MR record; `build.mjs` reports metric statuses checked and mismatched; no record or input file from `memory/metrics/` is linked.
 - [ ] *(v1.2)* `no-data`, `not-applicable` and `target-not-set` metrics are labelled grey or hatched, never Red or 0; with no MR record, `#/metrics` shows "Not measured yet" and a refresh-due entry.
 - [ ] *(v1.2)* With `affects_health: false`, no metric changes health or any gate; the refresh-due list shows ready-to-paste commands for metrics and stale quality scores.
-- [ ] *(v1.3)* The top bar shows `SMD | SIA`; the SIA link opens `../../sia/index.html` when `sia/` exists and is hidden otherwise.
+- [ ] *(v1.3)* The top bar shows `SIA | SMD` (SIA produces, SMD observes); the SIA link opens `../../sia/index.html` when `sia/` exists and is hidden otherwise.
 - [ ] *(v1.3)* With a sandbox run present, `#/sia` lists runs, chunk statuses, pending reviews by role, pack counts and coverage; with none, it shows "No SIA runs yet".
 - [ ] *(v1.3)* No number on the Overview (stages, artifacts approved, stories, findings, gap or quality scores, health) changes because of any file under `sia/`; no document under `sia/runs/` appears in the artifact register, coverage or findings; `build.mjs` fails if one does.
 - [ ] *(v1.3)* Stage 0 stays Completed with an unchanged gate when a Vision document is added (addendum row only).

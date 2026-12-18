@@ -109,7 +109,7 @@ Run once, only when I pass `--sia-upgrade` (full instructions: `smd-sia-upgrade-
 1. Add the `sia` block from generate prompt §5 to `smd-config.yaml`, keeping every existing value; add the `Vision` artifact type (Stage 0, addendum) and the `sia/runs/**` → `kind: sia-run` mapping line.
 2. Update `smd/prompt/smd-conventions.md` (§1 `Vision` type, optional `origin: sia` / `run:` keys; new §11 SIA runs) and copy it to `smd/CONVENTIONS.md`.
 3. Extend `smd-data.json` to the v1.3 schema (generate prompt §7): add the `sia` block, the `vision` artifact type, the `sia-session` activity type, the `sia-run` repo-file kind and the two `data_quality` SIA counters; set `meta.smd_version` to `"1.3"`. Existing data is kept as it is.
-4. Extend `smd-template.html` with the v1.3 screens only (generate prompt §8: `SMD | SIA` top bar, left-nav "SIA lane", Overview card "SIA lane (not part of official status)", `#/sia`, `#/sia/run/{id}`, Stage 0 addendum row, About additions). Leave the token sections between `TK-START` / `TK-END` and every other screen unchanged.
+4. Extend `smd-template.html` with the v1.3 screens only (generate prompt §8: `SIA | SMD` top bar, left-nav "SIA lane", Overview card "SIA lane (not part of official status)", `#/sia`, `#/sia/run/{id}`, Stage 0 addendum row, About additions). Leave the token sections between `TK-START` / `TK-END` and every other screen unchanged.
 5. Extend `build.mjs` with the SIA checks (generate prompt §3, step 5b).
 6. Then run the normal refresh (steps 1–7). With no `sia/` folder yet, the lane shows "No SIA runs yet" and the top-bar SIA link is hidden, which is correct.
 

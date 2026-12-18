@@ -1,5 +1,9 @@
 # SMD changelog
 
+## 2026-12-18 16:30 IST – top bar order (no data or figure changed)
+
+- The top bar now reads `SIA | SMD` (SIA produces, SMD observes) on both pages. Only the order changed; the SIA link still appears only when the `sia/` folder exists and opens `../../sia/index.html`.
+
 ## 2026-12-18 15:51 IST – refresh (SIA: BRD module drafts; no official figure changed)
 
 - Refreshed from commit `4fd2562`. SIA lane: 2 runs, 5 sandbox documents, 16 review chunks (21 reviews pending, 1 needing regeneration); packs: non-tech r0.30, tech r0.1; 64 events.
