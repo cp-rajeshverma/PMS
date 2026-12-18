@@ -4,7 +4,7 @@
 const S = window.SIA;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const REVIEWERS = ['Product owner', 'Business stakeholder'];
-const TOOL = /\b(AI|A\.I\.|LLM|ChatGPT|Claude|GPT|assistant|prompt|language model)\b/i;
+const TOOL = { test: t => !!S.toolHits(t) };
 
 const J = { loaded: false, fileErr: '', tpl: '', tplIdx: '', tplUx: '', context: null, ctxFile: '', pack: { items: [], rev: null }, existing: '(none)', module: '', clar: [], prompt: '', paste: '', res: null, ack: false, answers: {},
   notice: '', error: '', saved: null };

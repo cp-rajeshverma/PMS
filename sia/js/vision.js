@@ -13,7 +13,7 @@ const VOLS = [['VOL-01', 'Registered users'], ['VOL-02', 'Concurrent users'], ['
   ['VOL-05', 'Transactions per day'], ['VOL-06', 'Transactions per week'], ['VOL-07', 'Transactions per month']];
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const fmtDate = () => { const d = new Date(); return `${String(d.getDate()).padStart(2, '0')}-${MON[d.getMonth()]}-${d.getFullYear()}`; };
-const TOOLWORDS = /\b(AI|Claude|ChatGPT|GPT-?\d?|Copilot|Gemini|LLM|assistant|prompt)\b/i;
+const TOOLWORDS = { test: t => !!S.toolHits(t) };
 
 const V = { loaded: false, files: null, fileErr: '', i: 0, phase: 'canvas', runId: '', answers: {}, growth: 15,
   vol: VOLS.map(([id, type]) => ({ id, type, who: '', normal: '', peak: '', period: '', source: 'user' })),

@@ -543,6 +543,13 @@ function splitChunks(text) {
 function mergeChunks(chunks) {
   return BRD_CHUNKS.filter(d => chunks[d.id]).map(d => `${chunkOpen(d.id, chunks[d.id].rev)}\n${String(chunks[d.id].text).replace(/\s+$/, '')}\n${chunkClose(d.id)}`).join('\n\n') + '\n';
 }
+/* PR-03: customer-facing text must not name an AI tool or a prompt. Returns up to 5 short snippets around each hit (empty when clean). */
+const TOOL_RE = /\b(?:AI|A\.I\.|LLM|ChatGPT|Claude|GPT-?\d?|Copilot|Gemini|language model)\b|\b(?:the|this|your)\s+(?:prompt|assistant)\b/gi;
+function toolHits(text) {
+  const s = String(text), out = []; let m; TOOL_RE.lastIndex = 0;
+  while ((m = TOOL_RE.exec(s)) && out.length < 5) out.push(s.slice(Math.max(0, m.index - 25), m.index + m[0].length + 25).replace(/\s+/g, ' ').trim());
+  return out.length ? out : false;
+}
 const SRC_ID = mod => new RegExp('^[A-Z]{2,5}-' + esc(mod) + '-\\d+$');
 /* Validate a parsed sia-chunk block. ctx: { def, mod, items (confirmed), others (source ids already used in other chunks) } */
 function readChunk(data, c) {
@@ -564,7 +571,7 @@ function readChunk(data, c) {
   const open_items = (Array.isArray(data.open_items) ? data.open_items : []).filter(o => o && (o.id || o.question)).map(o => ({ id: String(o.id || ''), question: String(o.question || ''), owner: String(o.owner || '') }));
   const questions = (Array.isArray(data.questions) ? data.questions : []).slice(0, 4).map((q, i) => ({ id: q.id || 'Q' + (i + 1), section: String(q.section || ''), question: String(q.question || ''), recommended: q.recommended == null ? '' : String(q.recommended) })).filter(q => q.question);
   const blocking = sec.missing.length + sec.extra.length + issues.duplicates.length + issues.crossDup.length + issues.unknownPack.length + issues.noPack.length;
-  return { ok: true, text: data.document.replace(/\s+$/, ''), sources, open_items, questions, sec, issues, blocking, tool: /\b(AI|A\.I\.|LLM|ChatGPT|Claude|GPT|assistant|prompt|language model)\b/i.test(data.document) };
+  return { ok: true, text: data.document.replace(/\s+$/, ''), sources, open_items, questions, sec, issues, blocking, tool: toolHits(data.document) };
 }
 /* Every confirmed item must be named by at least one source entry; every entry must name a confirmed item. */
 function coverageReport(items, chunks) {
@@ -624,7 +631,7 @@ function applyReview(run, a) {
   return { run: { ...run, documents }, status: nc.status, entry, stage: reviewStage(doc.path), left: pendingRoles(nc) };
 }
 
-const api = { reviewStage, pendingRoles, applyReview, BRD_CHUNKS, checkChunk, splitChunks, mergeChunks, chunkOpen, readChunk, coverageReport, extractTopSections, docCounts, nonTechForModule, nonTechText, existingIndexText, readJourneys, journeyIndexMd, uxSummariesMd, journeyLinks, contextSummary, packIndex, expectationsText, readTranslation, packFile, readPack, confirmItems, acceptChange, markStale, packCounts, mdTables, mdSections, missingSections, stripFrontMatter, sectionRows, visionContext, volumeTables, checkVolumes, toYaml, parseYaml, fill, extractPrompt, extractFence, parseAnswer, projection, nextId, nextRevision, latestRevisionFile, eventLine, frontMatter, today };
+const api = { toolHits, reviewStage, pendingRoles, applyReview, BRD_CHUNKS, checkChunk, splitChunks, mergeChunks, chunkOpen, readChunk, coverageReport, extractTopSections, docCounts, nonTechForModule, nonTechText, existingIndexText, readJourneys, journeyIndexMd, uxSummariesMd, journeyLinks, contextSummary, packIndex, expectationsText, readTranslation, packFile, readPack, confirmItems, acceptChange, markStale, packCounts, mdTables, mdSections, missingSections, stripFrontMatter, sectionRows, visionContext, volumeTables, checkVolumes, toYaml, parseYaml, fill, extractPrompt, extractFence, parseAnswer, projection, nextId, nextRevision, latestRevisionFile, eventLine, frontMatter, today };
 root.SIA = api;
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

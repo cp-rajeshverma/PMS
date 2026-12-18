@@ -62,7 +62,8 @@ function buildPrompt(ctx, id) {
 function readAnswer(id) {
   F.error = '';
   const r = S.parseAnswer(F.paste, 'sia-chunk'); if (!r.ok) { F.error = r.error; return false; }
-  const others = Object.values(sideChunks(id)).flatMap(c => (c.sources || []).map(x => x.id));
+  /* Source ids of other chunks that are still current. Chunks waiting for regeneration are ignored, and chunk D only cites ids defined in A to C, so it does not count as a definition for them. */
+  const others = Object.entries(sideChunks(id)).filter(([k]) => stat(k) !== 'Needs-regeneration' && (id === 'D' || k !== 'D')).flatMap(([, c]) => (c.sources || []).map(x => x.id));
   const x = S.readChunk(r.data, { def: CH.find(d => d.id === id), mod: F.mod, items: items(), others }); if (!x.ok) { F.error = x.error; return false; }
   x.cov = S.coverageReport(items(), { ...sideChunks(id), [id]: { sources: x.sources } }); F.res = x; F.chunk = id; F.prompt = ''; F.notice = `Chunk ${id} read: ${x.sources.length} source link(s).`; return true;
 }
@@ -138,7 +139,7 @@ function chunkView(ctx, id) {
     res = `<div class="card"><h3>Draft received</h3>
       ${L.length ? L.map(l => `<div class="err">${esc(l)}</div>`).join('') : '<div class="small">✓ All sections of this chunk are present and every source names a confirmed item.</div>'}
       ${warn.map(w => `<div class="small muted">${esc(w)}</div>`).join('')}
-      ${R.tool ? '<div class="err">The draft seems to mention an AI tool or prompt. Customer-facing documents must not (PR-03). Check the wording.</div>' : ''}
+      ${R.tool ? `<div class="err">The draft seems to mention an AI tool or prompt (PR-03: customer-facing documents must not). Found: ${R.tool.map(t => '“…' + esc(t) + '…”').join(' ')}. If these are ordinary business words, you can continue; otherwise change the wording and ask again.</div>` : ''}
       <div class="small pad">${R.sources.length} source link(s) · ${R.open_items.length} open item(s) · ${R.questions.length} question(s)</div>
       ${id === 'B' || R.cov.entries ? `<div class="small ${R.cov.pass ? '' : 'muted'}">Coverage so far: ${R.cov.pass ? '✓ passes' : `${R.cov.uncovered.length} confirmed item(s) not yet named${R.cov.unlinked.length ? `, ${R.cov.unlinked.length} entr${R.cov.unlinked.length > 1 ? 'ies' : 'y'} without a confirmed item` : ''}`}. <a href="#/factory/coverage">Details</a></div>` : ''}
       <details class="pad"><summary>Preview the chunk (${R.text.length} characters)</summary><pre class="pre">${esc(R.text)}</pre></details></div>

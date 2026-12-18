@@ -413,5 +413,11 @@ t('chunk D may cite ids from earlier chunks; other chunks may not repeat them', 
   const c = C.readChunk({ document: '## 8. A\n\nFR-LMS-001\n\n## 9. B\n\nx', sources: [{ id: 'FR-LMS-001', section: '8', pack: ['NT-0001'] }] }, { def: C.BRD_CHUNKS.find(x => x.id === 'C'), mod: 'LMS', items, others: ['FR-LMS-001'] });
   assert.deepEqual(c.issues.crossDup, ['FR-LMS-001']); assert.ok(c.blocking > 0);
 });
+t('tool words: names of tools are flagged with context, ordinary words are not', () => {
+  assert.equal(C.toolHits('The employee is prompted to refresh. A prompt message is shown after saving.'), false);
+  assert.ok(C.toolHits('Drafted by an AI tool for the team')[0].includes('AI'));
+  assert.ok(C.toolHits('Run this prompt again')[0].includes('this prompt'));
+  assert.equal(C.toolHits('Leave is recorded. Please contact the manager.'), false);
+});
 
 console.log(`\n${n} tests passed`);
