@@ -406,5 +406,12 @@ t('review: validate per role, send back needs a comment, blocked states', () => 
   assert.ok(C.applyReview(sb.run, { ...a, chunk: 'A', role: 'PO', decision: 'validate' }).error);
   assert.equal(run.documents[0].chunks[0].status, 'Draft');
 });
+t('chunk D may cite ids from earlier chunks; other chunks may not repeat them', () => {
+  const items = [{ id: 'NT-0001' }], doc = '## 10. N\n\nx\n\n## 11. J\n\nx\n\n## 12. R\n\nx\n\n## 13. V\n\nx\n\n## 14. A\n\nx\n\n## 15. T\n\nFR-LMS-001\n\n## 16. O\n\nx\n\n## 17. P\n\nx';
+  const d = C.readChunk({ document: doc, sources: [{ id: 'FR-LMS-001', section: '15', pack: ['NT-0001'] }] }, { def: C.BRD_CHUNKS.find(x => x.id === 'D'), mod: 'LMS', items, others: ['FR-LMS-001'] });
+  assert.deepEqual(d.issues.crossRef, ['FR-LMS-001']); assert.equal(d.issues.crossDup.length, 0); assert.equal(d.blocking, 0);
+  const c = C.readChunk({ document: '## 8. A\n\nFR-LMS-001\n\n## 9. B\n\nx', sources: [{ id: 'FR-LMS-001', section: '8', pack: ['NT-0001'] }] }, { def: C.BRD_CHUNKS.find(x => x.id === 'C'), mod: 'LMS', items, others: ['FR-LMS-001'] });
+  assert.deepEqual(c.issues.crossDup, ['FR-LMS-001']); assert.ok(c.blocking > 0);
+});
 
 console.log(`\n${n} tests passed`);

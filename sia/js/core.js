@@ -550,11 +550,12 @@ function readChunk(data, c) {
   if (data.chunk && String(data.chunk) !== c.def.id) return { ok: false, error: `The answer is for chunk ${data.chunk}, but you asked for chunk ${c.def.id}.` };
   const known = new Set(c.items.map(i => i.id)), others = new Set(c.others || []);
   const sources = (Array.isArray(data.sources) ? data.sources : []).filter(x => x && x.id).map(x => ({ id: String(x.id), section: x.section == null ? '' : String(x.section), pack: idList(x.pack), journey: idList(x.journey), screen: idList(x.screen) }));
-  const mine = new Set(), issues = { badIds: [], duplicates: [], unknownPack: [], noPack: [], notInText: [], crossDup: [] };
+  const mine = new Set(), issues = { badIds: [], duplicates: [], unknownPack: [], noPack: [], notInText: [], crossDup: [], crossRef: [] };
   for (const x of sources) {
     if (!SRC_ID(c.mod).test(x.id)) issues.badIds.push(x.id);
     if (mine.has(x.id)) issues.duplicates.push(x.id); mine.add(x.id);
-    if (others.has(x.id)) issues.crossDup.push(x.id);
+    /* Chunk D holds the traceability matrix, which cites ids defined in earlier chunks; there it is a reference, not a second definition. */
+    if (others.has(x.id)) (c.def.id === 'D' ? issues.crossRef : issues.crossDup).push(x.id);
     if (!x.pack.length) issues.noPack.push(x.id);
     for (const p of x.pack) if (!known.has(p)) issues.unknownPack.push(`${x.id}: ${p}`);
     if (!data.document.includes(x.id)) issues.notInText.push(x.id);

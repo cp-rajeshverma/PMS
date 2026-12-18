@@ -133,7 +133,7 @@ function chunkView(ctx, id) {
     if (I.crossDup.length) L.push(`Ids already used in another chunk: ${I.crossDup.join(', ')}.`);
     if (I.noPack.length) L.push(`No requirement item named for: ${I.noPack.join(', ')}.`);
     if (I.unknownPack.length) L.push(`Not confirmed items for ${F.mod}: ${I.unknownPack.join('; ')}.`);
-    const warn = []; if (I.badIds.length) warn.push(`Ids that do not follow the pattern XX-${F.mod}-NN: ${I.badIds.join(', ')}.`); if (I.notInText.length) warn.push(`Listed as sources but not found in the text: ${I.notInText.join(', ')}.`);
+    const warn = []; if (I.crossRef.length) warn.push(`Ids defined in earlier chunks and cited here (fine in the traceability matrix): ${I.crossRef.join(', ')}.`); if (I.badIds.length) warn.push(`Ids that do not follow the pattern XX-${F.mod}-NN: ${I.badIds.join(', ')}.`); if (I.notInText.length) warn.push(`Listed as sources but not found in the text: ${I.notInText.join(', ')}.`);
     const qs = R.questions.map((q, k) => `<div class="pad"><b>${esc(q.question)}</b> <span class="small muted">${esc(q.section)}</span><textarea data-f="ans" data-k="${k}" rows="2" aria-label="Answer">${esc(F.answers[id + q.id + k] == null ? q.recommended : F.answers[id + q.id + k])}</textarea></div>`).join('');
     res = `<div class="card"><h3>Draft received</h3>
       ${L.length ? L.map(l => `<div class="err">${esc(l)}</div>`).join('') : '<div class="small">✓ All sections of this chunk are present and every source names a confirmed item.</div>'}

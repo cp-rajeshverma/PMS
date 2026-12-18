@@ -62,7 +62,7 @@ chunk: B
 revision: "0.1"
 document: |
   <the markdown for the sections of this chunk only, headings and tables as in the template>
-sources:                                  # one entry per requirement, rule, notification, job, attribute
+sources:                                  # one entry per requirement, rule, notification, job, attribute DEFINED in this chunk; ids that are only cited (for example in the §15 traceability matrix) are not listed here
   - { id: FR-LMS-001, section: "§7.2", pack: [NT-0008], journey: [UJ-LMS-01], screen: [SCR-LMS-02] }
 open_items:
   - { id: OI-01, question: <plain question>, owner: Product owner }
