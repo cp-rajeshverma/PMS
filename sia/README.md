@@ -18,6 +18,8 @@ Concept: `SIA/sia-concept-note.md` in the project workspace (v0.1). Decisions ta
 
 **Admin** (left panel, under Workspace): *Templates* lists the repository templates and shows the structure of each (read only); *Compliance packs* lists the starter packs in `sia/admin/compliance/` (TM Forum, HIPAA, PCI DSS, TOGAF, SAFe) and records which ones apply to the project as a new `project-profile-r0.N.yaml`. The rules of the chosen packs are added at the end of every prompt built for the stage and artifact they name (BRD and HLD so far). *Models and routing* holds model profiles (Anthropic, OpenAI, Google, Ollama) and routing rules by prompt type, stage, chunk and prompt size, with a fallback order; manual mode is always last. It is design only for now: SIA calls no model, and the factory shows the suggested model beside each built prompt. Keys are never stored, only the name of the environment variable that will hold one. See `admin/README.md`.
 
+**Tests:** from the repository root run `node sia/test/run-all.mjs`. It runs the core logic tests and two screen tests (the factory HLD flow and the Admin screen) against a temporary copy of the repository, so nothing in the repository is changed. A change that breaks a screen shows as a FAIL line and a non-zero exit.
+
 A step-by-step guide with the messages you may meet and what to do about them is in `USER-GUIDE.md`.
 
 In manual mode each step builds a prompt, you run it in your assistant of choice and paste the answer back.

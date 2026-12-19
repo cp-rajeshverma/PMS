@@ -24,6 +24,7 @@ Overview (pipeline strip, KPIs, Done / Doing / Next, changes, timeline) · Stage
 | `smd-template.html` | Renderer (HTML + CSS + vanilla JS, empty data placeholder) |
 | `build.mjs` | Injects the data into the template, checks every linked path, writes `web/` |
 | `refresh-sia.mjs` | Refreshes only the SIA lane data (runs, packs, events, compliance packs and the project profile from `sia/admin/`, SIA files) from `sia/`; stops if an official figure would change. Run, then `build.mjs` |
+| `refresh-all.mjs` | One command: runs `refresh-sia.mjs` and then `build.mjs`. With `--commit` it commits only the files they change (message `chore(smd): refresh SIA lane`); it never pushes. A pre-push hook in `.githooks/` warns (never blocks) when the SIA folder is newer than the last SMD refresh; enable it once per clone with `git config core.hooksPath .githooks` |
 | `web/` | Generated output: `PMS_SMD_Dashboard.html` (one dashboard, D-96) and `.smd-anchor.png` (checkout detection). Its Overview ends with two internal sections – token utilization per stage › outcome (`memory/usage/token-log.csv`) and whole-session token readings (`memory/usage/session-readings.csv`), rule PR-04 |
 | `snapshots/` | Data snapshot per refresh (history and trend) |
 | `CHANGELOG.md` | One entry per refresh |

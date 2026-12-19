@@ -1,0 +1,9 @@
+#!/bin/sh
+# Warns (never blocks) when the SIA folder has changed since SMD was last refreshed. Enable once per clone: git config core.hooksPath .githooks
+smd=$(git log -1 --format=%ct -- smd/smd-data.json 2>/dev/null)
+sia=$(git log -1 --format=%ct -- sia 2>/dev/null)
+if [ -n "$sia" ] && [ -n "$smd" ] && [ "$sia" -gt "$smd" ]; then
+  echo "SMD is older than the latest SIA change. Refresh it before sharing the dashboard:"
+  echo "    node smd/refresh-all.mjs --commit"
+fi
+exit 0
