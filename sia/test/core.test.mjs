@@ -599,4 +599,28 @@ t('the profile round-trips and a template outline skips fenced lines and front m
   assert.deepEqual(o.map(h => h.lvl + h.text), ['2' + '1. One', '3' + '1.1 Sub', '4' + '1.1.1 Deep']);
 });
 
+const LLM = { profiles: [
+  { id: 'long-g', provider: 'google', model: 'm1', purpose: 'long', max_prompt_chars: 900000, key_env: 'GOOGLE_API_KEY' },
+  { id: 'main-a', provider: 'anthropic', model: 'm2', purpose: 'drafting', max_prompt_chars: 200000, key_env: 'ANTHROPIC_API_KEY' },
+  { id: 'local', provider: 'ollama', model: 'm3', purpose: 'summaries', max_prompt_chars: 30000, key_env: '' }],
+  rules: [
+  { id: 'R1', when: { prompt_type: 'HLD', stage: '3', chunk: 'F-B', min_chars: 0, max_chars: 0 }, use: ['main-a', 'long-g'] },
+  { id: 'R2', when: { prompt_type: '', stage: '', chunk: '', min_chars: 100000, max_chars: 0 }, use: ['long-g'] },
+  { id: 'R3', when: { prompt_type: 'vision', stage: '', chunk: '', min_chars: 0, max_chars: 0 }, use: ['local', 'main-a'] }] };
+t('a model configuration round-trips, is checked, and never holds a key', () => {
+  const back = C.readLlmConfig(C.llmYaml(LLM)); assert.deepEqual(back, LLM); assert.deepEqual(C.checkLlmConfig(LLM), []);
+  const bad = C.checkLlmConfig({ profiles: [{ id: 'manual', provider: 'openai', model: '', purpose: '', max_prompt_chars: 0, key_env: 'sk-abc123' }, { id: 'x', provider: 'openai', model: 'm', purpose: '', max_prompt_chars: 0, key_env: '' }], rules: [{ id: 'R', when: { prompt_type: 'XYZ', stage: '', chunk: '', min_chars: 5, max_chars: 2 }, use: ['nope'] }] });
+  assert.ok(bad.some(x => /reserved/.test(x)) && bad.some(x => /never the key itself/.test(x)) && bad.some(x => /name the model/.test(x)) && bad.some(x => /Profile x: name the environment variable/.test(x)) && bad.some(x => /unknown prompt type/.test(x)) && bad.some(x => /below the smallest/.test(x)) && bad.some(x => /nope is not a profile/.test(x)));
+  assert.equal(C.readLlmConfig('profiles: []\nrules: []').profiles.length, 0);
+});
+t('routing picks the first matching rule, skips a model that is too small and always ends with manual mode', () => {
+  const r1 = C.resolveRoute(LLM, { type: 'HLD', stage: 3, chunk: 'F-B', chars: 215000 });
+  assert.equal(r1.rule, 'R1'); assert.deepEqual(r1.order.map(o => o.id + ':' + o.ok), ['main-a:false', 'long-g:true', 'manual:true']); assert.equal(r1.first, 'long-g'); assert.ok(/above its limit/.test(r1.order[0].why));
+  assert.equal(C.resolveRoute(LLM, { type: 'HLD', stage: 3, chunk: 'F-B', chars: 50000 }).first, 'main-a');
+  const r2 = C.resolveRoute(LLM, { type: 'BRD', stage: 2, chunk: 'A', chars: 150000 }); assert.equal(r2.rule, 'R2'); assert.equal(r2.first, 'long-g');
+  const r3 = C.resolveRoute(LLM, { type: 'vision', stage: 0, chunk: '', chars: 5000 }); assert.deepEqual(r3.order.map(o => o.id), ['local', 'main-a', 'manual']);
+  const none = C.resolveRoute(LLM, { type: 'journeys', stage: 1, chunk: '', chars: 5000 }); assert.equal(none.rule, ''); assert.deepEqual(none.order.map(o => o.id), ['manual']); assert.equal(none.first, 'manual');
+  assert.equal(C.resolveRoute(C.emptyLlm(), { type: 'HLD', stage: 3, chunk: 'F-A', chars: 1 }).first, 'manual');
+});
+
 console.log(`\n${n} tests passed`);

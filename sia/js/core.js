@@ -788,7 +788,54 @@ function complianceText(sel) {
 function profileYaml(p) { return toYaml({ profile: { project: p.project || '', saved_by: p.saved_by || '', date: p.date || '', compliance: [...(p.compliance || [])].map(String).sort() } }); }
 function readProfile(text) { const y = parseYaml(text).profile || {}; return { project: String(y.project || ''), saved_by: String(y.saved_by || ''), date: String(y.date || ''), compliance: (Array.isArray(y.compliance) ? y.compliance : y.compliance ? [y.compliance] : []).map(String) }; }
 
-const api = { COMPLIANCE_DOMAINS, readCompliancePack, templateOutline, activeCompliance, complianceText, profileYaml, readProfile, HLD2_CHUNKS, HLD_KINDS, brdIdSet, brdRequirementIds, volumeTableFromBrd, functionIndex, splitFunctions, addFunction, checkHldChunk, readHldChunk, hldCoverage, mergeHldSide, addRevisionRow, docDate, carryText, toolHits, reviewStage, pendingRoles, applyReview, BRD_CHUNKS, checkChunk, splitChunks, mergeChunks, chunkOpen, readChunk, coverageReport, extractTopSections, docCounts, nonTechForModule, nonTechText, existingIndexText, readJourneys, journeyIndexMd, uxSummariesMd, journeyLinks, contextSummary, packIndex, expectationsText, readTranslation, packFile, readPack, confirmItems, acceptChange, markStale, packCounts, mdTables, mdSections, missingSections, stripFrontMatter, sectionRows, visionContext, volumeTables, checkVolumes, toYaml, parseYaml, fill, extractPrompt, extractFence, parseAnswer, projection, nextId, nextRevision, latestRevisionFile, eventLine, frontMatter, today };
+/* ---------- Admin: model profiles and routing (design only; manual mode stays the last fallback) ---------- */
+const LLM_PROVIDERS = ['anthropic', 'openai', 'google', 'ollama'], LLM_PROMPT_TYPES = ['vision', 'translator', 'journeys', 'BRD', 'HLD'];
+const emptyLlm = () => ({ profiles: [], rules: [] });
+/* Read sia/admin/llm-routing-r0.N.yaml. Keys are never stored: a profile names the environment variable that will hold its key. */
+function readLlmConfig(text) {
+  const y = parseYaml(text), num = v => { const n = Number(v); return isNaN(n) || v === '' || v == null ? 0 : n; }, list = v => (Array.isArray(v) ? v : v == null || v === '' ? [] : [v]).map(String);
+  const profiles = (Array.isArray(y.profiles) ? y.profiles : []).map(p => ({ id: String(p.id || ''), provider: String(p.provider || ''), model: String(p.model || ''), purpose: String(p.purpose || ''), max_prompt_chars: num(p.max_prompt_chars), key_env: String(p.key_env || '') }));
+  const rules = (Array.isArray(y.rules) ? y.rules : []).map(r => { const w = r.when || {}; return { id: String(r.id || ''), when: { prompt_type: w.prompt_type == null ? '' : String(w.prompt_type), stage: w.stage == null || w.stage === '' ? '' : String(w.stage), chunk: w.chunk == null ? '' : String(w.chunk), min_chars: num(w.min_chars), max_chars: num(w.max_chars) }, use: list(r.use) }; });
+  return { profiles, rules };
+}
+/* Problems that stop a configuration being saved. */
+function checkLlmConfig(c) {
+  const out = [], ids = new Set();
+  for (const p of c.profiles) {
+    if (!/^[a-z0-9][a-z0-9-]*$/.test(p.id)) out.push(`Profile id "${p.id}" must be lower case letters, digits and hyphens.`);
+    else if (ids.has(p.id)) out.push(`Profile id ${p.id} is used twice.`); ids.add(p.id);
+    if (p.id === 'manual') out.push('The id "manual" is reserved: manual mode is always the last fallback.');
+    if (!LLM_PROVIDERS.includes(p.provider)) out.push(`Profile ${p.id}: choose a provider.`);
+    if (!p.model) out.push(`Profile ${p.id}: name the model.`);
+    if (p.key_env && !/^[A-Z][A-Z0-9_]*$/.test(p.key_env)) out.push(`Profile ${p.id}: the key variable must be an environment variable name such as ANTHROPIC_API_KEY, never the key itself.`);
+    if (p.provider !== 'ollama' && !p.key_env) out.push(`Profile ${p.id}: name the environment variable that will hold its key.`);
+  }
+  const rid = new Set();
+  for (const r of c.rules) {
+    if (!r.id) out.push('A rule has no id.'); else if (rid.has(r.id)) out.push(`Rule id ${r.id} is used twice.`); rid.add(r.id);
+    if (r.when.prompt_type && !LLM_PROMPT_TYPES.includes(r.when.prompt_type)) out.push(`Rule ${r.id}: unknown prompt type ${r.when.prompt_type}.`);
+    if (r.when.max_chars && r.when.max_chars < r.when.min_chars) out.push(`Rule ${r.id}: the largest size is below the smallest.`);
+    if (!r.use.length) out.push(`Rule ${r.id}: choose at least one profile.`);
+    for (const u of r.use) if (!ids.has(u)) out.push(`Rule ${r.id}: ${u} is not a profile.`);
+  }
+  return out;
+}
+const llmYaml = c => toYaml({ profiles: c.profiles.map(p => ({ id: p.id, provider: p.provider, model: p.model, purpose: p.purpose, max_prompt_chars: p.max_prompt_chars, key_env: p.key_env })), rules: c.rules.map(r => ({ id: r.id, when: { prompt_type: r.when.prompt_type, stage: r.when.stage, chunk: r.when.chunk, min_chars: r.when.min_chars, max_chars: r.when.max_chars }, use: r.use })) });
+/* Which model to use for one prompt. The first rule whose conditions all hold decides the order; a profile whose limit is smaller than the prompt is skipped; manual mode is always last.
+   q: { type, stage, chunk, chars }. Returns { rule, order: [{ id, ok, why }], first }. */
+function resolveRoute(c, q) {
+  const hit = c.rules.find(r => (!r.when.prompt_type || r.when.prompt_type === q.type) && (r.when.stage === '' || String(r.when.stage) === String(q.stage)) && (!r.when.chunk || r.when.chunk === q.chunk) && (!r.when.min_chars || q.chars >= r.when.min_chars) && (!r.when.max_chars || q.chars <= r.when.max_chars));
+  const order = [];
+  for (const id of hit ? hit.use : []) {
+    const p = c.profiles.find(x => x.id === id);
+    if (!p) order.push({ id, ok: false, why: 'not a profile' });
+    else if (p.max_prompt_chars && q.chars > p.max_prompt_chars) order.push({ id, ok: false, why: `prompt of ${q.chars} characters is above its limit of ${p.max_prompt_chars}` });
+    else order.push({ id, ok: true, why: '' });
+  }
+  order.push({ id: 'manual', ok: true, why: '' });
+  return { rule: hit ? hit.id : '', order, first: order.find(o => o.ok).id };
+}
+const api = { LLM_PROVIDERS, LLM_PROMPT_TYPES, emptyLlm, readLlmConfig, checkLlmConfig, llmYaml, resolveRoute, COMPLIANCE_DOMAINS, readCompliancePack, templateOutline, activeCompliance, complianceText, profileYaml, readProfile, HLD2_CHUNKS, HLD_KINDS, brdIdSet, brdRequirementIds, volumeTableFromBrd, functionIndex, splitFunctions, addFunction, checkHldChunk, readHldChunk, hldCoverage, mergeHldSide, addRevisionRow, docDate, carryText, toolHits, reviewStage, pendingRoles, applyReview, BRD_CHUNKS, checkChunk, splitChunks, mergeChunks, chunkOpen, readChunk, coverageReport, extractTopSections, docCounts, nonTechForModule, nonTechText, existingIndexText, readJourneys, journeyIndexMd, uxSummariesMd, journeyLinks, contextSummary, packIndex, expectationsText, readTranslation, packFile, readPack, confirmItems, acceptChange, markStale, packCounts, mdTables, mdSections, missingSections, stripFrontMatter, sectionRows, visionContext, volumeTables, checkVolumes, toYaml, parseYaml, fill, extractPrompt, extractFence, parseAnswer, projection, nextId, nextRevision, latestRevisionFile, eventLine, frontMatter, today };
 root.SIA = api;
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

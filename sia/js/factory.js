@@ -65,7 +65,7 @@ async function sharedExtract(ctx) {
 }
 const buildAny = (ctx, id) => hld() ? buildHldPrompt(ctx, id) : buildPrompt(ctx, id);
 /* The rules of the compliance packs chosen under Admin are added at the end of the prompt (nothing is added when none are chosen). */
-const buildWithRules = async (ctx, id) => { buildAny(ctx, id); if (F.prompt && S.adminCompliance) F.prompt += await S.adminCompliance(ctx, hld() ? 3 : 2, hld() ? 'HLD' : 'BRD'); };
+const buildWithRules = async (ctx, id) => { buildAny(ctx, id); if (F.prompt && S.adminCompliance) F.prompt += await S.adminCompliance(ctx, hld() ? 3 : 2, hld() ? 'HLD' : 'BRD'); F.route = F.prompt && S.adminRoute ? await S.adminRoute(ctx, { type: hld() ? 'HLD' : 'BRD', stage: hld() ? 3 : 2, chunk: id, chars: F.prompt.length }) : null; };
 /* The function the next F-B run designs: the chosen one, else the first of the index without a chapter. */
 function fnState() {
   const idx = S.functionIndex(F.chunks['F-A'] && F.chunks['F-A'].text, F.mod), done = new Set(S.splitFunctions(F.chunks['F-B'] ? F.chunks['F-B'].text : '').funcs.map(f => f.id));
@@ -231,7 +231,7 @@ function chunkView(ctx, id) {
     ${hld() && id === 'F-B' ? fnPicker() : ''}
     <div class="pad"><button class="primary" data-f="build" data-c="${id}" ${(gate && !F.over[id]) || !ctx.state.runId ? 'disabled' : ''}>${hld() && id === 'F-B' ? 'Build the prompt for the chosen function' : hasText(id) ? 'Rebuild the prompt (new revision)' : 'Build the prompt'}</button></div>
     ${F.clar.length ? `<div class="small muted">Answers added so far: ${esc(F.clar.join(' | '))}</div>` : ''}</div>`;
-  const prompt = F.prompt && F.chunk === id ? `<div class="card"><h3>Chunk ${id} prompt</h3><p class="small muted">1. Copy this. 2. Paste it into your assistant of choice and run it. 3. Paste the whole answer back below. (${F.prompt.length.toLocaleString('en')} characters, about ${Math.round(F.prompt.length / 4000)}k tokens.)</p>
+  const prompt = F.prompt && F.chunk === id ? `<div class="card"><h3>Chunk ${id} prompt</h3><p class="small muted">1. Copy this. 2. Paste it into your assistant of choice and run it. 3. Paste the whole answer back below. (${F.prompt.length.toLocaleString('en')} characters, about ${Math.round(F.prompt.length / 4000)}k tokens.)</p>${F.route && F.route.rule ? `<p class="small">Suggested model (Admin → Models and routing, rule ${esc(F.route.rule)}): ${F.route.order.map(o => o.ok ? `<b>${esc(o.id)}</b>` : `<s>${esc(o.id)}</s> (${esc(o.why)})`).join(' → ')}.</p>` : ''}
     <textarea readonly rows="8" id="pr" aria-label="Prompt">${esc(F.prompt)}</textarea><div class="pad"><button data-f="copy">Copy prompt</button> <span id="cpmsg" class="small muted"></span></div>
     <h3 class="pad">Paste the answer here</h3><textarea data-f="paste" rows="8" aria-label="Pasted answer">${esc(F.paste)}</textarea>
     <div class="pad"><button class="primary" data-f="read" data-c="${id}" ${F.paste.trim() ? '' : 'disabled'}>Read the answer</button></div></div>` : '';
