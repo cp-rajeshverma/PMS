@@ -103,6 +103,7 @@ if (data.sia !== undefined) {
     if (!Array.isArray(S.pending_reviews)) bad('sia.pending_reviews must be a list');
     if (!S.packs || !S.packs.nontech || !S.packs.tech) bad('sia.packs.nontech / sia.packs.tech missing');
     if (typeof S.stale_chunks !== 'number' || typeof S.events !== 'number') bad('sia.stale_chunks / sia.events must be numbers');
+    if (S.compliance !== undefined) { const c = S.compliance; if (!c || !Array.isArray(c.packs) || !c.profile || !Array.isArray(c.profile.compliance)) bad('sia.compliance needs packs and profile.compliance lists'); else { for (const id of c.profile.compliance) if (!c.packs.some(p => p.id === id)) bad('sia.compliance: the profile names pack ' + id + ' that is not among the packs read'); (c.unreadable || []).forEach(u => bad('sia.compliance: ' + u)); } }
     for (const r of S.runs || []) {
       if (!r.id || !Array.isArray(r.documents)) { bad(`run ${r.id || '?'}: id or documents missing`); continue; }
       if (r.path && !fs.existsSync(path.join(ROOT, r.path))) sbroken.push(r.path);

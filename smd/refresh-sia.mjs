@@ -33,6 +33,23 @@ const nt = latest('02-nontech-pack'), t = latest('02-tech-pack');
 const rev = [nt&&'non-tech r'+nt[0].match(/r(0\.\d+)/)[1], t&&'tech r'+t[0].match(/r(0\.\d+)/)[1]].filter(Boolean).join(', ')||'none yet';
 const events = fs.readFileSync(path.join(ROOT,'sia/events.log'),'utf8').split(/\r?\n/).filter(l=>l.startsWith('Session:')).length;
 data.sia = { ...old, packs:{ nontech:cnt(nt), tech:cnt(t), revision:rev }, runs, pending_reviews:pending, stale_chunks:stale, events };
+// compliance packs and the project profile chosen in SIA Admin (sia/admin/)
+const compliance = { present: false, profile: { file: '', saved_by: '', date: '', compliance: [] }, packs: [], unreadable: [] };
+{
+  const ad = path.join(ROOT, 'sia/admin'), cd = path.join(ad, 'compliance');
+  if (fs.existsSync(ad)) {
+    compliance.present = true;
+    const pf = SIA.latestRevisionFile(fs.readdirSync(ad), 'project-profile', '.yaml');
+    if (pf) { try { compliance.profile = { file: pf, ...SIA.readProfile(fs.readFileSync(path.join(ad, pf), 'utf8')) }; delete compliance.profile.project; } catch (e) { compliance.unreadable.push(pf + ': ' + e.message); } }
+    const on = new Set(compliance.profile.compliance);
+    if (fs.existsSync(cd)) for (const f of fs.readdirSync(cd).filter(n => /\.yaml$/.test(n)).sort()) {
+      try { const p = SIA.readCompliancePack(fs.readFileSync(path.join(cd, f), 'utf8')); compliance.packs.push({ id: p.id, name: p.name, domain: p.domain, standard: p.standard, status: p.status, owner: p.owner, scope: p.scope, applied: on.has(p.id), rules: p.rules.map(r => ({ id: r.id, title: r.title, statement: r.statement, stages: r.stages, artifacts: r.artifacts })) }); }
+      catch (e) { compliance.unreadable.push(f + ': ' + e.message); }
+    }
+    for (const id of on) if (!compliance.packs.some(p => p.id === id)) compliance.unreadable.push('profile names pack ' + id + ' but no readable pack file has that id');
+  }
+}
+data.sia.compliance = compliance;
 const nDocs = runs.reduce((n,r)=>n+r.documents.length,0), nCh = runs.reduce((n,r)=>n+r.documents.reduce((m,d)=>m+d.chunks.length,0),0);
 // data quality
 data.data_quality.sia_runs_read = runs.length; data.data_quality.sia_chunks_read = nCh;
@@ -53,7 +70,7 @@ data.activity = [...newAct, ...data.activity];
 const head = sh('git rev-parse --short HEAD');
 data.meta.generated_at = `${date}T${hm}+05:30`; data.meta.repo_commit = head; data.meta.previous_snapshot = `snapshots/${fs.readdirSync(path.join(ROOT,'smd/snapshots')).sort().pop()}`;
 data.meta.working_tree_note = `Refreshed from commit ${head}; SIA files only (no official figure changed).`;
-const to = `${runs.length} runs, ${nDocs} sandbox documents, ${nCh} review chunks (${pending.length} reviews pending, ${stale} needing regeneration); packs: ${rev}; ${events} events.`;
+const to = `${runs.length} runs, ${nDocs} sandbox documents, ${nCh} review chunks (${pending.length} reviews pending, ${stale} needing regeneration); packs: ${rev}; ${events} events; compliance: ${compliance.packs.length} pack(s) read, ${compliance.profile.compliance.length ? compliance.profile.compliance.join(', ') : 'none'} in force.`;
 data.changes_since_last = [ { entity:'sia', id:'lane', change:'Runs, documents and packs read', from:`${oldRuns} runs, ${oldDocs} sandbox documents, ${oldCh} review chunks (${oldPend} reviews pending); packs: ${oldPack}; ${oldEv} events`, to },
   { entity:'repo_files', id:'sia', change:'Updated', from:'indexed earlier', to:`${files.length} SIA files indexed` } ];
 // checks

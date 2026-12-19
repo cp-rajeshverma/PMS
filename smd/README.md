@@ -23,7 +23,7 @@ Overview (pipeline strip, KPIs, Done / Doing / Next, changes, timeline) · Stage
 | `smd-data.json` | Current dashboard data (source copy of the embedded block) |
 | `smd-template.html` | Renderer (HTML + CSS + vanilla JS, empty data placeholder) |
 | `build.mjs` | Injects the data into the template, checks every linked path, writes `web/` |
-| `refresh-sia.mjs` | Refreshes only the SIA lane data (runs, packs, events, SIA files) from `sia/`; stops if an official figure would change. Run, then `build.mjs` |
+| `refresh-sia.mjs` | Refreshes only the SIA lane data (runs, packs, events, compliance packs and the project profile from `sia/admin/`, SIA files) from `sia/`; stops if an official figure would change. Run, then `build.mjs` |
 | `web/` | Generated output: `PMS_SMD_Dashboard.html` (one dashboard, D-96) and `.smd-anchor.png` (checkout detection). Its Overview ends with two internal sections – token utilization per stage › outcome (`memory/usage/token-log.csv`) and whole-session token readings (`memory/usage/session-readings.csv`), rule PR-04 |
 | `snapshots/` | Data snapshot per refresh (history and trend) |
 | `CHANGELOG.md` | One entry per refresh |

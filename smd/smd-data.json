@@ -1,12 +1,12 @@
 {
   "meta": {
     "smd_version": "1.3",
-    "generated_at": "2026-12-19T21:52+05:30",
+    "generated_at": "2026-12-19T22:47+05:30",
     "generated_by": "SMD update run",
     "repo_root": "D:\\POC\\PMS",
-    "repo_commit": "5d89541",
-    "working_tree_note": "Refreshed from commit 5d89541; SIA files only (no official figure changed).",
-    "previous_snapshot": "snapshots/2026-12-18_1941.json",
+    "repo_commit": "d2c8f13",
+    "working_tree_note": "Refreshed from commit d2c8f13; SIA files only (no official figure changed).",
+    "previous_snapshot": "snapshots/2026-12-19_2152.json",
     "repo_rel_prefix": "../../",
     "remote_base_url": "https://github.com/cp-rajeshverma/PMS/blob/main/",
     "audience": "customer-facing (rule PR-03 applied)",
@@ -12698,6 +12698,30 @@
       "actor": "cp-rajeshverma",
       "kind": "human",
       "type": "commit",
+      "summary": "sia: Admin slice 1 - template structure view, compliance packs (TM Forum, HIPAA, PCI DSS, TOGAF, SAFe), project profile, rules added to BRD and HLD prompts",
+      "ref": "d2c8f13"
+    },
+    {
+      "date": "2026-12-19",
+      "actor": "cp-rajeshverma",
+      "kind": "human",
+      "type": "commit",
+      "summary": "sia: LMS HLD Part02 open items OI-D01 to OI-D09 closed in a decision log (POC)",
+      "ref": "7207132"
+    },
+    {
+      "date": "2026-12-19",
+      "actor": "cp-rajeshverma",
+      "kind": "human",
+      "type": "commit",
+      "summary": "smd: refresh SIA lane (RUN-001 LMS HLD Part02 validated)",
+      "ref": "cfc0049"
+    },
+    {
+      "date": "2026-12-19",
+      "actor": "cp-rajeshverma",
+      "kind": "human",
+      "type": "commit",
       "summary": "sia: LMS HLD Part02 chunks F-A, F-B, F-C reviewed and validated in RUN-001",
       "ref": "5d89541"
     },
@@ -17347,8 +17371,80 @@
       "folder": "sia",
       "kind": "doc",
       "ext": ".md",
-      "size": 5855,
+      "size": 6402,
       "created": "2026-12-17",
+      "last_updated": "2026-12-19",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/admin/README.md",
+      "folder": "sia/admin",
+      "kind": "doc",
+      "ext": ".md",
+      "size": 779,
+      "created": "2026-12-19",
+      "last_updated": "2026-12-19",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/admin/compliance/HIPAA.yaml",
+      "folder": "sia/admin/compliance",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 1849,
+      "created": "2026-12-19",
+      "last_updated": "2026-12-19",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/admin/compliance/PCIDSS.yaml",
+      "folder": "sia/admin/compliance",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 1802,
+      "created": "2026-12-19",
+      "last_updated": "2026-12-19",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/admin/compliance/SAFE.yaml",
+      "folder": "sia/admin/compliance",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 1614,
+      "created": "2026-12-19",
+      "last_updated": "2026-12-19",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/admin/compliance/TMF.yaml",
+      "folder": "sia/admin/compliance",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 1663,
+      "created": "2026-12-19",
+      "last_updated": "2026-12-19",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/admin/compliance/TOGAF.yaml",
+      "folder": "sia/admin/compliance",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 1795,
+      "created": "2026-12-19",
       "last_updated": "2026-12-19",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
@@ -17371,8 +17467,20 @@
       "folder": "sia",
       "kind": "code",
       "ext": ".html",
-      "size": 6658,
+      "size": 6706,
       "created": "2026-12-17",
+      "last_updated": "2026-12-19",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/js/admin.js",
+      "folder": "sia/js",
+      "kind": "code",
+      "ext": ".js",
+      "size": 8263,
+      "created": "2026-12-19",
       "last_updated": "2026-12-19",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
@@ -17383,7 +17491,7 @@
       "folder": "sia/js",
       "kind": "code",
       "ext": ".js",
-      "size": 21519,
+      "size": 21812,
       "created": "2026-12-17",
       "last_updated": "2026-12-19",
       "last_author": "cp-rajeshverma",
@@ -17395,7 +17503,7 @@
       "folder": "sia/js",
       "kind": "code",
       "ext": ".js",
-      "size": 52730,
+      "size": 56267,
       "created": "2026-12-17",
       "last_updated": "2026-12-19",
       "last_author": "cp-rajeshverma",
@@ -17407,7 +17515,7 @@
       "folder": "sia/js",
       "kind": "code",
       "ext": ".js",
-      "size": 45793,
+      "size": 46133,
       "created": "2026-12-17",
       "last_updated": "2026-12-19",
       "last_author": "cp-rajeshverma",
@@ -18795,6 +18903,18 @@
       "links": []
     },
     {
+      "path": "sia/runs/RUN-001/docs/03-hld/PMS-HLD-Part02-M3-LMS-Functional-decisions-r0.1.md",
+      "folder": "sia/runs/RUN-001/docs/03-hld",
+      "kind": "doc",
+      "ext": ".md",
+      "size": 3637,
+      "created": "2026-12-19",
+      "last_updated": "2026-12-19",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
       "path": "sia/runs/RUN-001/docs/03-hld/PMS-HLD-Part02-M3-LMS-Functional-r0.1.md",
       "folder": "sia/runs/RUN-001/docs/03-hld",
       "kind": "doc",
@@ -19231,7 +19351,7 @@
       "folder": "sia/test",
       "kind": "test",
       "ext": ".mjs",
-      "size": 39545,
+      "size": 41968,
       "created": "2026-12-17",
       "last_updated": "2026-12-19",
       "last_author": "cp-rajeshverma",
@@ -19244,15 +19364,15 @@
       "entity": "sia",
       "id": "lane",
       "change": "Runs, documents and packs read",
-      "from": "2 runs, 5 sandbox documents, 16 review chunks (9 reviews pending); packs: non-tech r0.30, tech r0.1; 79 events",
-      "to": "2 runs, 6 sandbox documents, 19 review chunks (9 reviews pending, 0 needing regeneration); packs: non-tech r0.30, tech r0.1; 97 events."
+      "from": "2 runs, 6 sandbox documents, 19 review chunks (9 reviews pending); packs: non-tech r0.30, tech r0.1; 97 events",
+      "to": "2 runs, 6 sandbox documents, 19 review chunks (9 reviews pending, 0 needing regeneration); packs: non-tech r0.30, tech r0.1; 97 events; compliance: 5 pack(s) read, none in force."
     },
     {
       "entity": "repo_files",
       "id": "sia",
       "change": "Updated",
       "from": "indexed earlier",
-      "to": "158 SIA files indexed"
+      "to": "166 SIA files indexed"
     }
   ],
   "data_quality": {
@@ -35119,6 +35239,417 @@
       }
     ],
     "stale_chunks": 0,
-    "events": 97
+    "events": 97,
+    "compliance": {
+      "present": true,
+      "profile": {
+        "file": "",
+        "saved_by": "",
+        "date": "",
+        "compliance": []
+      },
+      "packs": [
+        {
+          "id": "HIPAA",
+          "name": "HIPAA Privacy and Security Rules (healthcare, US)",
+          "domain": "industry",
+          "standard": "HIPAA Privacy Rule and Security Rule",
+          "status": "Starter",
+          "owner": "Enterprise architect",
+          "scope": "Solutions that handle protected health information",
+          "applied": false,
+          "rules": [
+            {
+              "id": "HIPAA-01",
+              "title": "Protected data identified",
+              "statement": "Every data item that is protected health information is identified in the requirements and the data model.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            },
+            {
+              "id": "HIPAA-02",
+              "title": "Minimum necessary access",
+              "statement": "Each role sees only the protected data its task needs; the role and data scope are stated per function.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            },
+            {
+              "id": "HIPAA-03",
+              "title": "Audit controls",
+              "statement": "Access to and changes of protected data are logged with who, what and when, and the log is protected.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            },
+            {
+              "id": "HIPAA-04",
+              "title": "Transmission and storage protection",
+              "statement": "Protected data is encrypted in transit; encryption at rest or the reason for not using it is stated.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            },
+            {
+              "id": "HIPAA-05",
+              "title": "Person authentication",
+              "statement": "Each user has a unique identity, sessions end after inactivity, and emergency access is described.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            },
+            {
+              "id": "HIPAA-06",
+              "title": "Business associates and breach handling",
+              "statement": "Third parties that touch protected data are listed, and the breach notification steps are assigned to a role.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PCIDSS",
+          "name": "PCI DSS (payment card data)",
+          "domain": "industry",
+          "standard": "Payment Card Industry Data Security Standard",
+          "status": "Starter",
+          "owner": "Enterprise architect",
+          "scope": "Solutions that store, process or transmit payment card data",
+          "applied": false,
+          "rules": [
+            {
+              "id": "PCI-01",
+              "title": "Card data scope stated",
+              "statement": "The design states whether card data is stored, processed or transmitted, and draws the boundary of the systems in scope.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            },
+            {
+              "id": "PCI-02",
+              "title": "No sensitive authentication data stored",
+              "statement": "Full track data, card verification codes and PINs are not stored after authorisation.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            },
+            {
+              "id": "PCI-03",
+              "title": "Stored card number protected",
+              "statement": "Where the card number is stored it is rendered unreadable (truncation, hashing, tokenisation or strong encryption) and shown masked.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            },
+            {
+              "id": "PCI-04",
+              "title": "Encryption in transit",
+              "statement": "Card data sent over open or public networks is encrypted with strong cryptography.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            },
+            {
+              "id": "PCI-05",
+              "title": "Access by need to know",
+              "statement": "Access to card data is restricted by role, each user has a unique identity, and the access is logged.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            },
+            {
+              "id": "PCI-06",
+              "title": "Network segmentation",
+              "statement": "Systems in scope are separated from the others and the allowed flows are listed.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SAFE",
+          "name": "SAFe (agile delivery)",
+          "domain": "it",
+          "standard": "Scaled Agile Framework (SAFe)",
+          "status": "Starter",
+          "owner": "Product owner",
+          "scope": "Planning and delivery artifacts for agile teams",
+          "applied": false,
+          "rules": [
+            {
+              "id": "SAFE-01",
+              "title": "Work broken down by level",
+              "statement": "Work is organised as epics, features and stories, and each story traces to a feature and a requirement.",
+              "stages": [
+                4
+              ],
+              "artifacts": [
+                "PRD",
+                "STORY"
+              ]
+            },
+            {
+              "id": "SAFE-02",
+              "title": "Acceptance criteria",
+              "statement": "Each story has acceptance criteria that can be tested.",
+              "stages": [
+                4
+              ],
+              "artifacts": [
+                "STORY"
+              ]
+            },
+            {
+              "id": "SAFE-03",
+              "title": "Definition of done",
+              "statement": "A definition of done is stated and covers quality, test and documentation work.",
+              "stages": [
+                4,
+                5
+              ],
+              "artifacts": [
+                "STORY"
+              ]
+            },
+            {
+              "id": "SAFE-04",
+              "title": "Prioritisation basis",
+              "statement": "The order of features follows a stated basis, such as weighted shortest job first.",
+              "stages": [
+                4
+              ],
+              "artifacts": [
+                "PRD"
+              ]
+            },
+            {
+              "id": "SAFE-05",
+              "title": "Dependencies visible",
+              "statement": "Dependencies between teams, modules and releases are listed with an owner.",
+              "stages": [
+                3,
+                4
+              ],
+              "artifacts": [
+                "HLD",
+                "PRD"
+              ]
+            },
+            {
+              "id": "SAFE-06",
+              "title": "Built-in quality",
+              "statement": "Test levels and non-functional checks are planned inside the iteration, not after it.",
+              "stages": [
+                4,
+                6
+              ],
+              "artifacts": [
+                "STORY"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TMF",
+          "name": "TM Forum frameworks (telecom)",
+          "domain": "industry",
+          "standard": "TM Forum Business Process Framework (eTOM), Information Framework (SID) and Open APIs",
+          "status": "Starter",
+          "owner": "Enterprise architect",
+          "scope": "Telecom solutions: business processes, information model and APIs",
+          "applied": false,
+          "rules": [
+            {
+              "id": "TMF-01",
+              "title": "Processes mapped to the process framework",
+              "statement": "Each business process in scope names the process-framework area it belongs to.",
+              "stages": [
+                2
+              ],
+              "artifacts": [
+                "BRD"
+              ]
+            },
+            {
+              "id": "TMF-02",
+              "title": "Information model aligned",
+              "statement": "Entities and attributes are named after, or mapped to, the information-framework entities they correspond to.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            },
+            {
+              "id": "TMF-03",
+              "title": "Open API conformance",
+              "statement": "Where a TM Forum Open API exists for a capability, the API design states which one it follows and lists the deviations.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            },
+            {
+              "id": "TMF-04",
+              "title": "Standard notifications",
+              "statement": "Events and notifications follow the Open API event pattern (topic, event type, payload) or state the difference.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            },
+            {
+              "id": "TMF-05",
+              "title": "Service and product separation",
+              "statement": "Customer-facing products are kept apart from the services and resources that deliver them in the model.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TOGAF",
+          "name": "TOGAF (architecture and governance)",
+          "domain": "it",
+          "standard": "TOGAF Architecture Development Method and Architecture Content Framework",
+          "status": "Starter",
+          "owner": "Enterprise architect",
+          "scope": "Architecture documents and their governance",
+          "applied": false,
+          "rules": [
+            {
+              "id": "TOGAF-01",
+              "title": "Architecture vision linked",
+              "statement": "The architecture states its vision, scope and stakeholders and traces them to the business objectives.",
+              "stages": [
+                0,
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            },
+            {
+              "id": "TOGAF-02",
+              "title": "Principles stated and applied",
+              "statement": "Architecture principles are listed, and each major decision shows which principle it follows.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            },
+            {
+              "id": "TOGAF-03",
+              "title": "Four domains covered",
+              "statement": "Business, data, application and technology architecture are each described or their omission is justified.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            },
+            {
+              "id": "TOGAF-04",
+              "title": "Requirements traced",
+              "statement": "Each architecture element traces to a business requirement, and each requirement to an element.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            },
+            {
+              "id": "TOGAF-05",
+              "title": "Decisions recorded",
+              "statement": "Architecture decisions are recorded with context, options, decision and consequences.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            },
+            {
+              "id": "TOGAF-06",
+              "title": "Compliance review",
+              "statement": "The design is reviewed against the architecture principles and standards, and deviations are recorded and approved.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            }
+          ]
+        }
+      ],
+      "unreadable": []
+    }
   }
 }

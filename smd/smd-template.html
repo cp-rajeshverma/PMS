@@ -275,12 +275,23 @@ const allChunks = () => SRUNS.flatMap(runChunks);
 const vOf = list => `${list.filter(c => c.status === 'Validated').length}/${list.length}`;
 const pendByRole = list => { const m = {}; list.forEach(p => { m[p.role] = (m[p.role] || 0) + 1; }); return Object.entries(m).sort((a,b) => b[1]-a[1]); };
 const SIANOTE = 'SIA documents are drafts in a sandbox and are not counted in official status.';
+const COMP = SIA.compliance || { present: false, profile: { compliance: [] }, packs: [] };
+function compLine(){ const on = COMP.packs.filter(p => p.applied); return on.length ? on.map(p => esc(p.id)).join(', ') + ' in force' : (COMP.packs.length ? 'no pack chosen yet' : 'not configured'); }
+function compCard(){
+  if (!COMP.present) return '';
+  const pf = COMP.profile || {}, grp = (dm, t) => { const l = COMP.packs.filter(p => p.domain === dm); return l.length ? `<h3>${t}</h3>${l.map(p => `<details class="pad"><summary>${p.applied ? '✓ ' : ''}<b>${esc(p.name)}</b> <span class="muted small">${esc(p.id)} · ${esc(p.status)} · owner ${esc(p.owner || '—')} · ${p.rules.length} rules · ${p.applied ? 'in force' : 'not chosen'}</span></summary>
+    <div class="small muted">${esc(p.standard)}${p.scope ? '. ' + esc(p.scope) : ''}</div><table><thead><tr><th>Rule</th><th>What the reviewer looks for</th><th>Stages</th><th>Artifacts</th></tr></thead><tbody>${p.rules.map(r => `<tr><td>${esc(r.id)}<div class="small muted">${esc(r.title)}</div></td><td class="small">${esc(r.statement)}</td><td class="small">${(r.stages || []).map(n => 'S' + n).join(', ')}</td><td class="small">${esc((r.artifacts || []).join(', '))}</td></tr>`).join('')}</tbody></table></details>`).join('')}` : ''; };
+  return `<div class="card"><h2>Compliance packs <span class="muted small">(chosen in SIA Admin)</span></h2>
+   <p class="small muted">${pf.file ? `In force: ${esc(pf.file)}, saved by ${esc(pf.saved_by || '—')} on ${fd(pf.date)}.` : 'No choice saved yet in SIA Admin.'} The packs are starter checklists for the POC; the owner confirms them before they are relied on. Their rules are added to the prompts SIA builds. They do not change a stage, gate, score or metric.</p>
+   ${grp('industry', 'Industry')}${grp('it', 'IT industry')}${(COMP.unreadable || []).length ? `<div class="small">Not readable: ${esc(COMP.unreadable.join('; '))}</div>` : ''}</div>`;
+}
 function siaCard(){
   const ch = allChunks(), act = SRUNS.filter(r => r.status === 'Active').length, pr = pendByRole(SIA.pending_reviews || []);
   const pk = SIA.packs || {}, nt = pk.nontech || {}, te = pk.tech || {};
   return `<div class="card"><h2>SIA lane <span class="muted small">(not part of official status)</span></h2>
    ${SRUNS.length ? `<dl class="kv"><dt>SIA runs</dt><dd>${SRUNS.length} · ${act} active</dd><dt>Review chunks</dt><dd>${vOf(ch)} validated</dd>
    <dt>Pending reviews</dt><dd>${pr.length ? pr.map(([r,n]) => `${esc(r)}: ${n}`).join(' · ') : 'none'}</dd><dt>Needs regeneration</dt><dd>${SIA.stale_chunks || 0} chunk(s)</dd>
+   <dt>Compliance</dt><dd>${compLine()}</dd>
    <dt>Pack items</dt><dd>non-tech ${nt.confirmed || 0} confirmed / ${nt.proposed || 0} proposed · tech ${te.confirmed || 0} confirmed / ${te.proposed || 0} proposed</dd></dl>`
    : '<div class="empty">No SIA runs yet</div>'}
    <div class="small muted" style="margin-top:6px">${SIANOTE} <a href="#/sia">SIA lane →</a></div></div>`;
@@ -297,6 +308,7 @@ function vSia(arg){
   const pk = SIA.packs || {}, row = (n, o) => `<tr><td>${n}</td><td>${o.confirmed || 0}</td><td>${o.proposed || 0}</td><td>${o.changed || 0}</td></tr>`;
   const pr = pendByRole(SIA.pending_reviews || []);
   return `<h1>SIA lane</h1><p class="sub">SIA runs, review chunks and pending reviews. ${SIANOTE} Nothing here changes a stage, gate, health, score or metric.</p>
+  ${compCard()}
   ${SRUNS.length ? `<div class="card"><h2>SIA runs (${SRUNS.length})</h2><table class="sortable"><thead><tr><th>Run</th><th>Status</th><th>Started</th><th>Documents</th><th>Chunks validated</th><th>Coverage</th></tr></thead><tbody>
    ${SRUNS.map(r => `<tr><td><a href="#/sia/run/${encodeURIComponent(r.id)}">${esc(r.id)}</a></td><td>${badge(r.status === 'Active' ? 'In Progress' : 'Completed').replace(/In Progress|Completed/, esc(r.status))}</td><td>${fd(r.started)}</td><td>${(r.documents || []).length}</td><td>${vOf(runChunks(r))}</td><td>${r.coverage ? `${r.coverage.covered}/${r.coverage.total} covered · ${r.coverage.orphans} orphan(s)` : '—'}</td></tr>`).join('')}</tbody></table></div>
   ${SRUNS.map(r => `<h2>${esc(r.id)} <span class="muted small">${esc(r.status)}</span></h2>${siaDocs(r)}`).join('')}
