@@ -54,6 +54,11 @@ Template: {{BRD_MODULE_TEMPLATE_TEXT}}
    - Ask BA questions only when a section cannot be filled: at most 4, most important first, each
      with a recommended answer.
    - Keep the answer to the output contract below; no commentary.
+   - FORMAT RULES FOR THE BLOCK (the page reads it as simple YAML; a slip here stops the page reading your answer):
+   - Return exactly one block. Open it once with ```sia-chunk and close it once with ```. Nothing after the closing fence.
+   - Every line of the markdown under `document: |` starts with two spaces, including the lines of tables, the lines inside code fences (for example a sequence diagram) and the closing fence of that code fence. Never start a document line at the left margin.
+   - Write the lists under `sources`, `open_items`, `questions` and `anchor_changes` with "- " (a hyphen and a space), never "*".
+   - Write each list entry on one line in braces, as in the example, and put text that contains a colon in double quotes.
 
 OUTPUT CONTRACT – return exactly one fenced block and nothing else.
 

@@ -78,6 +78,13 @@ Template: {{HLD_TEMPLATE_TEXT}}
    - Any change the shared documents would need (new convention, integration, prefix, index entry)
      is listed under `anchor_changes`; do not edit them.
    - Keep the answer to the output contract below; no commentary.
+   - FORMAT RULES FOR THE BLOCK (the page reads it as simple YAML; a slip here stops the page reading your answer):
+   - Return exactly one block. Open it once with ```sia-chunk and close it once with ```. Nothing after the closing fence.
+   - Every line of the markdown under `document: |` starts with two spaces, including the lines of tables, the lines inside code fences (for example a sequence diagram) and the closing fence of that code fence. Never start a document line at the left margin.
+   - Write the lists under `sources`, `open_items`, `questions` and `anchor_changes` with "- " (a hyphen and a space), never "*".
+   - Write each list entry on one line in braces, as in the example, and put text that contains a colon in double quotes.
+   - Every `sources` entry has a `kind`: function, api, job, event or entity. Chunk F-C holds sections, not ids: list one entry per sub-section, as { id: "§4.1", kind: section, brd: [NFR-LMS-01] }; brd may be empty for an inventory or the appendix.
+   - An event already listed in the event catalogue of chunk F-A (§3.1.4) is cited by the function chapter that emits it; list it under `sources` of that chapter without renaming it.
 
 OUTPUT CONTRACT – return exactly one fenced block and nothing else.
 
