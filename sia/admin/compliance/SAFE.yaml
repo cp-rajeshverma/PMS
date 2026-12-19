@@ -1,0 +1,40 @@
+# Compliance pack (starter checklist for the POC). Edit by saving a new revision; SIA and SMD only read it.
+id: SAFE
+name: SAFe (agile delivery)
+domain: it
+standard: Scaled Agile Framework (SAFe)
+status: Starter
+scope: Planning and delivery artifacts for agile teams
+owner: Product owner
+note: "A short checklist of what a reviewer looks for in the design documents. It is not the text of the standard; the compliance owner confirms and completes it before it is relied on."
+rules:
+  - id: SAFE-01
+    title: "Work broken down by level"
+    statement: "Work is organised as epics, features and stories, and each story traces to a feature and a requirement."
+    stages: [4]
+    artifacts: [PRD, STORY]
+  - id: SAFE-02
+    title: "Acceptance criteria"
+    statement: "Each story has acceptance criteria that can be tested."
+    stages: [4]
+    artifacts: [STORY]
+  - id: SAFE-03
+    title: "Definition of done"
+    statement: "A definition of done is stated and covers quality, test and documentation work."
+    stages: [4, 5]
+    artifacts: [STORY]
+  - id: SAFE-04
+    title: "Prioritisation basis"
+    statement: "The order of features follows a stated basis, such as weighted shortest job first."
+    stages: [4]
+    artifacts: [PRD]
+  - id: SAFE-05
+    title: "Dependencies visible"
+    statement: "Dependencies between teams, modules and releases are listed with an owner."
+    stages: [3, 4]
+    artifacts: [HLD, PRD]
+  - id: SAFE-06
+    title: "Built-in quality"
+    statement: "Test levels and non-functional checks are planned inside the iteration, not after it."
+    stages: [4, 6]
+    artifacts: [STORY]

@@ -752,7 +752,43 @@ function applyReview(run, a) {
   return { run: { ...run, documents }, status: nc.status, entry, stage: reviewStage(doc.path), left: pendingRoles(nc) };
 }
 
-const api = { HLD2_CHUNKS, HLD_KINDS, brdIdSet, brdRequirementIds, volumeTableFromBrd, functionIndex, splitFunctions, addFunction, checkHldChunk, readHldChunk, hldCoverage, mergeHldSide, addRevisionRow, docDate, carryText, toolHits, reviewStage, pendingRoles, applyReview, BRD_CHUNKS, checkChunk, splitChunks, mergeChunks, chunkOpen, readChunk, coverageReport, extractTopSections, docCounts, nonTechForModule, nonTechText, existingIndexText, readJourneys, journeyIndexMd, uxSummariesMd, journeyLinks, contextSummary, packIndex, expectationsText, readTranslation, packFile, readPack, confirmItems, acceptChange, markStale, packCounts, mdTables, mdSections, missingSections, stripFrontMatter, sectionRows, visionContext, volumeTables, checkVolumes, toYaml, parseYaml, fill, extractPrompt, extractFence, parseAnswer, projection, nextId, nextRevision, latestRevisionFile, eventLine, frontMatter, today };
+/* ---------- Admin: compliance packs, templates and the project profile ---------- */
+const COMPLIANCE_DOMAINS = ['industry', 'it'];
+/* Read one compliance pack file (sia/admin/compliance/<ID>.yaml). */
+function readCompliancePack(text) {
+  const y = parseYaml(text), list = v => (Array.isArray(v) ? v : v == null || v === '' ? [] : [v]);
+  if (!y || !y.id) throw new Error('The pack has no id.');
+  if (!Array.isArray(y.rules) || !y.rules.length) throw new Error('The pack ' + y.id + ' has no rules.');
+  const seen = new Set(), rules = y.rules.map(r => {
+    if (!r || !r.id || !r.statement) throw new Error('A rule of ' + y.id + ' has no id or statement.');
+    if (seen.has(String(r.id))) throw new Error('The rule id ' + r.id + ' is used twice in ' + y.id + '.');
+    seen.add(String(r.id));
+    return { id: String(r.id), title: String(r.title || ''), statement: String(r.statement), stages: list(r.stages).map(Number).filter(n => !isNaN(n)), artifacts: list(r.artifacts).map(String) };
+  });
+  return { id: String(y.id), name: String(y.name || y.id), domain: COMPLIANCE_DOMAINS.includes(y.domain) ? y.domain : 'industry', standard: String(y.standard || ''), status: String(y.status || ''), scope: String(y.scope || ''), owner: String(y.owner || ''), note: String(y.note || ''), rules };
+}
+/* The headings of a template, as an outline (level 2 to 4), with the front matter skipped. */
+function templateOutline(md) {
+  const lines = stripFrontMatter(md).replace(/\r/g, '').split('\n'); let fence = false; const out = [];
+  for (const l of lines) { if (/^\s*```/.test(l)) { fence = !fence; continue; } const m = !fence && /^(#{2,4})\s+(.*\S)\s*$/.exec(l); if (m) out.push({ lvl: m[1].length, text: m[2] }); }
+  return out;
+}
+/* The packs that apply to one stage and artifact type, each with only its matching rules. profile: { compliance: [pack ids] }. */
+function activeCompliance(profile, packs, stage, artifact) {
+  const on = new Set(((profile && profile.compliance) || []).map(String));
+  return packs.filter(p => on.has(p.id)).map(p => ({ pack: p, rules: p.rules.filter(r => (!r.stages.length || r.stages.includes(Number(stage))) && (!r.artifacts.length || r.artifacts.includes(artifact))) })).filter(x => x.rules.length);
+}
+/* The text added at the end of a prompt. Empty when nothing applies. */
+function complianceText(sel) {
+  if (!sel.length) return '';
+  return '\n\n## COMPLIANCE RULES TO APPLY\n\nThe project follows the compliance packs below. Design to these rules. Where the document meets a rule, say where (section or id); where it does not, or cannot, raise an open item with the rule id. Do not invent rule ids.\n\n'
+    + sel.map(x => `### ${x.pack.name} (${x.pack.id})${x.pack.standard ? ' – ' + x.pack.standard : ''}\n` + x.rules.map(r => `- ${r.id}${r.title ? ' ' + r.title : ''}: ${r.statement}`).join('\n')).join('\n\n') + '\n';
+}
+/* The project profile as saved (sia/admin/project-profile-r0.N.yaml). */
+function profileYaml(p) { return toYaml({ profile: { project: p.project || '', saved_by: p.saved_by || '', date: p.date || '', compliance: [...(p.compliance || [])].map(String).sort() } }); }
+function readProfile(text) { const y = parseYaml(text).profile || {}; return { project: String(y.project || ''), saved_by: String(y.saved_by || ''), date: String(y.date || ''), compliance: (Array.isArray(y.compliance) ? y.compliance : y.compliance ? [y.compliance] : []).map(String) }; }
+
+const api = { COMPLIANCE_DOMAINS, readCompliancePack, templateOutline, activeCompliance, complianceText, profileYaml, readProfile, HLD2_CHUNKS, HLD_KINDS, brdIdSet, brdRequirementIds, volumeTableFromBrd, functionIndex, splitFunctions, addFunction, checkHldChunk, readHldChunk, hldCoverage, mergeHldSide, addRevisionRow, docDate, carryText, toolHits, reviewStage, pendingRoles, applyReview, BRD_CHUNKS, checkChunk, splitChunks, mergeChunks, chunkOpen, readChunk, coverageReport, extractTopSections, docCounts, nonTechForModule, nonTechText, existingIndexText, readJourneys, journeyIndexMd, uxSummariesMd, journeyLinks, contextSummary, packIndex, expectationsText, readTranslation, packFile, readPack, confirmItems, acceptChange, markStale, packCounts, mdTables, mdSections, missingSections, stripFrontMatter, sectionRows, visionContext, volumeTables, checkVolumes, toYaml, parseYaml, fill, extractPrompt, extractFence, parseAnswer, projection, nextId, nextRevision, latestRevisionFile, eventLine, frontMatter, today };
 root.SIA = api;
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

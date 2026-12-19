@@ -64,6 +64,8 @@ async function sharedExtract(ctx) {
     'PMS-HLD-Part01-Architecture-and-Design and PMS-HLD-Part01a-Principles-Patterns-Decisions are reference documents: cite their sections by number, do not repeat them.'].filter(Boolean).join('\n\n');
 }
 const buildAny = (ctx, id) => hld() ? buildHldPrompt(ctx, id) : buildPrompt(ctx, id);
+/* The rules of the compliance packs chosen under Admin are added at the end of the prompt (nothing is added when none are chosen). */
+const buildWithRules = async (ctx, id) => { buildAny(ctx, id); if (F.prompt && S.adminCompliance) F.prompt += await S.adminCompliance(ctx, hld() ? 3 : 2, hld() ? 'HLD' : 'BRD'); };
 /* The function the next F-B run designs: the chosen one, else the first of the index without a chapter. */
 function fnState() {
   const idx = S.functionIndex(F.chunks['F-A'] && F.chunks['F-A'].text, F.mod), done = new Set(S.splitFunctions(F.chunks['F-B'] ? F.chunks['F-B'].text : '').funcs.map(f => f.id));
@@ -315,10 +317,10 @@ function view(el, arg, ctx) {
   const guard = async fn => { F.error = ''; try { await fn(); } catch (e) { F.error = e.message; } draw(); };
   el.onclick = e => {
     const b = e.target.closest('[data-f]'); if (!b || /^(SELECT|TEXTAREA|INPUT)$/.test(b.tagName)) return; const a = b.dataset.f, id = b.dataset.c;
-    if (a === 'build') return guard(async () => { await loadBase(ctx); buildAny(ctx, id); });
+    if (a === 'build') return guard(async () => { await loadBase(ctx); await buildWithRules(ctx, id); });
     if (a === 'copy') { const t = document.getElementById('pr'); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(F.prompt) : Promise.reject()).catch(() => document.execCommand('copy')).finally(() => { const m = document.getElementById('cpmsg'); if (m) m.textContent = 'Copied.'; }); return; }
     if (a === 'read') { readAnswer(id); return draw(); }
-    if (a === 'answers') { const add = F.res.questions.map((q, i) => { const v = (F.answers[id + q.id + i] == null ? q.recommended : F.answers[id + q.id + i]).trim(); return v ? `Q: ${q.question} A: ${v}` : ''; }).filter(Boolean); F.clar.push(...add); F.answers = {}; F.notice = 'Your answers were added and the prompt was rebuilt; run it again.'; return guard(async () => { buildAny(ctx, id); }); }
+    if (a === 'answers') { const add = F.res.questions.map((q, i) => { const v = (F.answers[id + q.id + i] == null ? q.recommended : F.answers[id + q.id + i]).trim(); return v ? `Q: ${q.question} A: ${v}` : ''; }).filter(Boolean); F.clar.push(...add); F.answers = {}; F.notice = 'Your answers were added and the prompt was rebuilt; run it again.'; return guard(async () => { await buildWithRules(ctx, id); }); }
     if (a === 'save') return guard(async () => { await save(ctx, id); F.notice = `Chunk ${id} saved.`; await ctx.refresh(); await loadBase(ctx); });
     if (a === 'adopt') return guard(async () => { await adopt(ctx); await ctx.refresh(); await loadBase(ctx); });
     if (a === 'compare') return guard(async () => { shadow.text = await ctx.fs.readText(ctx.state.repo, F.masterPath); });

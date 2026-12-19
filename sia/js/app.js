@@ -81,12 +81,13 @@ function renderNav() {
     ${wk('setup', '#/', '⌂', 'Setup', r === '' || r === 'setup')}
     ${wk('runs', '#/runs', '▷', 'Runs', rr, `<span class="dot">${state.runs.length}</span>`, `<a href="#/runs" class="${a === '' ? 'on' : ''}">All runs</a>${state.runId ? `<a href="#/runs/${esc(state.runId)}" class="${a === state.runId ? 'on' : ''}">${esc(state.runId)} (active)</a>` : ''}`)}
     ${wk('events', '#/events', '≡', 'Events', r === 'events')}
+    ${wk('admin', '#/admin/templates', '⚙', 'Admin', r === 'admin', '', `<a href="#/admin/templates" class="${a !== 'compliance' ? 'on' : ''}">Templates</a><a href="#/admin/compliance" class="${a === 'compliance' ? 'on' : ''}">Compliance packs</a>`)}
     <div class="runbox" style="margin-top:10px"><label class="small muted">Active run<select id="runsel" ${act.length ? '' : 'disabled'}>${act.length ? act.map(x => `<option ${x.id === state.runId ? 'selected' : ''}>${esc(x.id)}</option>`).join('') : '<option>No active run</option>'}</select></label></div>
     ${NAV.map(g => `<div class="grp">${esc(g.stage)} · ${esc(stageName(g.stage))}</div>${g.items.map(item).join('')}`).join('')}
     <div class="grp">All stages</div>${item(REVIEW)}
     <details class="later"><summary>Later stages</summary>${Object.keys(STAGE_NAMES).filter(s => !shown.has(s)).map(s => `<div>${esc(s)} · ${esc(stageName(s))}</div>`).join('')}</details>`;
   const crumb = $('#crumb'), g = NAV.find(x => x.items.some(i => isItemOn(i, r, a))), it = g && g.items.find(i => isItemOn(i, r, a));
-  crumb.textContent = r === 'runs' || r === 'run' ? 'Workspace › Runs' : r === 'events' ? 'Workspace › Events' : it ? `${g.stage} · ${stageName(g.stage)} › ${it.n}. ${it.title}` : r === 'review' ? 'All stages › 6. Section review' : '';
+  crumb.textContent = r === 'runs' || r === 'run' ? 'Workspace › Runs' : r === 'events' ? 'Workspace › Events' : r === 'admin' ? 'Workspace › Admin' : it ? `${g.stage} · ${stageName(g.stage)} › ${it.n}. ${it.title}` : r === 'review' ? 'All stages › 6. Section review' : '';
 }
 document.addEventListener('change', e => { if (e.target.id === 'evagent') { EF.agent = e.target.value; render(); } else if (e.target.id === 'evrun') { EF.activeOnly = e.target.checked; render(); } else if (e.target.id === 'runsel') { state.runId = e.target.value; try { sessionStorage.setItem('sia-run', state.runId); } catch (x) { /* optional */ } render(); } });
 

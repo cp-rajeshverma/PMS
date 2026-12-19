@@ -16,6 +16,8 @@ Concept: `SIA/sia-concept-note.md` in the project workspace (v0.1). Decisions ta
    5. **Artifact factory, HLD** (S3): the same screen as step 4, shown under **S3 · Solution Design (HLD)** in the left navigation (the BRD stays under S2; the BRD / HLD buttons on the screen switch between them): chunk F-A (§1–§2, §3.1), F-B (§3.2, **one function per run**, each run adds or replaces one function chapter) and F-C (§4–§5). It fills the HLD prompt placeholders, reads back the `sia-chunk` block, adds a revision row to §1.1, saves a new `-r0.N` document and sidecar, and checks BRD coverage against the module BRD draft (the F-C chunk carries the coverage flag). An HLD draft written by hand is registered with **Register it as Draft**; nothing is marked validated. Part03 Datamodel is not covered yet.
    6. **Section review** (all stages): validate or send back each chunk on behalf of a reviewer role. Chunk B cannot be validated while coverage fails; a chunk that needs regeneration cannot be validated.
 
+**Admin** (left panel, under Workspace): *Templates* lists the repository templates and shows the structure of each (read only); *Compliance packs* lists the starter packs in `sia/admin/compliance/` (TM Forum, HIPAA, PCI DSS, TOGAF, SAFe) and records which ones apply to the project as a new `project-profile-r0.N.yaml`. The rules of the chosen packs are added at the end of every prompt built for the stage and artifact they name (BRD and HLD so far). See `admin/README.md`.
+
 In manual mode each step builds a prompt, you run it in your assistant of choice and paste the answer back.
 
 If the folder pickers do not open when the page is opened as a file, serve the folder instead: run `python -m http.server 8080` inside `sia/` and open `http://localhost:8080`.
@@ -32,6 +34,7 @@ sia/
 ├── js/journeys.js        screen 3  Journeys
 ├── js/factory.js         screen 4  Artifact factory (module BRD and HLD Part02, chunk by chunk)
 ├── js/review.js          screen 6  Section review
+├── js/admin.js           Admin  Templates and compliance packs
 ├── test/core.test.mjs    node sia/test/core.test.mjs
 ├── sia-config.yaml       settings
 ├── templates/            SIA-only templates

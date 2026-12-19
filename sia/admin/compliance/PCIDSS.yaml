@@ -1,0 +1,40 @@
+# Compliance pack (starter checklist for the POC). Edit by saving a new revision; SIA and SMD only read it.
+id: PCIDSS
+name: PCI DSS (payment card data)
+domain: industry
+standard: Payment Card Industry Data Security Standard
+status: Starter
+scope: Solutions that store, process or transmit payment card data
+owner: Enterprise architect
+note: "A short checklist of what a reviewer looks for in the design documents. It is not the text of the standard; the compliance owner confirms and completes it before it is relied on."
+rules:
+  - id: PCI-01
+    title: "Card data scope stated"
+    statement: "The design states whether card data is stored, processed or transmitted, and draws the boundary of the systems in scope."
+    stages: [2, 3]
+    artifacts: [BRD, HLD]
+  - id: PCI-02
+    title: "No sensitive authentication data stored"
+    statement: "Full track data, card verification codes and PINs are not stored after authorisation."
+    stages: [3]
+    artifacts: [HLD]
+  - id: PCI-03
+    title: "Stored card number protected"
+    statement: "Where the card number is stored it is rendered unreadable (truncation, hashing, tokenisation or strong encryption) and shown masked."
+    stages: [3]
+    artifacts: [HLD]
+  - id: PCI-04
+    title: "Encryption in transit"
+    statement: "Card data sent over open or public networks is encrypted with strong cryptography."
+    stages: [3]
+    artifacts: [HLD]
+  - id: PCI-05
+    title: "Access by need to know"
+    statement: "Access to card data is restricted by role, each user has a unique identity, and the access is logged."
+    stages: [2, 3]
+    artifacts: [BRD, HLD]
+  - id: PCI-06
+    title: "Network segmentation"
+    statement: "Systems in scope are separated from the others and the allowed flows are listed."
+    stages: [3]
+    artifacts: [HLD]

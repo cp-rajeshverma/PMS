@@ -1,0 +1,35 @@
+# Compliance pack (starter checklist for the POC). Edit by saving a new revision; SIA and SMD only read it.
+id: TMF
+name: TM Forum frameworks (telecom)
+domain: industry
+standard: TM Forum Business Process Framework (eTOM), Information Framework (SID) and Open APIs
+status: Starter
+scope: Telecom solutions: business processes, information model and APIs
+owner: Enterprise architect
+note: "A short checklist of what a reviewer looks for in the design documents. It is not the text of the standard; the compliance owner confirms and completes it before it is relied on."
+rules:
+  - id: TMF-01
+    title: "Processes mapped to the process framework"
+    statement: "Each business process in scope names the process-framework area it belongs to."
+    stages: [2]
+    artifacts: [BRD]
+  - id: TMF-02
+    title: "Information model aligned"
+    statement: "Entities and attributes are named after, or mapped to, the information-framework entities they correspond to."
+    stages: [3]
+    artifacts: [HLD]
+  - id: TMF-03
+    title: "Open API conformance"
+    statement: "Where a TM Forum Open API exists for a capability, the API design states which one it follows and lists the deviations."
+    stages: [3]
+    artifacts: [HLD]
+  - id: TMF-04
+    title: "Standard notifications"
+    statement: "Events and notifications follow the Open API event pattern (topic, event type, payload) or state the difference."
+    stages: [3]
+    artifacts: [HLD]
+  - id: TMF-05
+    title: "Service and product separation"
+    statement: "Customer-facing products are kept apart from the services and resources that deliver them in the model."
+    stages: [2, 3]
+    artifacts: [BRD, HLD]

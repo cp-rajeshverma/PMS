@@ -1,0 +1,40 @@
+# Compliance pack (starter checklist for the POC). Edit by saving a new revision; SIA and SMD only read it.
+id: HIPAA
+name: HIPAA Privacy and Security Rules (healthcare, US)
+domain: industry
+standard: HIPAA Privacy Rule and Security Rule
+status: Starter
+scope: Solutions that handle protected health information
+owner: Enterprise architect
+note: "A short checklist of what a reviewer looks for in the design documents. It is not the text of the standard; the compliance owner confirms and completes it before it is relied on."
+rules:
+  - id: HIPAA-01
+    title: "Protected data identified"
+    statement: "Every data item that is protected health information is identified in the requirements and the data model."
+    stages: [2, 3]
+    artifacts: [BRD, HLD]
+  - id: HIPAA-02
+    title: "Minimum necessary access"
+    statement: "Each role sees only the protected data its task needs; the role and data scope are stated per function."
+    stages: [2, 3]
+    artifacts: [BRD, HLD]
+  - id: HIPAA-03
+    title: "Audit controls"
+    statement: "Access to and changes of protected data are logged with who, what and when, and the log is protected."
+    stages: [3]
+    artifacts: [HLD]
+  - id: HIPAA-04
+    title: "Transmission and storage protection"
+    statement: "Protected data is encrypted in transit; encryption at rest or the reason for not using it is stated."
+    stages: [3]
+    artifacts: [HLD]
+  - id: HIPAA-05
+    title: "Person authentication"
+    statement: "Each user has a unique identity, sessions end after inactivity, and emergency access is described."
+    stages: [3]
+    artifacts: [HLD]
+  - id: HIPAA-06
+    title: "Business associates and breach handling"
+    statement: "Third parties that touch protected data are listed, and the breach notification steps are assigned to a role."
+    stages: [2, 3]
+    artifacts: [BRD, HLD]

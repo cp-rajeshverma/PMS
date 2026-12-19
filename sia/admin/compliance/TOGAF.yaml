@@ -1,0 +1,40 @@
+# Compliance pack (starter checklist for the POC). Edit by saving a new revision; SIA and SMD only read it.
+id: TOGAF
+name: TOGAF (architecture and governance)
+domain: it
+standard: TOGAF Architecture Development Method and Architecture Content Framework
+status: Starter
+scope: Architecture documents and their governance
+owner: Enterprise architect
+note: "A short checklist of what a reviewer looks for in the design documents. It is not the text of the standard; the compliance owner confirms and completes it before it is relied on."
+rules:
+  - id: TOGAF-01
+    title: "Architecture vision linked"
+    statement: "The architecture states its vision, scope and stakeholders and traces them to the business objectives."
+    stages: [0, 3]
+    artifacts: [HLD]
+  - id: TOGAF-02
+    title: "Principles stated and applied"
+    statement: "Architecture principles are listed, and each major decision shows which principle it follows."
+    stages: [3]
+    artifacts: [HLD]
+  - id: TOGAF-03
+    title: "Four domains covered"
+    statement: "Business, data, application and technology architecture are each described or their omission is justified."
+    stages: [3]
+    artifacts: [HLD]
+  - id: TOGAF-04
+    title: "Requirements traced"
+    statement: "Each architecture element traces to a business requirement, and each requirement to an element."
+    stages: [2, 3]
+    artifacts: [BRD, HLD]
+  - id: TOGAF-05
+    title: "Decisions recorded"
+    statement: "Architecture decisions are recorded with context, options, decision and consequences."
+    stages: [3]
+    artifacts: [HLD]
+  - id: TOGAF-06
+    title: "Compliance review"
+    statement: "The design is reviewed against the architecture principles and standards, and deviations are recorded and approved."
+    stages: [3]
+    artifacts: [HLD]

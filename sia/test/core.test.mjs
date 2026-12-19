@@ -559,4 +559,44 @@ t('F-C sources named by section number are read as sections, checked against the
   assert.deepEqual(C.readHldChunk({ part: 'Part02', chunk: 'F-C', document: doc, sources: [{ id: 'LMS0010' }] }, { def: Cc, mod: 'LMS', brd: new Set(), others: [], prevText: '' }).issues.badKind, ['LMS0010']);
 });
 
+const PACK = `id: TST
+name: Test pack
+domain: it
+standard: A standard
+status: Starter
+rules:
+  - id: TST-01
+    title: "First"
+    statement: "Do the first thing."
+    stages: [2, 3]
+    artifacts: [BRD, HLD]
+  - id: TST-02
+    title: "Second"
+    statement: "Do the second thing."
+    stages: [3]
+    artifacts: [HLD]
+`;
+t('a compliance pack is read, checked and filtered by stage and artifact', () => {
+  const p = C.readCompliancePack(PACK); assert.equal(p.id, 'TST'); assert.equal(p.domain, 'it'); assert.equal(p.rules.length, 2); assert.deepEqual(p.rules[0].stages, [2, 3]);
+  assert.throws(() => C.readCompliancePack('name: x'), /no id/); assert.throws(() => C.readCompliancePack('id: A\nrules: []'), /no rules/);
+  assert.throws(() => C.readCompliancePack(PACK.replace('TST-02', 'TST-01')), /used twice/);
+  const prof = { compliance: ['TST'] };
+  assert.deepEqual(C.activeCompliance(prof, [p], 3, 'HLD').map(x => x.rules.length), [2]);
+  assert.deepEqual(C.activeCompliance(prof, [p], 2, 'BRD')[0].rules.map(r => r.id), ['TST-01']);
+  assert.deepEqual(C.activeCompliance(prof, [p], 2, 'HLD')[0].rules.map(r => r.id).length, 1);
+  assert.deepEqual(C.activeCompliance({ compliance: [] }, [p], 3, 'HLD'), []); assert.deepEqual(C.activeCompliance(null, [p], 3, 'HLD'), []);
+  assert.deepEqual(C.activeCompliance(prof, [p], 4, 'STORY'), []);
+});
+t('the compliance text lists the rules and is empty when none apply', () => {
+  const p = C.readCompliancePack(PACK), txt = C.complianceText(C.activeCompliance({ compliance: ['TST'] }, [p], 3, 'HLD'));
+  assert.ok(txt.includes('COMPLIANCE RULES TO APPLY') && txt.includes('- TST-02 Second: Do the second thing.') && txt.includes('Test pack (TST) – A standard'));
+  assert.equal(C.complianceText([]), '');
+});
+t('the profile round-trips and a template outline skips fenced lines and front matter', () => {
+  const y = C.profileYaml({ project: 'PMS', saved_by: 'R', date: '2026-12-19', compliance: ['TOGAF', 'SAFE'] }), r = C.readProfile(y);
+  assert.deepEqual(r.compliance, ['SAFE', 'TOGAF']); assert.equal(r.project, 'PMS'); assert.deepEqual(C.readProfile(C.profileYaml({ compliance: ['A'] })).compliance, ['A']);
+  const o = C.templateOutline('---\ntype: x\n---\n# Title\n\n## 1. One\n\n```\n## not a heading\n```\n### 1.1 Sub\n#### 1.1.1 Deep\n##### too deep');
+  assert.deepEqual(o.map(h => h.lvl + h.text), ['2' + '1. One', '3' + '1.1 Sub', '4' + '1.1.1 Deep']);
+});
+
 console.log(`\n${n} tests passed`);
