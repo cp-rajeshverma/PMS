@@ -291,7 +291,7 @@ documents:
         on_behalf_of: "Business analyst, Product owner"
   - code: PMS-HLD-Part02-M3-LMS-Functional
     type: HLD
-    path: sia/runs/RUN-001/docs/03-hld/PMS-HLD-Part02-M3-LMS-Functional-r0.12.md
+    path: sia/runs/RUN-001/docs/03-hld/PMS-HLD-Part02-M3-LMS-Functional-r0.13.md
     master_path: null
     chunks:
       - id: F-A
@@ -351,5 +351,19 @@ documents:
           API-LMS-10: [NT-0040, NT-0041, NT-0042]
           LMS0100: [NT-0009, NT-0010, NT-0048]
           LMS0110: [NT-0046]
-      - { id: F-C, sections: §4–§5, reviewers: [Architect, Dev lead], status: Not started, rev: null }
+      - id: F-C
+        sections: §4–§5
+        reviewers: [Architect, Dev lead]
+        status: Draft
+        rev: 13
+        uses: [NT-0011, NT-0019, NT-0038, NT-0039, NT-0044, NT-0050, NT-0051, NT-0052, T-0001]
+        links:
+          "§4.1": [T-0001, NT-0050, NT-0051, NT-0052]
+          "§4.2": []
+          "§4.3": [NT-0038, NT-0039]
+          "§4.4": []
+          "§4.5": []
+          "§5.1": [NT-0011, NT-0019, NT-0044]
+          "§5.2": []
+        coverage: Pass
 coverage: { total: 47, covered: 47, orphans: 0 }
