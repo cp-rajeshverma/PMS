@@ -297,7 +297,7 @@ documents:
       - id: F-A
         sections: §1–§2 and §3.1
         reviewers: [Enterprise architect, Architect]
-        status: Draft
+        status: Validated
         rev: 1
         uses: [T-0001]
         links:
@@ -318,10 +318,15 @@ documents:
           lms.leave-request.cancelled: []
           lms.leave-request.approved: []
           lms.leave-request.rejected: []
+        reviews:
+          - { role: Enterprise architect, decision: Validated, by: Rajesh Verma, date: 2026-12-19, rev: 1 }
+          - { role: Architect, decision: Validated, by: Rajesh Verma, date: 2026-12-19, rev: 1 }
+        reviewed_by: Rajesh Verma
+        on_behalf_of: "Enterprise architect, Architect"
       - id: F-B
         sections: §3.2 (one function per run)
         reviewers: [Architect, Dev lead]
-        status: Draft
+        status: Validated
         rev: 12
         uses: [NT-0003, NT-0004, NT-0005, NT-0006, NT-0007, NT-0008, NT-0009, NT-0010, NT-0011, NT-0012, NT-0013, NT-0020, NT-0021, NT-0022, NT-0023, NT-0024, NT-0025, NT-0026, NT-0027, NT-0028, NT-0029, NT-0030, NT-0031, NT-0032, NT-0033, NT-0034, NT-0035, NT-0036, NT-0037, NT-0038, NT-0039, NT-0040, NT-0041, NT-0042, NT-0043, NT-0044, NT-0046, NT-0048, NT-0050, NT-0051, NT-0052, T-0001]
         links:
@@ -351,10 +356,15 @@ documents:
           API-LMS-10: [NT-0040, NT-0041, NT-0042]
           LMS0100: [NT-0009, NT-0010, NT-0048]
           LMS0110: [NT-0046]
+        reviews:
+          - { role: Architect, decision: Validated, by: Rajesh Verma, date: 2026-12-19, rev: 12 }
+          - { role: Dev lead, decision: Validated, by: Rajesh Verma, date: 2026-12-19, rev: 12 }
+        reviewed_by: Rajesh Verma
+        on_behalf_of: "Architect, Dev lead"
       - id: F-C
         sections: §4–§5
         reviewers: [Architect, Dev lead]
-        status: Draft
+        status: Validated
         rev: 13
         uses: [NT-0011, NT-0019, NT-0038, NT-0039, NT-0044, NT-0050, NT-0051, NT-0052, T-0001]
         links:
@@ -366,4 +376,9 @@ documents:
           "§5.1": [NT-0011, NT-0019, NT-0044]
           "§5.2": []
         coverage: Pass
+        reviews:
+          - { role: Architect, decision: Validated, by: Rajesh Verma, date: 2026-12-19, rev: 13 }
+          - { role: Dev lead, decision: Validated, by: Rajesh Verma, date: 2026-12-19, rev: 13 }
+        reviewed_by: Rajesh Verma
+        on_behalf_of: "Architect, Dev lead"
 coverage: { total: 47, covered: 47, orphans: 0 }
