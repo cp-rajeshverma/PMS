@@ -68,7 +68,11 @@ function canvasView(ctx) {
   const body = it.vol ? volGrid() : `${q.example ? `<p class="muted">For example: ${esc(q.example)}</p>` : ''}
     <textarea data-v="ans" data-q="${esc(q.id)}" rows="${q.repeatable ? 5 : 3}" placeholder="${esc(q.default ? 'Default: ' + q.default : '')}" aria-label="${esc(q.ask)}">${esc(val)}</textarea>
     ${q.repeatable ? '<div class="small muted">One item per line is fine.</div>' : ''}${q.default ? `<div class="small muted">If you have no view, leave this empty and the default is used: ${esc(q.default)}.</div>` : ''}`;
-  return `<div class="card"><div class="small muted">Step ${stepNo} of ${V.files.canvas.steps.length} · ${esc(it.st.title)} · ${n} of ${total}</div><progress value="${n}" max="${total}" style="width:100%"></progress>
+  const stepper = `<ol class="stepper" aria-label="Vision canvas steps">${V.files.canvas.steps.map((st, k) => {
+    const cur = k + 1 === stepNo, done = st.questions.some(x => String(V.answers[x.id] || '').trim() !== '');
+    return `<li><button type="button" data-v="goto" data-q="${esc(st.questions[0].id)}" class="stp${cur ? ' cur' : ''}${done ? ' done' : ''}"${cur ? ' aria-current="step"' : ''} title="${esc(st.title)}${done ? ' (has answers)' : ''}"><span class="num">${done && !cur ? '✓' : k + 1}</span><span class="nm">${esc(st.title)}</span></button></li>`;
+  }).join('')}</ol>`;
+  return `<div class="card">${stepper}<div class="small muted">Step ${stepNo} of ${V.files.canvas.steps.length} · ${esc(it.st.title)} · ${n} of ${total}</div><progress value="${n}" max="${total}" style="width:100%"></progress>
     ${it.st.note && !it.vol ? `<p class="small muted">${esc(it.st.note)}</p>` : ''}
     <h2>${esc(q.ask)}${q.required ? ' <span class="small muted">(needed)</span>' : ''}</h2>${body}
     <div class="pad act2"><button data-v="back" ${V.i === 0 ? 'disabled' : ''}>Back</button>

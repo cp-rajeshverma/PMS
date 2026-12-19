@@ -40,6 +40,11 @@ textarea,input,select{font:inherit;color:var(--ink);background:var(--bg);border:
 textarea{width:100%;resize:vertical}.vol input{width:100%;min-width:60px}.vol td{padding:3px 4px}.vol td:first-child{white-space:nowrap}
 .act2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pre{white-space:pre-wrap;max-height:420px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font:12px/1.5 ui-monospace,Consolas,monospace}
 .ok2{border-color:var(--ok)}progress{height:8px}
+.stepper{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:6px}.stepper li{margin:0}
+.stepper .stp{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;font-size:12px;color:var(--muted)}
+.stepper .stp .num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);font-size:11px}
+.stepper .stp.done{color:var(--ink)}.stepper .stp.done .num{color:var(--ok);border-color:var(--ok)}
+.stepper .stp.cur{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}.stepper .stp.cur .num{background:var(--accent);border-color:var(--accent);color:#fff}
 </style>
 </head>
 <body>
