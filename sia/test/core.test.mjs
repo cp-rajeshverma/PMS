@@ -533,4 +533,11 @@ t('a repeated opening fence is read from the last one', () => {
   assert.equal(C.extractFence('```sia-chunk\na: 1\n```', 'sia-chunk'), 'a: 1');
 });
 
+t('an answer that lost the indent under document, or used * bullets, is mended and read', () => {
+  const ans = '```sia-chunk\npart: Part02\nchunk: F-B\ndocument: |\n  #### 3.2.2 X\n\n  ```mermaid\n  graph TD\n\n```\n\nText at column 0.\nsources:\n\n* { id: LMS0020, kind: function, brd: [FR-LMS-001] }\nopen_items: []\n```\n\n```\n';
+  const r = C.parseAnswer(ans, 'sia-chunk');
+  assert.ok(r.ok && r.repaired); assert.ok(r.data.document.includes('Text at column 0.')); assert.equal(r.data.sources[0].id, 'LMS0020');
+  assert.equal(C.parseAnswer('```sia-chunk\na: 1\n```', 'sia-chunk').repaired, undefined);
+});
+
 console.log(`\n${n} tests passed`);

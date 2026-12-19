@@ -183,7 +183,19 @@ function parseAnswer(answer, name) {
   const body = extractFence(answer, name);
   if (body === null) return { ok: false, error: 'The answer has no ```' + name + ' block. Paste the whole answer, including the fenced block.' };
   try { return { ok: true, data: parseYaml(body), raw: body }; }
-  catch (e) { return { ok: false, error: 'The ```' + name + ' block could not be read: ' + e.message }; }
+  catch (e) {
+    const fixed = repairBlock(body);   /* assistants often lose the indent of the text under "document: |" or write "*" bullets: try once more with those mended */
+    if (fixed !== body) { try { return { ok: true, data: parseYaml(fixed), raw: fixed, repaired: true }; } catch (e2) { /* report the first error */ } }
+    return { ok: false, error: 'The ```' + name + ' block could not be read: ' + e.message };
+  }
+}
+/* Mend the two usual slips: (1) lines under "document: |" that lost their two-space indent (a code fence inside the document often does it), (2) list items written with "*". */
+function repairBlock(body) {
+  const lines = String(body).split('\n'), top = /^(sources|open_items|questions|anchor_changes|part|chunk|revision):/;
+  const d = lines.findIndex(l => /^document:\s*\|/.test(l));
+  let end = lines.length;
+  if (d >= 0) { for (let i = d + 1; i < lines.length; i++) if (top.test(lines[i])) { end = i; break; } }
+  return lines.map((l, i) => d >= 0 && i > d && i < end ? (l.trim() === '' || /^ {2}/.test(l) ? l : '  ' + l) : (i >= end || d < 0) ? l.replace(/^\*\s+/, '- ') : l).join('\n');
 }
 
 /* ---------- numbers, ids, revisions ---------- */
