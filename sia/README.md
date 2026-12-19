@@ -13,8 +13,8 @@ Concept: `SIA/sia-concept-note.md` in the project workspace (v0.1). Decisions ta
    2. **Expectations** (S1): plain-language expectations become confirmed requirement packs.
    3. **Journeys** (S1): journeys, screens and UX summaries, checked against the requirement ids.
    4. **Artifact factory** (S2): the module BRD, one review chunk at a time (A §1–§6, B §7, C §8–§9, D §10–§17), with a coverage check, and an optional read-only shadow run against the approved BRD (counts only).
-      The same screen also handles the module HLD, Part02 Functional, which appears in the left navigation under **S3 · Solution Design (HLD)** (the BRD stays under S2; the BRD / HLD buttons on the screen switch between them): chunk F-A (§1–§2, §3.1), F-B (§3.2, **one function per run**, each run adds or replaces one function chapter) and F-C (§4–§5). It fills the HLD prompt placeholders, reads back the `sia-chunk` block, adds a revision row to §1.1, saves a new `-r0.N` document and sidecar, and checks BRD coverage against the module BRD draft (the F-C chunk carries the coverage flag). An HLD draft written by hand is registered with **Register it as Draft**; nothing is marked validated. Part03 Datamodel is not covered yet.
-   5. **Section review** (all stages): validate or send back each chunk on behalf of a reviewer role. Chunk B cannot be validated while coverage fails; a chunk that needs regeneration cannot be validated.
+   5. **Artifact factory, HLD** (S3): the same screen as step 4, shown under **S3 · Solution Design (HLD)** in the left navigation (the BRD stays under S2; the BRD / HLD buttons on the screen switch between them): chunk F-A (§1–§2, §3.1), F-B (§3.2, **one function per run**, each run adds or replaces one function chapter) and F-C (§4–§5). It fills the HLD prompt placeholders, reads back the `sia-chunk` block, adds a revision row to §1.1, saves a new `-r0.N` document and sidecar, and checks BRD coverage against the module BRD draft (the F-C chunk carries the coverage flag). An HLD draft written by hand is registered with **Register it as Draft**; nothing is marked validated. Part03 Datamodel is not covered yet.
+   6. **Section review** (all stages): validate or send back each chunk on behalf of a reviewer role. Chunk B cannot be validated while coverage fails; a chunk that needs regeneration cannot be validated.
 
 In manual mode each step builds a prompt, you run it in your assistant of choice and paste the answer back.
 
@@ -31,7 +31,7 @@ sia/
 ├── js/translator.js      screen 2  Expectations and translator
 ├── js/journeys.js        screen 3  Journeys
 ├── js/factory.js         screen 4  Artifact factory (module BRD and HLD Part02, chunk by chunk)
-├── js/review.js          screen 5  Section review
+├── js/review.js          screen 6  Section review
 ├── test/core.test.mjs    node sia/test/core.test.mjs
 ├── sia-config.yaml       settings
 ├── templates/            SIA-only templates
@@ -47,7 +47,7 @@ Files in `packs/<APP>/` are named so that a plain alphabetical listing reads in 
 
     <NN>-<kind>[-<MOD>]-r0.<N>.yaml
 
-- `<NN>` is the two-digit number of the SIA screen that writes the file (the same number shown in the left navigation): `01` Vision canvas, `02` Expectations, `03` Journeys, `04` Artifact factory, `05` Section review.
+- `<NN>` is the two-digit number of the SIA screen that writes the file (the same number shown in the left navigation): `01` Vision canvas, `02` Expectations, `03` Journeys, `04` Artifact factory (BRD), `05` Artifact factory (HLD), `06` Section review.
 - `<kind>` says what the file holds, in lower case with hyphens: `vision-answers`, `vision-context`, `expectations`, `nontech-pack`, `tech-pack`, `journeys`.
 - `-<MOD>` is added only when the file belongs to one module (for example `03-journeys-lms-r0.2.yaml`).
 - `r0.<N>` is the revision, as everywhere else in SIA. A file is never replaced; a change is a new revision.

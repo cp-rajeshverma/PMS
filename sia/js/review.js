@@ -1,4 +1,4 @@
-/* SIA screen 5 – Section review: validate or send back each review chunk, on behalf of a reviewer role. Recorded as person + role. */
+/* SIA screen 6 – Section review: validate or send back each review chunk, on behalf of a reviewer role. Recorded as person + role. */
 (function () {
 'use strict';
 const S = window.SIA;
@@ -37,16 +37,16 @@ function chunkCard(ctx, d, c) {
     ${act}</div>`;
 }
 function view(el, arg, ctx) {
-  if (!ctx.state.sia || !ctx.state.cfg) { el.innerHTML = '<div class="card"><h2>5. Section review</h2><p class="muted">Connect the sia folder in <a href="#/">Setup</a> first.</p></div>'; return; }
+  if (!ctx.state.sia || !ctx.state.cfg) { el.innerHTML = '<div class="card"><h2>6. Section review</h2><p class="muted">Connect the sia folder in <a href="#/">Setup</a> first.</p></div>'; return; }
   const cur = () => ctx.state.runs.find(r => r.id === ctx.state.runId);
   const draw = () => {
     const run = cur();
-    if (!run) { el.innerHTML = '<h1>5. Section review</h1><div class="card"><p class="muted">There is no active run. <a href="#/runs">Start one under Runs</a>.</p></div>'; return; }
+    if (!run) { el.innerHTML = '<h1>6. Section review</h1><div class="card"><p class="muted">There is no active run. <a href="#/runs">Start one under Runs</a>.</p></div>'; return; }
     const docs = (run.documents || []).filter(d => !R.doc || d.code === R.doc);
     const cnt = (run.documents || []).flatMap(d => d.chunks || []).reduce((m, c) => (m[c.status] = (m[c.status] || 0) + 1, m), {});
     const body = docs.map(d => { const ch = (d.chunks || []).filter(c => R.show === 'all' || OPEN.includes(c.status)); return `<div class="card"><h3>${esc(d.code)} <span class="small muted">${esc(d.type)} · revision ${esc(d.revision || (String(d.path).match(/-r(\d+\.\d+)\.md$/) || [])[1] || '')}</span></h3>
       <div class="small muted">${esc(d.path)}</div>${ch.length ? ch.map(c => chunkCard(ctx, d, c)).join('') : `<div class="small pad">${(d.chunks || []).length && (d.chunks || []).every(c => c.status === 'Validated') ? '✓ Every chunk is validated.' : 'Nothing to review here.'}</div>`}</div>`; }).join('');
-    el.innerHTML = `<h1>5. Section review</h1><p class="sub">Validate or send back each review chunk in ${esc(run.id)}. Each action is recorded as a person and the role they review on behalf of. Nothing here changes an official document.</p>
+    el.innerHTML = `<h1>6. Section review</h1><p class="sub">Validate or send back each review chunk in ${esc(run.id)}. Each action is recorded as a person and the role they review on behalf of. Nothing here changes an official document.</p>
       ${R.notice ? `<div class="small muted pad" role="status">${esc(R.notice)}</div>` : ''}${R.error ? `<div class="err" role="alert">${esc(R.error)}</div>` : ''}
       <div class="card"><div class="act2"><label class="small muted">Document <select data-r="doc"><option value="">All</option>${(run.documents || []).map(d => `<option ${d.code === R.doc ? 'selected' : ''}>${esc(d.code)}</option>`).join('')}</select></label>
         <label class="small muted"><input type="checkbox" data-r="show" ${R.show === 'all' ? 'checked' : ''}> show validated chunks</label>
