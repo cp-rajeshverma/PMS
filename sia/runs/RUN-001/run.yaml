@@ -291,7 +291,7 @@ documents:
         on_behalf_of: "Business analyst, Product owner"
   - code: PMS-HLD-Part02-M3-LMS-Functional
     type: HLD
-    path: sia/runs/RUN-001/docs/03-hld/PMS-HLD-Part02-M3-LMS-Functional-r0.2.md
+    path: sia/runs/RUN-001/docs/03-hld/PMS-HLD-Part02-M3-LMS-Functional-r0.12.md
     master_path: null
     chunks:
       - id: F-A
@@ -322,8 +322,34 @@ documents:
         sections: §3.2 (one function per run)
         reviewers: [Architect, Dev lead]
         status: Draft
-        rev: 2
-        uses: [T-0001]
-        links: { LMS0010: [T-0001], API-LMS-01: [], API-LMS-02: [] }
+        rev: 12
+        uses: [NT-0003, NT-0004, NT-0005, NT-0006, NT-0007, NT-0008, NT-0009, NT-0010, NT-0011, NT-0012, NT-0013, NT-0020, NT-0021, NT-0022, NT-0023, NT-0024, NT-0025, NT-0026, NT-0027, NT-0028, NT-0029, NT-0030, NT-0031, NT-0032, NT-0033, NT-0034, NT-0035, NT-0036, NT-0037, NT-0038, NT-0039, NT-0040, NT-0041, NT-0042, NT-0043, NT-0044, NT-0046, NT-0048, NT-0050, NT-0051, NT-0052, T-0001]
+        links:
+          LMS0010: [T-0001]
+          API-LMS-01: []
+          API-LMS-02: []
+          LMS0050: [NT-0027, NT-0028, NT-0031, NT-0032, NT-0037, NT-0043, NT-0046, NT-0050, NT-0051, NT-0052]
+          API-LMS-06: [NT-0027, NT-0028, NT-0031, NT-0032, NT-0037, NT-0043, NT-0046]
+          LMS0020: [NT-0020, NT-0021, NT-0024, NT-0025, NT-0026, NT-0038]
+          API-LMS-03: [NT-0020, NT-0021, NT-0024, NT-0025]
+          lms.leave-request.cancelled: [NT-0038]
+          LMS0030: [NT-0003, NT-0004, NT-0005, NT-0006, NT-0007, NT-0008, NT-0009, NT-0010, NT-0011, NT-0012, NT-0013, NT-0038, NT-0048]
+          API-LMS-04: [NT-0003, NT-0004, NT-0005, NT-0006, NT-0007, NT-0008, NT-0009, NT-0010, NT-0011, NT-0012, NT-0013, NT-0048]
+          lms.leave-request.submitted: [NT-0038]
+          LMS0040: [NT-0003, NT-0004, NT-0005, NT-0006, NT-0007, NT-0008, NT-0009, NT-0010, NT-0012, NT-0022, NT-0023, NT-0038, NT-0048]
+          API-LMS-05: [NT-0003, NT-0004, NT-0005, NT-0006, NT-0007, NT-0008, NT-0009, NT-0010, NT-0012, NT-0023, NT-0048]
+          lms.leave-request.resubmitted: [NT-0038]
+          LMS0060: [NT-0029, NT-0031, NT-0032, NT-0035, NT-0036, NT-0039, NT-0043, NT-0044, NT-0046, NT-0050, NT-0051, NT-0052]
+          API-LMS-07: [NT-0029, NT-0031, NT-0032, NT-0035, NT-0036]
+          lms.leave-request.approved: [NT-0039]
+          LMS0070: [NT-0030, NT-0031, NT-0032, NT-0035, NT-0039, NT-0043, NT-0046, NT-0050, NT-0051, NT-0052]
+          API-LMS-08: [NT-0030, NT-0031, NT-0032, NT-0035]
+          lms.leave-request.rejected: [NT-0039]
+          LMS0080: [NT-0031, NT-0033, NT-0034, NT-0050, NT-0051, NT-0052]
+          API-LMS-09: [NT-0031, NT-0033, NT-0034]
+          LMS0090: [NT-0040, NT-0041, NT-0042, NT-0050, NT-0051, NT-0052]
+          API-LMS-10: [NT-0040, NT-0041, NT-0042]
+          LMS0100: [NT-0009, NT-0010, NT-0048]
+          LMS0110: [NT-0046]
       - { id: F-C, sections: §4–§5, reviewers: [Architect, Dev lead], status: Not started, rev: null }
 coverage: { total: 47, covered: 47, orphans: 0 }

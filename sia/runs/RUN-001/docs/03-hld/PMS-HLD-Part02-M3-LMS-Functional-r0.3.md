@@ -1,0 +1,595 @@
+---
+smd:
+  code: PMS-HLD-Part02-M3-LMS-Functional
+  type: HLD
+  stage: 3
+  step: null
+  module: LMS
+  author: Rajesh Verma
+  reviewers: [Enterprise architect, Architect, Dev lead]
+  version: 1.0
+  status: Draft
+  planned: null
+  completed: null
+  depends_on: []
+  origin: sia
+  run: RUN-001
+---
+
+<!-- sia-chunk F-A rev 0.1 -->
+# Payroll Management System – HLD Part02-M3: Leave Management System (LMS) Functional Design
+
+Document ID: PMS-HLD-Part02-M3-LMS-Functional-v1.0
+Module: Leave Management System (LMS)
+Project: Payroll Management System (PMS) – Pilot / Phase 1
+Author: Rajesh Verma (Enterprise Architect)
+Date: December 2026
+
+## 1. Document control
+
+### 1.1 Version / revision history
+
+| Version | Revision | Date | Author | Change remark |
+| --- | --- | --- | --- | --- |
+| 1.0 | 0.1 | 18-Dec-2026 | Rajesh Verma | Design based on the module BRD draft revision 0.8; review chunk F-A: §1–§2 and §3.1 |
+| 1.0 | 0.2 | 18-Dec-2026 | Rajesh Verma | Review chunk F-B: §3.2 and §3.2.1 (LMS0010) added; F-A text unchanged; design open items OI-D10 to OI-D15 raised and closed after review (decisions in §3.2.1.6) |
+| 1.0 | 0.3 | 19-Dec-2026 | Rajesh Verma | Review chunk F-B: §3.2.5 (LMS0050) added |
+
+### 1.2 Review and approval
+
+| Role | Name | Date | Decision |
+| --- | --- | --- | --- |
+| Architect | | | |
+| Business analyst | | | |
+| Dev lead | | | |
+
+## 2. Introduction: Function design
+
+This document describes the high-level solution approach for each system function of the Leave Management System (LMS) module: APIs, database, orchestration and scenarios. Architecture-wide decisions (stack, resilience defaults, logging, security) are in Part01; cross-module flows and common design conventions (API, events, errors) are in the Part02 anchor. Neither is repeated here.
+
+### 2.1 Reference documents
+
+**Requirement documents**
+
+| # | Document | Version |
+| --- | --- | --- |
+| 1 | PMS-BRD (anchor) | v1.6 (reference only) |
+| 1a | PMS-BRD-M3-LMS (module BRD draft) | v1.0, revision 0.8 (draft) |
+| 1b | PMS-BRD-M5-SUP | Not used for this draft |
+| 2 | UX Journey Index and UX Summaries (LMS) | v0.3 (draft) |
+| 3 | Decision log / ADRs | ADR-001 to ADR-006 (Part01a §5); the decision log is not used for this draft |
+
+**Design documents**
+
+| # | Document | Purpose |
+| --- | --- | --- |
+| 1 | PMS-HLD-Part01-Architecture-and-Design (v1.4) | Overall architecture and design |
+| 2 | PMS-HLD-Part01a-Principles-Patterns-Decisions (v1.4) | Principles and patterns catalogue; ADR register |
+| 3 | PMS-HLD-Part02-Functional (anchor, v1.4) | Module index, cross-module flows, common design conventions, roll-up inventories |
+| 4 | PMS-HLD-Part02-M1-EIMS-Functional, PMS-HLD-Part02-M2-AMS-Functional, PMS-HLD-Part02-M4-SMS-Functional | Solution approach of the other functional modules; the EIMS and AMS services are the ones LMS calls |
+| 5 | PMS-HLD-Part02-M5-SUP-Functional | Solution approach for supporting modules |
+| 6 | PMS-HLD-Part03-Datamodel (anchor, v1.4) and PMS-HLD-Part03-M3-LMS-Datamodel | Data model |
+| 7 | API / event contracts (`contracts/`) | OpenAPI and event schemas |
+
+## 3. Module: Leave Management System (LMS)
+
+### 3.1 Preread
+
+#### 3.1.1 Overview
+
+The LMS module lets an employee request Casual, Sick or Earned leave in full calendar days, follow the request and the leave history, cancel a waiting request, and edit and resubmit a rejected one. The approver – the employee's manager, or the HR Admin for the top-level employee who has no manager – reviews waiting requests next to the overlapping absences of the team, approves one or several requests together, rejects one request at a time with remarks, and (Manager) reviews the decision history. The dashboard shows the leave widgets. Leave balances are not tracked, there is no draft state, and approved leave has no effect on wages (BRD §3.2, CON-LMS-01).
+
+| Item | Detail |
+| --- | --- |
+| Users | Employee (PER-01): SCR-LMS-01, SCR-LMS-02, SCR-LMS-05. Manager (PER-02): SCR-LMS-03, SCR-LMS-04, SCR-LMS-05. HR Admin (PER-03): SCR-LMS-03, SCR-LMS-05 (BRD §4.2) |
+| Owns – data | The leave request (LEAVE_REQUEST, BRD §9.1) and the audit table AUDIT_ENTRY in the LMS database (Part03 anchor §2.5) |
+| Owns – APIs | Under `/api/lms/v1` (Part02 anchor §6.1); API ids API-LMS-nn are assigned function by function from chunk F-B |
+| Owns – events | Five leave-request events, one per status transition that notifies a person (§3.1.4) |
+| Owns – triggered processes | JOB-LMS-01 attendance overlap check (LMS → AMS, on submit and resubmit); JOB-LMS-02 manager reassignment sync (EIMS → LMS) (BRD §11). Neither is scheduled |
+| Depends on | EIMS: profile approval status, date of joining, active / inactive status and manager assignment (DEP-LMS-01), read through EIMS APIs when needed and not copied (Part03 anchor §2.2). AMS: submitted and approved attendance dates for the overlap check (DEP-LMS-02) |
+| Used by | The shell, which composes the LMS dashboard card, to-do items and approvals-inbox items (Part02 anchor §5.5, §6.5). The notification capability for the five in-app leave notices NOT-LMS-01 to NOT-LMS-05 (open item OI-D01) |
+| Not in this design | Leave balances and entitlement checks, drafts, an employee reason field, passing leave to salary (BRD §3.2, §17.1) |
+
+Volumes (copied from BRD §13):
+
+| Volume type | Year 1 | Growth % per year | Peak |
+| --- | --- | --- | --- |
+| Registered users (VOL-01) | 100 | 15% | |
+| Concurrent users (VOL-02) | 50 | 15% | |
+| Customer base served (VOL-03) | | 15% | |
+| Products / services count (VOL-04) | | 15% | |
+| Transactions per day (VOL-05) | 1000 | 15% | |
+| Transactions per week (VOL-06) | 10000 | 15% | |
+| Transactions per month (VOL-07) | 30000 | 15% | |
+
+The volumes are used as given. The BRD draft also states about 25 concurrent users for NFR-LMS-01; the two figures are brought to the owner as open item OI-D04.
+
+#### 3.1.2 Module process flow
+
+```mermaid
+flowchart TD
+  EMP["Employee"] -->|"opens My Leave"| L10["LMS0010 View leave summary and history"]
+  EMP -->|"Submit"| L30["LMS0030 Submit leave request"]
+  L30 --> L100["LMS0100 Check attendance overlap (AMS)"]
+  L100 -->|"passed"| WAIT(["WAITING"])
+  L100 -->|"clash or check failed: refused"| EMP
+  WAIT -->|"Cancel"| L20["LMS0020 Cancel waiting request"]
+  L20 --> CANC(["CANCELLED"])
+  WAIT --> L50["LMS0050 View waiting requests with team overlap"]
+  L50 -->|"Approve one or several"| L60["LMS0060 Approve leave requests"]
+  L50 -->|"Reject one with remarks"| L70["LMS0070 Reject leave request"]
+  L60 --> APPR(["APPROVED, locked"])
+  L70 --> REJ(["REJECTED"])
+  REJ -->|"Edit and resubmit"| L40["LMS0040 Edit and resubmit"]
+  L40 --> L100
+  EIMS["EIMS: manager changed"] -->|"JOB-LMS-02"| L110["LMS0110 Move waiting leave to the new approver"]
+  L110 --> WAIT
+  MGR["Manager"] -->|"history"| L80["LMS0080 View decision history"]
+  ALL["Employee, Manager, HR Admin"] -->|"dashboard"| L90["LMS0090 Provide dashboard data"]
+```
+
+**Text version of the diagram**
+
+| Step | From | To | Function | Note |
+| --- | --- | --- | --- | --- |
+| 1 | Employee | WAITING | LMS0030 (calls LMS0100) | Submit; refused when a rule fails or the attendance check cannot be completed (BR-LMS-004, BR-LMS-006) |
+| 2 | WAITING | CANCELLED | LMS0020 | Employee cancels before a decision (BR-LMS-011) |
+| 3 | WAITING | APPROVED | LMS0060 | One or several requests; locked (BR-LMS-017) |
+| 4 | WAITING | REJECTED | LMS0070 | One request, remarks required (BR-LMS-018) |
+| 5 | REJECTED | WAITING | LMS0040 (calls LMS0100) | Edit and resubmit, same checks (BR-LMS-007) |
+| 6 | WAITING | WAITING (new approver) | LMS0110 | Manager changed in EIMS (BR-LMS-020) |
+| 7 | – | – | LMS0010, LMS0050, LMS0080, LMS0090 | Read-only views: own list, approver list, decision history, dashboard |
+
+Flows that span modules (the attendance and leave date check, the manager change) are designed once in the Part02 anchor §5 and only referenced here.
+
+#### 3.1.3 High-level ER diagram
+
+```mermaid
+erDiagram
+  LEAVE_REQUEST ||..o{ AUDIT_ENTRY : "history by record id"
+  EMPLOYEE ||..o{ LEAVE_REQUEST : "owner and approver by Employee Id, read by API"
+  ATTENDANCE }o..o{ LEAVE_REQUEST : "date overlap check by API, no stored link"
+```
+
+LEAVE_REQUEST and AUDIT_ENTRY are in the LMS database. EMPLOYEE (EIMS) and ATTENDANCE (AMS) are owned by other services and are shown only to mark what LMS reads; there are no foreign keys across services (Part03 anchor §2.3). The full definition is in PMS-HLD-Part03-M3-LMS-Datamodel.
+
+#### 3.1.4 Status lifecycle
+
+Business statuses and transitions are defined in the module BRD (PMS-BRD-M3-LMS) §6.1. This section records only the technical handling: where status is stored, how transitions are enforced, events emitted per transition.
+
+Technical handling common to all transitions:
+
+1. Status is stored in the `status` column of LEAVE_REQUEST as the upper-case code of the BRD: `WAITING`, `APPROVED`, `REJECTED`, `CANCELLED`, with a check constraint (Part03 anchor §2.3). "New" is not stored: a request exists only from submission, so there is no draft (BRD §6.1).
+2. The UX action "Edit & resubmit" shows Rejected → Editing (UX summary SCR-LMS-01); the BRD has no such status. The design stores none: the request stays `REJECTED` until the resubmit succeeds (BR-LMS-006). See open item OI-D05.
+3. A transition is applied only if the stored status is the expected one and the record version sent with the command is the current one; otherwise the service refuses it (status rule: `LMS-BUS-…`; version mismatch: `LMS-CON-001` with the refresh message, Part02 anchor §6.1, §6.3). Codes are catalogued in chunk F-C.
+4. In a group approval each request is handled on its own, so valid requests succeed and failed ones return their own error (BR-LMS-017).
+5. The approver is resolved from the employee's current manager when a request is listed or decided, with the HR Admin for the top-level employee; no one decides their own request (BR-LMS-013).
+
+| Transition | Enforced in | Event emitted | Audit / activity entry |
+| --- | --- | --- | --- |
+| New → WAITING (Submit) | LMS0030: profile approved, start date not before the date of joining, no overlap with waiting or approved leave, attendance check passed (LMS0100) | `lms.leave-request.submitted` (NOT-LMS-01) | Audit: creation with initial values, status `WAITING`; activity log entry of the function |
+| WAITING → APPROVED (Approve, single or group) | LMS0060: request still `WAITING`, approver allowed, record locked after approval | `lms.leave-request.approved` (NOT-LMS-04) | Audit: status `WAITING` → `APPROVED`, decided by, decided at; activity log entry per request |
+| WAITING → REJECTED (Reject, single) | LMS0070: request still `WAITING`, approver allowed, remarks present and within 500 characters | `lms.leave-request.rejected` (NOT-LMS-05) | Audit: status `WAITING` → `REJECTED` with the remarks; activity log entry |
+| WAITING → CANCELLED (Cancel) | LMS0020: request still `WAITING` (a decision taken just before blocks the cancel and asks for a refresh) | `lms.leave-request.cancelled` (NOT-LMS-03) | Audit: status `WAITING` → `CANCELLED`; activity log entry |
+| REJECTED → WAITING (Edit and resubmit) | LMS0040: same checks as submit including LMS0100; request date kept, new submission date recorded | `lms.leave-request.resubmitted` (NOT-LMS-02) | Audit: changed fields and status `REJECTED` → `WAITING`; activity log entry |
+
+Event names follow the Part02 anchor §6.2 pattern `<module>.<entity>.<past-tense-verb>`. The events carry the notification trigger only; who consumes them is open item OI-D01. Audit entries are written in the same local transaction as the change and carry the API id as the process (Part02 anchor §6.4); API ids are given with each function from chunk F-B. The reassignment by LMS0110 changes who decides a waiting request but not its status, so it has no transition row.
+
+#### 3.1.5 System function index
+
+| Function id | System function | Type (screen / API / backend job) | UX screen | Delivery phase | Design status |
+| --- | --- | --- | --- | --- | --- |
+| LMS0010 | View leave summary and request history | Screen | SCR-LMS-01 | POC | Draft |
+| LMS0020 | Cancel a waiting leave request | Screen | SCR-LMS-01 | POC | Draft |
+| LMS0030 | Submit a leave request | Screen | SCR-LMS-02 | POC | Draft |
+| LMS0040 | Edit and resubmit a rejected leave request | Screen | SCR-LMS-02 (opened from SCR-LMS-01) | POC | Draft |
+| LMS0050 | View waiting leave requests with team overlap | Screen | SCR-LMS-03 | POC | Draft |
+| LMS0060 | Approve leave requests (single or group) | Screen | SCR-LMS-03 | POC | Draft |
+| LMS0070 | Reject a leave request | Screen | SCR-LMS-03 | POC | Draft |
+| LMS0080 | View leave decision history | Screen | SCR-LMS-04 | POC | Draft |
+| LMS0090 | Provide leave dashboard data | Screen (dashboard card) | SCR-LMS-05 | POC | Draft |
+| LMS0100 | Check attendance overlap (JOB-LMS-01) | Backend job (outbound call to AMS) | – | POC | Draft |
+| LMS0110 | Move waiting leave to the new approver on manager change (JOB-LMS-02) | Backend job (triggered by EIMS) | – | POC | Draft |
+
+One function is one user action on a screen or one system process. The in-app notices NOT-LMS-01 to NOT-LMS-05 are raised inside LMS0020, LMS0030, LMS0040, LMS0060 and LMS0070 and are not functions of their own. Every BRD functional requirement FR-LMS-001 to FR-LMS-034, rule BR-LMS-001 to BR-LMS-022 and the module NFRs are given a function in §3.2 (traceability per function) and §4.1.
+<!-- /sia-chunk F-A -->
+
+<!-- sia-chunk F-B rev 0.3 -->
+### 3.2 Leave Management System (LMS) system functions
+
+Function chapters follow the system function index (§3.1.5). This chunk (review chunk F-B, revision 0.2) holds the first function, LMS0010. The other functions are added in later revisions in the order of the index. API ids API-LMS-nn are assigned in the order the functions are designed, so API-LMS-01 and API-LMS-02 belong to LMS0010. Business statuses, rules and messages are in the module BRD and the UX summaries and are referenced here by id, not repeated.
+
+#### 3.2.1 LMS0010 – View leave summary and request history (Module: LMS, Draft)
+
+##### 3.2.1.1 Purpose, trigger and conditions
+
+LMS0010 lets an employee see, on one page, the approved leave days of the current year per leave type, the number of waiting requests with the approver's name, the note that balances are not tracked, and the list of all their own leave requests with status and decision details, filtered by status and leave type.
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | The Employee opens My Leave (UJ-LMS-01); the page is loaded again after LMS0020, LMS0030 or LMS0040 completes, or when the Employee changes a filter or the page |
+| Pre-conditions | The user is signed in with the Employee role. No profile approval is needed to view the page (the BRD asks for it only to request leave, BR-LMS-005) |
+| Post-conditions | None. The function only reads: no status changes, no event, no audit entry |
+
+##### 3.2.1.2 Actor & data scope
+
+Per role × screen access matrix (module BRD §4.2, SCR-LMS-01):
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Employee (PER-01) | Read-write on SCR-LMS-01; this function only reads, the changes are LMS0020, LMS0030 and LMS0040 | Own leave requests only |
+| Manager (PER-02) | None | Not applicable (OI-D15 closed, §3.2.1.6) |
+| HR Admin (PER-03) | None | Not applicable (OI-D15 closed, §3.2.1.6) |
+
+##### 3.2.1.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-LMS-001, FR-LMS-002, FR-LMS-003, FR-LMS-004, FR-LMS-005, FR-LMS-006, FR-LMS-009, FR-LMS-012 |
+| BRD business / validation rules | BR-LMS-008, BR-LMS-009, BR-LMS-010, BR-LMS-012, BR-LMS-022 (BR-LMS-001 for the leave type values; BRD §6.1 for the status values) |
+| BRD NFRs | NFR-LMS-01, NFR-LMS-02, NFR-LMS-03 |
+| BRD widgets, dependencies | WDG-LMS-01, WDG-LMS-02, DEP-LMS-01 |
+| UX | UJ-LMS-01, SCR-LMS-01 |
+| Requirement pack | T-0001 (Chrome and Edge, 1366 px) |
+| Decisions | D-147 (no copy of employee data, Part03 anchor §2.2), ADR-001 (shell and module packages), ADR-004 (gateway session); the decision log itself is not used for this draft |
+| Related functions – depends on | EIMS employee details and approver (INT-03, INT-04; EIMS0170 and EIMS0180 in Part02 anchor §5.8) |
+| Related functions – used by | LMS0020 and LMS0040 start from the rows of this list and reload it after the change; LMS0030 is opened from this page (Apply for leave) |
+
+The row actions Cancel and Edit & resubmit belong to LMS0020 (FR-LMS-007, FR-LMS-008, FR-LMS-010, FR-LMS-011, BR-LMS-011) and LMS0040 (FR-LMS-019, BR-LMS-007). LMS0010 only supplies the status and the record version they depend on.
+
+##### 3.2.1.4 Navigation & prototype reference
+
+**Navigation:** Menu item for My Leave (SCR-LMS-01), registered by the LMS package under `/lms` (Part02 anchor §6.5). The UX index gives "Menu or link" and no menu label. Exits: Apply for leave and Edit & resubmit open SCR-LMS-02; Cancel stays on the page (UX summary SCR-LMS-01 §3, §5).
+
+**Prototype:** not yet produced (UX Journey Index, screen catalogue; open item OI-D06). UX summary: `sia/runs/RUN-001/docs/01-ux/PMS-UXS-LMS-r0.3.md`, SCR-LMS-01. Its description (§2), screen states (§7) and accessibility (§8) are still "to be completed in review" (OI-D14 closed, folded into OI-D06).
+
+##### 3.2.1.5 Solution approach
+
+###### 3.2.1.5.1 Design description
+
+The View leave summary and request history function lets the Employee work with the following sections of My Leave:
+
+1. Leave summary – approved days of the current year per leave type, waiting count and approver
+2. Balance note
+3. Filters
+4. Request list
+
+**Leave summary**
+
+1. Shows the approved days of the current calendar year for Casual, Sick and Earned leave, counting each approved day in the year in which it falls (FR-LMS-004, BR-LMS-010, WDG-LMS-01), and the number of waiting requests with the approver's name (FR-LMS-005, WDG-LMS-02).
+2. Data is fetched via API: [API-LMS-02 : GET /api/lms/v1/leave-summary (Purpose : Approved days of the year per leave type, waiting count and approver name of the signed-in employee)]
+3. DB entity: [LEAVE_REQUEST]; the approver is read from EIMS (INT-04) and the name from EIMS (INT-03), never stored in LMS.
+4. The summary does not depend on the filters or the page of the list.
+
+**Balance note**
+
+1. A fixed text on the page stating that leave balances are not tracked and that days are calendar days (FR-LMS-006, BR-LMS-009). No API call. The exact wording is not given in the BRD or the UX summary (OI-D14 closed, folded into OI-D06).
+
+**Filters**
+
+1. Two selections: status (Waiting, Approved, Rejected, Cancelled) and leave type (Casual, Sick, Earned) (FR-LMS-002). Without a selection every request is listed. Changing a filter loads the list again from page 1.
+2. Applied by the list API as query parameters (below). Both can be combined.
+
+**Request list**
+
+1. Lists the employee's own requests, newest first, with dates, leave type, number of days, request date, status and the manager's remarks (FR-LMS-001). For a decided request the decider's name and the decision date are returned too; the page shows them for rejected requests, as "Rejected by" and "Rejected date" (FR-LMS-009, UX summary §4).
+2. Cancelled rows are shown dimmed; every status is shown as text in a badge, so status never depends on colour or dimming alone (FR-LMS-003, BR-LMS-008, BR-LMS-022, NFR-LMS-03).
+3. Rejected and cancelled requests stay in the list permanently; there is no delete (FR-LMS-012, BR-LMS-012).
+4. Data is fetched via API: [API-LMS-01 : GET /api/lms/v1/leave-requests (Purpose : One page of the signed-in employee's leave requests, newest first, optionally filtered by status and leave type)]
+5. DB entity: [LEAVE_REQUEST]; decider names are read from EIMS (INT-03).
+
+###### 3.2.1.5.2 Design notes
+
+1. **Two read APIs, called together.** The summary ignores filters and paging, the list follows them, so they are separate calls that the page starts at the same time. If one fails, the other part of the page still shows and the failed part shows the error panel with Retry and the flow reference (Part02 anchor §6.5).
+2. **Scope from the session.** The employee is taken from the signed-in user's token (Employee Id), never from a request parameter, so no call can ask for another employee's requests. There is no record id in these two calls, so the neutral 404 of the anchor does not arise; a role that may not use the route gets 403.
+3. **Summary is computed when read.** For every approved request of the employee, the days that fall inside the current calendar year (IST date at the time of the call) are counted, per leave type; a request across New Year counts each day in its own year (BR-LMS-010, BR-LMS-002). The count is inclusive of the first and last day. Nothing is stored for the summary. All approved days that fall in the year are counted, including days later in the year (OI-D11 closed).
+4. **Names are read, not copied (D-147).** LMS stores only the identifier of the decider (with the decision, Part03 anchor §2.4); the approver of waiting requests is not stored at all and is resolved from the current manager (Part02 anchor §5.8, BR-LMS-013). The summary resolves the approver once for the employee (INT-04) and only when the waiting count is above 0. The list resolves the name of each distinct decider on the page (INT-03). After a manager change in EIMS the summary shows the new approver at once (BR-LMS-020). Whether EIMS can return several names in one call is not given in the inputs; the design uses one call per distinct decider (OI-D10 closed).
+5. **No fallback when EIMS cannot be reached.** The call fails with 503 and the flow reference rather than showing a missing or an old name (Part02 anchor §5.8, Part01 §8.5). Reads of EIMS are retried up to 2 times (Part02 anchor §6.1). When the summary has no waiting request, or the page of the list has no decided request, EIMS is not called, so those pages work while EIMS is down.
+6. **Paging and order.** Lists are paged on the server (Part02 anchor §6.1: `page` from 1, `size` default 25, maximum 100); the response is `{ items, page, size, totalItems }`. Order is creation time, newest first, with the record id as final tie-break so pages never overlap. This is the request date (BR-LMS-008) with the time of day added to separate requests of the same day. The BRD speaks of "all" requests; paging is a design addition, confirmed (OI-D12 closed).
+7. **Record version.** Every returned request carries its `version` (Part02 anchor §6.1), which LMS0020 and LMS0040 send back with their commands.
+8. **Stored or derived attributes.** The API returns the BRD attributes type, startDate, endDate, days, requestDate, status, managerRemarks, decidedBy and decidedAt. Which of `days` and `requestDate` are columns and which are derived is decided in the data model (open item OI-D08, not decided here); LMS0010 works with either. The formatted date range and the employee and approver names are not stored attributes of the request (D-147).
+9. **Non-functional approach.** One summary query and one page query per load, plus EIMS lookups only when needed, keep the work of a call bounded (NFR-LMS-01). The BRD gives no response-time target for the leave pages and this design writes none (BRD open item OI-04 and design open item OI-D03, both still open; OI-D13 closed: the target decided under OI-D03 applies to this page, EIMS lookups included). The sizing figures are those of §3.1.1 (open item OI-D04). The page is available when LMS is; for the names it also needs EIMS during the hours of NFR-LMS-02 (8 am to 8 pm daily). The browser baseline is T-0001.
+
+###### 3.2.1.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  actor U as Employee
+  participant F as LMS frontend
+  participant G as API gateway
+  participant L as LMS service
+  participant D as LMS database
+  participant E as EIMS
+  U->>F: Open My Leave
+  par Summary
+    F->>G: GET leave-summary
+    G->>L: Request with user token relayed
+    L->>D: Approved days of the year per type, waiting count
+    opt Waiting count above 0
+      L->>E: Approver (INT-04), approver name (INT-03)
+    end
+    L-->>F: Summary
+  and List
+    F->>G: GET leave-requests (status, type, page, size)
+    G->>L: Request with user token relayed
+    L->>D: Own requests, newest first, one page
+    opt Page has decided requests
+      L->>E: Name of each decider (INT-03)
+    end
+    L-->>F: Page of requests
+  end
+  F-->>U: Summary, note, filters and list
+  alt EIMS cannot be reached
+    L-->>F: 503 LMS-SYS-001 with flow reference
+    F-->>U: Error panel with Retry for that part
+  end
+```
+
+Cross-service steps only:
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call, user token relayed | LMS → EIMS | Approver of the employee (INT-04), only when waiting count is above 0 | Read only |
+| 2 | Sync call, user token relayed | LMS → EIMS | Employee details for the name of the approver and of each decider (INT-03) | Read only |
+
+No transaction spans the two services; nothing is written.
+
+###### 3.2.1.5.4 Frontend
+
+1. Components from the shared design system (Part02 anchor §6.5): cards for the summary, a table with a toolbar for the filters, a status badge with text, an alert or text block for the balance note, the empty state, loading indicator and error panel with Retry and "Reference: <flow reference>".
+2. State: the page keeps no copy across pages. It loads both APIs on opening and after every command of LMS0020, LMS0030 and LMS0040, and when a filter or the page changes. The filter values are the codes the API accepts; the labels are those of the UX summary.
+3. Row actions follow the status only: Cancel for `WAITING`, Edit & resubmit for `REJECTED`, none for `APPROVED` and `CANCELLED` (FR-LMS-010, FR-LMS-011; behaviour in LMS0020 and LMS0040). The Apply for leave action is always available.
+4. The page is designed for 1366 px wide screens in current Chrome and Edge (T-0001, NFR-04 of the anchor).
+5. Screen texts for the empty list, the loading and error states and the balance note are not in the UX summary yet; the design uses the general states of the anchor §6.5 until they are (OI-D14 closed, folded into OI-D06).
+
+###### 3.2.1.5.5 Backend
+
+| API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
+| --- | --- | --- | --- | --- | --- | --- |
+| API-LMS-01 | List own leave requests | GET /api/lms/v1/leave-requests | One page of the caller's leave requests, newest first | `status` (WAITING, APPROVED, REJECTED, CANCELLED), `type` (CASUAL, SICK, EARNED), `page`, `size` – all optional | `items[]`: `id`, `type`, `startDate`, `endDate`, `days`, `requestDate`, `status`, `managerRemarks`, `decidedBy` (name), `decidedAt`, `version`; `page`, `size`, `totalItems` | Employee |
+| API-LMS-02 | Get own leave summary | GET /api/lms/v1/leave-summary | Approved days of the current year per leave type, waiting count, approver name | None | `year`, `approvedDays` (`CASUAL`, `SICK`, `EARNED`), `waitingCount`, `approverName` (empty when `waitingCount` is 0) | Employee |
+
+Server-side steps and rules:
+
+1. Both calls are synchronous reads through the gateway; a single database read per call plus the EIMS lookups described above; no transaction beyond the read, no idempotency key (reads may be retried, Part02 anchor §6.1).
+2. Validation of the query values, then the role check, then the scope (the caller's Employee Id) is applied inside the database query, not after it.
+3. No event is published and no job runs. The only outgoing calls are INT-03 and INT-04 to EIMS.
+4. Steps named in the activity log: `validated`, `scope-applied`, `queried`, `approver-resolved` (summary), `names-resolved` (list), `returned`; a refused request is logged as `refused` with the reason (Part02 anchor §6.4).
+
+###### 3.2.1.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| LEAVE_REQUEST | R | Own requests by employee, optional status and type; counts and day totals for the summary; the decision columns (decider id, decision time, remarks) for decided requests. Column names are defined only in PMS-HLD-Part03-M3-LMS-Datamodel |
+| AUDIT_ENTRY | – | Not touched: reads are not audited (Part02 anchor §6.4) |
+
+The employee's requests are found by the employee reference of the request, which the data model indexes (Part03 anchor §2.3, referencing columns are indexed).
+
+###### 3.2.1.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| BR-LMS-001 (leave type values), BRD §6.1 (status values) | UI (dropdown values), API | LMS-VAL-001 | 400 | No BRD or UX message exists. The dropdowns cannot produce a wrong value, so only a changed request reaches it; the problem details title carries a neutral text (OI-D14 closed, folded into OI-D06) |
+| None in the BRD; paging convention of Part02 anchor §6.1 | API | LMS-VAL-002 | 400 | As above, for `page` or `size` outside the allowed range |
+| BRD §4.2 (role × screen matrix) | API | LMS-ACC-002 | 403 | "You don't have access to this page." |
+| BR-LMS-013 (own scope) | API, DB | LMS-ACC-001 | 404 | Not reachable by these two calls (no record id); reserved for the calls with an id in later functions |
+| DEP-LMS-01 | API | LMS-SYS-001 | 503 | Generic message plus "Reference: <flow reference>"; EIMS could not be reached for the approver or a name |
+| – | API | LMS-SYS-002 | 500 | Generic message plus "Reference: <flow reference>"; unexpected error |
+
+The error codes follow the scheme of Part02 anchor §6.3 and are allocated in the order of first use; the full catalogue is given in chunk F-C. The ranges named in the anchor come from the earlier design and are brought to the owner as open item OI-D02.
+
+###### 3.2.1.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-LMS-01 and API-LMS-02: Employee role; data scope is the signed-in user's own Employee Id, taken from the token and applied in the query (Part01 §9.7); no reporting-line claim is used |
+| Sensitive fields | None in the leave request (BRD §9.1: all attributes not sensitive). The remarks are free text and shown only to the employee they belong to |
+| Masking (UI / API response) | None needed |
+| Encryption (in transit / at rest / field-level) | In transit as Part01 §9.8; at rest as Part01 §16.1; no field-level encryption, since there are no sensitive fields |
+| Logging rule | The activity log holds ids, status, counts and the result; remarks and names are not written to it (Part02 anchor §6.3 `detail` rule; masking as Part01 §10.8) |
+
+###### 3.2.1.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Open or reload My Leave (API-LMS-01, API-LMS-02) | None | One record per call with the steps of §3.2.1.5.5 and the duration | None (read only) |
+
+###### 3.2.1.5.10 Scenarios
+
+| Scenario id | Scenario | Type (positive / negative / edge / concurrency / failure) | Requirement ref | Pre-condition | Expected result | Test level (unit / API / E2E) |
+| --- | --- | --- | --- | --- | --- | --- |
+| LMS0010-S01 | Open My Leave with several requests | positive | FR-LMS-001, BR-LMS-008 | Employee has requests created on different days and the same day | Own requests listed newest first with dates, type, days, request date, status and remarks; same-day requests in creation order, newest first | API, E2E |
+| LMS0010-S02 | Filter by status | positive | FR-LMS-002 | Requests in all four statuses | Only the requests of the chosen status are listed, from page 1 | API, E2E |
+| LMS0010-S03 | Filter by leave type and status together | positive | FR-LMS-002 | Requests of several types and statuses | Only requests matching both are listed | API |
+| LMS0010-S04 | Cancelled request shown | positive | FR-LMS-003, BR-LMS-022, NFR-LMS-03 | A cancelled request exists | Row is dimmed and the badge text says Cancelled | E2E |
+| LMS0010-S05 | Yearly summary per type | positive | FR-LMS-004, BR-LMS-010 | Approved requests of all three types in this year | Days per type for the current year; waiting and rejected requests not counted | API |
+| LMS0010-S06 | Approved request across New Year | edge | BR-LMS-010, BR-LMS-002 | Approved request from 30 Dec to 3 Jan, viewed in the first year | Only the days falling in the current year are counted, both endpoints included | unit, API |
+| LMS0010-S07 | Waiting count and approver | positive | FR-LMS-005 | Two waiting requests; manager known in EIMS | Count 2 and the manager's name | API, E2E |
+| LMS0010-S08 | Manager changed in EIMS | edge | BR-LMS-020, D-147 | Waiting request; Admin has assigned a new manager | Next load shows the name of the new manager, no change needed in LMS | API |
+| LMS0010-S09 | Top-level employee | edge | BR-LMS-013 | Employee has no manager | Approver name returned is the one EIMS gives for the HR Admin (for an Admin, the name as EIMS returns it; OI-D10 closed) | API |
+| LMS0010-S10 | Rejected request details | positive | FR-LMS-009 | A rejected request | Decider name, decision date and remarks shown on the row | API, E2E |
+| LMS0010-S11 | Rejected and cancelled stay | positive | FR-LMS-012, BR-LMS-012 | Rejected and cancelled requests exist | They remain in the list on every load; no delete is offered | API, E2E |
+| LMS0010-S12 | Balance note shown | positive | FR-LMS-006, BR-LMS-009 | Any load | The note about balances and calendar days is visible | E2E |
+| LMS0010-S13 | No requests | edge | FR-LMS-001 | Employee has never requested leave | Empty list and zero summary; no EIMS call; text per the UX summary once completed (OI-D14 closed, folded into OI-D06) | API, E2E |
+| LMS0010-S14 | Invalid filter or paging value | negative | BR-LMS-001 | Request with status `DRAFT`, or `size` above the maximum | 400 with LMS-VAL-001 or LMS-VAL-002 | API |
+| LMS0010-S15 | Role not allowed | negative | BRD §4.2 | A Manager-role user calls the API | 403 with LMS-ACC-002 | API |
+| LMS0010-S16 | Another employee's data | negative | BR-LMS-013 | Caller tries any parameter to see another employee | No such parameter exists; only own requests are returned | API |
+| LMS0010-S17 | EIMS unavailable | failure | DEP-LMS-01 | Waiting requests or decided requests exist and EIMS does not answer | 503 with LMS-SYS-001 and the flow reference; the other part of the page still shows | API, E2E |
+| LMS0010-S18 | State changed by a decision during viewing | concurrency | FR-LMS-008 | Manager approves a request after the page loaded | The page shows the old status until reloaded; the next command with the old version is refused by LMS0020 (409, LMS-CON-001) and the page reloads | E2E |
+
+##### 3.2.1.6 Notes, issues & assumptions
+
+Design open items OI-D10 to OI-D15 raised by this function were reviewed and closed on 18-Dec-2026 with the decisions below. Each was closed by Rajesh Verma, for the Product owner, by adopting the answer the design already assumed. The design text above follows them. OI-D01 to OI-D09 stay open.
+
+1. OI-D10 (relates to OI-D08) – Closed. Approver and decider names are read from EIMS on every call and only ids are stored. The names are looked up with one call per distinct decider (no batch read assumed). A decider who is the HR Admin is shown by the name EIMS returns. When EIMS cannot be reached the call fails with LMS-SYS-001; rows are never shown without a name. The stored or derived choice for the other attributes stays with OI-D08.
+2. OI-D11 – Closed. The summary counts all approved days that fall in the current IST calendar year, including approved days later in the year.
+3. OI-D12 – Closed. The list is paged on the server (default 25, maximum 100) and "newest first" is the request date, with the creation time as tie-break.
+4. OI-D13 (relates to OI-D03) – Closed. No separate target for LMS0010: the response-time target decided under OI-D03 applies to My Leave including the EIMS lookups. OI-D03 itself stays open and no number is written.
+5. OI-D14 (relates to OI-D06) – Closed, folded into OI-D06. The design keeps the structure and general states of the anchor; mockup, screen states, accessibility notes and all wording (balance note, empty list, wrong-filter title) come with the completed UX summary and are tracked under OI-D06.
+6. OI-D15 – Closed. LMS0010 and LMS0030 are for the Employee role only, as BRD §4.2 states. Own leave of a Manager or HR Admin is not designed; if the owner wants it, it needs a BRD change first.
+7. Assumption: BRD open items OI-01 (cancel dialog) and OI-04 (response time) are carried forward as they stand; they affect LMS0020 and the NFR approach, not the data of this function (see OI-D09, OI-D03).
+8. Assumption: the leave-type and status codes in the API are the upper-case codes of the BRD (Part02 anchor §6.1); the labels are those of the UX summary.
+
+#### 3.2.5 LMS0050 – View waiting leave requests with team overlap (Module: LMS, Draft)
+
+##### 3.2.5.1 Purpose, trigger and conditions
+
+LMS0050 lets a Manager (for direct reports, never self) or the HR Admin (for the top-level employee who has no manager) view waiting leave requests along with which other active team members are away on overlapping dates, so they can plan cover before approving or rejecting.
+
+| Item | Detail |
+| --- | --- |
+| Delivery phase | POC |
+| Trigger | A Manager or HR Admin opens Team Leave Approvals (SCR-LMS-03), or reloads the page after approving (LMS0060) or rejecting (LMS0070) requests (UJ-LMS-05, UJ-LMS-07) |
+| Pre-conditions | The user is signed in with the Manager or HR Admin role; EIMS is reachable to resolve direct reports (or the top-level employee) and active/inactive status |
+| Post-conditions | None. The function only reads: no status changes, no event, no audit entry |
+
+##### 3.2.5.2 Actor & data scope
+
+Per role × screen access matrix (module BRD §4.2, SCR-LMS-03):
+
+| Role | Access (Read / Read-write / Approve / None) | Data scope (row-level) |
+| --- | --- | --- |
+| Employee (PER-01) | None | Not applicable |
+| Manager (PER-02) | Approve on SCR-LMS-03 (this function only reads) | Direct reports only (never self); includes waiting requests of deactivated direct reports (BR-LMS-013, BR-LMS-015) |
+| HR Admin (PER-03) | Approve on SCR-LMS-03 (this function only reads) | Top-level employee with no manager only (BR-LMS-013) |
+
+##### 3.2.5.3 Requirement traceability
+
+| Source | References |
+| --- | --- |
+| BRD functional requirements | FR-LMS-021, FR-LMS-022, FR-LMS-027, FR-LMS-028, FR-LMS-029 |
+| BRD business / validation rules | BR-LMS-013, BR-LMS-014, BR-LMS-015, BR-LMS-019, BR-LMS-020, BR-LMS-022 |
+| BRD NFRs | NFR-LMS-01, NFR-LMS-02, NFR-LMS-03 |
+| BRD dependencies | DEP-LMS-01 (EIMS) |
+| UX | UJ-LMS-05, UJ-LMS-07, SCR-LMS-03 |
+| Requirement pack | NT-0027, NT-0028, NT-0031, NT-0032, NT-0037, NT-0043, NT-0046, NT-0050, NT-0051, NT-0052, T-0001 |
+| Decisions | D-147 (no copy of employee data), ADR-001, ADR-004; Part02 anchor §5.8 (XF-08), §6.1, §6.3, §6.4 |
+| Related functions – depends on | EIMS employee details and direct reports (INT-03, INT-04; EIMS0170 and EIMS0180 in Part02 anchor §5.8) |
+| Related functions – used by | LMS0060 (Approve leave requests) and LMS0070 (Reject a leave request) act on the rows returned by this function and reload it afterwards |
+
+##### 3.2.5.4 Navigation & prototype reference
+
+**Navigation:** Menu item for Team Leave Approvals (SCR-LMS-03), registered by the LMS package under `/lms` (Part02 anchor §6.5).
+
+**Prototype:** not yet produced (UX Journey Index, open item OI-D06). UX summary: `sia/runs/RUN-001/docs/01-ux/PMS-UXS-LMS-r0.3.md`, SCR-LMS-03.
+
+##### 3.2.5.5 Solution approach
+
+###### 3.2.5.5.1 Design description
+
+The View waiting leave requests with team overlap function lets the approver work with the following section on SCR-LMS-03:
+
+1. Pending approvals list with team overlap
+
+**Pending approvals list with team overlap**
+
+1. Lists `WAITING` leave requests for the approver's scope (direct reports of the Manager, excluding self; or the top-level employee for HR Admin), showing employee name, leave type, dates, number of days, submission date, and the list of other active team members away on overlapping dates (FR-LMS-021, FR-LMS-022, BR-LMS-013).
+2. Data is fetched via API: [API-LMS-06 : GET /api/lms/v1/leave-approvals (Purpose : One page of waiting leave requests in the caller's approval scope, including overlapping active team members away)]
+3. DB entity: [LEAVE_REQUEST]; employee names, active/inactive status, and direct reports are read from EIMS (INT-03, INT-04), never copied into LMS.
+4. Inactive team members are excluded from the overlapping team members away list (BR-LMS-014), but a deactivated employee's own `WAITING` request stays in the list so the approver can still decide it (FR-LMS-028, BR-LMS-015). When no waiting requests exist, the UI displays the message stating all requests have been decided (FR-LMS-027, BR-LMS-019).
+
+###### 3.2.5.5.2 Design notes
+
+1. **Approver scope resolved fresh from EIMS (D-147, BR-LMS-020).** On every call, LMS calls EIMS (INT-04) to get the caller's current direct reportees (for Manager) or the top-level employee (for HR Admin). When an employee's manager is changed in EIMS, their `WAITING` requests immediately move to the new manager's list and disappear from the former manager's list (FR-LMS-029).
+2. **Overlapping active team members.** For each `WAITING` request returned, LMS queries `LEAVE_REQUEST` for `APPROVED` (and `WAITING`) leave of other employees in the same team overlapping `[startDate, endDate]`, and filters out employees marked inactive in EIMS (BR-LMS-014).
+3. **No fallback when EIMS cannot be reached.** The call fails with `503 LMS-SYS-001` and the flow reference rather than showing an outdated reporting line (Part02 anchor §5.8).
+4. **Paging and version.** Server-side paging applies (`page` from 1, `size` default 25, max 100; Part02 anchor §6.1). Every row returns `version` for LMS0060 and LMS0070 to send back.
+
+###### 3.2.5.5.3 Sequence & orchestration
+
+```mermaid
+sequenceDiagram
+  actor U as Manager / HR Admin
+  participant F as LMS frontend
+  participant G as API gateway
+  participant L as LMS service
+  participant D as LMS database
+  participant E as EIMS
+  U->>F: Open Team Leave Approvals
+  F->>G: GET /api/lms/v1/leave-approvals (page, size)
+  G->>L: Request with user token relayed
+  L->>E: Get direct reports / top-level employee & active status (INT-03, INT-04)
+  alt EIMS unavailable
+    L-->>F: 503 LMS-SYS-001 with flow reference
+    F-->>U: Error panel with Retry
+  else Scope resolved
+    L->>D: Query WAITING requests in scope (paged) & overlapping team leave
+    L-->>F: 200 OK (items with overlappingTeam, version)
+    F-->>U: Render list (or "All requests have been decided" if empty)
+  end
+
+```
+
+Cross-service steps only:
+
+| Step | Type (sync call / event / job / workflow) | Producer → consumer | Event / API | Consistency (local tx / outbox / saga / compensation) |
+| --- | --- | --- | --- | --- |
+| 1 | Sync call, user token relayed | LMS → EIMS | Direct reports / top-level employee (INT-04) and employee details/active status (INT-03) | Read only |
+
+###### 3.2.5.5.4 Frontend
+
+1. Uses shared design system table, checkboxes for bulk selection, status badge with text (never colour alone, BR-LMS-022, NFR-LMS-03), empty state, loading indicator, and error panel with Retry and `Reference: <flow reference>` (Part02 anchor §6.5).
+2. When `totalItems == 0`, shows the message stating all requests have been decided (FR-LMS-027, BR-LMS-019).
+3. Designed for 1366 px wide screens in current Chrome and Edge (T-0001).
+
+###### 3.2.5.5.5 Backend
+
+| API id | API name | Method & endpoint | Purpose | Request (key fields) | Response (key fields) | Roles |
+| --- | --- | --- | --- | --- | --- | --- |
+| API-LMS-06 | List waiting leave approvals | GET /api/lms/v1/leave-approvals | One page of waiting leave requests in caller's scope with overlapping active team members | `page`, `size` (optional) | `items[]`: `id`, `employeeName`, `type`, `startDate`, `endDate`, `days`, `submittedAt`, `status` (`WAITING`), `overlappingTeam[]`, `version`; `page`, `size`, `totalItems` | Manager, HR Admin |
+
+Server-side steps and rules:
+
+1. Verifies Manager or HR Admin role, resolves current scope from EIMS (INT-04, excluding self per BR-LMS-013), queries `WAITING` rows in `LEAVE_REQUEST` with paging, computes `overlappingTeam` excluding inactive employees (INT-03, BR-LMS-014).
+2. Activity log steps: `validated`, `scope-resolved`, `queried`, `overlaps-computed`, `returned`.
+
+###### 3.2.5.5.6 Database
+
+| Entity | Operation (C / R / U / soft-D) | Purpose in this function |
+| --- | --- | --- |
+| LEAVE_REQUEST | R | Fetch `WAITING` requests for the resolved employee IDs (paged) and overlapping team leave dates |
+| AUDIT_ENTRY | – | Not touched (read only) |
+
+###### 3.2.5.5.7 Validation & error handling
+
+| Rule ref (BRD VR / BR) | Layer (UI / API / DB) | Error code | HTTP status | Message |
+| --- | --- | --- | --- | --- |
+| Part02 anchor §6.1 (`page` / `size` bounds) | API | LMS-VAL-002 | 400 | Invalid paging parameters |
+| BRD §4.2 (role × screen matrix) | API | LMS-ACC-002 | 403 | "You don't have access to this page." |
+| DEP-LMS-01 (EIMS unavailable) | API | LMS-SYS-001 | 503 | Generic message plus "Reference: " |
+| – | API | LMS-SYS-002 | 500 | Generic message plus "Reference: " |
+
+###### 3.2.5.5.8 Security & data privacy
+
+| Item | Detail |
+| --- | --- |
+| Authorization check per API | API-LMS-06: Manager or HR Admin role; Manager sees direct reports only (never self); HR Admin sees top-level employee only |
+| Sensitive fields | None |
+| Masking (UI / API response) | None needed |
+| Encryption (in transit / at rest / field-level) | In transit as Part01 §9.8; at rest as Part01 §16.1 |
+| Logging rule | Log caller role, scope count, page size and duration; do not log employee names |
+
+###### 3.2.5.5.9 Notifications, audit & activity log
+
+| Trigger | Notification (NOT id) | Activity log entry | Audit fields captured |
+| --- | --- | --- | --- |
+| Open or reload Team Leave Approvals (API-LMS-06) | None | One record per call with completed steps and duration | None (read only) |
+
+###### 3.2.5.5.10 Scenarios
+
+| Scenario id | Scenario | Type (positive / negative / edge / concurrency / failure) | Requirement ref | Pre-condition | Expected result | Test level (unit / API / E2E) |
+| --- | --- | --- | --- | --- | --- | --- |
+| LMS0050-S01 | Manager views waiting requests with overlap | positive | FR-LMS-021, FR-LMS-022 | Direct reports have `WAITING` requests and overlapping active team absences | Returns waiting requests with active overlapping team members listed | API, E2E |
+| LMS0050-S02 | Inactive team member excluded from overlap list | edge | BR-LMS-014 | An inactive team member has overlapping approved leave | Inactive member is omitted from `overlappingTeam` | API |
+| LMS0050-S03 | Deactivated employee's waiting request stays | edge | FR-LMS-028, BR-LMS-015 | A deactivated direct report has a `WAITING` request | Request still appears in manager's list for decision | API, E2E |
+| LMS0050-S04 | Manager changed in EIMS | edge | FR-LMS-029, BR-LMS-020 | Employee moved to a new manager | Former manager no longer sees the request; new manager sees it | API |
+| LMS0050-S05 | No waiting requests | edge | FR-LMS-027, BR-LMS-019 | Zero `WAITING` requests in scope | Message stating all requests have been decided is shown | API, E2E |
+| LMS0050-S06 | Employee calls approvals API | negative | BRD §4.2 | Caller has Employee role | `403 LMS-ACC-002` | API |
+| LMS0050-S07 | EIMS unavailable | failure | DEP-LMS-01 | EIMS does not respond | `503 LMS-SYS-001` with flow reference | API, E2E |
+
+##### 3.2.5.6 Notes, issues & assumptions
+
+1. Open item OI-D06 (UX summary description, screen states and wording) remains open.
+2. Open item OI-D08 (whether overlappingTeam is derived on read) is addressed here as derived on read; confirmation stays under OI-D08.
+<!-- /sia-chunk F-B -->

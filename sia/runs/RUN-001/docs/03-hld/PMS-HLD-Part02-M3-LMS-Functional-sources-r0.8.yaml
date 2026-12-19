@@ -1,0 +1,322 @@
+saved: 2026-12-19
+run: RUN-001
+document: PMS-HLD-Part02-M3-LMS-Functional
+revision: "0.8"
+clarifications: []
+chunks:
+  F-A:
+    rev: "0.1"
+    sources:
+      - id: LMS0010
+        kind: function
+        section: §3.1.5
+        brd: [FR-LMS-001, FR-LMS-002, FR-LMS-003, FR-LMS-004, FR-LMS-005, FR-LMS-006, FR-LMS-009, FR-LMS-012, BR-LMS-008, BR-LMS-009, BR-LMS-010, BR-LMS-012, BR-LMS-022, WDG-LMS-01, WDG-LMS-02, NFR-LMS-01, NFR-LMS-02, NFR-LMS-03]
+        ux: [UJ-LMS-01, SCR-LMS-01]
+        pack: [T-0001]
+      - id: LMS0020
+        kind: function
+        section: §3.1.5
+        brd: [FR-LMS-007, FR-LMS-008, FR-LMS-010, FR-LMS-011, FR-LMS-012, BR-LMS-011, BR-LMS-012, NOT-LMS-03, NFR-LMS-01, NFR-LMS-02, NFR-LMS-03]
+        ux: [UJ-LMS-03, SCR-LMS-01]
+        pack: [T-0001]
+      - id: LMS0030
+        kind: function
+        section: §3.1.5
+        brd: [FR-LMS-013, FR-LMS-014, FR-LMS-015, FR-LMS-016, FR-LMS-017, FR-LMS-018, FR-LMS-020, BR-LMS-001, BR-LMS-002, BR-LMS-003, BR-LMS-004, BR-LMS-005, BR-LMS-006, BR-LMS-022, NOT-LMS-01, NFR-LMS-01, NFR-LMS-02, NFR-LMS-03]
+        ux: [UJ-LMS-02, SCR-LMS-02]
+        pack: [T-0001]
+      - id: LMS0040
+        kind: function
+        section: §3.1.5
+        brd: [FR-LMS-013, FR-LMS-014, FR-LMS-015, FR-LMS-016, FR-LMS-019, FR-LMS-020, BR-LMS-001, BR-LMS-002, BR-LMS-003, BR-LMS-004, BR-LMS-006, BR-LMS-007, BR-LMS-022, NOT-LMS-02, NFR-LMS-01, NFR-LMS-02, NFR-LMS-03]
+        ux: [UJ-LMS-04, SCR-LMS-01, SCR-LMS-02]
+        pack: [T-0001]
+      - id: LMS0050
+        kind: function
+        section: §3.1.5
+        brd: [FR-LMS-021, FR-LMS-022, FR-LMS-027, FR-LMS-028, FR-LMS-029, BR-LMS-013, BR-LMS-014, BR-LMS-015, BR-LMS-019, BR-LMS-022, NFR-LMS-01, NFR-LMS-02, NFR-LMS-03]
+        ux: [UJ-LMS-05, UJ-LMS-07, SCR-LMS-03]
+        pack: [T-0001]
+      - id: LMS0060
+        kind: function
+        section: §3.1.5
+        brd: [FR-LMS-023, FR-LMS-025, FR-LMS-026, BR-LMS-013, BR-LMS-015, BR-LMS-016, BR-LMS-017, BR-LMS-022, NOT-LMS-04, NFR-LMS-01, NFR-LMS-02, NFR-LMS-03]
+        ux: [UJ-LMS-05, UJ-LMS-07, SCR-LMS-03]
+        pack: [T-0001]
+      - id: LMS0070
+        kind: function
+        section: §3.1.5
+        brd: [FR-LMS-024, FR-LMS-025, BR-LMS-013, BR-LMS-015, BR-LMS-016, BR-LMS-018, BR-LMS-022, NOT-LMS-05, NFR-LMS-01, NFR-LMS-02, NFR-LMS-03]
+        ux: [UJ-LMS-05, UJ-LMS-07, SCR-LMS-03]
+        pack: [T-0001]
+      - id: LMS0080
+        kind: function
+        section: §3.1.5
+        brd: [FR-LMS-030, FR-LMS-031, BR-LMS-013, BR-LMS-021, BR-LMS-022, RPT-LMS-01, NFR-LMS-01, NFR-LMS-02, NFR-LMS-03]
+        ux: [UJ-LMS-06, SCR-LMS-04]
+        pack: [T-0001]
+      - id: LMS0090
+        kind: function
+        section: §3.1.5
+        brd: [FR-LMS-032, FR-LMS-033, FR-LMS-034, BR-LMS-022, WDG-LMS-02, WDG-LMS-03, WDG-LMS-04, WDG-LMS-05, NFR-LMS-01, NFR-LMS-02, NFR-LMS-03]
+        ux: [UJ-LMS-08, SCR-LMS-05]
+        pack: [T-0001]
+      - id: LMS0100
+        kind: function
+        section: §3.1.5
+        brd: [FR-LMS-016, FR-LMS-020, BR-LMS-004, BR-LMS-006, JOB-LMS-01, DEP-LMS-02]
+        ux: [UJ-LMS-02, UJ-LMS-04]
+        pack: []
+      - id: LMS0110
+        kind: function
+        section: §3.1.5
+        brd: [FR-LMS-028, FR-LMS-029, BR-LMS-015, BR-LMS-020, JOB-LMS-02, DEP-LMS-01]
+        ux: [UJ-LMS-05]
+        pack: []
+      - id: LEAVE_REQUEST
+        kind: entity
+        section: §3.1.3
+        brd: [BR-LMS-002, BR-LMS-007, BR-LMS-012, BR-LMS-018]
+        ux: [SCR-LMS-01, SCR-LMS-02, SCR-LMS-03, SCR-LMS-04, SCR-LMS-05]
+        pack: []
+      - id: lms.leave-request.submitted
+        kind: event
+        section: §3.1.4
+        brd: [FR-LMS-017, NOT-LMS-01]
+        ux: [SCR-LMS-02]
+        pack: []
+      - id: lms.leave-request.resubmitted
+        kind: event
+        section: §3.1.4
+        brd: [FR-LMS-019, NOT-LMS-02]
+        ux: [SCR-LMS-02]
+        pack: []
+      - id: lms.leave-request.cancelled
+        kind: event
+        section: §3.1.4
+        brd: [FR-LMS-007, NOT-LMS-03]
+        ux: [SCR-LMS-01]
+        pack: []
+      - id: lms.leave-request.approved
+        kind: event
+        section: §3.1.4
+        brd: [FR-LMS-023, NOT-LMS-04]
+        ux: [SCR-LMS-03]
+        pack: []
+      - id: lms.leave-request.rejected
+        kind: event
+        section: §3.1.4
+        brd: [FR-LMS-024, NOT-LMS-05]
+        ux: [SCR-LMS-03]
+        pack: []
+    open_items:
+      - id: OI-D01
+        question: "The BRD draft defines five in-app leave notices (NOT-LMS-01 to 05, in-app only), but the Part02 anchor says there are no business notifications in the POC and designs no notification capability. Which component stores and shows these notices?"
+        owner: Enterprise architect
+      - id: OI-D02
+        question: "The Part02 anchor already holds LMS function ids, API ids and error-code ranges. The ids in this draft follow the BRD draft and do not map one to one. How are they reconciled at consolidation?"
+        owner: Enterprise architect
+      - id: OI-D03
+        question: "BRD open item OI-04: NFR-LMS-01 has no response-time target. Is the system-wide target of the BRD anchor NFR-01 enough for the leave pages, or does LMS need its own?"
+        owner: Product owner
+      - id: OI-D04
+        question: "The BRD draft names about 25 concurrent users in NFR-LMS-01 but 50 concurrent users (VOL-02) and 1000 transactions per day (VOL-05) in its volume table; the BRD anchor volumetrics are about 25 peak concurrent users and about 1,200 leave requests per year. Which figures size the LMS design?"
+        owner: Product owner
+      - id: OI-D05
+        question: The UX summary shows Rejected to Editing for Edit and resubmit; the BRD lifecycle has no Editing status. Confirm that no status is stored and the request stays Rejected until the resubmit succeeds.
+        owner: Business analyst
+      - id: OI-D06
+        question: "The LMS mockups are not yet produced (UX index), so the prototype reference of each function stays empty until they exist."
+        owner: Product owner
+      - id: OI-D07
+        question: "The BRD draft has only the LMS to AMS attendance check (JOB-LMS-01). The Part02 anchor also has AMS asking LMS for leave on an attendance date and a flow for waiting items on a manager change. Does LMS provide the leave-date lookup, and how does JOB-LMS-02 fit the anchor flow?"
+        owner: Enterprise architect
+      - id: OI-D08
+        question: "Which BRD attributes of the leave request are stored and which are derived when read (employee name, approver name, date range, overlapping team)? Part03 anchor conventions store the approver only with the decision."
+        owner: DBA
+      - id: OI-D09
+        question: "BRD open items OI-01 (cancel dialog), OI-02 (reject remarks dialog) and OI-03 (HR Admin access to decision history) are still open and affect LMS0020, LMS0070 and LMS0080. The design carries them forward without deciding."
+        owner: Product owner
+    questions: []
+    anchor_changes:
+      - document: Part02 anchor
+        change: "§6.4 and §7.4 say there are no business notifications in the POC. If the BRD draft's in-app leave notices are confirmed, add the notification convention and inventory."
+        reason: BRD draft §10 NOT-LMS-01 to 05 and CON-LMS-02
+      - document: Part02 anchor
+        change: §6.2 defines events for attendance only. Add the lms.leave-request.* events if they are kept.
+        reason: §3.1.4 emits five leave-request events
+      - document: Part02 anchor
+        change: "§4 function index, §7.1 API inventory and §6.3 error ranges hold LMS rows from the earlier design; replace or map them to LMS0010 to LMS0110."
+        reason: Function ids of this draft follow the BRD draft
+      - document: Part02 anchor
+        change: "§5.8 manager-change flow and §5.6 date check: align with JOB-LMS-02 and JOB-LMS-01 as the BRD draft states them."
+        reason: BRD draft §11 hand-overs
+  F-B:
+    rev: "0.8"
+    sources:
+      - id: LMS0010
+        kind: function
+        section: §3.2.1
+        brd: [FR-LMS-001, FR-LMS-002, FR-LMS-003, FR-LMS-004, FR-LMS-005, FR-LMS-006, FR-LMS-009, FR-LMS-012, BR-LMS-008, BR-LMS-009, BR-LMS-010, BR-LMS-012, BR-LMS-022, WDG-LMS-01, WDG-LMS-02, NFR-LMS-01, NFR-LMS-02, NFR-LMS-03]
+        ux: [UJ-LMS-01, SCR-LMS-01]
+        pack: [T-0001]
+      - id: API-LMS-01
+        kind: api
+        section: §3.2.1.5.5
+        brd: [FR-LMS-001, FR-LMS-002, FR-LMS-003, FR-LMS-009, FR-LMS-012, BR-LMS-008, BR-LMS-012]
+        ux: [UJ-LMS-01, SCR-LMS-01]
+        pack: []
+      - id: API-LMS-02
+        kind: api
+        section: §3.2.1.5.5
+        brd: [FR-LMS-004, FR-LMS-005, BR-LMS-010, WDG-LMS-01, WDG-LMS-02]
+        ux: [UJ-LMS-01, SCR-LMS-01]
+        pack: []
+      - id: LMS0050
+        kind: function
+        section: §3.2.5
+        brd: [FR-LMS-021, FR-LMS-022, FR-LMS-027, FR-LMS-028, FR-LMS-029, BR-LMS-013, BR-LMS-014, BR-LMS-015, BR-LMS-019, BR-LMS-020, BR-LMS-022]
+        ux: [UJ-LMS-05, UJ-LMS-07, SCR-LMS-03]
+        pack: [NT-0027, NT-0028, NT-0031, NT-0032, NT-0037, NT-0043, NT-0046, NT-0050, NT-0051, NT-0052]
+      - id: API-LMS-06
+        kind: api
+        section: §3.2.5.5.5
+        brd: [FR-LMS-021, FR-LMS-022, FR-LMS-027, FR-LMS-028, FR-LMS-029]
+        ux: [SCR-LMS-03]
+        pack: [NT-0027, NT-0028, NT-0031, NT-0032, NT-0037, NT-0043, NT-0046]
+      - id: LMS0020
+        kind: function
+        section: §3.2.2
+        brd: [FR-LMS-007, FR-LMS-008, FR-LMS-010, FR-LMS-011, FR-LMS-012, BR-LMS-011, BR-LMS-012, NOT-LMS-03]
+        ux: [UJ-LMS-03, SCR-LMS-01]
+        pack: [NT-0020, NT-0021, NT-0024, NT-0025, NT-0026, NT-0038]
+      - id: API-LMS-03
+        kind: api
+        section: §3.2.2.5.5
+        brd: [FR-LMS-007, FR-LMS-008, FR-LMS-010, FR-LMS-011]
+        ux: [SCR-LMS-01]
+        pack: [NT-0020, NT-0021, NT-0024, NT-0025]
+      - id: lms.leave-request.cancelled
+        kind: event
+        section: §3.2.2.5.3
+        brd: [NOT-LMS-03]
+        ux: []
+        pack: [NT-0038]
+      - id: LMS0030
+        kind: function
+        section: §3.2.3
+        brd: [FR-LMS-013, FR-LMS-014, FR-LMS-015, FR-LMS-016, FR-LMS-017, FR-LMS-018, FR-LMS-020, BR-LMS-001, BR-LMS-002, BR-LMS-003, BR-LMS-004, BR-LMS-005, BR-LMS-006, NOT-LMS-01]
+        ux: [UJ-LMS-02, SCR-LMS-02]
+        pack: [NT-0003, NT-0004, NT-0005, NT-0006, NT-0007, NT-0008, NT-0009, NT-0010, NT-0011, NT-0012, NT-0013, NT-0038, NT-0048]
+      - id: API-LMS-04
+        kind: api
+        section: §3.2.3.5.5
+        brd: [FR-LMS-013, FR-LMS-014, FR-LMS-015, FR-LMS-016, FR-LMS-017, FR-LMS-018, FR-LMS-020]
+        ux: [SCR-LMS-02]
+        pack: [NT-0003, NT-0004, NT-0005, NT-0006, NT-0007, NT-0008, NT-0009, NT-0010, NT-0011, NT-0012, NT-0013, NT-0048]
+      - id: lms.leave-request.submitted
+        kind: event
+        section: §3.2.3.5.3
+        brd: [NOT-LMS-01]
+        ux: []
+        pack: [NT-0038]
+      - id: LMS0040
+        kind: function
+        section: §3.2.4
+        brd: [FR-LMS-013, FR-LMS-014, FR-LMS-015, FR-LMS-016, FR-LMS-019, FR-LMS-020, BR-LMS-001, BR-LMS-002, BR-LMS-003, BR-LMS-004, BR-LMS-006, BR-LMS-007, NOT-LMS-02]
+        ux: [UJ-LMS-04, SCR-LMS-01, SCR-LMS-02]
+        pack: [NT-0003, NT-0004, NT-0005, NT-0006, NT-0007, NT-0008, NT-0009, NT-0010, NT-0012, NT-0022, NT-0023, NT-0038, NT-0048]
+      - id: API-LMS-05
+        kind: api
+        section: §3.2.4.5.5
+        brd: [FR-LMS-013, FR-LMS-014, FR-LMS-015, FR-LMS-016, FR-LMS-019, FR-LMS-020]
+        ux: [SCR-LMS-02]
+        pack: [NT-0003, NT-0004, NT-0005, NT-0006, NT-0007, NT-0008, NT-0009, NT-0010, NT-0012, NT-0023, NT-0048]
+      - id: lms.leave-request.resubmitted
+        kind: event
+        section: §3.2.4.5.3
+        brd: [NOT-LMS-02]
+        ux: []
+        pack: [NT-0038]
+      - id: LMS0060
+        kind: function
+        section: §3.2.6
+        brd: [FR-LMS-023, FR-LMS-025, FR-LMS-026, FR-LMS-028, FR-LMS-029, BR-LMS-013, BR-LMS-015, BR-LMS-016, BR-LMS-017, BR-LMS-020, BR-LMS-022, NOT-LMS-04]
+        ux: [UJ-LMS-05, UJ-LMS-07, SCR-LMS-03]
+        pack: [NT-0029, NT-0031, NT-0032, NT-0035, NT-0036, NT-0039, NT-0043, NT-0044, NT-0046, NT-0050, NT-0051, NT-0052]
+      - id: API-LMS-07
+        kind: api
+        section: §3.2.6.5.5
+        brd: [FR-LMS-023, FR-LMS-025, FR-LMS-026]
+        ux: [SCR-LMS-03]
+        pack: [NT-0029, NT-0031, NT-0032, NT-0035, NT-0036]
+      - id: lms.leave-request.approved
+        kind: event
+        section: §3.2.6.5.3
+        brd: [NOT-LMS-04]
+        ux: []
+        pack: [NT-0039]
+      - id: LMS0070
+        kind: function
+        section: §3.2.7
+        brd: [FR-LMS-024, FR-LMS-025, FR-LMS-028, FR-LMS-029, BR-LMS-013, BR-LMS-015, BR-LMS-016, BR-LMS-018, BR-LMS-020, BR-LMS-022, NOT-LMS-05]
+        ux: [UJ-LMS-05, UJ-LMS-07, SCR-LMS-03]
+        pack: [NT-0030, NT-0031, NT-0032, NT-0035, NT-0039, NT-0043, NT-0046, NT-0050, NT-0051, NT-0052]
+      - id: API-LMS-08
+        kind: api
+        section: §3.2.7.5.5
+        brd: [FR-LMS-024, FR-LMS-025]
+        ux: [SCR-LMS-03]
+        pack: [NT-0030, NT-0031, NT-0032, NT-0035]
+      - id: lms.leave-request.rejected
+        kind: event
+        section: §3.2.7.5.3
+        brd: [NOT-LMS-05]
+        ux: []
+        pack: [NT-0039]
+    open_items:
+      - id: OI-D05
+        question: Confirm that no Editing status is stored in the database and the request stays REJECTED until resubmission succeeds.
+        owner: Business analyst
+      - id: OI-D01
+        question: Which component stores and displays the in-app leave notifications (including NOT-LMS-05) triggered by lms.leave-request.rejected?
+        owner: Enterprise architect
+      - id: OI-D09
+        question: "When a manager clicks Reject on a single request on SCR-LMS-03, should the remarks box appear inside a pop-up dialog or inline on the row (BRD OI-02)?"
+        owner: Product owner
+    closed_items:
+      - id: OI-D10
+        decision: "Names of approver and decider are read from EIMS on every call, ids only stored; one lookup per distinct decider; an HR Admin decider is shown by the name EIMS returns; the call fails with LMS-SYS-001 when EIMS is unavailable, never rows without a name. Stored or derived attributes stay with OI-D08."
+      - id: OI-D11
+        decision: "The summary counts all approved days that fall in the current IST calendar year, including days later in the year."
+      - id: OI-D12
+        decision: "Server-side paging (default 25, maximum 100); newest first is the request date, creation time as tie-break."
+      - id: OI-D13
+        decision: No separate target; the target decided under OI-D03 applies to My Leave including the EIMS lookups. OI-D03 stays open.
+      - id: OI-D14
+        decision: "Folded into OI-D06; mockup, screen states and all wording come with the completed UX summary."
+      - id: OI-D15
+        decision: LMS0010 and LMS0030 for the Employee role only (BRD section 4.2); own leave of Manager or HR Admin is not designed and needs a BRD change first.
+    questions: []
+    anchor_changes:
+      - document: Part02 anchor
+        change: "§6.5 status badge list names Draft, Submitted, Approved, Rejected, Cancelled, Leave; add Waiting for the LMS status."
+        reason: LMS0010 shows the BRD status Waiting as a text badge
+      - document: Part02 anchor
+        change: §6.1 resource naming covers collections and actions; add the form for a read-only summary resource such as /leave-summary.
+        reason: API-LMS-02 reads a summary that is not a collection
+      - document: Part02 anchor
+        change: Register lms.leave-request.cancelled event and confirm notification consumer in §6.2 / §7.4
+        reason: LMS0020 emits lms.leave-request.cancelled for NOT-LMS-03 (in-app notification to manager)
+      - document: Part02 anchor
+        change: Register lms.leave-request.submitted event and confirm notification consumer in §6.2 / §7.4
+        reason: LMS0030 emits lms.leave-request.submitted for NOT-LMS-01 (in-app notification to manager/approver)
+      - document: Part02 anchor
+        change: Register lms.leave-request.resubmitted event and confirm notification consumer in §6.2 / §7.4
+        reason: LMS0040 emits lms.leave-request.resubmitted for NOT-LMS-02 (in-app notification to manager/approver)
+      - document: Part02 anchor
+        change: Register lms.leave-request.approved event and confirm notification consumer in §6.2 / §7.4
+        reason: LMS0060 emits lms.leave-request.approved for NOT-LMS-04 (in-app notification to employee)
+      - document: Part02 anchor
+        change: Register lms.leave-request.rejected event and confirm notification consumer in §6.2 / §7.4
+        reason: LMS0070 emits lms.leave-request.rejected for NOT-LMS-05 (in-app notification to employee with remarks)
