@@ -289,4 +289,41 @@ documents:
           - { role: Product owner, decision: Validated, by: Rajesh Verma, date: 2026-12-18, rev: 7 }
         reviewed_by: Rajesh Verma
         on_behalf_of: "Business analyst, Product owner"
+  - code: PMS-HLD-Part02-M3-LMS-Functional
+    type: HLD
+    path: sia/runs/RUN-001/docs/03-hld/PMS-HLD-Part02-M3-LMS-Functional-r0.2.md
+    master_path: null
+    chunks:
+      - id: F-A
+        sections: §1–§2 and §3.1
+        reviewers: [Enterprise architect, Architect]
+        status: Draft
+        rev: 1
+        uses: [T-0001]
+        links:
+          LMS0010: [T-0001]
+          LMS0020: [T-0001]
+          LMS0030: [T-0001]
+          LMS0040: [T-0001]
+          LMS0050: [T-0001]
+          LMS0060: [T-0001]
+          LMS0070: [T-0001]
+          LMS0080: [T-0001]
+          LMS0090: [T-0001]
+          LMS0100: []
+          LMS0110: []
+          LEAVE_REQUEST: []
+          lms.leave-request.submitted: []
+          lms.leave-request.resubmitted: []
+          lms.leave-request.cancelled: []
+          lms.leave-request.approved: []
+          lms.leave-request.rejected: []
+      - id: F-B
+        sections: §3.2 (one function per run)
+        reviewers: [Architect, Dev lead]
+        status: Draft
+        rev: 2
+        uses: [T-0001]
+        links: { LMS0010: [T-0001], API-LMS-01: [], API-LMS-02: [] }
+      - { id: F-C, sections: §4–§5, reviewers: [Architect, Dev lead], status: Not started, rev: null }
 coverage: { total: 47, covered: 47, orphans: 0 }

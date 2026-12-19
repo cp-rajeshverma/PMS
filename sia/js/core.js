@@ -170,11 +170,14 @@ function extractPrompt(md) {
 /* Returns the text inside the answer's ```<name> fence (to the last closing fence), or null. */
 function extractFence(answer, name) {
   const lines = String(answer).replace(/\r/g, '').split('\n');
-  const s = lines.findIndex(l => l.trim().toLowerCase() === '```' + name.toLowerCase());
+  const open = l => l.trim().toLowerCase() === '```' + name.toLowerCase();
+  let s = -1; lines.forEach((l, i) => { if (open(l)) s = i; });   /* the last opening fence: an answer that repeats the block (a draft, then the final one) is read from the final one */
   if (s < 0) return null;
   let e = -1;
   for (let i = lines.length - 1; i > s; i--) if (lines[i].trim() === '```') { e = i; break; }
-  return lines.slice(s + 1, e < 0 ? lines.length : e).join('\n');
+  const body = lines.slice(s + 1, e < 0 ? lines.length : e);
+  while (body.length && (body[body.length - 1].trim() === '' || body[body.length - 1].trim() === '```')) body.pop();   /* stray closing fences after the block */
+  return body.join('\n');
 }
 function parseAnswer(answer, name) {
   const body = extractFence(answer, name);

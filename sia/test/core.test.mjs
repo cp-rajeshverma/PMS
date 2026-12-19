@@ -527,4 +527,10 @@ t('every revision adds one row to the §1.1 table; carry text lists open and clo
   assert.ok(/OPEN ITEMS[\s\S]*OI-D01/.test(t2) && !/- OI-D10: q2/.test(t2) && /CLOSED ITEMS[\s\S]*OI-D10: done/.test(t2));
 });
 
+t('a repeated opening fence is read from the last one', () => {
+  const ans = 'Here it is.\n```sia-chunk\n```sia-chunk\npart: Part02\nchunk: F-B\n```\n```\n';
+  assert.equal(C.parseAnswer(ans, 'sia-chunk').data.chunk, 'F-B');
+  assert.equal(C.extractFence('```sia-chunk\na: 1\n```', 'sia-chunk'), 'a: 1');
+});
+
 console.log(`\n${n} tests passed`);
