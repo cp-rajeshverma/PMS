@@ -135,7 +135,7 @@ function parseYaml(text) {
     for (skip(); pos < L.length && L[pos].ind === ind && !isItem(L[pos].t); skip()) {
       const t = stripComment(L[pos].t);
       const m = /^("(?:[^"\\]|\\.)*"|[^:]+?):(?:\s+(.*)|\s*)$/.exec(t);
-      if (!m) throw new Error('YAML: cannot read line "' + t + '"');
+      if (!m) throw new Error('YAML: cannot read line ' + (pos + 1) + ' of the block: "' + t.slice(0, 80) + '"' + (pos > 0 ? ' (the line before it: "' + L[pos - 1].t.slice(0, 80) + '")' : ''));
       const k = m[1][0] === '"' ? JSON.parse(m[1]) : m[1].trim(), v = m[2];
       pos++;
       if (v === undefined || v === '') {
