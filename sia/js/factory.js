@@ -115,7 +115,7 @@ function readHldAnswer(id, r) {
   const def = CHS().find(d => d.id === id), fnr = id === 'F-B' ? fnState() : null, n = fnr && fnr.pick ? fnr.pick.n : 0, prevSide = F.side[id] || {};
   /* Earlier functions of F-B count as other definitions; the function being redone does not. */
   const own = id === 'F-B' ? (prevSide.sources || []).filter(x => !(n && (String(x.section) === '§3.2.' + n || String(x.section).startsWith('§3.2.' + n + '.')))) : [];
-  const others = [...Object.entries(sideChunks(id)).flatMap(([, c]) => c.sources || []), ...own].map(x => ({ id: x.id, kind: x.kind }));
+  const others = [...Object.entries(sideChunks(id)).flatMap(([k, c]) => (c.sources || []).map(x => ({ ...x, chunk: k }))), ...own.map(x => ({ ...x, chunk: id }))].map(x => ({ id: x.id, kind: x.kind, chunk: x.chunk }));
   const x = S.readHldChunk(r.data, { def, mod: F.mod, brd: S.brdIdSet(F.brdUp.text, F.mod), others, prevText: id === 'F-B' && hasText('F-B') ? F.chunks['F-B'].text : '' }); if (!x.ok) { F.error = x.error; return false; }
   const merged = id === 'F-B' ? S.mergeHldSide(prevSide, x, '') : { sources: x.sources }, cv = S.hldCoverage(S.brdRequirementIds(F.brdUp.text, F.mod), { ...sideChunks(id), [id]: merged });
   x.cov = { ...cv, unlinked: cv.orphans }; F.res = x; F.chunk = id; F.prompt = ''; F.notice = `Chunk ${id} read: ${x.sources.length} source link(s).`; return true;

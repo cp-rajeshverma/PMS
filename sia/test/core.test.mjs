@@ -540,4 +540,13 @@ t('an answer that lost the indent under document, or used * bullets, is mended a
   assert.equal(C.parseAnswer('```sia-chunk\na: 1\n```', 'sia-chunk').repaired, undefined);
 });
 
+t('an event listed in the F-A catalogue is a reference when a function chapter emits it; clashes with other chapters still block', () => {
+  const [, B] = C.HLD2_CHUNKS, base = { def: B, mod: 'LMS', brd: new Set(['FR-LMS-001']), prevText: F1 };
+  const a = o => ans({ document: F2 + '\nlms.leave-request.cancelled', sources: [{ id: 'LMS0020', kind: 'function', brd: ['FR-LMS-001'] }, { id: 'lms.leave-request.cancelled', kind: 'event', brd: ['FR-LMS-001'] }], ...o });
+  const ok = C.readHldChunk(a(), { ...base, others: [{ id: 'lms.leave-request.cancelled', kind: 'event', chunk: 'F-A' }] });
+  assert.deepEqual(ok.issues.crossRef, ['lms.leave-request.cancelled']); assert.deepEqual(ok.issues.crossDup, []); assert.equal(ok.blocking, 0);
+  const bad = C.readHldChunk(a(), { ...base, others: [{ id: 'lms.leave-request.cancelled', kind: 'event', chunk: 'F-B' }] });
+  assert.deepEqual(bad.issues.crossDup, ['lms.leave-request.cancelled']);
+});
+
 console.log(`\n${n} tests passed`);
