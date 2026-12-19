@@ -549,4 +549,14 @@ t('an event listed in the F-A catalogue is a reference when a function chapter e
   assert.deepEqual(bad.issues.crossDup, ['lms.leave-request.cancelled']);
 });
 
+t('F-C sources named by section number are read as sections, checked against the headings, and need no BRD id', () => {
+  const [, , Cc] = C.HLD2_CHUNKS, doc = '## 4. NFR\n\n### 4.1 Performance\n\ntext\n\n### 4.2 Inventory\n\n## 5. Appendix\n\n### 5.1 Glossary\n';
+  const mk = src => C.readHldChunk({ part: 'Part02', chunk: 'F-C', document: doc, sources: src }, { def: Cc, mod: 'LMS', brd: new Set(['NFR-LMS-01']), others: [], prevText: '' });
+  const r = mk([{ id: '§4.1', brd: ['NFR-LMS-01'] }, { id: '4.2' }, { id: '§5.1', kind: 'section' }]);
+  assert.equal(r.blocking, 0); assert.deepEqual(r.sources.map(x => x.id + ':' + x.kind), ['§4.1:section', '§4.2:section', '§5.1:section']);
+  assert.deepEqual(mk([{ id: '§4.9', brd: [] }]).issues.notInText, ['§4.9']);
+  assert.deepEqual(C.hldCoverage(['NFR-LMS-01'], { 'F-C': { sources: r.sources } }).uncovered, []);
+  assert.deepEqual(C.readHldChunk({ part: 'Part02', chunk: 'F-C', document: doc, sources: [{ id: 'LMS0010' }] }, { def: Cc, mod: 'LMS', brd: new Set(), others: [], prevText: '' }).issues.badKind, ['LMS0010']);
+});
+
 console.log(`\n${n} tests passed`);

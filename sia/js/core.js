@@ -663,16 +663,20 @@ function readHldChunk(data, c) {
   if (data.chunk && String(data.chunk) !== c.def.id) return { ok: false, error: `The answer is for chunk ${data.chunk}, but you asked for chunk ${c.def.id}.` };
   if (data.part && String(data.part) !== 'Part02') return { ok: false, error: `The answer is for ${data.part}, but this is Part02.` };
   const others = new Map((c.others || []).map(o => [o.id, o.kind])), fromIndex = new Set((c.others || []).filter(o => o.chunk === 'F-A').map(o => o.id));
-  const sources = (Array.isArray(data.sources) ? data.sources : []).filter(x => x && x.id).map(x => ({ id: String(x.id), kind: String(x.kind || ''), section: x.section == null ? '' : String(x.section), brd: idList(x.brd), ux: idList(x.ux), pack: idList(x.pack), ...(x.cross_cutting ? { cross_cutting: true } : {}) }));
+  /* Chunk F-C holds sections (the NFR approach, the inventories), not ids: a source named by its section number ("§4.1", "4.1") is read as kind "section". */
+  const secNo = x => /^§?\s*\d+(\.\d+)*$/.test(String(x.id).trim()), isSec = x => c.def.id === 'F-C' && (!x.kind || x.kind === 'section' || x.kind === 'nfr') && secNo(x);
+  const norm = x => isSec(x) ? { ...x, id: '§' + String(x.id).replace(/[§\s]/g, ''), kind: 'section' } : x;
+  const sources = (Array.isArray(data.sources) ? data.sources : []).filter(x => x && x.id).map(norm).map(x => ({ id: String(x.id), kind: String(x.kind || ''), section: x.section == null ? '' : String(x.section), brd: idList(x.brd), ux: idList(x.ux), pack: idList(x.pack), ...(x.cross_cutting ? { cross_cutting: true } : {}) }));
   const mine = new Set(), issues = { badKind: [], badIds: [], duplicates: [], crossDup: [], crossRef: [], unknownBrd: [], noTrace: [], notInText: [] };
   for (const x of sources) {
-    if (!HLD_KINDS.includes(x.kind)) issues.badKind.push(x.id); else if (!hldIdRe(x.kind, c.mod).test(x.id)) issues.badIds.push(x.id);
+    if (x.kind === 'section') { /* checked against the headings below */ } else if (!HLD_KINDS.includes(x.kind)) issues.badKind.push(x.id); else if (!hldIdRe(x.kind, c.mod).test(x.id)) issues.badIds.push(x.id);
     if (mine.has(x.id)) issues.duplicates.push(x.id); mine.add(x.id);
     /* A function is defined in the index (F-A) and again by its chapter (F-B); an entity is drawn in F-A; an event is listed in the F-A event catalogue (§3.1.4) and emitted by a function chapter. Those are references, not second definitions. */
     if (others.has(x.id)) ((x.kind === 'function' || x.kind === 'entity' || (x.kind === 'event' && fromIndex.has(x.id))) ? issues.crossRef : issues.crossDup).push(x.id);
     for (const b of x.brd) if (!c.brd.has(b)) issues.unknownBrd.push(`${x.id}: ${b}`);
-    if (!x.brd.length && !x.cross_cutting) issues.noTrace.push(x.id);
-    if (!c.data_ok && !String(data.document).includes(x.id)) issues.notInText.push(x.id);
+    if (!x.brd.length && !x.cross_cutting && x.kind !== 'section') issues.noTrace.push(x.id);
+    if (x.kind === 'section') { if (!new RegExp('^#{2,6}\\s*' + x.id.slice(1).replace(/\./g, '\\.') + '(\\s|$)', 'm').test(String(data.document))) issues.notInText.push(x.id); }
+    else if (!c.data_ok && !String(data.document).includes(x.id)) issues.notInText.push(x.id);
   }
   const sec = checkHldChunk(c.def, data.document, !!c.prevText);
   const open_items = (Array.isArray(data.open_items) ? data.open_items : []).filter(o => o && (o.id || o.question)).map(o => ({ id: String(o.id || ''), question: String(o.question || ''), owner: String(o.owner || '') }));
