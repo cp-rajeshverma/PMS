@@ -67,3 +67,7 @@ Admin (left panel): *Templates* (read only), *Compliance packs* (tick the packs 
 - One person, one active run at a time.
 - Do not edit files under `sia/runs/` by hand; use the page so the run record and the events log stay in step.
 - Keep the answers you paste: if a save fails, you can paste the same answer again after fixing the cause.
+
+## Quality proof of a draft (shadow review)
+
+To find out how close a draft is to the approved document, paste the prompt block of `sia/prompt/sia-shadow-review-prompt.md` (BRD) or `sia/prompt/sia-shadow-review-hld-prompt.md` (HLD) into a **new** session that did not write either document. It scores both with the same rubric, each in isolation, and writes a record `SR-nnn` under `sia/runs/<RUN>/reviews/`. A session that generated the draft must not score it.
