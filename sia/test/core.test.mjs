@@ -649,4 +649,24 @@ t('the domain line for prompts is readable and says "not stated" when empty', ()
   assert.equal(C.domainContext({ domain: 'hr', subdomains: ['Payroll'], regions: ['IN'], data: ['personal'], domain_other: '' }, DM), 'HR and payroll; sub-domains: Payroll; regions: India; sensitive data: Personal data of people (names, contact, identifiers, pay)');
 });
 
+t('roles decide which Configuration items are seen', () => {
+  const a = C.accessFor({}, '');
+  assert.equal(a.role.id, 'platform-admin'); assert.ok(a.sees('admin') && a.sees('setup'));
+  const p = C.accessFor({}, 'project-admin'); assert.ok(p.sees('setup') && !p.sees('admin'));
+  const m = C.accessFor({}, 'team-member'); assert.ok(!m.sees('admin') && !m.sees('setup'));
+  assert.equal(C.accessFor({}, 'nobody').role.id, 'platform-admin');
+  const cfg = C.parseYaml('access:\n  roles:\n    - { id: viewer, label: Viewer, sees: [] }\n    - { id: boss, label: Boss, sees: [admin] }\n  default_role: viewer\n');
+  assert.equal(C.accessFor(cfg, '').role.id, 'viewer'); assert.ok(C.accessFor(cfg, 'boss').sees('admin'));
+});
+t('configuration revisions in force', () => {
+  assert.deepEqual(C.configRev([]), { platform: 'none', project: 'none' });
+  assert.deepEqual(C.configRev(['domains.yaml', 'project-profile-r0.2.yaml', 'project-profile-r0.10.yaml', 'llm-routing-r0.1.yaml']), { platform: 'r0.1', project: 'r0.10' });
+});
+t('configuration changes since a run started', () => {
+  assert.deepEqual(C.configChanges(null, { platform: 'r0.1', project: 'r0.1' }), []);
+  assert.deepEqual(C.configChanges({ platform: 'r0.1', project: 'r0.2' }, { platform: 'r0.1', project: 'r0.2' }), []);
+  const c = C.configChanges({ platform: 'none', project: 'r0.2' }, { platform: 'r0.1', project: 'r0.3' });
+  assert.equal(c.length, 2); assert.ok(c[0].includes('none → r0.1') && c[1].includes('r0.2 → r0.3'));
+});
+
 console.log(`\n${n} tests passed`);

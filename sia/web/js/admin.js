@@ -1,5 +1,6 @@
-/* SIA Admin – templates (read from the repository) and compliance packs (sia/admin/compliance). The project profile records which packs apply;
-   the rules of the chosen packs are added to the end of the prompts SIA builds. Profile saves are new revisions; nothing is overwritten. */
+/* SIA Admin (applies to all projects) – the template library (read from the repository), the compliance pack library (sia/admin/compliance, read only) and model routing.
+   Which packs apply to a project is chosen in Setup (project profile); the rules of the chosen packs are added to the end of the prompts SIA builds.
+   Saves are new revisions; nothing is overwritten. */
 (function () {
 'use strict';
 const S = window.SIA;
@@ -38,11 +39,11 @@ async function loadTemplates(ctx) {
 }
 const tplView = () => {
   if (!A.tpl) return '<div class="card"><p class="muted">Loading…</p></div>';
-  if (!A.tpl.length) return '<div class="card"><p class="muted">Connect the repository folder in <a href="#/">Setup</a> to list the templates.</p></div>';
+  if (!A.tpl.length) return '<div class="card"><p class="muted">Connect the repository folder in <a href="#/setup">Setup</a> to list the templates.</p></div>';
   return `<div class="card"><h3>Templates in the repository (read only)</h3><p class="small muted">Each document SIA drafts follows one of these templates. To change a template, change the file in the repository and review it there. Open one to see its structure.</p>
     ${A.tpl.map(d => `<h4>templates/${esc(d.dir)}</h4>${d.dir === '00-prompt' ? `<div class="small muted">${d.files.length} prompt templates (not listed).</div>` : `<table><thead><tr><th>File</th><th></th></tr></thead><tbody>${d.files.map(f => `<tr><td>${esc(f)}</td><td><button data-ad="outline" data-p="${esc(d.dir + '/' + f)}">${A.outline[d.dir + '/' + f] ? 'Hide structure' : 'Show structure'}</button></td></tr>${A.outline[d.dir + '/' + f] ? `<tr><td colspan="2">${A.outline[d.dir + '/' + f].length ? A.outline[d.dir + '/' + f].map(h => `<div class="small" style="margin-left:${(h.lvl - 2) * 16}px">${esc(h.text)}</div>`).join('') : '<span class="small muted">No headings found.</span>'}</td></tr>` : ''}`).join('')}</tbody></table>`}`).join('')}</div>`;
 };
-const packCard = p => `<div class="chunk"><label><input type="checkbox" data-ad="pick" data-id="${esc(p.id)}" ${A.pick.has(p.id) ? 'checked' : ''}> <b>${esc(p.name)}</b></label> <span class="small muted">${esc(p.id)} · ${p.domain === 'it' ? 'IT industry' : 'Industry'} · ${esc(p.status)} · owner ${esc(p.owner || '—')}</span>
+const packCard = p => `<div class="chunk" data-id="${esc(p.id)}"><b>${esc(p.name)}</b> ${A.profile.compliance.includes(p.id) ? '<span class="badge b-ok"><span aria-hidden="true">✓</span> chosen for this project</span>' : ''} <span class="small muted">${esc(p.id)} · ${p.domain === 'it' ? 'IT industry' : 'Industry'} · ${esc(p.status)} · owner ${esc(p.owner || '—')}</span>
   <div class="small muted">${esc(p.standard)}${p.scope ? '. ' + esc(p.scope) : ''}</div>
   <details class="pad"><summary>${p.rules.length} rules</summary>${p.note ? `<div class="small muted">${esc(p.note)}</div>` : ''}<table><thead><tr><th>Rule</th><th>What the reviewer looks for</th><th>Stages</th><th>Artifacts</th></tr></thead><tbody>${p.rules.map(r => `<tr><td>${esc(r.id)}<div class="small muted">${esc(r.title)}</div></td><td class="small">${esc(r.statement)}</td><td class="small">${esc(r.stages.map(n => STAGE_NAME[n] || n).join(', '))}</td><td class="small">${esc(r.artifacts.join(', '))}</td></tr>`).join('')}</tbody></table></details></div>`;
 const sel = (opts, v, attrs) => `<select ${attrs}>${opts.map(o => `<option value="${esc(o[0])}" ${String(o[0]) === String(v) ? 'selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`;
@@ -64,18 +65,14 @@ const llmView = () => {
       <label class="small muted">Chunk <input data-ad="q" data-f="chunk" value="${esc(A.q.chunk)}" style="width:5em"></label><label class="small muted">Size <input data-ad="q" data-f="chars" value="${esc(A.q.chars)}" style="width:7em"> characters</label></div>
     <div class="pad small">${r.rule ? `Rule ${esc(r.rule)} applies. ` : 'No rule applies. '}Use: ${r.order.map(o => o.ok ? `<b>${esc(o.id)}</b>` : `<s>${esc(o.id)}</s> (${esc(o.why)})`).join(' → ')}</div></div>`;
 };
-const compView = () => {
-  const cur = new Set(A.profile.compliance), changed = cur.size !== A.pick.size || [...A.pick].some(x => !cur.has(x));
-  return `<div class="card"><h3>Compliance packs</h3><p class="small muted">Tick the packs that apply to this project. The rules of the ticked packs are added to the end of the prompts for the stages and artifacts they name. Packs are starter checklists for the POC; the owner confirms them before they are relied on.</p>
+const compView = () => `<div class="card"><h3>Compliance pack library</h3><p class="small muted">The starter packs available to every project (read only). The project's own choice is made in <a href="#/setup">Setup</a>, where SIA also suggests packs from the business domain. The rules of the chosen packs are added to the end of the prompts for the stages and artifacts they name. Packs are starter checklists for the POC; the owner confirms them before they are relied on.</p>
     ${A.bad.length ? `<div class="err" role="alert">Packs that could not be read: ${esc(A.bad.join('; '))}</div>` : ''}
     ${['industry', 'it'].map(dm => `<h4>${dm === 'it' ? 'IT industry (architecture, governance, delivery)' : 'Industry (domain compliance)'}</h4>${A.packs.filter(p => p.domain === dm).map(packCard).join('') || '<div class="small muted">None.</div>'}`).join('')}
-    <div class="act2 pad"><button class="primary" data-ad="save" ${changed ? '' : 'disabled'}>Save choices</button>
-      <span class="small muted">${A.profFile ? `In force: ${esc(A.profFile)} (${A.profile.compliance.length ? esc(A.profile.compliance.join(', ')) : 'no packs'})` : 'No choices saved yet.'}</span></div></div>`;
-};
+    <div class="small muted pad">${A.profFile ? `Chosen for this project in Setup: ${A.profile.compliance.length ? esc(A.profile.compliance.join(', ')) : 'no packs'} (${esc(A.profFile)}).` : 'No packs chosen for this project yet. Choose them in Setup.'}</div></div>`;
 function view(el, arg, ctx) {
-  if (!ctx.state.sia || !ctx.state.cfg) { el.innerHTML = '<div class="card"><h2>Admin</h2><p class="muted">Connect the sia folder in <a href="#/">Setup</a> first.</p></div>'; return; }
+  if (!ctx.state.sia || !ctx.state.cfg) { el.innerHTML = '<div class="card"><h2>Admin</h2><p class="muted">Connect the sia folder in <a href="#/setup">Setup</a> first.</p></div>'; return; }
   const sec = arg === 'compliance' ? 'compliance' : arg === 'llm' ? 'llm' : 'templates';
-  const draw = () => { el.innerHTML = `<h1>Admin</h1><p class="sub">Templates and compliance for this project.</p>
+  const draw = () => { el.innerHTML = `<h1>Admin</h1><p class="sub">Admin applies to all projects: the template library, the compliance pack library and the model routing. What one project uses is chosen in <a href="#/setup">Setup</a>.</p>
     ${A.notice ? `<div class="small muted pad" role="status">${esc(A.notice)}</div>` : ''}${A.error ? `<div class="err" role="alert">${esc(A.error)}</div>` : ''}
     ${!A.loaded && sec !== 'templates' ? '<div class="card"><p class="muted">Loading…</p></div>' : sec === 'templates' ? tplView() : sec === 'llm' ? (A.llm ? llmView() : '<div class="card"><p class="muted">Loading…</p></div>') : compView()}`; };
   const guard = async fn => { A.error = ''; try { await fn(); } catch (e) { A.error = e.message; } draw(); };
@@ -85,7 +82,7 @@ function view(el, arg, ctx) {
     if (d.ad === 'rf') { const r = c.rules[+d.i]; if (d.f === 'use') r.use = t.value.split(',').map(x => x.trim()).filter(Boolean); else if (['prompt_type', 'stage', 'chunk', 'min_chars', 'max_chars'].includes(d.f)) r.when[d.f] = num.has(d.f) ? (Number(t.value) || 0) : t.value.trim(); else r[d.f] = t.value.trim(); return true; }
     if (d.ad === 'q') { A.q[d.f] = t.value; return true; }
     return false; };
-  el.onchange = e => { const t = e.target; if (onLlm(t)) { A.notice = ''; draw(); return; } if (t.dataset.ad === 'pick') { t.checked ? A.pick.add(t.dataset.id) : A.pick.delete(t.dataset.id); A.notice = ''; draw(); } };
+  el.onchange = e => { const t = e.target; if (onLlm(t)) { A.notice = ''; draw(); return; } };
   el.onclick = e => { const b = e.target.closest('button[data-ad]'); if (!b) return;
     const ad = b.dataset.ad, i = +b.dataset.i;
     if (ad === 'padd') { A.llm.profiles.push({ id: '', provider: '', model: '', purpose: '', max_prompt_chars: 0, key_env: '' }); return draw(); }
@@ -101,13 +98,6 @@ function view(el, arg, ctx) {
       A.loaded = false; await loadAdmin(ctx); A.notice = `Saved as ${rev.file}. SIA still works in manual mode; the suggestion is shown beside each prompt.`; await ctx.refresh();
     });
     if (b.dataset.ad === 'outline') return guard(async () => { const p = b.dataset.p; if (A.outline[p]) delete A.outline[p]; else A.outline[p] = S.templateOutline(await ctx.fs.readText(ctx.state.repo, 'templates/' + p)); });
-    if (b.dataset.ad === 'save') return guard(async () => {
-      const names = (await ctx.fs.list(ctx.state.sia, 'admin').catch(() => [])).map(x => x.name), rev = S.nextRevision(names, 'project-profile', '.yaml');
-      const who = (ctx.state.cfg.review_on_behalf_of || {}).person || ctx.state.cfg.author || '';
-      await ctx.fs.writeNew(ctx.state.sia, 'admin/' + rev.file, S.profileYaml({ ...A.profile, project: ctx.state.cfg.project_name || ctx.state.cfg.prj, saved_by: who, date: S.today(), compliance: [...A.pick] }));
-      await ctx.fs.appendLine(ctx.state.sia, 'events.log', S.eventLine({ agent: 'Admin', stage: 0, artifact: 'project-profile', outcome: `Compliance packs chosen: ${[...A.pick].sort().join(', ') || 'none'} (${rev.file})` }));
-      A.loaded = false; await loadAdmin(ctx); A.notice = `Saved as ${rev.file}. The rules of the chosen packs are added to the prompts built from now on.`; await ctx.refresh();
-    });
   };
   const start = async () => { try { if (!A.loaded) await loadAdmin(ctx); if (sec === 'templates' && !A.tpl) await loadTemplates(ctx); } catch (e) { A.error = e.message; } draw(); };
   draw(); start();

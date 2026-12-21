@@ -33,7 +33,7 @@ SIA runs in manual mode: it builds a prompt, you run it in the assistant of your
 | 5 | Artifact factory (HLD, S3) | Module HLD Part02, see section 4. |
 | 6 | Section review | Validate or send back each chunk on behalf of a reviewer role. Every action is recorded as person and role. |
 
-Admin (left panel): *Templates* (read only), *Compliance packs* (tick the packs that apply; their rules are added to the prompts), *Models and routing* (design only; no model is called).
+Left panel: **Work** (Runs, Events, the active run and its steps) and **Configuration** (Admin, then Setup). *Working as* at the bottom chooses your role; team members see Work only, project admins also see Setup, platform admins see everything. Admin (all projects): *Templates* (read only), *Compliance packs* (the library, read only), *Models and routing* (design only; no model is called). Setup (this project): title, business domain, the compliance packs that apply (their rules are added to the prompts) and the folders.
 
 ## 4. The HLD, step 5
 

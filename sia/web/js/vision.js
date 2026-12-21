@@ -156,7 +156,7 @@ function buildView(ctx) {
 }
 
 function view(el, arg, ctx) {
-  if (!ctx.state.sia || !ctx.state.cfg) { el.innerHTML = `<div class="card"><h2>1. Vision canvas</h2><p class="muted">Connect the sia folder in <a href="#/">Setup</a> first.</p></div>`; return; }
+  if (!ctx.state.sia || !ctx.state.cfg) { el.innerHTML = `<div class="card"><h2>1. Vision canvas</h2><p class="muted">Connect the sia folder in <a href="#/setup">Setup</a> first.</p></div>`; return; }
   if (arg === 'canvas' || arg === 'build') V.phase = arg;
   const setPhase = p => { V.phase = p; S.go('vision/' + p); };
   const draw = () => {

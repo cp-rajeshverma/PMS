@@ -13,18 +13,16 @@ const ctx={state:{sia:'SIA',repo:'REPO',cfg:C.parseYaml(fs.readFileSync(H+'/sia/
 const t=(n,c)=>{console.log(c?'ok   ':'FAIL ',n);if(!c)process.exitCode=1;};
 require(H+'/sia/web/js/admin.js');
 (async()=>{
- const el={innerHTML:'',onclick:null,onchange:null};
+ let s0;const el={innerHTML:'',onclick:null,onchange:null};
  C.views.admin(el,'compliance',ctx);await new Promise(r=>setTimeout(r,200));
  t('compliance page lists the five packs',['TMF','HIPAA','PCIDSS','TOGAF','SAFE'].every(i=>el.innerHTML.includes('data-id="'+i+'"')));
- t('save disabled before any change',/data-ad="save" disabled/.test(el.innerHTML));
- el.onchange({target:{dataset:{ad:'pick',id:'TOGAF'},checked:true}});el.onchange({target:{dataset:{ad:'pick',id:'SAFE'},checked:true}});
- t('save enabled after ticking',!/data-ad="save" disabled/.test(el.innerHTML));
- el.onclick({target:{closest:()=>({dataset:{ad:'save'}})}});await new Promise(r=>setTimeout(r,200));
- t('profile revision r0.1 written',fs.existsSync(H+'/sia/admin/project-profile-r0.1.yaml')&&/SAFE/.test(fs.readFileSync(H+'/sia/admin/project-profile-r0.1.yaml','utf8')));
- t('event line written',/Compliance packs chosen: SAFE, TOGAF/.test(fs.readFileSync(H+'/sia/events.log','utf8')));
- t('page shows the file in force',el.innerHTML.includes('project-profile-r0.1.yaml'));
- el.onchange({target:{dataset:{ad:'pick',id:'SAFE'},checked:false}});el.onclick({target:{closest:()=>({dataset:{ad:'save'}})}});await new Promise(r=>setTimeout(r,200));
- t('second save is r0.2, first kept',fs.existsSync(H+'/sia/admin/project-profile-r0.2.yaml')&&fs.existsSync(H+'/sia/admin/project-profile-r0.1.yaml'));
+ t('Admin shows the library only: no tick boxes, no save',!/data-ad="pick"/.test(s0=el.innerHTML)&&!/data-ad="save"/.test(s0));
+ t('Admin points to Setup for the choice',el.innerHTML.includes('href="#/setup"')&&/No packs chosen for this project yet/.test(el.innerHTML));
+ /* the project profile is saved from Setup; write it here the way Setup does */
+ const prof=(n,ids)=>fs.writeFileSync(H+'/sia/admin/project-profile-r0.'+n+'.yaml',C.profileYaml({project:'PMS',saved_by:'t',date:'2026-12-21',compliance:ids}));
+ prof(1,['SAFE','TOGAF']);C.adminReload();el.innerHTML='';C.views.admin(el,'compliance',ctx);await new Promise(r=>setTimeout(r,200));
+ t('page shows the choice and the file in force',el.innerHTML.includes('project-profile-r0.1.yaml')&&/chosen for this project/.test(el.innerHTML));
+ prof(2,['TOGAF']);C.adminReload();
  const hl=await C.adminCompliance(ctx,3,'HLD'),br=await C.adminCompliance(ctx,2,'BRD'),st=await C.adminCompliance(ctx,4,'STORY');
  t('HLD prompt gets TOGAF rules',hl.includes('TOGAF-02')&&!hl.includes('SAFE-01'));t('BRD prompt gets only the BRD rule',br.includes('TOGAF-04')&&!br.includes('TOGAF-02'));t('story stage gets nothing (SAFe unticked)',st==='');
  el.innerHTML='';C.views.admin(el,'templates',ctx);await new Promise(r=>setTimeout(r,300));

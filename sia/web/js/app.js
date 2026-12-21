@@ -41,7 +41,7 @@ const MODE = { repo: 'read', sia: 'readwrite' };
 async function allowed(h, k, ask) { try { if ((await h.queryPermission({ mode: MODE[k] })) === 'granted') return true; return ask && (await h.requestPermission({ mode: MODE[k] })) === 'granted'; } catch (e) { return false; } }
 
 /* ---------- state ---------- */
-const state = { repo: null, sia: null, saved: {}, cfg: null, profile: null, domainMap: null, packs: [], df: null, repoInfo: null, runs: [], events: [], err: '', busy: false, runId: '', stages: null };
+const state = { repo: null, sia: null, saved: {}, cfg: null, cfgRev: null, profile: null, domainMap: null, packs: [], df: null, repoInfo: null, runs: [], events: [], err: '', busy: false, runId: '', stages: null };
 const STEPS = [
   { n: 1, id: 'vision', title: 'Vision canvas', who: 'Sponsor, product owner', out: 'Vision & Objective (Stage 0 addendum)', type: 'Vision' },
   { n: 2, id: 'expectations', title: 'Expectations and translator', who: 'Any stakeholder', out: 'Non-tech and tech requirement packs' },
@@ -62,6 +62,11 @@ const REVIEW = { id: 'review', n: 6, title: 'Section review' };
 const stageName = s => (state.stages && state.stages[s]) || STAGE_NAMES[s] || s;
 const activeRun = () => state.runs.find(r => r.id === state.runId) || null;
 const pendingCount = () => { const r = activeRun(); return r ? (r.documents || []).flatMap(d => d.chunks || []).filter(c => ['Draft', 'In-review', 'Rework'].includes(c.status)).length : 0; };
+const ROLE_KEY = 'sia-role';
+const getRole = () => { try { return localStorage.getItem(ROLE_KEY) || ''; } catch (e) { return ''; } };
+const access = () => S.accessFor(state.cfg, getRole());
+const isReady = () => !!(state.repo && state.sia && state.cfg);
+const noAccess = name => `<div class="card"><h2>${name}</h2><p class="muted">${name} is for ${name === 'Admin' ? 'platform administrators' : 'project administrators'}. If that is you, choose your role under <i>Working as</i> at the bottom of the left panel. This is a guide for the layout, not a sign-in.</p></div>`;
 S.go = path => { const h = '#/' + path; if (location.hash === h) render(); else location.hash = h; };
 const HLD_SUBS = ['hld', 'F-A', 'F-B', 'F-C'], BRD_SUBS = ['inputs', 'A', 'B', 'C', 'D'];
 const factoryKind = a => HLD_SUBS.includes(a) ? 'hld2' : BRD_SUBS.includes(a) || a === 'shadow' ? 'brd' : (S.factoryKind ? S.factoryKind() : 'brd');
@@ -76,20 +81,22 @@ function renderNav() {
   };
   const shown = new Set(NAV.map(g => g.stage));
   const wk = (id, href, ico, label, on, extra, subs) => `<a class="nv ${on ? 'on' : ''}" href="${href}"><span class="n">${ico}</span>${label}${extra || ''}</a>${on && subs ? `<div class="sub2">${subs}</div>` : ''}`;
-  const rr = r === 'runs' || r === 'run';
-  $('#nav').innerHTML = `<div class="grp" style="margin-top:2px">Workspace</div>
-    ${wk('setup', '#/', '⌂', 'Setup', r === '' || r === 'setup')}
+  const rEff = r === '' ? (isReady() ? 'runs' : 'setup') : r, rr = rEff === 'runs' || rEff === 'run', ac = access(), prj = (state.cfg && state.cfg.prj) || 'project';
+  const adminSubs = `<a href="#/admin/templates" class="${a !== 'compliance' && a !== 'llm' ? 'on' : ''}">Templates</a><a href="#/admin/compliance" class="${a === 'compliance' ? 'on' : ''}">Compliance packs</a><a href="#/admin/llm" class="${a === 'llm' ? 'on' : ''}">Models and routing</a>`;
+  const cfgItems = (ac.sees('admin') ? wk('admin', '#/admin/templates', '⚙', 'Admin', rEff === 'admin', '<span class="dot">all projects</span>', adminSubs) : '') + (ac.sees('setup') ? wk('setup', '#/setup', '⌂', 'Setup', rEff === 'setup', `<span class="dot">${esc(prj)}</span>`) : '');
+  $('#nav').innerHTML = `<div class="grp" style="margin-top:2px">Work</div>
     ${wk('runs', '#/runs', '▷', 'Runs', rr, `<span class="dot">${state.runs.length}</span>`, `<a href="#/runs" class="${a === '' ? 'on' : ''}">All runs</a>${state.runId ? `<a href="#/runs/${esc(state.runId)}" class="${a === state.runId ? 'on' : ''}">${esc(state.runId)} (active)</a>` : ''}`)}
-    ${wk('events', '#/events', '≡', 'Events', r === 'events')}
-    ${wk('admin', '#/admin/templates', '⚙', 'Admin', r === 'admin', '', `<a href="#/admin/templates" class="${a !== 'compliance' && a !== 'llm' ? 'on' : ''}">Templates</a><a href="#/admin/compliance" class="${a === 'compliance' ? 'on' : ''}">Compliance packs</a><a href="#/admin/llm" class="${a === 'llm' ? 'on' : ''}">Models and routing</a>`)}
+    ${wk('events', '#/events', '≡', 'Events', rEff === 'events')}
     <div class="runbox" style="margin-top:10px"><label class="small muted">Active run<select id="runsel" ${act.length ? '' : 'disabled'}>${act.length ? act.map(x => `<option ${x.id === state.runId ? 'selected' : ''}>${esc(x.id)}</option>`).join('') : '<option>No active run</option>'}</select></label></div>
     ${NAV.map(g => `<div class="grp">${esc(g.stage)} · ${esc(stageName(g.stage))}</div>${g.items.map(item).join('')}`).join('')}
     <div class="grp">All stages</div>${item(REVIEW)}
-    <details class="later"><summary>Later stages</summary>${Object.keys(STAGE_NAMES).filter(s => !shown.has(s)).map(s => `<div>${esc(s)} · ${esc(stageName(s))}</div>`).join('')}</details>`;
+    <details class="later"><summary>Later stages</summary>${Object.keys(STAGE_NAMES).filter(s => !shown.has(s)).map(s => `<div>${esc(s)} · ${esc(stageName(s))}</div>`).join('')}</details>
+    <div class="cfgarea">${cfgItems ? `<div class="grp">Configuration</div>${cfgItems}` : ''}
+      <div class="rolebox"><label class="small muted">Working as<select id="rolesel">${ac.roles.map(x => `<option value="${esc(x.id)}" ${x.id === ac.role.id ? 'selected' : ''}>${esc(x.label)}</option>`).join('')}</select></label></div></div>`;
   const crumb = $('#crumb'), g = NAV.find(x => x.items.some(i => isItemOn(i, r, a))), it = g && g.items.find(i => isItemOn(i, r, a));
-  crumb.textContent = r === 'runs' || r === 'run' ? 'Workspace › Runs' : r === 'events' ? 'Workspace › Events' : r === 'admin' ? 'Workspace › Admin' : it ? `${g.stage} · ${stageName(g.stage)} › ${it.n}. ${it.title}` : r === 'review' ? 'All stages › 6. Section review' : '';
+  crumb.textContent = rr ? 'Work › Runs' : rEff === 'events' ? 'Work › Events' : rEff === 'admin' ? 'Configuration › Admin' : rEff === 'setup' ? 'Configuration › Setup' : it ? `${g.stage} · ${stageName(g.stage)} › ${it.n}. ${it.title}` : r === 'review' ? 'All stages › 6. Section review' : '';
 }
-document.addEventListener('change', e => { if (e.target.id === 'evagent') { EF.agent = e.target.value; render(); } else if (e.target.id === 'evrun') { EF.activeOnly = e.target.checked; render(); } else if (e.target.id === 'runsel') { state.runId = e.target.value; try { sessionStorage.setItem('sia-run', state.runId); } catch (x) { /* optional */ } render(); } });
+document.addEventListener('change', e => { if (e.target.id === 'evagent') { EF.agent = e.target.value; render(); } else if (e.target.id === 'evrun') { EF.activeOnly = e.target.checked; render(); } else if (e.target.id === 'rolesel') { try { localStorage.setItem(ROLE_KEY, e.target.value); } catch (x) { /* optional */ } render(); } else if (e.target.id === 'runsel') { state.runId = e.target.value; try { sessionStorage.setItem('sia-run', state.runId); } catch (x) { /* optional */ } render(); } });
 
 async function connect(k) {
   try {
@@ -103,7 +110,7 @@ async function connect(k) {
 async function reconnect(k) { if (state.saved[k] && await allowed(state.saved[k], k, true)) { state[k] = state.saved[k]; state.err = ''; } await refresh(); }
 
 async function refresh() {
-  state.cfg = null; state.repoInfo = null; state.runs = []; state.events = []; state.profile = null; state.domainMap = null; state.packs = []; state.df = null;
+  state.cfg = null; state.cfgRev = null; state.repoInfo = null; state.runs = []; state.events = []; state.profile = null; state.domainMap = null; state.packs = []; state.df = null;
   try {
     if (state.repo) {
       const tpl = await list(state.repo, 'templates').catch(() => []);
@@ -114,7 +121,7 @@ async function refresh() {
       { const pn = (await list(state.sia, 'admin').catch(() => [])).map(x => x.name), pf = S.latestRevisionFile(pn, 'project-profile', '.yaml');
         if (pf) { try { const t = S.readProfile(await readText(state.sia, 'admin/' + pf)).project; if (t) state.cfg.project_name = t; } catch (e) { /* the title in sia-config.yaml stays */ } } }
       { const pn = (await list(state.sia, 'admin').catch(() => [])).map(x => x.name), pf = S.latestRevisionFile(pn, 'project-profile', '.yaml');
-        state.profile = pf ? S.readProfile(await readText(state.sia, 'admin/' + pf)) : S.readProfile('');
+        state.profile = pf ? S.readProfile(await readText(state.sia, 'admin/' + pf)) : S.readProfile(''); state.cfgRev = S.configRev(pn);
         try { state.domainMap = S.readDomainMap(await readText(state.sia, 'admin/domains.yaml')); } catch (e) { state.domainMap = null; }
         for (const f of (await list(state.sia, 'admin/compliance').catch(() => [])).filter(x => x.kind === 'file' && /\.yaml$/.test(x.name))) { try { state.packs.push(S.readCompliancePack(await readText(state.sia, 'admin/compliance/' + f.name))); } catch (e) { /* the Admin screen reports unreadable packs */ } } }
       { const an = $('#appname'); if (an && state.cfg && state.cfg.project_name) an.textContent = (state.cfg.prj ? state.cfg.prj + ' – ' : '') + state.cfg.project_name; }
@@ -136,10 +143,10 @@ async function refresh() {
 async function newRun() {
   if (state.busy || !state.sia || !state.cfg) return; state.busy = true;
   try {
-    const id = S.nextId('RUN-', state.runs.map(r => r.id), 3);
+    const id = S.nextId('RUN-', state.runs.map(r => r.id), 3), rev = S.configRev((await list(state.sia, 'admin').catch(() => [])).map(x => x.name));
     const pi = $('#runpurpose'), purpose = pi ? pi.value.trim().replace(/\s+/g, ' ').slice(0, 200) : '';
-    await writeNew(state.sia, `runs/${id}/run.yaml`, S.toYaml(Object.assign({ run: id, app: state.cfg.app }, purpose ? { purpose } : {}, { status: 'Active', started: S.today(), documents: [], coverage: { total: 0, covered: 0, orphans: 0 } })));
-    await appendLine(state.sia, 'events.log', S.eventLine({ agent: 'Setup', stage: 'X', artifact: id, outcome: 'SIA run started in the sandbox' }));
+    await writeNew(state.sia, `runs/${id}/run.yaml`, S.toYaml(Object.assign({ run: id, app: state.cfg.app }, purpose ? { purpose } : {}, { status: 'Active', started: S.today(), config_rev: rev, documents: [], coverage: { total: 0, covered: 0, orphans: 0 } })));
+    await appendLine(state.sia, 'events.log', S.eventLine({ agent: 'Run', stage: 'X', artifact: id, outcome: `SIA run started in the sandbox; configuration platform ${rev.platform}, project ${rev.project}` }));
     state.err = '';
   } catch (e) { state.err = e.message; }
   state.busy = false; await refresh();
@@ -277,12 +284,13 @@ function eventsPage() {
     <div class="card"><div class="act2"><label class="small muted">Step <select id="evagent"><option value="">All steps</option>${agents.map(a => `<option ${a === EF.agent ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select></label>
       <label class="small muted"><input type="checkbox" id="evrun" ${EF.activeOnly ? 'checked' : ''} ${state.runId ? '' : 'disabled'}> Only lines that mention ${esc(state.runId || 'the active run')}</label>
       <span class="small muted">${e.length} of ${state.events.length} line(s)</span></div>
-      <div class="pad">${e.length ? e.map(l => `<div class="ev small">${esc(l)}</div>`).join('') : '<p class="muted">Nothing to show. Each action SIA takes is written to <code>events.log</code>.</p>'}</div></div>`;
+      <div class="pad">${e.length ? e.map(l => { const ag = agentOf(l); return `<div class="ev small">${ag === 'Admin' || ag === 'Setup' ? `<span class="badge b-info">${ag}</span> ` : ''}${esc(l)}</div>`; }).join('') : '<p class="muted">Nothing to show. Each action SIA takes is written to <code>events.log</code>.</p>'}</div></div>`;
 }
-function vHome() {
+function vSetup() {
+  if (state.cfg && !access().sees('setup')) return noAccess('Setup');
   const act = state.runs.filter(r => r.status === 'Active').length, ok = state.repo && state.sia && state.cfg;
-  return `<h1>Setup</h1><p class="sub">Connect your folders once. SIA turns what you describe in everyday words into requirements and drafts each document section by section, for the right person to check. Drafts stay in a sandbox until they are promoted.</p>` + titleCard() + domainCard() + connectCard() +
-    `<div class="card"><h2>Status</h2>${ok ? `<p>Both folders are connected. <a href="#/runs">${state.runs.length} run(s), ${act} active</a> · <a href="#/events">${state.events.length} event(s)</a>.</p>` : '<p class="muted">Connect both folders to start. The project repository is read only; everything SIA creates is saved in the sia folder.</p>'}</div>`;
+  return `<h1>Setup</h1><p class="sub">Setup applies to ${esc((state.cfg && (state.cfg.project_name || state.cfg.prj)) || 'this project')} only. Name the project, say what kind of business it is and connect your folders once. SIA turns what you describe in everyday words into requirements and drafts each document section by section, for the right person to check. Drafts stay in a sandbox until they are promoted.</p>` + titleCard() + domainCard() + connectCard() +
+    `<div class="card"><h2>Configuration in force</h2>${state.cfgRev ? `<p class="small">Project: <code>${esc(state.cfgRev.project)}</code> (title, domain, compliance packs) · Platform: <code>${esc(state.cfgRev.platform)}</code> (model routing, set in <a href="#/admin/llm">Admin</a>). Every new run records these revisions.</p>` : '<p class="muted small">Connect the sia folder to see the revisions in force.</p>'}</div><div class="card"><h2>Status</h2>${ok ? `<p>Both folders are connected. <a href="#/runs">${state.runs.length} run(s), ${act} active</a> · <a href="#/events">${state.events.length} event(s)</a>.</p>` : '<p class="muted">Connect both folders to start. The project repository is read only; everything SIA creates is saved in the sia folder.</p>'}</div>`;
 }
 const RUNS_HELP = `<details class="card" open><summary><b>What a run is for, and why you may want several</b></summary>
   <p>A <b>run</b> is one sandbox workspace for one attempt at turning your idea into documents. It holds everything that attempt produces: the drafts, the requirement packs, the review chunks and the activity trail. Nothing in a run counts as official until a person promotes it, so you can work freely.</p>
@@ -304,7 +312,11 @@ function vRun(id) {
   const docs = (r.documents || []).map(d => `<div class="card"><h3>${esc(d.code)} <span class="muted small">${esc(d.type)}${d.master_path ? ' · shadow run of ' + esc(d.master_path) : ''}</span></h3>
     <div class="small muted">${esc(d.path)}</div>
     <div class="chunks">${(d.chunks || []).map(c => `<div class="chunk"><b>Chunk ${esc(c.id)} · ${esc(c.sections)}</b>${badge(c.status)}<div class="small muted">${esc((c.reviewers || []).join(', '))}</div>${c.status === 'Validated' ? `<div class="small">Validated on behalf of ${esc(c.on_behalf_of || '—')} by ${esc(c.reviewed_by || '—')}</div>` : ''}${c.stale_reason ? `<div class="small">Needs regeneration: ${esc(c.stale_reason)}</div>` : ''}</div>`).join('') || '<span class="muted small">No review chunks yet</span>'}</div></div>`).join('');
-  return `<div class="card"><h2>${esc(r.id)} <span class="muted small">${esc(r.status)} · started ${esc(r.started || '—')} · ${counts(r)} chunks validated</span></h2>${r.error ? `<div class="err">${esc(r.error)}</div>` : ''}${r.purpose ? `<p><b>Purpose:</b> ${esc(r.purpose)}</p>` : ''}<p class="small muted">Sandbox draft. These documents are not counted in official status.</p></div>${docs || '<div class="card"><p class="muted">No documents in this run yet.</p></div>'}<p><a href="#/runs">← All runs</a></p>`;
+  const was = r.config_rev, chg = S.configChanges(was, state.cfgRev);
+  const cfgLine = was ? `<p class="small"><b>Configuration when started:</b> platform ${esc(was.platform)}, project ${esc(was.project)} · ${chg.length ? `<span class="badge b-warn"><span aria-hidden="true">!</span> Changed since: ${esc(chg.join('; '))}</span>` : 'unchanged'}</p>${chg.length ? '<p class="small muted">Prompts built from now on use the latest configuration. Documents already drafted keep what they were built with; regenerate a chunk if the change matters to it.</p>' : ''}` : '<p class="small muted"><b>Configuration when started:</b> not recorded (this run started before revisions were recorded).</p>';
+  const evs = state.events.filter(l => l.includes(r.id)).slice(-8).reverse();
+  const runEvents = `<div class="card"><h3>Events for ${esc(r.id)}</h3>${evs.length ? evs.map(l => `<div class="ev small">${esc(l)}</div>`).join('') : '<p class="muted small">No events mention this run yet.</p>'}<p class="small"><a href="#/events">All events</a></p></div>`;
+  return `<div class="card"><h2>${esc(r.id)} <span class="muted small">${esc(r.status)} · started ${esc(r.started || '—')} · ${counts(r)} chunks validated</span></h2>${r.error ? `<div class="err">${esc(r.error)}</div>` : ''}${r.purpose ? `<p><b>Purpose:</b> ${esc(r.purpose)}</p>` : ''}${cfgLine}<p class="small muted">Sandbox draft. These documents are not counted in official status.</p><p class="small"><a href="../../smd/web/PMS_SMD_Dashboard.html#/sia/run/${encodeURIComponent(r.id)}">See this run in SMD</a></p></div>${docs || '<div class="card"><p class="muted">No documents in this run yet.</p></div>'}${runEvents}<p><a href="#/runs">← All runs</a></p>`;
 }
 function vStub(id) {
   const s = STEPS.find(x => x.id === id);
@@ -316,11 +328,12 @@ const ctx = { state, fs: window.SIA_FS, esc, badge, refresh: () => refresh(), re
   domainText: () => S.domainContext(state.profile || S.readProfile(''), state.domainMap || { domains: [], regions: [], data_types: [] }) };
 S.ctx = ctx;
 function render() {
-  const [r, a] = location.hash.replace(/^#\/?/, '').split('/');
+  const [r0, a] = location.hash.replace(/^#\/?/, '').split('/'), r = r0 === '' ? (isReady() ? 'runs' : 'setup') : r0;
   const v = $('#view'); renderNav();
+  if (r === 'admin' && state.cfg && !access().sees('admin')) { v.innerHTML = noAccess('Admin'); return; }
   if (S.views[r]) { v.innerHTML = ''; S.views[r](v, a, ctx); return; }
   if ((r === 'runs' || r === 'run') && a && state.runs.some(x => x.id === a && x.status === 'Active') && state.runId !== a) { state.runId = a; try { sessionStorage.setItem('sia-run', a); } catch (x) { /* optional */ } renderNav(); }
-  v.innerHTML = r === 'runs' || r === 'run' ? vRuns(a) : r === 'events' ? eventsPage() : STEPS.some(s => s.id === r) ? vStub(r) : vHome();
+  v.innerHTML = r === 'runs' || r === 'run' ? vRuns(a) : r === 'events' ? eventsPage() : STEPS.some(s => s.id === r) ? vStub(r) : vSetup();
 }
 
 document.addEventListener('click', e => {

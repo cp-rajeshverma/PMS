@@ -141,7 +141,7 @@ function playCard(tr) {
     <div class="pad"><textarea data-x="fix" data-e="${esc(tr.exp)}" rows="2" placeholder="Not quite? Say what to correct." aria-label="Correction">${esc(X.fix[tr.exp] || '')}</textarea><div class="pad"><button data-x="correct" data-e="${esc(tr.exp)}">Correct and ask again</button></div></div></div>`;
 }
 function view(el, arg, ctx) {
-  if (!ctx.state.sia || !ctx.state.cfg) { el.innerHTML = `<div class="card"><h2>2. Expectations and translator</h2><p class="muted">Connect the sia folder in <a href="#/">Setup</a> first.</p></div>`; return; }
+  if (!ctx.state.sia || !ctx.state.cfg) { el.innerHTML = `<div class="card"><h2>2. Expectations and translator</h2><p class="muted">Connect the sia folder in <a href="#/setup">Setup</a> first.</p></div>`; return; }
   const sec = ['list', 'playback', 'packs'].includes(arg) ? arg : 'list';
   const draw = () => {
     const roles = ctx.state.cfg.roles || ['Product owner'];

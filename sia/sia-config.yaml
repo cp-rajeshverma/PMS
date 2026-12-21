@@ -29,3 +29,11 @@ default_profile: manual
 pack_ids: { nontech: "NT-", tech: "T-", width: 4 }
 # Browser standard for the POC (decision SIA-OI-05): Chrome or Edge.
 browsers: [Chrome, Edge]
+# Workspace layout (concept note 16): area Work is seen by everyone; area Configuration holds Admin (all projects) and Setup (this project).
+# The POC has no sign-in: the person chooses a role under "Working as" in the left panel. This guides the layout; it is not access control.
+access:
+  roles:
+    - { id: team-member, label: Team member, sees: [] }
+    - { id: project-admin, label: Project admin, sees: [setup] }
+    - { id: platform-admin, label: Platform admin, sees: [admin, setup] }
+  default_role: platform-admin

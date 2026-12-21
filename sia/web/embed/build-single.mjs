@@ -39,7 +39,7 @@ for (const s of scripts) {
   if (s === 'js/app.js') {
     code = patch(code, "for (const k of ['repo', 'sia']) { const h = await idbGet(k); if (h) { state.saved[k] = h; if (await allowed(h, k, false)) state[k] = h; } }", "state.repo = window.SIA_EMBED.root('repo'); state.sia = window.SIA_EMBED.root('sia');", 'app.js boot');
     code = patch(code, 'function connectCard() {', 'function connectCard() {\n  if (window.SIA_EMBED) return window.SIA_EMBED.card();', 'app.js connectCard');
-    code = patch(code, "<p class=\"sub\">Connect your folders once. ", "<p class=\"sub\">", 'app.js Setup text');
+    code = patch(code, " Name the project, say what kind of business it is and connect your folders once. ", " Name the project and say what kind of business it is. ", 'app.js Setup text');
     code = patch(code, "'<p class=\"muted\">Connect both folders to start. The project repository is read only; everything SIA creates is saved in the sia folder.</p>'", "'<p class=\"muted\">The built-in data could not be read.</p>'", 'app.js Setup status');
   }
   js += `/* ===== ${s} ===== */\n${code}\n`;

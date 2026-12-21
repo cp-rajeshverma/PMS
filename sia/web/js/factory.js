@@ -304,7 +304,7 @@ function shadowView(ctx) {
 
 S.factoryKind = () => F.kind;
 function view(el, arg, ctx) {
-  if (!ctx.state.sia || !ctx.state.cfg) { el.innerHTML = `<div class="card"><h2>${hld() ? 5 : 4}. Artifact factory</h2><p class="muted">Connect the sia folder in <a href="#/">Setup</a> first.</p></div>`; return; }
+  if (!ctx.state.sia || !ctx.state.cfg) { el.innerHTML = `<div class="card"><h2>${hld() ? 5 : 4}. Artifact factory</h2><p class="muted">Connect the sia folder in <a href="#/setup">Setup</a> first.</p></div>`; return; }
   const isH = ['hld', 'F-A', 'F-B', 'F-C'].includes(arg), isB = ['inputs', 'A', 'B', 'C', 'D'].includes(arg);
   if ((isH && !hld()) || (isB && hld())) { F.kind = isH ? 'hld2' : 'brd'; F.clar = []; F.prompt = ''; F.res = null; F.saved = null; F.chunk = ''; F.fn = ''; }
   const sec = arg === 'hld' ? 'inputs' : ['inputs', 'A', 'B', 'C', 'D', 'F-A', 'F-B', 'F-C', 'coverage', 'shadow'].includes(arg) ? arg : 'inputs';

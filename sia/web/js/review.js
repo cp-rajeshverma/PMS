@@ -37,7 +37,7 @@ function chunkCard(ctx, d, c) {
     ${act}</div>`;
 }
 function view(el, arg, ctx) {
-  if (!ctx.state.sia || !ctx.state.cfg) { el.innerHTML = '<div class="card"><h2>6. Section review</h2><p class="muted">Connect the sia folder in <a href="#/">Setup</a> first.</p></div>'; return; }
+  if (!ctx.state.sia || !ctx.state.cfg) { el.innerHTML = '<div class="card"><h2>6. Section review</h2><p class="muted">Connect the sia folder in <a href="#/setup">Setup</a> first.</p></div>'; return; }
   const cur = () => ctx.state.runs.find(r => r.id === ctx.state.runId);
   const draw = () => {
     const run = cur();

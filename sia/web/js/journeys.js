@@ -127,7 +127,7 @@ function draftView(ctx) {
     ${J.saved ? `<div class="card ok2"><b>Draft saved.</b> ${esc(J.saved.idx)} and ${esc(J.saved.ux)}. See <a href="#/runs/${esc(J.saved.run)}">${esc(J.saved.run)}</a>.</div>` : ''}`;
 }
 function view(el, arg, ctx) {
-  if (!ctx.state.sia || !ctx.state.cfg) { el.innerHTML = `<div class="card"><h2>3. Journeys</h2><p class="muted">Connect the sia folder in <a href="#/">Setup</a> first.</p></div>`; return; }
+  if (!ctx.state.sia || !ctx.state.cfg) { el.innerHTML = `<div class="card"><h2>3. Journeys</h2><p class="muted">Connect the sia folder in <a href="#/setup">Setup</a> first.</p></div>`; return; }
   const sec = ['inputs', 'prompt', 'draft'].includes(arg) ? arg : 'inputs';
   const draw = () => {
     el.innerHTML = `<h1>3. Journeys</h1><p class="sub">From confirmed business requirements to journeys, screens and UX summaries. Everything is checked against the requirement ids before you can save.</p>

@@ -886,7 +886,27 @@ function resolveRoute(c, q) {
   order.push({ id: 'manual', ok: true, why: '' });
   return { rule: hit ? hit.id : '', order, first: order.find(o => o.ok).id };
 }
-const api = { LLM_PROVIDERS, LLM_PROMPT_TYPES, emptyLlm, readLlmConfig, checkLlmConfig, llmYaml, resolveRoute, COMPLIANCE_DOMAINS, readCompliancePack, templateOutline, activeCompliance, complianceText, profileYaml, readProfile, readDomainMap, suggestPacks, domainContext, HLD2_CHUNKS, HLD_KINDS, brdIdSet, brdRequirementIds, volumeTableFromBrd, functionIndex, splitFunctions, addFunction, checkHldChunk, readHldChunk, hldCoverage, mergeHldSide, addRevisionRow, docDate, carryText, toolHits, reviewStage, pendingRoles, applyReview, BRD_CHUNKS, checkChunk, splitChunks, mergeChunks, chunkOpen, readChunk, coverageReport, extractTopSections, docCounts, nonTechForModule, nonTechText, existingIndexText, readJourneys, journeyIndexMd, uxSummariesMd, journeyLinks, contextSummary, packIndex, expectationsText, readTranslation, packFile, readPack, confirmItems, acceptChange, markStale, packCounts, mdTables, mdSections, missingSections, stripFrontMatter, sectionRows, visionContext, volumeTables, checkVolumes, toYaml, parseYaml, fill, extractPrompt, extractFence, parseAnswer, projection, nextId, nextRevision, latestRevisionFile, eventLine, frontMatter, today };
+/* ---------- workspace areas, roles and configuration revisions (concept note 16) ---------- */
+/* The POC has no sign-in: the person picks a role in the left panel. This guides the layout; it is not access control. */
+const DEFAULT_ACCESS = { roles: [{ id: 'team-member', label: 'Team member', sees: [] }, { id: 'project-admin', label: 'Project admin', sees: ['setup'] }, { id: 'platform-admin', label: 'Platform admin', sees: ['admin', 'setup'] }], default_role: 'platform-admin' };
+function accessFor(cfg, roleId) {
+  const a = cfg && cfg.access && Array.isArray(cfg.access.roles) && cfg.access.roles.length ? cfg.access : DEFAULT_ACCESS;
+  const roles = a.roles.map(r => ({ id: String(r.id), label: String(r.label || r.id), sees: Array.isArray(r.sees) ? r.sees.map(String) : [] }));
+  const role = roles.find(r => r.id === roleId) || roles.find(r => r.id === a.default_role) || roles[0];
+  return { roles, role, sees: area => role.sees.includes(area) };
+}
+/* The configuration revisions in force: platform = model routing (admin/llm-routing-r0.N), project = project profile (admin/project-profile-r0.N). 'none' until a first revision is saved. */
+function configRev(adminFileNames) {
+  const rev = base => { const f = latestRevisionFile(adminFileNames, base, '.yaml'), m = f && /-(r0\.\d+)\.yaml$/.exec(f); return m ? m[1] : 'none'; };
+  return { platform: rev('llm-routing'), project: rev('project-profile') };
+}
+/* What changed since a run started: [] when nothing, or when the run has no record (older runs). */
+function configChanges(runRev, nowRev) {
+  if (!runRev || !nowRev) return [];
+  return [['platform', 'platform (model routing)'], ['project', 'project (title, domain, packs)']].filter(([k]) => runRev[k] && runRev[k] !== nowRev[k]).map(([k, l]) => `${l} ${runRev[k]} → ${nowRev[k]}`);
+}
+
+const api = { accessFor, configRev, configChanges, LLM_PROVIDERS, LLM_PROMPT_TYPES, emptyLlm, readLlmConfig, checkLlmConfig, llmYaml, resolveRoute, COMPLIANCE_DOMAINS, readCompliancePack, templateOutline, activeCompliance, complianceText, profileYaml, readProfile, readDomainMap, suggestPacks, domainContext, HLD2_CHUNKS, HLD_KINDS, brdIdSet, brdRequirementIds, volumeTableFromBrd, functionIndex, splitFunctions, addFunction, checkHldChunk, readHldChunk, hldCoverage, mergeHldSide, addRevisionRow, docDate, carryText, toolHits, reviewStage, pendingRoles, applyReview, BRD_CHUNKS, checkChunk, splitChunks, mergeChunks, chunkOpen, readChunk, coverageReport, extractTopSections, docCounts, nonTechForModule, nonTechText, existingIndexText, readJourneys, journeyIndexMd, uxSummariesMd, journeyLinks, contextSummary, packIndex, expectationsText, readTranslation, packFile, readPack, confirmItems, acceptChange, markStale, packCounts, mdTables, mdSections, missingSections, stripFrontMatter, sectionRows, visionContext, volumeTables, checkVolumes, toYaml, parseYaml, fill, extractPrompt, extractFence, parseAnswer, projection, nextId, nextRevision, latestRevisionFile, eventLine, frontMatter, today };
 root.SIA = api;
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
