@@ -785,8 +785,59 @@ function complianceText(sel) {
     + sel.map(x => `### ${x.pack.name} (${x.pack.id})${x.pack.standard ? ' – ' + x.pack.standard : ''}\n` + x.rules.map(r => `- ${r.id}${r.title ? ' ' + r.title : ''}: ${r.statement}`).join('\n')).join('\n\n') + '\n';
 }
 /* The project profile as saved (sia/admin/project-profile-r0.N.yaml). */
-function profileYaml(p) { return toYaml({ profile: { project: p.project || '', saved_by: p.saved_by || '', date: p.date || '', compliance: [...(p.compliance || [])].map(String).sort() } }); }
-function readProfile(text) { const y = parseYaml(text).profile || {}; return { project: String(y.project || ''), saved_by: String(y.saved_by || ''), date: String(y.date || ''), compliance: (Array.isArray(y.compliance) ? y.compliance : y.compliance ? [y.compliance] : []).map(String) }; }
+const strList = v => (Array.isArray(v) ? v : v == null || v === '' ? [] : [v]).map(String).filter(Boolean);
+function profileYaml(p) {
+  const o = { project: p.project || '', saved_by: p.saved_by || '', date: p.date || '' };
+  if (p.domain) o.domain = String(p.domain);
+  if (p.domain_other) o.domain_other = String(p.domain_other);
+  for (const k of ['subdomains', 'regions', 'data']) if (p[k] && p[k].length) o[k] = [...p[k]].map(String);
+  o.compliance = [...(p.compliance || [])].map(String).sort();
+  return toYaml({ profile: o });
+}
+function readProfile(text) {
+  const y = ((text && parseYaml(text)) || {}).profile || {};
+  return { project: String(y.project || ''), saved_by: String(y.saved_by || ''), date: String(y.date || ''), domain: String(y.domain || ''), domain_other: String(y.domain_other || ''),
+    subdomains: strList(y.subdomains), regions: strList(y.regions), data: strList(y.data), compliance: strList(y.compliance) };
+}
+/* ---------- business domain: the list of domains, regions and data types, and the packs suggested for them (sia/admin/domains.yaml) ---------- */
+function readDomainMap(text) {
+  const y = parseYaml(text) || {}, named = v => (Array.isArray(v) ? v : []).filter(x => x && x.id).map(x => ({ id: String(x.id), name: String(x.name || x.id) }));
+  return { regions: named(y.regions), data_types: named(y.data_types), note: String(y.note || ''),
+    domains: (Array.isArray(y.domains) ? y.domains : []).filter(d => d && d.id).map(d => ({ id: String(d.id), name: String(d.name || d.id), subdomains: strList(d.subdomains) })),
+    packs: (Array.isArray(y.packs) ? y.packs : []).filter(m => m && m.id).map(m => ({ id: String(m.id), reason: String(m.reason || ''), domains: strList(m.domains), regions: strList(m.regions), data: strList(m.data) })),
+    general: strList(y.general), gaps: (Array.isArray(y.gaps) ? y.gaps : []).filter(g => g && g.text).map(g => ({ domain: String(g.domain || ''), text: String(g.text) })) };
+}
+/* Which packs fit the project. packs = the packs that exist in sia/admin/compliance (readCompliancePack results). Returns
+   { suggested: [{ id, name, reasons, checkRegion }], general: [{ id, name }], gaps: [text], earlier: [{ id, name }] } (earlier = chosen before, no longer matching). */
+function suggestPacks(profile, map, packs) {
+  const have = new Map(packs.map(p => [p.id, p])), dn = id => (map.domains.find(d => d.id === id) || {}).name || id, rn = id => (map.regions.find(r => r.id === id) || {}).name || id, tn = id => (map.data_types.find(t => t.id === id) || {}).name || id;
+  const dom = profile.domain || '', regs = profile.regions || [], data = profile.data || [], out = { suggested: [], general: [], gaps: [], earlier: [] }, seen = new Set();
+  for (const m of map.packs) {
+    const pk = have.get(m.id); if (!pk) continue;
+    const byDom = !!dom && m.domains.includes(dom), byData = m.data.filter(x => data.includes(x));
+    if (!byDom && !byData.length) continue;
+    const regHit = m.regions.filter(r => regs.includes(r));
+    if (m.regions.length && regs.length && !regHit.length) continue;
+    const reasons = [m.reason]; if (byDom) reasons.push('domain: ' + dn(dom)); byData.forEach(x => reasons.push('data: ' + tn(x))); regHit.forEach(r => reasons.push('region: ' + rn(r)));
+    out.suggested.push({ id: pk.id, name: pk.name, reasons, checkRegion: !!m.regions.length && !regs.length }); seen.add(pk.id);
+  }
+  for (const id of map.general) { const pk = have.get(id); if (pk && !seen.has(id)) { out.general.push({ id, name: pk.name }); seen.add(id); } }
+  out.gaps = map.gaps.filter(g => g.domain === dom).map(g => g.text);
+  if (dom && !out.suggested.length) out.gaps.push('No pack matches this domain, region and data yet.');
+  for (const id of profile.compliance || []) if (!seen.has(id) && have.has(id)) out.earlier.push({ id, name: have.get(id).name });
+  return out;
+}
+/* One line for the Vision and Expectations prompts. */
+function domainContext(profile, map) {
+  const names = (list, ids) => ids.map(id => (list.find(x => x.id === id) || {}).name || id);
+  const d = profile.domain ? (map.domains.find(x => x.id === profile.domain) || {}).name || profile.domain : '', parts = [];
+  if (!d && !profile.domain_other) return 'not stated';
+  parts.push(d === 'Other' || !d ? profile.domain_other || d : d + (profile.domain_other ? ' (' + profile.domain_other + ')' : ''));
+  if (profile.subdomains.length) parts.push('sub-domains: ' + profile.subdomains.join(', '));
+  if (profile.regions.length) parts.push('regions: ' + names(map.regions, profile.regions).join(', '));
+  if (profile.data.length) parts.push('sensitive data: ' + names(map.data_types, profile.data).join('; '));
+  return parts.join('; ');
+}
 
 /* ---------- Admin: model profiles and routing (design only; manual mode stays the last fallback) ---------- */
 const LLM_PROVIDERS = ['anthropic', 'openai', 'google', 'ollama'], LLM_PROMPT_TYPES = ['vision', 'translator', 'journeys', 'BRD', 'HLD'];
@@ -835,7 +886,7 @@ function resolveRoute(c, q) {
   order.push({ id: 'manual', ok: true, why: '' });
   return { rule: hit ? hit.id : '', order, first: order.find(o => o.ok).id };
 }
-const api = { LLM_PROVIDERS, LLM_PROMPT_TYPES, emptyLlm, readLlmConfig, checkLlmConfig, llmYaml, resolveRoute, COMPLIANCE_DOMAINS, readCompliancePack, templateOutline, activeCompliance, complianceText, profileYaml, readProfile, HLD2_CHUNKS, HLD_KINDS, brdIdSet, brdRequirementIds, volumeTableFromBrd, functionIndex, splitFunctions, addFunction, checkHldChunk, readHldChunk, hldCoverage, mergeHldSide, addRevisionRow, docDate, carryText, toolHits, reviewStage, pendingRoles, applyReview, BRD_CHUNKS, checkChunk, splitChunks, mergeChunks, chunkOpen, readChunk, coverageReport, extractTopSections, docCounts, nonTechForModule, nonTechText, existingIndexText, readJourneys, journeyIndexMd, uxSummariesMd, journeyLinks, contextSummary, packIndex, expectationsText, readTranslation, packFile, readPack, confirmItems, acceptChange, markStale, packCounts, mdTables, mdSections, missingSections, stripFrontMatter, sectionRows, visionContext, volumeTables, checkVolumes, toYaml, parseYaml, fill, extractPrompt, extractFence, parseAnswer, projection, nextId, nextRevision, latestRevisionFile, eventLine, frontMatter, today };
+const api = { LLM_PROVIDERS, LLM_PROMPT_TYPES, emptyLlm, readLlmConfig, checkLlmConfig, llmYaml, resolveRoute, COMPLIANCE_DOMAINS, readCompliancePack, templateOutline, activeCompliance, complianceText, profileYaml, readProfile, readDomainMap, suggestPacks, domainContext, HLD2_CHUNKS, HLD_KINDS, brdIdSet, brdRequirementIds, volumeTableFromBrd, functionIndex, splitFunctions, addFunction, checkHldChunk, readHldChunk, hldCoverage, mergeHldSide, addRevisionRow, docDate, carryText, toolHits, reviewStage, pendingRoles, applyReview, BRD_CHUNKS, checkChunk, splitChunks, mergeChunks, chunkOpen, readChunk, coverageReport, extractTopSections, docCounts, nonTechForModule, nonTechText, existingIndexText, readJourneys, journeyIndexMd, uxSummariesMd, journeyLinks, contextSummary, packIndex, expectationsText, readTranslation, packFile, readPack, confirmItems, acceptChange, markStale, packCounts, mdTables, mdSections, missingSections, stripFrontMatter, sectionRows, visionContext, volumeTables, checkVolumes, toYaml, parseYaml, fill, extractPrompt, extractFence, parseAnswer, projection, nextId, nextRevision, latestRevisionFile, eventLine, frontMatter, today };
 root.SIA = api;
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

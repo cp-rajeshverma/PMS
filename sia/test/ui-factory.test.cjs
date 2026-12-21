@@ -2,8 +2,8 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const fx = require('./fixture.cjs').build(), SIA = fx.SIA, REPO = fx.REPO;
 global.window = global; process.on('exit', () => require('./fixture.cjs').clean(fx.tmp)); global.document = { getElementById: () => null };
-const C = require(SIA + '/js/core.js'); global.SIA_FS = null;
-vm.runInThisContext(fs.readFileSync(SIA + '/js/factory.js', 'utf8'), { filename: 'factory.js' });
+const C = require(SIA + '/web/js/core.js'); global.SIA_FS = null;
+vm.runInThisContext(fs.readFileSync(SIA + '/web/js/factory.js', 'utf8'), { filename: 'factory.js' });
 const abs = (h, p) => path.join(h, p);
 const FS = {
   list: async (h, d) => fs.readdirSync(abs(h, d), { withFileTypes: true }).map(e => ({ name: e.name, kind: e.isDirectory() ? 'directory' : 'file' })),

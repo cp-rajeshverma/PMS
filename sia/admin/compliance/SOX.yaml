@@ -1,0 +1,40 @@
+# Compliance pack (starter checklist for the POC). Edit by saving a new revision; SIA and SMD only read it.
+id: SOX
+name: SOX IT controls (financial reporting, US)
+domain: industry
+standard: Sarbanes-Oxley Act (US), IT general controls
+status: Starter
+scope: Solutions whose data or processing feeds financial reporting
+owner: Enterprise architect
+note: "A short checklist of what a reviewer looks for in the design documents. It is not the text of the standard; the compliance owner confirms and completes it before it is relied on."
+rules:
+  - id: SOX-01
+    title: "Financial scope identified"
+    statement: "The functions and data that feed financial reports are identified in the requirements and the design."
+    stages: [2, 3]
+    artifacts: [BRD, HLD]
+  - id: SOX-02
+    title: "Access and segregation of duties"
+    statement: "Roles are defined so that no one person can both create and approve a financial transaction; access reviews are described."
+    stages: [2, 3]
+    artifacts: [BRD, HLD]
+  - id: SOX-03
+    title: "Change control"
+    statement: "Changes to in-scope functions and data are approved, tested and traceable to a record."
+    stages: [3]
+    artifacts: [HLD]
+  - id: SOX-04
+    title: "Audit trail"
+    statement: "Every financial transaction and every change to it is logged with who, what and when, and the log cannot be edited."
+    stages: [3]
+    artifacts: [HLD]
+  - id: SOX-05
+    title: "Operations and recovery"
+    statement: "Batch and interface jobs are monitored, failures are handled, and backup and recovery of financial data are stated."
+    stages: [3]
+    artifacts: [HLD]
+  - id: SOX-06
+    title: "Evidence for auditors"
+    statement: "The evidence an auditor can ask for (reports, logs, approvals) is listed, with where it is kept and for how long."
+    stages: [2, 3]
+    artifacts: [BRD, HLD]

@@ -1,0 +1,40 @@
+# Compliance pack (starter checklist for the POC). Edit by saving a new revision; SIA and SMD only read it.
+id: GDPR
+name: GDPR and UK GDPR (personal data, EU and UK)
+domain: industry
+standard: General Data Protection Regulation (EU) and UK GDPR
+status: Starter
+scope: Solutions that process personal data of people in the EU or the UK
+owner: Enterprise architect
+note: "A short checklist of what a reviewer looks for in the design documents. It is not the text of the standard; the compliance owner confirms and completes it before it is relied on."
+rules:
+  - id: GDPR-01
+    title: "Personal data identified"
+    statement: "Every personal data item is identified in the requirements and the data model, with the purpose it is kept for."
+    stages: [2, 3]
+    artifacts: [BRD, HLD]
+  - id: GDPR-02
+    title: "Lawful basis and purpose"
+    statement: "Each purpose of processing has a stated lawful basis, and data is not reused for another purpose without a new basis."
+    stages: [2]
+    artifacts: [BRD]
+  - id: GDPR-03
+    title: "Minimisation and retention"
+    statement: "Only the data needed is collected, and a retention period and a deletion step are stated for each kind of personal data."
+    stages: [2, 3]
+    artifacts: [BRD, HLD]
+  - id: GDPR-04
+    title: "Rights of the person"
+    statement: "Access, correction, erasure and export of a person's data are supported by design: who handles the request, how, and within what time."
+    stages: [2, 3]
+    artifacts: [BRD, HLD]
+  - id: GDPR-05
+    title: "Security and breach handling"
+    statement: "Access is limited by role, data is protected in transit and at rest, access is logged, and breach detection and notification steps are assigned."
+    stages: [3]
+    artifacts: [HLD]
+  - id: GDPR-06
+    title: "Processors and transfers"
+    statement: "Where data is stored and processed is stated, and third-party processors and transfers outside the EU or UK are listed with their safeguards."
+    stages: [3]
+    artifacts: [HLD]

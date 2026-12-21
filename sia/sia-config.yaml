@@ -1,5 +1,5 @@
 # SIA configuration - first slice (POC)
-# Read by sia/index.html. SMD never reads this file.
+# Read by sia/web/index.html. SMD never reads this file.
 app: PMS
 prj: PMS
 project_name: Payroll Management System

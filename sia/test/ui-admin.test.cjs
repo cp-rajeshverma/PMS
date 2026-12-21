@@ -1,6 +1,6 @@
 /* UI test: the Admin screen (compliance packs, templates, model routing) against a temporary copy of the repository. Run: node sia/test/ui-admin.test.cjs */
 const fs=require('fs'),path=require('path'),fx=require('./fixture.cjs').build(),H=fx.tmp;process.on('exit',()=>require('./fixture.cjs').clean(fx.tmp));
-global.window={};const C=require(H+'/sia/js/core.js');global.window.SIA=C;C.views={};
+global.window={};const C=require(H+'/sia/web/js/core.js');global.window.SIA=C;C.views={};
 const R=(root)=>p=>path.join(root,p);const sia=R(H+'/sia'),repo=R(H+'/repo');
 const mk=(h)=>({
  list:async(hd,p)=>{const d=h(hd)(p||'');return fs.readdirSync(d,{withFileTypes:true}).map(e=>({name:e.name,kind:e.isDirectory()?'directory':'file'}))},
@@ -11,7 +11,7 @@ const mk=(h)=>({
 const fsx=mk(hd=>hd==='SIA'?sia:repo);
 const ctx={state:{sia:'SIA',repo:'REPO',cfg:C.parseYaml(fs.readFileSync(H+'/sia/sia-config.yaml','utf8'))},fs:fsx,refresh:async()=>{}};
 const t=(n,c)=>{console.log(c?'ok   ':'FAIL ',n);if(!c)process.exitCode=1;};
-require(H+'/sia/js/admin.js');
+require(H+'/sia/web/js/admin.js');
 (async()=>{
  const el={innerHTML:'',onclick:null,onchange:null};
  C.views.admin(el,'compliance',ctx);await new Promise(r=>setTimeout(r,200));

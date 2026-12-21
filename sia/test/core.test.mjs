@@ -1,8 +1,8 @@
-// Tests for sia/js/core.js. Run: node sia/test/core.test.mjs
+// Tests for sia/web/js/core.js. Run: node sia/test/core.test.mjs
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
 const require = createRequire(import.meta.url);
-const C = require('../js/core.js');
+const C = require('../web/js/core.js');
 let n = 0;
 const t = (name, fn) => { fn(); n++; console.log('ok  ' + name); };
 
@@ -621,6 +621,32 @@ t('routing picks the first matching rule, skips a model that is too small and al
   const r3 = C.resolveRoute(LLM, { type: 'vision', stage: 0, chunk: '', chars: 5000 }); assert.deepEqual(r3.order.map(o => o.id), ['local', 'main-a', 'manual']);
   const none = C.resolveRoute(LLM, { type: 'journeys', stage: 1, chunk: '', chars: 5000 }); assert.equal(none.rule, ''); assert.deepEqual(none.order.map(o => o.id), ['manual']); assert.equal(none.first, 'manual');
   assert.equal(C.resolveRoute(C.emptyLlm(), { type: 'HLD', stage: 3, chunk: 'F-A', chars: 1 }).first, 'manual');
+});
+
+const fsx = require('node:fs'), DM = C.readDomainMap(fsx.readFileSync(new URL('../admin/domains.yaml', import.meta.url), 'utf8'));
+const PK = fsx.readdirSync(new URL('../admin/compliance/', import.meta.url)).map(f => C.readCompliancePack(fsx.readFileSync(new URL('../admin/compliance/' + f, import.meta.url), 'utf8')));
+const SUG = p => C.suggestPacks({ domain: '', subdomains: [], regions: [], data: [], compliance: [], ...p }, DM, PK);
+t('every pack named in domains.yaml exists and every pack file parses with rules', () => {
+  const ids = new Set(PK.map(p => p.id)); for (const m of DM.packs) assert.ok(ids.has(m.id), 'no pack file for ' + m.id);
+  for (const id of DM.general) assert.ok(ids.has(id), 'no pack file for ' + id); for (const p of PK) assert.ok(p.rules.length >= 5, p.id);
+  for (const m of DM.packs) { for (const d of m.domains) assert.ok(DM.domains.some(x => x.id === d), m.id + ' domain ' + d); for (const r of m.regions) assert.ok(DM.regions.some(x => x.id === r), m.id + ' region ' + r); for (const x of m.data) assert.ok(DM.data_types.some(y => y.id === x), m.id + ' data ' + x); }
+});
+t('suggestions follow domain, region and data; a missing region is flagged, a wrong region excludes', () => {
+  assert.deepEqual(SUG({ domain: 'hr', regions: ['IN'], data: ['personal'] }).suggested.map(x => x.id), ['DPDP']);
+  assert.deepEqual(SUG({ domain: 'healthcare', regions: ['US'], data: ['health'] }).suggested.map(x => x.id), ['HIPAA', 'WCAG']);
+  assert.deepEqual(SUG({ domain: 'healthcare', regions: ['IN'], data: ['health'] }).suggested.map(x => x.id), ['WCAG']);
+  const b = SUG({ domain: 'banking', data: ['cards', 'personal'] }); assert.ok(b.suggested.find(x => x.id === 'PCIDSS') && !b.suggested.find(x => x.id === 'PCIDSS').checkRegion); assert.ok(b.suggested.find(x => x.id === 'GDPR').checkRegion);
+  assert.deepEqual(SUG({}).suggested, []); assert.ok(SUG({ domain: 'banking' }).gaps.length >= 1); assert.deepEqual(SUG({}).general.map(x => x.id), ['ISO27001', 'TOGAF', 'SAFE']);
+  assert.deepEqual(SUG({ domain: 'hr', regions: ['IN'], data: ['personal'], compliance: ['HIPAA', 'SAFE'] }).earlier.map(x => x.id), ['HIPAA']);
+});
+t('the profile keeps domain fields through a round trip and an old profile still reads', () => {
+  const p = { project: 'X', saved_by: 'R', date: '2026-12-20', domain: 'hr', domain_other: '', subdomains: ['Payroll', 'Leave'], regions: ['IN'], data: ['personal'], compliance: ['DPDP'] };
+  assert.deepEqual(C.readProfile(C.profileYaml(p)), p);
+  const old = C.readProfile(C.profileYaml({ project: 'PMS', compliance: ['TOGAF'] })); assert.equal(old.domain, ''); assert.deepEqual(old.regions, []); assert.deepEqual(C.readProfile(''), { project: '', saved_by: '', date: '', domain: '', domain_other: '', subdomains: [], regions: [], data: [], compliance: [] });
+});
+t('the domain line for prompts is readable and says "not stated" when empty', () => {
+  assert.equal(C.domainContext(C.readProfile(''), DM), 'not stated');
+  assert.equal(C.domainContext({ domain: 'hr', subdomains: ['Payroll'], regions: ['IN'], data: ['personal'], domain_other: '' }, DM), 'HR and payroll; sub-domains: Payroll; regions: India; sensitive data: Personal data of people (names, contact, identifiers, pay)');
 });
 
 console.log(`\n${n} tests passed`);

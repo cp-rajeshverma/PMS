@@ -133,6 +133,6 @@ sia:                              # v1.3 – SIA lane (read-only; added 2026-12-
   runs_glob: sia/runs/*/run.yaml
   packs_glob: sia/packs/*/*.yaml  # latest revision file per pack is current
   events_log: sia/events.log
-  page: sia/index.html            # linked as ../../sia/index.html from smd/web/
+  page: sia/web/index.html        # linked as ../../sia/web/index.html from smd/web/
   exclude_from_official: ["sia/runs/**"]   # artifacts, coverage, findings, gap and quality scores, repo KPIs
   stage0_addendum: [Vision]       # artifact types shown on a signed-off stage without changing it

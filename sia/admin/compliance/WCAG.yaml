@@ -1,0 +1,40 @@
+# Compliance pack (starter checklist for the POC). Edit by saving a new revision; SIA and SMD only read it.
+id: WCAG
+name: WCAG 2.2 (accessibility)
+domain: it
+standard: Web Content Accessibility Guidelines 2.2
+status: Starter
+scope: Screens and documents that people outside the team use
+owner: Product owner
+note: "A short checklist of what a reviewer looks for in the design documents. It is not the text of the standard; the compliance owner confirms and completes it before it is relied on."
+rules:
+  - id: WCAG-01
+    title: "Target level stated"
+    statement: "The accessibility level the product aims for (for example AA) is stated and applies to every screen."
+    stages: [2]
+    artifacts: [BRD]
+  - id: WCAG-02
+    title: "Keyboard operation"
+    statement: "Every function can be used with a keyboard alone, and the focus order follows the reading order."
+    stages: [3]
+    artifacts: [HLD]
+  - id: WCAG-03
+    title: "Text alternatives and labels"
+    statement: "Images, icons and form fields have text labels, and errors are explained in words, not by colour alone."
+    stages: [3]
+    artifacts: [HLD]
+  - id: WCAG-04
+    title: "Contrast and resizing"
+    statement: "Text and controls meet the contrast target, and the screen stays usable when text is enlarged."
+    stages: [3]
+    artifacts: [HLD]
+  - id: WCAG-05
+    title: "Time and motion"
+    statement: "Time limits can be extended or turned off, and moving content can be paused."
+    stages: [3]
+    artifacts: [HLD]
+  - id: WCAG-06
+    title: "Tested for accessibility"
+    statement: "Accessibility checks are part of the acceptance criteria and the test plan."
+    stages: [2, 3]
+    artifacts: [BRD, HLD]

@@ -20,7 +20,7 @@
 - SIA data **never** changes any stage status, percent, gate decision, health, quality score, gap score or metric. It is shown in its own lane.
 - The sandbox (`sia/runs/**`) is never treated as an approved or master artifact. Promotion of a sandbox document into `docs/` is out of scope.
 - PR-03 wording: the SIA lane never names a tool, model or agent. Use "SIA run", "review chunk", "on behalf of".
-- Links stay relative (`meta.repo_rel_prefix`). The SIA page is reached from `smd/web/` at `../../sia/index.html`.
+- Links stay relative (`meta.repo_rel_prefix`). The SIA page is reached from `smd/web/` at `../../sia/web/index.html`.
 - If `sia/` does not exist yet, build everything but show "No SIA runs yet", which is correct.
  
 ## 2. Inputs to read first
@@ -40,7 +40,7 @@ sia:                              # v1.3 – SIA lane (read-only)
   runs_glob: sia/runs/*/run.yaml
   packs_glob: sia/packs/*/*.yaml  # latest revision file per pack is current
   events_log: sia/events.log
-  page: sia/index.html            # linked as ../../sia/index.html from smd/web/
+  page: sia/web/index.html           # linked as ../../sia/web/index.html from smd/web/
   exclude_from_official: ["sia/runs/**"]   # artifacts, coverage, findings, gap and quality scores, repo KPIs
   stage0_addendum: [Vision]       # artifact types shown on a signed-off stage without changing it
 ```
@@ -75,7 +75,7 @@ coverage: { total: 6, covered: 6, orphans: 0 }
 3. **Data.** Extend `smd-data.json` (generate prompt §7), keeping existing data. Set `meta.smd_version` to `"1.3"`. Add:
  
 ```json
-"sia": { "present": true, "page": "../../sia/index.html",
+"sia": { "present": true, "page": "../../sia/web/index.html",
   "packs": { "nontech": { "confirmed": 0, "proposed": 0, "changed": 0 }, "tech": { "confirmed": 0, "proposed": 0, "changed": 0 }, "revision": "r0.1" },
   "runs": [ { "id": "RUN-001", "status": "Active", "started": "", "path": "sia/runs/RUN-001/run.yaml",
     "coverage": { "total": 0, "covered": 0, "orphans": 0 },
@@ -107,7 +107,7 @@ coverage: { total: 6, covered: 6, orphans: 0 }
  
 ## 4. Acceptance criteria
  
-- [ ] Opening `smd/web/PMS_SMD_Dashboard.html` shows a top bar with `SMD | SIA`; the SIA link opens `../../sia/index.html` when it exists.
+- [ ] Opening `smd/web/PMS_SMD_Dashboard.html` shows a top bar with `SMD | SIA`; the SIA link opens `../../sia/web/index.html` when it exists.
 - [ ] With a sandbox run present, `#/sia` lists runs, chunk statuses, pending reviews by role, pack counts and coverage.
 - [ ] No number on the Overview (stages, artifacts approved, stories, findings, gap or quality scores, health) changes because of any file under `sia/`.
 - [ ] No document under `sia/runs/` appears in the artifact register, coverage or findings.

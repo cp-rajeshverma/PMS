@@ -5,8 +5,9 @@ A short guide for the person running SIA (SDLC in Action). It covers what to do,
 ## 1. Before you start
 
 1. Use **Chrome or Edge**. SIA needs the browser's folder access.
-2. Open `sia/index.html`.
+2. Open `sia/web/index.html`. (`sia/web/PMS_SIA.html` is the same page as one file with a built-in copy of the data; it needs no folders to be connected.)
 3. On **Setup**, connect two folders: the **repository folder** (the one that holds `docs`, `templates` and `sia`; read only) and the **sia folder** (read and write).
+3a. On **Setup**, give your idea a **title**, then choose its **business domain**, sub-domains, regions and sensitive data. SIA suggests the compliance packs that usually apply (you tick or untick each one, and can add general packs) and uses the domain in the Vision and Expectations prompts. Save both; each save is a new revision in `sia/admin/`. The packs are starter checklists and the compliance owner decides.
 4. **After every reload or reopen of the page, connect both folders again.** The browser forgets the permission. If a page says a template or an anchor "could not be read" or "repository not connected", this is almost always the cause.
 5. After SIA itself has been updated, reload with **Ctrl+F5** so the browser loads the new files instead of the old ones.
 6. Start a run under **Runs** (or pick the active run in the left panel). Everything SIA writes goes into that run's folder under `sia/runs/`.

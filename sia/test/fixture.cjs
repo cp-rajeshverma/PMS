@@ -12,7 +12,7 @@ function build() {
   const hldLater = f => /PMS-HLD-Part02-M3-LMS-Functional(-sources)?-r0\.(\d+)\.(md|yaml)$/.test(f) && +/-r0\.(\d+)\./.exec(f)[1] > 2;
   copy(path.join(ROOT, 'sia'), SIA, f => !/[\\/]sia[\\/](test|runs[\\/]RUN-002)[\\/]/.test(f) && !hldLater(f) && !/[\\/]sia[\\/]admin[\\/](project-profile|llm-routing)-/.test(f));
   fs.writeFileSync(path.join(SIA, 'events.log'), '');
-  const C = require(path.join(SIA, 'js', 'core.js')), ry = path.join(SIA, 'runs', 'RUN-001', 'run.yaml'), run = C.parseYaml(fs.readFileSync(ry, 'utf8'));
+  const C = require(path.join(SIA, 'web', 'js', 'core.js')), ry = path.join(SIA, 'runs', 'RUN-001', 'run.yaml'), run = C.parseYaml(fs.readFileSync(ry, 'utf8'));
   run.documents = (run.documents || []).filter(d => d.type !== 'HLD'); fs.writeFileSync(ry, C.toYaml(run));
   for (const f of ['docs/03-hld/PMS-HLD-Part02-Functional.md', 'docs/03-hld/PMS-HLD-Part03-Datamodel.md', 'docs/02-brd/PMS-BRD.md']) copy(path.join(ROOT, f), path.join(REPO, f));
   copy(path.join(ROOT, 'templates'), path.join(REPO, 'templates'));

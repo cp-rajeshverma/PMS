@@ -86,7 +86,7 @@ function gapYaml() { return Object.keys(V.gaps).length ? S.toYaml(V.gaps).trim()
 async function buildPrompt(ctx, mode) {
   const { state, fs } = ctx, cfg = state.cfg, run = state.runs.find(r => r.id === V.runId);
   const names = run ? (await fs.list(state.sia, `runs/${run.id}/docs/00-vision`).catch(() => [])).map(x => x.name) : [];
-  const f = S.fill(V.files.prompt, { PROJECT_NAME: cfg.project_name, PRJ: cfg.prj, AUTHOR: cfg.author, DATE: fmtDate(), MODE: mode, VISION_ANSWERS_YAML: answersYaml(),
+  const f = S.fill(V.files.prompt, { PROJECT_NAME: cfg.project_name, PRJ: cfg.prj, DOMAIN_CONTEXT: ctx.domainText(), AUTHOR: cfg.author, DATE: fmtDate(), MODE: mode, VISION_ANSWERS_YAML: answersYaml(),
     GROWTH_PCT: V.growth, VOLUME_TABLE: S.volumeTables(V.vol, V.growth, cfg.projection_years || 5), GAP_ANSWERS_YAML: gapYaml(), TEMPLATE_TEXT: V.files.template,
     REVISION: S.nextRevision(names, `${cfg.prj}-VISION-001`).rev });
   V.mode = mode; V.prompt = f.text; V.paste = ''; V.gapQs = null; V.doc = null; V.error = f.missing.length ? 'Unfilled placeholders: ' + f.missing.join(', ') : '';

@@ -48,7 +48,7 @@ function buildPrompt(ctx) {
   const cfg = ctx.state.cfg, ask = X.exps.filter(e => e.status === 'Draft');
   if (!ask.length) throw new Error('There is nothing new to translate. Add an expectation first.');
   const c = S.contextSummary(X.context);
-  const f = S.fill(X.tpl, { PROJECT_NAME: cfg.project_name, PRJ: cfg.prj, MODULE_LIST: (cfg.modules || []).join(', ') || 'EIMS, AMS, LMS, SMS, SUP', ...c, PACK_INDEX: S.packIndex(X.packs), EXPECTATIONS: S.expectationsText(ask) });
+  const f = S.fill(X.tpl, { PROJECT_NAME: cfg.project_name, PRJ: cfg.prj, DOMAIN_CONTEXT: ctx.domainText(), MODULE_LIST: (cfg.modules || []).join(', ') || 'EIMS, AMS, LMS, SMS, SUP', ...c, PACK_INDEX: S.packIndex(X.packs), EXPECTATIONS: S.expectationsText(ask) });
   X.prompt = f.text; X.asked = ask.map(e => e.exp); X.paste = ''; X.error = f.missing.length ? 'Unfilled placeholders: ' + f.missing.join(', ') : '';
 }
 function readAnswer() {

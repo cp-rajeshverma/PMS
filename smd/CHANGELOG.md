@@ -1,5 +1,10 @@
 # SMD changelog
 
+## 2026-12-20 – layout: one top bar on SMD and SIA; SIA moved to sia/web
+
+- SMD now has the same top bar as SIA: `SIA | SMD` on the left and `SMD · SDLC Monitoring & Dashboard · <project>` on the right (SIA shows `SIA · SDLC in Action · <project>`). The name block at the top of the left panel and the small SIA | SMD strip in the content area are gone. The bar stays at the top while scrolling and is not printed.
+- The SIA web app moved from `sia/index.html` and `sia/js/` to `sia/web/` (like `smd/web/`). The SMD link to SIA is now `../../sia/web/index.html` (`smd/smd-config.yaml`, `sia.page` in `smd-data.json`); the SIA file index in `smd-data.json` lists the new paths. `smd/refresh-sia.mjs` reads `sia/web/js/core.js`. No official figure changed.
+
 ## 2026-12-19 23:56 IST – refresh (SIA: BRD module drafts; no official figure changed)
 
 - Refreshed from commit `0894d54`. SIA lane: 2 runs, 6 sandbox documents, 19 review chunks (9 reviews pending, 0 needing regeneration); packs: non-tech r0.30, tech r0.1; 97 events; compliance: 5 pack(s) read, none in force.

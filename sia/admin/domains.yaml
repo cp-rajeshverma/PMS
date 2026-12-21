@@ -1,0 +1,130 @@
+# Business domains and the compliance packs SIA suggests for them (read by the SIA Setup page; SMD does not read it).
+# Edit by saving a new file revision in git; the page only reads it. To support a new industry, add a domain here and, if needed, a pack under compliance/.
+# A pack is suggested when the project's domain OR one of its sensitive data types matches, AND (the pack names no region OR one of its regions is chosen).
+# If no region is chosen yet, a region-bound pack is still suggested, marked "check the region".
+version: 1
+note: "Suggestions only. The compliance owner decides which packs apply. The packs are starter checklists, not legal advice."
+regions:
+  - id: IN
+    name: India
+  - id: EU
+    name: European Union and EEA
+  - id: UK
+    name: United Kingdom
+  - id: US
+    name: United States
+  - id: ME
+    name: Middle East
+  - id: APAC
+    name: Other Asia-Pacific
+  - id: OTHER
+    name: Other regions
+data_types:
+  - id: personal
+    name: Personal data of people (names, contact, identifiers, pay)
+  - id: health
+    name: Health data
+  - id: cards
+    name: Payment card data
+  - id: children
+    name: Data of children
+  - id: financial
+    name: Financial records or transactions
+domains:
+  - id: healthcare
+    name: Healthcare
+    subdomains: [Clinical records, Claims and billing, Pharmacy, Telehealth, Medical devices, Public health]
+  - id: education
+    name: Education
+    subdomains: [Admissions, Learning management, Student records, Examinations, Fees and finance]
+  - id: retail
+    name: Retail and e-commerce
+    subdomains: [Online store, Point of sale, Inventory and supply, Loyalty, Delivery]
+  - id: banking
+    name: Banking and financial services
+    subdomains: [Retail banking, Payments, Cards, Lending, Treasury and markets, Know your customer, Wealth management]
+  - id: insurance
+    name: Insurance
+    subdomains: [Policy administration, Claims, Underwriting, Distribution and agents]
+  - id: public
+    name: Public sector and government
+    subdomains: [Citizen services, Licences and permits, Tax and revenue, Social benefits, Records]
+  - id: telecom
+    name: Telecom
+    subdomains: [Billing, Network operations, Customer care, Service provisioning]
+  - id: manufacturing
+    name: Manufacturing
+    subdomains: [Production planning, Quality, Maintenance, Supply chain]
+  - id: travel
+    name: Travel and hospitality
+    subdomains: [Booking, Loyalty, Operations]
+  - id: hr
+    name: HR and payroll
+    subdomains: [Payroll, Attendance, Leave, Employee records, Recruitment, Performance]
+  - id: other
+    name: Other
+    subdomains: []
+packs:
+  - id: HIPAA
+    reason: Health data in the United States
+    domains: [healthcare]
+    regions: [US]
+    data: [health]
+  - id: PCIDSS
+    reason: Payment card data is stored, processed or sent
+    domains: []
+    regions: []
+    data: [cards]
+  - id: TMF
+    reason: Telecom business processes, information model and APIs
+    domains: [telecom]
+    regions: []
+    data: []
+  - id: GDPR
+    reason: Personal data of people in the EU or the UK
+    domains: []
+    regions: [EU, UK]
+    data: [personal]
+  - id: DPDP
+    reason: Personal data of people in India
+    domains: []
+    regions: [IN]
+    data: [personal]
+  - id: FERPA
+    reason: Student education records in the United States
+    domains: [education]
+    regions: [US]
+    data: []
+  - id: SOX
+    reason: Financial reporting controls for US-listed organisations
+    domains: [banking, insurance]
+    regions: [US]
+    data: [financial]
+  - id: AMLKYC
+    reason: Customer identification and financial-crime controls
+    domains: [banking]
+    regions: []
+    data: []
+  - id: WCAG
+    reason: Public-facing screens that everyone must be able to use
+    domains: [public, education, retail, travel, banking, insurance, healthcare]
+    regions: []
+    data: []
+general: [ISO27001, TOGAF, SAFE]
+gaps:
+  - domain: healthcare
+    text: "HIPAA covers the United States only. There is no pack yet for health rules of other regions."
+  - domain: banking
+    text: "No pack yet for payments regulation (for example PSD2), prudential rules or local banking rules. Ask the compliance owner to add packs."
+  - domain: insurance
+    text: "No pack yet for insurance regulation (for example Solvency II or local insurance law)."
+  - domain: retail
+    text: "No pack yet for consumer-protection and e-commerce rules."
+  - domain: public
+    text: "No pack yet for government security baselines or records law."
+  - domain: manufacturing
+    text: "No pack yet for industry standards such as quality management or functional safety."
+  - domain: travel
+    text: "No pack yet for travel and hospitality industry rules."
+  - domain: other
+    text: "Describe the domain in your own words; SIA can only suggest from the packs it holds."

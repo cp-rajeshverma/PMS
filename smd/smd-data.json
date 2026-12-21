@@ -17515,8 +17515,8 @@
       "links": []
     },
     {
-      "path": "sia/index.html",
-      "folder": "sia",
+      "path": "sia/web/index.html",
+      "folder": "sia/web",
       "kind": "code",
       "ext": ".html",
       "size": 6706,
@@ -17527,8 +17527,8 @@
       "links": []
     },
     {
-      "path": "sia/js/admin.js",
-      "folder": "sia/js",
+      "path": "sia/web/js/admin.js",
+      "folder": "sia/web/js",
       "kind": "code",
       "ext": ".js",
       "size": 15725,
@@ -17539,8 +17539,8 @@
       "links": []
     },
     {
-      "path": "sia/js/app.js",
-      "folder": "sia/js",
+      "path": "sia/web/js/app.js",
+      "folder": "sia/web/js",
       "kind": "code",
       "ext": ".js",
       "size": 21906,
@@ -17551,8 +17551,8 @@
       "links": []
     },
     {
-      "path": "sia/js/core.js",
-      "folder": "sia/js",
+      "path": "sia/web/js/core.js",
+      "folder": "sia/web/js",
       "kind": "code",
       "ext": ".js",
       "size": 60906,
@@ -17563,8 +17563,8 @@
       "links": []
     },
     {
-      "path": "sia/js/factory.js",
-      "folder": "sia/js",
+      "path": "sia/web/js/factory.js",
+      "folder": "sia/web/js",
       "kind": "code",
       "ext": ".js",
       "size": 46534,
@@ -17575,8 +17575,8 @@
       "links": []
     },
     {
-      "path": "sia/js/journeys.js",
-      "folder": "sia/js",
+      "path": "sia/web/js/journeys.js",
+      "folder": "sia/web/js",
       "kind": "code",
       "ext": ".js",
       "size": 16983,
@@ -17587,8 +17587,8 @@
       "links": []
     },
     {
-      "path": "sia/js/review.js",
-      "folder": "sia/js",
+      "path": "sia/web/js/review.js",
+      "folder": "sia/web/js",
       "kind": "code",
       "ext": ".js",
       "size": 8769,
@@ -17599,8 +17599,8 @@
       "links": []
     },
     {
-      "path": "sia/js/translator.js",
-      "folder": "sia/js",
+      "path": "sia/web/js/translator.js",
+      "folder": "sia/web/js",
       "kind": "code",
       "ext": ".js",
       "size": 19495,
@@ -17611,8 +17611,8 @@
       "links": []
     },
     {
-      "path": "sia/js/vision.js",
-      "folder": "sia/js",
+      "path": "sia/web/js/vision.js",
+      "folder": "sia/web/js",
       "kind": "code",
       "ext": ".js",
       "size": 18579,
@@ -34998,7 +34998,7 @@
   },
   "sia": {
     "present": true,
-    "page": "../../sia/index.html",
+    "page": "../../sia/web/index.html",
     "packs": {
       "nontech": {
         "confirmed": 50,

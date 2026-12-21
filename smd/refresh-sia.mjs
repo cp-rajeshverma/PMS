@@ -1,10 +1,10 @@
 // SMD refresh for the SIA lane (v1.3). Run from the repository root: node smd/refresh-sia.mjs && node smd/build.mjs
 // Reads sia/runs/*/run.yaml, the latest 02-nontech-pack / 02-tech-pack files and sia/events.log, then updates ONLY the sia block, SIA repo_files,
 // activity (new commits), changes_since_last, data_quality.sia_*, meta, a snapshot and CHANGELOG. It stops if any official block would change.
-// It uses sia/js/core.js for the YAML reader and the pending-role rule. Commit the result with: git add smd/smd-data.json smd/CHANGELOG.md smd/snapshots smd/web
+// It uses sia/web/js/core.js for the YAML reader and the pending-role rule. Commit the result with: git add smd/smd-data.json smd/CHANGELOG.md smd/snapshots smd/web
 import fs from 'node:fs'; import path from 'node:path'; import { execSync } from 'node:child_process'; import { createRequire } from 'node:module';
 const ROOT = process.cwd(); const require = createRequire(import.meta.url);
-const SIA = require(path.join(ROOT, 'sia/js/core.js'));
+const SIA = require(path.join(ROOT, 'sia/web/js/core.js'));
 const sh = c => execSync(c, { cwd: ROOT, encoding: 'utf8' }).trim();
 const J = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const data = J('smd/smd-data.json');

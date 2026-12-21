@@ -104,7 +104,7 @@ function view(el, arg, ctx) {
     if (b.dataset.ad === 'save') return guard(async () => {
       const names = (await ctx.fs.list(ctx.state.sia, 'admin').catch(() => [])).map(x => x.name), rev = S.nextRevision(names, 'project-profile', '.yaml');
       const who = (ctx.state.cfg.review_on_behalf_of || {}).person || ctx.state.cfg.author || '';
-      await ctx.fs.writeNew(ctx.state.sia, 'admin/' + rev.file, S.profileYaml({ project: ctx.state.cfg.project_name || ctx.state.cfg.prj, saved_by: who, date: S.today(), compliance: [...A.pick] }));
+      await ctx.fs.writeNew(ctx.state.sia, 'admin/' + rev.file, S.profileYaml({ ...A.profile, project: ctx.state.cfg.project_name || ctx.state.cfg.prj, saved_by: who, date: S.today(), compliance: [...A.pick] }));
       await ctx.fs.appendLine(ctx.state.sia, 'events.log', S.eventLine({ agent: 'Admin', stage: 0, artifact: 'project-profile', outcome: `Compliance packs chosen: ${[...A.pick].sort().join(', ') || 'none'} (${rev.file})` }));
       A.loaded = false; await loadAdmin(ctx); A.notice = `Saved as ${rev.file}. The rules of the chosen packs are added to the prompts built from now on.`; await ctx.refresh();
     });

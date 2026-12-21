@@ -6,7 +6,7 @@ Concept: `SIA/sia-concept-note.md` in the project workspace (v0.1). Decisions ta
 
 ## Open it
 
-1. Open `sia/index.html` in **Chrome or Edge**.
+1. Open `sia/web/index.html` in **Chrome or Edge**. Or open `sia/web/PMS_SIA.html`: one file with a built-in copy of the data (any browser, nothing to connect; what you save stays in the browser and is downloaded from "Saved files"). Rebuild it with `node sia/web/embed/build-single.mjs` (prompt: `sia/prompt/sia-build-single-prompt.md`).
 2. Choose the PMS repository folder (read only) and the `sia` folder (read and write). The browser asks for permission; SIA remembers the folders for next time.
 3. Start a run (Runs page). Work through the steps in the left panel, in order:
    1. **Vision canvas** (S0): answers become a Vision draft and a context pack.
@@ -30,15 +30,19 @@ If the folder pickers do not open when the page is opened as a file, serve the f
 
 ```
 sia/
-├── index.html            the page
-├── js/core.js            pure functions (YAML, prompts, ids, revisions, coverage, review rules); tested
-├── js/app.js             folder access, runs, events, left navigation
-├── js/vision.js          screen 1  Vision canvas
-├── js/translator.js      screen 2  Expectations and translator
-├── js/journeys.js        screen 3  Journeys
-├── js/factory.js         screen 4  Artifact factory (module BRD and HLD Part02, chunk by chunk)
-├── js/review.js          screen 6  Section review
-├── js/admin.js           Admin  Templates and compliance packs
+├── web/                  the web app, like smd/web
+│   ├── index.html        the page (folder access, Chrome or Edge)
+│   ├── PMS_SIA.html      the same page as one file with a built-in data snapshot (generated; do not edit)
+│   ├── embed/            embed-fs.js (built-in folders) and build-single.mjs (builds PMS_SIA.html)
+│   └── js/
+│       ├── core.js       pure functions (YAML, prompts, ids, revisions, coverage, review rules); tested
+│       ├── app.js        folder access, runs, events, left navigation
+│       ├── vision.js     screen 1  Vision canvas
+│       ├── translator.js screen 2  Expectations and translator
+│       ├── journeys.js   screen 3  Journeys
+│       ├── factory.js    screen 4  Artifact factory (module BRD and HLD Part02, chunk by chunk)
+│       ├── review.js     screen 6  Section review
+│       └── admin.js      Admin  Templates and compliance packs
 ├── test/core.test.mjs    node sia/test/core.test.mjs
 ├── sia-config.yaml       settings
 ├── templates/            SIA-only templates

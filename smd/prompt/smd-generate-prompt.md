@@ -187,7 +187,7 @@ sia:                              # v1.3 – SIA lane (read-only)
   runs_glob: sia/runs/*/run.yaml
   packs_glob: sia/packs/*/*.yaml  # latest revision file per pack is current
   events_log: sia/events.log
-  page: sia/index.html            # linked as ../../sia/index.html from smd/web/
+  page: sia/web/index.html           # linked as ../../sia/web/index.html from smd/web/
   exclude_from_official: ["sia/runs/**"]   # artifacts, coverage, findings, gap and quality scores, repo KPIs
   stage0_addendum: [Vision]       # artifact types shown on a signed-off stage without changing it
 ```
@@ -359,7 +359,7 @@ Keep this shape stable. It is designed so the future SDLC-Pipe app can import it
   "changes_since_last": [ { "entity": "", "id": "", "change": "", "from": "", "to": "" } ],
   "data_quality": { "artifacts_declared": 0, "artifacts_inferred": 0, "scores_recomputed": 0, "scores_mismatched": 0,
                     "metric_status_checked": 0, "metric_status_mismatched": 0, "sia_runs_read": 0, "sia_chunks_read": 0, "warnings": [] },
-  "sia": { "present": true, "page": "../../sia/index.html",
+  "sia": { "present": true, "page": "../../sia/web/index.html",
            "packs": { "nontech": { "confirmed": 0, "proposed": 0, "changed": 0 }, "tech": { "confirmed": 0, "proposed": 0, "changed": 0 }, "revision": "r0.1" },
            "runs": [ { "id": "RUN-001", "status": "Active|Closed", "started": "", "path": "sia/runs/RUN-001/run.yaml",
                        "coverage": { "total": 0, "covered": 0, "orphans": 0 },
@@ -430,7 +430,7 @@ UX: a persistent left nav, a breadcrumb, a global search box (artifacts, stories
 - [ ] *(v1.2)* Every metric value on the page equals its MR record; `build.mjs` reports metric statuses checked and mismatched; no record or input file from `memory/metrics/` is linked.
 - [ ] *(v1.2)* `no-data`, `not-applicable` and `target-not-set` metrics are labelled grey or hatched, never Red or 0; with no MR record, `#/metrics` shows "Not measured yet" and a refresh-due entry.
 - [ ] *(v1.2)* With `affects_health: false`, no metric changes health or any gate; the refresh-due list shows ready-to-paste commands for metrics and stale quality scores.
-- [ ] *(v1.3)* The top bar shows `SIA | SMD` (SIA produces, SMD observes); the SIA link opens `../../sia/index.html` when `sia/` exists and is hidden otherwise.
+- [ ] *(v1.3)* The top bar shows `SIA | SMD` (SIA produces, SMD observes); the SIA link opens `../../sia/web/index.html` when `sia/` exists and is hidden otherwise.
 - [ ] *(v1.3)* With a sandbox run present, `#/sia` lists runs, chunk statuses, pending reviews by role, pack counts and coverage; with none, it shows "No SIA runs yet".
 - [ ] *(v1.3)* No number on the Overview (stages, artifacts approved, stories, findings, gap or quality scores, health) changes because of any file under `sia/`; no document under `sia/runs/` appears in the artifact register, coverage or findings; `build.mjs` fails if one does.
 - [ ] *(v1.3)* Stage 0 stays Completed with an unchanged gate when a Vision document is added (addendum row only).

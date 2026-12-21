@@ -1,0 +1,45 @@
+# Compliance pack (starter checklist for the POC). Edit by saving a new revision; SIA and SMD only read it.
+id: ISO27001
+name: ISO/IEC 27001 (information security)
+domain: it
+standard: ISO/IEC 27001 information security management
+status: Starter
+scope: Any solution that holds or processes business or personal data
+owner: Enterprise architect
+note: "A short checklist of what a reviewer looks for in the design documents. It is not the text of the standard; the compliance owner confirms and completes it before it is relied on."
+rules:
+  - id: ISO27001-01
+    title: "Assets and classification"
+    statement: "The data and systems are listed and classified, and the protection each class needs is stated."
+    stages: [2, 3]
+    artifacts: [BRD, HLD]
+  - id: ISO27001-02
+    title: "Access control"
+    statement: "Access follows least privilege, roles are defined per function, and a periodic review of access is described."
+    stages: [3]
+    artifacts: [HLD]
+  - id: ISO27001-03
+    title: "Cryptography and keys"
+    statement: "What is encrypted in transit and at rest is stated, and who owns the keys and how they are rotated."
+    stages: [3]
+    artifacts: [HLD]
+  - id: ISO27001-04
+    title: "Logging and monitoring"
+    statement: "Security-relevant events are logged and monitored, and who is alerted is stated."
+    stages: [3]
+    artifacts: [HLD]
+  - id: ISO27001-05
+    title: "Suppliers and third parties"
+    statement: "Third-party services are listed with the data they see and the security expected of them."
+    stages: [2, 3]
+    artifacts: [BRD, HLD]
+  - id: ISO27001-06
+    title: "Continuity and recovery"
+    statement: "Backup, recovery targets and the steps after a major failure are stated for the data in scope."
+    stages: [3]
+    artifacts: [HLD]
+  - id: ISO27001-07
+    title: "Secure development"
+    statement: "Security testing and the fixing of vulnerabilities are part of the delivery plan and the acceptance criteria."
+    stages: [2, 3]
+    artifacts: [BRD, HLD]

@@ -1,0 +1,40 @@
+# Compliance pack (starter checklist for the POC). Edit by saving a new revision; SIA and SMD only read it.
+id: DPDP
+name: DPDP Act (personal data, India)
+domain: industry
+standard: Digital Personal Data Protection Act, 2023 (India)
+status: Starter
+scope: Solutions that process digital personal data of people in India
+owner: Enterprise architect
+note: "A short checklist of what a reviewer looks for in the design documents. It is not the text of the standard; the compliance owner confirms and completes it before it is relied on."
+rules:
+  - id: DPDP-01
+    title: "Personal data and purpose identified"
+    statement: "Every personal data item and the purpose it is processed for are identified in the requirements and the data model."
+    stages: [2, 3]
+    artifacts: [BRD, HLD]
+  - id: DPDP-02
+    title: "Notice and consent"
+    statement: "Where consent is the basis, the notice, the capture of consent and its withdrawal are designed; other lawful uses are named."
+    stages: [2, 3]
+    artifacts: [BRD, HLD]
+  - id: DPDP-03
+    title: "Accuracy, retention and erasure"
+    statement: "Data is kept accurate, a retention period is stated for each kind of data, and erasure when the purpose ends is designed."
+    stages: [2, 3]
+    artifacts: [BRD, HLD]
+  - id: DPDP-04
+    title: "Rights and grievance redress"
+    statement: "A person can see a summary of their data, correct or erase it, and reach a grievance contact; who handles each request is stated."
+    stages: [2, 3]
+    artifacts: [BRD, HLD]
+  - id: DPDP-05
+    title: "Security safeguards and breach intimation"
+    statement: "Reasonable security safeguards are described, and the steps to inform the authority and the people affected after a breach are assigned."
+    stages: [3]
+    artifacts: [HLD]
+  - id: DPDP-06
+    title: "Children and transfers"
+    statement: "Where users may be under 18, parental consent and the limits on tracking are designed; transfers outside India are checked against the restrictions in force."
+    stages: [2, 3]
+    artifacts: [BRD, HLD]
