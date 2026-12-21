@@ -106,6 +106,7 @@ if (data.sia !== undefined) {
     if (S.compliance !== undefined) { const c = S.compliance; if (!c || !Array.isArray(c.packs) || !c.profile || !Array.isArray(c.profile.compliance)) bad('sia.compliance needs packs and profile.compliance lists'); else { for (const id of c.profile.compliance) if (!c.packs.some(p => p.id === id)) bad('sia.compliance: the profile names pack ' + id + ' that is not among the packs read'); (c.unreadable || []).forEach(u => bad('sia.compliance: ' + u)); } }
     for (const r of S.runs || []) {
       if (!r.id || !Array.isArray(r.documents)) { bad(`run ${r.id || '?'}: id or documents missing`); continue; }
+      if (r.config_rev && (typeof r.config_rev !== 'object' || r.config_rev.platform === undefined || r.config_rev.project === undefined)) bad(`run ${r.id}: config_rev needs platform and project`);
       if (r.path && !fs.existsSync(path.join(ROOT, r.path))) sbroken.push(r.path);
       for (const d of r.documents) {
         if (!Array.isArray(d.chunks)) bad(`${r.id} ${d.code}: chunks missing`);
@@ -116,7 +117,7 @@ if (data.sia !== undefined) {
 }
 const scanLeak = (block, list) => (list || []).forEach(o => JSON.stringify(o, (k, v) => { if (typeof v === 'string' && SIA_RUNS.test(v) && /path|file|evidence|source|target|ref/i.test(k)) sleak.push(`${block}: ${v}`); return v; }));
 scanLeak('artifacts', data.artifacts); scanLeak('coverage', data.coverage); scanLeak('findings', data.findings); scanLeak('quality_scores', data.quality_scores);
-if (data.data_quality && data.sia) { data.data_quality.sia_runs_read = (data.sia.runs || []).length;
+if (data.data_quality && data.sia) { data.data_quality.sia_runs_read = (data.sia.runs || []).length; data.data_quality.sia_config_rev_read = (data.sia.runs || []).filter(r => r.config_rev).length;
   data.data_quality.sia_chunks_read = (data.sia.runs || []).reduce((t, r) => t + (r.documents || []).reduce((u, d) => u + (d.chunks || []).length, 0), 0); }
 if (sleak.length) { console.error('SIA error – sandbox paths found in official blocks (sia/runs/** is never official):'); sleak.forEach(x => console.error('  ' + x)); process.exit(1); }
 

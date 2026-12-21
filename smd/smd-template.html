@@ -308,6 +308,7 @@ function chStrip(d){ return `<div class="chstrip">${(d.chunks || []).map(c => `<
   ${(c.reviewers || []).length ? `<div class="ob">Reviewers: ${esc(c.reviewers.join(', '))}</div>` : ''}
   ${c.status === 'Validated' && c.reviewed_by ? `<div class="ob">Validated${c.on_behalf_of ? ' on behalf of ' + esc(c.on_behalf_of) : ''} by ${esc(c.reviewed_by)} · ${fd(c.date)}</div>` : ''}
   ${c.stale_reason ? `<div class="ob">Needs regeneration: ${esc(c.stale_reason)}</div>` : ''}</div>`).join('') || '<span class="muted small">No review chunks yet</span>'}</div>`; }
+const cfgRev = c => { const v = x => !x || x === 'none' ? '—' : esc(x); return c ? `platform ${v(c.platform)} · project ${v(c.project)}` : '—'; };
 function siaDocs(r){ return (r.documents || []).filter(d => modOK((ART[d.code] || {}).module) && qOK(d.code, d.type)).map(d => `<div class="card"><h3 style="margin-top:0">${esc(d.code)} <span class="muted small">${esc(d.type)}${d.revision ? ' · ' + esc(d.revision) : ''} · ${vOf(d.chunks || [])} chunks validated</span></h3>
    ${chStrip(d)}
    <div class="small">Sandbox draft: ${flink(d.path)}${d.master_path ? ` &nbsp;·&nbsp; <b>Shadow run</b> – master: ${flink(d.master_path)}` : ''}</div></div>`).join(''); }
@@ -317,20 +318,21 @@ function vSia(arg){
   const pr = pendByRole(SIA.pending_reviews || []);
   return `<h1>SIA lane</h1><p class="sub">SIA runs, review chunks and pending reviews. ${SIANOTE} Nothing here changes a stage, gate, health, score or metric.</p>
   ${compCard()}
-  ${SRUNS.length ? `<div class="card"><h2>SIA runs (${SRUNS.length})</h2><table class="sortable"><thead><tr><th>Run</th><th>Status</th><th>Started</th><th>Documents</th><th>Chunks validated</th><th>Coverage</th></tr></thead><tbody>
-   ${SRUNS.map(r => `<tr><td><a href="#/sia/run/${encodeURIComponent(r.id)}">${esc(r.id)}</a></td><td>${badge(r.status === 'Active' ? 'In Progress' : 'Completed').replace(/In Progress|Completed/, esc(r.status))}</td><td>${fd(r.started)}</td><td>${(r.documents || []).length}</td><td>${vOf(runChunks(r))}</td><td>${r.coverage ? `${r.coverage.covered}/${r.coverage.total} covered · ${r.coverage.orphans} orphan(s)` : '—'}</td></tr>`).join('')}</tbody></table></div>
+  ${SRUNS.length ? `<div class="card"><h2>SIA runs (${SRUNS.length})</h2><table class="sortable"><thead><tr><th>Run</th><th>Status</th><th>Started</th><th>Documents</th><th>Chunks validated</th><th>Coverage</th><th>Configuration</th><th></th></tr></thead><tbody>
+   ${SRUNS.map(r => `<tr><td><a href="#/sia/run/${encodeURIComponent(r.id)}">${esc(r.id)}</a></td><td>${badge(r.status === 'Active' ? 'In Progress' : 'Completed').replace(/In Progress|Completed/, esc(r.status))}</td><td>${fd(r.started)}</td><td>${(r.documents || []).length}</td><td>${vOf(runChunks(r))}</td><td>${r.coverage ? `${r.coverage.covered}/${r.coverage.total} covered · ${r.coverage.orphans} orphan(s)` : '—'}</td><td class="small">${cfgRev(r.config_rev)}</td><td class="small"><a href="${esc(SIA.page || '')}#/runs/${encodeURIComponent(r.id)}">Open in SIA</a></td></tr>`).join('')}</tbody></table></div>
   ${SRUNS.map(r => `<h2>${esc(r.id)} <span class="muted small">${esc(r.status)}</span></h2>${siaDocs(r)}`).join('')}
   <div class="grid g2"><div class="card"><h2>Pending reviews by role</h2>${pr.length ? `<table><tbody>${pr.map(([r,n]) => `<tr><td>${esc(r)}</td><td>${n}</td></tr>`).join('')}</tbody></table>
    <h3>Waiting</h3>${(SIA.pending_reviews || []).map(p => `<div class="item doing">${esc(p.run)} · ${esc(p.document)} · chunk ${esc(p.chunk)}<small>${esc(p.role)}</small></div>`).join('')}` : '<div class="empty">No pending reviews</div>'}</div>
    <div class="card"><h2>Requirement packs <span class="muted small">${esc(pk.revision || '')}</span></h2><table><thead><tr><th>Pack</th><th>Confirmed</th><th>Proposed</th><th>Changed</th></tr></thead><tbody>${row('Non-tech', pk.nontech || {})}${row('Tech', pk.tech || {})}</tbody></table>
-   <p class="small muted">Review chunks needing regeneration: ${SIA.stale_chunks || 0} · SIA events: ${SIA.events || 0}</p></div></div>`
+   <p class="small muted">Review chunks needing regeneration: ${SIA.stale_chunks || 0} · SIA events: ${SIA.events || 0} (configuration changes: ${SIA.config_events || 0})</p></div></div>`
   : `<div class="card"><div class="empty">No SIA runs yet</div><p class="small muted">When SIA writes runs under <code>sia/runs/</code>, they appear here with their review chunks, pending reviews by role, requirement-pack counts and coverage.</p></div>`}`;
 }
 function vSiaRun(id){
   const r = SRUNS.find(x => x.id === id); if (!r) return '<div class="empty">Unknown SIA run</div>';
   const pend = (SIA.pending_reviews || []).filter(p => p.run === id), ev = D.activity.filter(a => a.type === 'sia-session' && (a.ref === id || String(a.summary).includes(id)));
   return `<div class="card"><h1>${esc(r.id)}</h1><p class="sub">SIA run · ${esc(r.status)} · started ${fd(r.started)} · ${vOf(runChunks(r))} chunks validated${r.coverage ? ` · coverage ${r.coverage.covered}/${r.coverage.total}, ${r.coverage.orphans} orphan(s)` : ''}</p>
-   <div class="small muted">${SIANOTE} Run file: ${flink(r.path)}</div></div>
+   <div class="small muted">${SIANOTE} Run file: ${flink(r.path)}</div>
+   <div class="small" style="margin-top:6px">Configuration when started: ${cfgRev(r.config_rev)} · <a href="${esc(SIA.page || '')}#/runs/${encodeURIComponent(r.id)}">Open in SIA</a></div></div>
   ${siaDocs(r)}
   <div class="grid g2"><div class="card"><h2>Pending reviews (${pend.length})</h2>${pend.map(p => `<div class="item doing">${esc(p.document)} · chunk ${esc(p.chunk)}<small>${esc(p.role)}</small></div>`).join('') || '<div class="empty">None</div>'}</div>
   <div class="card"><h2>Events (${ev.length})</h2>${ev.map(a => `<div class="item next">${esc(a.summary)}<small>${fd(a.date)} · ${esc(a.actor)}</small></div>`).join('') || '<div class="empty">No events recorded</div>'}</div></div>`;
@@ -338,7 +340,7 @@ function vSiaRun(id){
 function siaAddendum(n){ const v = D.artifacts.filter(a => a.stage === n && a.addendum); if (!v.length) return '';
   return `<div class="card"><h2>Addendum <span class="muted small">listed only – does not change this stage's status, percent or gate</span></h2><table><tbody>${v.map(a => `<tr><td>${alink(a.code)}</td><td>${esc(a.name)}</td><td>${esc(a.type)}</td><td>${badge(a.status)}</td><td>${esc(a.version)}</td><td>${flink(a.path)}</td></tr>`).join('')}</tbody></table></div>`; }
 function siaAbout(){ const q = D.data_quality;
-  return `<div class="card"><h2>SIA lane</h2><dl class="kv"><dt>SIA runs read</dt><dd>${q.sia_runs_read ?? 0}</dd><dt>Review chunks read</dt><dd>${q.sia_chunks_read ?? 0}</dd><dt>Rule</dt><dd class="small">${SIANOTE} They appear only in the <a href="#/sia">SIA lane</a> and never change a stage, gate, health, score or metric.</dd></dl></div>`; }
+  return `<div class="card"><h2>SIA lane</h2><dl class="kv"><dt>SIA runs read</dt><dd>${q.sia_runs_read ?? 0}</dd><dt>Review chunks read</dt><dd>${q.sia_chunks_read ?? 0}</dd><dt>Run configuration revisions read</dt><dd>${q.sia_config_rev_read ?? 0}</dd><dt>Rule</dt><dd class="small">${SIANOTE} They appear only in the <a href="#/sia">SIA lane</a> and never change a stage, gate, health, score or metric.</dd></dl></div>`; }
 function mPanel(s){ if (!M || !s.metrics) return ''; const its = s.metrics.ids.map(id => MII[id]).filter(Boolean);
   const rows = its.map(it => { const na = mnaLabel(it); return `<tr><td><a href="#/metric/${encodeURIComponent(it.id)}">${esc(it.name)}</a></td><td>${mtarget(it)}</td><td>${na ? '—' : esc(mval(it.actual)) + (it.actual != null && typeof it.actual !== 'object' ? esc(mUnit(it.unit)) : '')}</td><td>${na ? `<span class="badge b-none">${esc(na)}</span>` : mbadge(it)}</td><td>${it.trend ? esc(it.trend) : ''}</td></tr>`; }).join('');
   return `<div class="card"><h2>Delivery metrics <span class="muted small">information only – no effect on health or this gate</span></h2>${M.latest_record ? '' : '<p class="small muted">Not measured yet – see <a href="#/metrics">Delivery metrics</a>.</p>'}

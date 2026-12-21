@@ -1,5 +1,10 @@
 # SMD changelog
 
+## 2026-12-21 23:27 IST – refresh (SIA: BRD module drafts; no official figure changed)
+
+- Refreshed from commit `b0e475f`. SIA lane: 2 runs, 6 sandbox documents, 19 review chunks (9 reviews pending, 0 needing regeneration); packs: non-tech r0.30, tech r0.1; 97 events; compliance: 12 pack(s) read, none in force.
+- SIA data is read from `sia/runs/*/run.yaml`, the latest `nontech-pack` and `tech-pack` files and `sia/events.log` only; it is not counted in stages, gates, artifacts, coverage, findings, scores or health.
+
 ## 2026-12-20 – layout: one top bar on SMD and SIA; SIA moved to sia/web
 
 - SMD now has the same top bar as SIA: `SIA | SMD` on the left and `SMD · SDLC Monitoring & Dashboard · <project>` on the right (SIA shows `SIA · SDLC in Action · <project>`). The name block at the top of the left panel and the small SIA | SMD strip in the content area are gone. The bar stays at the top while scrolling and is not printed.

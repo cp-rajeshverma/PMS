@@ -1,12 +1,12 @@
 {
   "meta": {
-    "smd_version": "1.3",
-    "generated_at": "2026-12-19T23:56+05:30",
+    "smd_version": "1.4",
+    "generated_at": "2026-12-21T23:27+05:30",
     "generated_by": "SMD update run",
     "repo_root": "D:\\POC\\PMS",
-    "repo_commit": "0894d54",
-    "working_tree_note": "Refreshed from commit 0894d54; SIA files only (no official figure changed).",
-    "previous_snapshot": "snapshots/2026-12-19_2247.json",
+    "repo_commit": "b0e475f",
+    "working_tree_note": "Refreshed from commit b0e475f; SIA files only (no official figure changed).",
+    "previous_snapshot": "snapshots/2026-12-19_2356.json",
     "repo_rel_prefix": "../../",
     "remote_base_url": "https://github.com/cp-rajeshverma/PMS/blob/main/",
     "audience": "customer-facing (rule PR-03 applied)",
@@ -12694,6 +12694,62 @@
   ],
   "activity": [
     {
+      "date": "2026-12-21",
+      "actor": "cp-rajeshverma",
+      "kind": "human",
+      "type": "commit",
+      "summary": "SIA: move web app to sia/web, unified header, title/runs/domain setup, root index",
+      "ref": "b0e475f"
+    },
+    {
+      "date": "2026-12-19",
+      "actor": "cp-rajeshverma",
+      "kind": "human",
+      "type": "commit",
+      "summary": "sia: vision canvas shows all 7 steps with names, clickable, done and current marks",
+      "ref": "21f3004"
+    },
+    {
+      "date": "2026-12-19",
+      "actor": "cp-rajeshverma",
+      "kind": "human",
+      "type": "commit",
+      "summary": "usage: SR-002 shadow review reading (PR-04)",
+      "ref": "a5dde3a"
+    },
+    {
+      "date": "2026-12-19",
+      "actor": "cp-rajeshverma",
+      "kind": "human",
+      "type": "commit",
+      "summary": "shadow: SR-002 RUB-HLD LMS draft 58.3 vs approved 81.3 (wording fixes)",
+      "ref": "af39d90"
+    },
+    {
+      "date": "2026-12-19",
+      "actor": "cp-rajeshverma",
+      "kind": "human",
+      "type": "commit",
+      "summary": "shadow: SR-002 RUB-HLD LMS draft 58.3 vs approved 81.3",
+      "ref": "e5a568a"
+    },
+    {
+      "date": "2026-12-19",
+      "actor": "cp-rajeshverma",
+      "kind": "human",
+      "type": "commit",
+      "summary": "sia: shadow review prompt for the HLD (RUB-HLD, LMS Part02 r0.13 vs approved)",
+      "ref": "0cb6531"
+    },
+    {
+      "date": "2026-12-19",
+      "actor": "cp-rajeshverma",
+      "kind": "human",
+      "type": "commit",
+      "summary": "chore: keep LF line endings for git hooks",
+      "ref": "d2a4a3c"
+    },
+    {
       "date": "2026-12-19",
       "actor": "cp-rajeshverma",
       "kind": "human",
@@ -17411,9 +17467,9 @@
       "folder": "sia",
       "kind": "doc",
       "ext": ".md",
-      "size": 7218,
+      "size": 8682,
       "created": "2026-12-17",
-      "last_updated": "2026-12-19",
+      "last_updated": "2026-12-21",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": []
@@ -17423,9 +17479,9 @@
       "folder": "sia",
       "kind": "doc",
       "ext": ".md",
-      "size": 6094,
+      "size": 7444,
       "created": "2026-12-19",
-      "last_updated": "2026-12-19",
+      "last_updated": "2026-12-21",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": []
@@ -17435,9 +17491,57 @@
       "folder": "sia/admin",
       "kind": "doc",
       "ext": ".md",
-      "size": 1058,
+      "size": 1482,
       "created": "2026-12-19",
-      "last_updated": "2026-12-19",
+      "last_updated": "2026-12-21",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/admin/compliance/AMLKYC.yaml",
+      "folder": "sia/admin/compliance",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 1902,
+      "created": "2026-12-21",
+      "last_updated": "2026-12-21",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/admin/compliance/DPDP.yaml",
+      "folder": "sia/admin/compliance",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 2050,
+      "created": "2026-12-21",
+      "last_updated": "2026-12-21",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/admin/compliance/FERPA.yaml",
+      "folder": "sia/admin/compliance",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 1894,
+      "created": "2026-12-21",
+      "last_updated": "2026-12-21",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/admin/compliance/GDPR.yaml",
+      "folder": "sia/admin/compliance",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 2005,
+      "created": "2026-12-21",
+      "last_updated": "2026-12-21",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": []
@@ -17450,6 +17554,18 @@
       "size": 1849,
       "created": "2026-12-19",
       "last_updated": "2026-12-19",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/admin/compliance/ISO27001.yaml",
+      "folder": "sia/admin/compliance",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 2010,
+      "created": "2026-12-21",
+      "last_updated": "2026-12-21",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": []
@@ -17479,6 +17595,18 @@
       "links": []
     },
     {
+      "path": "sia/admin/compliance/SOX.yaml",
+      "folder": "sia/admin/compliance",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 1849,
+      "created": "2026-12-21",
+      "last_updated": "2026-12-21",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
       "path": "sia/admin/compliance/TMF.yaml",
       "folder": "sia/admin/compliance",
       "kind": "doc",
@@ -17503,6 +17631,30 @@
       "links": []
     },
     {
+      "path": "sia/admin/compliance/WCAG.yaml",
+      "folder": "sia/admin/compliance",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 1690,
+      "created": "2026-12-21",
+      "last_updated": "2026-12-21",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/admin/domains.yaml",
+      "folder": "sia/admin",
+      "kind": "doc",
+      "ext": ".yaml",
+      "size": 4795,
+      "created": "2026-12-21",
+      "last_updated": "2026-12-21",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
       "path": "sia/events.log",
       "folder": "sia",
       "kind": "doc",
@@ -17510,114 +17662,6 @@
       "size": 20826,
       "created": "2026-12-17",
       "last_updated": "2026-12-19",
-      "last_author": "cp-rajeshverma",
-      "module": "ALL",
-      "links": []
-    },
-    {
-      "path": "sia/web/index.html",
-      "folder": "sia/web",
-      "kind": "code",
-      "ext": ".html",
-      "size": 6706,
-      "created": "2026-12-17",
-      "last_updated": "2026-12-19",
-      "last_author": "cp-rajeshverma",
-      "module": "ALL",
-      "links": []
-    },
-    {
-      "path": "sia/web/js/admin.js",
-      "folder": "sia/web/js",
-      "kind": "code",
-      "ext": ".js",
-      "size": 15725,
-      "created": "2026-12-19",
-      "last_updated": "2026-12-19",
-      "last_author": "cp-rajeshverma",
-      "module": "ALL",
-      "links": []
-    },
-    {
-      "path": "sia/web/js/app.js",
-      "folder": "sia/web/js",
-      "kind": "code",
-      "ext": ".js",
-      "size": 21906,
-      "created": "2026-12-17",
-      "last_updated": "2026-12-19",
-      "last_author": "cp-rajeshverma",
-      "module": "ALL",
-      "links": []
-    },
-    {
-      "path": "sia/web/js/core.js",
-      "folder": "sia/web/js",
-      "kind": "code",
-      "ext": ".js",
-      "size": 60906,
-      "created": "2026-12-17",
-      "last_updated": "2026-12-19",
-      "last_author": "cp-rajeshverma",
-      "module": "ALL",
-      "links": []
-    },
-    {
-      "path": "sia/web/js/factory.js",
-      "folder": "sia/web/js",
-      "kind": "code",
-      "ext": ".js",
-      "size": 46534,
-      "created": "2026-12-17",
-      "last_updated": "2026-12-19",
-      "last_author": "cp-rajeshverma",
-      "module": "ALL",
-      "links": []
-    },
-    {
-      "path": "sia/web/js/journeys.js",
-      "folder": "sia/web/js",
-      "kind": "code",
-      "ext": ".js",
-      "size": 16983,
-      "created": "2026-12-17",
-      "last_updated": "2026-12-18",
-      "last_author": "cp-rajeshverma",
-      "module": "ALL",
-      "links": []
-    },
-    {
-      "path": "sia/web/js/review.js",
-      "folder": "sia/web/js",
-      "kind": "code",
-      "ext": ".js",
-      "size": 8769,
-      "created": "2026-12-17",
-      "last_updated": "2026-12-19",
-      "last_author": "cp-rajeshverma",
-      "module": "ALL",
-      "links": []
-    },
-    {
-      "path": "sia/web/js/translator.js",
-      "folder": "sia/web/js",
-      "kind": "code",
-      "ext": ".js",
-      "size": 19495,
-      "created": "2026-12-17",
-      "last_updated": "2026-12-18",
-      "last_author": "cp-rajeshverma",
-      "module": "ALL",
-      "links": []
-    },
-    {
-      "path": "sia/web/js/vision.js",
-      "folder": "sia/web/js",
-      "kind": "code",
-      "ext": ".js",
-      "size": 18579,
-      "created": "2026-12-17",
-      "last_updated": "2026-12-18",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": []
@@ -18547,6 +18591,18 @@
       "links": []
     },
     {
+      "path": "sia/prompt/execute-prompt-file-sia-build-single-prompt.md",
+      "folder": "sia/prompt",
+      "kind": "doc",
+      "ext": ".md",
+      "size": 1643,
+      "created": "2026-12-21",
+      "last_updated": "2026-12-21",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
       "path": "sia/prompt/execute-prompt-file-sia-hld-module-factory-prompt.md",
       "folder": "sia/prompt",
       "kind": "doc",
@@ -18566,6 +18622,18 @@
       "size": 6425,
       "created": "2026-12-17",
       "last_updated": "2026-12-19",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/prompt/sia-build-single-prompt.md",
+      "folder": "sia/prompt",
+      "kind": "doc",
+      "ext": ".md",
+      "size": 6764,
+      "created": "2026-12-21",
+      "last_updated": "2026-12-21",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": []
@@ -18595,6 +18663,18 @@
       "links": []
     },
     {
+      "path": "sia/prompt/sia-shadow-review-hld-prompt.md",
+      "folder": "sia/prompt",
+      "kind": "doc",
+      "ext": ".md",
+      "size": 7918,
+      "created": "2026-12-19",
+      "last_updated": "2026-12-19",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
       "path": "sia/prompt/sia-shadow-review-prompt.md",
       "folder": "sia/prompt",
       "kind": "doc",
@@ -18611,9 +18691,9 @@
       "folder": "sia/prompt",
       "kind": "doc",
       "ext": ".md",
-      "size": 5606,
+      "size": 5967,
       "created": "2026-12-17",
-      "last_updated": "2026-12-18",
+      "last_updated": "2026-12-21",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": []
@@ -18635,9 +18715,9 @@
       "folder": "sia/prompt",
       "kind": "doc",
       "ext": ".md",
-      "size": 4736,
+      "size": 5097,
       "created": "2026-12-17",
-      "last_updated": "2026-12-17",
+      "last_updated": "2026-12-21",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": []
@@ -19291,6 +19371,18 @@
       "links": []
     },
     {
+      "path": "sia/runs/RUN-001/reviews/SR-002_RUB-HLD_LMS-2026-12-20.md",
+      "folder": "sia/runs/RUN-001/reviews",
+      "kind": "doc",
+      "ext": ".md",
+      "size": 15132,
+      "created": "2026-12-19",
+      "last_updated": "2026-12-19",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
       "path": "sia/runs/RUN-001/run.yaml",
       "folder": "sia/runs/RUN-001",
       "kind": "sia-run",
@@ -19331,9 +19423,9 @@
       "folder": "sia",
       "kind": "config",
       "ext": ".yaml",
-      "size": 1312,
+      "size": 1840,
       "created": "2026-12-17",
-      "last_updated": "2026-12-18",
+      "last_updated": "2026-12-21",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": []
@@ -19403,9 +19495,9 @@
       "folder": "sia/test",
       "kind": "test",
       "ext": ".mjs",
-      "size": 44928,
+      "size": 49683,
       "created": "2026-12-17",
-      "last_updated": "2026-12-19",
+      "last_updated": "2026-12-21",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": []
@@ -19415,9 +19507,9 @@
       "folder": "sia/test",
       "kind": "code",
       "ext": ".cjs",
-      "size": 1895,
+      "size": 1902,
       "created": "2026-12-19",
-      "last_updated": "2026-12-19",
+      "last_updated": "2026-12-21",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": []
@@ -19439,9 +19531,9 @@
       "folder": "sia/test",
       "kind": "code",
       "ext": ".cjs",
-      "size": 5552,
+      "size": 5302,
       "created": "2026-12-19",
-      "last_updated": "2026-12-19",
+      "last_updated": "2026-12-21",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": []
@@ -19451,9 +19543,153 @@
       "folder": "sia/test",
       "kind": "code",
       "ext": ".cjs",
-      "size": 9571,
+      "size": 9579,
       "created": "2026-12-19",
-      "last_updated": "2026-12-19",
+      "last_updated": "2026-12-21",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/web/PMS_SIA.html",
+      "folder": "sia/web",
+      "kind": "page",
+      "ext": ".html",
+      "size": 3671489,
+      "created": "2026-12-21",
+      "last_updated": "2026-12-21",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/web/embed/build-single.mjs",
+      "folder": "sia/web/embed",
+      "kind": "code",
+      "ext": ".mjs",
+      "size": 5948,
+      "created": "2026-12-21",
+      "last_updated": "2026-12-21",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/web/embed/embed-fs.js",
+      "folder": "sia/web/embed",
+      "kind": "code",
+      "ext": ".js",
+      "size": 8659,
+      "created": "2026-12-21",
+      "last_updated": "2026-12-21",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/web/index.html",
+      "folder": "sia/web",
+      "kind": "code",
+      "ext": ".html",
+      "size": 8951,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-21",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/web/js/admin.js",
+      "folder": "sia/web/js",
+      "kind": "code",
+      "ext": ".js",
+      "size": 14904,
+      "created": "2026-12-19",
+      "last_updated": "2026-12-21",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/web/js/app.js",
+      "folder": "sia/web/js",
+      "kind": "code",
+      "ext": ".js",
+      "size": 39495,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-21",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/web/js/core.js",
+      "folder": "sia/web/js",
+      "kind": "code",
+      "ext": ".js",
+      "size": 67014,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-21",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/web/js/factory.js",
+      "folder": "sia/web/js",
+      "kind": "code",
+      "ext": ".js",
+      "size": 46539,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-21",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/web/js/journeys.js",
+      "folder": "sia/web/js",
+      "kind": "code",
+      "ext": ".js",
+      "size": 16988,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-21",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/web/js/review.js",
+      "folder": "sia/web/js",
+      "kind": "code",
+      "ext": ".js",
+      "size": 8774,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-21",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/web/js/translator.js",
+      "folder": "sia/web/js",
+      "kind": "code",
+      "ext": ".js",
+      "size": 19534,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-21",
+      "last_author": "cp-rajeshverma",
+      "module": "ALL",
+      "links": []
+    },
+    {
+      "path": "sia/web/js/vision.js",
+      "folder": "sia/web/js",
+      "kind": "code",
+      "ext": ".js",
+      "size": 19219,
+      "created": "2026-12-17",
+      "last_updated": "2026-12-21",
       "last_author": "cp-rajeshverma",
       "module": "ALL",
       "links": []
@@ -19465,14 +19701,14 @@
       "id": "lane",
       "change": "Runs, documents and packs read",
       "from": "2 runs, 6 sandbox documents, 19 review chunks (9 reviews pending); packs: non-tech r0.30, tech r0.1; 97 events",
-      "to": "2 runs, 6 sandbox documents, 19 review chunks (9 reviews pending, 0 needing regeneration); packs: non-tech r0.30, tech r0.1; 97 events; compliance: 5 pack(s) read, none in force."
+      "to": "2 runs, 6 sandbox documents, 19 review chunks (9 reviews pending, 0 needing regeneration); packs: non-tech r0.30, tech r0.1; 97 events; compliance: 12 pack(s) read, none in force."
     },
     {
       "entity": "repo_files",
       "id": "sia",
       "change": "Updated",
       "from": "indexed earlier",
-      "to": "171 SIA files indexed"
+      "to": "186 SIA files indexed"
     }
   ],
   "data_quality": {
@@ -19520,7 +19756,8 @@
     "metric_status_checked": 0,
     "metric_status_mismatched": 0,
     "sia_runs_read": 2,
-    "sia_chunks_read": 19
+    "sia_chunks_read": 19,
+    "sia_config_rev_read": 0
   },
   "quality_rubrics": [
     {
@@ -35023,6 +35260,7 @@
           "covered": 47,
           "orphans": 0
         },
+        "config_rev": null,
         "documents": [
           {
             "code": "PMS-VISION-001",
@@ -35220,6 +35458,7 @@
           "covered": 0,
           "orphans": 0
         },
+        "config_rev": null,
         "documents": [
           {
             "code": "PMS-VISION-001",
@@ -35350,6 +35589,352 @@
       },
       "packs": [
         {
+          "id": "AMLKYC",
+          "name": "AML and KYC controls (financial crime)",
+          "domain": "industry",
+          "standard": "Anti-money-laundering and know-your-customer controls",
+          "status": "Starter",
+          "owner": "Enterprise architect",
+          "scope": "Solutions that onboard customers or move money for them",
+          "applied": false,
+          "rules": [
+            {
+              "id": "AMLKYC-01",
+              "title": "Customer identification",
+              "statement": "The data and documents needed to identify a customer, and when they are checked, are stated for each customer type.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            },
+            {
+              "id": "AMLKYC-02",
+              "title": "Risk rating",
+              "statement": "Customers receive a risk rating from stated factors, and the rating decides how closely they are monitored.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            },
+            {
+              "id": "AMLKYC-03",
+              "title": "Transaction monitoring",
+              "statement": "Rules or scenarios that raise alerts on unusual transactions are described, with who reviews an alert and how fast.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            },
+            {
+              "id": "AMLKYC-04",
+              "title": "Sanctions and watch-list screening",
+              "statement": "Customers and parties to a payment are screened against watch lists at onboarding and when the lists change.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            },
+            {
+              "id": "AMLKYC-05",
+              "title": "Suspicious activity reporting",
+              "statement": "The steps from an alert to a report to the authority are defined, and access to these cases is restricted.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            },
+            {
+              "id": "AMLKYC-06",
+              "title": "Record keeping",
+              "statement": "Identification records and transaction records are kept for the stated period and can be retrieved on request.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DPDP",
+          "name": "DPDP Act (personal data, India)",
+          "domain": "industry",
+          "standard": "Digital Personal Data Protection Act, 2023 (India)",
+          "status": "Starter",
+          "owner": "Enterprise architect",
+          "scope": "Solutions that process digital personal data of people in India",
+          "applied": false,
+          "rules": [
+            {
+              "id": "DPDP-01",
+              "title": "Personal data and purpose identified",
+              "statement": "Every personal data item and the purpose it is processed for are identified in the requirements and the data model.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            },
+            {
+              "id": "DPDP-02",
+              "title": "Notice and consent",
+              "statement": "Where consent is the basis, the notice, the capture of consent and its withdrawal are designed; other lawful uses are named.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            },
+            {
+              "id": "DPDP-03",
+              "title": "Accuracy, retention and erasure",
+              "statement": "Data is kept accurate, a retention period is stated for each kind of data, and erasure when the purpose ends is designed.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            },
+            {
+              "id": "DPDP-04",
+              "title": "Rights and grievance redress",
+              "statement": "A person can see a summary of their data, correct or erase it, and reach a grievance contact; who handles each request is stated.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            },
+            {
+              "id": "DPDP-05",
+              "title": "Security safeguards and breach intimation",
+              "statement": "Reasonable security safeguards are described, and the steps to inform the authority and the people affected after a breach are assigned.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            },
+            {
+              "id": "DPDP-06",
+              "title": "Children and transfers",
+              "statement": "Where users may be under 18, parental consent and the limits on tracking are designed; transfers outside India are checked against the restrictions in force.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FERPA",
+          "name": "FERPA (student records, US)",
+          "domain": "industry",
+          "standard": "Family Educational Rights and Privacy Act (US)",
+          "status": "Starter",
+          "owner": "Enterprise architect",
+          "scope": "Solutions that hold education records of students at US institutions",
+          "applied": false,
+          "rules": [
+            {
+              "id": "FERPA-01",
+              "title": "Education records identified",
+              "statement": "Every data item that belongs to a student education record is identified in the requirements and the data model.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            },
+            {
+              "id": "FERPA-02",
+              "title": "Legitimate educational interest",
+              "statement": "Each role sees only the student records its task needs; the role and data scope are stated per function.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            },
+            {
+              "id": "FERPA-03",
+              "title": "Consent and disclosure log",
+              "statement": "Disclosure of records outside the institution needs consent or a stated exception, and each disclosure is recorded.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            },
+            {
+              "id": "FERPA-04",
+              "title": "Inspect and correct",
+              "statement": "A student or parent can inspect records and ask for a correction; the process and its time limit are described.",
+              "stages": [
+                2
+              ],
+              "artifacts": [
+                "BRD"
+              ]
+            },
+            {
+              "id": "FERPA-05",
+              "title": "Directory information",
+              "statement": "Which data counts as directory information is stated, and the person's right to opt out is supported.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            },
+            {
+              "id": "FERPA-06",
+              "title": "Audit and protection",
+              "statement": "Access to and changes of records are logged with who, what and when, and the data is protected in transit and at rest.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GDPR",
+          "name": "GDPR and UK GDPR (personal data, EU and UK)",
+          "domain": "industry",
+          "standard": "General Data Protection Regulation (EU) and UK GDPR",
+          "status": "Starter",
+          "owner": "Enterprise architect",
+          "scope": "Solutions that process personal data of people in the EU or the UK",
+          "applied": false,
+          "rules": [
+            {
+              "id": "GDPR-01",
+              "title": "Personal data identified",
+              "statement": "Every personal data item is identified in the requirements and the data model, with the purpose it is kept for.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            },
+            {
+              "id": "GDPR-02",
+              "title": "Lawful basis and purpose",
+              "statement": "Each purpose of processing has a stated lawful basis, and data is not reused for another purpose without a new basis.",
+              "stages": [
+                2
+              ],
+              "artifacts": [
+                "BRD"
+              ]
+            },
+            {
+              "id": "GDPR-03",
+              "title": "Minimisation and retention",
+              "statement": "Only the data needed is collected, and a retention period and a deletion step are stated for each kind of personal data.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            },
+            {
+              "id": "GDPR-04",
+              "title": "Rights of the person",
+              "statement": "Access, correction, erasure and export of a person's data are supported by design: who handles the request, how, and within what time.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            },
+            {
+              "id": "GDPR-05",
+              "title": "Security and breach handling",
+              "statement": "Access is limited by role, data is protected in transit and at rest, access is logged, and breach detection and notification steps are assigned.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            },
+            {
+              "id": "GDPR-06",
+              "title": "Processors and transfers",
+              "statement": "Where data is stored and processed is stated, and third-party processors and transfers outside the EU or UK are listed with their safeguards.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            }
+          ]
+        },
+        {
           "id": "HIPAA",
           "name": "HIPAA Privacy and Security Rules (healthcare, US)",
           "domain": "industry",
@@ -35422,6 +36007,101 @@
               "id": "HIPAA-06",
               "title": "Business associates and breach handling",
               "statement": "Third parties that touch protected data are listed, and the breach notification steps are assigned to a role.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ISO27001",
+          "name": "ISO/IEC 27001 (information security)",
+          "domain": "it",
+          "standard": "ISO/IEC 27001 information security management",
+          "status": "Starter",
+          "owner": "Enterprise architect",
+          "scope": "Any solution that holds or processes business or personal data",
+          "applied": false,
+          "rules": [
+            {
+              "id": "ISO27001-01",
+              "title": "Assets and classification",
+              "statement": "The data and systems are listed and classified, and the protection each class needs is stated.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            },
+            {
+              "id": "ISO27001-02",
+              "title": "Access control",
+              "statement": "Access follows least privilege, roles are defined per function, and a periodic review of access is described.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            },
+            {
+              "id": "ISO27001-03",
+              "title": "Cryptography and keys",
+              "statement": "What is encrypted in transit and at rest is stated, and who owns the keys and how they are rotated.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            },
+            {
+              "id": "ISO27001-04",
+              "title": "Logging and monitoring",
+              "statement": "Security-relevant events are logged and monitored, and who is alerted is stated.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            },
+            {
+              "id": "ISO27001-05",
+              "title": "Suppliers and third parties",
+              "statement": "Third-party services are listed with the data they see and the security expected of them.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            },
+            {
+              "id": "ISO27001-06",
+              "title": "Continuity and recovery",
+              "statement": "Backup, recovery targets and the steps after a major failure are stated for the data in scope.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            },
+            {
+              "id": "ISO27001-07",
+              "title": "Secure development",
+              "statement": "Security testing and the fixing of vulnerabilities are part of the delivery plan and the acceptance criteria.",
               "stages": [
                 2,
                 3
@@ -35599,6 +36279,90 @@
           ]
         },
         {
+          "id": "SOX",
+          "name": "SOX IT controls (financial reporting, US)",
+          "domain": "industry",
+          "standard": "Sarbanes-Oxley Act (US), IT general controls",
+          "status": "Starter",
+          "owner": "Enterprise architect",
+          "scope": "Solutions whose data or processing feeds financial reporting",
+          "applied": false,
+          "rules": [
+            {
+              "id": "SOX-01",
+              "title": "Financial scope identified",
+              "statement": "The functions and data that feed financial reports are identified in the requirements and the design.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            },
+            {
+              "id": "SOX-02",
+              "title": "Access and segregation of duties",
+              "statement": "Roles are defined so that no one person can both create and approve a financial transaction; access reviews are described.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            },
+            {
+              "id": "SOX-03",
+              "title": "Change control",
+              "statement": "Changes to in-scope functions and data are approved, tested and traceable to a record.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            },
+            {
+              "id": "SOX-04",
+              "title": "Audit trail",
+              "statement": "Every financial transaction and every change to it is logged with who, what and when, and the log cannot be edited.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            },
+            {
+              "id": "SOX-05",
+              "title": "Operations and recovery",
+              "statement": "Batch and interface jobs are monitored, failures are handled, and backup and recovery of financial data are stated.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            },
+            {
+              "id": "SOX-06",
+              "title": "Evidence for auditors",
+              "statement": "The evidence an auditor can ask for (reports, logs, approvals) is listed, with where it is kept and for how long.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            }
+          ]
+        },
+        {
           "id": "TMF",
           "name": "TM Forum frameworks (telecom)",
           "domain": "industry",
@@ -35747,9 +36511,90 @@
               ]
             }
           ]
+        },
+        {
+          "id": "WCAG",
+          "name": "WCAG 2.2 (accessibility)",
+          "domain": "it",
+          "standard": "Web Content Accessibility Guidelines 2.2",
+          "status": "Starter",
+          "owner": "Product owner",
+          "scope": "Screens and documents that people outside the team use",
+          "applied": false,
+          "rules": [
+            {
+              "id": "WCAG-01",
+              "title": "Target level stated",
+              "statement": "The accessibility level the product aims for (for example AA) is stated and applies to every screen.",
+              "stages": [
+                2
+              ],
+              "artifacts": [
+                "BRD"
+              ]
+            },
+            {
+              "id": "WCAG-02",
+              "title": "Keyboard operation",
+              "statement": "Every function can be used with a keyboard alone, and the focus order follows the reading order.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            },
+            {
+              "id": "WCAG-03",
+              "title": "Text alternatives and labels",
+              "statement": "Images, icons and form fields have text labels, and errors are explained in words, not by colour alone.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            },
+            {
+              "id": "WCAG-04",
+              "title": "Contrast and resizing",
+              "statement": "Text and controls meet the contrast target, and the screen stays usable when text is enlarged.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            },
+            {
+              "id": "WCAG-05",
+              "title": "Time and motion",
+              "statement": "Time limits can be extended or turned off, and moving content can be paused.",
+              "stages": [
+                3
+              ],
+              "artifacts": [
+                "HLD"
+              ]
+            },
+            {
+              "id": "WCAG-06",
+              "title": "Tested for accessibility",
+              "statement": "Accessibility checks are part of the acceptance criteria and the test plan.",
+              "stages": [
+                2,
+                3
+              ],
+              "artifacts": [
+                "BRD",
+                "HLD"
+              ]
+            }
+          ]
         }
       ],
       "unreadable": []
-    }
+    },
+    "config_events": 3
   }
 }

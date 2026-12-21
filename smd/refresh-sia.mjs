@@ -25,14 +25,14 @@ for (const dir of fs.readdirSync(path.join(ROOT,'sia/runs')).filter(d=>/^RUN-/.t
   }
   for (const d of docs) for (const c of d.chunks) delete c._due;
   const cov = y.coverage || {};
-  runs.push({ id:y.run, status:y.status, started:String(y.started), path:`sia/runs/${dir}/run.yaml`, coverage:{ total:cov.total||0, covered:cov.covered||0, orphans:cov.orphans||0 }, documents:docs });
+  runs.push({ id:y.run, status:y.status, started:String(y.started), path:`sia/runs/${dir}/run.yaml`, coverage:{ total:cov.total||0, covered:cov.covered||0, orphans:cov.orphans||0 }, config_rev: y.config_rev ? { platform:String(y.config_rev.platform), project:String(y.config_rev.project) } : null, documents:docs });
 }
 const latest = pre => { const d = path.join(ROOT,'sia/packs/PMS'); const f = fs.existsSync(d)? fs.readdirSync(d).filter(n=>n.startsWith(pre+'-r')).sort((a,b)=>Number(a.match(/r0\.(\d+)/)[1])-Number(b.match(/r0\.(\d+)/)[1])).pop():null; return f? [f, SIA.parseYaml(fs.readFileSync(path.join(d,f),'utf8'))]:null; };
 const cnt = p => { const c={confirmed:0,proposed:0,changed:0}; if(p) for (const i of p[1].items||[]) { if (i.superseded_by) continue; const s=String(i.status).toLowerCase(); if (s==='confirmed') c.confirmed++; else if (s==='changed') c.changed++; else c.proposed++; } return c; };
 const nt = latest('02-nontech-pack'), t = latest('02-tech-pack');
 const rev = [nt&&'non-tech r'+nt[0].match(/r(0\.\d+)/)[1], t&&'tech r'+t[0].match(/r(0\.\d+)/)[1]].filter(Boolean).join(', ')||'none yet';
-const events = fs.readFileSync(path.join(ROOT,'sia/events.log'),'utf8').split(/\r?\n/).filter(l=>l.startsWith('Session:')).length;
-data.sia = { ...old, packs:{ nontech:cnt(nt), tech:cnt(t), revision:rev }, runs, pending_reviews:pending, stale_chunks:stale, events };
+const evLines = fs.readFileSync(path.join(ROOT,'sia/events.log'),'utf8').split(/\r?\n/).filter(l=>l.startsWith('Session:')), events = evLines.length, configEvents = evLines.filter(l=>/Agent: SIA-(Admin|Setup)\b/.test(l)).length; // v1.4
+data.sia = { ...old, packs:{ nontech:cnt(nt), tech:cnt(t), revision:rev }, runs, pending_reviews:pending, stale_chunks:stale, events, config_events:configEvents };
 // compliance packs and the project profile chosen in SIA Admin (sia/admin/)
 const compliance = { present: false, profile: { file: '', saved_by: '', date: '', compliance: [] }, packs: [], unreadable: [] };
 {
@@ -52,6 +52,7 @@ const compliance = { present: false, profile: { file: '', saved_by: '', date: ''
 data.sia.compliance = compliance;
 const nDocs = runs.reduce((n,r)=>n+r.documents.length,0), nCh = runs.reduce((n,r)=>n+r.documents.reduce((m,d)=>m+d.chunks.length,0),0);
 // data quality
+data.data_quality.sia_config_rev_read = runs.filter(r=>r.config_rev).length; data.meta.smd_version = '1.4';
 data.data_quality.sia_runs_read = runs.length; data.data_quality.sia_chunks_read = nCh;
 // repo_files for sia/
 const files = sh('git ls-files sia').split('\n').filter(f=>f && !/node_modules/.test(f));
